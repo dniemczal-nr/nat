@@ -271,6 +271,8 @@ public class RemoteServerOperations {
                 return Config.getModelIdFolderOnRemoteServerPath(databaseDataHandler.getCurrentlyUsedWlmModelId());
             case "Acquisition schedule":
                 return Config.getAcquisitionScheduleFolderOnRemoteServerPath();
+            case "Cron schedule":
+                return Config.getCronScheduleFolderOnRemoteServerPath();
             default:
                 return null;
         }

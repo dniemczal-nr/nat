@@ -132,6 +132,16 @@ public class TestFilesStepDefs {
         testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence, newSequence);
     }
 
+    @When("I set time in {string} file that CRON detection job should start in {int} minutes")
+    public void iSetTimeInFileThatCronDetectionJobShouldStartInMinutes(String cronScheduleConfigFileName, int minutes) {
+        String cronConfigFolderPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        String currentCronSchedule = testDataHandler.getCronTriggerSchedule(cronConfigFolderPath
+                + File.separator + cronScheduleConfigFileName);
+        String newCronSchedule = testDataHandler.getCronTriggerExpressionThatStartsInMinutes(minutes);
+        testDataHandler.replaceSequenceInLocalFile(cronConfigFolderPath, cronScheduleConfigFileName,
+                currentCronSchedule, newCronSchedule);
+    }
+
     @When("I get and store RT messages data from file {string}")
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();

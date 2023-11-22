@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -220,11 +219,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public String getAndStoreCurrentTimeFromDb() throws ParseException {
+    public String getAndStoreCurrentTimeFromDb() {
         String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
         netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);
         String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("localtimestamp").get(0);
-        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm");
+        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;
     }

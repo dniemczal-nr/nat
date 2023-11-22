@@ -337,6 +337,24 @@ public class TestDataHandler {
         return null;
     }
 
+    public String getCronTriggerSchedule(String cronScheduleConfigFilePath) {
+        String xmlContent = readLocalFile(cronScheduleConfigFilePath);
+        String expression = getElementTextFromXmlByXpath(xmlContent, "//trigger//parameter[@name='expression']");
+        return expression.substring("{expression:-".length(), expression.length() - 1);
+    }
+
+    public String getCronTriggerExpressionThatStartsInMinutes(int minutes) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String currentDbTime = databaseDataHandler.getAndStoreCurrentTimeFromDb();
+        String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
+                "minute", minutes);
+        String newMinute = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "mm");
+        String newHour = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "HH");
+        newMinute = newMinute.startsWith("0") ? newMinute.substring(1) : newMinute;
+        newHour = newHour.startsWith("0") ? newHour.substring(1) : newHour;
+        return "0 " + newMinute + " " + newHour + " * * ? *";
+    }
+
     public Map<String, Map<String, String>> getAndStoreBatchwatchFileData(String fileName) {
         String fileLocalPath = getSpecifiedTestFilesLocalPath("Batchwatch CUSTOMERS");
         Map<String, Map<String, String>> fileDataMap
@@ -627,7 +645,6 @@ public class TestDataHandler {
     }
 
     public String translateCountryCodeToCountryName(String countryCode) {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         LinkedHashMap<String, String> countryCodesAndNamesMap
                 = databaseDataHandler.getMapOfCountryCodesAndNamesFromDb();
         String result = countryCodesAndNamesMap.get(countryCode);
