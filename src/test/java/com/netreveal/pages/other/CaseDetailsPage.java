@@ -844,7 +844,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                         nextPageButton.click();
-                        waits.waitForProcessingToFinish(processingTable);
                     }
                     isNextPagePresent = utils.isElementPresent(nextPageButton);
                 }
