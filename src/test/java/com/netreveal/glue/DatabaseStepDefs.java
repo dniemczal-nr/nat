@@ -402,7 +402,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
-    @Then("^I run DB update: \"([^\"]*)\"$")
+    @When("^I run DB update: \"([^\"]*)\"$")
     public void iRunUpdateQuery(String updateQuery) throws Throwable {
         //Create Statement Object
         PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
@@ -413,6 +413,42 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         if (count == 0) {
             Assert.fail("No rows were updated by statement: \n" + updateQuery);
         }
+    }
+
+    @When("^I insert new entry into accounts and customer account link tables with values: accountName: \"([^\"]*)\", "
+            + "customerId: \"([^\"]*)\", orgUnitCode: \"([^\"]*)\"$")
+    public void iInsertNewEntryIntoAccountsAndCustomerAccountLinkTablesWithValues(String accountName, String customerId,
+                                                                        String orgUnitCode) throws Throwable {
+        iSelectValueFromWhere("TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(ACCOUNT_ID, '-\\d{1,3}-'), '-')))+1)",
+                "ACCOUNTS", "1=1");
+        iSelectValueFromWhere("ID", "ORGANIZATION_UNITS",
+                String.format("ORGUNIT_CODE = '%s'", orgUnitCode));
+
+        String orgUnitId = utils.getOrConvertValue("[ID]");
+        String id = utils.getOrConvertValue("[TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(ACCOUNT_ID, "
+                + "'-\\d{1,3}-'), '-')))+1)]");
+        String accountId = "ACCTEST-" + id + "-20090105";
+        String accountSourceRefId = "REFACCTEST" + id + "20090105";
+        String cardNo = "CARD-" + id + "20090105";
+
+        String updateAccountsTable = String.format("INSERT INTO ACCOUNTS (ACCOUNT_ID, ACCOUNT_SOURCE_UNIQUE_ID, "
+                + "ACCOUNT_SOURCE_REF_ID, ACCOUNT_NAME, PRIMARY_CUSTOMER_ID, ACCOUNT_STATUS_CODE, CURRENCY_CODE, "
+                + "BRANCH_ID, RELATIONSHIP_MGR_ID, PRODUCT_SOURCE_TYPE_CODE, ORG_UNIT_CODE, ORG_UNIT_ID, DATE_OPENED, "
+                + "ACCOUNT_BALANCE, CREDIT_DEBIT_CODE, OVERDRAFT_LIMIT, PRIMARY_CARD_ID, FULL_ADDRESS, CITY, "
+                + "COUNTRY_CODE, HOLDING_BANK_NAME, CURRENCY_CODE_BASE, ACCOUNT_BALANCE_BASE) VALUES "
+                + "('%s', '%s', '%s', '%s', '%s', 'ACTIVE', 'USD', '11', '4', '13', '%s', '%s', TO_DATE('17-JUL-05'), "
+                + "'26516.51', 'D', '19208.11', '%s' , 'City, TL', 'City', 'TL', 'Southwestern National Bank', 'EUR', "
+                + "'106066.04')", accountId, accountId, accountSourceRefId, accountName, customerId, orgUnitCode,
+                orgUnitId, cardNo);
+
+        String updateCustomerAccountLinkTable = String.format("INSERT INTO CUSTOMER_ACCOUNT_LINK (ACCOUNT_ID, "
+                + "CUSTOMER_ID, CUSTOMER_ROLE, FROM_DATE, TO_DATE) VALUES ('%s', '%s', 'MAIN', TO_DATE('01-JAN-09'), "
+                + "TO_DATE('31-DEC-99'))", accountId, customerId);
+
+        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateAccountsTable);
+        stm.executeUpdate();
+        stm = DatabaseConnection.connection.prepareStatement(updateCustomerAccountLinkTable);
+        stm.executeUpdate();
 
     }
 
