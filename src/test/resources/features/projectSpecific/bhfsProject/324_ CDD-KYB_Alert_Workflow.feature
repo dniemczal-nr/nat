@@ -88,8 +88,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     And I select value: "<reason>" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
-    Then I see status: "<starusAfter>"
-    And I click icon button with hint: "Alert Audit Log"
+    And I see status: "<starusAfter>"
+    When I click icon button with hint: "Alert Audit Log"
     Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
 
     Examples:
