@@ -17,7 +17,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 

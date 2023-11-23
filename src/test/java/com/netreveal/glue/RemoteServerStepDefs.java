@@ -22,7 +22,7 @@ public class RemoteServerStepDefs {
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Given("I set connection with {int} BATCH server")
@@ -171,7 +171,7 @@ public class RemoteServerStepDefs {
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endOfday);
+        scenarioDataContainer.putValue("endofday", endOfday);
     }
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "

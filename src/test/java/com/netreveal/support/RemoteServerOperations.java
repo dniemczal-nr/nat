@@ -22,7 +22,7 @@ public class RemoteServerOperations {
     private ChannelSftp sftpChannel = null;
     private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {

@@ -23,20 +23,20 @@ public class TestFilesStepDefs {
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I copy file {string} and name it using orgUnit {string} and stored endofday date and remember it")
     public void iCopyFileAndNameItUsingOrgunitAndStoredEndofdayDateAndRememberIt(String fileName, String orgUnitCode) {
         String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
-                utils.getVariable("endofday"));
+                scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         utils.putVariable("newTestFileName", newFileName);
     }
 
     @When("I copy file {string}, name it using stored endofday date and remember it")
     public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
-        String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
+        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday").trim());
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         utils.putVariable("newTestFileName", newFileName);
     }
@@ -45,7 +45,7 @@ public class TestFilesStepDefs {
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
         String rememberedName = utils.getVariable("newTestFileName");
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                rememberedName, "RunTimestamp", scenarioDataContainer.getValue("endofday")
                         + "111111");
     }
 

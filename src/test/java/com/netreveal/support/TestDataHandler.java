@@ -30,7 +30,7 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
-    private DatabaseDataHandler databaseDataHandler;
+    private DatabaseDataHandler databaseDataHandler;// = new DatabaseDataHandler();
     private Utils utils = Utils.getInstance();
 
     private static TestDataHandler instance;
@@ -92,6 +92,7 @@ public class TestDataHandler {
             LinkedHashMap<String, String> singleRowMappedData = new LinkedHashMap<>();
 
             for (int i = 0; i < specFileNodeList.getLength(); i++) {
+                logger.warn(rowData[i]);
                 singleRowMappedData.put(specFileNodeList.item(i).getAttributes().getNamedItem("fieldname")
                                 .getNodeValue(),
                         rowData[i]);
@@ -344,7 +345,6 @@ public class TestDataHandler {
     }
 
     public String getCronTriggerExpressionThatStartsInMinutes(int minutes) {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String currentDbTime = databaseDataHandler.getAndStoreCurrentTimeFromDb();
         String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
                 "minute", minutes);
