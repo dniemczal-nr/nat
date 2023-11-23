@@ -92,7 +92,6 @@ public class TestDataHandler {
             LinkedHashMap<String, String> singleRowMappedData = new LinkedHashMap<>();
 
             for (int i = 0; i < specFileNodeList.getLength(); i++) {
-                logger.warn(rowData[i]);
                 singleRowMappedData.put(specFileNodeList.item(i).getAttributes().getNamedItem("fieldname")
                                 .getNodeValue(),
                         rowData[i]);
@@ -696,7 +695,10 @@ public class TestDataHandler {
         StringBuilder result = new StringBuilder();
         try {
             while (s.hasNextLine()) {
-                result.append(s.nextLine()).append("\n");
+                result.append(s.nextLine());
+                if (s.hasNextLine()) {
+                    result.append("\n");
+                }
             }
             inputStream.close();
             return result.toString();
