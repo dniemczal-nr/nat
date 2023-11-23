@@ -14,10 +14,8 @@ public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = Utils.getInstance();
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-
     private static DatabaseDataHandler instance;
 
     public static DatabaseDataHandler getInstance() {
@@ -25,6 +23,10 @@ public class DatabaseDataHandler {
             instance = new DatabaseDataHandler();
         }
         return instance;
+    }
+
+    private TestDataHandler getTestDataHandler() {
+        return TestDataHandler.getInstance();
     }
 
     public void storeAllUsersData() {
@@ -372,7 +374,7 @@ public class DatabaseDataHandler {
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
+        String query = getTestDataHandler().readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
         netRevealDatabase.loadSingleQueryResultSet(query);
     }
 

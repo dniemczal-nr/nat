@@ -30,7 +30,6 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
-    private DatabaseDataHandler databaseDataHandler;// = new DatabaseDataHandler();
     private Utils utils = Utils.getInstance();
 
     private static TestDataHandler instance;
@@ -40,6 +39,10 @@ public class TestDataHandler {
             instance = new TestDataHandler();
         }
         return instance;
+    }
+
+    private DatabaseDataHandler getDatabaseDataHandler() {
+        return DatabaseDataHandler.getInstance();
     }
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
@@ -344,7 +347,7 @@ public class TestDataHandler {
     }
 
     public String getCronTriggerExpressionThatStartsInMinutes(int minutes) {
-        String currentDbTime = databaseDataHandler.getAndStoreCurrentTimeFromDb();
+        String currentDbTime = getDatabaseDataHandler().getAndStoreCurrentTimeFromDb();
         String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
                 "minute", minutes);
         String newMinute = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "mm");
@@ -645,7 +648,7 @@ public class TestDataHandler {
 
     public String translateCountryCodeToCountryName(String countryCode) {
         LinkedHashMap<String, String> countryCodesAndNamesMap
-                = databaseDataHandler.getMapOfCountryCodesAndNamesFromDb();
+                = getDatabaseDataHandler().getMapOfCountryCodesAndNamesFromDb();
         String result = countryCodesAndNamesMap.get(countryCode);
         return result != null ? result : "Country for country code '" + countryCode + "' not found. The code does not "
                 + "exist in country table in DB or there is query syntax error. Check Console Output log.";
