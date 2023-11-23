@@ -145,7 +145,7 @@ public class RemoteServerOperations {
         if (!stillExists) {
             logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
                     + fullPath
-                    + "\n       waitForFileToDisappearInRemoteDirectory() -> file no longer existed when first checked.");
+                    + "\n     waitForFileToDisappearInRemoteDirectory() -> file no longer existed when first checked.");
         }
         int count = 0;
         while (stillExists && count <= maxWaitTimeInSeconds) {
@@ -173,7 +173,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
-                logger.info("File size:" + sftpChannel.lstat(fullPath).getSize()/1000 + " B");
+                logger.info("Found file size:" + sftpChannel.lstat(fullPath).getSize() + " B");
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                         + fullPath + "\n        waitForFileInRemoteDirectory() -> file EXISTS");
