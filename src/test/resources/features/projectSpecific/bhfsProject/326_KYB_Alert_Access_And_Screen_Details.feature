@@ -61,7 +61,7 @@ Feature: Project Specific - 326 - Check for KYB Alert Screen Details and Access
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter remembered value: "customerName" to text field with ValueName: "CUSTOMER_SOURCE_REF_ID"
-    And I am searching for all alerts on All Alerts Page
+    And I click element by id: "Search"
     And I select the first available Customer on Customers Page
     And I click first link in field id: "EIM_SubjectDetAlertsHeadAlertstab"
     And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
