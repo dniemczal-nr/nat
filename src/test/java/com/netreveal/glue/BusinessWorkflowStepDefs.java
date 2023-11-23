@@ -1304,11 +1304,11 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iSeePageWithTitle("Search EIM User");
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String.format("//a[contains(text(), "
-                + "'%s')]", username));
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults",
+                "Matching Users");
     }
 
-    @And("^I send notification to the user: \"([^\"]*)\" as Mass Action$")
+    @When("^I send notification to the user: \"([^\"]*)\" as Mass Action$")
     public void iSendNotificationToTheUserAsMassAction(String username) throws Throwable {
         String xpath;
         WebElement element;
@@ -1324,7 +1324,12 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
 
         genericStep.iWaitForProcessingEnd();
 
-        iFulfillSearchEIMUserPageWithUser(username);
+        genericStep.iSeePageWithTitle("Search EIM User");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1",
+                "cell_EIM_SelectEIMUserResults_userName_1", "Matching Users");
+
         genericStep.iSeePageWithTitle("EIM: Notifications");
         genericStep.iEnterValueToTextField("AT Comment", "NOTIFICATION");
         genericStep.iClickButtonWithLabel("Send");
