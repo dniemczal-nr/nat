@@ -11,10 +11,16 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
 
   @DNBPLATMIG-4297_Prerequirements
   Scenario Outline: [AC S12] Assigning alerts
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "Alerts"
-    And I click on tab with part of label: "Open WLM Alerts"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Linked To" if it is not opened
+    And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Assign To Me"
     And I logout from application
 

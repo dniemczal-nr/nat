@@ -60,7 +60,7 @@ Feature: [WLM_BATCH][P1] WLM - Check if assign to me/assign/reassign works corre
   @DNBPLATMIG-1832
   @DNBPLATMIG-1202
   @DNBPLATMIG-2448
-  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448]  Validation for WLM alerts - admin
+  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448] Validation for WLM alerts - admin
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -94,6 +94,7 @@ Feature: [WLM_BATCH][P1] WLM - Check if assign to me/assign/reassign works corre
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Assign"
     And I fulfill Search EIM User page with user: "<assignedToUser>"
+    And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.UNDER_INVESTIGATION.ACTIONS"
     When I click on tab with label: "Alert Management"

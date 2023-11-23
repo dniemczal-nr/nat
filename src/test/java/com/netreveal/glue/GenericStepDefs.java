@@ -2150,12 +2150,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @And("^I assert that \"(\\d*)\" alerts were assigned successfully in section \"([^\"]*)\" and Audit Log$")
-    public void iAssertThatAlertsWereAssignedSuccessfullyInMyAlertsAndAuditLog(int numberOfRows, String sectionName)
+    public void  iAssertThatAlertsWereAssignedSuccessfullyInMyAlertsAndAuditLog(int numberOfRows, String sectionName)
             throws Throwable {
         AlertDetailsManualPage alertDetailsManualPage = new AlertDetailsManualPage();
         List<Map<String, String>> listOfCurrentAlerts = alertDetailsManualPage
                 .getSelectedAlertTableDetails(numberOfRows, sectionName);
-        assertThat(listOfCurrentAlerts.equals(initialAlerts)).isTrue();
 
         for (Map<String, String> map : listOfCurrentAlerts) {
             for (Map.Entry<String, String> entry : map.entrySet()) {

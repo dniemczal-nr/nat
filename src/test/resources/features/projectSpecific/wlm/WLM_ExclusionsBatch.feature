@@ -251,19 +251,12 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
     And I logout from application
 
   @DNBPLATMIG-2010
-  @DNBPLATMIG-1202
-  Scenario: [DNBPLATMIG-2010][DNBPLATMIG-1202] Change PEP risk for Contact person Related customer Screen test (PEP Exclusion list)
+    @DNBPLATMIG-1202
+  Scenario Outline: [DNBPLATMIG-2010][DNBPLATMIG-1202] Change PEP risk for Contact person Related customer Screen test (PEP Exclusion list)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list: "STATUS_ID"
-    And I select value: "PEP" from tokenized list with name: "DNB_WLM_AlertsSearch_CheckReason"
-    And I click button with label: "Search"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY" where "<whereCondition>"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
 #    Then I click on tab with label: "WLM Batch Alerts"
 #    When I enter value: "New" to filter field: "Status"
 #    When I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
@@ -294,3 +287,7 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I logout from application
+
+    Examples:
+      | whereCondition                                                                                                                             |
+      | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND ROWNUM = 1 |

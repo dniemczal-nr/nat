@@ -32,7 +32,7 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
   @DNBPLATMIG-4779_1
   Scenario Outline: [AC S12] PEP Risk Relationship Evaluation by write permission user
     When I log into application by login: "<user>" and password: "<password>"
-    And I go to Alert with id: "WCB*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "<username>"
+    And I go to Alert with id: "WCB*" relating customerId: "<custID>" with view: "Generic" and assigned to: "<username>"
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<exclusionList>", Category: "<category>" and Comment
     And I run PEP Risk Relationship Evaluation with data: rows: "1" - "1", PEP Risk: "<PEPRisk>" and Comment
     And I logout from application
@@ -44,7 +44,7 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
   @DNBPLATMIG-4779_2
   Scenario Outline: [AC S12] PEP Risk Relationship Evaluation by read-only permission user
     When I log into application by login: "<user>" and password: "<password>"
-    And I go to Alert with id: "WCB*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "<username>"
+    And I go to Alert with id: "WCB*" relating customerId: "<custID>" with view: "Generic" and assigned to: "<username>"
     And I click on tab with part of label: "PEP Risk Relationship Evaluation"
     Then I check if following fields are editable
       | FIELD NAME     | IS EDITABLE | ROW NUMBER | SECTION NAME                     |

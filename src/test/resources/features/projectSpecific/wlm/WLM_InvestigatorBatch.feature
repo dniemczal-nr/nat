@@ -9,16 +9,16 @@ Feature: [BASE][P1] WLM - Investigator Batch
 
   @DNBPLATMIG-1994
     @DNBPLATMIG-2730
-  @DNBPLATMIG-2462
+    @DNBPLATMIG-2462
   Scenario Outline: [DNBPLATMIG-2462][DNBPLATMIG-1994][DNBPLATMIG-2730] Test for user <user> Read and Write Access + WLM Case Read Only role - Main Menu
     When I log into application by login: "<user>" and password: "Password1"
+    # Requirements changed by DNBPLATMIG-5505
     Then I see menu option: "<menuOption>"
+    And I logout from application
 
     Examples:
       | user             | menuOption                                    |
       | wlm_batch_invest | Home Page                                     |
-      | wlm_batch_invest | Change Password                               |
-      | wlm_batch_invest | Change Password                               |
       | wlm_batch_invest | Logout                                        |
       | wlm_batch_invest | My Work->Home                                 |
       | wlm_batch_invest | My Work->My Alerts->My Active Alerts          |
@@ -64,6 +64,16 @@ Feature: [BASE][P1] WLM - Investigator Batch
       | wlm_batch        | Back Office->Risk Non Evaluated Relationships |
       | wlm_batch        | Help->About                                   |
 
+  @DNBPLATMIG-5505
+  Scenario Outline: [DNBPLATMIG-2462][DNBPLATMIG-1994][DNBPLATMIG-2730] Test for user <user> Read and Write Access + WLM Case Read Only role - Main Menu
+    When I log into application by login: "<user>" and password: "<password>"
+    Then I do not see menu option: "<menuOption>"
+    And I logout from application
+
+    Examples:
+      | user             | password  | menuOption      |
+      | wlm_batch_invest | Password1 | Change Password |
+      | admin            | password  | Change Password |
 #  @DNBPLATMIG-2462 - TO DO !!!
 #  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page
 #    When I log into application by login: "wlm_batch_invest" and password: "Password1"
