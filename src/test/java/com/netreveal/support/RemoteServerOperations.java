@@ -173,7 +173,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
-                logger.info(sftpChannel.lstat(fullPath).getSize());
+                logger.info("File size:" + sftpChannel.lstat(fullPath).getSize()/1000 + " B");
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                         + fullPath + "\nwaitForFileInRemoteDirectory() -> file EXISTS");
