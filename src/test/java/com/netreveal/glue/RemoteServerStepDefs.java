@@ -59,8 +59,8 @@ public class RemoteServerStepDefs {
 
     @Then("I assert that REMOTE server is running, waiting up to {int} seconds for its response")
     public void iAssertThatRemoteServerIsRunningWaiting(String fileName,
-                                                                                 String remoteDirectoryName,
-                                                                                 int seconds) {
+                                                        String remoteDirectoryName,
+                                                        int seconds) {
         fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
                 : fileName;
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);

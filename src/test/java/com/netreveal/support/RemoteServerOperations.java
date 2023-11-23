@@ -145,14 +145,14 @@ public class RemoteServerOperations {
         if (!stillExists) {
             logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
                     + fullPath
-                    + "\n -> waitForFileToDisappearInRemoteDirectory(): file no longer existed when first checked.");
+                    + "\n       waitForFileToDisappearInRemoteDirectory() -> file no longer existed when first checked.");
         }
         int count = 0;
         while (stillExists && count <= maxWaitTimeInSeconds) {
             stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
             if (count == maxWaitTimeInSeconds) {
                 logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
-                        + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file STILL EXISTS");
+                        + fullPath + "\n        waitForFileToDisappearInRemoteDirectory() -> file STILL EXISTS");
             } else {
                 logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
                         + fullPath + " - attempt No: " + count);
@@ -163,7 +163,7 @@ public class RemoteServerOperations {
         }
         if (!stillExists) {
             logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
-                    + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file DISAPPEARED");
+                    + fullPath + "\n        waitForFileToDisappearInRemoteDirectory() -> file DISAPPEARED");
         }
         return !stillExists;
     }
@@ -176,12 +176,12 @@ public class RemoteServerOperations {
                 logger.info("File size:" + sftpChannel.lstat(fullPath).getSize()/1000 + " B");
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
-                        + fullPath + "\nwaitForFileInRemoteDirectory() -> file EXISTS");
+                        + fullPath + "\n        waitForFileInRemoteDirectory() -> file EXISTS");
                 return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
                     logger.warn("Remote Server Connection: {}", "Checking if the file exists: "
-                            + fullPath + " waitForFileInRemoteDirectory(): " + e.getMessage());
+                            + fullPath + "      waitForFileInRemoteDirectory() -> " + e.getMessage());
                 } else {
                     logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                             + fullPath + " - attempt No: " + count);
