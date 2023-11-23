@@ -202,6 +202,8 @@ public class RemoteServerStepDefs {
     public void iAssertThatFileDisappearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
                                                                                     String remoteDirectoryName,
                                                                                     int seconds) {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
                 fileName, seconds);
