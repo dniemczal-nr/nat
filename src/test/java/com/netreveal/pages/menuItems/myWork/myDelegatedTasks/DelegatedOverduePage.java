@@ -83,4 +83,10 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
         String path = "//span[contains(@class,'DelegatedTo')]//span[contains(text(),'" + delegation + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
+    public boolean isWorkflowSuccessMsgPresent() {
+        String path = "//p[contains(text(), 'Workflow action completed')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
 }

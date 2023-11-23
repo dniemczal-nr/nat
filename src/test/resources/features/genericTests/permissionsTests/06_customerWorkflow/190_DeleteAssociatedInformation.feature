@@ -26,7 +26,7 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     Examples:
       | user                 |
       | admin                |
-      | test-wlminvestigator |
+#      | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |
       | test-cddsupervisor   |

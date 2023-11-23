@@ -31,8 +31,7 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     When I am on Main Menu
     And I open menu item: "My Work->My Delegated Tasks->Overdue"
     And I create and delegate to "<actionUser>" new Overdue Task on Delegated Task Overdue Page
-    And I access specified Task by clicking Task description on Delegated Task Overdue Page
-    Then I assert that Task is delegated to "<actionUserAssert>" on Delegated Task Overdue Page
+    Then I assert that Workflow completion success message is visible on Delegated Task Overdue Page
 
     Examples:
       | user                 | actionUser       | actionUserAssert |

@@ -13,7 +13,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "(//table[contains(@id,'EIM_ListTask_listTable')]/tbody//label)[1]")
@@ -174,6 +174,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         userNameTextArea.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isCorrectDelegationPresent(String user) {

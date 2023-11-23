@@ -222,6 +222,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void fillRequiredFields() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(addArrestDetailsHeader);
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(utils.getSampleDate());

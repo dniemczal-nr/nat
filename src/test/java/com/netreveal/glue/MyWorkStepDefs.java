@@ -583,6 +583,12 @@ public class MyWorkStepDefs {
         delegatedOverduePage.accessSpecifiedTask();
     }
 
+    @Then("^I assert that Workflow completion success message is visible on Delegated Task Overdue Page$")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnDelegatedTaskOverduePage() {
+        delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
+        assertThat(delegatedOverduePage.isWorkflowSuccessMsgPresent()).isTrue();
+    }
+
     @Then("^I assert that Task is delegated to \"(.*)\" on Delegated Task Overdue Page$")
     public void iAssertThatTaskIsDelegatedToOnDelegatedTaskOverduePage(String delegation) {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
