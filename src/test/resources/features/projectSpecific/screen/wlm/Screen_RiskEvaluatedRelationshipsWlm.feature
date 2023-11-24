@@ -33,6 +33,3 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] Screen WLM - Risk Eva
     Then I see section with name: "Related Party Information"
     And I see section with name: "Active Relationships Evaluation"
     And I logout from application
-
-
-

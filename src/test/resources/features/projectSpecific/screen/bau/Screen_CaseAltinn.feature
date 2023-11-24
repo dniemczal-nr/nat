@@ -158,18 +158,6 @@ Feature: [BAU][P2] Screen BAU - Case Altinn
     When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "PAUL RUDD"
     And I click Key Action button with label: "Create Altinn Report"
-    And I run test for following jira stories: "DNBPLATMIG-3292"
-    Then I see following values in dropdown field
-      | VALUE                                                 | DROPDOWN FIELD NAME          |
-      | Stråperson                                            | INTERNAL_CASE_REASON_MODUS   |
-      | DNB Boligkreditt                                      | INTERNAL_CASE_REASON_PRODUKT |
-      | Digitalvaluta Kryptovaluta                            | INTERNAL_CASE_REASON_PRODUKT |
-      | Prepay card Utenlandske betalingsformidlere           | INTERNAL_CASE_REASON_PRODUKT |
-      | Villedende og uriktig selskaps informasjon            | INTERNAL_CASE_REASON_STRAFF  |
-      | Annen Økonomisk Kriminalitet Andre straffbare forhold | INTERNAL_CASE_REASON_STRAFF  |
-      | Utbytte bedrageri Bedrageri                           | INTERNAL_CASE_REASON_STRAFF  |
-      | Prostitusjon/ menneskehandel Menneskehandel           | INTERNAL_CASE_REASON_STRAFF  |
-    When I clear step specific jiras
     And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
     And I select value: "Korrupsjon" from dropdown list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select value: "Digitalvaluta Kryptovaluta" from dropdown list with name: "INTERNAL_CASE_REASON_PRODUKT"

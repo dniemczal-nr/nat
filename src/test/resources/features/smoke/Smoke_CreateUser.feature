@@ -1,8 +1,8 @@
 @all
-@common
+@smoke
 @P3
 @GroupsRolesPermissions2
-Feature: [BASE][P3][DNBPLATMIG-34] UserPermissions - ITAndGroupSecurityGroupUser
+Feature: Smoke - Create user
 
   Background:
     Given I open environment

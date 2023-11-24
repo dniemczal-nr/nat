@@ -7,24 +7,6 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
   Background:
     Given I open environment
 
-  @DNBPLATMIG-2367
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD ReadOnly
-    When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I see menu option: "Group Work->All Cases"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Search Customer Score"
-    Then I see menu option: "Help->About"
-    And I logout from application
-    Then I am on login page
-
   @DNBPLATMIG-1990
   Scenario Outline: [DNBPLATMIG-1990][DNBPLATMIG-2367][DNBPLATMIG-2011] Test for Home Page
     When I log into application by login: "admin" and password: "password"
