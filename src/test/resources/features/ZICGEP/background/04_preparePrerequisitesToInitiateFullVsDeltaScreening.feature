@@ -22,5 +22,5 @@ Feature: Prepare the prerequisites to initiate the Full vs Delta screening proce
     Then I disconnect from REMOTE server
 
     Examples:
-      | acquisitionScheduleFile                  | cronScheduleConfigFile              |
-      | scheduleconfig_compliance_standalone.xml | scheduleconfig_wlm(crontrigger).xml |
+      | acquisitionScheduleFile                  | cronScheduleConfigFile                  |
+      | scheduleconfig_compliance_standalone.xml | scheduleconfig_wlm(zic_crontrigger).xml |
