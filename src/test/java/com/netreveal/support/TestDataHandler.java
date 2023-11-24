@@ -354,7 +354,9 @@ public class TestDataHandler {
         String newHour = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "HH");
         newMinute = newMinute.startsWith("0") ? newMinute.substring(1) : newMinute;
         newHour = newHour.startsWith("0") ? newHour.substring(1) : newHour;
-        return "0 " + newMinute + " " + newHour + " * * ? *";
+        String cronExpressionToReturn = "0 " + newMinute + " " + newHour + " * * ? *";
+        logger.info("   >>> I set CRON schedule to: '" + cronExpressionToReturn + "' <<<");
+        return cronExpressionToReturn;
     }
 
     public Map<String, Map<String, String>> getAndStoreBatchwatchFileData(String fileName) {

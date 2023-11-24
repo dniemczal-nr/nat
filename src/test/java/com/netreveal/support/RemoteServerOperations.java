@@ -173,7 +173,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
-                logger.info("Found file size:" + sftpChannel.lstat(fullPath).getSize() + " B");
+                logger.info("Found file size: " + sftpChannel.lstat(fullPath).getSize() + " B");
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                         + fullPath + "\n        waitForFileInRemoteDirectory() -> file EXISTS");
@@ -197,7 +197,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxAttempts; count++) {
             try {
                 if (session.isConnected()) {
-                    logger.info("no ehehehehe");
+                    session.disconnect();
                 }
                 setConnection(username, host, port, privKeyPath);
                 logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
