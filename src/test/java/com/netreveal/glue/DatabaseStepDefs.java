@@ -449,7 +449,6 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         stm.executeUpdate();
         stm = DatabaseConnection.connection.prepareStatement(updateCustomerAccountLinkTable);
         stm.executeUpdate();
-
     }
 
     /**

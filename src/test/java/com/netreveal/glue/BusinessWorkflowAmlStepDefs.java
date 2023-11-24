@@ -137,7 +137,7 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iClickKeyActionButtonWithLabel(String label)                                                             I
  * click Key Action button with label: "([^"]*)"$
  * <li>{
- * @link #iSelectViewWithScreenName(String screenName)                                                             I
+ * @link #iSelectViewWithName(String screenName)                                                             I
  * select View with name: "([^"]*)"$
  * <li>{
  * @link #checkIfFieldIsDisabled(String fieldName) Field with name: "([^"]*)" is disabled$
@@ -869,29 +869,22 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     }
 
     /**
-     * I Link ALert to New Customer as Main Subject
+     * I Link ALert to New Customer without setting Main Subject
      *
      * @param customerName e.g. customerId="C12345678"
      * @throws Throwable exception
      */
-    @And("^I link Alert to New Customer with customerName: \"([^\"]*)\"$")
-    public void iLinkToNewCustomerName(String customerName) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        //        iSelectSubjectsTabMenuOptionToCallPage("Customers");
-
-        //        temporary
-        genericStep.iClickElementById(
-                "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_dd_icon");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
-
+    @When("^I link Alert to New Customer with customerName: \"([^\"]*)\"$")
+    public void iLinkAlertToNewCustomerWithCustomerName(String customerName) throws Throwable {
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
+        genericStep.iWaitHereForSeconds("1");
     }
 
     /**
@@ -1052,7 +1045,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I go to Alert with id: \"([^\"]*)\"$")
     public void iGoToAlertWithId(String alertId) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName("Generic");
+        iSelectViewWithName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iClickButtonWithLabel("Search");
@@ -1063,7 +1056,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
     public void iGoToAlertWithIdWithView(String alertId, String view) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName(view);
+        iSelectViewWithName(view);
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iClickButtonWithLabel("Search");
@@ -1082,7 +1075,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     public void iAssignToMeAlertWithIdRelatingCustomerIdWithViewAndGoToIt(String alertId, String customerId,
                                                                           String view) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName(view);
+        iSelectViewWithName(view);
         String sectionName;
         String fieldName;
         if (view.equals("Generic")) {
@@ -1107,7 +1100,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     public void iGoToAlertWithIdRelatingCustomerIdWithView(String alertId, String customerId, String view)
             throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName(view);
+        iSelectViewWithName(view);
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
@@ -1129,7 +1122,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
                                                                         String view, String assignedTo)
             throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName(view);
+        iSelectViewWithName(view);
         String sectionName;
         String assignedToFieldName;
         String customerFieldName;
@@ -1160,7 +1153,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I go to any Alert with type: \"([^\"]*)\" and with main customer name: \"([^\"]*)\"$")
     public void iGoToAnyAlertWithTypeAndCustomerName(String type, String customerName) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName("Generic");
+        iSelectViewWithName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField("* ", "ALERT_IDENTIFIER");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
@@ -1182,7 +1175,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     public void iGoToAnyActiveAlertWithStatusInTypeAndCustomerName(String status, String type, String customerName)
             throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName("Generic");
+        iSelectViewWithName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         iSelectCurrentDateTo();
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
@@ -1206,6 +1199,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     public void iGoToAnyActiveAlertWithDomainAndActiveStatus(String assignedTo, String type, String status)
             throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         iSelectCurrentDateTo();
@@ -1281,7 +1275,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I go to any active alert with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToAnyActiveAlertWithDomainAndStatus(String type, String status) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
-        iSelectViewWithScreenName("Generic");
+        iSelectViewWithName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         iSelectCurrentDateTo();
         genericStep.iClickSectionWithLabel("Supplementary Attributes");
@@ -1704,8 +1698,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param screenName e.g. screenName="Generic"
      * @throws Throwable exception
      */
-    @And("^I select View with name: \"([^\"]*)\"$")
-    public void iSelectViewWithScreenName(String screenName) throws Throwable {
+    @When("^I select View with name: \"([^\"]*)\"$")
+    public void iSelectViewWithName(String screenName) throws Throwable {
         if (screenName.equals("-")) {
             System.out.println("No choice of view for particular user");
         } else {

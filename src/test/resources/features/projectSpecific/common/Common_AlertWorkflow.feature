@@ -22,26 +22,40 @@ Feature: [AML][P1] Common - Alerts workflows
 
 ########## Test Case 2 ##########
   @DNBPLATMIG-1702
-  Scenario: [DNBPLATMIG-1702] Controller can use Mass Close button - AML
+  Scenario Outline: [DNBPLATMIG-1702] Controller can see Assign and Assign to Me buttons - Creating Alert
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I create new Alert with alertDescription: "For Mass Close", type: "<type>", organizationUnit: "Norway Eiendom", score: "99"
+    And I logout from application
+
+    Examples:
+      | type         |
+      | AML - Manual |
+
+  @DNBPLATMIG-1702
+  Scenario Outline: [DNBPLATMIG-1702] Controller can use Mass Close button - AML
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<type>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I wait for end of the processing
-    And I see icon button with hint: "Mass Close"
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
+    Then I see icon button with hint: "Mass Close"
+    When I click on select check box in row: "1" in section name: "Matching Alerts"
     And I hove over icon element with id: "EIM_AlertsSearchResultsDNB_AllAlerts_MassCLoseAlert11_dd_icon"
     And I click element by id: "EIM_AlertsSearchResultsDNB_AML_MassCloseAlertDNB_AllAlerts_MassCLoseAlert0_spanicon"
     And I wait here for: "5" seconds
     And I click element by id: "DNB_AML_AllAlerts_MassClosePopUpDNB_AML_MassClose_SaveMassAction10_spanicon"
-    And I see success containing message: "CFG-20009 - Workflow action completed."
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout from application
+
+    Examples:
+      | type         |
+      | AML - Manual |
 
 ########## Test Case 3 and 4 ##########
   @DNBPLATMIG-1702
