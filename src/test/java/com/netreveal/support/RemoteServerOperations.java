@@ -104,9 +104,9 @@ public class RemoteServerOperations {
                 }
                 String outputResult = outputBuffer.toString();
                 logger.info("Remote Server Connection: {}", "COMMAND OUTPUT: \n"
-                        + "-------------COMMAND OUTPUT BEGIN-------------\n"
+                        + "-------------  COMMAND OUTPUT BEGIN  -------------\n"
                         + (outputResult.equals("") ? "  >>> NO OUTPUT FROM SERVER <<<" : outputResult)
-                        + "-------------COMMAND OUTPUT END-------------");
+                        + "-------------  COMMAND OUTPUT END  -------------");
                 return outputResult;
             } else {
                 return "OUTPUT NOT EXPECTED";
