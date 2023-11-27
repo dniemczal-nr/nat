@@ -39,7 +39,7 @@
 	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(fullvsfull).xml</import>
 	
 	<!-- ZIC-939: Full v. delta trigger commented out by default, remove comments and restart batch to start schedule -->
-	<!--  <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(zic_crontrigger).xml</import> -->
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(zic_crontrigger).xml</import>
 	
 	<!--<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(crontrigger).xml</import>-->
 	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlmThrChangeReScreen.xml</import>

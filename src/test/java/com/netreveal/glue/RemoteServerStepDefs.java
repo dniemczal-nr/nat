@@ -49,12 +49,15 @@ public class RemoteServerStepDefs {
         remoteServerOperations.disconnectSession();
     }
 
-    @When("I reboot BATCH 1 server and wait up to {int} attempts until it starts working again")
-    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain(int attempts) {
-        remoteServerOperations.sendCommandToRemoteServer("sudo reboot", false);
-        remoteServerOperations.tryToConnectWithRemoteServerInAttempts(Config.getBatchServerUserName(1),
-                Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                Config.getBatchServerPrivateKeyLocalPath(1), attempts);
+    @When("I restart BATCH 1 server and wait until it starts working again")
+    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain() {
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("zstobatch"),
+                true, null);
+        utils.waitFor("15");
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("zstabatch"),
+                true, "Standalone is not running - starting the server");
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("talbatch"),
+                true, "QuartzScheduler:547");
     }
 
     @Then("I assert that REMOTE server is running, waiting up to {int} seconds for its response")

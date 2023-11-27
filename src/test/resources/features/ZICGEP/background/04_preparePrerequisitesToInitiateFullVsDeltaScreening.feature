@@ -17,7 +17,7 @@ Feature: Prepare the prerequisites to initiate the Full vs Delta screening proce
     And I put file "<cronScheduleConfigFile>" from "WATCHLIST" local test files into "Cron schedule" remote server folder
     Then I assert that file "<acquisitionScheduleFile>" appeared in "Acquisition schedule" remote server directory waiting up to 5 seconds
     And I assert that file "<cronScheduleConfigFile>" appeared in "Cron schedule" remote server directory waiting up to 5 seconds
-    When I reboot BATCH 1 server and wait up to 600 attempts until it starts working again
+    When I restart BATCH 1 server and wait until it starts working again
 
     Then I disconnect from REMOTE server
 
