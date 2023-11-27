@@ -173,7 +173,7 @@ Feature: Smoke - All Alerts Page validation
     And I select menu option: "<menuItem>" to call screen
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I open section with text: "<sectionToOpen>" if it is not opened
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | WLM - Sanctions & PEP        | DOMAIN_ID           |
@@ -220,9 +220,9 @@ Feature: Smoke - All Alerts Page validation
     And I logout from application
 
     Examples:
-      | menuItem                             |
-      | Group Work->All Alerts               |
-      | My Work->My Alerts->My Active Alerts |
+      | menuItem                             | sectionToOpen            |
+      | Group Work->All Alerts               | Supplementary Attributes |
+      | My Work->My Alerts->My Active Alerts | Core Attributes          |
 
   @DNBPLATMIG-2883
   Scenario: WLM-Employee type/sub-type should be not visible for the user who does not have Employee group permission

@@ -25,26 +25,22 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
     And I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
     And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
     When I click button with label: "Save"
-    And I select value: "Ja" from dropdown list with name: "MT2_TERR_FIN"
-    And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
-    Then I see following values in dropdown field
-      | VALUE                                  | DROPDOWN FIELD NAME |
-      | Annet                                  | MT2_REASON_ID       |
-      | Blanding av person-/firmatransaksjoner | MT2_REASON_ID       |
-      | Destinasjon                            | MT2_REASON_ID       |
-      | Dokumentasjon                          | MT2_REASON_ID       |
-      | FN-lister (eller tilsvarende lister)   | MT2_REASON_ID       |
-      | Implisertes identitet                  | MT2_REASON_ID       |
-      | Implisertes oppførsel                  | MT2_REASON_ID       |
-      | Kontante transaksjoner                 | MT2_REASON_ID       |
-      | Meldt tidligere                        | MT2_REASON_ID       |
-      | Midlenes opprinnelse                   | MT2_REASON_ID       |
-      | Mottakers identitet                    | MT2_REASON_ID       |
-      | Overførsler av midler til/fra utlandet | MT2_REASON_ID       |
-      | Unormal aktivitet på konto             | MT2_REASON_ID       |
-      | Unormal bruk av bankkort/smartkort el. | MT2_REASON_ID       |
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME          |
+      | Annet                                             | MT2_REASON_ID                |
+      | Blanding av person-/firmatransaksjoner            | MT2_REASON_ID                |
+      | Destinasjon                                       | MT2_REASON_ID                |
+      | Dokumentasjon                                     | MT2_REASON_ID                |
+      | FN-lister (eller tilsvarende lister)              | MT2_REASON_ID                |
+      | Implisertes identitet                             | MT2_REASON_ID                |
+      | Implisertes oppførsel                             | MT2_REASON_ID                |
+      | Kontante transaksjoner                            | MT2_REASON_ID                |
+      | Meldt tidligere                                   | MT2_REASON_ID                |
+      | Midlenes opprinnelse                              | MT2_REASON_ID                |
+      | Mottakers identitet                               | MT2_REASON_ID                |
+      | Overførsler av midler til/fra utlandet            | MT2_REASON_ID                |
+      | Unormal aktivitet på konto                        | MT2_REASON_ID                |
+      | Unormal bruk av bankkort/smartkort el.            | MT2_REASON_ID                |
       | Økonomisk Utroskap                                | INTERNAL_CASE_REASON_STRAFF  |
       | Arbeidslivskriminalitet                           | INTERNAL_CASE_REASON_STRAFF  |
       | Brudd på Aksjeloven                               | INTERNAL_CASE_REASON_STRAFF  |
@@ -52,13 +48,13 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Konkurskriminalitet                               | INTERNAL_CASE_REASON_STRAFF  |
       | Korrupsjon                                        | INTERNAL_CASE_REASON_STRAFF  |
       | Narkotika                                         | INTERNAL_CASE_REASON_STRAFF  |
-      | Prostitusjon/ menneskehandel                      | INTERNAL_CASE_REASON_STRAFF  |
+      | Prostitusjon/ menneskehandel Menneskehandel       | INTERNAL_CASE_REASON_STRAFF  |
       | Regnskapsovertredelser                            | INTERNAL_CASE_REASON_STRAFF  |
       | Skattesvik                                        | INTERNAL_CASE_REASON_STRAFF  |
       | Terrorfinansiering                                | INTERNAL_CASE_REASON_STRAFF  |
       | Trygdebedrageri                                   | INTERNAL_CASE_REASON_STRAFF  |
       | Underslag                                         | INTERNAL_CASE_REASON_STRAFF  |
-      | Utbytte bedrageri                                 | INTERNAL_CASE_REASON_STRAFF  |
+      | Utbytte bedrageri Bedrageri                       | INTERNAL_CASE_REASON_STRAFF  |
       | Ytterlig informasjon tidligere rapportert forhold | INTERNAL_CASE_REASON_STRAFF  |
       | CEO/BEC Fraud                                     | INTERNAL_CASE_REASON_MODUS   |
       | Dokumentfalsk                                     | INTERNAL_CASE_REASON_MODUS   |
@@ -75,7 +71,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Internasjonale betalinger                         | INTERNAL_CASE_REASON_PRODUKT |
       | Markets-produkter                                 | INTERNAL_CASE_REASON_PRODUKT |
       | Mediemonitorering                                 | INTERNAL_CASE_REASON_PRODUKT |
-      | Prepay card                                       | INTERNAL_CASE_REASON_PRODUKT |
+      | Prepay card Utenlandske betalingsformidlere       | INTERNAL_CASE_REASON_PRODUKT |
       | Statsgarantier og kontantstøtte Covid 19          | INTERNAL_CASE_REASON_PRODUKT |
       | Trade Finance-produkter                           | INTERNAL_CASE_REASON_PRODUKT |
       | Kontaktet annet finansforetak                     | INTERNAL_CASE_REASON_TILTAK  |
@@ -83,7 +79,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Sendt anbefaling FO                               | INTERNAL_CASE_REASON_TILTAK  |
       | Sendt avvikling                                   | INTERNAL_CASE_REASON_TILTAK  |
       | Sendt orientering FO and Videre analyse           | INTERNAL_CASE_REASON_TILTAK  |
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:

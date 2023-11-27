@@ -42,7 +42,7 @@ Feature: Smoke - Menu Items validation
     And I see menu option: "Group Work->Alerting Subjects"
     And I see menu option: "Group Work->All Cases"
     And I see menu option: "Group Work->All Minor Groups"
-    And I see menu option: "Group Work->All Historical Alerts"
+    And I see menu option: "Group Work->AML Historical Alerts"
     And I see menu option: "Group Work->CDD/ODD Historical Alerts"
     And I see menu option: "Group Work->WLM Historical Alerts"
     And I see menu option: "Group Work->Transaction Worklist"
@@ -89,7 +89,6 @@ Feature: Smoke - Menu Items validation
       | cdd_readonly               |
       | wlm_batch_invest           |
       | wlm_batch                  |
-      | admin                      |
 
   @DNBPLATMIG-2402
     @DNBPLATMIG-2011
@@ -129,7 +128,6 @@ Feature: Smoke - Menu Items validation
       | user                    |
       | user_case_all_dom       |
       | testueseroddwriteaccess |
-      | admin                   |
 
   @DNBPLATMIG-1994
     @DNBPLATMIG-1995
@@ -172,11 +170,11 @@ Feature: Smoke - Menu Items validation
       | user_case_all_dom          | Home Page                                     | Logout                                        | Help->About                               |
       | cdd_dnb                    | Home Page                                     | Logout                                        | Help->About                               |
       | testueseroddwriteaccess    | Home Page                                     | Logout                                        | Help->About                               |
-      | test_user_case_cddreadonly | Home Page                                     | Logout                                        | Help->About                               |
-      | testuser_casereadonly      | Home Page                                     | Logout                                        | Help->About                               |
-      | test_user_ccc_cdd          | Home Page                                     | Logout                                        | Help->About                               |
-      | testuser_oddreadonly       | Home Page                                     | Logout                                        | Help->About                               |
-      | cdd_readonly               | Home Page                                     | Logout                                        | Help->About                               |
+      | test_user_case_cddreadonly |                                               | Logout                                        | Help->About                               |
+      | testuser_casereadonly      |                                               | Logout                                        | Help->About                               |
+      | test_user_ccc_cdd          |                                               | Logout                                        | Help->About                               |
+      | testuser_oddreadonly       |                                               | Logout                                        | Help->About                               |
+      | cdd_readonly               |                                               | Logout                                        | Help->About                               |
       | wlm_batch_invest           | Home Page                                     | Logout                                        | Help->About                               |
       | wlm_batch                  | Home Page                                     | Logout                                        | Help->About                               |
       | user_case_all_dom          | My Work->My Cases->My Active Cases            | My Work->My Cases->Create AML Case            | Group Work->All Cases                     |

@@ -81,19 +81,9 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      * @throws SQLException exception
      * @throws IOException exception
      */
-    @Given("^I Check database connection$")
-    public void iCheckDatabaseConnection() throws Throwable, SQLException, IOException {
-        //Create Statement Object
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery("SELECT_TAB"));
-        stm.setString(1, "Quality Assurance");
-        stm.setString(2, "AML");
-        // Execute the SQL Query. Store results in ResultSet
-        ResultSet rs = stm.executeQuery();
-
-        // While Loop to iterate through all data and print results
-        while (rs.next()) {
-            String myName = rs.getString(1);
-        }
+    @Given("^I check database connection$")
+    public void iCheckDatabaseConnection() throws Throwable, SQLException {
+        assertThat(DatabaseConnection.connection.isValid(10)).isTrue(); ;
     }
 
     /**

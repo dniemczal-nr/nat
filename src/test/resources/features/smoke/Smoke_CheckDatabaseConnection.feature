@@ -6,4 +6,4 @@ Feature: Smoke - Check for database connection
 
   @DNBPLATMIG-34
   Scenario: Check database connection
-    When I Check database connection
+    When I check database connection
