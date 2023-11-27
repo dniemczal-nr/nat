@@ -56,17 +56,17 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     And I clear step specific jiras
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-1039"
-    Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
+    Then I see value: "Institution" in field: "pairRight fieldspan_DNB_AML_Case_ReportingExternalInst"
     When I run test for following jira stories: "DNBPLATMIG-572,DNBPLATMIG-431,DNBPLATMIG-894"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     Then I see value: "Test" in text field: "CASE_NARRATIVE"
     And I see following values in field
-      | VALUE                                                                                      | FIELD NAME      |
-      | BRANCH 0018                                                                                | BR_NAME_RI      |
-      | Arbeidslivskriminalitet, Konkurskriminalitet                                               | IREASON_STRAFF  |
-      | E - pengeforetak                                                                           | IREASON_PRODUKT |
-      | CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering                                           | IREASON_MODUS   |
-      | Kontaktet annet finansforetak, Rapportert på annet forhold enn indika, Sendt anbefaling FO | IREASON_TILTAK  |
+      | VALUE                                                                                      | FIELD NAME                                         |
+      | BRANCH 0018                                                                                | pairRight fieldspan_DNB_Altinn_Name                |
+      | Arbeidslivskriminalitet, Konkurskriminalitet                                               | pairRight fieldspan_DNB_Altinn_Straffebestemmelser |
+      | E - pengeforetak                                                                           | pairRight fieldspan_DNB_Altinn_Produkt             |
+      | CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering                                           | pairRight fieldspan_DNB_Altinn_Modus               |
+      | Kontaktet annet finansforetak, Rapportert på annet forhold enn indika, Sendt anbefaling FO | pairRight fieldspan_DNB_Altinn_Tiltak              |
     And I logout from application
 
     Examples:
