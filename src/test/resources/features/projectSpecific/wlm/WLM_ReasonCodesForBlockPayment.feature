@@ -30,6 +30,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
 
   @DNBPLATMIG-4548_1
     @DNBPLATMIG-4786_3
+    @alamakota1
   Scenario Outline: [AC S12] Request Block
     When I send "1" number of messages with name: "DNBPLATMIG-4786_AddTransaction.xml"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
