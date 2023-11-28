@@ -32,8 +32,8 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Cases Migration - Cannot delete i
     And I logout from application
 
     Examples:
-      | caseName          | fileName | deleteElementXpath             |
-      | (H) Haavi, Emilie | test.txt | //img[contains(@id, 'DNBrow')] |
+      | caseName          | fileName | deleteElementXpath             | deleteElementID                                                                                                         |
+      | (H) Haavi, Emilie | test.txt | //img[contains(@id, 'DNBrow')] | imgH_CASES_section_Details_Documents_DNB__H_CASES_field_Documents_Delete_DNB__H_CASES_section_Details_Documents_DNBrow2 |
 
 
   @DNBPLATMIG-4551_2

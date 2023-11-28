@@ -2,10 +2,11 @@
 #mvn clean test -Dtags="@UserCreation" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #mvn -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" clean test -Dtags="@searchWLMAlerts_1" -Denv="http://iedc1nkmdevv0630:9081/netreveal" -DgridURL="http://iedc1nkmdevv0644:4444/wd/hub"
 @all
-@common
+@smoke
 @P1
-@UserCreation
-Feature: [BASE][P1][DNBPLATMIG-34] New user creation
+@Smoke_UserValidation
+
+Feature: [BASE][P1][DNBPLATMIG-34] User validation
 
   Background:
     Given I open environment

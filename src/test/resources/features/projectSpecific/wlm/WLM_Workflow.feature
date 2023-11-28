@@ -12,7 +12,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-1202
   Scenario: Check status and key actions for WLM Batch Workflow
     When I log into application by login: "admin" and password: "password"
-    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "FIRST_REASON = 'PEP' AND ALERT_TEXT LIKE '%Self PEP%' AND ALERT_TEXT NOT LIKE '%SANCTION%' AND ROWNUM = 1"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY" where "A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND ROWNUM = 1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     Then I see alert status: "New"
     When I run test for following jira stories: "DNBPLATMIG-2614"
@@ -50,26 +50,22 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I logout from application
 
   @DNBPLATMIG-1202
-  @DNBPLATMIG-2469
-  @DNBPLATMIG-1832
-  @DNBPLATMIG-2190
-  @DNBPLATMIG-2998
-  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - getting proper alert
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2190
+    @DNBPLATMIG-2998
+  Scenario Outline: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - getting proper alert
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I add the "Check Reason" column to the result section on all alerts
-    And I enter value: "PEP" to filter field: "Check Reason"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY" where "<whereCondition>"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I am getting Alert ID from main content on Alert Details Page
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
     And I logout from application
+
+    Examples:
+      | whereCondition                                                                                                                             |
+      | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND ROWNUM = 1 |
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-2469
@@ -395,7 +391,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Assign To Me key action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND ALERT_TEXT NOT LIKE '%SANCTION%' AND ALERT_TEXT NOT LIKE '%Self PEP%' AND SOURCE_SYSTEM = 'WLM BATCH' AND ROWNUM = 1"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY" where "A.CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.SOURCE_SYSTEM = 'WLM BATCH' AND W.STATUS_ID='1016' AND ROWNUM = 1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I am getting Alert ID from main content on Alert Details Page
     And I click WLM Key Action button with label: "Assign To Me"
@@ -407,9 +403,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     @DNBPLATMIG-2469
     @DNBPLATMIG-1832
     @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2998
   Scenario Outline: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Assign key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -430,9 +434,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Request For Information key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -450,9 +462,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Information Received key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -469,10 +489,18 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   @DNBPLATMIG-1916
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998][DNBPLATMIG-1916]- WLM PEP & Sanctions alerts - workflow changes - Disprove key Action (without PEP fulfilling)
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -486,9 +514,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Disprove key Action (with PEP fulfilling)
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -509,9 +545,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Reopen key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
@@ -530,8 +574,18 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2273
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998][DNBPLATMIG-2273] WLM PEP & Sanctions alerts - workflow changes - Match key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "ALERT_TEXT LIKE '%SANCTION%' AND SOURCE_SYSTEM = 'WLM BATCH' AND ROWNUM = 1"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I click button with label: "Search"
+    And I add the "Detection Check" column to the result section on all alerts
+    And I add the "Check Reason" column to the result section on all alerts
+    And I enter value: "SANCTIONS" to filter field: "Detection Check"
+    And I enter value: "SANCTIONS" to filter field: "Check Reason"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alert"
     And I am getting Alert ID from main content on Alert Details Page
     And I click WLM Key Action button with label: "Assign To Me"
     And I click on tab with part of label: "Sanction Matches"
@@ -548,9 +602,17 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Reopen key Action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page

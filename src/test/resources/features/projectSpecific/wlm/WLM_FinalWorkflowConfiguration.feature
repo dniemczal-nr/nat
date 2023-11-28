@@ -16,6 +16,7 @@ Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] WLM - Final workflow verifica
     And I set variable: "MESSAGE_ID" with value: "%0%"
     And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Reassign for Investigation", status in: "New", status out: "New", reason: "", assign to: "admin lastname"
+    And I wait for end of the processing
     And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Request Block", status in: "New", status out: "Block Requested", reason: "", assign to: ""
     And I logout from application
@@ -35,6 +36,7 @@ Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] WLM - Final workflow verifica
     And I enter value: "wlm investigator" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_DNB_WLM_AlertUserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     When I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I click on tab with label: "Alert Details"

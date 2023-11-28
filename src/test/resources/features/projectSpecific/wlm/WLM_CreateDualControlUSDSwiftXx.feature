@@ -27,9 +27,11 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
     When I select value: "Reassign for Dual Control" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
     Then I see page with title: "Search Approvers for Dual Control"
-    When I click on link with text: "<assignedToName>"
-    When I go to Alert with id: "[ALERT_IDENTIFIER]"
-    When I click on tab with label: "Alert Details"
+    When I enter value: "<assignedToName>" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_DNB_WLM_AlertDCApproverNameResults" in section name: "Matching Users"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I click on tab with label: "Alert Details"
     Then I see following values in field
       | VALUE                       | FIELD NAME                                      |
       | Reassigned for Dual Control | pairRight fieldspan_WLM_AlertDetails_Status     |

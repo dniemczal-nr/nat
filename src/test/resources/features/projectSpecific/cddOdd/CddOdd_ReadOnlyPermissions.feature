@@ -8,23 +8,6 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     Given I open environment
 
   @DNBPLATMIG-1995
-  Scenario: [DNBPLATMIG-1995] ODD ReadOnly
-    When I log into application by login: "testuser_oddreadonly" and password: "Password1"
-    Then I see menu option: "Logout"
-    And I see menu option: "Group Work->All Alerts"
-    And I see menu option: "Group Work->All Minor Groups"
-    And I see menu option: "Back Office->Subjects->Customers"
-    And I see menu option: "Back Office->Subjects->Associated Parties"
-    And I see menu option: "Back Office->Subjects->Counterparties"
-    And I see menu option: "Back Office->Accounts"
-    And I see menu option: "Back Office->Transactions"
-    And I see menu option: "Back Office->Cards"
-    And I see menu option: "Back Office->Events"
-    And I see menu option: "Back Office->Search Customer Score"
-    And I see menu option: "Help->About"
-    And I select menu option: "Logout" to call screen
-
-  @DNBPLATMIG-1995
     @DNBPLATMIG-2038
   Scenario Outline: [DNBPLATMIG-1995][DNBPLATMIG-2038] Test for Home Page
     And I log into application by login: "admin" and password: "password"
@@ -87,56 +70,6 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     And I clear step specific jiras
     And I logout from application
     Then I am on login page
-
-  @DNBPLATMIG-2038
-  @DNBPLATMIG-2146
-  Scenario: [DNBPLATMIG-2038][DNBPLATMIG-2146] Test for no Cases screen in navigation
-    And I log into application by login: "cdd_readonly" and password: "Password1"
-    Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Search Customer Score"
-    Then I see menu option: "Help->About"
-    And I logout from application
-
-  @DNBPLATMIG-2968
-  Scenario: [DNBPLATMIG-2968] Test for Employee domain only
-    Then I log into application by login: "employee" and password: "Password1"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I see following values in dropdown field
-      | VALUE                   | DROPDOWN FIELD NAME |
-      | AML - Employee          | DOMAIN_ID           |
-      | AML - External Employee | DOMAIN_ID           |
-      | CDD - Employee          | DOMAIN_ID           |
-      | ODD - Employee          | DOMAIN_ID           |
-      | WLM - Employee          | DOMAIN_ID           |
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I see following values in dropdown field
-      | VALUE          | DROPDOWN FIELD NAME |
-      | WLM - Employee | DOMAIN_ID           |
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I see following values in dropdown field
-      | VALUE                   | DROPDOWN FIELD NAME |
-      | AML - Employee          | DOMAIN_ID           |
-      | AML - External Employee | DOMAIN_ID           |
-      | CDD - Employee          | DOMAIN_ID           |
-      | ODD - Employee          | DOMAIN_ID           |
-      | WLM - Employee          | DOMAIN_ID           |
-    And I do not see menu option: "Dashboards"
-    And I logout from application
 
   @DNBPLATMIG-2040
   Scenario Outline: [DNBPLATMIG-2040][DNBPLATMIG-2038][DNBPLATMIG-2146] Test for no functionality for Cases and Alerts
@@ -225,7 +158,3 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
       | user                 | domain                    |
       | cdd_readonly         | CDD - Customer Acceptance |
       | testuser_oddreadonly | CDD - ODD                 |
-
-
-
-

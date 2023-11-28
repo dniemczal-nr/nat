@@ -24,8 +24,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
   Create Altinn Report) - Linking <type> Alert to <customer>
-    When I go to any active alert with type: "<type>" and status: "New"
-    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
+    When I go to any active alert assigned to: "* " with type: "<type>" and status: "New"
+    And I link Alert to New Customer with customerName: "<customer>"
     And I logout from application
 
     Examples:

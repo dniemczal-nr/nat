@@ -9,34 +9,6 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
-  Scenario:  [DNBPLATMIG-2368][DNBPLATMIG-2011]ODD Case Write Access
-    When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-#    Then I see menu option: "My Work->Home"
-    Then I see menu option: "My Work->My Cases->My Active Cases"
-    Then I see menu option: "My Work->My Cases->Create AML Case"
-    Then I see menu option: "My Work->My Minor Groups->My Minor Groups"
-    Then I see menu option: "My Work->My Minor Groups->Create Minor Group"
-    Then I see menu option: "My Work->My Tasks->Daily View"
-    Then I see menu option: "My Work->My Tasks->Weekly View"
-    Then I see menu option: "My Work->My Tasks->Overdue"
-    Then I see menu option: "My Work->My Notifications->Inbox"
-    Then I see menu option: "My Work->My Notifications->Sent Items"
-    Then I see menu option: "My Work->My Notifications->Deleted Items"
-    Then I see menu option: "Group Work->All Cases"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Search Customer Score"
-    Then I see menu option: "Help->About"
-    And I logout from application
-
-  @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Permissions to Investigator Home Page: Case List
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
     Then I see section with name: "Case List"

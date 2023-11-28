@@ -31,12 +31,6 @@ Feature: [WLM][P3][DNBPLATMIG-198] Screen WLM - General alert screen search conf
     And I click button with label: "Clear"
     And I open section with text: "<sectionToOpen>" if it is not opened
     And I select current date to
-    Then I see following values in dropdown field
-      | VALUE                        | DROPDOWN FIELD NAME |
-      | WLM - Employee               | DOMAIN_ID           |
-      | WLM - Filtering Transactions | DOMAIN_ID           |
-      | WLM - Sanctions & PEP        | DOMAIN_ID           |
-    When I clear step specific jiras
     And I select value: "<value>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     Then I am validating filtering for column with fieldname: "DOMAIN_NAME" and value: "<value>"

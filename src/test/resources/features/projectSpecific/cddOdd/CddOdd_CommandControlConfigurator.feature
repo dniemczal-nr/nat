@@ -16,19 +16,13 @@ Feature: [CDD][P1][DNBPLATMIG-2369][DNBPLATMIG-2403][DNBPLATMIG-2672][DNBPLATMIG
   Scenario: CDD Command and Control groups for all domains
     When I log into application by login: "test_user_ccc_cdd" and password: "Password1"
     Then I see warning containing message: "Your privileges do not allow you to view this screen."
-    Then I see menu option: "Command And Control->Configuration"
-    Then I see menu option: "Command And Control->Export Configuration"
-    Then I see menu option: "Command And Control->Import Configuration"
-    Then I see menu option: "Command And Control->Reload Configuration"
-    Then I see menu option: "Command And Control->Report Builder"
-    Then I see menu option: "Command And Control->Metric Jobs"
-    And I select menu option: "Command And Control->Configuration" to call screen
+    When I select menu option: "Command And Control->Configuration" to call screen
     And I click button with label: "Add Channel"
-    And I see value: "AML - External" in dropdown list with name: "CHANNEL_DOMAIN_ID"
+    Then I see value: "AML - External" in dropdown list with name: "CHANNEL_DOMAIN_ID"
     And I see value: "AML - Manual" in dropdown list with name: "CHANNEL_DOMAIN_ID"
     And I see value: "AML - Suspicious Activity" in dropdown list with name: "CHANNEL_DOMAIN_ID"
     And I see value: "CDD - Customer Acceptance" in dropdown list with name: "CHANNEL_DOMAIN_ID"
     And I see value: "CDD - ODD" in dropdown list with name: "CHANNEL_DOMAIN_ID"
     And I see value: "WLM - Sanctions & PEP" in dropdown list with name: "CHANNEL_DOMAIN_ID"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application

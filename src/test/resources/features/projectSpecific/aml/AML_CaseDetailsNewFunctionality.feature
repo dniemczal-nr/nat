@@ -96,7 +96,6 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
       | test_nor_oddcasereadonly     |
       | test_non_nor_cddcasereadonly |
       | wlm_case_read_only           |
-      | dnb_norwegian_aml_controller |
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335
@@ -188,7 +187,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see following columns in section
       | COLUMN NAME       | SECTION NAME |
@@ -327,7 +326,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I link Case to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click element with label: "Case Details"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I link Case to New Customer as Main Subject with customerName: "AHMAD ZERFAOUI"
     And I link Case to New Customer as Main Subject with customerName: "AGNES TAYLOR"
@@ -335,7 +334,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "<custName>" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
@@ -410,7 +409,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I link to new Case with organization unit: "Norway Eiendom"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
     Examples:

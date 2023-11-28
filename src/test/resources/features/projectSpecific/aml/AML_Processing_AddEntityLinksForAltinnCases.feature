@@ -51,7 +51,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     @DNBPLATMIG-1218
     @DNBPLATMIG-3135
     @DNBPLATMIG-474
-  Scenario Outline: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Link Page
+  Scenario Outline: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Links
     When I unlock all entities
     And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
@@ -62,6 +62,25 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I select value: "<bValue>" from dropdown list with name: "PO_SELECTED_NUMBER_B"
     And I enter value: "<description>" to text field: "PO_DESCRIPTION"
     And I click button with label: "Save and <button>"
+    And I logout from application
+
+    Examples:
+      | aValue                          | bValue                          | description | button   |
+      | 13901050000 - TAYLOR, AGNES     | 16001050000 - SHORT, IRIS       | Test1       | Continue |
+      | 13901050000 - TAYLOR, AGNES     | 10801050000 - ABD AL HAFIZ, ABD | Test2       | Continue |
+      | 10801050000 - ABD AL HAFIZ, ABD | 16001050000 - SHORT, IRIS       | Test3       | Exit     |
+
+  @DNBPLATMIG-847
+    @DNBPLATMIG-1218
+    @DNBPLATMIG-3135
+    @DNBPLATMIG-474
+  Scenario Outline: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Validation of adding Entity Links
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I go to Add Altinn Entity Link
     Then I see value: "<valueInTableA>" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in the table
     And I see value: "<valueInTableB>" in field: "cell_DNB_ALT_EntityLinks_PO_NameB" in the table
     And I see value: "<description>" in field: "cell_DNB_ALT_EntityLinks_PO_DescriptionReadOnly" in the table
@@ -69,10 +88,10 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
 
 
     Examples:
-      | aValue                          | valueInTableA                   | bValue                          | valueInTableB                   | description | button   |
-      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS       | 16001050000 - IRIS, SHORT       | Test1       | Continue |
-      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | Test2       | Continue |
-      | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | 16001050000 - SHORT, IRIS       | 16001050000 - IRIS, SHORT       | Test3       | Exit     |
+      | valueInTableA                   | valueInTableB                   | description |
+      | 13901050000 - AGNES, TAYLOR     | 16001050000 - IRIS, SHORT       | Test1       |
+      | 13901050000 - AGNES, TAYLOR     | 10801050000 - ABD, ABD AL HAFIZ | Test2       |
+      | 10801050000 - ABD, ABD AL HAFIZ | 16001050000 - IRIS, SHORT       | Test3       |
 
   @DNBPLATMIG-847
   @DNBPLATMIG-1218
