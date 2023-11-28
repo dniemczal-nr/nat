@@ -30,7 +30,6 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
-    private DatabaseDataHandler databaseDataHandler;
     private Utils utils = Utils.getInstance();
 
     private static TestDataHandler instance;
@@ -40,6 +39,10 @@ public class TestDataHandler {
             instance = new TestDataHandler();
         }
         return instance;
+    }
+
+    private DatabaseDataHandler getDatabaseDataHandler() {
+        return DatabaseDataHandler.getInstance();
     }
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
@@ -337,6 +340,25 @@ public class TestDataHandler {
         return null;
     }
 
+    public String getCronTriggerSchedule(String cronScheduleConfigFilePath) {
+        String xmlContent = readLocalFile(cronScheduleConfigFilePath);
+        String expression = getElementTextFromXmlByXpath(xmlContent, "//trigger//parameter[@name='expression']");
+        return expression.substring("{expression:-".length(), expression.length() - 1);
+    }
+
+    public String getCronTriggerExpressionThatStartsInMinutes(int minutes) {
+        String currentDbTime = getDatabaseDataHandler().getAndStoreCurrentTimeFromDb();
+        String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
+                "minute", minutes);
+        String newMinute = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "mm");
+        String newHour = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "HH");
+        newMinute = newMinute.startsWith("0") ? newMinute.substring(1) : newMinute;
+        newHour = newHour.startsWith("0") ? newHour.substring(1) : newHour;
+        String cronExpressionToReturn = "0 " + newMinute + " " + newHour + " * * ? *";
+        logger.info("   >>> I set CRON schedule to: '" + cronExpressionToReturn + "' <<<");
+        return cronExpressionToReturn;
+    }
+
     public Map<String, Map<String, String>> getAndStoreBatchwatchFileData(String fileName) {
         String fileLocalPath = getSpecifiedTestFilesLocalPath("Batchwatch CUSTOMERS");
         Map<String, Map<String, String>> fileDataMap
@@ -627,9 +649,8 @@ public class TestDataHandler {
     }
 
     public String translateCountryCodeToCountryName(String countryCode) {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         LinkedHashMap<String, String> countryCodesAndNamesMap
-                = databaseDataHandler.getMapOfCountryCodesAndNamesFromDb();
+                = getDatabaseDataHandler().getMapOfCountryCodesAndNamesFromDb();
         String result = countryCodesAndNamesMap.get(countryCode);
         return result != null ? result : "Country for country code '" + countryCode + "' not found. The code does not "
                 + "exist in country table in DB or there is query syntax error. Check Console Output log.";
@@ -679,7 +700,10 @@ public class TestDataHandler {
         StringBuilder result = new StringBuilder();
         try {
             while (s.hasNextLine()) {
-                result.append(s.nextLine()).append("\n");
+                result.append(s.nextLine());
+                if (s.hasNextLine()) {
+                    result.append("\n");
+                }
             }
             inputStream.close();
             return result.toString();

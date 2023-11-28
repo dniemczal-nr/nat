@@ -12,7 +12,7 @@ public class SshStepDefs {
 
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
@@ -26,7 +26,7 @@ public class SshStepDefs {
      */
     @Given("^I send ssh command: \"([^\"]*)\"$")
     public void iSendSshCommand(String command) throws Throwable, IOException {
-        remoteServerOperations.sendCommandToRemoteServer(command, false);
+        remoteServerOperations.sendCommandToRemoteServer(command, false, null);
     }
 
     /**
@@ -38,7 +38,7 @@ public class SshStepDefs {
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
     public void iSendSshCommandAndStoreResponseAs(String command, String responseName) throws Throwable, IOException {
-        String response = remoteServerOperations.sendCommandToRemoteServer(command, false);
+        String response = remoteServerOperations.sendCommandToRemoteServer(command, false, null);
         utils.putVariable(responseName, response);
     }
 
@@ -53,7 +53,7 @@ public class SshStepDefs {
     public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = remoteServerOperations.sendCommandToRemoteServer(command, false);
+        String response = remoteServerOperations.sendCommandToRemoteServer(command, false, null);
         utils.putVariable(queueName, response);
     }
 
@@ -70,7 +70,7 @@ public class SshStepDefs {
             throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = remoteServerOperations.sendCommandToRemoteServer(command, false);
+        String response = remoteServerOperations.sendCommandToRemoteServer(command, false, null);
         Assert.assertEquals(response.trim(), messagesAmount.trim());
     }
 
@@ -86,6 +86,6 @@ public class SshStepDefs {
     public void iClearMqQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        remoteServerOperations.sendCommandToRemoteServer(command, false);
+        remoteServerOperations.sendCommandToRemoteServer(command, false, null);
     }
 }

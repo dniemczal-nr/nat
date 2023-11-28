@@ -17,12 +17,12 @@ public class RemoteServerStepDefs {
 
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Given("I set connection with {int} BATCH server")
@@ -49,18 +49,21 @@ public class RemoteServerStepDefs {
         remoteServerOperations.disconnectSession();
     }
 
-    @When("I reboot BATCH 1 server and wait up to {int} attempts until it starts working again")
-    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain(int attempts) {
-        remoteServerOperations.sendCommandToRemoteServer("sudo reboot", false);
-        remoteServerOperations.tryToConnectWithRemoteServerInAttempts(Config.getBatchServerUserName(1),
-                Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
-                Config.getBatchServerPrivateKeyLocalPath(1), attempts);
+    @When("I restart BATCH 1 server and wait until it starts working again")
+    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain() {
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("zstobatch"),
+                true, null);
+        utils.waitFor("15");
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("zstabatch"),
+                true, "Standalone is not running - starting the server");
+        remoteServerOperations.sendCommandToRemoteServer(remoteServerOperations.getCommandByAlias("talbatch"),
+                true, "QuartzScheduler:547");
     }
 
     @Then("I assert that REMOTE server is running, waiting up to {int} seconds for its response")
     public void iAssertThatRemoteServerIsRunningWaiting(String fileName,
-                                                                                 String remoteDirectoryName,
-                                                                                 int seconds) {
+                                                        String remoteDirectoryName,
+                                                        int seconds) {
         fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
                 : fileName;
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
@@ -171,7 +174,7 @@ public class RemoteServerStepDefs {
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endOfday);
+        scenarioDataContainer.putValue("endofday", endOfday.trim());
     }
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "
@@ -202,6 +205,8 @@ public class RemoteServerStepDefs {
     public void iAssertThatFileDisappearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
                                                                                     String remoteDirectoryName,
                                                                                     int seconds) {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
                 fileName, seconds);

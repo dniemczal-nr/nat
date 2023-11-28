@@ -67,6 +67,8 @@ public class Constants {
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
     public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
             + "acquisition/Compliance-ACQ/";
+    public static final String sCronScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
+            + "acquisition/WLM/";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";

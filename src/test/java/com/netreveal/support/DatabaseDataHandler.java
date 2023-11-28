@@ -1,23 +1,32 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
-
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+public class DatabaseDataHandler {
+    private static final Logger logger = LogManager.getLogger();
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private Utils utils = Utils.getInstance();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private static DatabaseDataHandler instance;
 
-    public static DatabaseDataHandler initDatabaseDataHandler() {
-        return new DatabaseDataHandler().get();
+    public static DatabaseDataHandler getInstance() {
+        if (instance == null) {
+            instance = new DatabaseDataHandler();
+        }
+        return instance;
+    }
+
+    private TestDataHandler getTestDataHandler() {
+        return TestDataHandler.getInstance();
     }
 
     public void storeAllUsersData() {
@@ -220,11 +229,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public String getAndStoreCurrentTimeFromDb() throws ParseException {
+    public String getAndStoreCurrentTimeFromDb() {
         String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
         netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);
         String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("localtimestamp").get(0);
-        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm");
+        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;
     }
@@ -365,7 +374,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
+        String query = getTestDataHandler().readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
         netRevealDatabase.loadSingleQueryResultSet(query);
     }
 

@@ -898,7 +898,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
     }
 
-    public boolean isCorrectStatusForCronePresent(String status) {
+    public boolean isCorrectStatusForCronPresent(String status) {
         String path = "//a[contains(text(),'" + status + "')]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 360000) {

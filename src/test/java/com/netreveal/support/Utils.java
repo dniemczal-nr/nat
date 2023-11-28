@@ -106,29 +106,43 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(c.getTime());
     }
 
-    public String getDateFormatted(String date, String pattern) throws ParseException {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        Date dateToWorkOn = simpleDateFormat.parse(date);
+    public String getDateFormatted(String date, String oldPattern, String newPattern) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(oldPattern);
+        SimpleDateFormat newSimpleDateFormat = new SimpleDateFormat(newPattern);
+        Date dateToWorkOn = null;
+        try {
+            dateToWorkOn = simpleDateFormat.parse(date);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(dateToWorkOn);
-        return simpleDateFormat.format(calendar.getTime());
+        return newSimpleDateFormat.format(calendar.getTime());
     }
 
-    public String getDateWithDaysChanged(String date, String pattern, int days) throws ParseException {
+    public String getStringDateChanged(String date, String pattern, String datePartToChange, int valueOfChange) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Date dateToWorkOn = null;
+        try {
+            dateToWorkOn = simpleDateFormat.parse(date);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(dateToWorkOn);
-        calendar.add(Calendar.DAY_OF_YEAR, days);
-        return simpleDateFormat.format(calendar.getTime());
-    }
+        switch (datePartToChange) {
+            case "hour":
+                calendar.add(Calendar.HOUR_OF_DAY, valueOfChange);
+                break;
+            case "minute":
+                calendar.add(Calendar.MINUTE, valueOfChange);
+                break;
+            case "day":
+                calendar.add(Calendar.DAY_OF_YEAR, valueOfChange);
+                break;
+            default:
 
-    public String getDateWithHoursChanged(String date, String pattern, int hours) throws ParseException {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        Date dateToWorkOn = simpleDateFormat.parse(date);
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(dateToWorkOn);
-        calendar.add(Calendar.HOUR_OF_DAY, hours);
+        }
         return simpleDateFormat.format(calendar.getTime());
     }
 

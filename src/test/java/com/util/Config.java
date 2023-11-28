@@ -95,6 +95,10 @@ public class Config {
         return sAcquisitionScheduleFolderOnRemoteServerPath;
     }
 
+    public static String getCronScheduleFolderOnRemoteServerPath() {
+        return sCronScheduleFolderOnRemoteServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }

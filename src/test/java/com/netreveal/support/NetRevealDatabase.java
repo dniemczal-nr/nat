@@ -1,18 +1,21 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 
 import java.sql.*;
 import java.util.ArrayList;
 
-
-public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
+public class NetRevealDatabase {
 
     private ResultSet resultSet;
 
-    public static NetRevealDatabase initNetRevealDatabase() {
-        return new NetRevealDatabase().get();
+    private static NetRevealDatabase instance;
+
+    public static NetRevealDatabase getInstance() {
+        if (instance == null) {
+            instance = new NetRevealDatabase();
+        }
+        return instance;
     }
 
     public void loadDbDriver() {

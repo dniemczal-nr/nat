@@ -6,9 +6,7 @@ import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +20,7 @@ public class RemoteServerOperations {
     private ChannelSftp sftpChannel = null;
     private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
@@ -57,29 +55,61 @@ public class RemoteServerOperations {
         }
     }
 
-    public String sendCommandToRemoteServer(String command, boolean isResponseExpected) {
+    public String getCommandByAlias(String alias) {
+        switch (alias) {
+            case "zstabatch":
+                return "${APPLICATION_HOME_BATCH}/startStandalone.sh";
+            case "zstobatch":
+                return "${APPLICATION_HOME_BATCH}/stopStandalone.sh";
+            case "talbatch":
+                return "tail -F ${APPLICATION_HOME_BATCH}/logs/application.log";
+            default:
+                return null;
+        }
+    }
+
+    public String sendCommandToRemoteServer(String command, boolean isOutputExpected,
+                                            String expectedOutputText) {
         try {
             execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);
             execChannel.setInputStream(null);
+            execChannel.setPty(true);
             execChannel.setErrStream(System.err);
+            InputStream commandOutput = execChannel.getInputStream();
             execChannel.connect();
             logger.info("Remote Server Connection: {}", "EXEC CHANNEL CONNECTED with command set to: '"
                     + command + "'");
 
-            if (isResponseExpected) {
-                InputStream commandOutput = execChannel.getInputStream();
+            if (isOutputExpected) {
                 StringBuilder outputBuffer = new StringBuilder();
-                byte[] buffer = new byte[1024];
-                int bytesRead;
-
-                while ((bytesRead = commandOutput.read(buffer)) > 0) {
-                    outputBuffer.append(new String(buffer, 0, bytesRead));
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(commandOutput))) {
+                    String line;
+                    boolean shouldContinue = true;
+                    int lineLimit = 3000;
+                    while ((line = reader.readLine()) != null && shouldContinue && lineLimit-- > 0) {
+                        outputBuffer.append(line).append(System.lineSeparator());
+                        if (expectedOutputText != null) {
+                            shouldContinue = !line.contains(expectedOutputText);
+                        }
+                        if (lineLimit == 0) {
+                            String message = "COMMAND OUTPUT does not contain expected text: '"
+                                    + expectedOutputText + "' in the first " + lineLimit + " lines.";
+                            logger.error("Remote Server Connection: {}", message);
+                            throw new RuntimeException(message);
+                        }
+                    }
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
-
-                return outputBuffer.toString();
+                String outputResult = outputBuffer.toString();
+                logger.info("Remote Server Connection: {}", "COMMAND OUTPUT: \n"
+                        + "-------------  COMMAND OUTPUT BEGIN  -------------\n"
+                        + (outputResult.equals("") ? "  >>> NO OUTPUT FROM SERVER <<<" : outputResult)
+                        + "-------------  COMMAND OUTPUT END  -------------");
+                return outputResult;
             } else {
-                return "NO RESPONSE";
+                return "OUTPUT NOT EXPECTED";
             }
         } catch (IOException | JSchException e) {
             e.printStackTrace();
@@ -145,14 +175,14 @@ public class RemoteServerOperations {
         if (!stillExists) {
             logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
                     + fullPath
-                    + "\n -> waitForFileToDisappearInRemoteDirectory(): file no longer existed when first checked.");
+                    + "\n     waitForFileToDisappearInRemoteDirectory() -> file no longer existed when first checked.");
         }
         int count = 0;
         while (stillExists && count <= maxWaitTimeInSeconds) {
             stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
             if (count == maxWaitTimeInSeconds) {
                 logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
-                        + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file STILL EXISTS");
+                        + fullPath + "\n        waitForFileToDisappearInRemoteDirectory() -> file STILL EXISTS");
             } else {
                 logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
                         + fullPath + " - attempt No: " + count);
@@ -163,7 +193,7 @@ public class RemoteServerOperations {
         }
         if (!stillExists) {
             logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
-                    + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file DISAPPEARED");
+                    + fullPath + "\n        waitForFileToDisappearInRemoteDirectory() -> file DISAPPEARED");
         }
         return !stillExists;
     }
@@ -173,15 +203,15 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
-                logger.info(sftpChannel.lstat(fullPath).getSize());
+                logger.info("Found file size: " + sftpChannel.lstat(fullPath).getSize() + " B");
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
-                        + fullPath + "\nwaitForFileInRemoteDirectory() -> file EXISTS");
+                        + fullPath + "\n        waitForFileInRemoteDirectory() -> file EXISTS");
                 return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
                     logger.warn("Remote Server Connection: {}", "Checking if the file exists: "
-                            + fullPath + " waitForFileInRemoteDirectory(): " + e.getMessage());
+                            + fullPath + "      waitForFileInRemoteDirectory() -> " + e.getMessage());
                 } else {
                     logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                             + fullPath + " - attempt No: " + count);
@@ -197,7 +227,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxAttempts; count++) {
             try {
                 if (session.isConnected()) {
-                    logger.info("no ehehehehe");
+                    session.disconnect();
                 }
                 setConnection(username, host, port, privKeyPath);
                 logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
@@ -271,6 +301,8 @@ public class RemoteServerOperations {
                 return Config.getModelIdFolderOnRemoteServerPath(databaseDataHandler.getCurrentlyUsedWlmModelId());
             case "Acquisition schedule":
                 return Config.getAcquisitionScheduleFolderOnRemoteServerPath();
+            case "Cron schedule":
+                return Config.getCronScheduleFolderOnRemoteServerPath();
             default:
                 return null;
         }
