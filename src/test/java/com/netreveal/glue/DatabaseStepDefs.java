@@ -81,9 +81,9 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      * @throws SQLException exception
      * @throws IOException exception
      */
-    @Given("^I check database connection$")
+    @Then("^I check database connection$")
     public void iCheckDatabaseConnection() throws Throwable, SQLException {
-        assertThat(DatabaseConnection.connection.isValid(10)).isTrue(); ;
+        assertThat(DatabaseConnection.connection.isValid(10)).isTrue();
     }
 
     /**
