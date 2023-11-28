@@ -142,6 +142,13 @@ public class TestFilesStepDefs {
                 currentCronSchedule, newCronSchedule);
     }
 
+    @When("I store remembered CRON schedule datetime in file {string} in {string} test files directory")
+    public void iStoreRememberedCronScheduleDatetimeInFile(String lastSetCronScheduleDatetimeFile, String destination) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String rememberedCroneDatetime = scenarioDataContainer.getValue("newCronDatetime");
+        testDataHandler.createNewFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
+    }
+
     @When("I get and store RT messages data from file {string}")
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();

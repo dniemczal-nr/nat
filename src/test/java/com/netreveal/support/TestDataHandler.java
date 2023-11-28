@@ -350,6 +350,7 @@ public class TestDataHandler {
         String currentDbTime = getDatabaseDataHandler().getAndStoreCurrentTimeFromDb();
         String timeThatWillBeInMinutes = utils.getStringDateChanged(currentDbTime, "yyyy-MM-dd HH:mm",
                 "minute", minutes);
+        scenarioDataContainer.putValue("newCronDatetime", timeThatWillBeInMinutes);
         String newMinute = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "mm");
         String newHour = utils.getDateFormatted(timeThatWillBeInMinutes, "yyyy-MM-dd HH:mm", "HH");
         newMinute = newMinute.startsWith("0") ? newMinute.substring(1) : newMinute;

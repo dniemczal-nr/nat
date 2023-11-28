@@ -11,7 +11,7 @@ Feature: Send RT messages and check if alerts are generated as expected
     And I send xml RT messages via REST API from file "<file>" and store Response Info
     And I get and store RT messages data from file "<file>"
     Then I assert that response to RT messages sent is as expected
-    When I get from DB and store list of alerts that have just been generated from RT messages
+    When I get from DB and store alerts that have just been generated from RT messages
     Then I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from file "<file>"
 
     Examples:
