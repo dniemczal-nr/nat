@@ -281,6 +281,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I select option: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectOptionFromDropdownListWithId(String value, String listId) throws Throwable {
+        String xpath = "//select[contains(@id," + listId + ")]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        waits.waitForElementVisibility(By.xpath(xpath + "/option[contains(text(), '" + value + "')]"));
+        driver.findElement(By.xpath(xpath + "/option[contains(text(), '" + value + "')]")).click();
+        iWaitForProcessingEnd();
+    }
+
     @When("I select value: {string} from WLM dropdown list with name: {string}")
     public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {

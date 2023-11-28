@@ -258,6 +258,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("customerName", firstMatchingCustomerName.getText());
     }
 
+    public void searchRememberedCustomerName() {
+        waits.waitForElementVisibility(firstMatchingCustomerName);
+        driver.findElement(By.id("EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerName_7"))
+                .sendKeys(scenarioDataContainer.getValue("customerName"));
+    }
+
     public void chooseFirstCustomerCheckbox() {
         waits.waitForElementToBeClickable(firstCheckboxButton);
         firstCheckboxButton.click();

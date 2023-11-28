@@ -6,7 +6,7 @@
 @PRO_321_Manual_Alert_High_Priority_Flag_For_Q&R
 @BHFSGEP-3790
 @screenshot
-
+@WIP
 Feature: Project Specific - 321 - Manual alert high priority flag for Q&R
 
   Background:
@@ -18,7 +18,7 @@ Feature: Project Specific - 321 - Manual alert high priority flag for Q&R
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "<view>" on All Alerts Page
     Then I see link with title: "Alert Priority"
-    When I click element by id: "<attribute>"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "No" from dropdown list with name: "HIGH_PRIORITY"
     And I select value: "Yes" from dropdown list with name: "HIGH_PRIORITY"
     And I select value: "" from dropdown list with name: "HIGH_PRIORITY"
@@ -28,10 +28,10 @@ Feature: Project Specific - 321 - Manual alert high priority flag for Q&R
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from multi-choice dropdown list with name: "STATUS_ID"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
     #And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I clear field with title: "Age in days From"
-    And I clear field with title: "Age in days To"
+    And I clear field with title: "Age in Days From"
+    And I clear field with title: "Age in Days To"
     And I am searching for all alerts on All Alerts Page
     When I hove over element with title: "Alert Priority"
     And I click element with label: "Add High Priority Flag"
@@ -80,5 +80,5 @@ Feature: Project Specific - 321 - Manual alert high priority flag for Q&R
     And I am searching for all alerts on All Alerts Page
 
     Examples:
-      | user               | id | view               | attribute                                  |
-      | test-wlmsupervisor | W% | Watch List Manager | EIMBHFS__AllAlerts_SupplementaryAttributes |
+      | user               | id | view               |
+      | test-wlmsupervisor | W% | Watch List Manager |

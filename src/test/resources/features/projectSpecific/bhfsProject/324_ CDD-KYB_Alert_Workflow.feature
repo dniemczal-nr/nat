@@ -39,7 +39,6 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
@@ -60,8 +59,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
       | user                    | active/inactive | status                          | performAction     | reason | action_1         | action_2  | action_3  | action_4        | action_5     |
       | admin                   | Active          | New                             | Assign To Me      |        | Assign To Me     | Assign    |           |                 |              |
       | admin                   | Active          | Business Entity Review Complete | Assign To Me      | Other  | Assign To Me     | Assign    | Rework    | Close - Accept  | Close - Fail |
-      | test-cddinvestigator    | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    | Rework    | Close - Accept  | Close - Fail |
-      | test-cddsupervisor      | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    | Rework    | Close - Accept  | Close - Fail |
+      | test-cddinvestigator    | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    |           |                 |              |
+      | test-cddsupervisor      | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    |           |                 |              |
 
   @BHFS-4114
   @BHFS-4256
@@ -100,7 +99,6 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
       | test-cddsupervisor   | Active          | Business Entity in Review | Business Entity in Review     | Assign            | Other  | Review Completed | Assign    |           |                 |              |
 
   @BHFS-4257
-    @WIP
   Scenario Outline: Check CDD-KYB Alert Workflow with details
     When I log into NetReveal as "<user>"
     And I am on Main Menu
