@@ -628,6 +628,12 @@ public class BackOfficeStepDefs {
         customersPage.getFirstCustomerName();
     }
 
+    @When("^I search remembered Customer Name on Customers Page$")
+    public void iSearchRememberedCustomerNameOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.searchRememberedCustomerName();
+    }
+
     @When("^I select first Customer checkbox on Customers Page$")
     public void iSelectFirstCustomerCheckboxOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
