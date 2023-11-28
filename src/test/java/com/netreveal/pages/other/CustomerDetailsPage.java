@@ -214,6 +214,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void selectArrestDetailsOption() {
+        waits.waitForProcessingToFinish(processingTable);
         Actions actions = new Actions(driver);
         actions.moveToElement(addItemButton)
                 .build()
@@ -222,7 +223,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void fillRequiredFields() {
-        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(addArrestDetailsHeader);
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(utils.getSampleDate());

@@ -64,6 +64,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[@id='load']")
     private WebElement loading;
 
+    @FindBy(xpath = "//a[contains(@id, 'EditTaskReturn')]")
+    private WebElement returnToPreviousScreenButton;
+
     public static DailyViewPage initMyTasksDailyViewPage() {
         return new DailyViewPage().get();
     }
@@ -175,6 +178,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
         waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementToBeClickableAndClick(returnToPreviousScreenButton);
     }
 
     public boolean isCorrectDelegationPresent(String user) {

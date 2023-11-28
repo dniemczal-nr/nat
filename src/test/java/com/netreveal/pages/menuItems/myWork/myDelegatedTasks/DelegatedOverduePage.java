@@ -85,7 +85,7 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     }
 
     public boolean isWorkflowSuccessMsgPresent() {
-        String path = "//p[contains(text(), 'Workflow action completed')]";
+        String path = "//div[contains(text(), 'Workflow action completed')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
