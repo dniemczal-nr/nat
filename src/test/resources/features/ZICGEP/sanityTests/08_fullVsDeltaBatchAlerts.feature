@@ -6,6 +6,8 @@
 
 Feature: Check if Batch alerts were generated as expected
 
+  #asercje ze customerzyz pliku dla orgunitu danego istnieją w bazie
+
   @NetRevealFullVsDeltaAlertFromBatch_DbCheck_ITA
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
