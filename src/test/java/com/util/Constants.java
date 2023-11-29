@@ -75,4 +75,10 @@ public class Constants {
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
+
+    public static final String sRealTimeMessagesFolderPath = "./TestFiles/Messages";
+    public static final String sRestApiLoginName = "restApiLoginName";
+    public static final String sRestApiPassword = "restApiPassword";
+    public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
+    public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 }

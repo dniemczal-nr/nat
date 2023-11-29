@@ -296,4 +296,23 @@ public class Config {
         return getProperty(sBatchServerPort, false);
     }
 
+    public static String getRealTimeMessagesFolderPath() {
+        return sRealTimeMessagesFolderPath;
+    }
+
+    public static String getRestApiLoginName() {
+        return getProperty(sRestApiLoginName, false);
+    }
+
+    public static String getRestApiPassword() {
+        return getProperty(sRestApiPassword, false);
+    }
+
+    public static String getRestApiUrlToGetToken() {
+        return getProperty(sRestApiUrlToGetToken, false);
+    }
+
+    public static String getRestApiUrlToProcessRtMessage() {
+        return getProperty(sRestApiUrlToProcessRtMessage, false);
+    }
 }

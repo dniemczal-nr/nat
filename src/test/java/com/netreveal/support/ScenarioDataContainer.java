@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
@@ -15,6 +16,8 @@ public class ScenarioDataContainer {
     private ScenarioDataContainer() {
     }
 
+    private HashMap<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+
     private final HashMap<String, String> container = new HashMap<>();
 
     public void putValue(String key, String value) {
@@ -23,5 +26,9 @@ public class ScenarioDataContainer {
 
     public String getValue(String key) {
         return container.get(key);
+    }
+
+    public void putMapOfMaps(String mapName, Map<String, Map<String, String>> mapOfMaps) {
+        mapsContainer.put(mapName, mapOfMaps);
     }
 }
