@@ -40,5 +40,5 @@ Feature: Put WATCHLIST to BATCH server and wait for it to be processed by IGS se
     Then I disconnect from REMOTE server
 
     Examples:
-      | saveLastWatchlistNameFile               | watchlistName1                            | watchlistName2                            | aliasesFile                                        |
-      | lastImportedDeltaWorldcheckListName.txt | premium-world-check-week_sfp-update-1.csv | premium-world-check-week_sfp-update-2.csv | world-check-native-character-names-week-update.csv |
+      | saveLastWatchlistNameFile               | watchlistName1                            | watchlistName2                            | aliasesFile                                        | sqlThatSetsFlags       |
+      | lastImportedDeltaWorldcheckListName.txt | premium-world-check-week_sfp-update-1.csv | premium-world-check-week_sfp-update-2.csv | world-check-native-character-names-week-update.csv | zic_orgunits_flags.txt |
