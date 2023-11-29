@@ -26,8 +26,7 @@ public class Addons {
 
     public void embedScreenshot(Scenario scenario) {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
-                || scenario.getSourceTagNames().contains("@screenshot"))
-        {
+                || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
@@ -42,7 +41,13 @@ public class Addons {
 
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
+        try {
+            loginPage = loginPage.get().open(getLogoutURL());
+        } catch (Exception e) {
+            if (e.getMessage().contains("was terminated due to TIMEOUT")) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @After

@@ -59,15 +59,8 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         try {
             get().afterTestMethod();
         } catch (Exception ex) {
-            try {
-                get().getWebDriver().close();
-                get().getWebDriver().quit();
-            } catch (Exception e) {
-                if (e.getMessage().contains("was terminated due to TIMEOUT")) {
-                    logger.warn(e.getMessage());
-                    e.printStackTrace();
-                }
-            }
+            get().getWebDriver().close();
+            get().getWebDriver().quit();
         }
         logResult(result);
     }
