@@ -8,7 +8,11 @@ Feature: Put WATCHLIST to BATCH server and wait for it to be processed by IGS se
   Scenario Outline: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    And I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build
+    When I get file "<sqlThatSetsFlags>" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
+    And I run an sql script to change some flags for the purposes of screening process
+    Then I assert that zurich OrgUnit flags are properly changed in DB
+
+    When I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build
     When I get file "<watchlistName1>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I get file "<watchlistName2>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I get file "<aliasesFile>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
