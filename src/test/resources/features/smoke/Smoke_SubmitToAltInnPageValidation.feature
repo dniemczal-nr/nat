@@ -16,6 +16,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
     @DNBPLATMIG-3056
     @DNBPLATMIG-2982
     @DNBPLATMIG-3124
+    @alamakota1
   Scenario Outline: [AC S1][AC S2] Validation of Submit To AltInn Page
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "<type>", organizationUnit: "Norway Eiendom"
@@ -24,8 +25,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
     Then I do not see value: "Altinn Review" in field: "ALTINN_STATUS_NAME"
     And I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
     And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
-    When I click button with label: "Save"
-    Then I see following values in dropdown field
+    And I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME          |
       | Annet                                             | MT2_REASON_ID                |
       | Blanding av person-/firmatransaksjoner            | MT2_REASON_ID                |
@@ -66,7 +66,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Muldyr                                            | INTERNAL_CASE_REASON_MODUS   |
       | Sosialmanipulering                                | INTERNAL_CASE_REASON_MODUS   |
       | Uttaksledd                                        | INTERNAL_CASE_REASON_MODUS   |
-      | Digitalvaluta                                     | INTERNAL_CASE_REASON_PRODUKT |
+      | Digitalvaluta Kryptovaluta                        | INTERNAL_CASE_REASON_PRODUKT |
       | E - pengeforetak                                  | INTERNAL_CASE_REASON_PRODUKT |
       | Internasjonale betalinger                         | INTERNAL_CASE_REASON_PRODUKT |
       | Markets-produkter                                 | INTERNAL_CASE_REASON_PRODUKT |

@@ -4,7 +4,7 @@ package com.util;
 public class Constants {
 
     public static final String propertyFileKey = "prop.file";
-    public static final String appHostnameKey = "10.222.97.120";
+    public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "9081";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 

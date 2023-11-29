@@ -168,12 +168,12 @@ Feature: Smoke - All Alerts Page validation
   @DNBPLATMIG-3429
     @DNBPLATMIG-988
     @DNBPLATMIG-2718
-  Scenario Outline: [AC S7][DNBPLATMIG-3429][DNBPLATMIG-988][DNBPLATMIG-2718] Searching by top domain on All Alerts/My Active Alerts screens is not working
+  Scenario Outline: [AC S7][DNBPLATMIG-3429][DNBPLATMIG-988][DNBPLATMIG-2718] Searching by top domain on All Alerts/My Active Alerts screens is not working - Watch List Manager view
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "<menuItem>" to call screen
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
-    And I open section with text: "<sectionToOpen>" if it is not opened
+    And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | WLM - Sanctions & PEP        | DOMAIN_ID           |
@@ -194,9 +194,22 @@ Feature: Smoke - All Alerts Page validation
       | ODD                       | DOMAIN_ID |
       | ODD - Employee            | DOMAIN_ID |
       | WLM                       | DOMAIN_ID |
-    When I select View with name: "Generic"
+    And I logout from application
+
+    Examples:
+      | menuItem                             |
+      | Group Work->All Alerts               |
+      | My Work->My Alerts->My Active Alerts |
+
+  @DNBPLATMIG-3429
+    @DNBPLATMIG-988
+    @DNBPLATMIG-2718
+  Scenario Outline: [AC S7][DNBPLATMIG-3429][DNBPLATMIG-988][DNBPLATMIG-2718] Searching by top domain on All Alerts/My Active Alerts screens is not working - Generic view
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "<menuItem>" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I open section with text: "<sectionToOpen>" if it is not opened
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | AML - External               | DOMAIN_ID           |
