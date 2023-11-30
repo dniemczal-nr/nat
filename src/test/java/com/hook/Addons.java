@@ -41,14 +41,8 @@ public class Addons {
 
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
-        try {
-            loginPage = loginPage.get().open(getLogoutURL());
-        } catch (Exception e) {
-            if (e.getMessage().contains("was terminated due to TIMEOUT")) {
-                e.printStackTrace();
-            }
+        loginPage = loginPage.get().open(getLogoutURL());
         }
-    }
 
     @After
     public void embedDsExcellRaport(Scenario scenario) throws IOException {
