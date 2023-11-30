@@ -16,14 +16,13 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
     @DNBPLATMIG-3056
     @DNBPLATMIG-2982
     @DNBPLATMIG-3124
-    @alamakota1
   Scenario Outline: [AC S1][AC S2] Validation of Submit To AltInn Page
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "<type>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "<customer>"
     And I click AML Key Action button with label: "Create Altinn Report"
     Then I do not see value: "Altinn Review" in field: "ALTINN_STATUS_NAME"
-    And I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
+    But I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
     And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
     And I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME          |

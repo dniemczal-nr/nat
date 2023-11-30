@@ -30,8 +30,8 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
 
   @DNBPLATMIG-4548_1
     @DNBPLATMIG-4786_3
-  Scenario Outline: [AC S12] Request Block
-    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+  Scenario Outline: [AC S12] Request
+    When I send "1" number of messages with name: "<fileName>"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     Then I see value: "<custID>" in field: "CustNo"
     And I see value: "<accountNo>" in field: "AccountNo"

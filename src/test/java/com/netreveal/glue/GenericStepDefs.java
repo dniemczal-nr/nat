@@ -540,9 +540,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (WebElement o : optionsWeb) {
             optionsStr.add(o.getText());
         }
-        for (String s: optionsStr) {
-            System.out.println(s);
-        }
         assertThat(optionsStr.contains(value)).isTrue();
     }
 
