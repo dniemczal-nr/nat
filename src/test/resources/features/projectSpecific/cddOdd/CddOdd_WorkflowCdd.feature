@@ -75,17 +75,16 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
     When I click button with label: "Cancel"
-    And I run test for following jira stories: "DNBPLATMIG-3147"
     And I click Key Action button with label: "Recommend To Reject"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
     When I enter value: "Recommend to Reject Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I clear step specific jiras
     Then I see alert status: "Recommend To Reject"
     When I click Key Action button with label: "Close Reject"
-    Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
-    And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
+    Then I see value: "Customer cancelled onboarding request" in dropdown list with name: "REASON_CODE"
+    And I see value: "Customer outside of strategy" in dropdown list with name: "REASON_CODE"
+    And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
     When I click button with label: "Cancel"
     And I logout from application
 
@@ -130,7 +129,7 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     @DNBPLATMIG-3145
   Scenario: [AC S2][AC S3][DNBPLATMIG-2856][DNBPLATMIG-2747][DNBPLATMIG-3145] I check Mass Close for CDD Alerts (All Alerts)
     When I log into application by login: "admin" and password: "password"
-    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -145,14 +144,14 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Customer Accepted" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_CDD_AllAlerts_MassCloseAcceptPopUpDNB_CDD_AllAlerts_MassCloseAccept_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I click button with label: "Clear"
+    Then I see success containing message: "Workflow action completed."
+    When I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    When I select tab: "Audit" in Assemble and View Alert Information menu
-    And I see value: "Mass Close Accept" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select tab: "Audit" in Assemble and View Alert Information menu
+    Then I see value: "Mass Close Accept" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -167,20 +166,20 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Red flag identified" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_CDD_AllAlerts_MassCloseRejectPopUpDNB_CDD_AllAlerts_MassCloseReject_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I click button with label: "Clear"
+    Then I see success containing message: "Workflow action completed."
+    When I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    When I run test for following jira stories: "DNBPLATMIG-3145"
-    When I select tab: "Audit" in Assemble and View Alert Information menu
+    And I run test for following jira stories: "DNBPLATMIG-3145"
+    And I select tab: "Audit" in Assemble and View Alert Information menu
     Then I see at least: "1" rows in section name: "Audit Log"
-    And I clear step specific jiras
+    When I clear step specific jiras
     #And I select performed current date to
     And I select performed current date to with hint performed between to
     And I click button with label: "Search"
-    And I see value: "Mass Close Reject" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I click Key Action button with label: "Reopen"
+    Then I see value: "Mass Close Reject" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    When I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "test" to text field: "CASE_NARRATIVE"
@@ -195,17 +194,17 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Red flag identified" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_CDD_AllAlerts_MassCloseRejectPopUpDNB_CDD_AllAlerts_MassCloseReject_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    Then I logout from application
+    Then I see success containing message: "Workflow action completed."
+    And I logout from application
 
   @DNBPLATMIG-3032
     @DNBPLATMIG-3114
     @DNBPLATMIG-3147
   Scenario Outline: [AC S1][AC S2][AC S3][DNBPLATMIG-3032][DNBPLATMIG-3114][DNBPLATMIG-3147] Change of reason codes in CDD employee alerts
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I go to any active Alert with status: "New", type: "<domain>" and with main customer name: "* "
     And I click Key Action button with label: "Assign To Me"
-    When I run test for following jira stories: "DNBPLATMIG-3147"
     And I click Key Action button with label: "Recommend To Reject"
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -214,73 +213,68 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
       | Red flag identified                   | REASON_CODE         |
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Recommend to Reject Comment" to text field: "COMMENT"
+    When I enter value: "Recommend to Reject Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-3147"
-    And I click Key Action button with label: "Close Reject"
+    Then I see success containing message: "Workflow action completed."
+    When I click Key Action button with label: "Close Reject"
     Then I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
       | Customer cancelled onboarding request | REASON_CODE         |
       | Customer outside of strategy          | REASON_CODE         |
       | Red flag identified                   | REASON_CODE         |
-    And I clear text field: "COMMENT"
+    When I clear text field: "COMMENT"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Close Reject Comment" to text field: "COMMENT"
+    When I enter value: "Close Reject Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
+    Then I see success containing message: "Workflow action completed."
+    When I clear step specific jiras
     And I click Key Action button with label: "Reopen"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | Justification Received | REASON_CODE         |
       | Other                  | REASON_CODE         |
       | Received Information   | REASON_CODE         |
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    When I run test for following jira stories: "DNBPLATMIG-3147"
-    And I click Key Action button with label: "Close Accept"
+    When I click button with label: "Save"
+    Then I see success containing message: "Workflow action completed."
+    When I click Key Action button with label: "Close Accept"
     Then I see following values in dropdown field
       | VALUE             | DROPDOWN FIELD NAME |
       | Customer Accepted | REASON_CODE         |
       | Erroneous Alert   | REASON_CODE         |
-    And I clear text field: "COMMENT"
+    When I clear text field: "COMMENT"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Close Accept Comment" to text field: "COMMENT"
+    When I enter value: "Close Accept Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
-    And I click Key Action button with label: "Reopen"
+    Then I see success containing message: "Workflow action completed."
+    When I click Key Action button with label: "Reopen"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | Justification Received | REASON_CODE         |
       | Other                  | REASON_CODE         |
       | Received Information   | REASON_CODE         |
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
+    When I click button with label: "Save"
+    Then I see success containing message: "Workflow action completed."
     When I run test for following jira stories: "DNBPLATMIG-3114"
     And I click Key Action button with label: "Request For Information"
     Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
       | Investigation in Progress | REASON_CODE         |
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-3147"
-    And I click Key Action button with label: "Information Received"
+    When I click button with label: "Save"
+    Then I see success containing message: "Workflow action completed."
+    When I clear step specific jiras
+    When I click Key Action button with label: "Information Received"
     Then I see following values in dropdown field
       | VALUE                                | DROPDOWN FIELD NAME |
       | Further Information Received from BU | REASON_CODE         |
-    And I clear text field: "COMMENT"
+    When I clear text field: "COMMENT"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Information Received Comment" to text field: "COMMENT"
+    When I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
+    Then I see success containing message: "Workflow action completed."
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:

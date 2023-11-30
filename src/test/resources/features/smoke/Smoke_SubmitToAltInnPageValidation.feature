@@ -22,10 +22,9 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
     And I link Case to New Customer as Main Subject with customerName: "<customer>"
     And I click AML Key Action button with label: "Create Altinn Report"
     Then I do not see value: "Altinn Review" in field: "ALTINN_STATUS_NAME"
-    And I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
+    But I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
     And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
-    When I click button with label: "Save"
-    Then I see following values in dropdown field
+    And I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME          |
       | Annet                                             | MT2_REASON_ID                |
       | Blanding av person-/firmatransaksjoner            | MT2_REASON_ID                |
@@ -66,7 +65,7 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Muldyr                                            | INTERNAL_CASE_REASON_MODUS   |
       | Sosialmanipulering                                | INTERNAL_CASE_REASON_MODUS   |
       | Uttaksledd                                        | INTERNAL_CASE_REASON_MODUS   |
-      | Digitalvaluta                                     | INTERNAL_CASE_REASON_PRODUKT |
+      | Digitalvaluta Kryptovaluta                        | INTERNAL_CASE_REASON_PRODUKT |
       | E - pengeforetak                                  | INTERNAL_CASE_REASON_PRODUKT |
       | Internasjonale betalinger                         | INTERNAL_CASE_REASON_PRODUKT |
       | Markets-produkter                                 | INTERNAL_CASE_REASON_PRODUKT |

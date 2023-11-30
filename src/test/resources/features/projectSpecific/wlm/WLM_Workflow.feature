@@ -32,7 +32,6 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click button with label: "Exclude"
     And I click element with label: "PEP Risk Relationship Evaluation"
     And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
-    And I select value: "HIGH RISK" in row: "2" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
     And I clear step specific jiras
     And I click WLM Key Action button with label: "Match"
@@ -231,8 +230,8 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Match"
     Then I see checkbox with name: "PEP_FLAG" is selected
-    And Field with name: "PEP_FLAG" is disabled
-    And Field with name: "SANCTIONED_FLAG" is disabled
+    And I see html attribute: disabledButton in radio button with name: "PEP_FLAG"
+    And I see html attribute: disabledButton in radio button with name: "SANCTIONED_FLAG"
     When I click button with label: "Save"
     Then I see alert status: "Confirmed"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.CONFIRMED.ACTIONS"
@@ -354,11 +353,27 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     Then I see alert status: "Linked"
     And I logout from application
 
+  @DNBPLATMIG-1922
+  Scenario: [DNBPLATMIG-1922] Validation of reasons for WLM - Batch Mass Action
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "WLM Batch Alerts"
+    And I enter value: "Under Investigation" to filter field: "Status"
+    And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
+    And I click icon button with hint: "WLM - Batch Mass Action"
+    And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section
+    Then I see value: "Closed Without Investigation" in dropdown list with name: "REASON_CODE"
+    And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
+    And I see value: "Duplicate Alert" in dropdown list with name: "REASON_CODE"
+    When I click button with label: "Cancel" in popup section
+    And I logout from application
+
   @DNBPLATMIG-1257
   @DNBPLATMIG-2690
   @DNBPLATMIG-2828
   @DNBPLATMIG-2733
   @DNBPLATMIG-2410
+    # Not closed when excluded alert
   Scenario: [DNBPLATMIG-1257][DNBPLATMIG-2690][DNBPLATMIG-2828][DNBPLATMIG-2733][DNBPLATMIG-2410] Check Mass close WLM Action on Homepage
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Batch Alerts"
@@ -366,21 +381,10 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
     And I click icon button with hint: "WLM - Batch Mass Action"
-    And I run test for following jira stories: "DNBPLATMIG-1922"
     And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section
-    Then I see value: "Closed Without Investigation" in dropdown list with name: "REASON_CODE"
-    And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
-    And I see value: "Duplicate Alert" in dropdown list with name: "REASON_CODE"
-    When I click button with label: "Save" in popup section
-    And I clear step specific jiras
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-    And I click button with label: "Search"
-    And I wait for end of the processing
+    And I click button with label: "Save" in popup section
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I run test for following jira stories: "DNBPLATMIG-1814"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I clear step specific jiras
     Then I see alert status: "Closed"
     And I logout from application

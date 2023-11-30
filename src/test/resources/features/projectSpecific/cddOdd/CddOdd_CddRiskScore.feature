@@ -39,8 +39,8 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in section name: "Biographical Summary"
 #    Customer Page -> Summary Tab -> CDD Risk pop up
     And I click icon button with hint: "CDD Risk"
-    Then I see value: "[FINAL_RISK_SCORE]" in field: "RISK_SCORE"
-    When I click icon button with hint: "Close"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_EIM_CustomerCDDRiskRiskScore"
+    When I click icon button with hint: "Close" in popup section
 #    Customer Page > Alerts Tab -> All Alerts Sub Tab or Open CDD/KYC Alerts Sub Tab > Alerts Score column
     And I click element with label: "Alerts"
     Then I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "All Alerts"

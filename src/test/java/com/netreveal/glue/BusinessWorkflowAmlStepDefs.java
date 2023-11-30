@@ -1195,7 +1195,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      *
      * @throws Throwable exception
      */
-    @And("^I go to any active alert assigned to: \"([^\"]*)\" with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
+    @When("^I go to any active alert assigned to: \"([^\"]*)\" with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToAnyActiveAlertWithDomainAndActiveStatus(String assignedTo, String type, String status)
             throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
@@ -1203,7 +1203,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         iSelectCurrentDateTo();
-        genericStep.iEnterValueToTextField(assignedTo, "allAlerts.ASSIGNED_TO");
+        genericStep.iEnterValueToTextField(assignedTo, "AllAlerts.ASSIGNED_TO");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName("Active", "ACTIVE_FLAG");
         genericStep.iSelectValueFromDropdownListWithName(status, "STATUS_RESOURCE_KEY");

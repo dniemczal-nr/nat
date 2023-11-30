@@ -30,8 +30,8 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
 
   @DNBPLATMIG-4548_1
     @DNBPLATMIG-4786_3
-  Scenario Outline: [AC S12] Request Block
-    When I send "1" number of messages with name: "DNBPLATMIG-4786_AddTransaction.xml"
+  Scenario Outline: [AC S12] Request
+    When I send "1" number of messages with name: "<fileName>"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     Then I see value: "<custID>" in field: "CustNo"
     And I see value: "<accountNo>" in field: "AccountNo"
@@ -44,8 +44,8 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     And I logout from application
 
     Examples:
-      | messageID  | custID               | accountNo   |
-      | Real test4 | 02096044844_TEST_999 | 90018775399 |
+      | messageID  | custID               | accountNo   | fileName                           |
+      | Real test4 | 02096044844_TEST_999 | 90018775399 | DNBPLATMIG-4786_AddTransaction.xml |
 
   @DNBPLATMIG-4786_4
   Scenario: Materialized view

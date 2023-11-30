@@ -168,7 +168,8 @@ Feature: [BASE][P1] CDD ODD - Case Workflow
 
   @DNBPLATMIG-3057
   Scenario Outline: [AC S1][DNBPLATMIG-3057] Check Case UI when open case from CDD/ODD Alert by click on Case name on Alert Management tab
-    When I click on tab with label: "<tab>"
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "<tab>"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "<tab>"
     And I click Key Action button with label: "Assign To Me"

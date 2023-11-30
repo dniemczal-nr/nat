@@ -1,11 +1,9 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.util.Config;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -26,13 +24,12 @@ public class ServicesManagerStepDefs extends BasePage<ServicesManagerStepDefs> {
      */
     @When("^I send \"([^\"]*)\" number of messages with name: \"([^\"]*)\"$")
     public void iSendNumberOfMessagesWithName(String number, String name) throws Throwable {
+        LocalFileDetector localFileDetector = new LocalFileDetector();
         genericStepDefs.iSelectMenuOptionToCallScreen("Services Manager->Send Test Message");
-        WebElement textField = driver.findElement(By.xpath("//textarea[@name='MESSAGE_TEXT']"));
-        ((RemoteWebElement) textField).setFileDetector(new LocalFileDetector());
-        File file = new File("TestFiles/Messages/" + name);
-        String canonicalPath = file.getCanonicalPath();
-        String content = new String(Files.readAllBytes(Paths.get(canonicalPath)));
-        textField.sendKeys(content);
+        File file = localFileDetector.getLocalFile(new File(Config.getRealTimeMessagesFolderPath() + name)
+                .getCanonicalPath());
+        String content = new String(Files.readAllBytes(Paths.get(file.getCanonicalPath())));
+        genericStepDefs.iEnterValueToTextField(content, "MESSAGE_TEXT");
         genericStepDefs.iEnterValueToTextField(number, "SEND_COUNT");
         genericStepDefs.iClickButtonWithLabel("Send");
     }

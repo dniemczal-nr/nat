@@ -62,6 +62,8 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I click button with label: "Search"
     Then I see value: "admin lastname" in cell: "4" in row: "1" in section id: "EIM_CustHistoryAuditLogMatchingList"
     And I clear step specific jiras
+    And I click element with label: "CDD Risk"
+    And I click button with label: "Rescore"
     And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
     And I wait and refresh after rescore

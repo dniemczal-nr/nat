@@ -4,7 +4,7 @@ package com.util;
 public class Constants {
 
     public static final String propertyFileKey = "prop.file";
-    public static final String appHostnameKey = "10.222.97.120";
+    public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "9081";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
@@ -75,4 +75,10 @@ public class Constants {
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
+
+    public static final String sRealTimeMessagesFolderPath = "TestFiles/Messages/";
+    public static final String sRestApiLoginName = "restApiLoginName";
+    public static final String sRestApiPassword = "restApiPassword";
+    public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
+    public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 }
