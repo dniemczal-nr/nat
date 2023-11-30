@@ -18,7 +18,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Common - Domains permissions
   @DNBPLATMIG-2981
   Scenario: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view - adding entry to Associated Parties
     When I run DB update: "INSERT INTO ASSOCIATED_NAMES (ASSOC_NAME_ID, ORGANISATION_FLAG, PARTY_TYPE_CODE, DELETED_FLAG, ASSOCIATED_NAMES, FIRST_NAME, LAST_NAME, COMPANY_NAME) VALUES ((SELECT NVL(MAX(ASSOC_NAME_ID),0)+1 FROM ASSOCIATED_NAMES), 'Y', 'C', 'N', 'Atena', 'Test', 'Testovsky', 'Test Inc.')"
-    
+
   @DNBPLATMIG-2981
   Scenario Outline: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view - <menuItem>
     When I log into application by login: "<user>" and password: "Password1"

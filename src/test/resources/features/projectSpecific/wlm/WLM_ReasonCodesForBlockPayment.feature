@@ -45,7 +45,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
 
     Examples:
       | messageID  | custID               | accountNo   | fileName                           |
-      | Real test4 | 02096044844_TEST_999 | 90018775399 | DNBPLATMIG-4786_AddTransaction.txt |
+      | Real test4 | 02096044844_TEST_999 | 90018775399 | DNBPLATMIG-4786_AddTransaction.xml |
 
   @DNBPLATMIG-4786_4
   Scenario: Materialized view
