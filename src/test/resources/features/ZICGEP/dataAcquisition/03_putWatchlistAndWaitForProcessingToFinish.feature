@@ -5,10 +5,6 @@
 
 Feature: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
 
-  Background:
-    #step needed just for temporary solution to keep the remote driver session alive while waiting in waitForFileInRemoteDirectory()
-    Given I open NetReveal Environment
-
   Scenario Outline: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server

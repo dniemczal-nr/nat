@@ -219,8 +219,6 @@ public class RemoteServerOperations {
                             + fullPath + " - attempt No: " + count);
                 }
                 utils.waitFor("1");
-                loginPage.getLoginButtonText();/*temporary solution to keep
-                the remote driver session alive during executing this method*/
             }
         }
         return false;
