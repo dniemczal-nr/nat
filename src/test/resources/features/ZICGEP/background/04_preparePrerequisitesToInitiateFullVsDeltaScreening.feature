@@ -5,6 +5,10 @@
 
 Feature: Prepare the prerequisites to initiate the Full vs Delta screening process
 
+  Background:
+    #step needed just for temporary solution to keep the remote driver session alive while waiting in waitForFileInRemoteDirectory()
+    Given I open NetReveal Environment
+
   Scenario Outline: Prepare the prerequisites to initiate the Full vs Delta screening process
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
