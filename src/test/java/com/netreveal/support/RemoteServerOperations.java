@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import com.jcraft.jsch.*;
+import com.netreveal.pages.LoginPage;
 import com.util.Config;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
@@ -17,6 +18,7 @@ public class RemoteServerOperations {
     private final JSch jsch = new JSch();
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
+    private LoginPage loginPage;
     private ChannelSftp sftpChannel = null;
     private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -217,6 +219,8 @@ public class RemoteServerOperations {
                             + fullPath + " - attempt No: " + count);
                 }
                 utils.waitFor("1");
+                loginPage.getLoginButtonText();/*temporary solution to keep
+                the remote driver session alive during executing this method*/
             }
         }
         return false;
