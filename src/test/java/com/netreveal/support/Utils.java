@@ -22,6 +22,9 @@ import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import javax.jms.*;
@@ -104,6 +107,18 @@ public class Utils extends BasePage<Utils> {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
         return simpleDateFormat.format(c.getTime());
+    }
+
+
+    public void waitUntilTime(String targetTime) {
+        LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
+        LocalDateTime targetDatetime = LocalDateTime.now().with(time);
+        LocalDateTime now = LocalDateTime.now();
+        logger.info("Now it is: '" + now + "'. I wait until '" + targetDatetime + "'." );
+        while (now.isBefore(targetDatetime)) {
+            waitFor("1");
+            now = LocalDateTime.now();
+        }
     }
 
     public String getDateFormatted(String date, String oldPattern, String newPattern) {

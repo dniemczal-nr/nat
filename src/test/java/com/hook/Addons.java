@@ -42,7 +42,7 @@ public class Addons {
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLogoutURL());
-        }
+    }
 
     @After
     public void embedDsExcellRaport(Scenario scenario) throws IOException {
