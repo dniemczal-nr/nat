@@ -7,7 +7,7 @@
 @BHFSGEP-6914
 @BHFSGEP-6915
 @screenshot
-@WIP
+
 Feature: Project Specific - 270 - When Alert with status Recommended to Pass is Assigned through Customer Alerts > All Alerts
 
   Background:
