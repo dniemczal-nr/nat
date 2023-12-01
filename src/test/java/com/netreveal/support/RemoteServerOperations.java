@@ -305,6 +305,8 @@ public class RemoteServerOperations {
                 return Config.getAcquisitionScheduleFolderOnRemoteServerPath();
             case "Cron schedule":
                 return Config.getCronScheduleFolderOnRemoteServerPath();
+            case "DONE":
+                return Config.getAcquisitionDoneFolderOnBatchServerPath();
             default:
                 return null;
         }
