@@ -7,13 +7,13 @@
 @BHFS-1528
 @screenshot
 
-Feature: Project Specific - 330 - Verifying Reasons when Assigning WML Alerts
+Feature: Project Specific - 330 - Verifying Reasons When Assigning WML Alerts
 
   Background:
     Given I open NetReveal Environment
 
 @BHFS-4291
-Scenario Outline: Verifying dropdown Reasons when Assigning WML Alerts
+Scenario Outline: Verifying dropdown Reasons when assigning WML Alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
   And I open menu item: "Group Work->All Alerts"
