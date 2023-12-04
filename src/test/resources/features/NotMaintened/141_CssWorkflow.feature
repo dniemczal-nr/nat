@@ -66,17 +66,17 @@ Feature: 141 CSS Workflow actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 
   @CssUser
     @CssSanity
@@ -133,15 +133,15 @@ Feature: 141 CSS Workflow actions
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 
   @CssUser
     @CssSanity
