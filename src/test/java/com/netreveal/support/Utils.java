@@ -114,8 +114,19 @@ public class Utils extends BasePage<Utils> {
         LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
         LocalDateTime targetDatetime = LocalDateTime.now().with(time);
         LocalDateTime now = LocalDateTime.now();
-        logger.info("Now it is: '" + now + "'. I wait until '" + targetDatetime + "'." );
+        logger.info("Now it is: '" + now + "'. I wait until '" + targetDatetime + "'.");
         while (now.isBefore(targetDatetime)) {
+            waitFor("1");
+            now = LocalDateTime.now();
+        }
+    }
+
+    public void waitUntilDatetime(String targetDatetime) {
+        LocalDateTime datetimeToWaitFor = LocalDateTime.parse(targetDatetime,
+                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        LocalDateTime now = LocalDateTime.now();
+        logger.info("Now it is: '" + now + "'. I wait until '" + datetimeToWaitFor + "'.");
+        while (now.isBefore(datetimeToWaitFor)) {
             waitFor("1");
             now = LocalDateTime.now();
         }

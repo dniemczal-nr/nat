@@ -149,8 +149,7 @@ public class TestFilesStepDefs {
                 testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
                         + File.separator + cronTriggerTimeFileName);
         cronTriggerTime = utils.getStringDateChanged(cronTriggerTime, "yyyy-MM-dd HH:mm", "minute", minutes);
-        cronTriggerTime = utils.getDateFormatted(cronTriggerTime, "yyyy-MM-dd HH:mm", "HH:mm");
-        utils.waitUntilTime(cronTriggerTime);
+        utils.waitUntilDatetime(cronTriggerTime);
     }
 
     @When("I store remembered CRON schedule datetime in file {string} in {string} test files directory")
