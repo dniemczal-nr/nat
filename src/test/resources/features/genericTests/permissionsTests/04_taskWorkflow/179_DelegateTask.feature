@@ -36,5 +36,5 @@ Feature:  Permissions - 179 - Tasks - Delegate
 
     Examples:
       | user               | actionUser       |
-      | admin              | AML Investigator |
-      | test-cddsupervisor | AML Investigator |
+      | admin              | aml investigator |
+      | test-cddsupervisor | aml investigator |

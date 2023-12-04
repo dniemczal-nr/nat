@@ -6,7 +6,7 @@
 @PRO_321_Manual_Alert_High_Priority_Flag_For_Q&R
 @BHFSGEP-3790
 @screenshot
-@WIP
+
 Feature: Project Specific - 321 - Manual alert high priority flag for Q&R
 
   Background:
