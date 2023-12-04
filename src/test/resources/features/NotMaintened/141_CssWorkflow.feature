@@ -29,13 +29,13 @@ Feature: 141 CSS Workflow actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
-      | Alert Source           | Batch           |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
+      | field                  | value               |
+      | Created Between (From) | 01/01/2023          |
+      | Alert Source           | Batch               |
+      | Type/Sub-Type          | Sanctions & PEP     |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status Before>     |
+      | Check Reason           | css_gsanc_ent_alias |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -65,7 +65,7 @@ Feature: 141 CSS Workflow actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
@@ -94,15 +94,14 @@ Feature: 141 CSS Workflow actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
+      | field                  | value               |
+      | Created Between (From) | 01/01/2023          |
 #      | Data Source            | Customer        |
-      | Alert Source           | Batch           |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
-
+      | Alert Source           | Batch               |
+      | Type/Sub-Type          | Sanctions & PEP     |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status Before>     |
+      | Check Reason           | css_gsanc_ent_alias |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
 #    And I filter results by "Business Area" column with "B1" value
@@ -133,7 +132,7 @@ Feature: 141 CSS Workflow actions
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
@@ -160,14 +159,14 @@ Feature: 141 CSS Workflow actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
-      | Data Source            | Customer        |
-      | Alert Source           | Batch           |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
+      | field                  | value               |
+      | Created Between (From) | 01/01/2023          |
+      | Data Source            | Customer            |
+      | Alert Source           | Batch               |
+      | Type/Sub-Type          | Sanctions & PEP     |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status Before>     |
+      | Check Reason           | css_gsanc_ent_alias |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
 #    And I filter results by "Business Area" column with "B1" value
