@@ -97,6 +97,7 @@ Feature: [AML][P2] AML - Changes on Alert
   Scenario: [DNBPLATMIG-540][DNBPLATMIG-478][DNBPLATMIG-407][DNBPLATMIG-676] Changes on Alert - Reopen
     When I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click AML Key Action button with label: "Reopen"
     And I select value: "Justification Received" from dropdown list with name: "REASON_CODE"
@@ -111,6 +112,7 @@ Feature: [AML][P2] AML - Changes on Alert
   Scenario: [DNBPLATMIG-737][DNBPLATMIG-738][DNBPLATMIG-801] Changes on Alert - Link To New Case
     When I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click AML Key Action button with label: "Link To New Case"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
