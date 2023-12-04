@@ -153,7 +153,7 @@ Feature: 141 CSS Workflow actions
             #Freeze flow
       | L3 CSS Sanction Investigator | L3 Pending                    | Freeze                     | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
       | L3 CSS Sanction Investigator | L3 Freeze Instruction         | Freeze Response Received   |                                                            | L3 Freeze Response Received   | Comment and save         |
-      | L3 CSS Sanction Investigator | L3 Freeze Response Received   | Confirm Freeze             |                                                            | L3 Freeze Confirmed           | Comment with list choice |
+      | L3 CSS Sanction Investigator | L3 Freeze Response Received   | Confirm Freeze             |                                                            | L3 Freeze Confirmed           | Comment and save         |
             #Exit flow
       | L3 CSS Sanction Investigator | L3 Pending                    | Exit                       | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
       | L3 CSS Sanction Investigator | L3 Exit Instruction           | Exit Response Received     |                                                            | L3 Exit Response Received     | Comment and save         |
