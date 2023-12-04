@@ -276,6 +276,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAssociatedInformationAboutArrestDetailsPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
                 + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')]";
         waits.waitForElementVisibility(getHeader());

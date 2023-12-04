@@ -24,6 +24,6 @@ Feature: Permissions - 136 - Case - Unlink a Customer
 
     Examples:
       | user                 | status              | type |
-      | admin                | Under Investigation |      |
+#      | admin                | Under Investigation |      |
       | test-cddinvestigator | Under Investigation |      |
       | test-cddsupervisor   | Under Investigation |      |

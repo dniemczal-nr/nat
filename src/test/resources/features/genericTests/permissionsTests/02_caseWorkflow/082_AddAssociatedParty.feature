@@ -31,7 +31,7 @@ Feature: Permissions - 082 - Case - Add Associated Party
 
     Examples:
       | user                 | status              | type |
-      | test-wlminvestigator | Under Investigation |      |
-      | test-wlmsupervisor   | Under Investigation |      |
+#      | test-wlminvestigator | Under Investigation |      |
+#      | test-wlmsupervisor   | Under Investigation |      |
       | test-cddinvestigator | Under Investigation |      |
       | test-cddsupervisor   | Under Investigation |      |

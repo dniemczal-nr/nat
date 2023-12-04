@@ -1338,10 +1338,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCaseNamePresent() {
-        int i = 2;
-        Boolean found = false;
-        waits.waitForElementVisibility(casesSection);
         waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {

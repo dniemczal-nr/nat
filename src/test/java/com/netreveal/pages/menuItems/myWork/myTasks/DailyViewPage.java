@@ -178,7 +178,6 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(userGroupResult);
         waits.waitForElementToBeClickableAndClick(saveButton);
-        waits.waitForElementToBeClickableAndClick(returnToPreviousScreenButton);
     }
 
     public boolean isCorrectDelegationPresent(String user) {
