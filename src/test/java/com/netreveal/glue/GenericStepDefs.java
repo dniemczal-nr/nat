@@ -4914,7 +4914,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER"
      */
-    @And("^I store value in field: \"([^\"]*)\"$")
+    @When("^I store value in field: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
         utils.waitForElementVisibility(By.xpath(xpath));

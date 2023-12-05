@@ -170,6 +170,9 @@ Feature: [AML][P2] AML - Changes on Alert
     Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I click refresh button
+    And I click button with label: "Clear"
+    And I select current date to
+    And I click button with label: "Search"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
     And I logout from application
