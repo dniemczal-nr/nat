@@ -6,7 +6,7 @@
 Feature: Prepare the prerequisites to initiate the Full vs Delta screening process
 
   Scenario Outline: Prepare the prerequisites to initiate the Full vs Delta screening process
-    Given I set connection with 1 BATCH server
+    Given I set connection with 3 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
 
     When I create test file "<lastSetCronScheduleDatetimeSaveFile>" with content "1999-09-09 00:00" in "WATCHLIST" test files directory
