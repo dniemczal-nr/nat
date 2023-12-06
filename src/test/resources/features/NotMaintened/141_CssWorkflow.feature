@@ -259,58 +259,58 @@ Feature: 141 CSS Workflow actions
 #            #Decline re-entry flow
 ##      | L3 CSS Sanction Investigator | L3 Pending                    | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
 ##
-#  @CssUser
-#    @CssSanity
-#    @CssL3KycUser
-#    @Sanity
-#    @Sanity141-3
-#    @EBE000320-7071
-#    @EbBE00320-7073
-#    @Batch
-#
-#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the<Key action> action on level 3 for Kyc user
-#
-#    When I log into NetReveal as "<User Role>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    When I switch to CSS Watchlist Manager view on All Alerts page
-#    And I provide and submit a search criteria on All Alerts screen:
-#      | field                  | value           |
-#      | Created Between (From) | 01/01/2023      |
-#      | Type/Sub-Type          | Sanctions & PEP |
-#      | Active/Inactive        | Active          |
-#      | Status                 | <Status Before> |
-#      | Check Reason           | css_g_pep_name  |
-#    And I filter results by "Number of Matches From" column with "1" value
-#    And I filter results by "Number of Matches To" column with "1" value
-#    And I open the first not locked alert from the search results list on All Alerts screen
-#    And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
-#    And I perform the "<Key action>" key action on the CSS Alert Details Screen
-#    And I take "<Action Comment Section>" action on Action Comment Section and staying on the current alert
-#    Then I assert that the alert status is "<Status After>" on the CSS Alert Details screen
-#    When I open the "Audit Log" tab on the Alert Details screen
-#    Then I assert that Audit log contains following action, before and after statuses on Alert Details Page:
-#      | Action       | From Status     | To Status      |
-#      | <Key action> | <Status Before> | <Status After> |
-#    And I am on Main Menu
-#    And I log out
-#
-#    @CssL3KycUser
-#    @CssSanity
-#    @Sanity
-#    @Sanity141-3
-#    @EBE000320-7071
-#    @EbBE00320-7073
-#    @Batch
-#    Examples:
-#      | User Role               | Status Before | Key action             | Outcome                                       | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry  | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified             | L3 Permissible Exception   | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                    | L3 Closed                  | Comment and save       |
-##      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Inactive Customer                             | L3 Closed                  | Comment and save       |
-##      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Pass – Irrelevant PEP/RCA Hit                 | L3 Closed                  | Comment and save       |
-##      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Out of Scope – Prevention of Entry / Re-entry | L3 Closed                  | Comment and save       |
-#
+  @CssUser
+    @CssSanity
+    @CssL3KycUser
+    @Sanity
+    @Sanity141-3
+    @EBE000320-7071
+    @EbBE00320-7073
+    @Batch
+
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the<Key action> action on level 3 for Kyc user
+
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2023      |
+      | Type/Sub-Type          | Sanctions & PEP |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+      | Check Reason           | css_g_pep_name  |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
+    And I perform the "<Key action>" key action on the CSS Alert Details Screen
+    And I take "<Action Comment Section>" action on Action Comment Section and staying on the current alert
+    Then I assert that the alert status is "<Status After>" on the CSS Alert Details screen
+    When I open the "Audit Log" tab on the Alert Details screen
+    Then I assert that Audit log contains following action, before and after statuses on Alert Details Page:
+      | Action       | From Status     | To Status      |
+      | <Key action> | <Status Before> | <Status After> |
+    And I am on Main Menu
+    And I log out
+
+    @CssL3KycUser
+    @CssSanity
+    @Sanity
+    @Sanity141-3
+    @EBE000320-7071
+    @EbBE00320-7073
+    @Batch
+    Examples:
+      | User Role               | Status Before | Key action             | Outcome                                       | Status After               | Action Comment Section |
+      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry  | L3 Entry/Re-entry Declined | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified             | L3 Permissible Exception   | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                    | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Inactive Customer                             | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Pass – Irrelevant PEP/RCA Hit                 | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Out of Scope – Prevention of Entry / Re-entry | L3 Closed                  | Comment and save       |
+
 #  @CssUserDkGroup
 #    @CssL1DkGroup
 #    @Sanity
