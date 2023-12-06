@@ -3,9 +3,9 @@
 @ZurichBackground
 @PutWatchlistToBatchServer
 
-Feature: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
+Feature: Put WATCHLIST to BATCH server and wait for it to be processed
 
-  Scenario Outline: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
+  Scenario Outline: Put WATCHLIST to BATCH server and wait for it to be processed
     Given I set connection with 3 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     When I get file "<sqlThatSetsFlags>" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
