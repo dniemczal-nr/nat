@@ -1,6 +1,7 @@
 #mvn clean verify -Dtags="@141" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
 @CSSWorkflowFull
+@FullWorkflowTag
 @Css
 @CssUser
 @CssSanity
@@ -164,6 +165,8 @@ Feature: 141 CSS Workflow actions
       | L3 CSS Sanction Investigator | L3 Restrict Response Received | Confirm Restrict           |                                                            | L3 Restrict Confirmed         | Comment and save        |
             #Close flow
       | L3 CSS Sanction Investigator | L3 Pending                    | Close                      | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save        |
+      | L3 CSS Sanction Investigator | L3 Pending                    | Close                      | Inactive customer                                          | L3 Closed                     | Comment and save        |
+
            #Request Review flow
       | L3 CSS Sanction Investigator | L3 Pending                    | Request Review             | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save        |
             #Decline flow
@@ -303,13 +306,14 @@ Feature: 141 CSS Workflow actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role               | Status Before | Key action             | Outcome                                       | Status After               | Action Comment Section |
-      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry  | L3 Entry/Re-entry Declined | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified             | L3 Permissible Exception   | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                    | L3 Closed                  | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Inactive Customer                             | L3 Closed                  | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Pass – Irrelevant PEP/RCA Hit                 | L3 Closed                  | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | Out of Scope – Prevention of Entry / Re-entry | L3 Closed                  | Comment and save       |
+      | User Role               | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
+      | L3 CSS KYC Investigator | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
 
 #  @CssUserDkGroup
 #    @CssL1DkGroup

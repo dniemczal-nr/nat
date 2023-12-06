@@ -1,5 +1,6 @@
 #mvn clean verify -Dtags="@146" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.155 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
+@FullWorkflowTag
 @Css
 @FacpCss
 @CssPostProcessingPoorQualityReduction
