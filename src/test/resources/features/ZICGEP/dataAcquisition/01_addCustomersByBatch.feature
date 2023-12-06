@@ -10,22 +10,22 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    When I get file "zic_orgunits_flags.txt" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
+    When I get file "<sqlThatSetsFlags>" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
     And I run an sql script to change some flags for the purposes of screening process
     Then I assert that zurich OrgUnit flags are properly changed in DB
 
-    When I create test file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in "CUSTOMERS" test files directory
-    And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in "CUSTOMERS" test files directory
-    And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
-    And I get file "subjectsIdsAlreadyEnteredByBatch.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
-    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    When I create test file "<lastPutDateFile>" with content "1999-09-09 00:00" in "CUSTOMERS" test files directory
+    And I create test file "<subjectIdPutHistoryFile>" with content "" in "CUSTOMERS" test files directory
+    And I put file "<subjectIdPutHistoryFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
+    And I put file "<lastPutDateFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
+    And I get file "<subjectIdPutHistoryFile>" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get file "<lastPutDateFile>" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get and store the date of the last QA build from the DB
-    And I get and store as list rows of "subjectsIdsAlreadyEnteredByBatch.txt" file from local "CUSTOMERS" test files directory
+    And I get and store as list rows of "<subjectIdPutHistoryFile>" file from local "CUSTOMERS" test files directory
     And I check if any alerts associated with remembered CustomersIds list still exist in DB
     And I clear file that stores CustomersIDs already entered by batch, if it is just after new QA build and old alerts do not exist in DB
     And I delete all CUSTOMERS files from SVN automationTestsWorkspace folder
-    And I create test file "lastCustomersPutDate.txt" with content "CURRENT DB TIME" in "CUSTOMERS" test files directory
+    And I create test file "<lastPutDateFile>" with content "CURRENT DB TIME" in "CUSTOMERS" test files directory
 
     And I read and store date from endofday file from BATCH server for orgUnit code: "ARG"
     And I get file "CUSTOMERS_ARG_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
@@ -86,10 +86,10 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
 
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
-    And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
+    And I put file "<lastPutDateFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
+    And I put file "<subjectIdPutHistoryFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I disconnect from REMOTE server
 
     Examples:
-      | user  |
-      | admin |
+      | user  | lastPutDateFile          | subjectIdPutHistoryFile              | sqlThatSetsFlags       |
+      | admin | lastCustomersPutDate.txt | subjectsIdsAlreadyEnteredByBatch.txt | zic_orgunits_flags.txt |

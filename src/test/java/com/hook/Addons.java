@@ -26,8 +26,7 @@ public class Addons {
 
     public void embedScreenshot(Scenario scenario) {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
-                || scenario.getSourceTagNames().contains("@screenshot"))
-        {
+                || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);

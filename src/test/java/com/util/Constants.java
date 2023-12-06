@@ -50,10 +50,20 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
 
+    public static final String sBatchServerUserName1 = "batchServerUserName1";
+    public static final String sBatchServerHost1 = "batchServerHost1";
+    public static final String sBatchServerPrivateKeyLocalPath1 = "batchServerPrivateKeyLocalPath1";
+    public static final String sBatchServerPort1 = "batchServerPort1";
+    
     public static final String sBatchServerUserName2 = "batchServerUserName2";
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
+    
+    public static final String sBatchServerUserName3 = "batchServerUserName3";
+    public static final String sBatchServerHost3 = "batchServerHost3";
+    public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
+    public static final String sBatchServerPort3 = "batchServerPort3";
 
     public static final String sIgsServerUserName = "igsServerUserName";
     public static final String sIgsServerHost = "igsServerHost";

@@ -246,10 +246,11 @@ public class DatabaseDataHandler {
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
-                                                                            String alertsGenerationDate) {
+                                                                            String alertsGenerationDate,
+                                                                            String fullOrDelta) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;
-
+        fullOrDelta = fullOrDelta.equals("full") ? "fullsubject" : "deltasubject";
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
                     + subjectId + "'";
@@ -270,6 +271,7 @@ public class DatabaseDataHandler {
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
                 + "and lower(ah.batch_name) not like '%batchwatch%'\n"
+                + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
                 + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadSingleQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);

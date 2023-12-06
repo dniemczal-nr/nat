@@ -37,14 +37,14 @@ public class DatabaseStepDefs {
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
-    @When("I get from DB and store list of alerts that have just been generated from RT messages")
+    @When("I get from DB and store alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have just been generated from stored batchwatch "
+    @When("I get from DB and store alerts that have just been generated from stored batchwatch "
             + "CUSTOMERS file data")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromStoredBatchwatchCustomersFileData() {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(
@@ -53,19 +53,23 @@ public class DatabaseStepDefs {
                                 + "lastBatchwatchCustomersPutDate.txt"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
+    @When("I get from DB and store {string} alerts generated from remembered CUSTOMERS file after date from {string} "
+            + "file located in {string} test files directory")
+    public void iGetFromDbAndStoreAlertsGeneratedFromRememberedCustomerFileAfterDateFromFileLocatedInTestFilesDirectory(
+            String fullOrDelta,
+            String saveDateFileName,
+            String saveDateFileSource) {
+        String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
         String fileName = utils.getVariable("rememberedFileName");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
-                        Config.getCustomerTestFilesPath() + File.separator
-                                + "lastCustomersPutDate.txt"));
+                        saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
     }
 
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
-                scenarioDataContainer.getList("rememberedList"), "1999-09-09");
+                scenarioDataContainer.getList("rememberedList"), "1999-09-09", "delta");
         if (scenarioDataContainer.getAlerts().size() > 0) {
             scenarioDataContainer.putValue("doOldAlertsExists", "yes");
         } else {

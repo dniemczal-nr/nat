@@ -255,9 +255,12 @@ public class Config {
 
     public static String getBatchServerUserName(int batchServerNo) {
         switch (batchServerNo) {
+            case 3:
+                return getProperty(sBatchServerUserName3, false);
             case 2:
                 return getProperty(sBatchServerUserName2, false);
             case 1:
+                return getProperty(sBatchServerUserName1, false);
             default:
                 return getProperty(sBatchServerUserName, false);
         }
@@ -265,9 +268,12 @@ public class Config {
 
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
+            case 3:
+                return getProperty(sBatchServerHost3, false);
             case 2:
                 return getProperty(sBatchServerHost2, false);
             case 1:
+                return getProperty(sBatchServerHost1, false);
             default:
                 return getProperty(sBatchServerHost, false);
         }
@@ -275,9 +281,12 @@ public class Config {
 
     public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
         switch (batchServerNo) {
+            case 3:
+                return getProperty(sBatchServerPrivateKeyLocalPath3, false);
             case 2:
                 return getProperty(sBatchServerPrivateKeyLocalPath2, false);
             case 1:
+                return getProperty(sBatchServerPrivateKeyLocalPath1, false);
             default:
                 return getProperty(sBatchServerPrivateKeyLocalPath, false);
         }
@@ -285,9 +294,12 @@ public class Config {
 
     public static String getBatchServerPort(int batchServerNo) {
         switch (batchServerNo) {
+            case 3:
+                return getProperty(sBatchServerPort3, false);
             case 2:
                 return getProperty(sBatchServerPort2, false);
             case 1:
+                return getProperty(sBatchServerPort1, false);
             default:
                 return getProperty(sBatchServerPort, false);
         }

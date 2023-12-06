@@ -8,7 +8,7 @@
 Feature: Put Batchwatch data to be processed to give an alert as a result
 
   Scenario Outline: Put Batchwatch files to be processed to give an alert as a result
-    Given I set connection with 1 BATCH server
+    Given I set connection with 3 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     When I get file "zic_orgunits_flags.txt" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
     And I run an sql script to change some flags for the purposes of screening process
