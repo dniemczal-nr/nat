@@ -24,7 +24,6 @@ Feature: Project Specific - 141 - Enable Audit log configuration for FTS
     Then I see text: "View" in: "cell_base_AuditLogActionName"
     And I see text: "FTS_SEARCH_TEXT" in: "cell_base_AuditLogEntityInitialState"
 
-
     Examples:
       | user  |
       | admin |

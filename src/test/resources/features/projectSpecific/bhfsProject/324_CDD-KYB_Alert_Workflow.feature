@@ -62,8 +62,6 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
       | test-cddinvestigator    | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    |           |                 |              |
       | test-cddsupervisor      | Active          | New                             | Assign To Me      | Other  | Assign To Me     | Assign    |           |                 |              |
 
-
-
   @BHFS-4114
   @BHFS-4256
   Scenario Outline: Check CDD-KYB Alert Workflow with details
@@ -131,7 +129,6 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     Examples:
       | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason                                                                | action_1         | action_2  | action_3  | action_4        | action_5     |
       | test-cddsupervisor   | Active          | New                       | Under Investigation           | Assign            | Recommend to Reject - Alert to be referred for further investigation  | Assign To Me     | Assign    |           |                 |              |
-
 
   @BHFS-4257
   Scenario Outline: Check CDD-KYB Alert Workflow with details
