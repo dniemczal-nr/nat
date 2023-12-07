@@ -182,6 +182,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I select the last available alert on All Alerts Page$")
+    public void iSelectTheLastAvailableAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectLastAvailableAlert();
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

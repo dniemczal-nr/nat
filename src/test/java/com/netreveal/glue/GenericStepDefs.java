@@ -947,6 +947,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         section.findElement(By.xpath(xpath)).click();
     }
 
+    @When("^I click on check box with id: \"([^\"]*)\"$")
+     public void iClickOnCheckBoxWithId(String inputId) {
+        JavascriptExecutor js = (JavascriptExecutor)driver;
+        WebElement checkbox = driver.findElement(By.xpath("//input[contains(@id,'" + inputId
+                + "')]/following-sibling::*"));
+        js.executeScript("arguments[0].click();", checkbox );
+    }
+
     @When("^I click on select all rows check box in section name: \"([^\"]*)\"$")
     public void iClickOnSelectAllRowsCheckBoxInSectionName(String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);

@@ -126,6 +126,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[11]")
+    private WebElement lastAvailableAlert;
+
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
@@ -522,6 +525,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstAvailableAlert() {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void selectLastAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(lastAvailableAlert);
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {

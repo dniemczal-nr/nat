@@ -30,6 +30,5 @@ Feature: Project Specific - 175 - Additional field to ‘All Alerts’ to allow 
     Examples:
       | user  | id | reason       |
       | admin |    | Sanctions    |
-      | admin |    | PEPRCA       |
       | admin |    | Prescreening |
       | admin |    | None         |

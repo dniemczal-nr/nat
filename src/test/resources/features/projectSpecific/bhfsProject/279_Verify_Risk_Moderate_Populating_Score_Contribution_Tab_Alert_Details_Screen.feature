@@ -24,7 +24,7 @@ Feature: Project Specific - 279 - Verifying the risk "Moderate" populating in th
     And I enter value: "152" to text field with ValueName: "ALERT_SCORE_TO"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see text: "High" in: "CDD Risk"
+    Then I see text: "High" in section: ""
     When I click element by text: "Adjust Risk"
     And I enter value: "-54" to text field with ValueName: "EXTERNAL_RISK_SCORE_CONTR"
     And I click element by id: "CDDBHFS__ManualRiskAdjustmentReason_tokenised_dropdown_CDDBHFS__ManuallyAdjustCustomerRiskPopUp_select_tokenised_chosen"

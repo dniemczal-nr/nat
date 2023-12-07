@@ -92,11 +92,43 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
 
     Examples:
-      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason | action_1         | action_2  | action_3  | action_4        | action_5     |
-      | test-cddinvestigator | Active          | New                       | Business Entity in Review     | Assign            | Other  | Assign To Me     | Assign    |           |                 |              |
-      | test-cddsupervisor   | Active          | New                       | Business Entity in Review     | Assign            | Other  | Assign To Me     | Assign    |           |                 |              |
-      | test-cddinvestigator | Active          | Business Entity in Review | Business Entity in Review     | Assign            | Other  | Review Completed | Assign    |           |                 |              |
-      | test-cddsupervisor   | Active          | Business Entity in Review | Business Entity in Review     | Assign            | Other  | Review Completed | Assign    |           |                 |              |
+      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason                                                                | action_1         | action_2  | action_3  | action_4        | action_5     |
+      | test-cddinvestigator | Active          | New                       | Business Entity in Review     | Assign            | Other                                                                 | Assign To Me     | Assign    |           |                 |              |
+      | test-cddinvestigator | Active          | Business Entity in Review | Business Entity in Review     | Assign            | Other                                                                 | Review Completed | Assign    |           |                 |              |
+      | test-cddsupervisor   | Active          | Business Entity in Review | Business Entity in Review     | Assign            | Other                                                                 | Review Completed | Assign    |           |                 |              |
+
+  @BHFS-4256
+  Scenario Outline: Check CDD-KYB Alert Workflow with details
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
+    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    Then I see status: "<status>"
+    And I see text: "<action_1>" in section: ""
+    And I see text: "<action_2>" in section: ""
+    And I see text: "<action_3>" in section: ""
+    And I see text: "<action_4>" in section: ""
+    And I see text: "<action_5>" in section: ""
+    When I click button with label: "<performAction>"
+    And I enter value: "test cddinvestigator" to text field: "USER_NAME"
+    And I click element by id: "Search"
+    And I click on link with text: "test cddinvestigator"
+    And I select value: "<reason>" from dropdown list with name: "REASON_CODE"
+    And I enter value: "test" to text field: "COMMENT"
+    And I click element by id: "Save"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
+    And I see status: "<starusAfter>"
+    When I click icon button with hint: "Alert Audit Log"
+    Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
+
+    Examples:
+      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason                                                                | action_1         | action_2  | action_3  | action_4        | action_5     |
+      | test-cddsupervisor   | Active          | New                       | Under Investigation           | Assign            | Recommend to Reject - Alert to be referred for further investigation  | Assign To Me     | Assign    |           |                 |              |
 
   @BHFS-4257
   Scenario Outline: Check CDD-KYB Alert Workflow with details
