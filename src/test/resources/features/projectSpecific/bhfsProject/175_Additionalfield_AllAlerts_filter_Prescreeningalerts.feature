@@ -6,7 +6,7 @@
 @PRO_175_Additionalfield_AllAlerts_filter_Prescreeningalerts
 @BHFSGEP-5166
 @screenshot
-
+@WIP
 Feature: Project Specific - 175 - Additional field to ‘All Alerts’ to allow users to filter on the search for Pre-screening alerts
 
   Background:

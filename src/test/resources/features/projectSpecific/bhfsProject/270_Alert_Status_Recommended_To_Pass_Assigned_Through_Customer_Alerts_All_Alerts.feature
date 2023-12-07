@@ -23,7 +23,7 @@ Feature: Project Specific - 270 - When Alert with status Recommended to Pass is 
     And I clear field with title: "Age in days To"
     And I click element by text: "Assigned To"
     And I select first alert checkbox on All Alerts Page
-    And I click element by id: "EIMBHFS_MatchingAlerts_SearchResultsEIM_AssignAlert_38"
+    And I click element by id: "EIMBHFS_AlertsSearchResultsEIMBHFS_AssignAlert_38_spanicon"
     And I enter value: "test cddinvestigator" to text field with ValueName: "USER_NAME"
     And I select value: "CDD Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
