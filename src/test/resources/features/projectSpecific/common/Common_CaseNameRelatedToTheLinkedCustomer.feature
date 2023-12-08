@@ -12,7 +12,8 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     @DNBPLATMIG-3206
     @DNBPLATMIG-3213
   Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3213] Link to New Case
-    When I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
+    When I unlock all entities
+    And I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I click AML Key Action button with label: "Link To New Case"
     And I store value in field: "CASE_NAME"
