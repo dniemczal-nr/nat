@@ -1379,7 +1379,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void searchAndlinkAssociatedParty() {
         waits.waitForElementVisibility(associatedPartyNameField);
         associatedPartyNameField.clear();
-        associatedPartyNameField.sendKeys("%A%");
+        associatedPartyNameField.sendKeys("%0%");
         searchButton.click();
         selectAssociatedParty();
     }
