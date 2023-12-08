@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=" @19_Close" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @OOTB_CDD
-@19_Close
+@19_CloseCdd
 @TESTAUTOAI-577
 
 Feature: CDD - 019 - Customer - Close Action on Linked Case and check Alert status
@@ -18,7 +18,6 @@ Feature: CDD - 019 - Customer - Close Action on Linked Case and check Alert stat
       | Type/Sub-Type   | CDD                       |
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
-      | Status          |                           |
     And I filter results by "Status" column with "Linked" value
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first available alert on All Alerts Page
