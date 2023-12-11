@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=" @20_Reopen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @OOTB_CDD
-@20_Reopen
+@20_ReopenCdd
 @TESTAUTOAI-577
 
 Feature: CDD - 020 - Customer - Close Action on Linked Case and check Alert status

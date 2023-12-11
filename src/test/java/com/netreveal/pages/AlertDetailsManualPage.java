@@ -198,7 +198,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
     private WebElement trashIcon;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img")
+    @FindBy(xpath = "//span[contains(@id,'AddNoteBtn')]/img")
     private WebElement addNoteToAlertButton;
 
     @FindBy(xpath = "//span[contains(@id,'Exclude')]")
@@ -1355,8 +1355,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isCorrectNotePresent() {
         String path = "//td[contains(@class,'Note')]//textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementVisibility(getHeader());
-        return utils.isElementPresent(By.xpath(path));
+        By byXpath = By.xpath(path);
+        waits.waitForElementVisibility(byXpath);
+        return utils.isElementPresent(byXpath);
     }
 
     public boolean isExclusionPresent() {
