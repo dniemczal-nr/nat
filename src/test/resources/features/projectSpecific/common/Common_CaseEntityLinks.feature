@@ -2,15 +2,16 @@
 @common
 @P1
 @CaseEntityLinksProcessing
-Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
+Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer removed from Case but still visible in Entity link
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # Removing before Create Alltinn Report
+
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
-  Create Altinn Report) -  preparing Alerts
+  Scenario Outline: AML Case - removed before Create Altinn Report -  preparing Alerts
     When I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
@@ -22,9 +23,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | AML - Employee            | SAMI ELSSEID |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
-  Create Altinn Report) - Linking <type> Alert to <customer>
-    When I go to any active alert assigned to: "* " with type: "<type>" and status: "New"
+  Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
+    When I go to any active alert with type: "<type>" and status: "New"
     And I link Alert to New Customer with customerName: "<customer>"
     And I logout from application
 
@@ -37,8 +37,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | CDD - Employee            | TOM HOLLAND      |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
-  Create Altinn Report)
+  Scenario Outline: AML Case - removed before Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -79,8 +78,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | AML - Employee            | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from CDD Case but still visible in Entity link (removed before
-  Create Altinn Report)
+  Scenario Outline: CDD Case - removed before Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -126,8 +124,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | CDD - Employee            | New    | Jens Stoltenberg | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from WLM Case but still visible in Entity link (removed before
-  Create Altinn Report)
+  Scenario Outline: WLM Case - removed before Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -166,9 +163,10 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | WLM - Sanctions & PEP | New    | HENRY CAVILL     |
       | WLM - Employee        | New    | Jens Stoltenberg |
 
+    # Removing after Create Alltinn Report
+
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
-  Create Altinn Report) -  preparing Alerts
+  Scenario Outline: AML Case - removed after Create Altinn Report -  preparing Alerts
     When I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
@@ -181,8 +179,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
 
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed after
-  Create Altinn Report)
+  Scenario Outline: AML Case - removed after Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -230,8 +227,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | AML - Employee            | Triage | SAMI ELSSEID | Reassign |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from CDD Case but still visible in Entity link (removed after
-  Create Altinn Report)
+  Scenario Outline: CDD Case - removed after Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -274,8 +270,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links
       | CDD - Employee            | New    | Jens Stoltenberg |
 
   @DNBPLATMIG-3174
-  Scenario Outline: Case Entity Links - Customer removed from Case but still visible in Entity link (removed after
-  Create Altinn Report)
+  Scenario Outline: WLM Case - removed after Create Altinn Report
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"

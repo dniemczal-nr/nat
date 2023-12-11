@@ -346,7 +346,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I click on link with text: "Make Implicated"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"

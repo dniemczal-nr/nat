@@ -2622,6 +2622,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
+     * in the cell before <br> tag.*/
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
+            + "value: \"([^\"]*)\"$")
+    public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValue(String value, String fieldName,
+                                                                               String firstValue) throws Throwable {
+        value = utils.getOrConvertValue(value);
+        firstValue = utils.getOrConvertValue(firstValue);
+        //Xpaths defined in variables using tag structure
+        String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName,
+                firstValue);
+        String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
+        List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
+        assertThat(textStr.contains(value)).isTrue();
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
     public int iAssertThatThereAreAtLeastRowsInSection(int desiredRowsNum, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
@@ -4914,7 +4931,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER"
      */
-    @And("^I store value in field: \"([^\"]*)\"$")
+    @When("^I store value in field: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
         utils.waitForElementVisibility(By.xpath(xpath));
