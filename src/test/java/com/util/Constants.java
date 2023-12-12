@@ -5,18 +5,18 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
-
-    public static final String sDefaultAppHostname = "ui.qa1.zurich.fs.caws.local";
-    public static final String sDefaultAppPort = "8080";
-    public static final String sDefaultTestEnvironment = "default";
+    public static final String sDefaultTestEnvironment = "qa";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
+    public static final String sAppHostName = "appHostName";
+    public static final String sAppPort = "appPort";
+
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDefaultDBConnectionString = "DbConnectionString";
-    public static final String sDBUsername = "DbUsername";
-    public static final String sDBPassword = "DbPassword";
-    public static final String sDBDriverName = "DbDriverName";
+    public static final String sDefaultDBConnectionString = "dbConnectionString";
+    public static final String sDBUsername = "dbUsername";
+    public static final String sDBPassword = "dbPassword";
+    public static final String sDBDriverName = "dbDriverName";
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
@@ -42,7 +42,7 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
-    public static final String sProjectName = "ProjectName";
+    public static final String sProjectName = "projectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sBatchServerUserName = "batchServerUserName";
