@@ -960,12 +960,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void assignFirstNotLockedAlertToMeUsingHyperlink() {
+        resetResultView();
         boolean found = false;
         while (!found) {
             for (int i = 1; i < 21; i++) {
-                String firstNotLockedAlertIcon = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
-                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
-                String firstNotLockedAssignToMeHyperlink = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr["
+                String firstNotLockedAlertIcon = "//table[contains(@id,'AlertsSearchResults')]//tbody//tr[" + i + "]"
+                        + "//td[contains(@class,'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAssignToMeHyperlink = "//table[contains(@id,'AlertsSearchResults')]//tbody//tr["
                         + i + "]//a[contains(text(),'Assign to me')]";
                 waits.waitForElementToBeClickable(firstAlert);
                 boolean isNotLockedAndReadyToAssign = (utils.isElementPresent(By.xpath(firstNotLockedAlertIcon))
