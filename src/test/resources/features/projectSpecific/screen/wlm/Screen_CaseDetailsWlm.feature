@@ -34,7 +34,7 @@ Feature: [Case][P2] Screen WLM - Case Details
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
-    And I enter value: "Norway" to filter field: "Organization Unit"
+    And I enter value: "Norway PB" to filter field: "Organization Unit"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click element with label: "Alert Management"
     And I am getting Alert ID from main content on Alert Details Page
