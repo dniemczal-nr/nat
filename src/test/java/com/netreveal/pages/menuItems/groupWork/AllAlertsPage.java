@@ -961,6 +961,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void assignFirstNotLockedAlertToMeUsingHyperlink() {
         resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
         boolean found = false;
         while (!found) {
             for (int i = 1; i < 21; i++) {
