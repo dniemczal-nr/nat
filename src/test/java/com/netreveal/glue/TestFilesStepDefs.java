@@ -87,6 +87,11 @@ public class TestFilesStepDefs {
         testDataHandler.writeToConsoleZurichGroupsNames();
     }
 
+    @When("^I remove Zurich groups names")
+    public void iRemoveZurichGroupNames() {
+        testDataHandler.removeZurichGroupsNames();
+    }
+
     @When("I create flag file needed for watchlist files to be processed using {string} aliases file")
     public void iCreateFlagFileNeededForWatchlistFilesToBeProcessed(String nativeAliasesFileName) {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");

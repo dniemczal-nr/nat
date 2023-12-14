@@ -1651,6 +1651,42 @@ public class TestDataHandler {
         }
     }
 
+    public void writeToConsoleZurichGroupsNames() {
+        String[] list = {"DK_S_ZHA",
+                "DK_S_ZHD",
+                "DK_S_ZHC",
+                "DK_S_PRE",
+                "FI_S_ZHA",
+                "FI_S_ZHD",
+                "FI_S_ZHC",
+                "FI_S_PRE",
+                "FI_P_ZHA",
+                "FI_P_ZHD",
+                "FI_P_ZHC",
+                "NO_S_ZHA",
+                "NO_S_ZHD",
+                "NO_S_ZHC",
+                "NO_S_PRE",
+                "NO_P_ZHA",
+                "NO_P_ZHD",
+                "NO_P_ZHC",
+                "SGP_CLAIMS",
+                "SGP_POLICY",
+                "SE_S_ZHA",
+                "SE_S_ZHD",
+                "SE_S_ZHC",
+                "SE_S_PRE"};
+
+        for (String name : list) {
+            System.out.println(name + "_CMPLNC_PRD");
+            System.out.println(name + "_CMPLNC_STG");
+            System.out.println(name + "_CMPLNC_UAT");
+            System.out.println(name + "_INVSTGTR_PRD");
+            System.out.println(name + "_INVSTGTR_STG");
+            System.out.println(name + "_INVSTGTR_UAT");
+        }
+    }
+
     public void removeZurichGroupsNames() {
         String[] list = {"FI_P_ZHA",
                 "FI_P_ZHD",
