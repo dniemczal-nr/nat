@@ -36,8 +36,8 @@ Feature: [WLM_BATCH][P2] Screen WLM - Main Alert Screen
     And I logout from application
 
     Examples:
-      | custName       |
-      | VALENTIN CORIC |
+      | custName     |
+      | MARK RUFFALO |
 
   @DNBPLATMIG-3046
     @DNBPLATMIG-1256
@@ -82,8 +82,8 @@ Feature: [WLM_BATCH][P2] Screen WLM - Main Alert Screen
     And I logout from application
 
     Examples:
-      | custName       | assignedToUser   | distinguishGroup         |
-      | VALENTIN CORIC | Aml Investigator | Prg-NR_Norway_PB_ODD-DNB |
+      | custName     | assignedToUser   | distinguishGroup         |
+      | MARK RUFFALO | Aml Investigator | Prg-NR_Norway_PB_ODD-DNB |
 
   @DNBPLATMIG-3046
     @DNBPLATMIG-1256
@@ -110,8 +110,8 @@ Feature: [WLM_BATCH][P2] Screen WLM - Main Alert Screen
     And I logout from application
 
     Examples:
-      | custName       |
-      | VALENTIN CORIC |
+      | custName     |
+      | MARK RUFFALO |
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-1207

@@ -1,7 +1,7 @@
 @all
 @screen
 @P2
-@CDD_ODD_AlertDetails
+@Screen_IncorrectFieldNamingCddRiskTabRiskScoreAnalysis
 Feature: [CDD_ODD][P2][DNBPLATMIG-1841] Screen CDD ODD - Incorrect field naming for Customer Pillar in CDD Risk Tab & Risk Score Analysis view
 
   Background:
@@ -62,4 +62,60 @@ Feature: [CDD_ODD][P2][DNBPLATMIG-1841] Screen CDD ODD - Incorrect field naming 
       | 999999 | Left  |
       | 999999 | Right |
 
-    # TODO Extend feature: CDD Risk Pillar score visibility
+  @DNBPLATMIG-1841
+  Scenario Outline: Validating visibility of CDD Risk Pillar Score field on CDD Risk tab
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on tab with label: "Override "
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Geography "
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Customer (X)"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Channel (X)"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Product "
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Transactions "
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    When I click on tab with label: "Other (X)"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
+    And I logout from application
+
+
+    Examples:
+      | custID |
+      | 999999 |
+
+  @DNBPLATMIG-1841
+  Scenario Outline: Validating visibility of CDD Risk Pillar Score field on CDD Risk tab
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on link with text: "Risk Score Analysis"
+    # Override tab
+    And I click element by id: "DNB_CRR_PillarOvrAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Geography tab
+    When I click element by id: "DNB_CRR_PillarGeoAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Customer tab
+    When I click element by id: "DNB_CRR_PillarCusAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Channel tab
+    When I click element by id: "DNB_CRR_PillarChnAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Product tab
+    When I click element by id: "DNB_CRR_PillarPrdAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Transactions tab
+    When I click element by id: "DNB_CRR_PillarTrxAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    # Other tab
+    When I click element by id: "DNB_CRR_PillarNAAnalysisDetails<side>tab"
+    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore_<side>"
+    And I logout from application
+
+    Examples:
+      | custID | side  |
+      | 999999 | Left  |
+      | 999999 | Right |
