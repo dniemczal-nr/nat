@@ -109,6 +109,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I select value: "23801050000 - MUSA ABDUL HIR, ZULKIFLI" from dropdown list with name: "PO_SELECTED_NUMBER_B"
     And I enter value: "Test for DNBPLATMIG-822" to text field: "PO_DESCRIPTION"
     And I click button with label: "Save and Exit"
+    And I go to Add Altinn Entity Link
     And I click on icon button in row: "1" in field "Edit" in section name: "Entity Links"
     And I enter value: "Test" to text field: "PO_DESCRIPTION"
     And I click button with label: "Save"
