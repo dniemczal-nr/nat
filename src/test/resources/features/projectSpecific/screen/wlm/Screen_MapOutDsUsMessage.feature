@@ -9,7 +9,6 @@ Feature: [WLM][P1][DNBPLATMIG-4706] Screen WLM - Map out whether the payment wit
     Given I open environment
 
   @DNBPLATMIG-4706
-    @alamakota1
   Scenario Outline: [AC S14] Map out whether the payment within DS_US is a IBIS domestic ACH IATs or a IBIS Canadian ACH
     When I log into application by login: "admin" and password: "password"
     And I send "1" number of messages with name: "DNBPLATMIG-4706_DSUS.xml"
