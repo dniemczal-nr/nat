@@ -30,11 +30,31 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
     Examples:
       | type                      | customer         |
-      | AML - External            | SAMI ELSSEID     |
-      | CDD - Customer Acceptance | CHARLES TAYLOR   |
       | CDD - Employee            | Jens Stoltenberg |
       | WLM - Employee            | Jens Stoltenberg |
       | CDD - Employee            | TOM HOLLAND      |
+
+  @DNBPLATMIG-3174
+  Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
+    When I go to any active alert with type: "<type>" and status: "New"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I link Alert to New Customer with customerName: "<customer>"
+    And I logout from application
+
+    Examples:
+      | type                      | customer         |
+      | CDD - Customer Acceptance | CHARLES TAYLOR   |
+
+  @DNBPLATMIG-3174
+  Scenario Outline: AML Case - removed before Create Altinn Report - Linking AML - External Alert to <customer>
+    When I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "SOURCE_SYSTEM = 'EXTERNAL' AND CUSTOMER_NAME IS NULL AND ROWNUM = 1"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I link Alert to New Customer with customerName: "<customer>"
+    And I logout from application
+
+    Examples:
+      | customer     |
+      | SAMI ELSSEID |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report
@@ -74,7 +94,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
       | domain                    | status | customer     | customer2          | poSelectedNumberA_B               |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
       | AML - Manual              | Triage | SAMI ELSSEID | JOSEPH MADE        | 88010500000 - MADE JOSEPH, JOSEPH |
-      | AML - External            | New    | SAMI ELSSEID | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
+      | AML - External            | Triage | SAMI ELSSEID | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
       | AML - Employee            | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
 
   @DNBPLATMIG-3174
