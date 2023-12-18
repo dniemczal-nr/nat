@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa1";
+    public static final String sRestApiEnvironment = "qa3";
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
