@@ -436,7 +436,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
-    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    @FindBy(xpath = "//a[@class='fg-button ui-button ui-state-default next ui']/span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
     @FindBy(xpath = "//h3/a[contains(@id, 'CaseKeyActiontab')]")
