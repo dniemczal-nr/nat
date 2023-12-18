@@ -19,7 +19,7 @@ public class Config {
 
     public static void setCustomPropertiesFileName() {
         String customPropertiesFilePath = "src/test/resources/config/";
-        if (!appTestEnvironment.equals("default")) {
+        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
             properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
         }
     }
