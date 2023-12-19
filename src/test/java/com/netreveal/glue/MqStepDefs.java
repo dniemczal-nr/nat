@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.netreveal.support.MqHandler;
 import com.netreveal.support.TestDataHandler;
 import com.util.Config;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import static org.assertj.core.api.Assertions.*;
@@ -38,7 +37,7 @@ public class MqStepDefs {
         response = mqHandler.getMsgContaining(enumeration, customerId);
     }
 
-    @And("^I assert that the response contains \"(.*)\"$")
+    @Then("^I assert that the response contains \"(.*)\"$")
     public void iAssertThatTheResponseContains(String contains) {
         assertThat(response)
                 .containsIgnoringCase("<CustomerSourceUniqueId>")
