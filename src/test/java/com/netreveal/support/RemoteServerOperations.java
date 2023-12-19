@@ -23,7 +23,7 @@ public class RemoteServerOperations {
     private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {

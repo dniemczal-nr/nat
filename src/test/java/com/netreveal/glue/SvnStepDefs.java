@@ -12,7 +12,7 @@ public class SvnStepDefs {
     private SvnClient svnClient = new SvnClient();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     @When("I get Test Users xml file from SVN and put it locally")
     public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {

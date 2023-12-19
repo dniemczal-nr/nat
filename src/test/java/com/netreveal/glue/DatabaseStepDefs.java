@@ -19,7 +19,7 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {

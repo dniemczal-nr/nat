@@ -19,7 +19,7 @@ public class TestFilesStepDefs {
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -85,6 +85,11 @@ public class TestFilesStepDefs {
     @When("^I write Zurich groups names")
     public void iWriteZurichGroupNames() {
         testDataHandler.writeToConsoleZurichGroupsNames();
+    }
+
+    @When("^I remove Zurich groups names")
+    public void iRemoveZurichGroupNames() {
+        testDataHandler.removeZurichGroupsNames();
     }
 
     @When("I create flag file needed for watchlist files to be processed using {string} aliases file")

@@ -11,8 +11,8 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
-    private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appHostName = System.getProperty(appHostnameKey);
+    private static final String appPort = System.getProperty(appPortKey);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
@@ -54,8 +54,8 @@ public class Config {
             bundle = getResourceBundle();
         }
         if (withAppHostNamePrefix) {
-            value = bundle.getString(appHostName + "." + s);
-            System.out.println("Property Loaded: '" + appHostName + "." + s + "=" + value + "'");
+            value = bundle.getString(getAppHostName() + "." + s);
+            System.out.println("Property Loaded: '" + getAppHostName() + "." + s + "=" + value + "'");
         } else {
             value = bundle.getString(s);
             System.out.println("Property Loaded: '" + s + "=" + value + "'");
@@ -64,13 +64,13 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }
@@ -197,12 +197,11 @@ public class Config {
     }
 
     public static String getAppHostName() {
-        System.out.println("Application Host Name: '" + appHostName + "'");
-        return appHostName;
+        return appHostName != null ? appHostName : getProperty(sAppHostName, false);
     }
 
     public static String getAppPort() {
-        return appPort;
+        return appPort != null ? appPort : getProperty(sAppPort, false);
     }
 
     public static String getSvnUsername() {

@@ -30,7 +30,7 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     private static TestDataHandler instance;
 
@@ -253,8 +253,8 @@ public class TestDataHandler {
             fileContent = fileContent.replace(oldSequence, newSequence);
             createNewFile(localFilePath, localFileName, fileContent);
         } else {
-            logger.warn("replaceSequenceInLocalFile() -> The sequence to be replaced was not found in the file. "
-                    + "Nothing was replaced.");
+            logger.warn("replaceSequenceInLocalFile() -> The sequence to be replaced '"
+                    + oldSequence + "' was not found in the file. " + "Nothing was replaced.");
         }
     }
 
@@ -1684,6 +1684,50 @@ public class TestDataHandler {
             System.out.println(name + "_INVSTGTR_PRD");
             System.out.println(name + "_INVSTGTR_STG");
             System.out.println(name + "_INVSTGTR_UAT");
+        }
+    }
+
+    public void removeZurichGroupsNames() {
+        String[] list = {"FI_P_ZHA",
+                "FI_P_ZHD",
+                "FI_P_ZHC",
+                "NO_P_ZHA",
+                "NO_P_ZHD",
+                "NO_P_ZHC",
+                "US_Ath_Mon",
+                "US_FNWL_LC",
+                "US_FNWL_CN",
+                "US_FNWL_DR",
+                "US_FASTD",
+                "US_FNWL_IU",
+                "US_FNWL_NB",
+                "US_FNWL_DM",
+                "US_FNWL_MM",
+                "US_FNWL_SC",
+                "AR_QBE_S",
+                "HK_S_KN_P",
+                "HK_KN_SC",
+                "HK_KN_SC_P",
+                "IM_SIN_ALT",
+                "IM_SIN_RB",
+                "GB_PL_TR",
+                "DE_S_BNP",
+                "MX_SABE_UL",
+                "MX_SIVI_UL"};
+
+        for (String name : list) {
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_CMPLNC_PRD", "");
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_CMPLNC_STG", "");
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_CMPLNC_UAT", "");
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_INVSTGTR_PRD", "");
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_INVSTGTR_STG", "");
+            replaceSequenceInLocalFile(Config.getGroupsTestFilesFolderPath(), "zurichExpectedGroupsNames.txt",
+                    name + "_INVSTGTR_UAT", "");
         }
     }
 

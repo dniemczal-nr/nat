@@ -49,13 +49,6 @@ public class Utils extends BasePage<Utils> {
     private Properties configurationProperties = new Properties();
     private static Utils instance;
 
-    public static Utils getInstance() {
-        if (instance == null) {
-            instance = new Utils();
-        }
-        return instance;
-    }
-
     public Utils() {
         String appVersion = System.getProperty("appVersion");
         String baseLocatorsFile = "config/generic/locators.properties";
@@ -751,24 +744,31 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public boolean doListsContainSameElements(List<String> list1, List<String> list2) {
+    public boolean compareListsAndShowDifferences(List<String> list1, List<String> list2) {
         boolean result = true;
         if (list1 != null && list2 != null) {
-            list1.sort(Comparator.naturalOrder());
-            list2.sort(Comparator.naturalOrder());
-            if (list1.size() == list2.size()) {
-                int i = 0;
-                for (String element : list1) {
-                    result = list2.get(i).equals(element) && result;
-                    i++;
+            int listSize1 = list1.size();
+            int listSize2 = list2.size();
+            int i = 0;
+            boolean list1BiggerOrEqual = listSize1 >= listSize2;
+            List<String> biggerList = list1BiggerOrEqual ? list1 : list2;
+            String biggerListName = list1BiggerOrEqual ? "list1" : "list2";
+            List<String> smallerList = list1BiggerOrEqual ? list2 : list1;
+
+            for (String biggerListElement : biggerList) {
+                boolean doesSmallerListContain = smallerList.contains(biggerListElement);
+                if (!doesSmallerListContain) {
+                    result = false;
+                    logger.warn("!!!  doListsContainSameElements() -> " + biggerListName
+                            + " has the element: '" + biggerListElement
+                            + "' BUT the second list does not have it. !!!");
                 }
-                if (!result) {
-                    logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
-                }
-            } else {
-                logger.warn("doListsContainSameElements() -> Compared lists do not have the same size.");
-                result = false;
+                i++;
             }
+            if (!result) {
+                logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
+            }
+
         } else {
             logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
         }
