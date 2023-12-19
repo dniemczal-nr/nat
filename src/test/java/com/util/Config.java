@@ -291,4 +291,33 @@ public class Config {
                 return null;
         }
     }
+
+    public static String getMqChannel() {
+        return getProperty(sMqChannel, false);
+    }
+
+    public static String getQManager() {
+        return getProperty(sQManager, false);
+    }
+
+    public static String getCustomerInputQueueName() {
+        return getProperty(sCustomerInputQueueName, false);
+    }
+
+    public static String getCusSloOneQueueName() {
+        return getProperty(sCusSloOneQueueName, false);
+    }
+
+    public static String getMqUserId() {
+        return getProperty(sMqUserId, false);
+    }
+
+    public static String getMqUserPassword() {
+        return getProperty(sMqUserPassword, false);
+    }
+
+    public static String getMqPort() {
+        return getProperty(sMqPort, false);
+    }
+
 }
