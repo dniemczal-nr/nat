@@ -30,7 +30,7 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     private static TestDataHandler instance;
 

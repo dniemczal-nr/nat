@@ -19,7 +19,7 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {

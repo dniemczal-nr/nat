@@ -50,7 +50,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     protected WebElement processingTable;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    public Utils utils = Utils.getInstance();
+    public Utils utils = new Utils();
     public Waits waits = new Waits();
 
     public String getsHeaderPath() {

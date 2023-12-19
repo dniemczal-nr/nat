@@ -22,7 +22,7 @@ public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
     private CommonNetRevealPage commonNetRevealPage;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;

@@ -49,13 +49,6 @@ public class Utils extends BasePage<Utils> {
     private Properties configurationProperties = new Properties();
     private static Utils instance;
 
-    public static Utils getInstance() {
-        if (instance == null) {
-            instance = new Utils();
-        }
-        return instance;
-    }
-
     public Utils() {
         String appVersion = System.getProperty("appVersion");
         String baseLocatorsFile = "config/generic/locators.properties";

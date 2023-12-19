@@ -25,7 +25,7 @@ public class CaseStepDefs {
     private CaseAuditLogPage caseAuditLogPage;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
