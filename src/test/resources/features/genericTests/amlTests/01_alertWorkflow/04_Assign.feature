@@ -19,7 +19,11 @@ Feature: AML - 004 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-
+      | Status          | New                       |
+    And I select the first Main Customer link of alert on All Alerts Page
+    And I navigate to "Cases" tab on Customer Details Page
+    And I link Customer To new Case in Cases tab on Customer Details Page
+    And I click back button on Case Details Page
     And I assign first not locked Alert using first Related Cases hyperlink on Alert Details Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page

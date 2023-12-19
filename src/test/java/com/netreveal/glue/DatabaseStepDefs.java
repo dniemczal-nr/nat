@@ -24,7 +24,7 @@ public class DatabaseStepDefs {
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {

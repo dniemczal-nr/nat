@@ -19,9 +19,10 @@ Feature: AML - 008 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
+    Then I assert that Alert status is "Triage" on Alert Details Page
+    When I select key action "Assign" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     And I select specific user: "<assignedToUser>" from user result list on the User Search page
     Then I assert that Alert status is "Triage" on Alert Details Page
