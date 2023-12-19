@@ -426,7 +426,7 @@ public class DatabaseDataHandler {
                 .append(")");
         String query = "select c.CUSTOMER_SOURCE_REF_ID from CUSTOMERS c "
                 + "\n where c.customer_source_ref_id in " + idQueryCondition;
-        System.out.println(query);
+        logger.info("I get CUSTOMERS ids from DB using the query:\n" + query);
         netRevealDatabase.loadSingleQueryResultSet(query);
         List<String> customerIdsFoundInDb
                 = netRevealDatabase.getSingleColumnValuesFromResultSet("customer_source_ref_id");
@@ -440,13 +440,13 @@ public class DatabaseDataHandler {
 
     public boolean doExpectedCustomersExistInDb(List<String> customerIdsToFindInDb) {
         List<String> customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
-        boolean areListsEqual = utils.doListsContainSameElements(customerIdsToFindInDb, customerIdsFoundInDb);
+        boolean areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
         int attempts = 300;
         String message = "";
         while (!areListsEqual && attempts > 0) {
             utils.waitFor("1");
             customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
-            areListsEqual = utils.doListsContainSameElements(customerIdsToFindInDb, customerIdsFoundInDb);
+            areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
             if (!areListsEqual) {
                 message = "Waiting to find expected CUSTOMERs entries in DB. " + --attempts
                         + " attempts left.";
