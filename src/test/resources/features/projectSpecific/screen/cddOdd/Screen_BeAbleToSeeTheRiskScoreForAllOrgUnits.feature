@@ -21,7 +21,7 @@ Feature: [CDD][P2][DNBPLATMIG-1563][DNBPLATMIG-2095][DNBPLATMIG-3128] Screen CDD
     Then I see value: "DNNO" in field: " ORG_UNIT" in the table
     When I click on link in row: "1" in field "CUSTOMER_SOURCE_REF_ID" in section name: "Holistic Customer View for all Organization Units"
     Then I see value: "<extendedCustName>" in field: "pairRight fieldspan_EIM_BioSummary_name"
-    When I click on tab with label: "CDD Risk - All Orgs"
+    When I click on tab with part of label: "CDD Risk - All Orgs"
     Then I see value: "DNCN" in field: " ORG_UNIT" in the table
     When I click on tab with label: "Summary"
     Then I see value: "WLM Norway" in field: "pairRight fieldspan_EIM_BioSummary_orgUnit"

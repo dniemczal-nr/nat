@@ -351,7 +351,8 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"
     And I run test for following jira stories: "DNBPLATMIG-763,DNBPLATMIG-761"
-    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    And I logout from application
 
     Examples:
       | custName        | caseName         |

@@ -1,0 +1,186 @@
+<Message>
+<Id><![CDATA[Scenario 5...]]></Id>
+<Type><![CDATA[XML-XSLT]]></Type>
+<Sequence><![CDATA[EXTERNAL-SCORING]]></Sequence>
+<Data><![CDATA[
+<CicGeneral>
+	<acctUsage>Y</acctUsage>
+	<alertFlag>Y</alertFlag>
+	<amlHitsOddMon>N</amlHitsOddMon>
+	<amlSars>N</amlSars>
+	<busWithCountry>N</busWithCountry>
+	<businessArea>MA</businessArea>
+	<businessSubarea>PV</businessSubarea>
+	<businessArea77>MA</businessArea77>
+	<!-- Business area of the customer can be derived from Org unit by picking first 2 digits. eg if Org unit is PBDK then this field has a value of MA-->
+	<businessSubarea77>PV</businessSubarea77>
+	<!-- Logic to be derived. ref to confluence page for the rules -->
+	<channel>FRONT</channel>
+	<contName>Test for this ticket</contName>
+	<createdBy>0</createdBy>
+	<creationTimestamp>202006221122</creationTimestamp>
+	<customerId>DNNO5015016</customerId>
+	<CustomerId77>DNNO5015016</CustomerId77>
+	<!-- CustomerId according to the new org. structure in Detica v7.7(Org unit code + PartyId)-->
+	<PartyId>FX501516</PartyId>
+	<customerIdType>RE</customerIdType>
+	<customerProspect>P</customerProspect>
+	<customerType>P</customerType>
+	<customerType77>P</customerType77>
+	<!-- CustomerType v.77 for  Retail (R) = Personal (P) -->
+	<dob>2006/04/16</dob>
+	<employDnbnor>N</employDnbnor>
+	<employer>NA</employer>
+	<employeenumber>8763</employeenumber>
+	<!-- employeenumber if the customer is the employee of DNB  v.77 -->
+	<customersegment>PERS</customersegment>
+	<selskapsformkode/>
+	<!--New in  v.77-->
+	<relationshipMgrId>ABC0987</relationshipMgrId>
+	<!--AB Id of the Relationship manager  v.77-->
+	<cancelledDate/>
+	<!--New in  v.77-->
+	<customersegment/>
+	<!--Field to identify Person, Business, Public autorities v.77-->
+	<residenceflag>Y</residenceflag>
+	<!-- New to v.77-->
+	<specialattentionflag>N</specialattentionflag>
+	<!-- New to v.77-->
+	<deceasedflag>N</deceasedflag>
+	<!-- New to v.77-->
+	<bankruptflag>N</bankruptflag>
+	<!-- New to v.77-->
+	<neringssegmentkode/>
+	<!-- New to v.77-->
+	<customerStatus77>ACTIVE</customerStatus77>
+	<!-- New to v.77 Passive or Active-->
+	<publicidtype>OP</publicidtype>
+	<!-- New to v.77 OP , OF , OU , KP , KF , KB ,PB, KU, GF and Null (ingen verdi)-->
+	<faceToFace>Y</faceToFace>
+	<faceToFaceInfo>Vergen har registrert kundens opplysninger i webskjema i nettbanken</faceToFaceInfo>
+	<furtherInvestigation>Y</furtherInvestigation>
+	<gender>GN0001</gender>
+	<grossIncome> 0</grossIncome>
+	<grossValueIntTrx>A</grossValueIntTrx>
+	<hbBusRegNr>00981276957</hbBusRegNr>
+	<incomeDeclar>A</incomeDeclar>
+	<intTrx>Y</intTrx>
+	<legitIssueDt>20180717</legitIssueDt>
+	<legitIssuePlace>Iraq</legitIssuePlace>
+	<legitIssuedBy>Iraq</legitIssuedBy>
+	<legitNumber>012737173</legitNumber>
+	<legitType>PP</legitType>
+	<logon>H200X80</logon>
+	<maxIntTrxSize>A</maxIntTrxSize>
+	<nationalityCode>PL</nationalityCode>
+	<nationalId>DNNO5015016</nationalId>
+	<nrIntTrx>A</nrIntTrx>
+	<nrTrxNaCountries>A</nrTrxNaCountries>
+	<occupation>NA</occupation>
+	<organizationUnit>
+		<code>PMNO</code>
+	</organizationUnit>
+	<organizationUnit77>
+		<code>PMNO</code>
+	</organizationUnit77>
+	<!-- Organization code according to the new org. structure in Detica v7.7-->
+	<parentName>DNB ASA</parentName>
+	<rescoreFlag>N</rescoreFlag>
+	<sourceSystem>KVH</sourceSystem>
+	<srcCap>000</srcCap>
+	<srcCapSat>Y</srcCapSat>
+	<statusFlag>0</statusFlag>
+	<title>NA</title>
+	<valueTrxNaCountries>A</valueTrxNaCountries>
+	<cicPersons>
+		<cicPerson>
+			<CheckType>PEPAndSanction</CheckType>
+			<countryOfResidence>IQ</countryOfResidence>
+			<countryOrigin>PL</countryOrigin>
+			<dob>2005/05/16</dob>
+			<firstName>Bartek</firstName>
+			<gender>GN0001</gender>
+			<lastName>Szymocha</lastName>
+			<nationalId>16040612345</nationalId>
+			<nationalityCode>PL</nationalityCode>
+			<PersonNationalId>16060675077</PersonNationalId>
+			<PersonPartyId>FX501516</PersonPartyId>
+			<personType>OWNR</personType>
+		</cicPerson>
+	</cicPersons>
+	<cicPersons77>
+		<!--New cicPersons77 for Detica Migration v7.7 -->
+		<cicPerson77>
+			<CustomerId77>DNNO5015016</CustomerId77>
+			<organizationUnit77>
+				<code>PMNO</code>
+			</organizationUnit77>
+			<!-- Organization code according to the new org. structure in Detica v7.7-->
+			<PersonPartyId>FX501516</PersonPartyId>
+			<CheckType>PEPAndSanction</CheckType>
+			<age>15</age>
+			<!-- New to v.77 -->
+			<customerStatus77>ACTIVE</customerStatus77>
+			<!-- New to v.77 Passive or Active-->
+			<publicidtype>OP</publicidtype>
+			<!-- New to v.77 OP , OF , OU , KP , KF , KB ,PB, KU, GF and Null (ingen verdi)-->
+			<countryOfResidence>IQ</countryOfResidence>
+			<customerType77>P</customerType77>
+			<!-- CustomerType v.77 for  Retail (R) = Personal (P) -->
+			<countryOrigin>PL</countryOrigin>
+			<dob>2005/05/16</dob>
+			<firstName>Bartek</firstName>
+			<gender>GN0001</gender>
+			<lastName>Szymocha</lastName>
+			<nationalId>724406472</nationalId>
+			<nationalityCode>PL</nationalityCode>
+			<PersonNationalId>724406472</PersonNationalId>
+			<customercategory>CU</customercategory>
+			<!--If the person is customer of DNB then this field has a value of CU -->
+		</cicPerson77>
+	</cicPersons77>
+	<cicAddresses>
+		<cicAddress>
+			<AddressId>COM_PBDKFX3031323334353627</AddressId>
+			<!-- AddressType + CustomerId77 -->
+			<addressType>COM</addressType>
+			<email>Szymocha@nowyswiat.online</email>
+			<mobile>72440647278</mobile>
+			<CustomerId77>DNNO5015016</CustomerId77>
+			<!--CustomerId of the person listed in cicPerson -->
+			<PersonPartyId>FX501516</PersonPartyId>
+			<!--PartyId of the person listed in cicPerson -->
+			<FromTimestamp/>
+			<!-- Required for version 77 -->
+			<ToTimestamp/>
+		</cicAddress>
+		<cicAddress>
+			<AddressId>MAIN_PBDKFX3031323334353627</AddressId>
+			<!-- AddressType + CustomerId77 -->
+			<line1>Backers 690</line1>
+			<addressType>MAIN</addressType>
+			<country>PL</country>
+			<zipCode>4043</zipCode>
+			<CustomerId77>DNNO5015016</CustomerId77>
+			<!--CustomerId of the person listed in cicPerson -->
+			<PersonPartyId>FX501516</PersonPartyId>
+			<!--PartyId of the person listed in cicPerson -->
+			<FromTimestamp/>
+			<!-- Required for version 77 -->
+			<ToTimestamp/>
+		</cicAddress>
+		<cicAddress>
+			<addressType>CONTR</addressType>
+		</cicAddress>
+	</cicAddresses>
+	<cicBankRelations>
+		<cicBankRelation>
+			<bankRelation>BET</bankRelation>
+			<Deleted>N</Deleted>
+			<FromTimestamp>202012111257</FromTimestamp>
+			<ToTimestamp>202512111257</ToTimestamp>
+			<description>NA</description>
+		</cicBankRelation>
+	</cicBankRelations>
+</CicGeneral>]]></Data>
+</Message>

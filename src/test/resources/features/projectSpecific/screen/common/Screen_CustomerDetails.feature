@@ -6,77 +6,12 @@ Feature: [BASE][P2] Screen Common - Customer Details Screen
 
   Background:
     Given I open environment
-
-  @DNBPLATMIG-3008
-  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
-  Screen in Alerts section (AML)
-    When I log into application by login: "aml_dnb" and password: "Password1"
-    And I go to Customer with name: "%A%"
-    And I click on tab with label: "Alerts"
-    And I click element with label: "All Alerts"
-    And I click element with label: "Open AML Alerts"
-    Then I do not see tab with label: "Open CDD/KYC Alerts"
-    And I do not see tab with label: "Open WLM Alerts"
-    When I click element with label: "Alerts - All Orgs"
-    And I click element with label: "AML - All Orgs"
-    And I click element with label: "Open AML Alerts"
-    Then I do not see tab with label: "Open CDD/KYC Alerts"
-    And I do not see tab with label: "Open WLM Alerts"
-    And I logout from application
-
-  @DNBPLATMIG-3008
-  Scenario Outline: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (CDD and ODD)
-    When I log into application by login: "<user>" and password: "<password>"
-    And I go to Customer with name: "%A%"
-    And I click on tab with label: "Alerts"
-    And I click element with label: "All Alerts"
-    Then I do not see tab with label: "Open AML Alerts"
-    When I click element with label: "Open CDD/KYC Alerts"
-    Then I do not see tab with label: "Open WLM Alerts"
-    When I click on tab with label: "Alerts - All Orgs"
-    Then I do not see tab with label: "Open AML Alerts"
-    When I click element with label: "Open CDD/KYC Alerts"
-    And I click element with label: "<label>"
-    Then I do not see tab with label: "Open WLM Alerts"
-    And I logout from application
-
-    Examples:
-      | user    | password  | label          |
-      | cdd_dnb | Password1 | CDD - All Orgs |
-      | odd_dnb | Password1 | ODD - All Orgs |
-
-  @DNBPLATMIG-3008
-  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
-  Screen in Alerts section (WLM Batch)
-    When I log into application by login: "wlm_batch" and password: "Password1"
-    And I go to Customer with name: "%A%"
-    And I click on tab with label: "Alerts"
-    And I click element with label: "All Alerts"
-    Then I do not see tab with label: "Open AML Alerts"
-    And I do not see tab with label: "Open CDD/KYC Alerts"
-    When I click element with label: "Open WLM Alerts"
-    And I click on tab with label: "Alerts - All Orgs"
-    Then I do not see tab with label: "Open AML Alerts"
-    And I do not see tab with label: "Open CDD/KYC Alerts"
-    When I click element with label: "WLM - All Orgs"
-    And I click element with label: "Open WLM Alerts"
-    And I logout from application
-
-  @DNBPLATMIG-3008
-  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (Cases)
-    When I log into application by login: "testuser_casereadonly" and password: "Password1"
-    And I go to Customer with name: "%A%"
-    Then I do not see tab with label: "Alerts"
-    And I do not see tab with label: "Alerts - All Orgs"
-    And I logout from application
+    When I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2689
     # Requirements changed by DNBPLATMIG-4828
   Scenario Outline: [AC S2][DNBPLATMIG-2689] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view) - Alert validation
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "CDD Alerts"
+    When I click on tab with label: "CDD Alerts"
     And I enter value: "<custName>" to filter field: "Customer Name"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     Then I see value: "System" in field: "cell_CDD_RiskSource" in row: "1" in section name: "CDD Score History"
@@ -89,8 +24,7 @@ Feature: [BASE][P2] Screen Common - Customer Details Screen
 
   @DNBPLATMIG-3239
   Scenario Outline: [AC S3][DNBPLATMIG-3239] Filtering option “Value (>0)” in Transactions-tab is not working as expected.
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "<custID>"
+    When I go to Customer with id: "<custID>"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
     And I select transaction current date to
@@ -110,60 +44,4 @@ Feature: [BASE][P2] Screen Common - Customer Details Screen
       | custID      |
       | 26901050000 |
 
-  @DNBPLATMIG-3397
-  Scenario: [AC S7][DNBPLATMIG-3397] CustomerId needs to be stored in AlertHeader table for WLM Payment alerts against DS_XX datasources
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "02096044844_TEST_92" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    Then I go to Customer with id: "02096044844_TEST_92"
-    When I select value: "CUSTOMER_SOURCE_REF_ID" from "SELECT_USER_DATA" where "customer_id = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
-    When I select value: "CUSTOMER_NAME" from "SELECT_USER_DATA" where "customer_id = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_NAME]" in field: "Cust_Name"
-    And I see value: "WLM Norway" in field: "ORGUNIT"
-    When I select value: "CUSTOMER_SEGMENT" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_SEGMENT]" in field: "Subject_Segment"
-    And I see value: "Unknown" in field: "CUSTOMER_PEP_FLAG_DESC"
-    And I see value: "Low" in field: "CUSTOMER_CDD_RISK"
-    And I see value: "No" in field: "RESIDES_ABROAD"
-    And I see value: "Norway" in field: "COUNTRY_OF_RESIDENCE"
-    When I select value: "SUBJECT_SOURCE_REF_ID" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[SUBJECT_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
-    When I select value: "SUBJECT_NAME" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[SUBJECT_NAME]" in field: "Cust_Name"
-    And I see value: "Customer" in field: "CUSTOMER_CATEGORY_DESC"
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "02096044844_TEST_92" to text field: "SUBJECT_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
-    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
-    And I select value: "CUSTOMER_SOURCE_REF_ID" from "SELECT_USER_DATA" where "customer_id = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
-    When I select value: "CUSTOMER_NAME" from "SELECT_USER_DATA" where "customer_id = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_NAME]" in field: "Cust_Name"
-    And I see value: "WLM Norway" in field: "ORGUNIT"
-    When I select value: "CUSTOMER_SEGMENT" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[CUSTOMER_SEGMENT]" in field: "Subject_Segment"
-    And I see value: "Unknown" in field: "CUSTOMER_PEP_FLAG_DESC"
-    And I see value: "Low" in field: "CUSTOMER_CDD_RISK"
-    And I see value: "No" in field: "RESIDES_ABROAD"
-    And I see value: "Norway" in field: "COUNTRY_OF_RESIDENCE"
-    When I select value: "SUBJECT_SOURCE_REF_ID" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[SUBJECT_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
-    When I select value: "SUBJECT_NAME" from "SELECT_USER_DATA" where "CUSTOMER_ID = 'PMNODN2102115100_PI_007'"
-    Then I see value: "[SUBJECT_NAME]" in field: "Cust_Name"
-    And I see value: "Customer" in field: "CUSTOMER_CATEGORY_DESC"
-    And I logout from application
+

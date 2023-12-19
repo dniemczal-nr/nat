@@ -1,0 +1,100 @@
+<Message xmlns:xsd="test">
+              <Id>Finland</Id>
+              <Type>SWIFT_ISO_20022_TRANSFORMER</Type>
+              <Sequence>SWIFT_ISO_20022_FI</Sequence>
+              <MsgDirect>TO_NETWORK</MsgDirect>
+              <Data>
+                            <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08" xmlns:SwInt="urn:intercope:box:miintf:xsd:$SwInt" xmlns:bmi="urn:intercope:box:miintf:xsd:$miintf" xmlns:Sw="urn:swift:snl:ns.Sw">
+                                          <FIToFICstmrCdtTrf>
+                                                         <GrpHdr>
+                                                                       <MsgId>NONREF</MsgId>
+                                                                       <CreDtTm>2018-08-30T09:30:47+01:00</CreDtTm>
+                                                                       <NbOfTxs>1</NbOfTxs>
+                                                                       <SttlmInf>
+                                                                                     <SttlmMtd>CLRG</SttlmMtd>
+                                                                                     <ClrSys>
+                                                                                                   <Cd>TGT</Cd>
+                                                                                     </ClrSys>
+                                                                       </SttlmInf>
+                                                         </GrpHdr>
+                                                         <CdtTrfTxInf>
+                                                                       <PmtId>
+                                                                                     <InstrId>20220613002</InstrId>
+                                                                                     <EndToEndId>gww77777</EndToEndId>
+                                                                                     <UETR>8a562c67-ca16-48ba-b074-63481be6f011</UETR>
+                                                                       </PmtId>
+                                                                       <IntrBkSttlmAmt Ccy="EUR">100</IntrBkSttlmAmt>
+                                                                       <IntrBkSttlmDt>2022-06-19</IntrBkSttlmDt>
+                                                                       <ChrgBr>SHAR</ChrgBr>
+                                                                       <InstgAgt>
+                                                                                     <FinInstnId>
+                                                                                                   <BICFI>CRESUS33XXX</BICFI>
+                                                                                     </FinInstnId>
+                                                                       </InstgAgt>
+                                                                       <InstdAgt>
+                                                                                     <FinInstnId>
+                                                                                                   <BICFI>DNBAGB2LXXX</BICFI>
+                                                                                     </FinInstnId>
+                                                                       </InstdAgt>
+                                                                       <Dbtr>
+                                                                                     <Nm>ABC Corporation</Nm>
+                                                                                     <PstlAdr>
+                                                                                                   <StrtNm>Times Square</StrtNm>
+                                                                                                   <BldgNb>7</BldgNb>
+                                                                                                   <PstCd>NY 10036</PstCd>
+                                                                                                   <TwnNm>New York</TwnNm>
+                                                                                                   <Ctry>US</Ctry>
+                                                                                     </PstlAdr>
+                                                                       </Dbtr>
+                                                                       <DbtrAcct>
+                                                                                     <Id>
+                                                                                                   <Othr>
+                                                                                                                 <Id>1234568400</Id>
+                                                                                                   </Othr>
+                                                                                     </Id>
+                                                                       </DbtrAcct>
+                                                                       <DbtrAgt>
+                                                                                     <FinInstnId>
+                                                                                                   <BICFI>CRESUS33XXX</BICFI>
+                                                                                                   <ClrSysMmbId>
+                                                                                                                 <ClrSysId>
+                                                                                                                               <Cd>USABA</Cd>
+                                                                                                                 </ClrSysId>
+                                                                                                                 <MmbId>026009179</MmbId>
+                                                                                                   </ClrSysMmbId>
+                                                                                     </FinInstnId>
+                                                                       </DbtrAgt>
+                                                                       <CdtrAgt>
+                                                                                     <FinInstnId>
+                                                                                                   <BICFI>NWBKGB2LXXX</BICFI>
+                                                                                                   <ClrSysMmbId>
+                                                                                                                 <ClrSysId>
+                                                                                                                               <Cd>GBDSC</Cd>
+                                                                                                                 </ClrSysId>
+                                                                                                                 <MmbId>601613</MmbId>
+                                                                                                   </ClrSysMmbId>
+                                                                                     </FinInstnId>
+                                                                       </CdtrAgt>
+                                                                       <Cdtr>
+                                                                                     <Nm>OSAMA BIN LADEN</Nm>
+                                                                                     <PstlAdr>
+                                                                                                   <StrtNm>Mark Lane</StrtNm>
+                                                                                                   <BldgNb>55</BldgNb>
+                                                                                                   <PstCd>EC3R7NE</PstCd>
+                                                                                                   <TwnNm>London</TwnNm>
+                                                                                                   <Ctry>GB</Ctry>
+                                                                                     </PstlAdr>
+                                                                       </Cdtr>
+                                                                       <CdtrAcct>
+                                                                                     <Id>
+                                                                                                   <IBAN>GB29NWBK60161331926819</IBAN>
+                                                                                     </Id>
+                                                                       </CdtrAcct>
+                                                                       <RmtInf>
+                                                                                     <Ustrd>CINV/ABCD1234</Ustrd>
+                                                                       </RmtInf>
+                                                         </CdtTrfTxInf>
+                                          </FIToFICstmrCdtTrf>
+                            </Document>
+              </Data>
+</Message>

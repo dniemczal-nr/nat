@@ -1095,6 +1095,20 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitForProcessingEnd();
     }
 
+    @When("^I assign to me the current Alert if it is not already assigned to me$")
+    public void iAssignToMeTheCurrentAlertIfItIsNotAlreadyAssignedToMe() throws Throwable {
+        try {
+            genericStep.iSeeKeyActionButtonWithLabel("Assign To Me");
+            iClickKeyActionAMLButtonWithLabel("Assign To Me");
+        } catch (TimeoutException | NoSuchElementException e) {
+            try {
+                iClickKeyActionWLMButtonWithLabel("Assign To Me");
+            } catch (TimeoutException | NoSuchElementException ex) {
+                System.out.println("Alert is already assigned to the current user");
+            }
+        }
+    }
+
     @And("^I go to Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch List "
             + "Manager]*)\"$")
     public void iGoToAlertWithIdRelatingCustomerIdWithView(String alertId, String customerId, String view)

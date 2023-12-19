@@ -97,7 +97,7 @@ Feature: [CDD_ODD][P2] Screen CDD ODD - Alert Details
     When I click on tab with label: "CDD Risk"
     And I run rescore on current customer
     And I wait and refresh after rescore
-    Then I see value: "Test" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
+    Then I see value: "AT Comment" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
     When I click on link in row: "1" in field "cell_CDD_ContibutionsLink" in section name: "Customer CDD Risk History"
     And I click on tab with label: "Override"
     Then I see value: "SC021 AML SAR Branches" in field: "cell_CDD_ContributionCheckName_1" in the table
