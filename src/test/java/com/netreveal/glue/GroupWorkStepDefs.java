@@ -250,6 +250,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlert();
     }
 
+    @When("^I select the first Main Customer link of alert on All Alerts Page$")
+    public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstAvailableCustomerLinkOfAlert();
+    }
+
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
@@ -346,6 +352,12 @@ public class GroupWorkStepDefs {
     public void comeBackToAllAlertsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.comeBackToAllAlertsPage();
+    }
+
+    @Then("I click back button on Case Details Page")
+    public void iClickBackButtonOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickBackButton();
     }
 
     @When("^I select key action type: \"(.*)\"$")
@@ -2118,7 +2130,7 @@ public class GroupWorkStepDefs {
     @When("I continue mass action filling Comment in Mass Action Popup on All Alerts Page")
     public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        utils = Utils.getInstance();
+        utils = new Utils();
         allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("Test"));
     }
 
@@ -2137,14 +2149,14 @@ public class GroupWorkStepDefs {
     @When("I fill and remember Comment on All Alerts Page")
     public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        utils = Utils.getInstance();
+        utils = new Utils();
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
-        utils = Utils.getInstance();
+        utils = new Utils();
         alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
@@ -2163,7 +2175,7 @@ public class GroupWorkStepDefs {
     @When("^I select the first available link on customer All Alerts Page$")
     public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstAvailableLinkOnCustomer();
+        allAlertsPage.selectFirstAvailableCustomerLinkOfAlert();
     }
 
     @Then("I assert that I cannot see action {string} to choose on Mass Action popup on All Alerts Page")

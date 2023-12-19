@@ -33,7 +33,7 @@ public class TestDataHandler {
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
 
     private static TestDataHandler instance;
 

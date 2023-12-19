@@ -37,7 +37,7 @@ public class LoginPage extends BasePage<LoginPage> {
     private WebElement swaSimulationLoginTextISP;
 
     protected Waits waits = new Waits();
-    private Utils utils = Utils.getInstance();
+    protected Utils utils = new Utils();
 
     public static LoginPage initLoginPage() {
         return new LoginPage();

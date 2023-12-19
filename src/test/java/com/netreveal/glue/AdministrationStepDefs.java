@@ -19,7 +19,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
-    private Utils utils = Utils.getInstance();
+    private Utils utils = new Utils();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;

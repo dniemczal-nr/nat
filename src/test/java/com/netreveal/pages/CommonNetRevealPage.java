@@ -57,7 +57,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     protected WebElement noRecordsFound;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    public Utils utils = Utils.getInstance();
+    public Utils utils = new Utils();
     public Waits waits = new Waits();
 
     public String getsHeaderPath() {
@@ -103,6 +103,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(backButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public WebElement getBackButton() {

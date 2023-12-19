@@ -72,7 +72,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement alertsSearchResultsTable;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
-    private WebElement firstCustomerName;
+    private WebElement firstMainCustomerName;
 
     @FindBy(xpath = "(//td[contains(@class,'RELATED_CASE')]//img)[1]")
     private WebElement firstRelatedCase;
@@ -716,8 +716,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         firstAvailableAlert.click();
     }
 
-    public void selectFirstAvailableLinkOnCustomer() {
-        waits.waitForElementToBeClickableAndClick(firstCustomerName);
+    public void selectFirstAvailableCustomerLinkOfAlert() {
+        waits.waitForElementToBeClickableAndClick(firstMainCustomerName);
     }
 
     public void goToNextPageIfNotLockedAlertIsNotPresent() {
