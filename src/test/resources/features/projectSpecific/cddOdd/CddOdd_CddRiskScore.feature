@@ -55,8 +55,8 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
 #    Customer Page -> CDD Risk Tab -> Risk Score Analysis View
     When I click on link with text: "Risk Score Analysis"
     Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "CDD_CDDScoreHistoryRight"
+    And I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_CDD_Score " in section id: "DNB_CRR_RiskPillarsScoreListLeft"
+    And I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_CDD_Score " in section id: "DNB_CRR_RiskPillarsScoreListRight"
 #  Search Customer Score -> Result Page -> Customer Score column
     When I select menu option: "Back Office->Search Customer Score" to call screen
     And I enter value: "[CUSTOMER_SOURCE_REF_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"

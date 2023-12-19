@@ -20,6 +20,7 @@ Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Common - Customer Processing Rescore/Ch
     And I wait and refresh after rescore, check value with name: "Test1"
     Then I see value: "Test1" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
     When I click button with label: "Change Risk"
+    And I run test for following jira stories: "DNBPLATMIG-5715"
     And I select value: "Increased" from dropdown list with name: "NEW_ASSIGNED_RISK_LEVEL_ID" in popup section
     And I enter value: "Test2" to text field: "COMMENTS" in popup section
     And I click button with label: "Save" in popup section

@@ -32,6 +32,7 @@ Feature: [BASE][P1] Common - Customer Details Screen
     #CDD Risk History on CDD Alert
     And I click on tab with label: "CDD Risk"
     And I click button with label: "Change Risk"
+    And I run test for following jira stories: "DNBPLATMIG-5715"
     And I select value: "Increased" from dropdown list with name: "NEW_ASSIGNED_RISK_LEVEL_ID" in popup section
     And I enter value: "Test risk change" to text field: "COMMENTS" in popup section
     And I click button with label: "Save" in popup section

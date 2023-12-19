@@ -83,7 +83,7 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     When I run test for following jira stories: "DNBPLATMIG-2404"
-    And I click on link in row: "2" in field "CASE_NAME" in section name: "Matching Cases"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I select value: "Norway PB" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Update Case Details"
     Then I see success containing message: "Workflow action completed."
