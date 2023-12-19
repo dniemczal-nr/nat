@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa1";
+    public static final String sRestApiEnvironment = "qa3";
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
@@ -68,4 +68,11 @@ public class Constants {
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
+    public static final String sMqChannel = "mqChannel";
+    public static final String sQManager = "qManager";
+    public static final String sCustomerInputQueueName = "customerInputQueueName";
+    public static final String sCusSloOneQueueName = "cusSloOneQueueName";
+    public static final String sMqUserId = "mqUserId";
+    public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sMqPort = "mqPort";
 }

@@ -131,8 +131,6 @@ public class RemoteServerConnection {
                 FileUtils.copyInputStreamToFile(inputStream, tempFileFromRemoteDir);
                 String localFileName = new File(localFilePath).getName();
                 localFileName = StringUtils.substring(localFileName, 0, localFileName.length() - 4);
-                System.out.println(StringUtils.substring(tempFileFromRemoteDir.getName(),
-                        0, localFileName.length()));
                 if (StringUtils.equalsIgnoreCase(localFileName, StringUtils.substring(tempFileFromRemoteDir.getName(),
                         0, localFileName.length()))) {
                     result = true;

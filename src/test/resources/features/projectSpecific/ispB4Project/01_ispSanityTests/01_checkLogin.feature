@@ -5,6 +5,7 @@
 @NetRevealLogin
 @OOTB_Sanity
 @IspSanity
+@IspLogin
 
 Feature: 01 NetReveal login permission procedure tests per user
 
