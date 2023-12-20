@@ -60,7 +60,7 @@ public class DatabaseStepDefs {
             String saveDateFileName,
             String saveDateFileSource) {
         String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
-        String fileName = utils.getVariable("rememberedFileName");
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                         saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
@@ -121,7 +121,7 @@ public class DatabaseStepDefs {
     @Then("I assert that data for generated Batch alerts in DB is correct")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect()
             throws Exception {
-        String fileName = utils.getVariable("rememberedFileName");
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();

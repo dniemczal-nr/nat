@@ -85,7 +85,7 @@ public class RemoteServerStepDefs {
     @When("I put new created EntityType {} test file into a waiting folder")
     public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) throws SftpException {
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                utils.getVariable("newTestFileName")).getPath();
+                scenarioDataContainer.getValue("newTestFileName")).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
@@ -94,10 +94,10 @@ public class RemoteServerStepDefs {
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
             throws SftpException {
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                utils.getVariable("newTestFileName"), 1)) {
+                scenarioDataContainer.getValue("newTestFileName"), 1)) {
 
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                    utils.getVariable("newTestFileName")).getPath();
+                    scenarioDataContainer.getValue("newTestFileName")).getPath();
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
@@ -130,16 +130,18 @@ public class RemoteServerStepDefs {
         String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
 
         if (remoteServerOperations.waitForFileInRemoteDirectory(doneFolderPath,
-                utils.getVariable("newTestFileName"), 1)) {
-            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
-                    utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
+                scenarioDataContainer.getValue("newTestFileName"), 1)) {
+            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath,
+                    scenarioDataContainer.getValue("newTestFileName"),
+                    scenarioDataContainer.getValue("newTestFileName")
+                            + utils.getTextWithUniqueTimestamp(suffix));
         }
     }
 
     @When("I wait {int} seconds for new created test file in Acquisition Done folder")
     public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
         remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                utils.getVariable("newTestFileName"), seconds);
+                scenarioDataContainer.getValue("newTestFileName"), seconds);
     }
 
     @When("I remove test file {string} from Acquisition Done folder if exists")
@@ -153,7 +155,7 @@ public class RemoteServerStepDefs {
 
     @When("I remove new created test file from Acquisition Done folder if exists")
     public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
-        String fileName = utils.getVariable("newTestFileName");
+        String fileName = scenarioDataContainer.getValue("newTestFileName");
         if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, 1)) {
             remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
