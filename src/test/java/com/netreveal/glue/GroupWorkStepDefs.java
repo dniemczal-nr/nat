@@ -354,10 +354,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.comeBackToAllAlertsPage();
     }
 
-    @Then("I click back button on Case Details Page")
-    public void iClickBackButtonOnCaseDetailsPage() {
+    @Then("I click back button {int} times on Case Details Page")
+    public void iClickBackButtonTimesOnCaseDetailsPage(int howManyTimes) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickBackButton();
+        for (int i = 0; i < howManyTimes; i++) {
+            caseDetailsPage.clickBackButton();
+        }
     }
 
     @When("^I select key action type: \"(.*)\"$")
