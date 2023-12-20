@@ -1,0 +1,114 @@
+package com.netreveal.support;
+
+import org.apache.commons.lang.RandomStringUtils;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import java.io.StringReader;
+import java.io.StringWriter;
+
+public class ObXmlHandler {
+    private XmlObject xmlObject;
+    private String orgUnit;
+    private String sequence;
+    private String customerId;
+
+    public String xmlToString() {
+        try {
+            Document document = this.xmlObject.getRoot().getOwnerDocument();
+            StringWriter writer = new StringWriter();
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.transform(new DOMSource(document), new StreamResult(writer));
+            return writer.toString().replace("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>", "");
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public void editTag(String tagName, String newText) {
+        Element rootElement = this.xmlObject.getRoot();
+        NodeList nodeList = rootElement.getElementsByTagName(tagName);
+
+        if (nodeList.getLength() > 0) {
+            Element elementToEdit = (Element) nodeList.item(0);
+            elementToEdit.setTextContent(newText);
+        }
+    }
+
+    public void loadXml(String xmlString) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.parse(new InputSource(new StringReader(xmlString)));
+
+            this.xmlObject = new XmlObject(document.getDocumentElement());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void generateSampleMessage() {
+        generateSampleMessage("80026");
+    }
+
+    private void setOrgunitTags(String orgunit) {
+        this.orgUnit = orgunit;
+        switch (orgunit) {
+            case "00038":
+                sequence = "CDDSI_ApplicationRequestProcessor_BIB";
+                break;
+            case "80031":
+                sequence = "CDDSI_ApplicationRequestProcessor_CIB";
+                break;
+            case "80007":
+                sequence = "CDDSI_ApplicationRequestProcessor_ROM";
+                break;
+            default:
+                sequence = "CDDSI_ApplicationRequestProcessor_SLO";
+        }
+    }
+
+    public void generateSampleMessage(String orgUnit) {
+        setOrgunitTags(orgUnit);
+        String reqType = "OB";
+        String messgId = RandomStringUtils.randomNumeric(8);
+        customerId = reqType + "_AUTO_" + RandomStringUtils.randomAlphanumeric(16);
+        String name = "BIN Marwan Bilal";
+
+        String template = new TestDataHandler().readLocalFile("testFiles/isp/RT/template.txt");
+        this.loadXml(template);
+        editTag("Id", messgId);
+        editTag("Sequence", sequence);
+        editTag("RequestType", reqType);
+        editTag("SourceSystem", this.orgUnit);
+        editTag("CustomerSourceUniqueId", customerId);
+        editTag("OrgUnitCode", this.orgUnit);
+        editTag("CustomerSourceRefId", this.orgUnit + "-" + customerId);
+        editTag("CustomerName", name);
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    private class XmlObject {
+        private final Element root;
+
+        public XmlObject(Element rootElement) {
+            this.root = rootElement;
+        }
+
+        public Element getRoot() {
+            return root;
+        }
+    }
+}
