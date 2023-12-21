@@ -2312,6 +2312,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I do not see link with id: \"([^\"]*)\"$")
+    public void iDoNotSeeLinkWithId(String text) throws Throwable {
+        String xpath = ".//a[@id='" + text + "']";
+        if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
+            throw new Exception(text + " was found while it should not be available.");
+        }
+        iWaitForProcessingEnd();
+    }
+
     @When("I see links with title: \"(.*)\"$")
     public void iSeeLinksWithTitle(String title) {
         By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
