@@ -53,7 +53,7 @@ Feature: Project Specific - 332 - Verifying Next Review Date changes
     And I click element by id: "Search"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
-    And I do not see link with id: "popup_null__EIMBHFS_BioSummary_NextReviewDate__CDD_NextReviewDatePopUp"
+    Then I do not see link with id: "popup_null__EIMBHFS_BioSummary_NextReviewDate__CDD_NextReviewDatePopUp"
 
     Examples:
       | user   | customerType  |  customerCategory |
