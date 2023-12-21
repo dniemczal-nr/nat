@@ -22,8 +22,8 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious
     And I filter results by "Status" column with "Triage" value
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
-    And I select first open AML Alerts checkbox on Alert Details Page
-    And I use Key Mass Action "Close as Suspicious" on All Details Page
+    And I select first alert checkbox in Open AML Alerts on Alert Details Page
+    And I use Key Action "Close as Suspicious" in Open AML Alerts tab on Alert Details Page
     Then I assert that Alert status is "Closed Suspicious" on Alert Details Page
 
     Examples:

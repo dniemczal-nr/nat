@@ -37,6 +37,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
     private WebElement keyActionHover;
 
+    @FindBy(xpath = "//a[contains(@id,'AMLOpen') and contains(@title,'Assign')]//img")
+    private WebElement assignActionHover;
+
     @FindBy(xpath = "//span[contains(@id,'SuspiciousSave')]")
     private WebElement closeAsSuspiciousSavePopupButton;
 
@@ -333,8 +336,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
-    @FindBy(xpath = "(//table[contains(@id,'AlertsSearchResults')]//"
-            + "td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'AMLOpen')]//td[contains(@class,'check')]"
+            + "//label[contains(@class,'checkbox')])[1]")
     private WebElement firstOpenAmlAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
@@ -2735,7 +2738,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("Comment", comment);
     }
 
-    public void selectMassKeyAction(String keyAction) {
+    public void selectKeyActionInOpenAmlAlertsTab(String keyAction) {
         Actions action = new Actions(driver);
         action.moveToElement(keyActionHover)
                 .build()
@@ -2744,6 +2747,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 + "[contains(@id,'OpenAMLALertsKeyActions')]"));
         fillCommentField();
         waits.waitForElementToBeClickableAndClick(closeAsSuspiciousSavePopupButton);
+    }
+
+    public void selectAssignActionFromOpenAmlAlertsTab(String assignActionName) {
+        Actions action = new Actions(driver);
+        action.moveToElement(assignActionHover)
+                .build()
+                .perform();
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + assignActionName
+                + "')][contains(@id,'AMLOpen')]"));
     }
 
     public void goToAuditLogPage() {

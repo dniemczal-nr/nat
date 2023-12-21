@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @05_Assign
 
-Feature: AML - 005 - Alert - Assign an Alert
+Feature: AML - 005 - Alert - Assign an Alert using Mass Action Assign on All Alerts Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to him using Mass Action Assign
+  Scenario Outline: Check if specified user can assign Alert to him using Mass Action Assign on All Alerts Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,7 +19,7 @@ Feature: AML - 005 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I select first alert checkbox on All Alerts Page
     And I am getting Alert ID from first Alert on All Alerts Page
     And I assign alert to "<assignedToUser>" using Mass Action Assign on All Alerts Page

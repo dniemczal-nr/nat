@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @04_Assign
 
-Feature: AML - 004 - Alert - Assign an Alert
+Feature: AML - 004 - Alert - Assign an Alert using Related Cases pop-up hyperlink on All Alerts Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to him using Related Cases hyperlink
+  Scenario Outline: Check if specified user can assign Alert to him using Related Cases hyperlink on All Alerts Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

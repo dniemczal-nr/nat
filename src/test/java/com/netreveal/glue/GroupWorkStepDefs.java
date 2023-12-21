@@ -1622,7 +1622,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
-    @When("^I select first open AML Alerts checkbox on Alert Details Page$")
+    @When("^I select first alert checkbox in Open AML Alerts on Alert Details Page$")
     public void iSelectFirstOpenAmlAlertsCheckboxOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectFirstOpenAmlCheckbox();
@@ -2235,10 +2235,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectUserFromUserSearchResults(username);
     }
 
-    @When("I use Key Mass Action {string} on All Details Page")
-    public void iUseKeyMassActionOnAllDetailsPage(String action) {
+    @When("I use Key Action {string} in Open AML Alerts tab on Alert Details Page")
+    public void iUseKeyActionInOpenAmlAlertsTabOnAlertsDetailsPage(String action) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectMassKeyAction(action);
+        alertDetailsManualPage.selectKeyActionInOpenAmlAlertsTab(action);
+    }
+
+    @When("I select {string} action from Assign options in Open AML Alerts tab on Alert Details Page")
+    public void iSelectActionFromAssignOptionsInOpenAmlAlertsTabOnAlertDetailsPage(String assignActionName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAssignActionFromOpenAmlAlertsTab(assignActionName);
     }
 
     @When("I click on Assign To Me link on the All Alerts Page")
