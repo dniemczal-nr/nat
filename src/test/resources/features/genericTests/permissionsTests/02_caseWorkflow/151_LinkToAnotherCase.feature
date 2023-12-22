@@ -22,6 +22,7 @@ Feature: Permissions - 151 - Case - Link to Another Case
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I link another Case to current Case in Related Cases tab on Case Details Page
+    And I enter remembered value: "caseName" to text field with ID: "EIM_CaseEntitiesSimilarCases_interactiveListTable_EIM_CaseEntitiesSimilarCases_CaseID_filterCell_0"
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:
