@@ -35,7 +35,6 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
       | CDD - Employee            | TOM HOLLAND      |
 
   @DNBPLATMIG-3174
-    @alamakota1
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
     When I go to any active alert with type: "<type>" and status: "Under Investigation"
     And I click on tab with label: "Alert Management"
