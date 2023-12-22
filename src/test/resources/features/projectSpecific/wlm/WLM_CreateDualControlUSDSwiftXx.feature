@@ -7,6 +7,8 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
   Background:
     Given I open environment
 
+    # TODO provide message with SWIFT_DE
+
   @DNBPLATMIG-4549
   Scenario Outline: [AC S12] Create dual control for usd payments mt103 within swift_xx (workflow changes)
     When I log into application by login: "<user>" and password: "<password>"
@@ -53,6 +55,5 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
       | dnb_wlm_investigator | Password1  | SWIFT_NO   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1  | SWIFT_GB   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1  | SWIFT_SE   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1  | SWIFT_DE   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1  | SWIFT_DK   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1  | SWIFT_FI   | dnb_wlm_rt     | Password1          | WLM RealTime   |

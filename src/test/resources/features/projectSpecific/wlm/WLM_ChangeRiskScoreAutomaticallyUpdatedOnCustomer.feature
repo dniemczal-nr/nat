@@ -14,6 +14,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
+    And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
     And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
@@ -22,16 +23,18 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Assign To Me"
+    And I click on tab with label: "Alert Management"
+    Then I see value: "admin lastname" in field: "pairRight fieldspan_WLM_assignedToName"
     And I logout from application
 
     Examples:
       | custID      |
-      #1
-      | 12201050000 |
-      #2
+      #1 - Close Action
+      | 17301050000 |
+      #2 - Disprove Action for PEP/SELFPEP/SANCTIONS
       | 12901050000 |
-      | 0101070000A |
-      | 17001050000 |
+      | 0101070009B |
+      | 12701050000 |
       #3
       | 0101076018B |
       #4
@@ -39,21 +42,30 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       #5
       | 0101070002B |
 
-  @DNBPLATMIG-4297_1
-  Scenario Outline: [AC S12] Close Action
+  @DNBPLATMIG-4297_1a
+  Scenario Outline: [AC S12] Close Action - Validation of Customer CDD Risk History Table
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
-    And I hove over Key Actions
-    And I click button with label: "Close"
+    And I click WLM Key Action button with label: "Close"
     And I enter random value to text field: "COMMENT"
     And I click button with label: "Save"
     And I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
     And I wait and refresh after rescore
     And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                               | FIELD NAME | ROW NUMBER | SECTION NAME              |
       | Automated Rescore after Close action in a WLM alert | Comment    | 1          | Customer CDD Risk History |
-    When I click on tab with part of label: "Audit Log"
+    And I logout from application
+
+    Examples:
+      | custID      |
+      | 17301050000 |
+
+  @DNBPLATMIG-4297_1b
+  Scenario Outline: [AC S12] Close Action - Validation of Audit Log
+    When I go to Customer with id: "<custID>"
+    And I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                               | FIELD NAME  | ROW NUMBER | SECTION NAME |
       | Automated Rescore after Close action in a WLM alert | CommentText | 1          | Audit Log    |
@@ -62,7 +74,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
 
     Examples:
       | custID      |
-      | 12201050000 |
+      | 17301050000 |
 
   @DNBPLATMIG-4297_2
   Scenario Outline: [AC S12] Disprove Action
@@ -88,6 +100,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on tab with part of label: "CDD Risk"
     And I wait and refresh after rescore
     And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                                  | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                         | PerformedBy | 1          | Customer CDD Risk History |
@@ -97,8 +110,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     Examples:
       | custID      | label            | exclusionListValue         | category            |
       | 12901050000 | PEP Matches      | Not PEP list               | Not the same person |
-      | 0101070000A | SELF PEP Matches | Self Declared Not PEP list | Same person         |
-      | 17001050000 | Sanction Matches | Not sanctioned list        | Not the same entity |
+      | 0101070009B | SELF PEP Matches | Self Declared Not PEP list | Same person         |
+      | 12701050000 | Sanction Matches | Not sanctioned list        | Not the same entity |
 
   @DNBPLATMIG-4297_3
   Scenario Outline: [AC S12] Match Action
@@ -164,6 +177,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on tab with part of label: "CDD Risk"
     And I wait and refresh after rescore
     And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
@@ -196,13 +210,14 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
   Scenario Outline: [AC S12] Clearing Exclusion for PEP Matches.
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I clear all exclusions for label: "PEP Matches"
-    And I click on tab with part of label: "Audit Logs"
+    And I click on tab with label: "Audit Logs"
     Then I see following values in table
       | VALUE             | FIELD NAME        | ROW NUMBER | SECTION NAME |
       | Clear Exclusion   | actionDescription | 1          | Audit Logs   |
       | Exclusion Cleared | reason            | 1          | Audit Logs   |
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
+    And I wait and refresh after rescore
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see following values in table

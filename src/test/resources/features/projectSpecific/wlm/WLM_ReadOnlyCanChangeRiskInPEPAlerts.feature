@@ -14,13 +14,11 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
     And I enter value: "WCB*" to text field: "ALERT_IDENTIFIER"
-    And I open section with text: "Assignment Attributes" if it is not opened
-    And I click radio button with value : "U" on field name: "ASSIGNMENT_STATUS"
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "WCB*" to text field: "ALERT_IDENTIFIER"
     And I enter value: "<custID>" to text field: "SUBJECT_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I click on link with text: "Assign To Me"
+    And I select first checkbox on Alert Details Page
+    And I click icon button with hint: "Assign To Me"
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
     And I logout from application
 

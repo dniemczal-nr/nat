@@ -12,6 +12,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
   @DNBPLATMIG-4463_Prerequirements
   Scenario Outline: Sending messages
     When I send "1" number of messages with name: "<messageName>"
+    And I logout from application
 
     Examples:
       | messageName              |

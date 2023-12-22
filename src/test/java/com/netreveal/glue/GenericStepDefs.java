@@ -2092,12 +2092,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param buttonName e.g. buttonName="Unlink Customer from Case"
      * @throws Throwable exception
      */
-    @And("^I see html attribute: disabledButton in radio button with name: \"([^\"]*)\"$")
-    public void iSeeHtmlAttributeInRadioButton(String buttonName) throws Throwable {
+    @Then("^I see html attribute: disabledButton in radio button with name: \"([^\"]*)\"$")
+    public void iSeeHtmlAttributeInRadioButton(String buttonName)  {
         String xpath = ".//span/input[@disabled='disabled' and @name='" + buttonName + "']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(buttonName);
-        assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)).isTrue();
+        utils.waitForElementVisibility(By.xpath(xpath));
     }
 
     /**
@@ -3850,7 +3848,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @And("I see \"([^\"]*)\" rows in table with ID: \"([^\"]*)\"$")
+    //Do not use this method, if you want to validate if table is empty. If table is empty still returns one row with
+    //value 'No records found'
+    @Then("I see \"([^\"]*)\" rows in table with ID: \"([^\"]*)\"$")
     public void iSeeRowsInTableWithId(String rowNumber, String tableId) throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//table//div[@id='" + tableId

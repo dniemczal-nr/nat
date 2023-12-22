@@ -31,8 +31,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I select value: "Confirmed Self Declared PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I click button with label: "Exclude"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
-    And I click button with label: "Update"
+    And I run PEP Risk Relationship Evaluation with data: rows: "1" - "2", PEP Risk: "HIGH RISK" and Comment
     And I clear step specific jiras
     And I click WLM Key Action button with label: "Match"
     #    And I click on checkbox with name: "SANCTIONED_FLAG"
@@ -383,7 +382,8 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click icon button with hint: "WLM - Batch Mass Action"
     And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section
     And I click button with label: "Save" in popup section
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    When I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I run test for following jira stories: "DNBPLATMIG-1814"
     And I clear step specific jiras
     Then I see alert status: "Closed"
@@ -395,7 +395,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Assign To Me key action
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY" where "A.CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.SOURCE_SYSTEM = 'WLM BATCH' AND W.STATUS_ID='1016' AND ROWNUM = 1"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER A JOIN WORKFLOW_WORKITEM W ON A.ALERT_KEY = W.ENTITY_KEY_NUM" where "A.CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.SOURCE_SYSTEM = 'WLM BATCH' AND W.STATUS_ID='1011' AND ROWNUM = 1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I am getting Alert ID from main content on Alert Details Page
     And I click WLM Key Action button with label: "Assign To Me"
@@ -752,6 +752,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   Scenario: [DNBPLATMIG-2820] Case linking when selected the Link to Existing case key action on a WLM alert
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
