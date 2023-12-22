@@ -5,7 +5,7 @@
 @AmlSaAlerts
 @09_CloseAsNonSuspicious
 
-Feature: AML - 009 - Alert - Close an Alert as non suspicious
+Feature: AML - 009 - Alert - Close an Alert as non suspicious using Key Action on Alert Details Page
 
   Background:
     Given I open NetReveal Environment
@@ -19,7 +19,7 @@ Feature: AML - 009 - Alert - Close an Alert as non suspicious
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Close as Non Suspicious" on Alert Details Page

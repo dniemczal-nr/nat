@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @07_AssignToMe
 
-Feature: AML - 007 - Alert - Assign an Alert
+Feature: AML - 007 - Alert - Assign an Alert using 'Assign to me' hyperlink on Open AML Alerts Tab
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to him using hyperlink on open AML Alerts Tab
+  Scenario Outline: Check if user can assign Alert to him using 'Assign to me' hyperlink on Open AML Alerts Tab
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,7 +19,7 @@ Feature: AML - 007 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I assign Alert to me (using hyperlink) on Alert Details Page

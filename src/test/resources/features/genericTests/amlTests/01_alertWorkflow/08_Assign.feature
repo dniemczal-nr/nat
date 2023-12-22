@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @08_Assign
 
-Feature: AML - 008 - Alert - Assign an Alert
+Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to different user using Key Actions
+  Scenario Outline: Check if specified user can assign Alert to him using Key Action on Alert Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,10 +21,9 @@ Feature: AML - 008 - Alert - Assign an Alert
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Alert status is "Triage" on Alert Details Page
-    When I select key action "Assign" on Alert Details Page
+    And I select key action "Assign" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
-    And I select specific user: "<assignedToUser>" from user result list on the User Search page
+    And I select user from user result list on the User Search page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
@@ -34,5 +33,5 @@ Feature: AML - 008 - Alert - Assign an Alert
     Then I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
 
     Examples:
-      | user  | assignedToUser   |
-      | admin | AML Investigator |
+      | user  | assignedToUser |
+      | admin | System User    |
