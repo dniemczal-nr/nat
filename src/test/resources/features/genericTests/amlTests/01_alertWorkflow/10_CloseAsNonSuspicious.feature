@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @10_CloseAsNonSuspicious
 
-Feature: AML - 010 - Alert - Close an Alert as non suspicious
+Feature: AML - 010 - Alert - Close an Alert as non suspicious in Open AML Alerts tab on Alert Details page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can close an Alert as non suspicious (mass action)
+  Scenario Outline: Check if user can close an Alert as non suspicious in Open AML Alerts tab on Alert Details page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,7 +19,7 @@ Feature: AML - 010 - Alert - Close an Alert as non suspicious
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I select first alert checkbox in Open AML Alerts on Alert Details Page

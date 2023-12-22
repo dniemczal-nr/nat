@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @06_Assign
 
-Feature: AML - 006 - Alert - Assign an Alert using Key Actions on Open AML Alerts Tab
+Feature: AML - 006 - Alert - Assign an Alert using Assign option in Open AML Alerts Tab on Alert Details Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to different user using Key Actions on Open AML Alerts Tab
+  Scenario Outline: Check if user can assign Alert to different user using Assign option in Open AML Alerts Tab
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

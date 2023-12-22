@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @08_Assign
 
-Feature: AML - 008 - Alert - Assign an Alert on Alert Details Page
+Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to him using Key Actions on Alert Details Page
+  Scenario Outline: Check if specified user can assign Alert to him using Key Action on Alert Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
