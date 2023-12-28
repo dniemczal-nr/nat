@@ -25,7 +25,8 @@ Feature: Project Specific - 306 - 'Refer' action moved WLM Alert from 'Under Rev
     And I clear field with title: "Age in Days To"
     And I select today date for field: "LATEST_ACTION_TIMESTAMP_FROM"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
-    And I select value: "Under Review" from multi-choice dropdown list with name: "STATUS_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Review" from dropdown list with name: "STATUS_ID"
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Under Review: Key Actions"
