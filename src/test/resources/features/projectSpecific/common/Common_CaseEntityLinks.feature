@@ -36,9 +36,13 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
-    When I go to any active alert with type: "<type>" and status: "New"
+    When I go to any active alert with type: "<type>" and status: "Under Investigation"
+    And I click on tab with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
     And I assign to me the current Alert if it is not already assigned to me
     And I link Alert to New Customer with customerName: "<customer>"
+    # workaround for navigating to the alert
+    And I run DB update: "UPDATE ALERT_HEADER SET CUSTOMER_NAME = '<customer>'WHERE ALERT_IDENTIFIER = '[ALERT_IDENTIFIER]'"
     And I logout from application
 
     Examples:
@@ -48,6 +52,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking AML - External Alert to <customer>
     When I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "SOURCE_SYSTEM = 'EXTERNAL' AND CUSTOMER_NAME IS NULL AND ROWNUM = 1"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I assign to me the current Alert if it is not already assigned to me
     And I link Alert to New Customer with customerName: "<customer>"
     And I logout from application

@@ -16,6 +16,7 @@ Feature: [WLM][P2][DNBPLATMIG-4448] WLM - Assign To Me mass action on WLM paymen
     And I remember data from "<numberOfCheckboxes>" rows for section "WLM Payments"
     And I click button with label: "Assign To Me"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I select View with name: "Watch List Manager"
     And I maximise section: "Search My WLM Alerts"
     And I select current date for field: "Last Updated Between From Calendar Control"
     And I click button with label: "Search"

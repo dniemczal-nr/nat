@@ -93,8 +93,8 @@
 <lastName>Lukaku</lastName> 
 <nationalId>90018775313</nationalId> 
 <nationalityCode>NO</nationalityCode> 
-<PersonNationalId>90018775313</PersonNationalId> 
-<PersonPartyId>DN190503510016906A</PersonPartyId> 
+<PersonNationalId>90018775313</PersonNationalId>
+<PersonPartyId>DN190503510016906A</PersonPartyId>
 <personType>OWNR</personType> 
 </cicPerson> 
 </cicPersons> 

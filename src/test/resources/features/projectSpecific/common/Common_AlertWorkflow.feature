@@ -85,6 +85,12 @@ Feature: [AML][P1] Common - Alerts workflows
       | CDD - Customer Acceptance | RN5604 - You are able to Close alerts only in ODD domain. |
       | CDD - ODD                 | CFG-20009 - Workflow action completed.                    |
 
+  @DNBPLATMIG-1702
+  Scenario: [DNBPLATMIG-1702] Unlocking entities
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
 ########## Test Case 5 ##########
   @DNBPLATMIG-1702
   Scenario: [DNBPLATMIG-1702] Controller can use Mass Close button - WLM
@@ -151,6 +157,12 @@ Feature: [AML][P1] Common - Alerts workflows
     And I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see value: "aml controller" in field: "pairRight fieldspan_AML__AssignedTo"
+    And I logout from application
+
+  @DNBPLATMIG-1702
+  Scenario: [DNBPLATMIG-1702] Unlocking entities
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I logout from application
 
   @DNBPLATMIG-1762
