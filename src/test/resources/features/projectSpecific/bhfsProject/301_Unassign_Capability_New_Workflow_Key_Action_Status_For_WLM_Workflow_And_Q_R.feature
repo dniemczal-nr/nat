@@ -6,7 +6,6 @@
 @PRO_301_Unassign_Capability_New_Workflow_Key_Action_Status_For_WLM_Workflow_And_Q_R
 @BHFSGEP-2997
 @screenshot
-  @WIP
 
 Feature: Project Specific - 301 - Unassign Capability (new workflow key action & status) for WLM workflow and Q+R
 
