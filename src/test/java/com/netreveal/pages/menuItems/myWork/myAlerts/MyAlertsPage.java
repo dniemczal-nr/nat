@@ -20,6 +20,31 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
     private WebElement plusMinusColumns;
 
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstMainCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'RELATED_CASE')]//img)[1]")
+    private WebElement firstRelatedCase;
+
+    @FindBy(xpath = "//div[contains(@id,'Search')]//span[contains(@class,'minMax')]")
+    private WebElement searchMyAlertsExpandArrow;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')])[1]")
+    private WebElement firstCaseNameInAlertRow;
+
+
+    @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Link')]//img)[1]")
+    private WebElement firstLinkCaseButtonInRelatedCasesPopup;
+
+    @FindBy(xpath = "(//td[contains(@class,'RelatedCases_CaseName')])[1]")
+    private WebElement firstCaseNameInRelatedCasesPopup;
+
+    @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'eset') and contains(@class,'utton')])[1]")
+    private WebElement resetResultViewButton;
+
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
@@ -91,6 +116,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         if (utils.isElementPresent(processingField)) {
             waits.waitForElementInvisibility(processingField, 10);
         }
+    }
+
+    public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -165,6 +196,42 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     public void fillSearchAlertIdField(String id) {
         searchAlertId.sendKeys(id);
+    }
+
+    public void selectFirstAvailableCustomerLinkOfAlert() {
+        waits.waitForElementToBeClickableAndClick(firstMainCustomerName);
+    }
+
+    public void expandSearchMyAlertsSection() {
+        if (!searchAlertId.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(searchMyAlertsExpandArrow);
+        }
+    }
+
+    public void searchRememberedAlert() {
+        resetResultView();
+        expandSearchMyAlertsSection();
+        clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void linkAlertToFirstCaseInRelatedCasesPopup() {
+        waits.waitForElementToBeClickableAndClick(firstLinkCaseButtonInRelatedCasesPopup);
+    }
+
+    public void clickOnRelatedCasesForFirstAlert() {
+        waits.waitForElementToBeClickableAndClick(firstRelatedCase);
+    }
+
+    public String getFirstCaseNameFromRelatedCasesPopup() {
+        return firstCaseNameInRelatedCasesPopup.getText();
+    }
+
+    public boolean isCaseNameVisibleInFirstAlertRow(String caseName) {
+        String firstCaseName = firstCaseNameInAlertRow.getText();
+        return firstCaseName.contains(caseName);
     }
 
     private void waitForProcessingToFinish() {

@@ -25,7 +25,7 @@ Feature: AML - 004 - Alert - Assign an Alert using Related Cases pop-up hyperlin
     And I navigate to "Cases" tab on Customer Details Page
     And I link Customer To new Case in Cases tab on Customer Details Page
     And I click back button 2 times on Case Details Page
-    And I assign first not locked Alert using first Related Cases hyperlink on Alert Details Page
+    And I assign first not locked Alert using first Related Cases hyperlink on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page

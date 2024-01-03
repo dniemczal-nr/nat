@@ -2518,7 +2518,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return caseName;
     }
 
-    public void fillCaseNameField() {
+    public void fillCaseNameFieldAndRememberIt() {
         waits.waitForElementVisibility(caseNameField);
         caseNameField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");

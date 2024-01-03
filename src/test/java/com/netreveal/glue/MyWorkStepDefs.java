@@ -12,7 +12,9 @@ import com.netreveal.pages.menuItems.myWork.myNotifications.SentItemsPage;
 import com.netreveal.pages.menuItems.myWork.myTasks.DailyViewPage;
 import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -36,6 +38,7 @@ public class MyWorkStepDefs {
     private SentItemsPage sentItemsPage;
     private SimpleSupport simpleSupport;
     private WeeklyViewPage weeklyViewPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see at least: \"(.*)\" rows in My Alerts section$")
     public void iSeeAtLeastRowsInMyAlertsSection(String rowNumber) {
@@ -81,6 +84,12 @@ public class MyWorkStepDefs {
         myAlertsPage.maximiseSearchWindow();
     }
 
+    @When("^I select the first Main Customer link of alert on My Alerts Page$")
+    public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.selectFirstAvailableCustomerLinkOfAlert();
+    }
+
     @Then("^I dynamically filter based on My Alerts:$")
     public void iDynamicallyFilterBasedOnTheColumnOnFromMyAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -88,6 +97,14 @@ public class MyWorkStepDefs {
         simpleSupport.setMyAlertsList(list);
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
         myAlertsPage.dynamicallyFilterBasedOnTheColumn(simpleSupport.getMyAlerts(), list);
+    }
+
+    @When("^I filter results by \"(.*)\" column with \"(.*)\" value on My Alerts Page$")
+    public void iFilterResultsByColumnWithValueOnMyAlertsPage(String columnName, String filterValue) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.resetResultView();
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from my alerts$")
@@ -367,6 +384,32 @@ public class MyWorkStepDefs {
         weeklyViewPage.accessRememberedTaskDetails();
     }
 
+    @When("^I search remembered Alert on My Alerts Page$")
+    public void iSearchRememberedAlertOnAllAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.resetResultView();
+        myAlertsPage.searchRememberedAlert();
+        myAlertsPage.clickSearch();
+    }
+
+    @When("I link first not locked Alert to Case using first hyperlink in Related Cases pop-up on My Alerts Page")
+    public void iLinkFirstNotLockedAlertToCaseUsingFirstHyperlinkInRelatedCasesPopupOnMyAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.linkAlertToFirstCaseInRelatedCasesPopup();
+    }
+
+    @When("I open Related Cases pop-up for first Alert On My Alerts Page")
+    public void iOpenRelatedCasesPopupForFirstAlertOnMyAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.clickOnRelatedCasesForFirstAlert();
+    }
+
+    @When("I remember first Case Name from Related Cases pop-up on My Alerts Page")
+    public void iRememberFirstCaseNameFromRelatedCasesPopupOnMyAlertsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        scenarioDataContainer.putValue("caseName", myAlertsPage.getFirstCaseNameFromRelatedCasesPopup());
+    }
+
     @Then("^I assert that first Weekly task description contains text entered during updating on Weekly Tasks Page$")
     public void iAssertThatFirstWeeklyTaskDescriptionContainsTextEnteredDuringUpdatingOnWeeklyTasksPage() {
         weeklyViewPage = WeeklyViewPage.initMyTasksWeeklyViewPage();
@@ -580,7 +623,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I access specified Task by clicking Task description on Delegated Task Overdue Page$")
-    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() throws InterruptedException  {
+    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() throws InterruptedException {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         delegatedOverduePage.accessSpecifiedTask();
     }
@@ -589,6 +632,12 @@ public class MyWorkStepDefs {
     public void iAssertThatTaskIsDelegatedToOnDelegatedTaskOverduePage(String delegation) {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(delegatedOverduePage.isCorrectDelegationPresent(delegation)).isTrue();
+    }
+
+    @Then("I assert that remembered Case Name is present on My Alerts Page")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCaseDetailsPage() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.isCaseNameVisibleInFirstAlertRow(scenarioDataContainer.getValue("caseName"));
     }
 
     @When("I click create case button on My Cases page")
