@@ -25,6 +25,7 @@ Feature: Permissions - 152 - Case - Link to Another Case
     When I navigate back to current Case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
+    And I wait for end of the processing
     And I search remembered Case using filter cell on Case Details Page
 #    Then I assert that remembered Case Name is present on Case Details Page
 
