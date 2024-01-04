@@ -844,6 +844,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void getAlertIdFromFirstAlert() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(firstAlert);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
