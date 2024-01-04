@@ -847,8 +847,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(firstAlert);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
-        Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public void getFirstAvailableAlertId() {
@@ -986,10 +984,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private String getAlertId(int i) {
-        Thread currentThread = Thread.currentThread();
         String alertId = driver.findElement(By.xpath("//table/tbody/tr["
                 + i + "]//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
-        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        scenarioDataContainer.putValue("alertId", alertId);
         return alertId;
     }
 

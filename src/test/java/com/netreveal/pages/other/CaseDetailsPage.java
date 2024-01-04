@@ -1792,8 +1792,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (alertId.startsWith("Select:")) {
             alertId = alertId.substring(7);
         }
-        Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        scenarioDataContainer.putValue("alertId", alertId);
         return alertId;
     }
 

@@ -861,6 +861,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void getAlertIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
         String alertId = alertIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("alertId", alertId);
     }
