@@ -747,10 +747,9 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @When("I link Alert to current Case in Related Alerts tab on Case Details Page")
+    @When("I select first Alert in Related Alerts tab on Case Details Page")
     public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillStatusFilter("New");
         caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
     }
 

@@ -90,11 +90,25 @@ public class GroupWorkStepDefs {
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
-    @When("^I apply the following filters in Related Cases view on Case Details Page:$")
+    @When("I apply the following filters in Related Cases view on Case Details Page:")
     public void iApplyTheFollowingFiltersInRelatedCasesViewOnCaseDetailsPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.applyFiltersToRelatedCasesView(list);
+    }
+
+    @When("I apply the following filters in Related Alerts view on Case Details Page:")
+    public void iApplyTheFollowingFiltersInRelatedAlertsViewOnCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.applyFiltersToRelatedAlertsView(list);
+    }
+
+    @When("I apply the following filters in Current Alerts view on Case Details Page:")
+    public void iApplyTheFollowingFiltersInCurrentAlertsViewOnCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.applyFiltersToCurrentAlertsView(list);
     }
 
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
