@@ -103,6 +103,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     private WebElement rcaFilterCell;
 
     public void clickSearch() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
@@ -212,7 +213,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         resetResultView();
         expandSearchMyAlertsSection();
         waits.waitForProcessingToFinish(processingTable);
-        clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
