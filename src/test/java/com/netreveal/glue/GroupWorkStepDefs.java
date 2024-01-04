@@ -62,6 +62,7 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
         allAlertsPage.clickSearch();
+        allAlertsPage.resetResultView();
     }
 
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
