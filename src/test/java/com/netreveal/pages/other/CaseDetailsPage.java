@@ -1293,7 +1293,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void linkCustomerIfThereIsNoCustomerLinked() {
         waits.waitForElementVisibility(customersSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)  || !utils.isElementPresent(firstLinkedType)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstLinkedType)) {
             waits.waitForElementVisibility(customersSection);
             waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
             waits.waitForElementVisibility(customerIdField);
@@ -1735,14 +1735,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(alertIdFilterCell);
         waits.waitForElementToBeClickable(alertIdFilterCell);
         alertIdFilterCell.clear();
-        Thread currentThread = Thread.currentThread();
-        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 
     public void selectRememberedAlert() {
-        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1757,7 +1755,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isRememberedAlertIdPresent() {
         Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }

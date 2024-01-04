@@ -5,14 +5,13 @@
 @OOTB_AML
 @AmlSaAlerts
 @15_LinkToExistingCase
-@ignore #path does not exist on the environment
 
-Feature: AML - 015 - Alert - Link an Alert to existing Case
+Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Cases on My Alerts Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can link an Alert to existing Case (key action)
+  Scenario Outline: Check if specified user can link an Alert to existing Case through Related Cases on My Alerts Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,19 +20,28 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
+    And I will remember First Available Alert Id on All Alerts Page
+    And I select the first Main Customer link of alert on All Alerts Page
+    And I navigate to "Cases" tab on Customer Details Page
+    And I link Customer To new Case in Cases tab on Customer Details Page
+    And I click back button 2 times on Case Details Page
+    And I assign first not locked Alert using first Related Cases hyperlink on All Alerts Page
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I get Alert ID from main content on Alert Details Page
-    And I select key action "Link to Existing Case" on Alert Details Page
-    And I continue linking to existing Case action with action on save "Go to case details" on Alert Details Page
-    And I navigate to "Entities" tab on Case Details Page
-    And I search remembered Alert ID using subsearcher on Case Details Page
-    And I wait for end of the processing
-    Then I assert that Alert with remembered id is present on Case Details Page
-    When I select remembered Alert on Case Details Page
+    Then I assert that Alert status is "Triage" on Alert Details Page
+    When I make sure that information about assignment is visible on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
+    When I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I search remembered Alert on My Alerts Page
+    And I open Related Cases pop-up for first Alert On My Alerts Page
+    And I remember first Case Name from Related Cases pop-up on My Alerts Page
+    And I link first not locked Alert to Case using first hyperlink in Related Cases pop-up on My Alerts Page
+    Then I assert that remembered Case Name is present on My Alerts Page
+    When I select the first available alert on My Alerts Page
     Then I assert that Alert status is "Linked" on Alert Details Page
-    When I make sure that Alert Details information are visible on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | assignedToUser |
+      | admin | System User    |

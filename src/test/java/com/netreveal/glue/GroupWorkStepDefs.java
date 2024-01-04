@@ -256,6 +256,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableCustomerLinkOfAlert();
     }
 
+    @When("I assign first not locked Alert using first Related Cases hyperlink on All Alerts Page")
+    public void iAssignFirstNotLockedAlertUsingFirstRelatedCasesHyperlinkOnAlertDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAlertUsingFirstRelatedCasesHyperlink();
+    }
+
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
     public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
@@ -411,7 +417,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
-        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillCaseNameFieldAndRememberIt();
         alertDetailsManualPage.fillDescriptionFieldCdd();
         alertDetailsManualPage.fillDueDateWithTodayDate();
         alertDetailsManualPage.clickSave();
@@ -1972,7 +1978,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
-        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillCaseNameFieldAndRememberIt();
         alertDetailsManualPage.fillDescriptionField();
         alertDetailsManualPage.clickContinue();
         alertDetailsManualPage.clickSave();
@@ -1983,7 +1989,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
-        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillCaseNameFieldAndRememberIt();
         alertDetailsManualPage.fillDescriptionField();
         alertDetailsManualPage.clickContinue();
         alertDetailsManualPage.clickSave();
@@ -1996,7 +2002,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.chooseCheckbox("On Sanctions List");
         alertDetailsManualPage.clickSave();
-        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillCaseNameFieldAndRememberIt();
         alertDetailsManualPage.fillDescription();
         alertDetailsManualPage.clickContinue();
         alertDetailsManualPage.fillDueDateWithTodayDate();

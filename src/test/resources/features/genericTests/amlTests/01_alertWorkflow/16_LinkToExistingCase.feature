@@ -5,12 +5,12 @@
 @AmlSaAlerts
 @16_LinkToExistingCase
 
-Feature: AML - 016 - Alert - Link an Alert to existing Case
+Feature: AML - 016 - Alert - Link an Alert to existing Case on All Alerts Page (mass action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can link an Alert to existing Case (key action)
+  Scenario Outline: Check if specified user can link an Alert on All Alerts Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,7 +19,7 @@ Feature: AML - 016 - Alert - Link an Alert to existing Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | New                       |
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to Existing Case Mass Action
     And I continue linking to existing Case Mass action on Alert Details Page
