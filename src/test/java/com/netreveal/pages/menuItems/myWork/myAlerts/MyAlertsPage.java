@@ -126,6 +126,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -289,7 +290,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     /**
      * This function fill in the search criteria on My Alerts screen
      */
-    public void fillAllAlertsFields(MyAlerts myAlerts, List<Map<String, String>> mapList) {
+    public void fillAllAlertsFields(List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -297,17 +298,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, myAlerts.getTypeSubType());
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
                         break;
                     case "Alert ID":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
-                        searchAlertId.sendKeys(myAlerts.getSearchAlertId());
+                        searchAlertId.sendKeys(value);
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(createdBetweenFrom);
                         createdBetweenFrom.clear();
-                        createdBetweenFrom.sendKeys(myAlerts.getDateFrom());
+                        createdBetweenFrom.sendKeys(value);
                         break;
                     default:
                         break;
