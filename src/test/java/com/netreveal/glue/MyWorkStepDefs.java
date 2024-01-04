@@ -51,6 +51,7 @@ public class MyWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setMyAlertsList(list);
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.expandSearchMyAlertsSection();
         myAlertsPage.maximiseLinkedToSection();
         myAlertsPage.fillAllAlertsFields(simpleSupport.getMyAlerts(), list);
         myAlertsPage.clickSearch();

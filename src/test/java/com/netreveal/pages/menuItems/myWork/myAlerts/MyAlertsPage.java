@@ -78,6 +78,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
     private WebElement linkedToSection;
 
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameFieldInLinkedToSection;
+
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
@@ -270,7 +273,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void maximiseLinkedToSection() {
-        waits.waitForElementToBeClickableAndClick(linkedToSection);
+        if (!caseNameFieldInLinkedToSection.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(linkedToSection);
+        }
     }
 
     public boolean isSearchForMyAlertsMaximized() {
