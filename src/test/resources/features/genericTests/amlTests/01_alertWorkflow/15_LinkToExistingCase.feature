@@ -6,12 +6,12 @@
 @AmlSaAlerts
 @15_LinkToExistingCase
 
-Feature: AML - 015 - Alert - Link an Alert to existing Case on My Alerts Page
+Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Cases on My Alerts Page
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can link an Alert to existing Case on My Alerts Page
+  Scenario Outline: Check if specified user can link an Alert to existing Case through Related Cases on My Alerts Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
