@@ -211,6 +211,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         expandSearchMyAlertsSection();
+        waits.waitForProcessingToFinish(processingTable);
         clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
@@ -218,14 +219,17 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void linkAlertToFirstCaseInRelatedCasesPopup() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstLinkCaseButtonInRelatedCasesPopup);
     }
 
     public void clickOnRelatedCasesForFirstAlert() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstRelatedCase);
     }
 
     public String getFirstCaseNameFromRelatedCasesPopup() {
+        waits.waitForProcessingToFinish(processingTable);
         return firstCaseNameInRelatedCasesPopup.getText();
     }
 
