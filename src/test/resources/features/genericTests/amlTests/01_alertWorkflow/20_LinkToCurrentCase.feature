@@ -12,7 +12,6 @@ Feature: AML - 020 - Alert - Link an Alert to current Case
 
   Scenario Outline: Check if specified user can link an Alert to current Case (key action)
     When I log into NetReveal as "<user>"
-
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
