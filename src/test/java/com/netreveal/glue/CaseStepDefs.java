@@ -748,7 +748,7 @@ public class CaseStepDefs {
     }
 
     @When("I select first Alert in Related Alerts tab on Case Details Page")
-    public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
+    public void iSelectFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
     }
