@@ -28,7 +28,7 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
     And I select the first available alert on All Alerts Page
     And I click icon button with hint: "Alert Audit Log"
     And I click element by id: "back"
-    And I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeAndReason25"
+    And I click element by id: "WLMBHFS_BatchMatchResult_ListMatches_Limited_EimInt_v47WLMBHFS_OutcomeAndReason25"
     And I select first checkbox on Outcome And Reason for SAN and PEP
     And I click element by id: "WLMBHFS_SimplyOutcomeAndReasonforPEPWLMBHFS_OutcomeAndReasonWA20"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"

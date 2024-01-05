@@ -23,6 +23,7 @@ Feature: Project Specific - 172 - Configure Risk Factor - Active AML Alert Risk
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
+    And I enter value: "%" to text field with Id: "EIMBHFS_AlertsSearchResults_interactiveListTable_EIMBHFS_Customer_2_filterCell_0"
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "CDD Risk"
     And I click element with label: "Rescore"

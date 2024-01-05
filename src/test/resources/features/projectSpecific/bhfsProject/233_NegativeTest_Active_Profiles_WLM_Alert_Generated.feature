@@ -23,7 +23,7 @@ Feature: Project Specific - 233 - Negative Test - Active profiles - WLM alert ge
     Then I see link with text: "Alerts"
     When I click on link with text: "Alerts"
     And I clear field Alert Identifier
-    And I clear and enter with alertid: "W%"
+    And I clear and enter with alertid: "WSB2301090000004862%"
     Then I see link with text: "<wlm alert>"
     When I click on link with text: "<wlm alert>"
     Then I see text: "<check name>" in: "ab-value ab-read-only ab-text-field"
