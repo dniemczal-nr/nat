@@ -242,6 +242,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to check reason field$")
+    public void iEnterValueTocheckReasonField(String value) throws Throwable {
+        String xpath = "(//input[contains(@class,'chosen-search-input default')])[2]";
+        driver.findElement(By.xpath(xpath)).clear();
+        driver.findElement(By.xpath(xpath)).sendKeys(utils.getOrConvertValue(value));
+        driver.findElement(By.xpath(xpath)).sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
         waits.waitForElementVisibility(By.id(elementId));
@@ -289,6 +298,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath + "/option[contains(text(), '" + value + "')]"));
         driver.findElement(By.xpath(xpath + "/option[contains(text(), '" + value + "')]")).click();
         iWaitForProcessingEnd();
+    }
+
+    @When("^I see one option: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSeeOneOptionFromDropdownListWithId(String value, String listId) throws Throwable {
+        iWaitForProcessingEnd();
+        String path = ".//select[@id='" + listId + "' and option[text()='" + value + "'][1]]";
+        assertThat(utils.isElementPresent(By.xpath(path))).isTrue();
+        String path2 = ".//select[@id='" + listId + "' and option[text()='" + value + "'][2]]";
+        assertThat(utils.isElementPresent(By.xpath(path2))).isFalse();
     }
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
@@ -1138,6 +1156,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 By.xpath(".//select[@name='" + dropdownName + "' and option[contains(text(),'" + value + "')]]")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
+    }
+
+    @Then("^I see one value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
+    public void iSeeOneValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
+        String path = ".//select[@name='" + dropdownName + "' and option[text()='" + value + "'][1]]";
+        assertThat(utils.isElementPresent(By.xpath(path))).isTrue();
+        String path2 = ".//select[@name='" + dropdownName + "' and option[text()='" + value + "'][2]]";
+        assertThat(utils.isElementPresent(By.xpath(path2))).isFalse();
     }
 
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
@@ -2117,6 +2143,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnLinkInSection( String section) {
         By elementXpath = By.xpath("//span[contains(@class, '"
                 + section + "')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click on PEP type cloud")
+    public void iClickOnPEPTypeCloud() {
+        By elementXpath = By.xpath("//span[contains(@class, 'pairRight fieldspan_EIMBHFS_CustomerIs')]/a "
+                + "| //span[contains(@class, 'popup_null__EIMBHFS_CustomerPepType__EIM_CustomerPersonalPEPType')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
