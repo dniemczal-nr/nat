@@ -71,6 +71,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(xpath = "//span[@class='headerMenuTitle']")
     private WebElement mainMenuHeader;
 
+    @FindBy(xpath = "//section[contains(@id, 'mainMenu')]")
+    private WebElement mainMenuSection;
+
     @FindBy(xpath = "//li[@id = 'menu_0.li0']")
     private WebElement userMenuButton;
 
@@ -83,6 +86,21 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        int maxCheckAttempts = 3;
+        boolean isMenuSectionDisplayed = isMainMenuSectionDisplayed();
+
+        while (!isMenuSectionDisplayed && maxCheckAttempts > 0) {
+            isMenuSectionDisplayed = isMainMenuSectionDisplayed();
+            maxCheckAttempts--;
+            utils.waitFor("1");
+        }
+        if (!isMenuSectionDisplayed && maxCheckAttempts == 0) {
+            throw new RuntimeException(" >>> Main menu section cannot be opened. <<<");
+        }
+    }
+
+    public boolean isMainMenuSectionDisplayed() {
+        return mainMenuSection.isDisplayed();
     }
 
     public LoginPage clickOnLogout() {
@@ -108,8 +126,10 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
+
     
     public boolean isMenuItemPresent(String menuOption) {
+
         List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
         String popValue = stackOfMenuLevels.pop();
