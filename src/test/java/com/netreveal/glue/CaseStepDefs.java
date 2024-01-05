@@ -812,7 +812,6 @@ public class CaseStepDefs {
     @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
     public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
 
