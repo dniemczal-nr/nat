@@ -831,6 +831,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
+            WebElement textbox = driver.findElement(By.xpath("//input[contains(@title,'Name')]"));
+            textbox.clear();
+            textbox.sendKeys(associatedPartyName);
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                     + associatedPartyName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);

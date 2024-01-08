@@ -13,7 +13,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
+            + "[not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAssociatedParty;
 
     @FindBy(xpath = "//span[contains(@class, 'right iconButtonDropdown')]")

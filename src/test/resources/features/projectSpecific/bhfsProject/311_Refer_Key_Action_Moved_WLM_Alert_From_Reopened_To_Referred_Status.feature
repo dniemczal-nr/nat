@@ -75,7 +75,7 @@ Feature: Project Specific - 311 - 'Refer' Key action moved WLM Alert from Reopen
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see link with text: "Reopened (WLM): Key Actions"
-    When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt"
+    When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt_spanicon"
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"

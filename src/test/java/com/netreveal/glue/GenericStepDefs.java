@@ -291,6 +291,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I see one option: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSeeOneOptionFromDropdownListWithId(String value, String listId) throws Throwable {
+        iWaitForProcessingEnd();
+        String path = ".//select[@id='" + listId + "' and option[text()='" + value + "'][1]]";
+        assertThat(utils.isElementPresent(By.xpath(path))).isTrue();
+        String path2 = ".//select[@id='" + listId + "' and option[text()='" + value + "'][2]]";
+        assertThat(utils.isElementPresent(By.xpath(path2))).isFalse();
+    }
+
     @When("I select value: {string} from WLM dropdown list with name: {string}")
     public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
@@ -1138,6 +1147,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 By.xpath(".//select[@name='" + dropdownName + "' and option[contains(text(),'" + value + "')]]")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
+    }
+
+    @Then("^I see one value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
+    public void iSeeOneValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
+        String path = ".//select[@name='" + dropdownName + "' and option[text()='" + value + "'][1]]";
+        assertThat(utils.isElementPresent(By.xpath(path))).isTrue();
+        String path2 = ".//select[@name='" + dropdownName + "' and option[text()='" + value + "'][2]]";
+        assertThat(utils.isElementPresent(By.xpath(path2))).isFalse();
     }
 
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
