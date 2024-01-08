@@ -331,13 +331,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 + minorGroup + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-        waits.waitForProcessingToFinish(processingTable);
         if (!isNextPagePresent) {
-            waits.waitForProcessingToFinish(processingTable);
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
-                waits.waitForProcessingToFinish(processingTable);
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }
