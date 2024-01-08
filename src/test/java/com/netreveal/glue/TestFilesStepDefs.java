@@ -31,19 +31,19 @@ public class TestFilesStepDefs {
         String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
                 scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
-        utils.putVariable("newTestFileName", newFileName);
+        scenarioDataContainer.putValue("newTestFileName", newFileName);
     }
 
     @When("I copy file {string}, name it using stored endofday date and remember it")
     public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
         String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday").trim());
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
-        utils.putVariable("newTestFileName", newFileName);
+        scenarioDataContainer.putValue("newTestFileName", newFileName);
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
-        String rememberedName = utils.getVariable("newTestFileName");
+        String rememberedName = scenarioDataContainer.getValue("newTestFileName");
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
                 rememberedName, "RunTimestamp", scenarioDataContainer.getValue("endofday")
                         + "111111");
@@ -52,7 +52,7 @@ public class TestFilesStepDefs {
     @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
     public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile()
             throws Exception {
-        String rememberedName = utils.getVariable("newTestFileName");
+        String rememberedName = scenarioDataContainer.getValue("newTestFileName");
         testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
                 "subjectsIdsAlreadyEnteredByBatch.txt");
     }
@@ -60,7 +60,7 @@ public class TestFilesStepDefs {
     @When("I save used SubjectIds from remembered CUSTOMERS file "
             + "to remember them until next QA environment cleaning rebuild")
     public void iSaveUsedSubjectsIdsFromRememberedCustomersFileToRememberThemUntilNextQaEnvironmentCleaningRebuild() {
-        String rememberedFileName = utils.getVariable("newTestFileName");
+        String rememberedFileName = scenarioDataContainer.getValue("newTestFileName");
         String content = "";
         if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
             List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomersFile(rememberedFileName);
@@ -103,22 +103,22 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName, String rowId,
                                                                    EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType, fileName,
+        scenarioDataContainer.putValue(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType, fileName,
                 columnName, rowId));
     }
 
     @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
                                                                             EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
-                utils.getVariable("newTestFileName"), columnName, rowId));
+        scenarioDataContainer.putValue(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
+                scenarioDataContainer.getValue("newTestFileName"), columnName, rowId));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType,
                 scenarioDataContainer.getValue("CURRENTDAY"));
-        utils.putVariable("newTestFileName", outputFileName);
+        scenarioDataContainer.putValue("newTestFileName", outputFileName);
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
                 outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
@@ -196,7 +196,8 @@ public class TestFilesStepDefs {
 
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
+        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, scenarioDataContainer.getValue(
+                "newTestFileName"));
     }
 
     @When("I read {string} file to decide whether {string} list or {string} list should be put in the system")

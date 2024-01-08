@@ -6,6 +6,7 @@ import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,6 +21,7 @@ public class AlertStepDefs {
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
     private Utils utils = new Utils();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -135,7 +137,7 @@ public class AlertStepDefs {
     public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.expandAllSearchFilters();
-        String value = utils.getVariable(storedValue);
+        String value = scenarioDataContainer.getValue(storedValue);
         switch (storedValue) {
             case "CustomerSourceRefId":
                 allAlertsPage.fillDateFromField("01/05/2009");

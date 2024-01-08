@@ -41,7 +41,7 @@ public class SvnStepDefs {
         String fileName = svnClient.getFileNameThatContainsStringFromSvnRepo(orgUnit, repoSvnDirectory);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(repoSvnDirectory, fileName,
                 Config.getCustomerTestFilesPath());
-        utils.putVariable("rememberedFileName", fileName);
+        scenarioDataContainer.putValue("rememberedFileName", fileName);
     }
 
     @When("I get file {string} from SVN automationTestsWorkspace folder and put it locally in {string} test files")
@@ -90,7 +90,7 @@ public class SvnStepDefs {
 
     @When("I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder")
     public void iPutRememberedCustomersFileToSvnAutomationTestWorkspaceFolder() {
-        String fileName = utils.getVariable("newTestFileName");
+        String fileName = scenarioDataContainer.getValue("newTestFileName");
         String sourcePath = Config.getCustomerTestFilesPath();
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 sourcePath, "File put by AutoTestFramework");
@@ -98,7 +98,7 @@ public class SvnStepDefs {
 
     @When("I delete remembered CUSTOMERS file from SVN automationTestsWorkspace folder")
     public void iDeleteRememberedCustomersFileFromSvnAutomationTestWorkspaceFolder() {
-        String fileName = utils.getVariable("newTestFileName");
+        String fileName = scenarioDataContainer.getValue("newTestFileName");
         svnClient.deleteFileFromSvnRepository(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 "Deleted by AutoTestFramework");
     }

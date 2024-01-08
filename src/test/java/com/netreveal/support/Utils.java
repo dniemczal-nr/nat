@@ -84,11 +84,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public String getVariable(String variable) {
+    private String getVariable(String variable) {
         return replacementContainer.get(variable);
     }
 
-    public void putVariable(String variable, String value) {
+    private void putVariable(String variable, String value) {
         if (replacementContainer.contains(variable)) {
             replacementContainer.replace(variable, value);
         } else {

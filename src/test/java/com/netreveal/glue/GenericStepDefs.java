@@ -35,6 +35,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private  ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -120,7 +121,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select message with ID: \"([^\"]*)\" from file: \"([^\"]*)\" and store in MESSAGE_CONTENT$")
     public void iReadMsgFromFileAndStoreInMessageContent(String fileName, String messageToFind) throws Throwable {
-        utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageToFind, "id"));
+        scenarioDataContainer.putValue("MESSAGE_CONTENT", utils.findMessage(fileName, messageToFind, "id"));
     }
 
     @When("^I logout$")
@@ -456,7 +457,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
                                                                    String comment, String reasonList) throws Throwable {
         if (assignTo.isEmpty()) {
-            assignTo = utils.getVariable("LOGGED_USER_FULLNAME");
+            assignTo = scenarioDataContainer.getValue("LOGGED_USER_FULLNAME");
         }
 
         if (!genericProjectWorkflowActions.checkIfActionIsProjectSpecific(actionName)) {
@@ -1143,7 +1144,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = row.findElement(By.xpath(String.format(
                     utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"), variableName))).getText();
         }
-        utils.putVariable(variableName, value);
+        scenarioDataContainer.putValue(variableName, value);
     }
 
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -1162,7 +1163,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = row.findElement(By.xpath(String.format(
                     utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
         }
-        utils.putVariable(variableName, value);
+        scenarioDataContainer.putValue(variableName, value);
     }
 
     @When("^I click button to move from left to right$")
@@ -1376,7 +1377,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             if (rowList.get(i).findElement(By.cssSelector("td[class*='" + fieldName + "']"))
                     .getText().contains(utils.getOrConvertValue(value))) {
                 rowNumber = i + 1;
-                utils.putVariable("ROW_NUMBER", Integer.toString(rowNumber));
+                scenarioDataContainer.putValue("ROW_NUMBER", Integer.toString(rowNumber));
                 break;
             }
         }
@@ -1395,7 +1396,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I generate random value in variable: \"([^\"]*)\" with prefix: \"([^\"]*)\"$")
     public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) {
         int random = (int) (Math.random() * 100000 + 1);
-        utils.putVariable(variableName, prefix + Integer.toString(random));
+        scenarioDataContainer.putValue(variableName, prefix + Integer.toString(random));
     }
 
     @When("^I enter values to text fields via table$")
@@ -1437,22 +1438,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
-        utils.putVariable(variable, value);
+        scenarioDataContainer.putValue(variable, value);
     }
 
     @When("^I read all messages from file: \"([^\"]*)\"$")
     public void iReadAllMessagesFromFile(String fileName) throws Throwable {
-        utils.putVariable("MESSAGE_CONTENT", utils.getMessagesFileContent(fileName));
+        scenarioDataContainer.putValue("MESSAGE_CONTENT", utils.getMessagesFileContent(fileName));
     }
 
     @When("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\"$")
     public void iReadMessageWithNumberFromFile(String messageNumber, String fileName) throws Throwable {
-        utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageNumber, "number"));
+        scenarioDataContainer.putValue("MESSAGE_CONTENT", utils.findMessage(fileName, messageNumber, "number"));
     }
 
     @When("^I read message with id: \"([^\"]*)\" from file: \"([^\"]*)\"$")
     public void iReadMessageWithIdFromFile(String messageId, String fileName) throws Throwable {
-        utils.putVariable("MESSAGE_CONTENT", utils.findMessage(fileName, messageId, "id"));
+        scenarioDataContainer.putValue("MESSAGE_CONTENT", utils.findMessage(fileName, messageId, "id"));
     }
 
     @When("^I read msg from queue: \"([^\"]*)\" with Id: \"([^\"]*)\" containing text: \"([^\"]*)\"$")
@@ -1486,7 +1487,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
         waits.waitForElementVisibility(By.xpath(xpath));
         String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
-        utils.putVariable(variableName, value);
+        scenarioDataContainer.putValue(variableName, value);
     }
 
     @When("^I search FTS for text: \"([^\"]*)\"$")

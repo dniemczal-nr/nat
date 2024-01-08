@@ -22,13 +22,11 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-
     @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
     }
-
 
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
@@ -103,10 +101,17 @@ public class StepDefs {
 
     @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
     public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
+        boolean isMenuItemPresent;
+        int maxCheckAttempts = 3;
         if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         } else {
-            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
+            isMenuItemPresent = mainMenuPage.isMenuItemPresent(menuItem);
+            while (!isMenuItemPresent && maxCheckAttempts > 0) {
+                isMenuItemPresent = mainMenuPage.isMenuItemPresent(menuItem);
+                maxCheckAttempts--;
+            }
+            assertThat(isMenuItemPresent).isTrue();
         }
     }
 

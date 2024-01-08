@@ -175,6 +175,7 @@ public class DatabaseDataHandler {
         String inCondition = null;
 
         for (String atTransactionGroupId : aTTransactionGroupIdList) {
+            atTransactionGroupId = atTransactionGroupId.equals("") ? "0" : atTransactionGroupId;
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
                     + atTransactionGroupId + "'";
         }
