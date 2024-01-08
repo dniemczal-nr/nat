@@ -20,6 +20,11 @@ public class ObXmlHandler {
     private String orgUnit;
     private String sequence;
     private String customerId;
+    private final String name;
+
+    public ObXmlHandler() {
+        this.name = "BIN Marwan Bilal";
+    }
 
     public String xmlToString() {
         try {
@@ -56,10 +61,6 @@ public class ObXmlHandler {
         }
     }
 
-    public void generateSampleMessage() {
-        generateSampleMessage("80026");
-    }
-
     private void setOrgunitTags(String orgunit) {
         this.orgUnit = orgunit;
         switch (orgunit) {
@@ -77,12 +78,15 @@ public class ObXmlHandler {
         }
     }
 
+    public void generateSampleMessage() {
+        generateSampleMessage("80026");
+    }
+
     public void generateSampleMessage(String orgUnit) {
         setOrgunitTags(orgUnit);
         String reqType = "OB";
         String messgId = RandomStringUtils.randomNumeric(8);
         customerId = reqType + "_AUTO_" + RandomStringUtils.randomAlphanumeric(16);
-        String name = "BIN Marwan Bilal";
 
         String template = new TestDataHandler().readLocalFile("testFiles/isp/RT/template.txt");
         this.loadXml(template);
