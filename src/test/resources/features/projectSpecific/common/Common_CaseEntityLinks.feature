@@ -42,7 +42,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I assign to me the current Alert if it is not already assigned to me
     And I link Alert to New Customer with customerName: "<customer>"
     # workaround for navigating to the alert
-    And I run DB update: "UPDATE ALERT_HEADER SET CUSTOMER_NAME = '<customer>'WHERE ALERT_IDENTIFIER = '[ALERT_IDENTIFIER]'"
+    And I run DB update: "UPDATE ALERT_HEADER SET CUSTOMER_NAME = '<customer>' WHERE ALERT_IDENTIFIER = '[ALERT_IDENTIFIER]'"
     And I logout from application
 
     Examples:

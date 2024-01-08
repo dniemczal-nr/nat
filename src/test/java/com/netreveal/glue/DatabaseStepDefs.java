@@ -21,6 +21,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.*;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -394,6 +396,16 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     @When("^I run DB update: \"([^\"]*)\"$")
     public void iRunUpdateQuery(String updateQuery) throws Throwable {
+        //Regex management to make possible using variables in update queries
+        //Variables should be place between '[]' i.e. [ALERT_IDENTIFIER]
+        Pattern pattern = Pattern.compile("\\[(.*?)]");
+        Matcher matcher = pattern.matcher(updateQuery);
+        String key;
+        if (matcher.find()) {
+            key = utils.getOrConvertValue("[" + matcher.group(1) + "]");
+            updateQuery = updateQuery.replaceAll("\\[(.*?)]", key);
+        }
+
         //Create Statement Object
         PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
 
