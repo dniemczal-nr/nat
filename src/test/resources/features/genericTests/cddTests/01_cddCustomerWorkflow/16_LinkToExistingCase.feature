@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=" @16_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @OOTB_CDD
-@16_LinkToExistingCase
+@16_LinkToExistingCaseCdd
 @TESTAUTOAI-577
 
 Feature: CDD - 016 - Customer - Link To Existing Case Action on Alert

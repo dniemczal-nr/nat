@@ -34,7 +34,10 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Case
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I search remembered Alert on My Alerts Page
+    And I am providing and submitting a search criteria on My Alerts:
+      | field     | value      |
+      | Date From | 01/01/2000 |
+      | Alert ID  | remembered |
     And I open Related Cases pop-up for first Alert On My Alerts Page
     And I remember first Case Name from Related Cases pop-up on My Alerts Page
     And I link first not locked Alert to Case using first hyperlink in Related Cases pop-up on My Alerts Page

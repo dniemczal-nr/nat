@@ -747,10 +747,9 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @When("I link Alert to current Case in Related Alerts tab on Case Details Page")
-    public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
+    @When("I select first Alert in Related Alerts tab on Case Details Page")
+    public void iSelectFirstAlertInRelatedAlertsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillStatusFilter("New");
         caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
     }
 
@@ -813,7 +812,6 @@ public class CaseStepDefs {
     @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
     public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
         caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-
         Map<String, String> map = dataTable.asMap(String.class, String.class);
         List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
 

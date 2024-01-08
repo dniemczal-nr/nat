@@ -16,8 +16,6 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import static org.openqa.selenium.Keys.ENTER;
-
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -37,6 +35,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
     private WebElement caseNameFilterInputInRelatedCasesView;
+
+    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Identifier')]")
+    private WebElement alertIdFilterInputInRelatedAlertsView;
+
+    @FindBy(xpath = "//td[contains(@class,'filter') ]//input[contains(@title,'Status')]")
+    private WebElement alertStatusFilterInputInRelatedAlertsView;
 
     @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
     private WebElement changeOrResetViewDropdown;
@@ -167,7 +171,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_ALERT')]/a)[1]")
     private WebElement firstAvailableToSelectAlert;
 
-    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]//a)[1]")
     private WebElement firstAlert;
 
     @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/input")
@@ -702,16 +706,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectFirstAvailableAlertInRelatedAlertTab() {
-        waits.waitForElementToBeClickableAndClick(firstAlert);
-    }
-
-    public void fillStatusFilter(String status) {
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(
-                "//td[contains(@id, 'AlertStatus')]//button")));
-        WebElement element = driver.findElement(By.xpath("//td[contains(@id, 'AlertStatus')]//input"));
-        element.sendKeys(status);
-        element.sendKeys(ENTER);
         waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstAlert);
     }
 
     public void selectCaseAction(String action) {
@@ -1739,6 +1735,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedAlert() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -1792,8 +1789,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (alertId.startsWith("Select:")) {
             alertId = alertId.substring(7);
         }
-        Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        scenarioDataContainer.putValue("alertId", alertId);
         return alertId;
     }
 
@@ -1956,6 +1952,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void applyFiltersToRelatedCasesView(List<Map<String, String>> mapList) {
         resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -1965,9 +1962,62 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     case "Name":
                         value = value.equals("rememberedName")
                                 ? scenarioDataContainer.getValue("caseName") : value;
-                        waits.waitForProcessingToFinish(processingTable);
                         caseNameFilterInputInRelatedCasesView.sendKeys(value);
                         caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        break;
+                }
+            }
+        }
+    }
+
+    public void applyFiltersToRelatedAlertsView(List<Map<String, String>> mapList) {
+        resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                switch (field) {
+                    case "Alert ID":
+                        value = value.equals("remembered")
+                                ? scenarioDataContainer.getValue("alertId") : value;
+                        alertIdFilterInputInRelatedAlertsView.sendKeys(value);
+                        alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
+                        break;
+                    case "Status":
+                        alertStatusFilterInputInRelatedAlertsView.sendKeys(value);
+                        alertStatusFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        break;
+                }
+            }
+        }
+    }
+
+    public void applyFiltersToCurrentAlertsView(List<Map<String, String>> mapList) {
+        resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                switch (field) {
+                    case "Alert ID":
+                        value = value.equals("remembered")
+                                ? scenarioDataContainer.getValue("alertId") : value;
+                        alertIdFilterInputInRelatedAlertsView.sendKeys(value);
+                        alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
+                        break;
+                    case "Status":
+                        alertStatusFilterInputInRelatedAlertsView.sendKeys(value);
+                        alertStatusFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
                         break;
                     default:
                         logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");

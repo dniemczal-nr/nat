@@ -32,7 +32,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
     }
 
     public List<Map<String,String>> getAuditLogEntries() {
-        By auditLogRowsXpath = By.xpath("//tbody/tr[contains(@class, 'odd')]");
+        By auditLogRowsXpath = By.xpath("//table[contains(@id,'AuditLog')]//tbody//tr");
         List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 

@@ -47,12 +47,12 @@ public class MyWorkStepDefs {
 
     @When("^I am providing and submitting a search criteria on My Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyAlerts(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setMyAlertsList(list);
         myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        myAlertsPage.expandSearchMyAlertsSection();
         myAlertsPage.maximiseLinkedToSection();
-        myAlertsPage.fillAllAlertsFields(simpleSupport.getMyAlerts(), list);
+        myAlertsPage.resetResultView();
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        myAlertsPage.fillAllAlertsFields(list);
         myAlertsPage.clickSearch();
     }
 

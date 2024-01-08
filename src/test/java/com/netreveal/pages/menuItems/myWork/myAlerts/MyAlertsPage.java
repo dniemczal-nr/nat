@@ -78,6 +78,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
     private WebElement linkedToSection;
 
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameFieldInLinkedToSection;
+
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
@@ -103,6 +106,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     private WebElement rcaFilterCell;
 
     public void clickSearch() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
@@ -122,6 +126,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectColumnToBeInvisible(String column) {
@@ -211,21 +216,24 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public void searchRememberedAlert() {
         resetResultView();
         expandSearchMyAlertsSection();
-        clearButton.click();
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
     }
 
     public void linkAlertToFirstCaseInRelatedCasesPopup() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstLinkCaseButtonInRelatedCasesPopup);
     }
 
     public void clickOnRelatedCasesForFirstAlert() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstRelatedCase);
     }
 
     public String getFirstCaseNameFromRelatedCasesPopup() {
+        waits.waitForProcessingToFinish(processingTable);
         return firstCaseNameInRelatedCasesPopup.getText();
     }
 
@@ -266,7 +274,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void maximiseLinkedToSection() {
-        waits.waitForElementToBeClickableAndClick(linkedToSection);
+        if (!caseNameFieldInLinkedToSection.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(linkedToSection);
+        }
     }
 
     public boolean isSearchForMyAlertsMaximized() {
@@ -280,7 +290,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     /**
      * This function fill in the search criteria on My Alerts screen
      */
-    public void fillAllAlertsFields(MyAlerts myAlerts, List<Map<String, String>> mapList) {
+    public void fillAllAlertsFields(List<Map<String, String>> mapList) {
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -288,17 +298,18 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, myAlerts.getTypeSubType());
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
                         break;
                     case "Alert ID":
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
-                        searchAlertId.sendKeys(myAlerts.getSearchAlertId());
+                        searchAlertId.sendKeys(value);
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(createdBetweenFrom);
                         createdBetweenFrom.clear();
-                        createdBetweenFrom.sendKeys(myAlerts.getDateFrom());
+                        createdBetweenFrom.sendKeys(value);
                         break;
                     default:
                         break;
