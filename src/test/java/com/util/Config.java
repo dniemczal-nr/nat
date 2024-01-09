@@ -123,6 +123,10 @@ public class Config {
         return sCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
 
+    public static String getBatchAlertsHistoryFilesPath() {
+        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
@@ -226,6 +230,10 @@ public class Config {
 
     public static String getSvnWatchlistFileDirectory() {
         return sSvnWatchlistFileDirectory;
+    }
+
+    public static String getSvnBatchAlertsHistoryFileDirectory() {
+        return getSvnWatchlistFileDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {

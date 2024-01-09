@@ -188,7 +188,8 @@ public class DatabaseDataHandler {
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
                 + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -213,6 +214,8 @@ public class DatabaseDataHandler {
                 "source_system");
         ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -224,7 +227,8 @@ public class DatabaseDataHandler {
                     checkNameList.get(i),
                     allMatchDataList.get(i),
                     sourceSystemDataList.get(i),
-                    watchlistIndexList.get(i)
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -265,7 +269,8 @@ public class DatabaseDataHandler {
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
                 + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -295,6 +300,8 @@ public class DatabaseDataHandler {
                 "source_system");
         ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -306,7 +313,8 @@ public class DatabaseDataHandler {
                     checkNameList.get(i),
                     allMatchDataList.get(i),
                     sourceSystemDataList.get(i),
-                    watchlistIndexList.get(i)
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -330,7 +338,8 @@ public class DatabaseDataHandler {
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
                 + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -359,6 +368,8 @@ public class DatabaseDataHandler {
                 "source_system");
         ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -370,7 +381,8 @@ public class DatabaseDataHandler {
                     checkNameList.get(i),
                     allMatchDataList.get(i),
                     sourceSystemDataList.get(i),
-                    watchlistIndexList.get(i)
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);

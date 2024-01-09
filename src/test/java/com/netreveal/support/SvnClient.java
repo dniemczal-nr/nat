@@ -195,6 +195,8 @@ public class SvnClient {
                 return Config.getSvnBatchwatchCustomersFileDirectory();
             case "WATCHLIST":
                 return Config.getSvnWatchlistFileDirectory();
+            case "Batch Alerts History":
+                return Config.getSvnBatchAlertsHistoryFileDirectory();
             default:
                 return null;
         }

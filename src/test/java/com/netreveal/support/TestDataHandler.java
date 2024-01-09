@@ -870,7 +870,7 @@ public class TestDataHandler {
                 + " as in the source CUSTOMER file \n"
                 + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
-                + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
+                + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global' "
                 + "sanctions native aliases'\n");
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
@@ -1240,6 +1240,31 @@ public class TestDataHandler {
         }
         logger.warn(message);
         finalMessage.append(message).append("\n");
+    }
+
+    public String getMapKeysAsCsvHeaderRow(Map<String, String> map, String separator) {
+        StringBuilder headerRow = new StringBuilder();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            headerRow.append(entry.getKey()).append(separator);
+        }
+        return utils.replaceLastSequenceOccurrence(headerRow.toString(), separator);
+    }
+
+    public String getMapValuesAsCsvRow(Map<String, String> map, String separator) {
+        StringBuilder valuesRow = new StringBuilder();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            valuesRow.append(entry.getValue()).append(separator);
+        }
+        return utils.replaceLastSequenceOccurrence(valuesRow.toString(), separator);
+    }
+
+    public String getAlertListAsCsvContent(List<Alert> alertList, String separator) {
+        ArrayList<String> contentList = new ArrayList<>();
+        contentList.add(getMapKeysAsCsvHeaderRow(alertList.get(0).getAlertDataAsMap(), separator));
+        for (Alert alert : alertList) {
+            contentList.add(getMapValuesAsCsvRow(alert.getAlertDataAsMap(), separator));
+        }
+        return utils.getListAsSingleMultilineValue(contentList);
     }
 
     public Map<Alert, String> compareAlertFromListWithOtherOnesFromSameList(Alert alert, List<Alert> alertList,
@@ -1646,6 +1671,8 @@ public class TestDataHandler {
                 return Config.getBatchwatchCustomerTestFilesPath();
             case "WATCHLIST":
                 return Config.getWatchlistTestFilesPath();
+            case "Batch Alerts History":
+                return Config.getBatchAlertsHistoryFilesPath();
             default:
                 return null;
         }

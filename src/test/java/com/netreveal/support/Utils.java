@@ -714,7 +714,11 @@ public class Utils extends BasePage<Utils> {
                 content.append("\n");
             }
         }
-        return content.toString();
+        return replaceLastSequenceOccurrence(content.toString(), "\n");
+    }
+
+    public String replaceLastSequenceOccurrence(String str, String sequence) {
+        return str.replaceFirst("(?s)(.*)" + sequence, "$1");
     }
 
     public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {

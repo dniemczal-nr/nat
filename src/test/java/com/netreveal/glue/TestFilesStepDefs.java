@@ -79,7 +79,6 @@ public class TestFilesStepDefs {
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "subjectsIdsAlreadyEnteredByBatch.txt", "");
         }
-
     }
 
     @When("^I write Zurich groups names")
@@ -216,6 +215,17 @@ public class TestFilesStepDefs {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
         testDataHandler.createNewFile(path, lastWatchlistNameFile,
                 scenarioDataContainer.getValue("rememberedWatchlist"));
+    }
+
+    @When("I save stored alerts in file with {string} name for historical purposes")
+    public void iSaveStoredAlertsInFileWithForHistoricalPurposes(String fileName) {
+        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + ".csv";
+        String finalFileContent = testDataHandler.getAlertListAsCsvContent(
+                scenarioDataContainer.getAlerts(), ";");
+
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("Batch Alerts History");
+        testDataHandler.createNewFile(path, finalFileName, finalFileContent);
+        scenarioDataContainer.putValue("batchAlertsFile", finalFileName);
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "

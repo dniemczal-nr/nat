@@ -70,6 +70,10 @@ public class SvnStepDefs {
 
     @When("I put file {string} from {string} local test files to SVN {string} folder")
     public void iPutFileFromLocalTestFilesToSvnFolder(String fileName, String source, String destination) {
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
+
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
         svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,

@@ -1,6 +1,10 @@
 package com.netreveal.support.pages;
 
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 public class Alert {
 
     private String alertId;
@@ -17,6 +21,7 @@ public class Alert {
     private String allMatchData;
     private String sourceSystem;
     private String watchlistIndex;
+    private String matchReason;
 
     public Alert() {
     }
@@ -41,7 +46,8 @@ public class Alert {
     }
 
     public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
-                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex) {
+                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
+                 String matchReason) {
         this.alertId = alertId;
         this.matchScore = matchScore;
         this.subjectName = subjectName;
@@ -51,6 +57,7 @@ public class Alert {
         this.allMatchData = allMatchData;
         this.sourceSystem = sourceSystem;
         this.watchlistIndex = watchlistIndex;
+        this.matchReason = matchReason;
     }
 
     public String getAlertId() {
@@ -174,5 +181,21 @@ public class Alert {
                 System.out.println("Alert.setValues() - NO SUCH FIELD");
                 break;
         }
+    }
+
+    public HashMap<String, String> getAlertDataAsMap() {
+        HashMap<String, String> alertData = new HashMap<>();
+        alertData.put("alertId", this.alertId);
+        alertData.put("matchScore", this.matchScore);
+        alertData.put("subjectName", this.subjectName);
+        alertData.put("subjectId", this.subjectId);
+        alertData.put("listName", this.listName);
+        alertData.put("checkName", this.checkName);
+        alertData.put("allMatchData", this.allMatchData);
+        alertData.put("sourceSystem", this.sourceSystem);
+        alertData.put("watchlistIndex", this.watchlistIndex);
+        alertData.put("matchReason", this.matchReason);
+
+        return alertData;
     }
 }
