@@ -1,5 +1,5 @@
 <Message>
-<Id><![CDATA[DSTEST#US#0#77881D5GGGFFFEFD#0]]></Id>    
+<Id><![CDATA[77881D5GGGFFFEFD]]></Id>
 	<Type>GSV</Type>
 	<Channel>DS_US</Channel>
     <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime

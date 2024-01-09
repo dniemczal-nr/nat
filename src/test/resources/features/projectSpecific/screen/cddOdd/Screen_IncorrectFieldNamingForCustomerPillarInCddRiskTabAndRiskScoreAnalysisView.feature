@@ -66,26 +66,28 @@ Feature: [CDD_ODD][P2][DNBPLATMIG-1841] Screen CDD ODD - Incorrect field naming 
   Scenario Outline: Validating visibility of CDD Risk Pillar Score field on CDD Risk tab
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Override "
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Geography "
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Customer (X)"
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Channel (X)"
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Product "
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Transactions "
-    Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
-    When I click on tab with label: "Other (X)"
+    And I click element by id: "<id>"
     Then I see value: "CDD Risk Pillar Score:" in field: "pairLeft captionspan_DNB_CDD_PillarScore"
     And I logout from application
 
 
     Examples:
-      | custID |
-      | 999999 |
+      | custID | id                                         |
+      # Override
+      | 999999 | DNB_CRR_PillarOvrDetailsWithCasesColumntab |
+      # Geography
+      | 999999 | DNB_CRR_PillarGeoDetailstab                |
+      # Customer
+      | 999999 | DNB_CRR_PillarCusDetailstab                |
+      # Channel
+      | 999999 | DNB_CRR_PillarChnDetailstab                |
+      # Product
+      | 999999 | DNB_CRR_PillarPrdDetailstab                |
+      # Transactions
+      | 999999 | DNB_CRR_PillarTrxDetailstab                |
+      # Other
+      | 999999 | DNB_CRR_PillarNADetailstab                 |
+
 
   @DNBPLATMIG-1841
   Scenario Outline: Validating visibility of CDD Risk Pillar Score field on CDD Risk tab
