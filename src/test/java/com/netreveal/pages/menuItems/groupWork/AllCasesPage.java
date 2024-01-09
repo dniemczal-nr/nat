@@ -284,18 +284,18 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
 
-    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
+    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, int seconds) {
         String currentStatus;
         try {
-            for (int i = 0; i <= 9; i++) {
+            for (int i = 0; i <= seconds; i++) {
                 searchButton.click();
                 currentStatus = firstCaseStatus.getText();
                 if (currentStatus.equals(statusName)) {
                     break;
-                } else if (i == 9) {
+                } else if (i == seconds) {
                     throw new NotFoundException("FAIL - could not find expected status");
                 }
-                waits.waitForSeconds(seconds);
+                waits.waitForSeconds("1");
             }
         } catch (InterruptedException ex) {
             throw new RuntimeException(ex.getMessage());

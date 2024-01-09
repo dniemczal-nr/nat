@@ -20,6 +20,7 @@ Feature: WLM - S&P - 018 - Alert - Add Note
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Type/Sub-Type   | Sanctions & PEP |
+      | Date From       | 01/01/2000      |
       | Active/Inactive | Active          |
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Notes" tab on S&P Alert Details Page

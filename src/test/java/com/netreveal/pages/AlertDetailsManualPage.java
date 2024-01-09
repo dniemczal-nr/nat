@@ -500,7 +500,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')]//span")
     private WebElement anyKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]/a[1]")

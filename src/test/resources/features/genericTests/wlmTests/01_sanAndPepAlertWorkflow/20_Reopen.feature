@@ -31,7 +31,7 @@
      Then I assert that first current linked alert has status "Linked" on Case Details Page
      When I click key action type: "Close" on Case Details Page
      And I enter the comment on Action Comment Section on Case Details Page
-     Then I assert that first current linked alert has status "Linked" on Case Details Page
+     Then I assert that first current linked alert has status "Linked Confirmed" on Case Details Page
      When I click key action type: "Re-Open" on Case Details Page
      And I enter the comment on Action Comment Section on Case Details Page
      Then I assert that first current linked alert has status "Linked" on Case Details Page
