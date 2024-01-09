@@ -330,5 +330,15 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
 
