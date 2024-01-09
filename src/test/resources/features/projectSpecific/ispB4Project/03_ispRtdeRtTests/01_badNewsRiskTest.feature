@@ -1,0 +1,22 @@
+#mvn clean verify -Dcucumber.filter.tags="@01BadNewsRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@IspCdd
+@IspOb
+@01BadNewsRisk
+
+Feature: Testing Bad news Risk scenario
+
+  Scenario Outline: I send an OB message and verify Bad News Risk cdd scenario
+    When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
+    And I adjust Crime and Negative News factors with "<cVal>" and "<nnVal>"
+    And I send the prepared onboarding message
+    Then I save the response for saved customer
+    And I assert that the Realtime response contains "<expected>"
+    And I assert that "Bad News Risk" is contributing for saved customer with "<value>"
+
+    Examples:
+      | orgUnit | cVal | nnVal | expected      | value |
+      | 80026   | Y    | Y     | KAFKA-REQUEST | 55000 |
+      | 80026   | Y    | N     | KAFKA-REQUEST | 55000 |
+      | 80026   | N    | Y     | KAFKA-REQUEST | 5000  |
+      | 80026   | N    | N     | KAFKA-REQUEST | 0     |
