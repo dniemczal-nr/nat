@@ -5,22 +5,25 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
+import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
 
 public class ObXmlHandler {
+    private final String name;
     private XmlObject xmlObject;
     private String orgUnit;
     private String sequence;
     private String customerId;
-    private final String name;
 
     public ObXmlHandler() {
         this.name = "BIN Marwan Bilal";
@@ -102,6 +105,23 @@ public class ObXmlHandler {
 
     public String getCustomerId() {
         return customerId;
+    }
+
+    public String getContribution(String contributionName, String response) throws ParserConfigurationException, IOException, SAXException {
+        DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+        InputSource inputSource = new InputSource(new StringReader(response));
+        Document doc = builder.parse(inputSource);
+        doc.getDocumentElement().normalize();
+        Element element = null;
+        NodeList nodeList = doc.getElementsByTagName("ScoreContributions-array-item");
+        for (int i = 0; i < nodeList.getLength(); i++) {
+            element = (Element) nodeList.item(i);
+            if (element.getTextContent().contains(contributionName)) {
+                break;
+            }
+        }
+        NodeList childElements = element.getElementsByTagName("Score");
+        return childElements.item(0).getTextContent();
     }
 
     private class XmlObject {

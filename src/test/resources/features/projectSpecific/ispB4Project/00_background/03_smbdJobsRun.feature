@@ -4,6 +4,7 @@
 @IspBackground
 @IspAmlJobs
 @IspSanity
+@0003
 
 Feature: 03 Running SMBD jobs
 
@@ -14,6 +15,6 @@ Feature: 03 Running SMBD jobs
     When I run profiling for "2600" SM model, "80026" orgunit and "20210131" day
     And I run profiling for "2600" SM model, "80026" orgunit and "20210207" day
     And I run detection for "2600" SM model, "80026" orgunit and "2021-02-07" day
-    And I run transaction tagging for "80026" orgunit
+    And I run transaction tagging for "80026" orgunit and "20210207" day
     Then I assert that there are new detections present
 

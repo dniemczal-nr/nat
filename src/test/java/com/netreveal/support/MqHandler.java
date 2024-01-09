@@ -60,7 +60,6 @@ public class MqHandler {
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
         while (enumeration.hasMoreElements()) {
             Message message = (Message) enumeration.nextElement();
-            System.out.println(message.getJMSTimestamp());
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
                 if (payload.contains(contained)

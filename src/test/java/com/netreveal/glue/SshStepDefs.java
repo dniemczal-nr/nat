@@ -137,10 +137,10 @@ public class SshStepDefs {
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
-    @When("^I run transaction tagging for \"([^\"]*)\" orgunit$")
-    public void iRunTransactionTaggingForOrgunit(String orgunit) {
+    @When("^I run transaction tagging for \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
+    public void iRunTransactionTaggingForOrgunit(String orgunit, String day) {
         String command = "cd /opt/netreveal_smbd/amldet/bin_local/\n"
-                + "./run_transaction_tagging.sh -orgUnit " + orgunit + "\n";
+                + "./run_transaction_tagging.sh -orgUnit " + orgunit + " -processing_date " + day + "\n";
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
