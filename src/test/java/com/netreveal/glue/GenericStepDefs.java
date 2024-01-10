@@ -2666,8 +2666,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpathTdFollowingSibling = String.format("//td[contains(text(),'%s')]/following-sibling::td|"
                 + "/span[contains(text(),'%s')] ", fieldName, value);
         String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName, value);
+        String xpathLink = String.format("//td[contains(@class,'%s')]//a[contains(text(),'%s')]", fieldName, value);
 
-        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass;
+        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass + " | " + xpathLink;
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
