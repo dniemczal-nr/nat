@@ -10,7 +10,6 @@ Feature: 03 Running SMBD jobs
 
   Background:
     Given I set connection with SMBD server
-    And I open NetReveal Environment
 
   Scenario: I send the commands to run profiling, detection and tagging jobs
     When I run profiling for "2600" SM model, "80026" orgunit and "20210131" day
