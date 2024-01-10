@@ -7,6 +7,8 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.When;
 
+import java.io.File;
+
 public class SvnStepDefs {
 
     private SvnClient svnClient = new SvnClient();
@@ -73,11 +75,23 @@ public class SvnStepDefs {
         if (fileName.contains("remembered:")) {
             fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
         }
+        if (destination.contains("inJenkinsBuildFolder:")) {
+            destination = destination.replace("inJenkinsBuildFolder:", "");
+        }
 
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
-        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                + Config.getJenkinsBuildInfo();;
         svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
                 sourcePath, "File put by AutoTestFramework");
+    }
+
+    @When("I create new directory with current Jenkins Build Info as name in SVN {string} folder")
+    public void iCreateNewDirectoryWithCurrentJenkinsBuildInfoAsNameInSvnFolder(String destination) {
+        String folderName = Config.getJenkinsBuildInfo();
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
     }
 
     @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder "

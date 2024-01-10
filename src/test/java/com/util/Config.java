@@ -14,6 +14,8 @@ public class Config {
     private static final String appHostName = System.getProperty(appHostnameKey);
     private static final String appPort = System.getProperty(appPortKey);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static final String jenkinsBuildInfo = System.getProperty(jenkinsBuildInfoKey,
+            "jenkins_build_info_not_provided" + System.currentTimeMillis());
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
@@ -326,5 +328,9 @@ public class Config {
 
     public static String getIgsServerPort() {
         return getProperty(sIgsServerPort, false);
+    }
+
+    public static String getJenkinsBuildInfo() {
+        return jenkinsBuildInfo;
     }
 }

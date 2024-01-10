@@ -11,8 +11,9 @@ Feature: Check if Batch alerts were generated as expected
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
+    And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
     And I save stored alerts in file with "deltaVsFullAlertsFromBatch_<orgUnit>" name for historical purposes
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
     Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -24,8 +25,9 @@ Feature: Check if Batch alerts were generated as expected
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
+    And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
     And I save stored alerts in file with "deltaVsFullAlertsFromBatch_<orgUnit>" name for historical purposes
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
     Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -37,8 +39,9 @@ Feature: Check if Batch alerts were generated as expected
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
+    And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
     And I save stored alerts in file with "deltaVsFullAlertsFromBatch_<orgUnit>" name for historical purposes
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
     Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -50,8 +53,9 @@ Feature: Check if Batch alerts were generated as expected
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
+    And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
     And I save stored alerts in file with "deltaVsFullAlertsFromBatch_<orgUnit>" name for historical purposes
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
     Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -63,8 +67,9 @@ Feature: Check if Batch alerts were generated as expected
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
+    And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
     And I save stored alerts in file with "deltaVsFullAlertsFromBatch_<orgUnit>" name for historical purposes
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
     Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
