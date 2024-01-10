@@ -26,6 +26,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
       | DNBPLATMIG-4463_OTHR.xml |
       | DNBPLATMIG-4463_PBFI.xml |
       | DNBPLATMIG-4463_SMFI.xml |
+      | DNBPLATMIG-4463_MASG.xml |
 
   @DNBPLATMIG-4463_1
   Scenario: [AC S12] Configuration validation

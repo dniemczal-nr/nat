@@ -136,6 +136,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         int columnNo;
         boolean columnFound = false;
         ResultSetMetaData rsmd = rs.getMetaData();
+
         // SQL Indexing starting with 1 (not 0).
         for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
             if (rsmd.getColumnName(columnNo).equals(value)) {
