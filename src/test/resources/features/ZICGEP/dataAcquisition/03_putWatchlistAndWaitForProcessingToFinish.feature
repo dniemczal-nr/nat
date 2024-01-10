@@ -21,13 +21,13 @@ Feature: Put WATCHLIST to BATCH server and wait for it to be processed
     And I get file "<saveLastWatchlistNameFile>" from SVN automationTestsWorkspace folder and put it locally in "WATCHLIST" test files
     And I read "<saveLastWatchlistNameFile>" file to decide whether "<watchlistName1>" list or "<watchlistName2>" list should be put in the system
     And I create flag file needed for watchlist files to be processed using "<aliasesFile>" aliases file
-    And I put file "rememberedWatchlist" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
+    And I put file "remembered:rememberedWatchlist" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
     And I put file "<aliasesFile>" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
     And I put file "flag.txt" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
-    Then I assert that file "rememberedWatchlist" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
+    Then I assert that file "remembered:rememberedWatchlist" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
     And I assert that file "<aliasesFile>" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
     And I assert that file "flag.txt" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
-    And I assert that file "rememberedWatchlist" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
+    And I assert that file "remembered:rememberedWatchlist" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
     And I assert that file "<aliasesFile>" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
     And I assert that file "flag.txt" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
     When I save remembered watchlist name to "<saveLastWatchlistNameFile>" file

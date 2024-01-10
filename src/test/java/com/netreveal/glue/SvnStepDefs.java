@@ -134,6 +134,14 @@ public class SvnStepDefs {
                 "Deleted by AutoTestFramework");
     }
 
+    @When("I get and store CUSTOMERS file name for orgUnit {string} from SVN {string} folder")
+    public void iGetCustomersFileNameForOrgUnitFromSvnFolder(String orgUnitCode, String source) {
+        String svnDirectory = svnClient.getSpecifiedTestFilesSvnPath(source);
+        String fileName = svnClient.getFileNameThatContainsStringFromSvnRepo("CUSTOMERS_" + orgUnitCode,
+                svnDirectory);
+        scenarioDataContainer.putValue(orgUnitCode, fileName);
+    }
+
     @When("I delete all CUSTOMERS files from SVN automationTestsWorkspace folder")
     public void iDeleteAllCustomersFilesFromSvnAutomationTestWorkspaceFolder() {
         String svnRepoDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();

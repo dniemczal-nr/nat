@@ -243,4 +243,9 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
     }
+
+    @When("I remember just used CUSTOMER file as {string}")
+    public void iRememberJustUsedCustomerFileAs(String keyToRemember) {
+        scenarioDataContainer.putValue(keyToRemember, scenarioDataContainer.getValue("newTestFileName"));
+    }
 }

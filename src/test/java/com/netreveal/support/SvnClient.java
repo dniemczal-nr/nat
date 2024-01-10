@@ -185,6 +185,19 @@ public class SvnClient {
         return result;
     }
 
+    public ArrayList<String> getListOfFileNamesThatContainStringFromSvnRepo(String str, String repoSvnDirectory) {
+        Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(repoSvnDirectory);
+        ArrayList<String> fileNames = new ArrayList<>();
+        String result = null;
+        for (Map.Entry<String, String> entry : repoContent.entrySet()) {
+            result = entry.getKey().contains(str) ? entry.getKey() : result;
+            if (result != null) {
+                fileNames.add(result);
+            }
+        }
+        return fileNames;
+    }
+
     public String getSpecifiedTestFilesSvnPath(String svnTestFilesName) {
         switch (svnTestFilesName) {
             case "CUSTOMERS":
