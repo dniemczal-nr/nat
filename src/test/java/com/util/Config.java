@@ -233,7 +233,7 @@ public class Config {
     }
 
     public static String getSvnBatchAlertsHistoryFileDirectory() {
-        return getSvnWatchlistFileDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {

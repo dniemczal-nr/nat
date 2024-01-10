@@ -1,9 +1,6 @@
 package com.netreveal.support.pages;
 
-
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Alert {
 
