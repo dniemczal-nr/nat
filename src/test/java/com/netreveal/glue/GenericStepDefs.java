@@ -423,10 +423,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
-    @And("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" in popup section$")
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" in popup section$")
     public void iSelectValueFromDropdownListWithNameInPopupSection(String value, String listName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
-
         utils.waitForElementVisibility(By.name(listName));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select ddList = new Select(section.findElement(By.cssSelector(xpath)));
@@ -482,6 +481,59 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     ".//input[@name='" + fieldName + "']/ancestor::span | .//span[@class='" + fieldName
                             + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I validate that values in dropdown with name: \"([^\"]*)\" are not duplicated$")
+    public void iValidateThatValuesInDropdownWithNameAreNotDuplicated(String dropdownName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), dropdownName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(driver.findElement(By.xpath(xpath)));
+        List<WebElement> options;
+        List<String> optionsStr =  new ArrayList<>();
+        long count;
+        //for multiple dropdown values in select are not visible on page, so even if it's possible to find dropdown
+        //by xpath, it returns empty array
+        if (dropdown.isMultiple()) {
+            options = driver.findElements(By.xpath("//li[contains(@class,'active-result')]"));
+        } else {
+            options = dropdown.getOptions();
+        }
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
+            count = optionsStr.stream().filter(p -> p.equals(w.getText())).count();
+            System.out.println(w.getText() + ": " + count);
+            if (count >= 2) {
+                Assert.fail("Value: " + w.getText() + " is duplicated.");
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I validate that values in dropdown with name: \"([^\"]*)\" are not duplicated in popup section$")
+    public void iValidateThatValuesInDropdownWithNameAreNotDuplicatedInPopupSection(String dropdownName)
+            throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), dropdownName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(section.findElement(By.xpath(xpath)));
+        List<WebElement> options = dropdown.getOptions();
+        List<String> optionsStr =  new ArrayList<>();
+        long count;
+        //for multiple dropdown values in select are not visible on page, so even if it's possible to find dropdown
+        //by xpath, it returns empty array
+        if (dropdown.isMultiple()) {
+            options = section.findElements(By.xpath("//li[contains(@class,'active-result')]"));
+        } else {
+            options = dropdown.getOptions();
+        }
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
+            count = optionsStr.stream().filter(p -> p.equals(w.getText())).count();
+            if (count >= 2) {
+                Assert.fail("Value: " + w.getText() + " is duplicated.");
             }
         }
         iWaitForProcessingEnd();
