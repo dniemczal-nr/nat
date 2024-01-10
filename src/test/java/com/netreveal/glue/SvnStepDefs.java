@@ -81,7 +81,7 @@ public class SvnStepDefs {
 
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
-                + Config.getJenkinsBuildInfo();;
+                + Config.getJenkinsBuildInfo();
         svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
                 sourcePath, "File put by AutoTestFramework");
     }
@@ -118,6 +118,19 @@ public class SvnStepDefs {
     public void iDeleteRememberedCustomersFileFromSvnAutomationTestWorkspaceFolder() {
         String fileName = scenarioDataContainer.getValue("newTestFileName");
         svnClient.deleteFileFromSvnRepository(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
+                "Deleted by AutoTestFramework");
+    }
+
+    @When("I create new directory with {string} as name in SVN {string} folder")
+    public void iCreateNewDirectoryWithAsNameInSvnFolder(String folderName, String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
+    }
+
+    @When("I delete {string} file or folder from SVN {string} folder")
+    public void iDeleteFileOrFolderFromSvnFolder(String nameToDelete, String fromDestination) {
+        svnClient.deleteFileFromSvnRepository(svnClient.getSpecifiedTestFilesSvnPath(fromDestination), nameToDelete,
                 "Deleted by AutoTestFramework");
     }
 
