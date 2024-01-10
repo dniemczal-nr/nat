@@ -1,9 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@ImportTestUsers" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ZurichBackground
-@waitForCustomersInDoneFolder
+@waitForCustomersToAppearInDoneFolder
 
-Feature: Assert that just added CUSTOMERS files to be processed by Batch appeared in Done folder on Batch servers
+Feature: Wait for CUSTOMERS files to appear in Done Folder on Batch servers
 
   Scenario: Assert that just added CUSTOMERS files to be processed by Batch appeared in Done folder on Batch servers
     Given I set connection with 1 BATCH server
