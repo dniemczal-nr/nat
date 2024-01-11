@@ -242,6 +242,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to check reason field$")
+    public void iEnterValueTocheckReasonField(String value) throws Throwable {
+        String xpath = "(//input[contains(@class,'chosen-search-input default')])[2]";
+        driver.findElement(By.xpath(xpath)).clear();
+        driver.findElement(By.xpath(xpath)).sendKeys(utils.getOrConvertValue(value));
+        driver.findElement(By.xpath(xpath)).sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
         waits.waitForElementVisibility(By.id(elementId));
@@ -2134,6 +2143,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnLinkInSection( String section) {
         By elementXpath = By.xpath("//span[contains(@class, '"
                 + section + "')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click on PEP type cloud")
+    public void iClickOnPEPTypeCloud() {
+        By elementXpath = By.xpath("//span[contains(@class, 'pairRight fieldspan_EIMBHFS_CustomerIs')]/a "
+                + "| //span[contains(@class, 'popup_null__EIMBHFS_CustomerPepType__EIM_CustomerPersonalPEPType')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
