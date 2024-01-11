@@ -143,40 +143,6 @@ Feature: 141 CSS Workflow actions
 #      | L2 CSS Investigator          | L2 Pending                    | Escalate                   | Escalate to L3                                             | L3 Pending                    | Comment save and stay    |
 #      | L2 CSS Investigator          | L2 Pending                    | Escalate                   | Escalate to L3                                             | L3 Pending                    | Comment save and stay    |
 #      | L2 CSS Investigator          | L2 Pending                    | Escalate                   | Escalate to L3                                             | L3 Pending                    | Comment save and stay    |
-            ##Request Information flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Request Information        | Request Information                                        | L3 Awaiting Information       | Comment without email   |
-      | L3 CSS Sanction Investigator | L3 Awaiting Information       | Info Received              |                                                            | L3 Information Received       | Comment and save        |
-                 #Request advice flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Request Advice             | Request Advice                                             | L3 Awaiting Advice            | Comment without email   |
-      | L3 CSS Sanction Investigator | L3 Awaiting Advice            | Advice Received            |                                                            | L3 Advice Received            | Comment and save        |
-            #Permissible flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Permissible                | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment and save        |
-            #Freeze flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Freeze                     | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email   |
-      | L3 CSS Sanction Investigator | L3 Freeze Instruction         | Freeze Response Received   |                                                            | L3 Freeze Response Received   | Comment and save        |
-      | L3 CSS Sanction Investigator | L3 Freeze Response Received   | Confirm Freeze             |                                                            | L3 Freeze Confirmed           | Comment and save        |
-            #Exit flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Exit                       | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email   |
-      | L3 CSS Sanction Investigator | L3 Exit Instruction           | Exit Response Received     |                                                            | L3 Exit Response Received     | Comment and save        |
-      | L3 CSS Sanction Investigator | L3 Exit Response Received     | Confirm Exit               |                                                            | L3 Exit Confirmed             | Comment and save        |
-            #Restrict flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Restrict                   | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email   |
-      | L3 CSS Sanction Investigator | L3 Restrict Instruction       | Restrict Response Received |                                                            | L3 Restrict Response Received | Comment and save        |
-      | L3 CSS Sanction Investigator | L3 Restrict Response Received | Confirm Restrict           |                                                            | L3 Restrict Confirmed         | Comment and save        |
-            #Close flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Close                      | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save        |
-      | L3 CSS Sanction Investigator | L3 Pending                    | Close                      | Inactive customer                                          | L3 Closed                     | Comment and save        |
-
-           #Request Review flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Request Review             | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save        |
-            #Decline flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Decline Instruction        | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
-#      | L3 CSS Sanction Investigator | L3 Decline Response Received  | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment and save         |
-            #Assign flow
-      | L3 CSS Sanction Investigator | L3 Pending                    | Assign                     |                                                            | L3 Pending                    | Assign to user and save |
-            #Decline re-entry flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
 
 #  @CssUser
 #    @CssSanity
@@ -229,39 +195,41 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                    | Status Before                 | Key action                 | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Request Information        | Request Information                                        | L3 Awaiting Information       | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Awaiting Information       | Info Received              |                                                            | L3 Information Received       | Comment and save         |
-#                 #Request advice flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Request Advice             | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Awaiting Advice            | Advice Received            |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Permissible                | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment and save         |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Freeze                     | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Freeze Instruction         | Freeze Response Received   |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator | L3 Freeze Response Received   | Confirm Freeze             |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Exit                       | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Exit Instruction           | Exit Response Received     |                                                            | L3 Exit Response Received     | Comment and save         |
-#      | L3 CSS Sanction Investigator | L3 Exit Response Received     | Confirm Exit               |                                                            | L3 Exit Confirmed             | Comment with list choice |
+          #Close flow
+#      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
+            #Request advice flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
+            #Permissible flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
+            #Freeze flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
 #            #Restrict flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Restrict                   | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Restrict Instruction       | Restrict Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
-#      | L3 CSS Sanction Investigator | L3 Restrict Response Received | Confirm Restrict           |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Close                      | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#           #Request Review flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Request Review             | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-#            #Decline flow
-##      | L3 CSS Sanction Investigator | L3 Pending                    | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
-##      | L3 CSS Sanction Investigator | L3 Decline Instruction        | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
-##      | L3 CSS Sanction Investigator | L3 Decline Response Received  | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator | L3 Pending                    | Assign                     |                                                            | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
-##      | L3 CSS Sanction Investigator | L3 Pending                    | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-##
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
+            #Request Review flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
+            #Decline re-entry flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
+
   @CssUser
     @CssSanity
     @CssL3KycUser
@@ -476,19 +444,24 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+          #Close flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -496,20 +469,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator DK Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserDkGroup
 #    @CssL3DkGroupKycUser
 #    @Sanity
@@ -554,11 +523,15 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+##      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+##      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+##      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+##      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
 #
-#  @CssUserSeGroup
+#    @CssUserSeGroup
 #    @CssL1SeGroup
 #    @Sanity
 #    @Sanity141-8
@@ -732,19 +705,24 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -752,20 +730,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator SE Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserSeGroup
 #    @CssL3SeGroupKycUser
 #    @Sanity
@@ -810,10 +784,14 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserGbGroup
 #    @CssL1GbGroup
 #    @Sanity
@@ -988,19 +966,24 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
+            #Request advice flow
+#      | L3 CSS Sanction InvestigatorG B Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator GB Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator GB Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -1008,20 +991,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator GB Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator GB Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator GB Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator GB Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator GB Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator GB Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserGbGroup
 #    @CssL3GbGroupKycUser
 #    @Sanity
@@ -1066,10 +1045,14 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending GB Group | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserFiGroup
 #    @CssL1FiGroup
 #    @Sanity
@@ -1244,19 +1227,24 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -1264,20 +1252,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator FI Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserFiGroup
 #    @CssL3FiGroupKycUser
 #    @Sanity
@@ -1322,10 +1306,14 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
-#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending FI Group | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserNoGroup
 #    @CssL1NoGroup
 #    @Sanity
@@ -1500,19 +1488,24 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator NO Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator NO Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -1520,20 +1513,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator NO Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator NO Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-# #    | L3 CSS Sanction Investigator NO Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator NO Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator NO Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator NO Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserNoGroup
 #    @CssL3NoGroupKycUser
 #    @Sanity
@@ -1578,10 +1567,14 @@ Feature: 141 CSS Workflow actions
 #    @Batch
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUser
 #    @141
 #    @Sanity
@@ -1756,32 +1749,41 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                    | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#             #Restrict flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
+#            #Restrict flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator     | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUser
 #    @CssL3KycUser
 #    @Sanity
@@ -1825,10 +1827,14 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role               | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserDkGroup
 #    @CssL1DkGroup
 #    @Sanity
@@ -1990,19 +1996,24 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator DK Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -2010,20 +2021,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator DK Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator DK Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator DK Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator DK Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator DK Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserDkGroup
 #    @CssL3DkGroupKycUser
 #    @Sanity
@@ -2068,10 +2075,14 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator DK Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserSeGroup
 #    @CssL1SeGroup
 #    @Sanity
@@ -2246,19 +2257,24 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator SE Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -2266,20 +2282,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator SE Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator SE Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator SE Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator SE Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator SE Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserSeGroup
 #    @CssL3SeGroupKycUser
 #    @Sanity
@@ -2324,10 +2336,14 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator SE Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserGbGroup
 #    @CssL1GbGroup
 #    @Sanity
@@ -2502,40 +2518,40 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator GB Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
-#      | L3 CSS Sanction Investigator GB Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
-#            #Restrict flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
-#      | L3 CSS Sanction Investigator GB Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator GB Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
-#      | L3 CSS Sanction Investigator GB Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
-#      | L3 CSS Sanction Investigator GB Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
+##            #Close flow
+#      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
 #            #Assign flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+#            ##Request Information flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
+#            #Request advice flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
+#            #Permissible flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
+#            #Freeze flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+##      | L3 CSS Sanction Investigator GB Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+#            #Exit flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
+##      | L3 CSS Sanction Investigator GB Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
+##            #Restrict flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
+##      | L3 CSS Sanction Investigator GB Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
+#            #Request Review flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
+##      | L3 CSS Sanction Investigator GB Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+#           #Decline flow
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
+##      | L3 CSS Sanction Investigator GB Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
+##      | L3 CSS Sanction Investigator GB Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
 #            #Decline re-entry flow
-#      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+##      | L3 CSS Sanction Investigator GB Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
 #  @CssUserGbGroup
 #    @CssL3GbGroupKycUser
 #    @Sanity
@@ -2580,10 +2596,14 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
-#      | L3 CSS KYC Investigator GB Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator GB Group  | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserFiGroup
 #    @CssL1FiGroup
 #    @Sanity
@@ -2758,19 +2778,24 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
+#            #Close flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
+            #Assign flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+            ##Request Information flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
+            #Request advice flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
+            #Permissible flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
+            #Freeze flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator FI Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+            #Exit flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
@@ -2778,20 +2803,16 @@ Feature: 141 CSS Workflow actions
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
+            #Request Review flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-##    | L3 CSS Sanction Investigator FI Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
+#      | L3 CSS Sanction Investigator FI Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+           #Decline flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator FI Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator FI Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
-#            #Assign flow
-#      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
-#            #Decline re-entry flow
+            #Decline re-entry flow
 #      | L3 CSS Sanction Investigator FI Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+
 #  @CssUserFiGroup
 #    @CssL3FiGroupKycUser
 #    @Sanity
@@ -2838,10 +2859,14 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
 #      | L3 CSS KYC Investigator FI Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
-#
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator FI Group | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
+
 #  @CssUserNoGroup
 #    @CssL1NoGroup
 #    @Sanity
@@ -3016,40 +3041,41 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                             | Status Before                   | Key action                | Outcome                                                    | Status After                  | Action Comment Section   |
-#            ##Request Information flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
-#            #Request advice flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
-#            #Permissible flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
-#            #Freeze flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Freeze                    | Sanctions: Freeze - EU Sanctions                           | L3 Freeze Instruction         | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Instruction           | Freeze Response Received  |                                                            | L3 Freeze Response Received   | Comment and save         |
-#      | L3 CSS Sanction Investigator NO Group | L3 Freeze Response Received     | Confirm Freeze            |                                                            | L3 Freeze Confirmed           | Comment with list choice |
-#            #Exit flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
-#      | L3 CSS Sanction Investigator NO Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
-#            #Restrict flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
-#      | L3 CSS Sanction Investigator NO Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
-#            #Close flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Close                     | Sanctions: Pass - False Positive                           | L3 Closed                     | Comment and save         |
-#            #Request Review flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-# #    | L3 CSS Sanction Investigator NO Group | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
-#           #Decline flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
-#      | L3 CSS Sanction Investigator NO Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
-#      | L3 CSS Sanction Investigator NO Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
+##            #Close flow
+#      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
 #            #Assign flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Assign                    | Assign                                                     | L3 Pending                    | Assign to user and save  |
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
+#            ##Request Information flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
+#            #Request advice flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Advice            | Request Advice                                             | L3 Awaiting Advice            | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Awaiting Advice              | Advice Received           |                                                            | L3 Advice Received            | Comment and save         |
+#            #Permissible flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
+#            #Freeze flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+##      | L3 CSS Sanction Investigator NO Group | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+#            #Exit flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
+##      | L3 CSS Sanction Investigator NO Group | L3 Exit Response Received       | Confirm Exit              |                                                            | L3 Exit Confirmed             | Comment with list choice |
+##            #Restrict flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Restrict                  | Sanctions: Restrict - Sanctions Concern                    | L3 Restrict Instruction       | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
+##      | L3 CSS Sanction Investigator NO Group | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
+#            #Request Review flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
+##      | L3 CSS Sanction Investigator NO Group | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+#           #Decline flow
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
+##      | L3 CSS Sanction Investigator NO Group | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
+##      | L3 CSS Sanction Investigator NO Group | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
 #            #Decline re-entry flow
-#      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
-#
+##      | L3 CSS Sanction Investigator NO Group | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
+
 #  @CssUserNoGroup
 #    @CssL3NoGroupKycUser
 #    @Sanity
@@ -3096,6 +3122,10 @@ Feature: 141 CSS Workflow actions
 #    @RT
 #    Examples:
 #      | User Role                        | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible Exception   | Comment and save       |
-#      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending NO Group | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
