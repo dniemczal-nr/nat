@@ -220,7 +220,7 @@ public class TestFilesStepDefs {
     public void iSaveStoredAlertsInFileWithForHistoricalPurposes(String fileName) {
         String separator = ";";
         String nameOdOrderColumn = "rowNo";
-        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "form_v00" + ".csv";
+        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
                 scenarioDataContainer.getAlerts(), separator);
         finalFileContent = testDataHandler.insertOrderRowToCsvContent(finalFileContent, separator, true,
