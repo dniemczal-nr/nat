@@ -598,7 +598,7 @@ public class Utils extends BasePage<Utils> {
         return messages;
     }
 
-    public String isAttribtuePresent(WebElement element, String attribute) {
+    public String isAttributePresent(WebElement element, String attribute) {
         String result = "Attribute not found";
         try {
             String value = element.getAttribute(attribute);
@@ -706,6 +706,17 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public  String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
+        int index = 0;
+        for (int i = 0; i < n; i++) {
+            index = input.indexOf(target, index + 1);
+            if (index == -1) {
+                return input;
+            }
+        }
+        return input.substring(0, index) + replacement + input.substring(index + target.length());
+    }
+
     public String getListAsSingleMultilineValue(List<String> list) {
         StringBuilder content = new StringBuilder();
         for (String singleRow : list) {
@@ -715,6 +726,16 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return replaceLastSequenceOccurrence(content.toString(), "\n");
+    }
+
+    public List<String> generateNumberList(int start, int end) {
+        List<String> numberList = new ArrayList<>();
+
+        for (int i = start; i <= end; i++) {
+            numberList.add(Integer.toString(i));
+        }
+
+        return numberList;
     }
 
     public String replaceLastSequenceOccurrence(String str, String sequence) {
@@ -746,6 +767,13 @@ public class Utils extends BasePage<Utils> {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public <K, V> Map.Entry<K, V> getFirstEntry(LinkedHashMap<K, V> linkedHashMap) {
+        for (Map.Entry<K, V> entry : linkedHashMap.entrySet()) {
+            return entry;
+        }
+        return null;
     }
 
     public boolean compareListsAndShowDifferences(List<String> list1, List<String> list2) {
