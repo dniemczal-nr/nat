@@ -553,20 +553,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
-    public void iDoNotSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = ".//select[@name='" + fieldName + "']";
+    @Then("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInDropdownField(String value, String fieldName) throws Throwable {
+        String xpath = String.format("//select[contains(@name,'%s')]", fieldName);
         utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(driver.findElement(By.xpath(xpath)));
         String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(
-                            ".//input[@name='" + fieldName + "']/ancestor::span | .//select[@name='"
-                                    + fieldName + "']"))
-                    .getText().contains(convertedValue)) {
-                assertThat(!(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue));
-            }
+        List<WebElement> options = dropdown.getOptions();
+        List<String> optionsStr = new ArrayList<>();
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
         }
+        assertThat(optionsStr.contains(convertedValue)).isFalse();
         iWaitForProcessingEnd();
     }
 
@@ -5507,9 +5505,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iDoNotSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
-                iDoNotSeeValueInDropdownFieldWithLabel(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
             } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iDoNotSeeValueInDropdownFieldWithLabel(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
             }
         }
     }
