@@ -75,4 +75,6 @@ public class Constants {
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sMqPort = "mqPort";
+    public static final String sAppTestEnvironment = "application.environment";
+    public static final String sApplicationHostName = "application.hostname";
 }

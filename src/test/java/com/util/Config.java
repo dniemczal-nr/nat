@@ -320,4 +320,12 @@ public class Config {
         return getProperty(sMqPort, false);
     }
 
+    public static String getAppTestEnvironment() {
+        return getProperty(sAppTestEnvironment, false);
+    }
+
+    public static String getApplicationHostName() {
+        return getProperty(sApplicationHostName, false);
+    }
+
 }
