@@ -4,6 +4,7 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
+    public static final String jenkinsBuildInfoKey = "jenkins.buildInfo";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sDefaultTestEnvironment = "qa";
     public static final String appsLoginURL = "/netreveal/login.do";
@@ -39,6 +40,7 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
     public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/automationTestsWorkspace";
+    public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -87,6 +89,7 @@ public class Constants {
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
+    public static final String sBatchAlertsHistoryFilesPath = sTestDataFolderPath + "/batchAlertsHistory";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
     public static final String sWatchlistTestFilesPath = sTestDataFolderPath + "/watchlist/worldcheck";

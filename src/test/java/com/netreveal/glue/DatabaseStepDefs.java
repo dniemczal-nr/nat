@@ -127,6 +127,15 @@ public class DatabaseStepDefs {
                 .isTrue();
     }
 
+    @Then("I verify data in DB for generated Batch alerts and store results")
+    public void iVerifyDataInDbForGeneratedBatchAlertsAndStoreResults()
+            throws Exception {
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
+    }
+
     @Then("I assert that data for generated Batchwatch alerts from stored file data is correct in DB")
     public void iAssertThatDataForGeneratedBatchwatchAlertsFromStoredFileDataIsCorrectInDb()
             throws Exception {

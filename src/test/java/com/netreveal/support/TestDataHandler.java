@@ -360,23 +360,23 @@ public class TestDataHandler {
         return cronExpressionToReturn;
     }
 
-    public Map<String, Map<String, String>> getAndStoreBatchwatchFileData(String fileName) {
+    public LinkedHashMap<String, LinkedHashMap<String, String>> getAndStoreBatchwatchFileData(String fileName) {
         String fileLocalPath = getSpecifiedTestFilesLocalPath("Batchwatch CUSTOMERS");
-        Map<String, Map<String, String>> fileDataMap
-                = readTestFileWithFirstRowAsHeader(fileLocalPath, fileName, ",", "subject_id");
+        LinkedHashMap<String, LinkedHashMap<String, String>> fileDataMap
+                = parseFileWithHeadersToMap(fileLocalPath, fileName, ",", "subject_id");
         scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileDataMap);
         return fileDataMap;
     }
 
-    public Map<String, Map<String, String>> getAndStoreRtMessagesDataFromFile(String fileName) {
-        Map<String, Map<String, String>> resultMap = new HashMap<>();
+    public LinkedHashMap<String, LinkedHashMap<String, String>> getAndStoreRtMessagesDataFromFile(String fileName) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> resultMap = new LinkedHashMap<>();
         try {
             List<String> allLines = Files.readAllLines(Paths.get(Config.getRealTimeMessagesFolderPath()
                     + File.separator + fileName));
 
             for (String xmlLine : allLines) {
                 if (xmlLine != null && !xmlLine.equals("")) {
-                    Map<String, String> selectedData = new HashMap<>();
+                    LinkedHashMap<String, String> selectedData = new LinkedHashMap<>();
                     selectedData.put("delta_record_flag",
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
@@ -457,12 +457,13 @@ public class TestDataHandler {
         return resultMap;
     }
 
-    public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                Map<String, Map<String, String>> realResult) {
+    public boolean isApiResponseOfProcessedRtMessagesAsExpected(
+            LinkedHashMap<String, LinkedHashMap<String, String>> expectedResult,
+            LinkedHashMap<String, LinkedHashMap<String, String>> realResult) {
         boolean finalResult = true;
         String message = "";
         StringBuilder finalMessage = new StringBuilder();
-        for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
+        for (Map.Entry<String, LinkedHashMap<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
             String currentKey = entryOfExpectedResult.getKey();
             String expectedValue = entryOfExpectedResult.getValue().get("expected_response");
             String receivedValueForCurrentKey = realResult.get(currentKey).get("hitOrNot");
@@ -485,7 +486,7 @@ public class TestDataHandler {
 
     public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
         List<String> atTransactionGroupIdList = new ArrayList<>();
-        for (Map.Entry<String, Map<String, String>> responseInfoEntry
+        for (Map.Entry<String, LinkedHashMap<String, String>> responseInfoEntry
                 : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
             atTransactionGroupIdList.add(responseInfoEntry.getValue().get("atTransactionGroupId"));
         }
@@ -494,7 +495,7 @@ public class TestDataHandler {
 
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
         List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
-        Map<String, Map<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
+        Map<String, LinkedHashMap<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
                 .getMapOfMaps("rtMessagesDataFromFile");
         boolean result = true;
         if (generatedAlertsDataFromDb.size() == expectedDataFromXmlRtMessage.size()) {
@@ -538,26 +539,28 @@ public class TestDataHandler {
 
     public List<String> getListOfCustomersIdsFromStoredBatchwatchCustomersFile() {
         List<String> subjectIdList = new ArrayList<>();
-        Map<String, Map<String, String>> batchwatchCustomersFileData
+        LinkedHashMap<String, LinkedHashMap<String, String>> batchwatchCustomersFileData
                 = scenarioDataContainer.getMapOfMaps("batchwatchFileData");
-        for (Map.Entry<String, Map<String, String>> row : batchwatchCustomersFileData.entrySet()) {
+        for (Map.Entry<String, LinkedHashMap<String, String>> row : batchwatchCustomersFileData.entrySet()) {
             subjectIdList.add(row.getValue().get("subject_id"));
         }
         return subjectIdList;
     }
 
     public List<String> getListOfCustomersIdsFromRtMessagesXmlFile(String rtMessagesFileName) {
-        Map<String, Map<String, String>> rtMessagesMap = getAndStoreRtMessagesDataFromFile(rtMessagesFileName);
+        LinkedHashMap<String, LinkedHashMap<String, String>> rtMessagesMap
+                = getAndStoreRtMessagesDataFromFile(rtMessagesFileName);
         List<String> customersIdsList = new ArrayList<>();
-        for (Map.Entry<String, Map<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
+        for (Map.Entry<String, LinkedHashMap<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
             customersIdsList.add(rtMessageEntry.getValue().get("subject_id"));
         }
         return customersIdsList;
     }
 
-    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile(Map<String, Map<String, String>> rtMessagesMap) {
+    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile(
+            LinkedHashMap<String, LinkedHashMap<String, String>> rtMessagesMap) {
         List<String> customersIdsList = new ArrayList<>();
-        for (Map.Entry<String, Map<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
+        for (Map.Entry<String, LinkedHashMap<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
             customersIdsList.add(rtMessageEntry.getValue().get("subject_id"));
         }
         return customersIdsList;
@@ -864,13 +867,14 @@ public class TestDataHandler {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
                 + "lastCustomersPutDate.txt"));
+        String localMessage = "";
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
                 + " as in the source CUSTOMER file \n"
                 + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
-                + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
+                + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global' "
                 + "sanctions native aliases'\n");
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
@@ -910,6 +914,9 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
@@ -919,6 +926,9 @@ public class TestDataHandler {
                                             null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -937,6 +947,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -954,6 +967,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -979,6 +995,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1011,6 +1028,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
@@ -1037,6 +1058,7 @@ public class TestDataHandler {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCHWATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getBatchwatchCustomerTestFilesPath() + File.separator
                 + "lastBatchwatchCustomersPutDate.txt"));
+        String localMessage = "";
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
@@ -1048,7 +1070,7 @@ public class TestDataHandler {
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
 
-        Map<String, Map<String, String>> fileDataWithColumnNames
+        Map<String, LinkedHashMap<String, String>> fileDataWithColumnNames
                 = scenarioDataContainer.getMapOfMaps("batchwatchFileData");
         List<String> subjectIdListFromFileUploadedByBatchwatch
                 = getListOfCustomersIdsFromStoredBatchwatchCustomersFile();
@@ -1085,6 +1107,9 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
@@ -1094,6 +1119,9 @@ public class TestDataHandler {
                                             null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -1112,6 +1140,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -1130,6 +1161,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -1155,6 +1189,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1187,6 +1222,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
@@ -1240,6 +1279,105 @@ public class TestDataHandler {
         }
         logger.warn(message);
         finalMessage.append(message).append("\n");
+    }
+
+    public String getMapKeysAsCsvHeaderRow(Map<String, String> map, String separator) {
+        StringBuilder headerRow = new StringBuilder();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            headerRow.append(entry.getKey()).append(separator);
+        }
+        return utils.replaceLastSequenceOccurrence(headerRow.toString(), separator);
+    }
+
+    public String getMapValuesAsCsvRow(Map<String, String> map, String separator) {
+        StringBuilder valuesRow = new StringBuilder();
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            valuesRow.append(entry.getValue()).append(separator);
+        }
+        return utils.replaceLastSequenceOccurrence(valuesRow.toString(), separator);
+    }
+
+    public String getAlertListAsCsvContent(List<Alert> alertList, String separator) {
+        ArrayList<String> contentList = new ArrayList<>();
+        contentList.add(getMapKeysAsCsvHeaderRow(alertList.get(0).getAlertDataAsMap(), separator));
+        for (Alert alert : alertList) {
+            contentList.add(getMapValuesAsCsvRow(alert.getAlertDataAsMap(), separator));
+        }
+        return utils.getListAsSingleMultilineValue(contentList);
+    }
+
+    public String insertOrderRowToCsvContent(String content, String separator, boolean headersExist,
+                                             String nameOfOrderColumn) {
+        content = content.trim();
+        String newLineChar = "\n";
+        int rowsNumber = countPhraseOccurrencesInText(content, newLineChar) + 1;
+        ArrayList<String> rows;
+
+        if (headersExist) {
+            content = nameOfOrderColumn + separator + content;
+            rows = utils.generateNumberList(1, rowsNumber - 1);
+            for (String rowNo : rows) {
+                content = utils.replaceNthPhraseOccurrence(content, newLineChar, Integer.parseInt(rowNo),
+                        newLineChar + rowNo + separator);
+            }
+        } else {
+            content = "1" + separator + content;
+            rows = utils.generateNumberList(2, rowsNumber);
+            for (String rowNo : rows) {
+                content = utils.replaceNthPhraseOccurrence(content, newLineChar, Integer.parseInt(rowNo),
+                        newLineChar + rowNo + separator);
+            }
+        }
+        return content;
+    }
+
+    public static int countPhraseOccurrencesInText(String text, String phrase) {
+        int counter = 0;
+        int index = text.indexOf(phrase);
+
+        while (index != -1) {
+            counter++;
+            index = text.indexOf(phrase, index + 1);
+        }
+
+        return counter;
+    }
+
+    public LinkedHashMap<String, LinkedHashMap<String, String>> setParsedFileColumnsOrderTo(
+            String[] headersNewOrder, LinkedHashMap<String, LinkedHashMap<String, String>> fileParsedToMap) {
+        for (Map.Entry<String, LinkedHashMap<String, String>> entry : fileParsedToMap.entrySet()) {
+            LinkedHashMap<String, String> newOrderedRow = new LinkedHashMap<>();
+            for (String header : headersNewOrder) {
+                newOrderedRow.put(header, entry.getValue().get(header));
+            }
+            fileParsedToMap.put(entry.getKey(), newOrderedRow);
+        }
+        return fileParsedToMap;
+    }
+
+    public void setFileColumnsOrderTo(String localPath, String fileName, String separator, String fileRowIdName,
+                                      String[] headersNewOrder) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> fileParsedToMap =
+                parseFileWithHeadersToMap(localPath, fileName, separator, fileRowIdName);
+        LinkedHashMap<String, LinkedHashMap<String, String>> newFileMapWithOrderedKeys = setParsedFileColumnsOrderTo(
+                headersNewOrder, fileParsedToMap);
+        String newFileContent = createCsvFileContentFromMappedData(newFileMapWithOrderedKeys, separator, true);
+        createNewFile(localPath, fileName, newFileContent);
+    }
+
+    public String createCsvFileContentFromMappedData(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedFileData, String separator,
+            boolean withHeadersRow) {
+        ArrayList<String> finalFileContent = new ArrayList<>();
+        if (withHeadersRow) {
+            String headersRow = getMapKeysAsCsvHeaderRow(utils.getFirstEntry(mappedFileData).getValue(), separator);
+            finalFileContent.add(headersRow);
+        }
+        for (Map.Entry<String, LinkedHashMap<String, String>> entry : mappedFileData.entrySet()) {
+            String csvValuesRow = getMapValuesAsCsvRow(entry.getValue(), separator);
+            finalFileContent.add(csvValuesRow);
+        }
+        return utils.getListAsSingleMultilineValue(finalFileContent);
     }
 
     public Map<Alert, String> compareAlertFromListWithOtherOnesFromSameList(Alert alert, List<Alert> alertList,
@@ -1313,7 +1451,7 @@ public class TestDataHandler {
     public boolean verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR REAL TIME ALERTS GENERATED from "
                 + "file '" + fileName + "' =====");
-
+        String localMessage = "";
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and each has the same value"
                 + " as in the source Real Time Messages xml file \n"
@@ -1324,7 +1462,7 @@ public class TestDataHandler {
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
 
-        Map<String, Map<String, String>> rtMessagesFileData = scenarioDataContainer.getMapOfMaps(
+        LinkedHashMap<String, LinkedHashMap<String, String>> rtMessagesFileData = scenarioDataContainer.getMapOfMaps(
                 "rtMessagesDataFromFile");
         List<String> subjectIdListFromRtMessagesFile = getListOfCustomersIdsFromRtMessagesXmlFile(rtMessagesFileData);
         List<Alert> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlerts());
@@ -1359,14 +1497,18 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    logInfoAndBuildFinalMessage(new StringBuilder("'Check name' for this entry does not"
-                                                    + " contain the phrase: 'against global sanctions native aliases'"),
-                                            null, finalMessage);
+                                    logInfoAndBuildFinalMessage(new StringBuilder(localMessage), null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -1385,6 +1527,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -1403,6 +1548,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -1428,6 +1576,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1442,6 +1591,7 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                         if (!areValuesInAllMatchDataSameAsInFile) {
+
                             logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert"
                                             + " associated with the subjectID has not 'All match data' values "
                                             + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
@@ -1460,6 +1610,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logWarnAndBuildFinalMessage(new StringBuilder("  >>> WARNING >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
@@ -1646,6 +1800,8 @@ public class TestDataHandler {
                 return Config.getBatchwatchCustomerTestFilesPath();
             case "WATCHLIST":
                 return Config.getWatchlistTestFilesPath();
+            case "Batch Alerts History":
+                return Config.getBatchAlertsHistoryFilesPath();
             default:
                 return null;
         }
@@ -1731,12 +1887,14 @@ public class TestDataHandler {
         }
     }
 
-    public Map<String, Map<String, String>> readTestFileWithFirstRowAsHeader(String localPath, String fileName,
-                                                                             String separator, String fileRowIdName) {
+    public LinkedHashMap<String, LinkedHashMap<String, String>> parseFileWithHeadersToMap(String localPath,
+                                                                                          String fileName,
+                                                                                          String separator,
+                                                                                          String fileRowIdName) {
         String fullPath = localPath + File.separator + fileName;
         File file = new File(fullPath);
-        Map<String, Map<String, String>> resultMap = new LinkedHashMap<>();
-        Map<String, String> singleRow;
+        LinkedHashMap<String, LinkedHashMap<String, String>> resultMap = new LinkedHashMap<>();
+        LinkedHashMap<String, String> singleRow;
         List<String> columnNamesList = new ArrayList<>();
         Scanner myReader;
         try {
@@ -1758,10 +1916,10 @@ public class TestDataHandler {
         }
     }
 
-    public Map<String, String> matchColumnNamesWithValues(List<String> columnNameList, String[] valuesArray) {
-        Map<String, String> resultMap = null;
+    public LinkedHashMap<String, String> matchColumnNamesWithValues(List<String> columnNameList, String[] valuesArray) {
+        LinkedHashMap<String, String> resultMap = null;
         if (columnNameList.size() == valuesArray.length) {
-            resultMap = new HashMap<>();
+            resultMap = new LinkedHashMap<>();
             for (int v = 0; v < columnNameList.size(); v++) {
                 resultMap.put(columnNameList.get(v), valuesArray[v]);
             }

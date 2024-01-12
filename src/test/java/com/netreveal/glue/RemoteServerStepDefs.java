@@ -112,8 +112,9 @@ public class RemoteServerStepDefs {
     @When("I put file {string} from {string} local test files into {string} remote server folder")
     public void iPutFileFromLocalTestFilesIntoRemoteServerFolder(String fileName, String localSource,
                                                                  String remoteDestination) throws SftpException {
-        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
-                : fileName;
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
         String sourceFullPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource) + File.separator + fileName;
         String destinationPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDestination);
         remoteServerOperations.putFileInRemoteDirectory(sourceFullPath, destinationPath);
@@ -194,8 +195,9 @@ public class RemoteServerStepDefs {
     public void iAssertThatFileAppearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
                                                                                  String remoteDirectoryName,
                                                                                  int seconds) {
-        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
-                : fileName;
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
 
         boolean fileAppeared = remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName,
@@ -207,8 +209,9 @@ public class RemoteServerStepDefs {
     public void iAssertThatFileDisappearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
                                                                                     String remoteDirectoryName,
                                                                                     int seconds) {
-        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
-                : fileName;
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
                 fileName, seconds);

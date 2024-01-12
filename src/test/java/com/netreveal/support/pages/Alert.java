@@ -1,9 +1,11 @@
 package com.netreveal.support.pages;
 
+import java.util.HashMap;
 
 public class Alert {
 
     private String alertId;
+    private String autoTestId;
     private String status;
     private String numberOfMatches;
     private String typeSubType;
@@ -17,6 +19,8 @@ public class Alert {
     private String allMatchData;
     private String sourceSystem;
     private String watchlistIndex;
+    private String matchReason;
+    private String testStatus;
 
     public Alert() {
     }
@@ -40,9 +44,11 @@ public class Alert {
         return allMatchData;
     }
 
-    public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
-                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex) {
+    public Alert(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId, String listName,
+                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
+                 String matchReason) {
         this.alertId = alertId;
+        this.autoTestId = autoTestId;
         this.matchScore = matchScore;
         this.subjectName = subjectName;
         this.subjectId = subjectId;
@@ -51,6 +57,7 @@ public class Alert {
         this.allMatchData = allMatchData;
         this.sourceSystem = sourceSystem;
         this.watchlistIndex = watchlistIndex;
+        this.matchReason = matchReason;
     }
 
     public String getAlertId() {
@@ -108,6 +115,9 @@ public class Alert {
     public void setAlertId(String alertId) {
         this.alertId = alertId;
     }
+    public void setTestStatus(String testStatus) {
+        this.testStatus = testStatus;
+    }
 
     public void setStatus(String status) {
         this.status = status;
@@ -133,6 +143,9 @@ public class Alert {
         switch (field) {
             case "Alert Id":
                 alertId = value;
+                break;
+            case "AutoTest Id":
+                autoTestId = value;
                 break;
             case "Status":
                 status = value;
@@ -174,5 +187,22 @@ public class Alert {
                 System.out.println("Alert.setValues() - NO SUCH FIELD");
                 break;
         }
+    }
+
+    public HashMap<String, String> getAlertDataAsMap() {
+        HashMap<String, String> alertData = new HashMap<>();
+        alertData.put("alertId", this.alertId);
+        alertData.put("autoTestId", this.autoTestId);
+        alertData.put("matchScore", this.matchScore);
+        alertData.put("subjectName", this.subjectName);
+        alertData.put("subjectId", this.subjectId);
+        alertData.put("listName", this.listName);
+        alertData.put("checkName", this.checkName);
+        alertData.put("allMatchData", this.allMatchData);
+        alertData.put("sourceSystem", this.sourceSystem);
+        alertData.put("watchlistIndex", this.watchlistIndex);
+        alertData.put("matchReason", this.matchReason);
+        alertData.put("testStatus", this.testStatus);
+        return alertData;
     }
 }

@@ -3,10 +3,7 @@ package com.netreveal.support;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
@@ -22,7 +19,7 @@ public class ScenarioDataContainer {
     }
 
     private HashMap<String, String> valueContainer = new HashMap<>();
-    private HashMap<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+    private HashMap<String, LinkedHashMap<String, LinkedHashMap<String, String>>> mapsContainer = new LinkedHashMap<>();
     private HashMap<String, List<String>> listContainer = new HashMap<>();
     private List<User> userList = new ArrayList<>();
     private List<Alert> alertList = new ArrayList<>();
@@ -76,11 +73,11 @@ public class ScenarioDataContainer {
         return listOfMaps;
     }
 
-    public void putMapOfMaps(String mapName, Map<String, Map<String, String>> mapOfMaps) {
+    public void putMapOfMaps(String mapName, LinkedHashMap<String, LinkedHashMap<String, String>> mapOfMaps) {
         mapsContainer.put(mapName, mapOfMaps);
     }
 
-    public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
+    public LinkedHashMap<String, LinkedHashMap<String, String>> getMapOfMaps(String mapName) {
         return mapsContainer.get(mapName);
     }
 

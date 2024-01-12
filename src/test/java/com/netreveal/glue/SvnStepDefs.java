@@ -7,6 +7,8 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.When;
 
+import java.io.File;
+
 public class SvnStepDefs {
 
     private SvnClient svnClient = new SvnClient();
@@ -70,10 +72,26 @@ public class SvnStepDefs {
 
     @When("I put file {string} from {string} local test files to SVN {string} folder")
     public void iPutFileFromLocalTestFilesToSvnFolder(String fileName, String source, String destination) {
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
+        if (destination.contains("inJenkinsBuildFolder:")) {
+            destination = destination.replace("inJenkinsBuildFolder:", "");
+        }
+
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
-        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                + Config.getJenkinsBuildInfo();
         svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
                 sourcePath, "File put by AutoTestFramework");
+    }
+
+    @When("I create new directory with current Jenkins Build Info as name in SVN {string} folder")
+    public void iCreateNewDirectoryWithCurrentJenkinsBuildInfoAsNameInSvnFolder(String destination) {
+        String folderName = Config.getJenkinsBuildInfo();
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
     }
 
     @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder "
@@ -101,6 +119,27 @@ public class SvnStepDefs {
         String fileName = scenarioDataContainer.getValue("newTestFileName");
         svnClient.deleteFileFromSvnRepository(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 "Deleted by AutoTestFramework");
+    }
+
+    @When("I create new directory with {string} as name in SVN {string} folder")
+    public void iCreateNewDirectoryWithAsNameInSvnFolder(String folderName, String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
+    }
+
+    @When("I delete {string} file or folder from SVN {string} folder")
+    public void iDeleteFileOrFolderFromSvnFolder(String nameToDelete, String fromDestination) {
+        svnClient.deleteFileFromSvnRepository(svnClient.getSpecifiedTestFilesSvnPath(fromDestination), nameToDelete,
+                "Deleted by AutoTestFramework");
+    }
+
+    @When("I get and store CUSTOMERS file name for orgUnit {string} from SVN {string} folder")
+    public void iGetCustomersFileNameForOrgUnitFromSvnFolder(String orgUnitCode, String source) {
+        String svnDirectory = svnClient.getSpecifiedTestFilesSvnPath(source);
+        String fileName = svnClient.getFileNameThatContainsStringFromSvnRepo("CUSTOMERS_" + orgUnitCode,
+                svnDirectory);
+        scenarioDataContainer.putValue(orgUnitCode, fileName);
     }
 
     @When("I delete all CUSTOMERS files from SVN automationTestsWorkspace folder")

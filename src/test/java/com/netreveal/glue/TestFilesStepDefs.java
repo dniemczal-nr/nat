@@ -8,7 +8,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
-import java.text.ParseException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -79,7 +78,6 @@ public class TestFilesStepDefs {
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "subjectsIdsAlreadyEnteredByBatch.txt", "");
         }
-
     }
 
     @When("^I write Zurich groups names")
@@ -178,7 +176,7 @@ public class TestFilesStepDefs {
 
     @When("I create test file {string} with content {string} in {string} test files directory")
     public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
-                                                               String destination) throws ParseException {
+                                                               String destination) {
         String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
         content = content.equals("CURRENT LOCAL TIME") ? now : content;
         content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
@@ -218,6 +216,21 @@ public class TestFilesStepDefs {
                 scenarioDataContainer.getValue("rememberedWatchlist"));
     }
 
+    @When("I save stored alerts in csv file with {string} name for historical purposes and arrange its columns")
+    public void iSaveStoredAlertsInFileWithForHistoricalPurposes(String fileName) {
+        String separator = ";";
+        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
+        String finalFileContent = testDataHandler.getAlertListAsCsvContent(
+                scenarioDataContainer.getAlerts(), separator);
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("Batch Alerts History");
+        testDataHandler.createNewFile(path, finalFileName, finalFileContent);
+        String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
+                "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData"};
+        testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+        scenarioDataContainer.putValue("batchAlertsFile", finalFileName);
+    }
+
+
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
             + "file {string}")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
@@ -232,5 +245,10 @@ public class TestFilesStepDefs {
             String customerFileName) {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
+    }
+
+    @When("I remember just used CUSTOMER file as {string}")
+    public void iRememberJustUsedCustomerFileAs(String keyToRemember) {
+        scenarioDataContainer.putValue(keyToRemember, scenarioDataContainer.getValue("newTestFileName"));
     }
 }

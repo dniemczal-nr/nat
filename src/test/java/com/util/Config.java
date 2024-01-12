@@ -14,6 +14,8 @@ public class Config {
     private static final String appHostName = System.getProperty(appHostnameKey);
     private static final String appPort = System.getProperty(appPortKey);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static final String jenkinsBuildInfo = System.getProperty(jenkinsBuildInfoKey,
+            "jenkins_build_info_not_provided" + System.currentTimeMillis());
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
@@ -123,6 +125,10 @@ public class Config {
         return sCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
 
+    public static String getBatchAlertsHistoryFilesPath() {
+        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
@@ -228,6 +234,10 @@ public class Config {
         return sSvnWatchlistFileDirectory;
     }
 
+    public static String getSvnBatchAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
+    }
+
     public static String getSvnAutomationTestsWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
@@ -318,5 +328,9 @@ public class Config {
 
     public static String getIgsServerPort() {
         return getProperty(sIgsServerPort, false);
+    }
+
+    public static String getJenkinsBuildInfo() {
+        return jenkinsBuildInfo;
     }
 }
