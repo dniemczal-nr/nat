@@ -1100,10 +1100,10 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         try {
             genericStep.iSeeKeyActionButtonWithLabel("Assign To Me");
             iClickKeyActionAMLButtonWithLabel("Assign To Me");
-        } catch (TimeoutException | NoSuchElementException e) {
+        } catch (TimeoutException | NoSuchElementException | ElementNotInteractableException e) {
             try {
                 iClickKeyActionWLMButtonWithLabel("Assign To Me");
-            } catch (TimeoutException | NoSuchElementException ex) {
+            } catch (TimeoutException | NoSuchElementException | ElementNotInteractableException ex) {
                 System.out.println("Alert is already assigned to the current user");
             }
         }
