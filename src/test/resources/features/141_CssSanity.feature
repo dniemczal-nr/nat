@@ -36,6 +36,7 @@ Feature: 141 CSS Workflow Sanity actions
       | Type/Sub-Type          | Sanctions & PEP |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
+      | Check Reason           | css_g_sanc_ent_alias |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -165,7 +166,6 @@ Feature: 141 CSS Workflow Sanity actions
 #            #Close flow
       | L3 CSS Sanction Investigator | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save       |
 #      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Inactive customer | L3 Closed    | Comment and save       |
-
             #Assign flow
 #      | L3 CSS Sanction Investigator | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
             ##Request Information flow
@@ -522,10 +522,11 @@ Feature: 141 CSS Workflow Sanity actions
 #    @RealTime
 #    Examples:
 #      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section |
-##      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment and save       |
-#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save       |
-## **| L3 CSS KYC Investigator | L3 Pending | Close | Inactive Customer | L3 Closed | Comment and save
-## **| L3 CSS KYC Investigator | L3 Pending | Close | Pass – Irrelevant PEP/RCA Hit  | L3 Closed | Comment and save
-## **| L3 CSS KYC Investigator | L3 Pending | Close | Out of Scope – Prevention of Entry / Re-entry   | L3 Closed | Comment and save
-## **| L3 CSS KYC Investigator | L3 Pending | Permissible | Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible  | Comment with list choice |
+#      | User Role               | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
+#      | L3 CSS KYC Investigator | L3 Pending    | Decline Entry/Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
+#      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - True Match - (Re)Entry within Risk Appetite | L3 Permissible | Comment and save       |
