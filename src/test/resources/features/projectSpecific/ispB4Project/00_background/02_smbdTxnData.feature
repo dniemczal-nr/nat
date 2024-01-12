@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=" @IspAmlTxn" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@IspAmlTxn" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspAml
 @IspBackground
