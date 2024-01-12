@@ -5910,7 +5910,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @And("^I check menu items access of logged user based on assigned roles based on file: \"([^\"]*)\"$")
     public void iCheckUserAccessToMenuBasedOnRole(String templateFile) throws Throwable {
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(
+        PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(
                 Queries.getQuery("SELECT_GET_USER_ROLES"));
         stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
         // Execute the SQL Query. Store results in ResultSet
@@ -6073,7 +6073,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iEnterValueToTextField("[MESSAGE_CONTENT]", "MESSAGE_TEXT");
                 iWaitHereForSeconds("5");
 
-                PreparedStatement stm = DatabaseConnection.connection.prepareStatement(
+                PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(
                         Queries.getQuery("SELECT_CHECK_IF_ALERT_FOR_MESSAGE_ID_EXIST"));
                 stm.setString(1, utils.getOrConvertValue(fileRow.get(1)));
                 // Execute the SQL Query. Store results in ResultSet

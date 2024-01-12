@@ -16,8 +16,8 @@ import java.util.TimeZone;
 public class DatabaseConnection {
 
     protected static final Logger log = LoggerFactory.getLogger("DatabaseConnection");
-    public static Connection connection;
-    public static Connection at_connection;
+    public static Connection connection77;
+    public static Connection connection91;
 
     public static String getPropertyValue(String propertyName) {
         String result = "";
@@ -53,39 +53,40 @@ public class DatabaseConnection {
     public static void setConnection() {
 
         /* Database where AT results will be stored */
-        String dbHost = getPropertyValue("AT_ORACLE_DB_HOST");
-        String dbPort = getPropertyValue("AT_ORACLE_DB_PORT");
-        String dbSid = getPropertyValue("AT_ORACLE_DB_SID");
-        String dbUser = getPropertyValue("AT_ORACLE_DB_USER");
-        String dbPass = getPropertyValue("AT_ORACLE_DB_PASS");
+        String dbHost = getPropertyValue("AT_QA_POSTGRES_DB_HOST");
+        String dbPort = getPropertyValue("AT_QA_POSTGRES_DB_PORT");
+        //String dbSid = getPropertyValue("AT_ORACLE_DB_SID");
+        String dbUser = getPropertyValue("AT_QA_POSTGRES_DB_USER");
+        String dbPass = getPropertyValue("AT_QA_POSTGRES_DB_PASS");
 
         try {
             TimeZone timeZone = TimeZone.getTimeZone("GMT");
             TimeZone.setDefault(timeZone);
-            Class.forName("oracle.jdbc.driver.OracleDriver");
-            DatabaseConnection.at_connection = DriverManager
-                    .getConnection("jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
+            Class.forName("org.postgresql.Driver");
+            DatabaseConnection.connection91 = DriverManager
+                    .getConnection("jdbc:postgresql://" + dbHost + ":" + dbPort + "/", dbUser, dbPass);
+            System.out.println(connection91);
         } catch (SQLException | ClassNotFoundException throwables) {
             throwables.printStackTrace();
-            System.out.println(at_connection);
-            log.error("Database" + "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid + " is not reachable "
+            System.out.println(connection91);
+            log.error("Database" + "jdbc:postgresql://" + dbHost + ":" + dbPort + " is not reachable "
                     + "Using U: " + dbUser + " And Using P: " + dbPass);
         }
 
         /* Database for test */
         dbHost = getPropertyValue("AT_QA_ORACLE_DB_HOST");
         dbPort = getPropertyValue("AT_QA_ORACLE_DB_PORT");
-        dbSid = getPropertyValue("AT_QA_ORACLE_DB_SID");
+        String dbSid = getPropertyValue("AT_QA_ORACLE_DB_SID");
         dbUser = getPropertyValue("AT_QA_ORACLE_DB_USER");
         dbPass = getPropertyValue("AT_QA_ORACLE_DB_PASS");
         try {
             TimeZone timeZone = TimeZone.getTimeZone("GMT");
             TimeZone.setDefault(timeZone);
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            DatabaseConnection.connection = DriverManager
+            DatabaseConnection.connection77 = DriverManager
                     .getConnection("jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
         } catch (Throwable e) {
-            System.out.println(connection);
+            System.out.println(connection77);
             log.error("Database" + "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid + " is not reachable "
                     + "Using U: " + dbUser + " And Using P: " + dbPass);
         }
@@ -94,7 +95,7 @@ public class DatabaseConnection {
     @SuppressWarnings("unused")
     public static void closeConnection() {
         try {
-            connection.close();
+            connection77.close();
         } catch (Exception e) {
             log.error("Cannot close database connection");
         }

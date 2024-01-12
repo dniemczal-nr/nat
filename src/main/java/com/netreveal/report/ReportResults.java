@@ -40,7 +40,7 @@ public class ReportResults {
     private void saveStepResults(List<Step> steps, int scenarioId, String scenarioJiras) {
         System.out.println("steps are: " + steps + scenarioId + scenarioJiras);
         try {
-            CallableStatement createStep = DatabaseConnection.at_connection
+            CallableStatement createStep = DatabaseConnection.connection91
                     .prepareCall("BEGIN " + "AT_UTILS.CREATE_STEP(?,?,?,?,?,?,?,?);" + "END;");
             for (Step step : steps) {
                 List<String> stepJirasList = new ArrayList<>();
@@ -77,7 +77,7 @@ public class ReportResults {
 
     private void saveScenarioResults(List<Scenario> scenarios, int featureId) {
         try {
-            CallableStatement createScenario = DatabaseConnection.at_connection.prepareCall(
+            CallableStatement createScenario = DatabaseConnection.connection91.prepareCall(
                     "BEGIN " + "AT_UTILS.CREATE_SCENARIO(?,?,?,?,TO_DATE(?,'HH24:MI:SS MM/DD/YYYY'),"
                             + "?,?,?,?,?,?,?,?);" + "END;");
             for (Scenario scenario : scenarios) {
@@ -110,7 +110,7 @@ public class ReportResults {
 
     private void saveFeatureResults(Feature feature) {
         try {
-            CallableStatement createFeature = DatabaseConnection.at_connection.prepareCall(
+            CallableStatement createFeature = DatabaseConnection.connection91.prepareCall(
                     "BEGIN " + "AT_UTILS.CREATE_FEATURE(?,?,?,TO_DATE(?,'HH24:MI:SS MM/DD/YYYY'),"
                             + "TO_DATE(?,'HH24:MI:SS MM/DD/YYYY'),?,?,?,?);" + "END;");
 
@@ -140,7 +140,7 @@ public class ReportResults {
     public void saveLaunchResults(Feature feature) {
         try {
             log.info("Call CREATE_OR_MODIFY_LAUNCH for launch with ID: " + buildNo);
-            CallableStatement createLaunch = DatabaseConnection.at_connection.prepareCall(
+            CallableStatement createLaunch = DatabaseConnection.connection91.prepareCall(
                     "BEGIN " + "AT_UTILS.CREATE_OR_MODIFY_LAUNCH(?,TO_DATE(?,'HH24:MI:SS MM/DD/YYYY'),"
                             + "TO_DATE(?,'HH24:MI:SS MM/DD/YYYY'),?,?,?,?);" + "END;");
 
@@ -163,7 +163,7 @@ public class ReportResults {
 
             saveFeatureResults(feature);
 
-            CallableStatement updateLaunch = DatabaseConnection.at_connection
+            CallableStatement updateLaunch = DatabaseConnection.connection91
                     .prepareCall("BEGIN " + "AT_UTILS.UPDATE_LAUNCH_STATUS(?,?,?,?);" + "END;");
 
             updateLaunch.setInt(1, buildNo);

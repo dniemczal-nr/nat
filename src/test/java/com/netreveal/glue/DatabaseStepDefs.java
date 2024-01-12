@@ -85,7 +85,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      */
     @Then("^I check database connection$")
     public void iCheckDatabaseConnection() throws Throwable, SQLException {
-        assertThat(DatabaseConnection.connection.isValid(10)).isTrue();
+        assertThat(DatabaseConnection.connection77.isValid(10)).isTrue();
     }
 
     /**
@@ -120,7 +120,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             stmCondition = " WHERE \n" + stepCondition;
         }
 
-        PreparedStatement stm = DatabaseConnection.connection
+        PreparedStatement stm = DatabaseConnection.connection91
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         //Counting cells returned in query and storing value in variable cellsNum
@@ -187,7 +187,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             stmCondition = " WHERE \n" + stepCondition;
         }
 
-        PreparedStatement stm = DatabaseConnection.connection
+        PreparedStatement stm = DatabaseConnection.connection77
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         //Counting cells returned in query and storing value in variable cellsNum
@@ -266,7 +266,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             stmCondition = " HAVING \n" + stepCondition;
         }
 
-        PreparedStatement stm = DatabaseConnection.connection
+        PreparedStatement stm = DatabaseConnection.connection77
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         // Execute the SQL Query. Store results in ResultSet
@@ -323,7 +323,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
 
         PreparedStatement stm =
-                DatabaseConnection.connection.prepareStatement(Queries.getQuery(queryName) + stmCondition);
+                DatabaseConnection.connection77.prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         // Execute the SQL Query. Store results in ResultSet
         ResultSet rs = stm.executeQuery();
@@ -358,7 +358,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             stmCondition = " WHERE \n" + condition;
         }
 
-        PreparedStatement stm = DatabaseConnection.connection
+        PreparedStatement stm = DatabaseConnection.connection77
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         // Execute the SQL Query. Store results in ResultSet
@@ -408,7 +408,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
 
         //Create Statement Object
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
+        PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(updateQuery);
 
         // Execute the SQL Query. Store results in ResultSet
         int count = stm.executeUpdate();
@@ -448,9 +448,9 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
                 + "CUSTOMER_ID, CUSTOMER_ROLE, FROM_DATE, TO_DATE) VALUES ('%s', '%s', 'MAIN', TO_DATE('01-JAN-09'), "
                 + "TO_DATE('31-DEC-99'))", accountId, customerId);
 
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateAccountsTable);
+        PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(updateAccountsTable);
         stm.executeUpdate();
-        stm = DatabaseConnection.connection.prepareStatement(updateCustomerAccountLinkTable);
+        stm = DatabaseConnection.connection77.prepareStatement(updateCustomerAccountLinkTable);
         stm.executeUpdate();
     }
 
@@ -463,7 +463,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iRunUpdateQueryAndExpectFailure(String updateQuery) throws Throwable {
         try {
             //Create Statement Object
-            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
+            PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(updateQuery);
 
             // Execute the SQL Query. Store results in ResultSet
             int count = stm.executeUpdate();
@@ -483,7 +483,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         File localFile = localFileDetector.getLocalFile(path);
         String content = new String(Files.readAllBytes(Paths.get(localFile.getCanonicalPath())));
         try {
-            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);
+            PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(content);
             stm.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -494,7 +494,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iRefreshMaterializedViewWithName(String name) {
         String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
         try {
-            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
+            PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(query);
             stm.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -570,7 +570,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             e.printStackTrace();
         }
 
-        PreparedStatement stm = DatabaseConnection.connection
+        PreparedStatement stm = DatabaseConnection.connection77
                 .prepareStatement(Queries.getQuery("SELECT_LIST_GROUP_ASSIGNMENT"));
         ResultSet rs = stm.executeQuery();
         String missingTemplateConf = "Missing Template Configuration: \n";
@@ -640,7 +640,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             e.printStackTrace();
         }
 
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery("SELECT_LIST_INDEX"));
+        PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(Queries.getQuery("SELECT_LIST_INDEX"));
         ResultSet rs = stm.executeQuery();
         String missingTemplateConf = "Missing Template Configuration: \n";
         String redundantDbConf = "\nRedundant DB Configuration: \n";
@@ -708,7 +708,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             e.printStackTrace();
         }
 
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery(queryName));
+        PreparedStatement stm = DatabaseConnection.connection77.prepareStatement(Queries.getQuery(queryName));
         ResultSet rs = stm.executeQuery();
         String missingTemplateConf = "Missing Template Configuration: \n";
         String redundantDbConf = "\nRedundant DB Configuration: \n";
