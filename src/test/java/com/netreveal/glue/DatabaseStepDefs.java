@@ -106,10 +106,9 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      * @throws SQLException exception
      * @throws IOException exception
      */
-    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
+    @When("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
     public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
-
         //using space in value throws Invalid column name exception
         value = value.replaceAll("\\s", "");
         String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
@@ -166,7 +165,6 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
                     }
                     System.out.print(columnValue + " " + rsmd.getColumnName(i));
                     utils.putVariable(rsmd.getColumnName(i), columnValue);
-                    System.out.println(columnValue);
                 }
                 System.out.println("");
             }

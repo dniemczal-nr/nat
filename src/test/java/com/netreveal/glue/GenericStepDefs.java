@@ -5501,14 +5501,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I do not see following values in dropdown field$")
+    @Then("^I do not see following values in dropdown field$")
     public void iDoNotSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
-            try {
-                iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
-            }
+            iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
         }
     }
 
