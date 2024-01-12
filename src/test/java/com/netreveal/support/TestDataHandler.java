@@ -867,6 +867,7 @@ public class TestDataHandler {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
                 + "lastCustomersPutDate.txt"));
+        String localMessage = "";
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
@@ -913,6 +914,9 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
@@ -922,6 +926,9 @@ public class TestDataHandler {
                                             null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -940,6 +947,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -957,6 +967,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -982,6 +995,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1014,6 +1028,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
@@ -1040,6 +1058,7 @@ public class TestDataHandler {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCHWATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getBatchwatchCustomerTestFilesPath() + File.separator
                 + "lastBatchwatchCustomersPutDate.txt"));
+        String localMessage = "";
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
@@ -1088,6 +1107,9 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
@@ -1097,6 +1119,9 @@ public class TestDataHandler {
                                             null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -1115,6 +1140,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -1133,6 +1161,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -1158,6 +1189,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1190,6 +1222,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
@@ -1275,7 +1311,7 @@ public class TestDataHandler {
         content = content.trim();
         String newLineChar = "\n";
         int rowsNumber = countPhraseOccurrencesInText(content, newLineChar) + 1;
-        List<String> rows;
+        ArrayList<String> rows;
 
         if (headersExist) {
             content = nameOfOrderColumn + separator + content;
@@ -1415,7 +1451,7 @@ public class TestDataHandler {
     public boolean verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR REAL TIME ALERTS GENERATED from "
                 + "file '" + fileName + "' =====");
-
+        String localMessage = "";
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and each has the same value"
                 + " as in the source Real Time Messages xml file \n"
@@ -1461,14 +1497,18 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
+                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                            + " contain the phrase: 'against global sanctions native aliases'";
+                                    nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    logInfoAndBuildFinalMessage(new StringBuilder("'Check name' for this entry does not"
-                                                    + " contain the phrase: 'against global sanctions native aliases'"),
-                                            null, finalMessage);
+                                    logInfoAndBuildFinalMessage(new StringBuilder(localMessage), null, finalMessage);
                                 }
                             } else {
+                                localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
+                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                 currentCheckNameList.add(nextAlert.getCheckName());
@@ -1487,6 +1527,9 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                        + "the value in the 'SubjectId'";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
@@ -1505,6 +1548,9 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
+                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                        + "in the input test file.";
+                                nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
@@ -1530,6 +1576,7 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
+                        alertsWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
@@ -1544,6 +1591,7 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                         if (!areValuesInAllMatchDataSameAsInFile) {
+
                             logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert"
                                             + " associated with the subjectID has not 'All match data' values "
                                             + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
@@ -1562,6 +1610,10 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
+                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                        for (Alert alert : alertsWithSameSubjectId) {
+                            alert.setTestStatus(localMessage);
+                        }
                         logWarnAndBuildFinalMessage(new StringBuilder("  >>> WARNING >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "

@@ -219,17 +219,14 @@ public class TestFilesStepDefs {
     @When("I save stored alerts in csv file with {string} name for historical purposes and arrange its columns")
     public void iSaveStoredAlertsInFileWithForHistoricalPurposes(String fileName) {
         String separator = ";";
-        String nameOdOrderColumn = "rowNo";
         String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
                 scenarioDataContainer.getAlerts(), separator);
-        finalFileContent = testDataHandler.insertOrderRowToCsvContent(finalFileContent, separator, true,
-                nameOdOrderColumn);
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("Batch Alerts History");
         testDataHandler.createNewFile(path, finalFileName, finalFileContent);
-        String[] newColumnsOrder = {nameOdOrderColumn, "sourceSystem", "alertId", "subjectId", "watchlistIndex",
+        String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
                 "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData"};
-        testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, nameOdOrderColumn, newColumnsOrder);
+        testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
         scenarioDataContainer.putValue("batchAlertsFile", finalFileName);
     }
 

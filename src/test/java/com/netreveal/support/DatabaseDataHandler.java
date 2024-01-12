@@ -198,6 +198,7 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_score");
         ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -220,6 +221,7 @@ public class DatabaseDataHandler {
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
             alertList.add(new Alert(alertIdList.get(i),
+                    autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
                     subjectIdList.get(i),
@@ -284,6 +286,7 @@ public class DatabaseDataHandler {
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_score");
         ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -306,6 +309,7 @@ public class DatabaseDataHandler {
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
             alertList.add(new Alert(alertIdList.get(i),
+                    autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
                     subjectIdList.get(i),
@@ -352,6 +356,7 @@ public class DatabaseDataHandler {
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_score");
         ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -374,6 +379,7 @@ public class DatabaseDataHandler {
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
             alertList.add(new Alert(alertIdList.get(i),
+                    autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
                     subjectIdList.get(i),

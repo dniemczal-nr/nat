@@ -728,8 +728,8 @@ public class Utils extends BasePage<Utils> {
         return replaceLastSequenceOccurrence(content.toString(), "\n");
     }
 
-    public List<String> generateNumberList(int start, int end) {
-        List<String> numberList = new ArrayList<>();
+    public ArrayList<String> generateNumberList(int start, int end) {
+        ArrayList<String> numberList = new ArrayList<>();
 
         for (int i = start; i <= end; i++) {
             numberList.add(Integer.toString(i));
