@@ -25,6 +25,7 @@ public class ScenarioDataContainer {
     private List<Alert> alertList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
+    private Map<String, String> map = new LinkedHashMap<>();
     private StringBuilder testFinalMessage = new StringBuilder();
 
     public void putValue(String key, String value) {
@@ -67,6 +68,11 @@ public class ScenarioDataContainer {
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {
         this.listOfMaps = listOfMaps;
+
+    }
+
+    public void putMap(Map<String, String> map) {
+        this.map = map;
     }
 
     public List<Map<String, String>> getListOfMaps() {
@@ -87,5 +93,9 @@ public class ScenarioDataContainer {
 
     public List<String> getList(String listName) {
         return listContainer.get(listName);
+    }
+
+    public Map<String, String> getMap() {
+        return this.map;
     }
 }

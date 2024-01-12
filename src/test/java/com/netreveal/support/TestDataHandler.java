@@ -914,7 +914,7 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
-                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                    localMessage = "FAIL - 'Check name' for this entry does not"
                                             + " contain the phrase: 'against global sanctions native aliases'";
                                     nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
@@ -927,7 +927,7 @@ public class TestDataHandler {
                                 }
                             } else {
                                 localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
-                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                        + "names OR 'Check name' is not relevant (Individual/Corporate)";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
@@ -947,7 +947,7 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
-                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                localMessage = "FAIL - 'watchlistId' in this database entry does not match "
                                         + "the value in the 'SubjectId'";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
@@ -967,7 +967,7 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
-                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                localMessage = "FAIL - The values in 'All match data' do not match the values "
                                         + "in the input test file.";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
@@ -1107,7 +1107,7 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
-                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                    localMessage = "FAIL - 'Check name' for this entry does not"
                                             + " contain the phrase: 'against global sanctions native aliases'";
                                     nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
@@ -1120,7 +1120,7 @@ public class TestDataHandler {
                                 }
                             } else {
                                 localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
-                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                        + "names OR 'Check name' is not relevant (Individual/Corporate)";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
@@ -1140,7 +1140,7 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
-                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                localMessage = "FAIL - 'watchlistId' in this database entry does not match "
                                         + "the value in the 'SubjectId'";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
@@ -1161,7 +1161,7 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
-                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                localMessage = "FAIL - The values in 'All match data' do not match the values "
                                         + "in the input test file.";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
@@ -1497,7 +1497,7 @@ public class TestDataHandler {
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
                                         "against global sanctions native aliases")) {
-                                    localMessage = "IGNORED - 'Check name' for this entry does not"
+                                    localMessage = "FAIL - 'Check name' for this entry does not"
                                             + " contain the phrase: 'against global sanctions native aliases'";
                                     nextAlert.setTestStatus(localMessage);
                                     iterator.remove();
@@ -1507,7 +1507,7 @@ public class TestDataHandler {
                                 }
                             } else {
                                 localMessage = "IGNORED - 'All match data' does not contain expected Watchlist field "
-                                        + "names OR 'Check name'  is not relevant (Individual/Corporate)";
+                                        + "names OR 'Check name' is not relevant (Individual/Corporate)";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
@@ -1527,7 +1527,7 @@ public class TestDataHandler {
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
                                     nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
-                                localMessage = "IGNORED - 'watchlistId' in this database entry does not match "
+                                localMessage = "FAIL - 'watchlistId' in this database entry does not match "
                                         + "the value in the 'SubjectId'";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
@@ -1548,7 +1548,7 @@ public class TestDataHandler {
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
-                                localMessage = "IGNORED - The values in 'All match data' do not match the values "
+                                localMessage = "FAIL - The values in 'All match data' do not match the values "
                                         + "in the input test file.";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();

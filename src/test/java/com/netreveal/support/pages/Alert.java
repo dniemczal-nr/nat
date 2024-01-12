@@ -44,8 +44,8 @@ public class Alert {
         return allMatchData;
     }
 
-    public Alert(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId, String listName,
-                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
+    public Alert(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId,
+                 String listName, String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
                  String matchReason) {
         this.alertId = alertId;
         this.autoTestId = autoTestId;
@@ -115,6 +115,7 @@ public class Alert {
     public void setAlertId(String alertId) {
         this.alertId = alertId;
     }
+
     public void setTestStatus(String testStatus) {
         this.testStatus = testStatus;
     }
