@@ -4,7 +4,6 @@
 
 @146
 @Realtime
-    @FullWorkflowTag
     
 Feature: 20 Alert Details Screen
 

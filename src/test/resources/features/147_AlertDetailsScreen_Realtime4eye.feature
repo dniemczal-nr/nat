@@ -4,7 +4,6 @@
 
 @147
 @Realtime_4eye
-@FullWorkflowTag
 
 
 Feature: 20 Alert Details Screen
