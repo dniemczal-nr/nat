@@ -15,9 +15,9 @@ Feature: 141 CSS Workflow Sanity actions
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Users"
+    Then I open menu item: "Administration->Authentication->Users"
     And I check if the "qa_l1_css_investigator" is active
     And I am on Main Menu
     And I log out
