@@ -3,7 +3,7 @@
 @IspAml
 @IspBackground
 @IspAmlJobs
-@IspSanity
+@IspSanityHeadless
 @0003
 
 Feature: 03 Running SMBD jobs
