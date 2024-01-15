@@ -598,7 +598,7 @@ public class TestDataHandler {
         if (subjectId.length() >= 24) {
             String prefix = extractedFromSubjectIdInfoList[0];
             String individualCorporate = extractedFromSubjectIdInfoList[1];
-            String dataSet = extractedFromSubjectIdInfoList[2];
+            String matchReason = extractedFromSubjectIdInfoList[2];
             String watchlistFieldsCodes = extractedFromSubjectIdInfoList[3];
             String watchlistId = extractedFromSubjectIdInfoList[4];
 
@@ -607,8 +607,8 @@ public class TestDataHandler {
                     return prefix;
                 case "individualCorporate":
                     return individualCorporate;
-                case "dataSet":
-                    return dataSet;
+                case "matchReason":
+                    return matchReason;
                 case "watchlistFieldsCodes":
                     return watchlistFieldsCodes;
                 case "watchlistId":
@@ -652,6 +652,70 @@ public class TestDataHandler {
         }
     }
 
+    public String translateWatchlistFieldCodeToCheckReasonName(String code) {
+        switch (code) {
+            case "NAM":
+                return "Name";
+            case "DOB":
+                return "DoB";
+            case "NAT":
+                return "Citizenship";
+            case "ORI":
+                return "Citizenship";
+            case "RES":
+                return "Location";
+            case "NID":
+                return "National ID";
+            case "PID":
+                return "Passport";
+            case "TAX":
+                return "Tax ID";
+            case "SSN":
+                return "SSN";//same as for TAX, discussed with Blazej - not a bug
+            case "NAA":
+            case "XXX":
+                return null;
+            default:
+                String message = "'" + code + "' - no such watchlist field code to translate.";
+                logger.error(message);
+                throw new RuntimeException(message);
+        }
+    }
+
+    public String translateMatchReasonCodeToAbbrevFromMatchReason(String code) {
+        switch (code) {
+            case "PEPA2":
+            case "PEPIA":
+            case "PEPU2":
+            case "PEPI2":
+            case "PEPI4":
+            case "PEPU4":
+            case "PEPA4":
+            case "PEPE4":
+            case "PEPAA":
+            case "PEPUA":
+            case "PEPE":
+            case "PEPI":
+            case "PEPA":
+            case "PEPU":
+            case "PEPD":
+                return "(PEP)";
+            case "SANCT":
+                return "(SNC)";
+            case "ADVMC":
+            case "ADVMK":
+            case "ADVMS":
+                return "(AM)";
+            case "NAA":
+            case "XXX":
+                return null;
+            default:
+                String message = "'" + code + "' - no such Data Set code to translate.";
+                logger.error(message);
+                throw new RuntimeException(message);
+        }
+    }
+
     public String translateCountryCodeToCountryName(String countryCode) {
         LinkedHashMap<String, String> countryCodesAndNamesMap
                 = getDatabaseDataHandler().getMapOfCountryCodesAndNamesFromDb();
@@ -678,6 +742,24 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
+    public List<String> extractMatchReasonNamesFromSubjectId(String subjectId) {
+        String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
+        List<String> codesTranslated = new ArrayList<>();
+        String value1 = translateWatchlistFieldCodeToCheckReasonName(watchlistFieldsCodes.substring(0, 3));
+        String value2 = translateWatchlistFieldCodeToCheckReasonName(watchlistFieldsCodes.substring(3, 6));
+        String value3 = translateWatchlistFieldCodeToCheckReasonName(watchlistFieldsCodes.substring(6));
+        if (value1 != null) {
+            codesTranslated.add(value1);
+        }
+        if (value2 != null) {
+            codesTranslated.add(value2);
+        }
+        if (value3 != null) {
+            codesTranslated.add(value3);
+        }
+        return codesTranslated;
+    }
+
     public boolean doesAllMatchDataContainExpectedWatchlistFieldsNames(String allMatchData, String subjectId) {
         List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
         boolean result = true;
@@ -686,6 +768,20 @@ public class TestDataHandler {
         }
         if (extractedFieldsNames.size() == 0) {
             logger.warn("List of watchlist fields to be verified in 'All match data' is empty");
+        }
+        return result;
+    }
+
+    public boolean doesMatchReasonContainExpectedWatchlistFieldsNames(String matchReason, String subjectId) {
+        List<String> extractedMatchReasonNames = extractMatchReasonNamesFromSubjectId(subjectId);
+        String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
+        boolean result = true;
+        for (String matchReasonName : extractedMatchReasonNames) {
+            result = matchReason.contains(matchReasonName) && result;
+        }
+        result = matchReason.contains(matchReasonNameCode) && result;
+        if (extractedMatchReasonNames.size() == 0) {
+            logger.warn("List of watchlist fields to be verified in 'Match Reason' is empty");
         }
         return result;
     }
