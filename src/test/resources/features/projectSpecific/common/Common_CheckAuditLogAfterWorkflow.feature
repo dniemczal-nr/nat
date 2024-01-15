@@ -131,7 +131,7 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
   Scenario: [AC S2][AC S3][DNBPLATMIG-3076][DNBPLATMIG-3279] CDD - Audit log related Observation for CDD and WLM Case and Alert and exclusions
     When I log into application by login: "admin" and password: "password"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Assign To Me"
+    And I assign to me the current Alert if it is not already assigned to me
     And I click Key Action button with label: "Assign"
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"

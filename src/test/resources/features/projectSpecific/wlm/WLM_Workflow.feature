@@ -486,7 +486,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
-    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
 
   @DNBPLATMIG-1331

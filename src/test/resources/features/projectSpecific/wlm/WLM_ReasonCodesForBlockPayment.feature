@@ -45,8 +45,8 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
   Scenario Outline: [AC S12] Request
     When I send "1" number of messages with name: "<fileName>"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
-    Then I see value: "<custID>" in field: "CustNo"
-    And I see value: "<accountNo>" in field: "AccountNo"
+    Then I see value: "<custID>" in field: "CustNo" in the table
+    And I see value: "<accountNo>" in field: "AccountNo" in the table
     When I run Request Block action
     And I select value: "Block" from dropdown list with name: "workflowActionId"
     Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "workflowReasonCode"
@@ -73,7 +73,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     When I go to Customer with id: "<custID>"
     Then I see page with title: "EIM: Customer: <custName>"
     When I click on tab with label: "Alerts"
-    Then I see value: "WDR" in field: "ALERT_IDENTIFIER sorting_1"
+    Then I see value: "WDR" in field: "ALERT_IDENTIFIER" in the table
     When I run rescore on current customer
     And I wait and refresh after rescore
     And I wait and refresh after rescore

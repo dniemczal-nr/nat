@@ -99,7 +99,8 @@ Feature: [CDD_ODD][P2] Screen CDD ODD - Alert Details
     And I wait and refresh after rescore
     Then I see value: "AT Comment" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
     When I click on link in row: "1" in field "cell_CDD_ContibutionsLink" in section name: "Customer CDD Risk History"
-    And I click on tab with label: "Override"
+    # Override
+    And I click element by id: "DNB_CRR_PillarOvrDetailsWithCasesColumntab"
     Then I see value: "SC021 AML SAR Branches" in field: "cell_CDD_ContributionCheckName_1" in the table
     And I see value: "Total number of SARs reported for this customer = 1." in field: "cell_CDD_ContributionInfo_1" in the table
 #    And I click element with label: "Alerts"

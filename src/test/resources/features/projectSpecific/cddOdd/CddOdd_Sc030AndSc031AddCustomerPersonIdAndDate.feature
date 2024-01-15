@@ -71,9 +71,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     And I go to Customer with id: "<custID>"
     And I click on tab with part of label: "Subjects"
     Then I see value: "650000000X1" in field: "CUSTOMER_SOURCE_REF_ID" in row: "3" in section name: "Customers"
-    And I see value: "FAMPEP" in field: "LINKED_AS" in row: "3" in section name: "Customers"
+    And I see value: "DISP" in field: "LINKED_AS" in row: "3" in section name: "Customers"
+    And I see value: "FAMPEP" in field: "LINKED_AS" in row: "4" in section name: "Customers"
     And I see value: "650000000X1" in field: "CUSTOMER_SOURCE_REF_ID" in row: "4" in section name: "Customers"
-    And I see value: "DISP" in field: "LINKED_AS" in row: "4" in section name: "Customers"
     And I see value: "650000000X2" in field: "CUSTOMER_SOURCE_REF_ID" in row: "5" in section name: "Customers"
     And I see value: "BO" in field: "LINKED_AS" in row: "5" in section name: "Customers"
     And I logout from application

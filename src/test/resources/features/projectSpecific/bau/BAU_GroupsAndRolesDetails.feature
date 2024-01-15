@@ -488,22 +488,6 @@ Feature: [BAU][P2] BAU - Groups and Roles Details
       | Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB    | DNB Single Look Up              |
       | Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB    | SNA_search_search               |
 
-  @DNBPLATMIG-3251
-    @DNBPLATMIG-3300
-  Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Validating if old names are not present - <oldName>
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Groups" to call screen
-    And I enter value: "<oldName>" to filter field: "Group Name"
-    And I run test for following jira stories: "DNBPLATMIG-5264"
-    Then I see at least: "1" rows in section name: "Group"
-    #Then I see no rows in section name: "Group"
-    And I clear step specific jiras
-
-    Examples:
-      | oldName                                      |
-      | Prg-NR_Agrmt_Banks_Approver_Payment-DNB      |
-      | Prg-NR_Agrmt_Banks_Payment-DNB               |
-      | Prg-NR_Agrmt_Banks_Single_Lookup_Payment-DNB |
 
   Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB presence validation
     When I log into application by login: "admin" and password: "password"

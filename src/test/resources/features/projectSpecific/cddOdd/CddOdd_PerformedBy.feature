@@ -2,19 +2,19 @@
 @cdd_odd
 @P2
 @CDD_PerformedBy
-Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG-3126][DNBPLATMIG-3303] CDD ODD - Performed By
+Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG-3126][DNBPLATMIG-3303] CDD ODD - Performed By in the score history should hold the right user name
 
   Background:
     Given I open environment
-    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2418
     @DNBPLATMIG-3125
     @DNBPLATMIG-3279
     @DNBPLATMIG-3126
     @DNBPLATMIG-3303
-  Scenario Outline: [AC S1][AC S3] Performed by in the score history should hold the right user name
-    When I go to Customer with id: "<custID>"
+  Scenario Outline: [AC S1][AC S3] Performing rescoring by admin (1st rescore)
+    When I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
     And I run test for following jira stories: "DNBPLATMIG-1865"
     Then I see value: "View" in field: "cell_DNB_XML_Report" in row: "1" in section name: "Customer CDD Risk History"
@@ -31,7 +31,18 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
       | VALUE          | FIELD NAME           | ROW NUMBER | SECTION NAME              |
       | AT Comment     | cell_CDD_Comment     | 1          | Customer CDD Risk History |
       | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
-    When I logout from application
+    And I logout from application
+
+    Examples:
+      | custID      |
+      | 0101070010B |
+
+  @DNBPLATMIG-2418
+    @DNBPLATMIG-3125
+    @DNBPLATMIG-3279
+    @DNBPLATMIG-3126
+    @DNBPLATMIG-3303
+  Scenario Outline: [AC S1][AC S3] Performing rescoring by dnb_norwegian_aml_investigator (2nd rescore)
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
@@ -69,11 +80,22 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see following values in table
-      | VALUE          | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | New Rescore    | cell_CDD_Comment     | 1          | Customer CDD Risk History |
-      | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
-    When I logout from application
-    And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+      | VALUE            | FIELD NAME           | ROW NUMBER | SECTION NAME              |
+      | New Rescore      | cell_CDD_Comment     | 1          | Customer CDD Risk History |
+      | Aml Investigator | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
+    And I logout from application
+
+    Examples:
+      | custID      |
+      | 0101070010B |
+
+  @DNBPLATMIG-2418
+    @DNBPLATMIG-3125
+    @DNBPLATMIG-3279
+    @DNBPLATMIG-3126
+    @DNBPLATMIG-3303
+  Scenario Outline: [AC S1][AC S3] Performing rescoring by dnb_norwegian_aml_investigator (3rd rescore)
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
     And I click button with label: "Rescore"

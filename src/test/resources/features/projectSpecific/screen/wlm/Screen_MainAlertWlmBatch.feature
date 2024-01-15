@@ -82,8 +82,8 @@ Feature: [WLM_BATCH][P2] Screen WLM - Main Alert Screen
     And I logout from application
 
     Examples:
-      | custName     | assignedToUser   | distinguishGroup         |
-      | MARK RUFFALO | Aml Investigator | Prg-NR_Norway_PB_ODD-DNB |
+      | custName     | assignedToUser   | distinguishGroup                 |
+      | MARK RUFFALO | Aml Investigator | Prg-NR_Norway_LC_Altinn_Case-DNB |
 
   @DNBPLATMIG-3046
     @DNBPLATMIG-1256

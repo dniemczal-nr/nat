@@ -23,5 +23,5 @@ Feature: [WLM][P1][DNBPLATMIG-4706] Screen WLM - Map out whether the payment wit
     And I logout from application
 
     Examples:
-      | messageID                      |
-      | DSTEST#US#0#77881D5GGGFFFEFD#0 |
+      | messageID        |
+      | 77881D5GGGFFFEFD |

@@ -21,6 +21,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.*;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -104,7 +106,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      * @throws SQLException exception
      * @throws IOException exception
      */
-    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
+    @When("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
     public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
         //using space in value throws Invalid column name exception
@@ -133,6 +135,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         int columnNo;
         boolean columnFound = false;
         ResultSetMetaData rsmd = rs.getMetaData();
+
         // SQL Indexing starting with 1 (not 0).
         for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
             if (rsmd.getColumnName(columnNo).equals(value)) {
@@ -394,6 +397,16 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     @When("^I run DB update: \"([^\"]*)\"$")
     public void iRunUpdateQuery(String updateQuery) throws Throwable {
+        //Regex management to make possible using variables in update queries
+        //Variables should be place between '[]' i.e. [ALERT_IDENTIFIER]
+        Pattern pattern = Pattern.compile("\\[(.*?)]");
+        Matcher matcher = pattern.matcher(updateQuery);
+        String key;
+        if (matcher.find()) {
+            key = utils.getOrConvertValue("[" + matcher.group(1) + "]");
+            updateQuery = updateQuery.replaceAll("\\[(.*?)]", key);
+        }
+
         //Create Statement Object
         PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
 

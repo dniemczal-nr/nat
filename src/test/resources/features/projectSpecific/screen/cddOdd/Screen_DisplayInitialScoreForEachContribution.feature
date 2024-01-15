@@ -25,7 +25,7 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with part of label: "<pillar>"
+    And I click element by id: "<id>"
     Then I see following columns in section
       | COLUMN NAME    | SECTION NAME |
       | Initial Score  | <pillar>     |
@@ -34,14 +34,14 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
     And I am validating Weighted Score column
 
     Examples:
-      | custID      | pillar       |
-      | DNNO5015016 | Override     |
-      | DNNO5015016 | Geography    |
-      | DNNO5015016 | Customer     |
-      | DNNO5015016 | Channel      |
-      | DNNO5015016 | Product      |
-      | DNNO5015016 | Transactions |
-      | DNNO5015016 | Other        |
+      | custID      | id                                         | pillar       |
+      | DNNO5015016 | DNB_CRR_PillarOvrDetailsWithCasesColumntab | Override     |
+      | DNNO5015016 | DNB_CRR_PillarGeoDetailstab                | Geography    |
+      | DNNO5015016 | DNB_CRR_PillarCusDetailstab                | Customer     |
+      | DNNO5015016 | DNB_CRR_PillarChnDetailstab                | Channel      |
+      | DNNO5015016 | DNB_CRR_PillarPrdDetailstab                | Product      |
+      | DNNO5015016 | DNB_CRR_PillarTrxDetailstab                | Transactions |
+      | DNNO5015016 | DNB_CRR_PillarNADetailstab                 | Other        |
 
   @DNBPLATMIG-5056_2
     @DNBPLATMIG-1993

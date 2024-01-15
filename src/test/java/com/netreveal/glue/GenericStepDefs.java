@@ -423,10 +423,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
-    @And("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" in popup section$")
+    @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\" in popup section$")
     public void iSelectValueFromDropdownListWithNameInPopupSection(String value, String listName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
-
         utils.waitForElementVisibility(By.name(listName));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select ddList = new Select(section.findElement(By.cssSelector(xpath)));
@@ -487,6 +486,59 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I validate that values in dropdown with name: \"([^\"]*)\" are not duplicated$")
+    public void iValidateThatValuesInDropdownWithNameAreNotDuplicated(String dropdownName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), dropdownName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(driver.findElement(By.xpath(xpath)));
+        List<WebElement> options;
+        List<String> optionsStr =  new ArrayList<>();
+        long count;
+        //for multiple dropdown values in select are not visible on page, so even if it's possible to find dropdown
+        //by xpath, it returns empty array
+        if (dropdown.isMultiple()) {
+            options = driver.findElements(By.xpath("//li[contains(@class,'active-result')]"));
+        } else {
+            options = dropdown.getOptions();
+        }
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
+            count = optionsStr.stream().filter(p -> p.equals(w.getText())).count();
+            System.out.println(w.getText() + ": " + count);
+            if (count >= 2) {
+                Assert.fail("Value: " + w.getText() + " is duplicated.");
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I validate that values in dropdown with name: \"([^\"]*)\" are not duplicated in popup section$")
+    public void iValidateThatValuesInDropdownWithNameAreNotDuplicatedInPopupSection(String dropdownName)
+            throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD"), dropdownName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(section.findElement(By.xpath(xpath)));
+        List<WebElement> options = dropdown.getOptions();
+        List<String> optionsStr =  new ArrayList<>();
+        long count;
+        //for multiple dropdown values in select are not visible on page, so even if it's possible to find dropdown
+        //by xpath, it returns empty array
+        if (dropdown.isMultiple()) {
+            options = section.findElements(By.xpath("//li[contains(@class,'active-result')]"));
+        } else {
+            options = dropdown.getOptions();
+        }
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
+            count = optionsStr.stream().filter(p -> p.equals(w.getText())).count();
+            if (count >= 2) {
+                Assert.fail("Value: " + w.getText() + " is duplicated.");
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
     /**
      * It checks if the given value is not in the given dropdown field. If no the step (scenario) will fail. The field
      * name is a name of the database column from the field definition.
@@ -501,20 +553,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
-    public void iDoNotSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = ".//select[@name='" + fieldName + "']";
+    @Then("^I do not see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInDropdownField(String value, String fieldName) throws Throwable {
+        String xpath = String.format("//select[contains(@name,'%s')]", fieldName);
         utils.waitForElementVisibility(By.xpath(xpath));
+        Select dropdown = new Select(driver.findElement(By.xpath(xpath)));
         String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(
-                            ".//input[@name='" + fieldName + "']/ancestor::span | .//select[@name='"
-                                    + fieldName + "']"))
-                    .getText().contains(convertedValue)) {
-                assertThat(!(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue));
-            }
+        List<WebElement> options = dropdown.getOptions();
+        List<String> optionsStr = new ArrayList<>();
+        for (WebElement w: options) {
+            optionsStr.add(w.getText());
         }
+        assertThat(optionsStr.contains(convertedValue)).isFalse();
         iWaitForProcessingEnd();
     }
 
@@ -2614,8 +2664,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpathTdFollowingSibling = String.format("//td[contains(text(),'%s')]/following-sibling::td|"
                 + "/span[contains(text(),'%s')] ", fieldName, value);
         String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName, value);
+        String xpathLink = String.format("//td[contains(@class,'%s')]//a[contains(text(),'%s')]", fieldName, value);
 
-        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass;
+        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass + " | " + xpathLink;
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -5450,14 +5501,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I do not see following values in dropdown field$")
+    @Then("^I do not see following values in dropdown field$")
     public void iDoNotSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
-            try {
-                iDoNotSeeValueInDropdownFieldWithLabel(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iDoNotSeeValueInDropdownFieldWithLabel(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
-            }
+            iDoNotSeeValueInDropdownField(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
         }
     }
 

@@ -22,7 +22,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click WLM Key Action button with label: "Assign To Me"
+    And I assign to me the current Alert if it is not already assigned to me
     And I click on tab with label: "Alert Management"
     Then I see value: "admin lastname" in field: "pairRight fieldspan_WLM_assignedToName"
     And I logout from application
