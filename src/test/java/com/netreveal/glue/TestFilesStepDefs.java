@@ -225,7 +225,7 @@ public class TestFilesStepDefs {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("Batch Alerts History");
         testDataHandler.createNewFile(path, finalFileName, finalFileContent);
         String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
-                "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData"};
+                "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
         testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
         scenarioDataContainer.putValue("batchAlertsFile", finalFileName);
     }

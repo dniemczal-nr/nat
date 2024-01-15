@@ -118,20 +118,17 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
-    @Then("I assert that data for generated Batch alerts in DB is correct")
-    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect()
-            throws Exception {
-        String fileName = scenarioDataContainer.getValue("rememberedFileName");
-        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
-        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
-                .isTrue();
-    }
-
     @Then("I verify data in DB for generated Batch alerts and store results")
     public void iVerifyDataInDbForGeneratedBatchAlertsAndStoreResults()
             throws Exception {
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        scenarioDataContainer.putMap(result);
+    }
+
+    @Then("I assert that data for generated Batch alerts in DB is correct")
+    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect() {
+        Map<String, String> result = scenarioDataContainer.getMap();
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();
     }
