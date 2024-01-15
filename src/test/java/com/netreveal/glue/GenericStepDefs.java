@@ -2672,16 +2672,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
-     * in the cell before <br> tag.*/
+     * in the cell before <br> tag. Sometimes there are multiple cells with the same beginning. So, we need to pass the
+     * parameter rowNo. If we have only one number, just pass 1 or specified rowNo, if you want to validate a different
+     * cell*/
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
-            + "value: \"([^\"]*)\"$")
-    public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValue(String value, String fieldName,
-                                                                               String firstValue) throws Throwable {
+            + "value: \"([^\"]*)\" and rowNo: \"(\\d*)\"$")
+    public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo(String value, String fieldName,
+                                                                                       String firstValue, int rowNo)
+            throws Throwable {
         value = utils.getOrConvertValue(value);
         firstValue = utils.getOrConvertValue(firstValue);
         //Xpaths defined in variables using tag structure
-        String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName,
-                firstValue);
+        String xpathTdClass = String.format("(//td[contains(@class,'%s') and contains(text(),'%s')])[%d]", fieldName,
+                firstValue, rowNo);
         String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
         List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
         assertThat(textStr.contains(value)).isTrue();
