@@ -44,6 +44,10 @@ public class Alert {
         return allMatchData;
     }
 
+    public String getMatchReason() {
+        return matchReason;
+    }
+
     public Alert(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId,
                  String listName, String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
                  String matchReason) {
