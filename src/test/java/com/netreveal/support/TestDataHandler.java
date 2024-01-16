@@ -777,21 +777,19 @@ public class TestDataHandler {
         List<String> extractedMatchReasonNames = extractMatchReasonNamesFromSubjectId(subjectId);
         StringBuilder finalMessage = new StringBuilder();
         String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
-        boolean result = true;
-        for (String matchReasonName : extractedMatchReasonNames) {
-            result = matchReason.contains(matchReasonName) && result;
-            if (!matchReason.contains(matchReasonName)) {
-                finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
-                        + " contain: ')").append(matchReasonName).append("'\n");
-            }
-        }
+        boolean result;
+        String expectedMatchReason = "";
         String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
-        boolean doesContainReasonNameAbbrev = matchReason.contains(reasonNameAbbrev);
-        if (!doesContainReasonNameAbbrev) {
-            finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
-                    + " contain: ')").append(reasonNameAbbrev).append("'\n");
+        for (String matchReasonName : extractedMatchReasonNames) {
+            expectedMatchReason = matchReasonName + "+";
+            utils.replaceLastSequenceOccurrence(expectedMatchReason, "+");
+            expectedMatchReason += " " + reasonNameAbbrev;
         }
-        result = doesContainReasonNameAbbrev && result;
+        result = matchReason.contains(expectedMatchReason);
+        if (!result) {
+            finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
+                    + " contain: ')").append(expectedMatchReason).append("'\n");
+        }
         if (extractedMatchReasonNames.size() == 0) {
             logger.warn("List of watchlist fields to be verified in 'Match Reason' is empty");
         }
