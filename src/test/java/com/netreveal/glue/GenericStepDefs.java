@@ -2674,7 +2674,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
      * in the cell before <br> tag. Sometimes there are multiple cells with the same beginning. So, we need to pass the
      * parameter rowNo. If we have only one number, just pass 1 or specified rowNo, if you want to validate a different
-     * cell*/
+     * cell
+     * <p><img src="{@docRoot}/beast/TestFiles/docs/1.png" width="500"/></p>
+     * */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
             + "value: \"([^\"]*)\" and rowNo: \"(\\d*)\"$")
     public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo(String value, String fieldName,

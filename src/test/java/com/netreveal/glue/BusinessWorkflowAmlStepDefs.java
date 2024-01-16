@@ -142,7 +142,7 @@ import static com.google.common.truth.Truth.assertThat;
  * <li>{
  * @link #checkIfFieldIsDisabled(String fieldName) Field with name: "([^"]*)" is disabled$
  * <li>{
- * @link #iCheckAltinnEntityLinkAuditLog()                                                                         I see
+ * @link #iSeeAddEditAndDeleteAuditLogsForEntityLinking()                                                                         I see
  * Add, Edit and Delete audit logs for Entity Linking$
  * </ol>
  * </th>
@@ -1759,9 +1759,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
 
 
     @Then("^I see Add, Edit and Delete audit logs for Entity Linking$")
-    public void iCheckAltinnEntityLinkAuditLog() throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickOnLinkWithText("Audit");
+    public void iSeeAddEditAndDeleteAuditLogsForEntityLinking() throws Throwable {
+        iSelectContentTabMenuOptionToCallPage("Audit");
         genericStep.iSelectValueFromDropdownListWithName("Add Entity Link", "DNB_ACTION_CASE");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iSeeValueInFieldInRowInSectionName("Add Entity Link", "cell_EIM_AuditLog_Action", "1", "Audit Log");
