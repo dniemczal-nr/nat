@@ -705,6 +705,7 @@ public class TestDataHandler {
             case "ADVMC":
             case "ADVMK":
             case "ADVMS":
+            case "ADVMD":
                 return "(AM)";
             case "NAA":
             case "XXX":
