@@ -782,6 +782,9 @@ public class TestDataHandler {
         for (String matchReasonName : extractedMatchReasonNames) {
             expectedMatchReason += matchReasonName + "+";
         }
+        if (extractedMatchReasonNames.size() == 1 && extractedMatchReasonNames.get(0).equals("Name")) {
+            expectedMatchReason = "Name only";
+        }
         expectedMatchReason = utils.removeLastSequenceOccurrence(expectedMatchReason, "\\+");
         expectedMatchReason += " " + reasonNameAbbrev;
         boolean result;
