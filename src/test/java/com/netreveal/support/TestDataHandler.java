@@ -780,9 +780,9 @@ public class TestDataHandler {
         String expectedMatchReason = "";
         String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
         for (String matchReasonName : extractedMatchReasonNames) {
-            expectedMatchReason = matchReasonName + "+";
+            expectedMatchReason += matchReasonName + "+";
         }
-        utils.replaceLastSequenceOccurrence(expectedMatchReason, "+");
+        expectedMatchReason = utils.removeLastSequenceOccurrence(expectedMatchReason, "\\+");
         expectedMatchReason += " " + reasonNameAbbrev;
         boolean result;
         result = matchReason.contains(expectedMatchReason);
@@ -1424,7 +1424,7 @@ public class TestDataHandler {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             headerRow.append(entry.getKey()).append(separator);
         }
-        return utils.replaceLastSequenceOccurrence(headerRow.toString(), separator);
+        return utils.removeLastSequenceOccurrence(headerRow.toString(), separator);
     }
 
     public String getMapValuesAsCsvRow(Map<String, String> map, String separator) {
@@ -1432,7 +1432,7 @@ public class TestDataHandler {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             valuesRow.append(entry.getValue()).append(separator);
         }
-        return utils.replaceLastSequenceOccurrence(valuesRow.toString(), separator);
+        return utils.removeLastSequenceOccurrence(valuesRow.toString(), separator);
     }
 
     public String getAlertListAsCsvContent(List<Alert> alertList, String separator) {
