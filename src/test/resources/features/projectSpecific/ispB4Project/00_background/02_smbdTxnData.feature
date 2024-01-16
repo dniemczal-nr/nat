@@ -10,6 +10,7 @@ Feature: 02 Inserting transactions into SMBD
 
   Background:
     Given I set connection with SMBD server
+    And I open NetReveal Environment
     And I set SFTP Channel connection with SMBD server
 
   Scenario Outline: I put all of the transaction files needed for processing into the transactions directory

@@ -9,6 +9,7 @@ Feature: 01 Processing CAT data for SMBD
 
   Background:
     Given I increment endofday by one for orgUnit code: "80026"
+    And I open NetReveal Environment
     And I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
 
