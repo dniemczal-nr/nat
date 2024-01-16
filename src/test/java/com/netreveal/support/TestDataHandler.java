@@ -777,18 +777,18 @@ public class TestDataHandler {
         List<String> extractedMatchReasonNames = extractMatchReasonNamesFromSubjectId(subjectId);
         StringBuilder finalMessage = new StringBuilder();
         String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
-        boolean result;
         String expectedMatchReason = "";
         String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
         for (String matchReasonName : extractedMatchReasonNames) {
             expectedMatchReason = matchReasonName + "+";
-            utils.replaceLastSequenceOccurrence(expectedMatchReason, "+");
-            expectedMatchReason += " " + reasonNameAbbrev;
         }
+        utils.replaceLastSequenceOccurrence(expectedMatchReason, "+");
+        expectedMatchReason += " " + reasonNameAbbrev;
+        boolean result;
         result = matchReason.contains(expectedMatchReason);
         if (!result) {
             finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
-                    + " contain: ')").append(expectedMatchReason).append("'\n");
+                    + " contain: '").append(expectedMatchReason).append("'\n");
         }
         if (extractedMatchReasonNames.size() == 0) {
             logger.warn("List of watchlist fields to be verified in 'Match Reason' is empty");
