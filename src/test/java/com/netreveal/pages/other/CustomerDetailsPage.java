@@ -827,6 +827,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isCommentValuePresentOnPage() {
         String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("testComment") + "')]";
+        waits.waitForElementVisibility(By.xpath("//*[contains(text(),'Rescore required')]"));
         boolean isPresent = utils.isElementPresent(By.xpath(commentXpath));
         while (!isPresent && goToNextPageIfExists()) {
             waits.waitForElementVisibility(getHeader());

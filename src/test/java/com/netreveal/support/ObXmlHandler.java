@@ -113,15 +113,17 @@ public class ObXmlHandler {
         Document doc = builder.parse(inputSource);
         doc.getDocumentElement().normalize();
         Element element = null;
+        boolean found = false;
         NodeList nodeList = doc.getElementsByTagName("ScoreContributions-array-item");
         for (int i = 0; i < nodeList.getLength(); i++) {
             element = (Element) nodeList.item(i);
             if (element.getTextContent().contains(contributionName)) {
+                found = true;
                 break;
             }
         }
         NodeList childElements = element.getElementsByTagName("Score");
-        return childElements.item(0).getTextContent();
+        return found ? childElements.item(0).getTextContent() : "0";
     }
 
     private class XmlObject {

@@ -9,6 +9,7 @@ Feature: 04 Processing customers data for CDD testing
 
   Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
     Given I increment endofday by one for orgUnit code: "<orgunit>"
+    And I open NetReveal Environment
     And I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     When I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
