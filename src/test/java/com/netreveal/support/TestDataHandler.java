@@ -776,16 +776,16 @@ public class TestDataHandler {
     public List<String> doesMatchReasonContainExpectedWatchlistFieldsNames(String matchReason, String subjectId) {
         List<String> extractedMatchReasonNames = extractMatchReasonNamesFromSubjectId(subjectId);
         StringBuilder finalMessage = new StringBuilder();
-        String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
         String expectedMatchReason = "";
-        String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
         for (String matchReasonName : extractedMatchReasonNames) {
             expectedMatchReason += matchReasonName + "+";
         }
         if (extractedMatchReasonNames.size() == 1 && extractedMatchReasonNames.get(0).equals("Name")) {
             expectedMatchReason = "Name only";
         }
+        String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
         expectedMatchReason = utils.removeLastSequenceOccurrence(expectedMatchReason, "\\+");
+        String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
         expectedMatchReason += " " + reasonNameAbbrev;
         boolean result;
         result = matchReason.contains(expectedMatchReason);
