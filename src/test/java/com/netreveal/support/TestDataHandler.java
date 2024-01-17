@@ -705,12 +705,13 @@ public class TestDataHandler {
             case "ADVMC":
             case "ADVMK":
             case "ADVMS":
+            case "ADVMD":
                 return "(AM)";
             case "NAA":
             case "XXX":
                 return null;
             default:
-                String message = "'" + code + "' - no such Data Set code to translate.";
+                String message = "'" + code + "' - no such Match Reason code to translate.";
                 logger.error(message);
                 throw new RuntimeException(message);
         }
@@ -772,18 +773,33 @@ public class TestDataHandler {
         return result;
     }
 
-    public boolean doesMatchReasonContainExpectedWatchlistFieldsNames(String matchReason, String subjectId) {
+    public List<String> doesMatchReasonContainExpectedWatchlistFieldsNames(String matchReason, String subjectId) {
         List<String> extractedMatchReasonNames = extractMatchReasonNamesFromSubjectId(subjectId);
-        String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
-        boolean result = true;
+        StringBuilder finalMessage = new StringBuilder();
+        String expectedMatchReason = "";
         for (String matchReasonName : extractedMatchReasonNames) {
-            result = matchReason.contains(matchReasonName) && result;
+            expectedMatchReason += matchReasonName + "+";
         }
-        result = matchReason.contains(matchReasonNameCode) && result;
+        if (extractedMatchReasonNames.size() == 1 && extractedMatchReasonNames.get(0).equals("Name")) {
+            expectedMatchReason = "Name only";
+        }
+        String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
+        expectedMatchReason = utils.removeLastSequenceOccurrence(expectedMatchReason, "\\+");
+        String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
+        expectedMatchReason += " " + reasonNameAbbrev;
+        boolean result;
+        result = matchReason.contains(expectedMatchReason);
+        if (!result) {
+            finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
+                    + " contain: '").append(expectedMatchReason).append("'\n");
+        }
         if (extractedMatchReasonNames.size() == 0) {
             logger.warn("List of watchlist fields to be verified in 'Match Reason' is empty");
         }
-        return result;
+        List<String> resultList = new ArrayList<>();
+        resultList.add(Boolean.toString(result));
+        resultList.add(finalMessage.toString());
+        return resultList;
     }
 
     public String readLocalFile(String localFilePath) {
@@ -991,6 +1007,7 @@ public class TestDataHandler {
                     + "\" - checking the associated BATCH alert ---"), null, finalMessage);
             finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
+            String messageFromMatchReasonCheck = "";
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -1033,6 +1050,7 @@ public class TestDataHandler {
                     }
                     boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
                     boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isMatchReasonValueAsExpected = true;
                     boolean isWatchlistIndexValueAsExpected = true;
 
                     if (alertsWithSameSubjectId.size() >= 1) {
@@ -1073,6 +1091,24 @@ public class TestDataHandler {
                         areValuesInAllMatchDataSameAsInFile = alertsWithSameSubjectId.size() > 0;
                     }
 
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            List<String> resultOfReasonNameCheck
+                                    = doesMatchReasonContainExpectedWatchlistFieldsNames(nextAlert.getMatchReason(),
+                                    currentSubjectId);
+                            boolean reasonNameResult = Boolean.parseBoolean(resultOfReasonNameCheck.get(0));
+                            messageFromMatchReasonCheck = resultOfReasonNameCheck.get(1);
+                            if (!reasonNameResult) {
+                                localMessage = "FAIL - 'Reason Name' does not contain expected values";
+                                nextAlert.setTestStatus(localMessage);
+                                iterator.remove();
+                            }
+                        }
+                        isMatchReasonValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
+
                     if (alertsWithSameSubjectId.size() > 1) {
                         iterator = alertsWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
@@ -1110,6 +1146,15 @@ public class TestDataHandler {
                                             + " associated with the subjectID has not 'All match data' values "
                                             + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
                                             + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!isMatchReasonValueAsExpected) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
+                                            + " associated with the subjectID has not 'Reason name' value "
+                                            + "that meets requirements. \n- Message from 'Reason name' check: \n"
+                                            + messageFromMatchReasonCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
@@ -1382,7 +1427,7 @@ public class TestDataHandler {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             headerRow.append(entry.getKey()).append(separator);
         }
-        return utils.replaceLastSequenceOccurrence(headerRow.toString(), separator);
+        return utils.removeLastSequenceOccurrence(headerRow.toString(), separator);
     }
 
     public String getMapValuesAsCsvRow(Map<String, String> map, String separator) {
@@ -1390,7 +1435,7 @@ public class TestDataHandler {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             valuesRow.append(entry.getValue()).append(separator);
         }
-        return utils.replaceLastSequenceOccurrence(valuesRow.toString(), separator);
+        return utils.removeLastSequenceOccurrence(valuesRow.toString(), separator);
     }
 
     public String getAlertListAsCsvContent(List<Alert> alertList, String separator) {

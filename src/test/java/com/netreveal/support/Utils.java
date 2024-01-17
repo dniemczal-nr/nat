@@ -725,7 +725,7 @@ public class Utils extends BasePage<Utils> {
                 content.append("\n");
             }
         }
-        return replaceLastSequenceOccurrence(content.toString(), "\n");
+        return removeLastSequenceOccurrence(content.toString(), "\n");
     }
 
     public ArrayList<String> generateNumberList(int start, int end) {
@@ -738,7 +738,7 @@ public class Utils extends BasePage<Utils> {
         return numberList;
     }
 
-    public String replaceLastSequenceOccurrence(String str, String sequence) {
+    public String removeLastSequenceOccurrence(String str, String sequence) {
         return str.replaceFirst("(?s)(.*)" + sequence, "$1");
     }
 
