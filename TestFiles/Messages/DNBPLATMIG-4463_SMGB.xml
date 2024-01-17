@@ -1,6 +1,6 @@
 <Message>
 <Id>
-<![CDATA[ Romelu_MASG ]]>
+<![CDATA[ Romelu_MAGB ]]>
 </Id>
 <Type>
 <![CDATA[ XML-XSLT ]]>
@@ -25,11 +25,11 @@
 <contName>TESTBRUKER 2 ASAP</contName> 
 <createdBy>0</createdBy> 
 <creationTimestamp>201905030000</creationTimestamp> 
-<customerId>MASG187753</customerId> 
+<customerId>MAGB187753</customerId> 
 <customerIdType>CO</customerIdType> 
 <customerProspect>C</customerProspect> 
 <customerType>R</customerType> 
-<CustomerId77>MASG187753</CustomerId77> 
+<CustomerId77>MAGB187753</CustomerId77> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
 <deceasedflag>N</deceasedflag> 
@@ -61,10 +61,10 @@
 <nrTrxNaCountries>A</nrTrxNaCountries> 
 <occupation>NA</occupation> 
 <organizationUnit> 
-<code>MASG</code> 
+<code>MAGB</code> 
 </organizationUnit> 
 <organizationUnit77> 
-<code>MASG</code> 
+<code>MAGB</code> 
 </organizationUnit77> 
 <parentName>DNB ASA</parentName> 
 <PartyId>DN190503510016906Y</PartyId> 
@@ -100,7 +100,7 @@
 </cicPersons> 
 <cicAddresses> 
 <cicAddress> 
-<CustomerId77>MASG187753</CustomerId77> 
+<CustomerId77>MAGB187753</CustomerId77> 
 <line1>Stoltenbergvegen 6</line1> 
 <addressType>MAIN</addressType> 
 <AddressId>MAIN_Newonce505 </AddressId> 
@@ -160,11 +160,11 @@
 <customercategory>CU</customercategory> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
-<CustomerId77>MASG187753</CustomerId77> 
+<CustomerId77>MAGB187753</CustomerId77> 
 <organizationUnit77> 
-<code>MASG</code> 
+<code>MAGB</code> 
 </organizationUnit77> 
-<PEPCustomerId77>MASGDN190503510016906A</PEPCustomerId77> 
+<PEPCustomerId77>MAGBDN190503510016906A</PEPCustomerId77> 
 <PEPPartyId>DN190503510016906A</PEPPartyId> 
 </PEPPerson> 
 </PEPRelationLists> 
@@ -178,7 +178,7 @@
 <customercategory>CU</customercategory> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
-<CustomerId77>MASG187753</CustomerId77> 
+<CustomerId77>MAGB187753</CustomerId77> 
 <dob>1986/03/16</dob> 
 <firstName>Romelu</firstName> 
 <gender>M</gender> 
@@ -186,7 +186,7 @@
 <nationalId>9001877531</nationalId> 
 <nationalityCode>NO</nationalityCode> 
 <organizationUnit77> 
-<code>MASG</code> 
+<code>MAGB</code> 
 </organizationUnit77> 
 <PersonNationalId>9001877531</PersonNationalId> 
 <PersonPartyId>DN190503510016906A</PersonPartyId> 
@@ -195,8 +195,8 @@
 </cicPersons77> 
 <ConnectedParties> 
 <ConnectedParty> 
-<CustomerId1>MASG187753</CustomerId1> 
-<CustomerId2>MASG187753</CustomerId2> 
+<CustomerId1>MAGB187753</CustomerId1> 
+<CustomerId2>MAGB187753</CustomerId2> 
 <Deleted>N</Deleted> 
 <FromTimestamp>201905030000</FromTimestamp> 
 <LinkType>OWNER</LinkType> 
@@ -204,8 +204,8 @@
 <UBOFlag>N</UBOFlag> 
 </ConnectedParty> 
 <ConnectedParty> 
-<CustomerId1>MASG187753</CustomerId1> 
-<CustomerId2>MASG187753</CustomerId2> 
+<CustomerId1>MAGB187753</CustomerId1> 
+<CustomerId2>MAGB187753</CustomerId2> 
 <Deleted>N</Deleted> 
 <FromTimestamp>202106240720</FromTimestamp> 
 <LinkType>SLFPEP</LinkType> 
