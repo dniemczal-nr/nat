@@ -63,7 +63,7 @@ public class MqHandler {
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
                 if (payload.contains(contained)
-                        && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 60000) {
+                        && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                     return payload;
                 }
             }
