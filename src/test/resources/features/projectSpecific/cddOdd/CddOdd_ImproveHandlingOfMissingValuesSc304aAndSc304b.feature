@@ -186,3 +186,20 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
       | custID     | riskLevel | rowNo |
       | TESTMAINXX | SY        | 1     |
       | TESTMAINXX | BZ        | 2     |
+
+    # Validation of customer without connected parties
+
+  @DNBPLATMIG-5668_4
+  Scenario Outline: Validation of customer without connected parties
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on tab with label: "Geography "
+    Then I see value: "SC304a Address in a AML Country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
+    And I see value: "SC304b Address in Tax Haven country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
+    And I see value: "Missing data field input." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Missing data field input." and rowNo: "1"
+    And I see value: "Missing data field input." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Missing data field input." and rowNo: "2"
+    And I logout from application
+
+    Examples:
+      | custID      |
+      | 0101070004B |
