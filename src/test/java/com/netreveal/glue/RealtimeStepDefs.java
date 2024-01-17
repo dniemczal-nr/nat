@@ -43,6 +43,17 @@ public class RealtimeStepDefs {
         obXmlHandler.editTag("NegativeNews", nnFlag);
     }
 
+    @When("^I adjust BusinessRelations factors with \"([^\"]*)\"$")
+    public void iAdjustBusinessRelationsFactorWith(String businessRelations) {
+        obXmlHandler.editTag("BusinessRelations", businessRelations);
+    }
+
+    @When("^I adjust \"([^\"]*)\" factor with \"([^\"]*)\"$")
+    public void iAdjustTagFactorWithValue(String tagName, String value) {
+        obXmlHandler.editTag(tagName.trim(), value.trim());
+
+    }
+
     @When("I send the prepared onboarding message")
     public void iSendThePreparedOnboardingMessage() throws JMSException {
         String message = obXmlHandler.xmlToString();

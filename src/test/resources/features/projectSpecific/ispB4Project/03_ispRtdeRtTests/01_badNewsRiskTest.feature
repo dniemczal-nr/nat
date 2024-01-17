@@ -8,7 +8,8 @@ Feature: Testing Bad news Risk scenario
 
   Scenario Outline: I send an OB message and verify Bad News Risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
-    And I adjust Crime and Negative News factors with "<cVal>" and "<nnVal>"
+    And I adjust "Crime" factor with "<cVal>"
+    And I adjust "NegativeNews" factor with "<nnVal>"
     And I send the prepared onboarding message
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
