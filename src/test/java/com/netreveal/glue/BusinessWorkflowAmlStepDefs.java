@@ -142,7 +142,8 @@ import static com.google.common.truth.Truth.assertThat;
  * <li>{
  * @link #checkIfFieldIsDisabled(String fieldName) Field with name: "([^"]*)" is disabled$
  * <li>{
- * @link #iSeeAddEditAndDeleteAuditLogsForEntityLinking()                                                                         I see
+ * @link #iSeeAddEditAndDeleteAuditLogsForEntityLinking()
+ * I see
  * Add, Edit and Delete audit logs for Entity Linking$
  * </ol>
  * </th>
