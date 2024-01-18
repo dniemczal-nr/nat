@@ -11,6 +11,7 @@ import javax.jms.JMSException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.Enumeration;
+import java.util.Objects;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -43,6 +44,17 @@ public class RealtimeStepDefs {
         obXmlHandler.editTag("NegativeNews", nnFlag);
     }
 
+    @When("^I adjust BusinessRelations factors with \"([^\"]*)\"$")
+    public void iAdjustBusinessRelationsFactorWith(String businessRelations) {
+        obXmlHandler.editTag("BusinessRelations", businessRelations);
+    }
+
+    @When("^I adjust \"([^\"]*)\" factor with \"([^\"]*)\"$")
+    public void iAdjustTagFactorWithValue(String tagName, String value) {
+        obXmlHandler.editTag(tagName.trim(), value.trim());
+
+    }
+
     @When("I send the prepared onboarding message")
     public void iSendThePreparedOnboardingMessage() throws JMSException {
         String message = obXmlHandler.xmlToString();
@@ -51,9 +63,15 @@ public class RealtimeStepDefs {
     }
 
     @Then("I save the response for saved customer")
-    public void iSaveTheResponseForSavedCustomer() throws JMSException {
+    public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
         response = mqHandler.getMsgContaining(enumeration, customerId);
+        for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
+            System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
+            Thread.sleep(2500);
+            enumeration = mqHandler.getMessages(outSloOneQueue);
+            response = mqHandler.getMsgContaining(enumeration, customerId);
+        }
     }
 
     @Then("^I assert that \"([^\"]*)\" is contributing for saved customer with \"([^\"]*)\"$")
@@ -64,9 +82,6 @@ public class RealtimeStepDefs {
 
     @Then("^I assert that the Realtime response contains \"(.*)\"$")
     public void iAssertThatTheResponseContains(String contains) {
-        assertThat(response)
-                .containsIgnoringCase("<CustomerSourceUniqueId>")
-                .containsIgnoringCase(contains)
-                .doesNotContainIgnoringCase("response timeout");
+        assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
     }
 }
