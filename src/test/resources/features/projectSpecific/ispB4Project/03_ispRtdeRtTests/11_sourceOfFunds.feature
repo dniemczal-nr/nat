@@ -1,0 +1,25 @@
+#mvn clean verify -Dcucumber.filter.tags="@11sourceOfFunds" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@IspCdd
+@IspOb
+@11sourceOfFunds
+
+Feature: Testing Source of funds risk scenario
+
+  Scenario Outline: I send an OB message and verify Source of funds risk cdd scenario
+    When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
+    And I adjust "SourceOfFunds" factor with "<srcFunds>"
+    And I adjust "CustomerTypeCode" factor with "<Type>"
+    And I send the prepared onboarding message
+    Then I save the response for saved customer
+    And I assert that the Realtime response contains "<expected>"
+    And I assert that "Source Of Funds Risk" is contributing for saved customer with "<value>"
+
+    Examples:
+      | orgUnit | srcFunds | expected      | value | Type |
+      | 80026   | 001      | KAFKA-REQUEST | 1     | P    |
+      | 80026   | 001      | KAFKA-REQUEST | 1     | C    |
+      | 80026   | 003      | KAFKA-REQUEST | 0     | P    |
+
+
+
