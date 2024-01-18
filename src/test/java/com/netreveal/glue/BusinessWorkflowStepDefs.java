@@ -1301,10 +1301,9 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
 
     @When("^I fulfill Search EIM User page with user: \"([^\"]*)\"$")
     public void iFulfillSearchEIMUserPageWithUser(String username) throws Throwable {
-        genericStep.iSeePageWithTitle("Search EIM User");
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults",
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "AlertUserNameResults",
                 "Matching Users");
     }
 

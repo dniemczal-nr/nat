@@ -20,6 +20,14 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"
             + "]//ancestor::div[@class='dc-chart']//*[local-name()='g' and contains(@class, 'row')]";
 
+    String chartBarXpathWithBarTitle = "//span[@class ='title' and contains(text(),'%s')]//"
+            + "ancestor::div[@class='dc-chart']//*[local-name()='title' and contains(text(), '%s')]"
+            + "//ancestor::*[local-name()='g'][1]";
+
+    String partOfPieChartXpath = "//span[@class ='title' and contains(text(),'%s')]//ancestor::div[@class='dc-chart']"
+            + "//*[local-name()='g' and contains(@class, 'pie-label-group')]//*[local-name()='text' "
+            + "and contains(text(), '%s')]";
+
     public static WlmCddPepAlertsSlaDashboardPage initWlmCddPepAlertsSlaDashboardPage() {
         return new WlmCddPepAlertsSlaDashboardPage().get();
     }
@@ -38,5 +46,13 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
 
     public WebElement getSecondSearchBtn() {
         return secondSearchBtn;
+    }
+
+    public String getChartBarXpathWithBarTitle() {
+        return chartBarXpathWithBarTitle;
+    }
+
+    public String getPartOfPieChartXpath() {
+        return partOfPieChartXpath;
     }
 }

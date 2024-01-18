@@ -38,7 +38,7 @@ Feature: [Common][P3][DNBPLATMIG-4451] Screen Common - Inactive filter unavailab
     And I click second search button on WLM/CDD PEP Alerts SLA Dashboard Page
     And I click on tab with label: "<tab>"
     Then I see only alerts with status: "New" on Dashboards Page
-    And I see "1" bars in the chart with label: "Status"
+    And I see "1" bars in the chart with label: "Status" on Dashboard Page
     And I logout from application
 
     Examples:
