@@ -34,7 +34,7 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
     }
 
     @Then("^I see \"(\\d*)\" bars in the chart with label: \"(.*)\" on Dashboard Page$")
-    public void iSeeBarsInTheChartOnDashboardPage(int numberOfBars, String label) {
+    public void iSeeBarsInTheChartWithLabelOnDashboardPage(int numberOfBars, String label) {
         WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
                 WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
         String xpath = String.format(wlmCddPepAlertsSlaDashboardPage.getChartBarXpath(), label);
@@ -56,8 +56,6 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
                 WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
         String xpath = String.format(wlmCddPepAlertsSlaDashboardPage.getChartBarXpathWithBarTitle(), label, barTitle);
         driver.findElement(By.xpath(xpath)).click();
-        //JavascriptExecutor executor = (JavascriptExecutor) driver;
-        //executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
     }
 
     @When("^I click second search button on WLM/CDD PEP Alerts SLA Dashboard Page$")
