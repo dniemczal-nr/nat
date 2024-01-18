@@ -1119,6 +1119,10 @@ public class TestDataHandler {
                             if (differences.size() > 0) {
                                 for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
                                     if (singleDiff.getValue().equals(" SIC")) {
+                                        localMessage = "IGNORED - 'SIC' in 'Check name' is the only thing that sets "
+                                                + "this entry apart from another. The other one has been marked as a "
+                                                + "SUCCESS.";
+                                        nextAlert.setTestStatus(localMessage);
                                         alertsWithSameSubjectId.remove(singleDiff.getKey());
                                     }
                                 }
