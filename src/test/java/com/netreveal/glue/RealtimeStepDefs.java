@@ -68,7 +68,7 @@ public class RealtimeStepDefs {
         response = mqHandler.getMsgContaining(enumeration, customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
-            wait(2500);
+            Thread.sleep(2500);
             enumeration = mqHandler.getMessages(outSloOneQueue);
             response = mqHandler.getMsgContaining(enumeration, customerId);
         }
