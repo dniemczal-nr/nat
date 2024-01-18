@@ -216,8 +216,10 @@ public class TestFilesStepDefs {
                 scenarioDataContainer.getValue("rememberedWatchlist"));
     }
 
-    @When("I save stored alerts in csv file with {string} name for historical purposes and arrange its columns")
-    public void iSaveStoredAlertsInFileWithForHistoricalPurposes(String fileName) {
+    @When("I save stored alerts in csv file with {string} name for historical purposes, arrange its columns and "
+            + "remember as {string}")
+    public void iSaveStoredAlertsInFileWithForHistoricalPurposesArrangeItsColumnsAndRememberAs(String fileName,
+                                                                                               String rememberAs) {
         String separator = ";";
         String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
@@ -227,7 +229,7 @@ public class TestFilesStepDefs {
         String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
                 "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
         testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
-        scenarioDataContainer.putValue("batchAlertsFile", finalFileName);
+        scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
 
 

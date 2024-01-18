@@ -238,6 +238,14 @@ public class Config {
         return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
     }
 
+    public static String getSvnBatchwatchAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchwatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnRtAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
+    }
+
     public static String getSvnAutomationTestsWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
