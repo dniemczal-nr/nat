@@ -18,7 +18,7 @@ Feature: Project Specific - 333 - Check for duplicates of Status in filters
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I make sure that select view is set to "<viewType>>" on All Alerts Page
+    And I make sure that select view is set to "<viewType>" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "<active/inactive_1>" from dropdown list with name: "ACTIVE_FLAG"
     Then I do not see option value: "<status>" from dropdown list with name: "STATUS_ID"
@@ -37,4 +37,4 @@ Feature: Project Specific - 333 - Check for duplicates of Status in filters
       | admin  | Generic            | Inactive          | Under Review | Active            |
       | admin  | Watch List Manager | Inactive          | Under Review | Active            |
       | admin  | Generic            | Active            | Confirmed    | Inactive          |
-      | admin  | Watch List Manager | Active            | Confirmed    | Inactive   |
+      | admin  | Watch List Manager | Active            | Confirmed    | Inactive          |

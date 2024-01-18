@@ -24,7 +24,7 @@ Scenario Outline: Check if PEP Column is visible and can be changed
     And I click element by id: "Search"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
-    And I click on PEP type cloud
+    And I click on PEP cloud
     And I select option: "Yes" from dropdown list with id: "EIM_CustomerPEPUpdate__CUSTOMER_PEP_FLAG"
     And I click element by id: "EIM_CustomerPEPUpdateEIM_CustomerPersonalPEPSave10"
     Then I see text: "Yes" in section: "pairRight fieldspan_EIMBHFS_CustomerIsPEP_CP  platformRedBackground"

@@ -213,6 +213,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         textbox.sendKeys(Keys.ENTER);
     }
 
+    @When("^I wait \"([^\"]*)\" seconds end check if is still processing$")
+    public void iWaitSecondsAndCheckIfIsStillProcessing(String seconds) throws Throwable {
+        iWaitHereForSeconds(seconds);
+        List<WebElement> xpathToCheck = driver.findElements(By.xpath(
+                utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
+        assertThat(xpathToCheck.isEmpty()).isTrue();
+    }
+
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
         iWaitHereForSeconds("2");
@@ -256,6 +264,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
+    }
+
+    @When("^I click element by Class: \"([^\"]*)\"$")
+    public void iClickElementByClass(String elementClass) throws Throwable {
+        JavascriptExecutor js = (JavascriptExecutor)driver;
+        WebElement checkbox = driver.findElement(By.xpath("//span[contains(@class,'" + elementClass
+                + "')]"));
+        js.executeScript("arguments[0].click();", checkbox );
+        iWaitForProcessingEnd();
+
     }
 
     @When("^I click on link with text: \"([^\"]*)\"$")
@@ -2146,8 +2164,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    @When("I click on Sanctioned cloud")
+    public void iClickOnSanctionedCloud() {
+        By elementXpath = By.xpath("//span[contains(@class,"
+                + " 'popup_null__EIMBHFS_CustomerSanctionedField_CP__EIM_CustomerSanctionedUpdate')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click on Other Watch cloud")
+    public void iClickOnOtherWatchCloud() {
+        By elementXpath = By.xpath("//span[contains(@class,"
+                + " 'popup_null__EIMBHFS_CustomerOnWatchList_CP__EIM_CustomerOnWatchListUpdate')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click on RCA cloud")
+    public void iClickOnRCACloud() {
+        By elementXpath = By.xpath("//span[contains(@class,"
+                + " 'popup_null__EIMBHFS__CustomerIsRCA_CP__EIM_CustomerRCAUpdate')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("I click on PEP type cloud")
     public void iClickOnPEPTypeCloud() {
+        By elementXpath = By.xpath("//span[contains(@class,"
+                        + " 'pairRight fieldspan_EIMBHFS_CustomerPepType_CP ')]/a |"
+                + "//span[contains(@class, 'pairRight fieldspan_EIMBHFS_CustomerPepType_CCP  platformRedBackground')]/a"
+                + "");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click on PEP cloud")
+    public void iClickOnPEPCloud() {
         By elementXpath = By.xpath("//span[contains(@class, 'pairRight fieldspan_EIMBHFS_CustomerIs')]/a "
                 + "| //span[contains(@class, 'popup_null__EIMBHFS_CustomerPepType__EIM_CustomerPersonalPEPType')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);

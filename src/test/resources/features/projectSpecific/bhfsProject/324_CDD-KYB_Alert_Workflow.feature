@@ -119,7 +119,6 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     And I click element by id: "Search"
     And I click on link with text: "test cddinvestigator"
     And I select value: "<reason>" from dropdown list with name: "REASON_CODE"
-    And I enter value: "test" to text field: "COMMENT"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see status: "<starusAfter>"
@@ -127,8 +126,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
 
     Examples:
-      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason                                                                | action_1         | action_2  | action_3  | action_4        | action_5     |
-      | test-cddsupervisor   | Active          | New                       | Under Investigation           | Assign            | Recommend to Reject - Alert to be referred for further investigation  | Assign To Me     | Assign    |           |                 |              |
+      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason                     | action_1         | action_2  | action_3  | action_4        | action_5     |
+      | test-cddsupervisor   | Active          | New                       | Business Entity in Review     | Assign            | Alert Ready For Treatment  | Assign To Me     | Assign    |           |                 |              |
 
   @BHFS-4257
   Scenario Outline: Check CDD-KYB Alert Workflow with details
@@ -153,16 +152,15 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     And I click on link with text: "test cddinvestigator"
     And I select value: "<reason>" from dropdown list with name: "REASON_CODE"
     And I enter the comment on Action Comment Section on Alert Details Page
-    And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     Then I see status: "<starusAfter>"
     And I click icon button with hint: "Alert Audit Log"
     Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
 
     Examples:
-      | user                 | active/inactive | status                    | starusAfter                   | performAction     | reason            | action_1         | action_2  | action_3  | action_4        | action_5     |
-      | test-cddinvestigator | Active          | Business Entity in Review | Business Entity in Review     | Review Completed  | Review Completed  | Review Completed | Assign    |           |                 |              |
-      | test-cddsupervisor   | Active          | Business Entity in Review | Business Entity in Review     | Review Completed  | Review Completed  | Review Completed | Assign    |           |                 |              |
+      | user                 | active/inactive | status                    | starusAfter                    | performAction     | reason            | action_1         | action_2  | action_3  | action_4        | action_5     |
+      | test-cddinvestigator | Active          | Business Entity in Review | Business Entity Review Complete| Review Completed  | Review Completed  | Review Completed | Assign    |           |                 |              |
+      | test-cddsupervisor   | Active          | Business Entity in Review | Business Entity Review Complete| Review Completed  | Review Completed  | Review Completed | Assign    |           |                 |              |
 
 
 
