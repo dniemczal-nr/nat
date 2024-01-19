@@ -2845,6 +2845,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementVisibility(wlmInvestigatorFromList);
                 wlmInvestigatorFromList.click();
                 break;
+            case "Cdd Investigator*":
+                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+                searchEimUserInput.clear();
+                searchEimUserInput.sendKeys(user);
+                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+                waits.waitForElementVisibility(cddInvestigatorFromList);
+                cddInvestigatorFromList.click();
+                break;
             case "Cdd Supervisor*":
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();

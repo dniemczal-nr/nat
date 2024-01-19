@@ -25,7 +25,8 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | Type/Sub-Type        | CDD - ODD  |
     When I will remember First Available Alert Id on All Alerts Page
     And I select first checkbox on CDD All Alerts Page
-    And I assign alert to "Cdd Investigator" using Mass Action Assign on All Alerts Page
+    And I assign alert to "Cdd Investigator*" using Mass Action Assign on the CDD All Alerts Page
+    And I add and save comment on the Reason and Comment page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value               |
       | Created Between/From | 01/01/2020          |
