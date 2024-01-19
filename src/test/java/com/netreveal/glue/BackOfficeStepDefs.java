@@ -64,6 +64,12 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstAvailableCustomer();
     }
 
+    @When("^I make sure that CDD/KYC Risk Attributes view is set to \"(.*)\" on Customers Page$")
+    public void iMakeSureThatCDDKYCiskAttributesViewIsSetToOnCustomersPage(String view) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.cddKybRiskAttributesAttrViewIsSet(view);
+    }
+
     @When("^I make sure that supplementary view is set to \"(.*)\" on Customers Page$")
     public void iMakeSureThatSupplementaryViewIsSetToOnCustomersPage(String view) {
         customersPage = CustomersPage.initCustomersPage();
