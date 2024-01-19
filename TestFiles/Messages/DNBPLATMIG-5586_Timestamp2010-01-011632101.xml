@@ -1,0 +1,9 @@
+<!-- multi -->
+<Message>
+<Id><![CDATA[Real test]]></Id>    
+	<Type>GSV</Type>
+	<Channel>DS_NO</Channel>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime
+O	1000CN000000009		MANUAL	PAPER	DNNO	02096044844_TEST_999	90018775399	Brown PLC	OSAMA BIN LADEN ,NEUSS GERMANY MANNHEIM	Russia		1234567890	OSAMA BIN LADEN	ISLE OF MAN	PL	CHASUS66XXX	"JPMORGAN CHASE BANK, N.A"									IRVTBEBB		JPY	99	JPY	99	"BOMBS, GRENADES AND OTHER MUNITIONS"		2010-01-01 16.32.01
+]]></Data>
+</Message>

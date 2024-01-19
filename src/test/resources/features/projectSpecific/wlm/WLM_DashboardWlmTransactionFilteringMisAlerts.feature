@@ -189,3 +189,31 @@ Feature: [WLM][P2][DNBPLATMIG-5586] Change DASHBOARD - WLM Transaction Filtering
     Examples:
       | assignedToUser       |
       | DNB WLM Investigator |
+
+     # Scenarios included after second Sanity Checks
+
+  @DNBPLATMIG-5586_2_Prerequirements
+  Scenario Outline: Sending messages
+    When I send "5" number of messages with name: "<messageName>"
+    And I logout from application
+
+    Examples:
+      | messageName                                    |
+      | DNBPLATMIG-5586_Timestamp1999-12-30000002.xml  |
+      | DNBPLATMIG-5586_Timestamp2010-01-011632101.xml |
+      | DNBPLATMIG-5586_Timestamp2011-05-061531105.xml |
+      | DNBPLATMIG-5586_Timestamp2024-01-19120103.xml  |
+
+  @DNBPLATMIG-5586_2
+  Scenario Outline: Verifying Cut-off times filtering
+    When I select menu option: "Dashboards->Alerts dashboards->WLM - Transaction Filtering MIS Alerts" to call screen
+    And I click on the bar with label: "<label>" on the chart with the title: "Cut-off times"
+    Then I see value: "<label>" in field: "filter"
+    And I logout from application
+
+    Examples:
+      | label            |
+      | 06-05-2011 15:31 |
+      | 19-01-2024 12:01 |
+      | 30-12-1999 00:00 |
+      | 01-01-2010 16:00 |
