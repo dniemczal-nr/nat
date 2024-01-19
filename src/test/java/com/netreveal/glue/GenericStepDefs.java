@@ -213,7 +213,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         textbox.sendKeys(Keys.ENTER);
     }
 
-    @When("^I wait \"([^\"]*)\" seconds end check if is still processing$")
+    @When("^I wait \"([^\"]*)\" seconds and check if is still processing$")
     public void iWaitSecondsAndCheckIfIsStillProcessing(String seconds) throws Throwable {
         iWaitHereForSeconds(seconds);
         List<WebElement> xpathToCheck = driver.findElements(By.xpath(
@@ -266,7 +266,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I click element by Class: \"([^\"]*)\"$")
+    @When("^I click element by class: \"([^\"]*)\"$")
     public void iClickElementByClass(String elementClass) throws Throwable {
         JavascriptExecutor js = (JavascriptExecutor)driver;
         WebElement checkbox = driver.findElement(By.xpath("//span[contains(@class,'" + elementClass

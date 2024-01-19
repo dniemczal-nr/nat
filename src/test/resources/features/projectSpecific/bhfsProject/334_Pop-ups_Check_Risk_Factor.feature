@@ -28,18 +28,18 @@ Feature: Project Specific - 333 - Check for pop-ups in IDV_Review
     And I select option: "Yes" from dropdown list with id: "EIM_CustomerPEPUpdate__CUSTOMER_PEP_FLAG"
     And I click element by id: "EIM_CustomerPEPUpdateEIM_CustomerPersonalPEPSave10"
     Then I see text: "Yes" in section: "pairRight fieldspan_EIMBHFS_CustomerIsPEP_CP  platformRedBackground"
-    And I click on PEP type cloud
+    When I click on PEP type cloud
     And I select option: "Domestic" from dropdown list with id: "EIM_CustomerPersonalPEPType__CUSTOMER_PEP_TYPE"
     And I click element by id: "EIM_CustomerPersonalPEPTypeEIMCustomerPersonalPEPTypeSave10"
     And I click element by id: "EIMBHFS_BioSummary_CddRiskDivider_CP"
     And I click element by id: "popup_null__EIMBHFS_BioSummary_CustomerName_CP__EIM_CustomerPersonalNameRO"
-    And I click element by Class: "cs-icon cs-icon-delete"
+    And I click element by class: "cs-icon cs-icon-delete"
     And I click element by id: "popup_null__EIMBHFS_BioSummary_Address_CP__EIM_CustomerAddressRO"
-    And I click element by Class: "cs-icon cs-icon-delete"
+    And I click element by class: "cs-icon cs-icon-delete"
     And I click element by id: "popup_null__EIMBHFS_Email1_CP__EIM_CTR_EMAIL"
-    And I click element by Class: "cs-icon cs-icon-delete"
+    And I click element by class: "cs-icon cs-icon-delete"
     And I click element by id: "popup_null__EIMBHFS_BioSummary_Phone_CP__EIM_CTR_Phone"
-    And I click element by Class: "cs-icon cs-icon-delete"
+    And I click element by class: "cs-icon cs-icon-delete"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter value: "%C%" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"
