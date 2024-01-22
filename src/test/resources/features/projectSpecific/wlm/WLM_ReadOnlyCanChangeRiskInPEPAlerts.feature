@@ -46,8 +46,8 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
     And I logout from application
 
     Examples:
-      | user      | password  | username  | custID      | label       | exclusionList      | category          | PEPRisk   |
-      | wlm_batch | Password1 | WLM Batch | 12901050000 | PEP Matches | Confirmed PEP list | International PEP | HIGH RISK |
+      | user      | password  | username  | custID                 | label       | exclusionList      | category          | PEPRisk   |
+      | wlm_batch | Password1 | WLM Batch | 4779OnlyPEPForWlmBatch | PEP Matches | Confirmed PEP list | International PEP | HIGH RISK |
 
   @DNBPLATMIG-4779_2
   Scenario Outline: [AC S12] PEP Risk Relationship Evaluation by read-only permission user
@@ -61,5 +61,5 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
     And I logout from application
 
     Examples:
-      | user                  | password  | username  | custID      |
-      | testuser_wlm_readonly | Password1 | WLM Batch | 12901050000 |
+      | user                  | password  | username  | custID                 |
+      | testuser_wlm_readonly | Password1 | WLM Batch | 4779OnlyPEPForWlmBatch |
