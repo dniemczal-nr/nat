@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
+import com.netreveal.support.CommonDataHolder;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -24,6 +25,7 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
     public void iAmSearchingForAllCustomersOnCustomersPage() {
@@ -49,6 +51,12 @@ public class BackOfficeStepDefs {
     public void iAmSearchingForTheCustomerWithId(String customerId) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerById(customerId);
+    }
+
+    @When("I am searching for the customer with saved ID")
+    public void iAmSearchingForTheCustomerWithSavedId() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByUqId(commonDataHolder.getCustomerId());
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and type \"(.*)\" and unit \"(.*)\"$")
@@ -1588,5 +1596,11 @@ public class BackOfficeStepDefs {
     public void iGetCaseNameOnCaseDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.getCaseName();
+    }
+
+    @When("^I adjust Crime Terror flag with \"(.*)\"$")
+    public void iAdjustCrimeTerrorFlagWith(String ctFlag) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setCrimeTerrorFlag(ctFlag);
     }
 }

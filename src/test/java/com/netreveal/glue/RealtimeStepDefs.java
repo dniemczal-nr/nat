@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.MqHandler;
 import com.netreveal.support.ObXmlHandler;
 import com.util.Config;
@@ -29,6 +30,7 @@ public class RealtimeStepDefs {
     private ObXmlHandler obXmlHandler;
     private MqHandler mqHandler;
     private String response;
+    private CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
 
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
@@ -36,6 +38,7 @@ public class RealtimeStepDefs {
         obXmlHandler = new ObXmlHandler();
         obXmlHandler.generateSampleMessage(orgUnit);
         this.customerId = obXmlHandler.getCustomerId();
+        this.commonDataHolder.setCustomerId(this.customerId);
     }
 
     @When("^I adjust Crime and Negative News factors with \"([^\"]*)\" and \"([^\"]*)\"$")
@@ -64,6 +67,7 @@ public class RealtimeStepDefs {
 
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
+        Thread.sleep(2500);
         Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
         response = mqHandler.getMsgContaining(enumeration, customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
@@ -73,6 +77,13 @@ public class RealtimeStepDefs {
             response = mqHandler.getMsgContaining(enumeration, customerId);
         }
     }
+
+    @Then("I save the latest response for saved customer")
+    public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
+        Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
+        response = mqHandler.getMsgContaining(enumeration, customerId);
+    }
+
 
     @Then("^I assert that \"([^\"]*)\" is contributing for saved customer with \"([^\"]*)\"$")
     public void iAssertThatIsContributingForSavedCustomerWith(String tagName, String tagContent) throws ParserConfigurationException, IOException, SAXException {

@@ -58,16 +58,17 @@ public class MqHandler {
     }
 
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
+        String latestMessageContaining = "";
         while (enumeration.hasMoreElements()) {
             Message message = (Message) enumeration.nextElement();
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
                 if (payload.contains(contained)
                         && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
-                    return payload;
+                    latestMessageContaining = payload;
                 }
             }
         }
-        return "";
+        return latestMessageContaining;
     }
 }

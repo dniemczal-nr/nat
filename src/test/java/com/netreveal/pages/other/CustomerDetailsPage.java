@@ -234,6 +234,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
     private WebElement disabledNextPageButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'CustomerCrimeTerror')]")
+    private WebElement crimeTerrorFlagLabel;
+
+    @FindBy(xpath = "//select[contains(@id, 'CustomerCrimeTerror')]")
+    private WebElement crimeTerrorDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, 'CustomerCrimeTerrorSave')]")
+    private WebElement crimeTerrorSaveButton;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -248,6 +257,20 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 .build()
                 .perform();
         waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
+    }
+
+    public void setCrimeTerrorFlag(String yesOrNo) {
+        if (yesOrNo.equals("Yes")) {
+            crimeTerrorFlagLabel.click();
+            utils.chooseValueFromSelectDropdown(crimeTerrorDropdown, yesOrNo); //SELECT ID:EIM_CustomerCrimeTerror__CUSTOMER_CRIME
+            crimeTerrorSaveButton.click();// CLICK ON SAVE id EIM_CustomerCrimeTerrorEIM_CustomerCrimeTerrorSave10
+        } else if (yesOrNo.equals("No")) {
+            crimeTerrorFlagLabel.click();
+            utils.chooseValueFromSelectDropdown(crimeTerrorDropdown, yesOrNo);
+            crimeTerrorSaveButton.click();
+        } else {
+            System.out.println("Incorrect flag value, only accepted are Yes/No, but provided is: " + yesOrNo);
+        }
     }
 
     public void fillRequiredFields() {
