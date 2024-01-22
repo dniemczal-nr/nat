@@ -4,11 +4,11 @@
 @IspOb
 @22sectorRisk
 
-Feature: Testing Employment status risk scenario
+Feature: Testing Links to high risk sectors risk scenario
 
-  Scenario Outline: I send an OB message and verify Employment status risk cdd scenario
+  Scenario Outline: I send an OB message and verify Links to high risk sectors risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
-    And I adjust "IndustrySegments" factor with "<intabilCode>"
+    And I adjust "IndustrySegments" factor with "<sector>"
     And I adjust "CustomerTypeCode" factor with "<Type>"
     And I send the prepared onboarding message
     Then I save the response for saved customer
@@ -16,7 +16,7 @@ Feature: Testing Employment status risk scenario
     And I assert that "Links to high risk sectors Risk" is contributing for saved customer with "<value>"
 
     Examples:
-      | orgUnit | intabilCode    | expected      | value | Type |
+      | orgUnit | sector         | expected      | value | Type |
       | 80026   | 4781           | KAFKA-REQUEST | 0     | C    |
       | 80026   | 4777           | KAFKA-REQUEST | 0     | P    |
       | 80026   | 4777           | KAFKA-REQUEST | 55000 | C    |

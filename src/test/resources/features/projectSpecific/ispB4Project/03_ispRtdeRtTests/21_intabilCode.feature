@@ -4,9 +4,9 @@
 @IspOb
 @21intabilCode
 
-Feature: Testing Employment status risk scenario
+Feature: Testing Intabil code risk scenario
 
-  Scenario Outline: I send an OB message and verify Employment status risk cdd scenario
+  Scenario Outline: I send an OB message and verify Intabil code risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
     And I adjust "IntabilCode" factor with "<intabilCode>"
     And I adjust "CustomerTypeCode" factor with "<Type>"
