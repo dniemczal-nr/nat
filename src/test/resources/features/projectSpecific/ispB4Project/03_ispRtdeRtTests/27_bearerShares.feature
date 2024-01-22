@@ -19,7 +19,7 @@ Feature: Testing Companies issuing bearer shares risk scenario
       | orgUnit | bearShr | expected      | value | Type |
       | 80026   | Y       | KAFKA-REQUEST | 55000 | C    |
       | 80026   | N       | KAFKA-REQUEST | 0     | C    |
-      | 80026   | T       | KAFKA-REQUEST | 0     | P    |
+      | 80026   | Y       | KAFKA-REQUEST | 0     | P    |
 
 
 
