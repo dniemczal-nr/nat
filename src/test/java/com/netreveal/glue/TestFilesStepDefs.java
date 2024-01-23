@@ -216,15 +216,16 @@ public class TestFilesStepDefs {
                 scenarioDataContainer.getValue("rememberedWatchlist"));
     }
 
-    @When("I save stored alerts in csv file with {string} name for historical purposes, arrange its columns and "
+    @When("I save stored alerts in csv file with {string} name, put it locally in {string} test files and "
             + "remember as {string}")
     public void iSaveStoredAlertsInFileWithForHistoricalPurposesArrangeItsColumnsAndRememberAs(String fileName,
+                                                                                               String destination,
                                                                                                String rememberAs) {
         String separator = ";";
         String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
                 scenarioDataContainer.getAlerts(), separator);
-        String path = testDataHandler.getSpecifiedTestFilesLocalPath("Batch Alerts History");
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewFile(path, finalFileName, finalFileContent);
         String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
                 "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
@@ -232,13 +233,17 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
 
+    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML messages file")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
+        boolean result = Boolean.parseBoolean(scenarioDataContainer.getValue("rtAlertsResult"));
+        assertWithMessage("RT alerts data is not as expected.").that(result).isTrue();
+    }
 
-    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
-            + "file {string}")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
+    @Then("I verify data in DB for RT alerts generated from file {string} and store results")
+    public void iVerifyDataInDbForGeneratedRtAlertsAndStoreResults(String fileName)
             throws Exception {
         boolean result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
-        assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
+        scenarioDataContainer.putValue("rtAlertsResult", Boolean.toString(result));
     }
 
     @Then("I assert that selected data for generated Batch alert"

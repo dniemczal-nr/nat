@@ -129,6 +129,14 @@ public class Config {
         return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
     }
 
+    public static String getBatchwatchAlertsHistoryFilesPath() {
+        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getRtAlertsHistoryFilesPath() {
+        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
     }

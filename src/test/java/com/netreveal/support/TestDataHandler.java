@@ -2012,6 +2012,10 @@ public class TestDataHandler {
                 return Config.getWatchlistTestFilesPath();
             case "Batch Alerts History":
                 return Config.getBatchAlertsHistoryFilesPath();
+            case "Batchwatch Alerts History":
+                return Config.getBatchwatchAlertsHistoryFilesPath();
+            case "RT Alerts History":
+                return Config.getRtAlertsHistoryFilesPath();
             default:
                 return null;
         }

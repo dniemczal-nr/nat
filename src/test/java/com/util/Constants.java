@@ -92,6 +92,8 @@ public class Constants {
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sBatchAlertsHistoryFilesPath = sTestDataFolderPath + "/batchAlertsHistory";
+    public static final String sBatchwatchAlertsHistoryFilesPath = sTestDataFolderPath + "/batchwatchAlertsHistory";
+    public static final String sRtAlertsHistoryFilesPath = sTestDataFolderPath + "/rtAlertsHistory";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
     public static final String sWatchlistTestFilesPath = sTestDataFolderPath + "/watchlist/worldcheck";
