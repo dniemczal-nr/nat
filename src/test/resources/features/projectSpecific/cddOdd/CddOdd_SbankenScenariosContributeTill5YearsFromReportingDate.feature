@@ -23,7 +23,7 @@ Feature: [CDDODD][P1][DNBPLATMIG-5211] CDD ODD - Sbanken Scenarios to contribute
 
   @DNBPLATMIG-5211_2
   Scenario Outline: Query
-    When I run DB update: "insert into DNB_CRR_SBANKEN_SAR_LIST (customer_source_ref_id, report_date) values ('<custID>', TO_DATE('<date>', 'DD-MM-YYYY'))"
+    When I run DB update: "INSERT INTO DNB_CRR_SBANKEN_SAR_LIST (CUSTOMER_SOURCE_REF_ID, REPORT_DATE) VALUES ('<custID>', TO_DATE('<date>', 'DD-MM-YYYY'))"
 
     Examples:
       | custID       | date       |

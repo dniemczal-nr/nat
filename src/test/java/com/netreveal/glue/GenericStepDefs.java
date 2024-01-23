@@ -4521,7 +4521,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     + "(@class, 'caret')]", columnName)));
             iClickOnColumnHeaderWithLabelToSort(columnName);
             iClickOnColumnHeaderWithLabelToSort(columnName);
-        } catch (NoSuchElementException e) {
+        } catch (NoSuchElementException | TimeoutException e) {
             //otherwise it's set as ascending or descending, so one click is enough
             iClickOnColumnHeaderWithLabelToSort(columnName);
         }

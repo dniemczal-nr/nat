@@ -7,7 +7,15 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
   Background:
     Given I open environment
 
-    # TODO provide message with SWIFT_DE
+  @DNBPLATMIG-4549_Prerequirements
+  Scenario Outline: [AC S12] Sending message with SWIFT_DE
+    When I log into application by login: "<user>" and password: "<password>"
+    And I send "1" number of messages with name: "<fileName>"
+    And I logout from application
+
+    Examples:
+      | user  | password | fileName                     |
+      | admin | password | DNBPLATMIG-4549_SWIFT_DE.xml |
 
   @DNBPLATMIG-4549
   Scenario Outline: [AC S12] Create dual control for usd payments mt103 within swift_xx (workflow changes)
@@ -51,9 +59,10 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
     And I logout from application
 
     Examples:
-      | user                 | password   | datasource | assignedToUser | assignedToPassword | assignedToName |
-      | dnb_wlm_investigator | Password1  | SWIFT_NO   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1  | SWIFT_GB   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1  | SWIFT_SE   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1  | SWIFT_DK   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1  | SWIFT_FI   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | user                 | password  | datasource | assignedToUser | assignedToPassword | assignedToName |
+      | dnb_wlm_investigator | Password1 | SWIFT_NO   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | dnb_wlm_investigator | Password1 | SWIFT_GB   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | dnb_wlm_investigator | Password1 | SWIFT_SE   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | dnb_wlm_investigator | Password1 | SWIFT_DK   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | dnb_wlm_investigator | Password1 | SWIFT_FI   | dnb_wlm_rt     | Password1          | WLM RealTime   |
+      | dnb_wlm_investigator | Password1 | SWIFT_DE   | dnb_wlm_rt     | Password1          | WLM RealTime   |

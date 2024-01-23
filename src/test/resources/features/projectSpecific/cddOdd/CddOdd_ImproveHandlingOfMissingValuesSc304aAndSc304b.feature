@@ -34,7 +34,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     Then I see value: "VZ" in field: "shared-list-data-display"
     And I logout from application
 
-  @DNBPLATMIG-5668_Prerequirements
+  @DNBPLATMIG-5668_Prerequirements_msg
   Scenario: Sending message
     When I send "1" number of messages with name: "DNBPLATMIG-5668_customerWithConnParties.xml"
     And I logout from application
