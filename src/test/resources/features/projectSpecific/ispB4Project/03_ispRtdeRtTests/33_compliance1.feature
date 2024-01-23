@@ -4,7 +4,7 @@
 @IspOb
 @33compliance1
 
-Feature: Testing Compliance risk scenario
+Feature: Testing Compliance risk 1 scenario
 
   Scenario Outline: I send an OB message and verify Compliance risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
