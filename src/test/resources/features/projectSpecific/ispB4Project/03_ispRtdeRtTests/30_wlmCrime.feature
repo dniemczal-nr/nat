@@ -3,7 +3,6 @@
 @IspCdd
 @IspOb
 @30wlmCrime
-@ignore
 
 Feature: Testing WLM Crime risk scenario
 
