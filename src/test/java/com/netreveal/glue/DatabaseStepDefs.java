@@ -485,7 +485,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iRunDbUpdateFromFile(String fileName) throws IOException {
         LocalFileDetector localFileDetector = new LocalFileDetector();
         String path = "TestFiles/sqlQueries/" + fileName;
-        File localFile = localFileDetector.getLocalFile(path);
+        File localFile = localFileDetector.getLocalFile(new File(path).getCanonicalPath());
         String content = new String(Files.readAllBytes(Paths.get(localFile.getCanonicalPath())));
         try {
             PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);
