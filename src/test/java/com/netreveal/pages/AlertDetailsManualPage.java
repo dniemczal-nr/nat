@@ -2771,7 +2771,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchForUserToAssignTo(String user) {
         switch (user) {
-            case "cdd investigator":
+            case "Cdd Investigator*":
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
