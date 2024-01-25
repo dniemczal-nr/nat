@@ -30,13 +30,15 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
   Scenario Outline: Validation of DNB Scoring Source System - <dnbScoringSourceSystem>
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
+    And I wait and refresh after rescore
     Then I see value: "<dnbScoringSourceSystem>" in field: "cell_CDD_PerformedBy" in the table
+    But I do not see value: "<caseHandler>" in field: "cell_CDD_PerformedBy" with multiple lines in the table with given first value: "<dnbScoringSourceSystem>" and rowNo: "1"
     And I logout from application
 
     Examples:
-      | custID      | dnbScoringSourceSystem |
-      | 0101070000A | FELIX                  |
-      | 4716KVH     | KVH                    |
+      | custID      | dnbScoringSourceSystem | caseHandler       |
+      | 0101070000A | FELIX                  | TESTBRUKER 2 ASAP |
+      | 4716KVH     | KVH                    | OSAMA BIN LADEN   |
 
   @DNBPLATMIG-4716_1
   Scenario Outline: Running update
@@ -59,3 +61,17 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
       | custID      | value             |
       | 0101070000A | TESTBRUKER 2 ASAP |
       | 4716KVH     | OSAMA BIN LADEN   |
+
+  @DNBPLATMIG-4716_1
+  Scenario Outline: Validation of DNB Scoring Source System - <dnbScoringSourceSystem>
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I wait and refresh after rescore
+    Then I see value: "<dnbScoringSourceSystem>" in field: "cell_CDD_PerformedBy" in the table
+    And I see value: "<caseHandler>" in field: "cell_CDD_PerformedBy" with multiple lines in the table with given first value: "<dnbScoringSourceSystem>" and rowNo: "1"
+    And I logout from application
+
+    Examples:
+      | custID      | dnbScoringSourceSystem | caseHandler       |
+      | 0101070000A | FELIX                  | TESTBRUKER 2 ASAP |
+      | 4716KVH     | KVH                    | OSAMA BIN LADEN   |

@@ -2693,6 +2693,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
+     * in the cell before <br> tag. Sometimes there are multiple cells with the same beginning. So, we need to pass the
+     * parameter rowNo. If we have only one number, just pass 1 or specified rowNo, if you want to validate a different
+     * cell
+     * <p><img src="../../../../../../TestFiles/docs/1.png" width="500"/></p>
+     * */
+    @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
+            + "value: \"([^\"]*)\" and rowNo: \"(\\d*)\"$")
+    public void iDoNotSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo(String value,
+                                                                                            String fieldName,
+                                                                                       String firstValue, int rowNo)
+            throws Throwable {
+        value = utils.getOrConvertValue(value);
+        firstValue = utils.getOrConvertValue(firstValue);
+        //Xpaths defined in variables using tag structure
+        String xpathTdClass = String.format("(//td[contains(@class,'%s') and contains(text(),'%s')])[%d]", fieldName,
+                firstValue, rowNo);
+        String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
+        List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
+        assertThat(textStr.contains(value)).isFalse();
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
     public int iAssertThatThereAreAtLeastRowsInSection(int desiredRowsNum, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);

@@ -183,9 +183,9 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
      * @param actionName e.g. actionName="Link to New Case"
      * @throws Throwable exception
      */
-    @And("^I run action: \"([^\"]*)\"$")
-    public void iRunWorkflowAction(String actionName) throws Throwable {
-        iRunWorkflowActionWithReasonAndComment(actionName, "", "");
+    @When("^I run action: \"([^\"]*)\"$")
+    public void iRunAction(String actionName) throws Throwable {
+        iRunActionWithReasonAndComment(actionName, "", "", "");
     }
 
     /**
@@ -201,9 +201,9 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
      * @param reason e.g. reason="Real hit, transaction frozen"
      * @throws Throwable exception
      */
-    @And("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReason(String actionName, String reason) throws Throwable {
-        iRunWorkflowActionWithReasonAndComment(actionName, reason, "");
+    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\"$")
+    public void iRunActionWithReason(String actionName, String reason) throws Throwable {
+        iRunActionWithReasonAndComment(actionName, reason, "", "");
     }
 
     /**
@@ -263,16 +263,9 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
      * @param comment e.g. comment="AT comment text"
      * @throws Throwable exception
      */
-    @And("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndComment(String actionName, String reason, String comment)
+    @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\"$")
+    public void iRunActionWithReasonAndComment(String actionName, String assignTo, String reason, String comment)
             throws Throwable {
-        iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", reason, comment, "");
-    }
-
-    @And("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign to: \"([^\"]*)\""
-            + ". I check list of reasons: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
-                                                                   String comment, String reasonList) throws Throwable {
         if (assignTo.isEmpty()) {
             assignTo = utils.getVariable("LOGGED_USER_FULLNAME");
 
@@ -283,12 +276,12 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
 
                 if (driver.findElements(By.xpath(utils.getLocatorPropValue("XPATH_WORKFLOW_ACTION_SECTION_HORIZONTAL")))
                         .size() > 0) {
-                    genericStep.iSelectValueFromDropdownListWithName(actionName, "workflowActionId");
+                    genericStep.iSelectValueFromDropdownListWithName(actionName, "ACTION_CODE");
                     if (!reason.isEmpty()) {
-                        genericStep.iSelectValueFromDropdownListWithName(reason, "workflowReasonCode");
+                        genericStep.iSelectFirstValueFromDropdownListWithName("REASON_CODE");
                     }
-                    genericStep.iEnterValueToTextField(comment, "workflowAuditComment");
-                    genericStep.iClickButtonWithLabel("Perform");
+                    genericStep.iEnterValueToTextField(comment, "COMMENT");
+                    genericStep.iClickButtonWithLabel("Save");
                 }
             }
         } else {
@@ -296,16 +289,9 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
         }
     }
 
-    @And("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\" and comment: \"([^\"]*)\" and assign to: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
-                                                                   String comment) throws Throwable {
-        iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, assignTo, reason, comment, "");
-    }
-
     @And("^I run action: \"([^\"]*)\". I check list of reasons: \"([^\"]*)\"$")
-    public void iRunWorkflowActionWithReasonAndCommentAndAssigmentList(String actionName, String reasonListParam)
-            throws Throwable {
-        iRunWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", "", "", reasonListParam);
+    public void iRunWorkflowActionWithReasonAndCommentAndAssigmentList(String actionName) throws Throwable {
+        iRunActionWithReasonAndComment(actionName, "", "", "");
     }
 
     @And("^I see that active workflow item has following status: \"([^\"]*)\"$")

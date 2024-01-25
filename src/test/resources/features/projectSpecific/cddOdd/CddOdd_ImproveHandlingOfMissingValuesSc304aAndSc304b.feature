@@ -34,6 +34,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     Then I see value: "VZ" in field: "shared-list-data-display"
     And I logout from application
 
+  @DNBPLATMIG-5668_Prerequirements
+  Scenario: Refreshing list
+    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
+    And I click button with label: "List Refresh"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
+
   @DNBPLATMIG-5668_Prerequirements_msg
   Scenario: Sending message
     When I send "1" number of messages with name: "DNBPLATMIG-5668_customerWithConnParties.xml"

@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.project_specific.ProjectWorklowActions;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
@@ -84,9 +85,11 @@ import static com.google.common.truth.Truth.assertThat;
  * Request transaction information$}
  * <li>{@link #iRunActionRequestTransactionInformationAndBackToDetails()                                        I run
  * Request transaction information and back to alert details$}
- * <li>{@link #iRunActionUnlink()} ()                                                                           I run
+ * <li>{@link #iRunUnlinkActionAndBack()} ()
+ * I run
  * Unlink action$}
- * <li>{@link #iRunActionUnlinkAndBackToDetails()} ()                                                           I run
+ * <li>{@link #iRunActionUnlinkActionAndBackToAlertDetails()} ()
+ * I run
  * Unlink action and back to alert details$}
  * </ol>
  * </th>
@@ -176,7 +179,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      */
     @And("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\"$")
     public void iRunActionReassignForInvestigation(String assignTo, String comment) throws Throwable {
-        iRunGenericActionReassignForInvestigation(assignTo, comment, false);
+        iRunGenericActionReassignForInvestigation(assignTo, comment);
     }
 
     /**
@@ -189,7 +192,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     @And("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\" and "
             + "back to alert details$")
     public void iRunActionReassignForInvestigationAndBackToDetails(String assignTo, String comment) throws Throwable {
-        iRunGenericActionReassignForInvestigation(assignTo, comment, true);
+        iRunGenericActionReassignForInvestigation(assignTo, comment);
     }
 
     /**
@@ -240,13 +243,14 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * database column from the fieldName definition.
      *
      * @param statusName e.g. statusName="Pending Approval Altinn"
-     * @throws Throwable exception
      */
-    @And("^I see alert status: \"([^\"]*)\"$")
-    public void iSeeAlertStatus(String statusName) throws Throwable {
+    @Then("^I see alert status: \"([^\"]*)\"$")
+    public void iSeeAlertStatus(String statusName) {
         String currentStatus = "";
-        String xpath = ".//h3/a[@id='EIM_AlertKeyActiontab'] | .//h3/a[@id='WLM_BatchAlert_Actions_EimInt_v47tab'] |"
-                + " .//h3/a[@id='DNB_WLM_RTAlertDetails_DropDownActionstab']";
+        String xpath = ".//h3/a[contains(@id,'EIM_AlertKeyActiontab')] | "
+                + ".//h3/a[contains(@id,'WLM_BatchAlert_Actions_EimInt_v47tab')] |"
+                + " .//h3/a[contains(@id,'DNB_WLM_RTAlertDetails_DropDownActionstab')] | "
+                + "//h3/a[contains(@id,'DNB_WLM_SingleTFActionWorkflowRTtab')]";
         WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
         assertThat(currentStatus).matches(statusName);
@@ -407,8 +411,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             genericStep.iStoreValueInField("DATA_SOURCE_NAME");
             genericStep.iStoreValueInField("ALERT_IDENTIFIER");
         }
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionBlock, reason,
-                "AT comment text - Block action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionBlock, reason,
+                "AT comment text - Block action", "");
         if (genericStep.utils.getVariable("DATA_SOURCE_NAME").contains("DS_")) {
             genericStep.iClickButtonWithLabel("Save");
         }
@@ -439,11 +443,10 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         iRunGenericActionBlock(reason, true);
     }
 
-    private void iRunGenericActionReassignForInvestigation(String assignTo, String comment, boolean backToDetails)
-            throws Throwable {
+    private void iRunGenericActionReassignForInvestigation(String assignTo, String comment) throws Throwable {
         String commentToEnter = (comment.isEmpty()) ? "AT - Reassign for Investigation" : comment;
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionReassignForInvestigation, "",
-                commentToEnter);
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionReassignForInvestigation, "",
+                "Reassign for investigation", commentToEnter);
         genericStep.iEnterValueToTextField(assignTo, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_DNB_WLM_AlertUserNameResults",
@@ -454,8 +457,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iClickOnTabWithLabel("Message Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1", "Message Details");
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionReassignForDualControl, "",
-                "AT comment text - Reassign for Dual Control action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionReassignForDualControl, "",
+                "AT comment text - Reassign for Dual Control action", "");
         if (!genericStep.utils.getVariable("Currency").equals("USD")) {
             genericProjectWorkflowActions.iSeeWarningMessageWithText(
                     "Alerted transaction currency is not USD or Dual Control is not required for this Data Source");
@@ -500,8 +503,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iClickOnTabWithLabel("Alert Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("DATA_SOURCE_NAME");
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRelease, reason,
-                "AT comment text - Release action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionRelease, reason,
+                "AT comment text - Release action", "");
 
         if (genericStep.utils.getVariable("Currency").equals("USD") && genericStep.utils.getVariable("DATA_SOURCE_NAME")
                 .startsWith("DS_")) {
@@ -542,13 +545,13 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      */
     @And("^I run Request Block action$")
     public void iRunActionRequestBlock() throws Throwable {
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRequestBlock, "",
-                "AT comment text - Request Block action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionRequestBlock, "",
+                "AT comment text - Request Block action", "");
     }
 
     private void iRunGenericActionRequestTransactionInformation(boolean backToDetails) throws Throwable {
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRequestTransationInformation, "",
-                "AT comment text - Transaction Information action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionRequestTransationInformation, "",
+                "AT comment text - Transaction Information action", "");
         if (backToDetails) {
             genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
         }
@@ -652,7 +655,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
                 iRunActionLinkToNewCaseAndBackToDetails();
                 break;
             case actionUnlink:
-                iRunActionUnlinkAndBackToDetails();
+                iRunActionUnlinkActionAndBackToAlertDetails();
                 break;
             case actionReassignForDualControl:
                 if (assignTo.isEmpty()) {
@@ -670,11 +673,10 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      *
      * @throws Throwable exception
      */
-    @And("^I run Unlink action and back$")
-    public void iRunActionUnlink() throws Throwable {
-        //iRunGenericActionUnlink(false);
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionUnlink, "",
-                "AT comment text - Unlink action");
+    @When("^I run Unlink action and back$")
+    public void iRunUnlinkActionAndBack() throws Throwable {
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionUnlink, "",
+                "AT comment text - Unlink action", "");
     }
 
     /**
@@ -682,11 +684,10 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      *
      * @throws Throwable exception
      */
-    @And("^I run Unlink action and back to alert details$")
-    public void iRunActionUnlinkAndBackToDetails() throws Throwable {
-        //iRunGenericActionUnlink(true);
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionUnlink, "",
-                "AT comment text - Unlink action");
+    @When("^I run Unlink action and back to alert details$")
+    public void iRunActionUnlinkActionAndBackToAlertDetails() throws Throwable {
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionUnlink, "",
+                "AT comment text - Unlink action", "");
     }
 
     /**
@@ -794,8 +795,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
 
     // ------------------- CASES METHODS -----------------------------
     private void iRunGenericActionLinkToNewCase(boolean backToDetails) throws Throwable {
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionLinkToNewCase, "",
-                "AT comment text - Link to New Case action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionLinkToNewCase, "",
+                "AT comment text - Link to New Case action", "");
         int random = (int) (Math.random() * 100000 + 1);
         genericStep.iEnterValueToTextField("AT - Link to New Case" + random, "CASE_NAME");
         genericStep.iEnterValueToTextField("AT - Link to New Case", "CASE_DESCRIPTION");
@@ -830,8 +831,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     }
 
     private void iRunGenericActionLinkToExistingCase(boolean backToDetails) throws Throwable {
-        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionLinkToExistingCase, "",
-                "AT comment text - Link to Existing Case action");
+        genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionLinkToExistingCase, "",
+                "AT comment text - Link to Existing Case action", "");
         genericStep.iSelectValueFromDropdownListWithName("Under Investigation", "STATUS_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CASE", "EIM__SearchCase_SearchResult");

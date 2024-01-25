@@ -2,6 +2,7 @@
 @wlm
 @P1
 @WLM_AlertWorkflow123
+  @alamakota1
 Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] WLM - Final workflow verification
 
   Background:
