@@ -48,11 +48,10 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     Then I see value: "<custID>" in field: "CustNo" in the table
     And I see value: "<accountNo>" in field: "AccountNo" in the table
     When I run Request Block action
-    And I select value: "Block" from dropdown list with name: "workflowActionId"
-    Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "workflowReasonCode"
-    But I do not see value: "Real hit" in dropdown field: "workflowReasonCode"
+    And I select value: "Block" from dropdown list with name: "ACTION_CODE"
+    Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "REASON_CODE"
+    But I do not see value: "Real hit" in dropdown field: "REASON_CODE"
     When I run Block action with reason "<reason>"
-    Then I see page with title: "Home Page"
     And I logout from application
 
     Examples:

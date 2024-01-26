@@ -3194,7 +3194,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    @And("^I check if field is editable$")
+    @Then("^I check if field is editable$")
     public void iCheckIfFieldIsEditable(String fieldName, String rowNumber, String isEditable, String sectionName)
             throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
@@ -3205,8 +3205,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String expectedEditable;
-        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled] | "
-                + "//a[contains(@class, 'disabledButton')]";
+        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled]";
 
         try {
             row.findElement(By.xpath(baseXpath));

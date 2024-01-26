@@ -27,9 +27,9 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
     And I open section with text: "Linked To" if it is not opened
     And I enter value: "<custID>" to text field: "SUBJECT_SOURCE_REF_ID"
     And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I assign to me the current Alert if it is not already assigned to me
     And I select first checkbox on Alert Details Page
-    And I click icon button with hint: "Assign To Me"
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
     And I logout from application
 
     Examples:

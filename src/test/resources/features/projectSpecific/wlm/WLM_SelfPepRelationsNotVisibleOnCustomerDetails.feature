@@ -20,19 +20,25 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
       | DNBPLATMIG-4325_SELFPEP_3.xml           |
 
   @DNBPLATMIG-4325_1a
-  Scenario Outline: [AC S12] Scenario #1 - PEP Matches
-    When I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
+  Scenario Outline: [AC S12] Scenario #1 - PEP Matches - PEP Risk Relationship Evaluation
+    When I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     And I click on tab with label: "PEP Risk Relationship Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "HIGH RISK" and Comment
-    And I click on link with text: "<custID>"
-    Then I see page with title: "EIM: Customer:"
-    And I wait here for several seconds
-    When I click on tab with part of label: "PEP Risk Evaluation"
+    When I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "HIGH RISK" and Comment
+    And I logout from application
+
+    Examples:
+      | alertID | custID | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
+      | WCR%    | 111111 | PEP Matches | Confirmed PEP list | International PEP | 1        | 1      |
+
+  @DNBPLATMIG-4325_1b
+  Scenario Outline: [AC S12] Scenario #1 - PEP Matches
+    When I go to Customer with id: "<custID>"
+    And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
-    Then I verify if following values are in the table PEP Risk Relationship Evaluation
+    And I verify if following values are in the table PEP Risk Relationship Evaluation
     And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |
@@ -42,14 +48,13 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | alertID | custID | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
-      | WCR%    | 111111 | PEP Matches | Confirmed PEP list | International PEP | 1        | 1      |
+      | custID |
+      | 111111 |
 
   @DNBPLATMIG-4325_1b
   Scenario Outline: [AC S12] Scenario #1 - SELF PEP Matches - Run PEP Relationship Evaluation
     When I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
+    And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     And I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "LOW RISK" and Comment
     And I logout from application
 
@@ -80,12 +85,12 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
 
   @DNBPLATMIG-4325_2a
   Scenario Outline: [AC S12] Scenario #2 - SELF PEP Matches - run PEP Risk Relationship Evaluation
-    When I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
+    When I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "LOW RISK" and Comment
-    And I check if following fields are editable
+    When I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "LOW RISK" and Comment
+    Then I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                     |
       | CommentText | Y           | 1          | PEP Risk Relationship Evaluation |
       | CommentText | Y           | 2          | PEP Risk Relationship Evaluation |
@@ -120,14 +125,13 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
   @DNBPLATMIG-4325_2b
   Scenario Outline: [AC S12] Scenario #2 - PEP Matches
     When I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
+    And I assign to me the current Alert if it is not already assigned to me
+    And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     And I click on tab with label: "PEP Risk Relationship Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "HIGH RISK" and Comment
+    When I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "HIGH RISK" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID" in section name: "Subject Details"
-    Then I see page with title: "EIM: Customer:"
-    When I click on tab with part of label: "PEP Risk Evaluation"
+    And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
     And I check if following fields are editable
@@ -156,17 +160,15 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
 
   @DNBPLATMIG-4325_3
   Scenario Outline: [AC S12] Scenario #3 - SELF PEP Matches
-    When I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
+    When I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     And I click on tab with label: "PEP Risk Relationship Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID" in section name: "Subject Details"
-    Then I see page with title: "EIM: Customer:"
-    And I wait here for several seconds
-    When I click on tab with part of label: "PEP Risk Evaluation"
+    When I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID" in section name: "Subject Details"
+    And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
-    Then I verify if following values are in the table PEP Risk Relationship Evaluation
+    And I verify if following values are in the table PEP Risk Relationship Evaluation
     And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |

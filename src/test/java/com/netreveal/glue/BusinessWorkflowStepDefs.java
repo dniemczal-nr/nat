@@ -79,7 +79,7 @@ import static com.google.common.truth.Truth.assertThat;
  * Release action with reason "([^\"]*)"$}
  * <li>{@link #iRunActionReleaseAndBackToDetails(String reason)                                                 I run
  * Release action with reason "([^\"]*)" and back to alert details$}
- * <li>{@link #iRunActionRequestBlock()                                                                         I run
+ * <li>{@link #iRunRequestBlockAction()                                                                         I run
  * Request Block action$}
  * <li>{@link #iRunActionRequestTransactionInformation()                                                        I run
  * Request transaction information$}
@@ -543,10 +543,10 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      *
      * @throws Throwable exception
      */
-    @And("^I run Request Block action$")
-    public void iRunActionRequestBlock() throws Throwable {
+    @When("^I run Request Block action$")
+    public void iRunRequestBlockAction() throws Throwable {
         genericProjectWorkflowActions.iRunActionWithReasonAndComment(actionRequestBlock, "",
-                "AT comment text - Request Block action", "");
+                "Not mentioned", "AT comment text - Request Block action");
     }
 
     private void iRunGenericActionRequestTransactionInformation(boolean backToDetails) throws Throwable {
@@ -637,7 +637,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
                 iRunActionReassignForInvestigationAndBackToDetails(assignTo, "");
                 break;
             case actionRequestBlock:
-                iRunActionRequestBlock();
+                iRunRequestBlockAction();
                 break;
             case actionRelease:
                 iRunActionReleaseAndBackToDetails(reason);

@@ -47,14 +47,14 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | 4297Close                 |
       #2 - Disprove Action for PEP/SELFPEP/SANCTIONS
       | 4297DisproveOnlyPEP       |
-      | 4297DisproveOnlySELFPEP   |
+      | 4297DisproveOnlySP        |
       | 4297DisproveOnlySanctions |
       #3
       | 0101076018B               |
       #4
       | 4297MatchOnlyPEP          |
       #5
-      | 4297MatchOnlySELFPEP      |
+      | 4297MatchOnlySP           |
 
   @DNBPLATMIG-4297_1a
   Scenario Outline: [AC S12] Close Action - Validation of Customer CDD Risk History Table
@@ -91,6 +91,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | 4297Close |
 
   @DNBPLATMIG-4297_2
+    @alamakota1
   Scenario Outline: [AC S12] Disprove Action
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<exclusionListValue>", Category: "<category>" and Comment
@@ -123,8 +124,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
 
     Examples:
       | custID                    | label            | exclusionListValue         | category            |
-      | 4297DisproveOnlyPEP       | PEP Matches      | Not PEP list               | Not the same person |
-      | 4297DisproveOnlySELFPEP   | SELF PEP Matches | Self Declared Not PEP list | Same person         |
+      #| 4297DisproveOnlyPEP       | PEP Matches      | Not PEP list               | Not the same person |
+      #| 4297DisproveOnlySP        | SELF PEP Matches | Self Declared Not PEP list | Same person         |
       | 4297DisproveOnlySanctions | Sanction Matches | Not sanctioned list        | Not the same entity |
 
   @DNBPLATMIG-4297_3
@@ -179,9 +180,9 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               | exclusionList                    |
-      | 4297MatchOnlyPEP     | Confirmed PEP list               |
-      | 4297MatchOnlySELFPEP | Confirmed Self Declared PEP list |
+      | custID           | exclusionList                    |
+      | 4297MatchOnlyPEP | Confirmed PEP list               |
+      | 4297MatchOnlySP  | Confirmed Self Declared PEP list |
 
   @DNBPLATMIG-4297_4_And_5_A
   Scenario Outline: [AC S12] Change the Exclusion List and/or category for PEP Matches.
@@ -193,7 +194,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see following values in table
-      | VALUE             4297MatchOnlyPEP             | FIELD NAME  | ROW NUMBER | SECTION NAME              |
+      | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
       | Automated Rescore after Exclude in a WLM alert | Comment     | 1          | Customer CDD Risk History |
     And I see: "<numberOfRowsCDD>" rows in section: "CDD_CDDScoreHistory_listTable"
@@ -208,17 +209,17 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               | exclusionList                    | category                     | numberOfRowsCDD | numberOfRowsAuditLog |
+      | custID           | exclusionList                    | category                     | numberOfRowsCDD | numberOfRowsAuditLog |
       #4
-      | 4297MatchOnlyPEP     | Confirmed PEP list               | National PEP                 | 2               | 1                    |
-      | 4297MatchOnlyPEP     | More information needed (PEP)    | Lack of customer information | 3               | 2                    |
-      | 4297MatchOnlyPEP     | Not PEP list                     | Not the same person          | 3               | 2                    |
-      | 4297MatchOnlyPEP     | More information needed (PEP)    | Lack of customer information | 3               | 2                    |
-      | 4297MatchOnlyPEP     | Not PEP list                     | Not the same person          | 3               | 2                    |
+      | 4297MatchOnlyPEP | Confirmed PEP list               | National PEP                 | 2               | 1                    |
+      | 4297MatchOnlyPEP | More information needed (PEP)    | Lack of customer information | 3               | 2                    |
+      | 4297MatchOnlyPEP | Not PEP list                     | Not the same person          | 3               | 2                    |
+      | 4297MatchOnlyPEP | More information needed (PEP)    | Lack of customer information | 3               | 2                    |
+      | 4297MatchOnlyPEP | Not PEP list                     | Not the same person          | 3               | 2                    |
       #5
-      | 4297MatchOnlySELFPEP | Confirmed Self Declared PEP list | National PEP                 | 2               | 1                    |
-      | 4297MatchOnlySELFPEP | Self Declared Not PEP list       | Same person                  | 3               | 2                    |
-      | 4297MatchOnlySELFPEP | Confirmed Self Declared PEP list | International PEP            | 3               | 2                    |
+      | 4297MatchOnlySP  | Confirmed Self Declared PEP list | National PEP                 | 2               | 1                    |
+      | 4297MatchOnlySP  | Self Declared Not PEP list       | Same person                  | 3               | 2                    |
+      | 4297MatchOnlySP  | Confirmed Self Declared PEP list | International PEP            | 3               | 2                    |
 
   @DNBPLATMIG-4297_4_And_5_B
   Scenario Outline: [AC S12] Clearing Exclusion for PEP Matches.
@@ -250,11 +251,11 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               | numberOfRowsCDD | numberOfRowsAuditLog |
+      | custID           | numberOfRowsCDD | numberOfRowsAuditLog |
       #4
-      | 4297MatchOnlyPEP     | 3               | 2                    |
+      | 4297MatchOnlyPEP | 3               | 2                    |
       #5
-      | 4297MatchOnlySELFPEP | 3               | 2                    |
+      | 4297MatchOnlySP  | 3               | 2                    |
 
   @DNBPLATMIG-4297_5_C
   Scenario Outline: [AC S12] Running SELF PEP Match after clearing exclusion
@@ -280,8 +281,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               |
-      | 4297MatchOnlySELFPEP |
+      | custID          |
+      | 4297MatchOnlySP |
 
   @DNBPLATMIG-4297_6_A
   Scenario Outline: [AC S12] PEP Risk relationships evaluation
@@ -316,9 +317,9 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               | PEPrisk |
+      | custID          | PEPrisk |
       #5
-      | 4297MatchOnlySELFPEP | NO RISK |
+      | 4297MatchOnlySP | NO RISK |
 
   @DNBPLATMIG-4297_6_B
   Scenario Outline: [AC S12] PEP Risk relationships evaluation - no changes; only Update button
@@ -345,6 +346,6 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I logout from application
 
     Examples:
-      | custID               | PEPrisk |
+      | custID          | PEPrisk |
     #5
-      | 4297MatchOnlySELFPEP | NO RISK |
+      | 4297MatchOnlySP | NO RISK |

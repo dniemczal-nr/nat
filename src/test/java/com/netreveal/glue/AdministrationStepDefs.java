@@ -34,8 +34,7 @@ public class AdministrationStepDefs extends BasePage<AdministrationStepDefs> {
             //unlocking entities when build is successful
             try {
                 genericStepDefs.iClickOnCheckBoxWithName("allbox");
-                genericStepDefs.iSelectValueFromDropdownListWithName("Unlock Entities", "workflowActionId");
-                genericStepDefs.iClickButtonWithLabel("Perform");
+                genericStepDefs.iClickButtonWithLabel("Save");
                 //when something goes wrong with the build, structure of unlocking entities looks different
             } catch (org.openqa.selenium.TimeoutException e) {
                 genericStepDefs.iClickOnCheckBoxWithName("allbox_lock_manager_section_interactiveListTable");

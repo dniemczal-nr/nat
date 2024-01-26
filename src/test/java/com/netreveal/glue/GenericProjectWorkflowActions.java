@@ -278,7 +278,7 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
                         .size() > 0) {
                     genericStep.iSelectValueFromDropdownListWithName(actionName, "ACTION_CODE");
                     if (!reason.isEmpty()) {
-                        genericStep.iSelectFirstValueFromDropdownListWithName("REASON_CODE");
+                        genericStep.iSelectValueFromDropdownListWithName(reason, "REASON_CODE");
                     }
                     genericStep.iEnterValueToTextField(comment, "COMMENT");
                     genericStep.iClickButtonWithLabel("Save");
