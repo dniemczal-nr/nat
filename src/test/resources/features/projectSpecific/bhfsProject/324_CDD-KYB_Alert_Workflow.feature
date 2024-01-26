@@ -15,6 +15,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
   @BHFS-4111
   Scenario Outline: Check CDD-KYB Alert "New" Workflow with details
     When I log into NetReveal as "<user>"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     When I make sure that select view is set to "Generic" on All Alerts Page
@@ -37,6 +39,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
   @BHFS-4256
   Scenario Outline: Check CDD-KYB Alert Workflow with details
     When I log into NetReveal as "<user>"
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
@@ -67,6 +71,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
   Scenario Outline: Check CDD-KYB Alert Workflow with details
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
     And I open menu item: "Group Work->All Alerts"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
@@ -101,6 +107,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
   Scenario Outline: Check CDD-KYB Alert Workflow with details
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_KYB.xml" and store Response Info
     And I open menu item: "Group Work->All Alerts"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
