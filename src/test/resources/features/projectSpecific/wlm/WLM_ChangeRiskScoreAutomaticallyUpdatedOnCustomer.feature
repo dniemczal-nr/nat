@@ -91,7 +91,6 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | 4297Close |
 
   @DNBPLATMIG-4297_2
-    @alamakota1
   Scenario Outline: [AC S12] Disprove Action
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<exclusionListValue>", Category: "<category>" and Comment

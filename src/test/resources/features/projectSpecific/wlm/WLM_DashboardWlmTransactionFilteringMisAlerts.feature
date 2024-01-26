@@ -36,8 +36,8 @@ Feature: [WLM][P2][DNBPLATMIG-5586] Change DASHBOARD - WLM Transaction Filtering
     And I select value: "<initialStatus>" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I select value: "<dropdownValue>" from dropdown list with name: "workflowActionId"
-    And I click button with label: "Perform"
+    And I select value: "<dropdownValue>" from dropdown list with name: "ACTION_CODE"
+    And I click button with label: "Save"
     And I logout from application
 
     Examples:
@@ -60,8 +60,8 @@ Feature: [WLM][P2][DNBPLATMIG-5586] Change DASHBOARD - WLM Transaction Filtering
     And I select value: "Block Requested" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I select value: "Block" from dropdown list with name: "workflowActionId"
-    And I click button with label: "Perform"
+    And I select value: "Block" from dropdown list with name: "ACTION_CODE"
+    And I enter random value to text field: "COMMENT"
     And I click button with label: "Save"
     And I logout from application
 
@@ -82,8 +82,8 @@ Feature: [WLM][P2][DNBPLATMIG-5586] Change DASHBOARD - WLM Transaction Filtering
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I select value: "Assign" from dropdown list with name: "workflowActionId"
-    And I click button with label: "Perform"
+    And I select value: "Assign" from dropdown list with name: "ACTION_CODE"
+    And I click button with label: "Save"
     And I enter value: "<assignedToUser>" to text field: "USER_NAME"
     # Btn Search
     And I click element by id: "Search_spanicon"

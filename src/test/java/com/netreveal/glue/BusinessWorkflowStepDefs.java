@@ -66,9 +66,9 @@ import static com.google.common.truth.Truth.assertThat;
  * Link to Existing Case action$}
  * <li>{@link #iRunActionLinkToExistingCaseAndBackToDetails()                                                   I run
  * Link to Existing Case action and back to alert details$}
- * <li>{@link #iRunActionReassignForInvestigation(String assignTo, String comment)                               I
+ * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithComment(String assignTo, String comment)                               I
  * run Reassign for Investigation action and assign alert to: "([^\"]*)" with comment: "([^"]*)"$}
- * <li>{@link #iRunActionReassignForInvestigationAndBackToDetails(String assignTo, String comment)               I
+ * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithCommentAndBackToAlertDetails(String assignTo, String comment)               I
  * run Reassign for Investigation action and assign alert to: "([^\"]*)" with comment: "([^"]*)" and back to alert
  * details$}
  * <li>{@link #iRunActionReassignForDualControl(String assignTo)                                                I run
@@ -177,8 +177,9 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * @param comment e.g. comment="AT sample comment"
      * @throws Throwable exception
      */
-    @And("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\"$")
-    public void iRunActionReassignForInvestigation(String assignTo, String comment) throws Throwable {
+    @When("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\"$")
+    public void iRunReassignForInvestigationActionAndAssignAlertToWithComment(String assignTo, String comment)
+            throws Throwable {
         iRunGenericActionReassignForInvestigation(assignTo, comment);
     }
 
@@ -189,9 +190,10 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * @param comment e.g. comment="AT sample comment"
      * @throws Throwable exception
      */
-    @And("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\" and "
+    @When("^I run Reassign for Investigation action and assign alert to: \"([^\"]*)\" with comment: \"([^\"]*)\" and "
             + "back to alert details$")
-    public void iRunActionReassignForInvestigationAndBackToDetails(String assignTo, String comment) throws Throwable {
+    public void iRunReassignForInvestigationActionAndAssignAlertToWithCommentAndBackToAlertDetails(
+            String assignTo, String comment) throws Throwable {
         iRunGenericActionReassignForInvestigation(assignTo, comment);
     }
 
@@ -634,7 +636,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
                 if (assignTo.isEmpty()) {
                     throw new MissingFormatArgumentException("AssignTo cannot be empty");
                 }
-                iRunActionReassignForInvestigationAndBackToDetails(assignTo, "");
+                iRunReassignForInvestigationActionAndAssignAlertToWithCommentAndBackToAlertDetails(assignTo, "");
                 break;
             case actionRequestBlock:
                 iRunRequestBlockAction();

@@ -149,10 +149,10 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I click button with label: "Search"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching WLM Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I select value: "Request Transaction Information" from dropdown list with name: "workflowActionId"
-    And I click button with label: "Perform"
+    And I select value: "Request Transaction Information" from dropdown list with name: "ACTION_CODE"
+    And I enter random value to text field: "COMMENT"
+    And I click button with label: "Save"
     And I see success containing message: "Workflow action completed."
-    And I see page with title: "Home Page"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
