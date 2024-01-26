@@ -95,4 +95,11 @@ public class RealtimeStepDefs {
     public void iAssertThatTheResponseContains(String contains) {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
     }
+
+    @Then("^I assert that the Realtime response does not contain \"(.*)\"$")
+    public void iAssertThatTheResponseDoesNotContain(String notContain) {
+        assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>")
+                .doesNotContainIgnoringCase(notContain)
+                .doesNotContainIgnoringCase("response timeout");
+    }
 }
