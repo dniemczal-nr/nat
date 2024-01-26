@@ -22,8 +22,6 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-
-
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginFormTitle())

@@ -172,7 +172,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void idIsDescending() {
-        String path = "//span[contains(@class,'DataTables_sort_icon css_right ui-icon ui-icon-triangle-1-n')]";
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
         if (utils.isElementPresent(By.xpath(path))) {
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
         }
