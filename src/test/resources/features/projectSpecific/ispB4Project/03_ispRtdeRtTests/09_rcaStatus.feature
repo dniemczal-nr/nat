@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@09RCAStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @09RCAStatus
 
 Feature: Testing RCA status risk scenario

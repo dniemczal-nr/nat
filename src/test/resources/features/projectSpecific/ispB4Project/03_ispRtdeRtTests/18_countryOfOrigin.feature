@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@18CountryOfOrigin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @18CountryOfOrigin
 
 Feature: Testing Country of origin risk scenario

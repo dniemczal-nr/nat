@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@17CountryOfLegalAddress" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @17CountryOfLegalAddress
 
 Feature: Testing Country of legal address risk scenario

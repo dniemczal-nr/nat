@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@22sectorRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @22sectorRisk
 
 Feature: Testing Links to high risk sectors risk scenario

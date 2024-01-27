@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@19criminalTerrorismAllegation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @19criminalTerrorismAllegation
 
 Feature: Testing Criminal terrorism allegation risk scenario

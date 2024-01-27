@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@26srcOfWealth" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @26srcOfWealth
 
 Feature: Testing Source of wealth risk scenario

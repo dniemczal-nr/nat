@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@39residencyRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @39residencyRisk
 
 Feature: Testing Residency risk scenario

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@25afcAnalysis" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @25afcAnalysis
 
 Feature: Testing AFC analysis risk scenario

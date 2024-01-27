@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@20employmentStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @20employmentStatus
 
 Feature: Testing Employment status risk scenario

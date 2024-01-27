@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@31companyForm" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @31companyForm
 
 Feature: Testing Company form risk scenario

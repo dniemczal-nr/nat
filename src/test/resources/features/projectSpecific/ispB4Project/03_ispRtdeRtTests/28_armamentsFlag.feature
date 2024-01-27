@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@28armamentsFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @28armamentsFlag
 
 Feature: Testing Armaments flag risk scenario

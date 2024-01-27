@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@11sourceOfFunds" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @11sourceOfFunds
 
 Feature: Testing Source of funds risk scenario

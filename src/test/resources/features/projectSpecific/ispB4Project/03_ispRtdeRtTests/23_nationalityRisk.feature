@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@23natonalityRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @23natonalityRisk
 
 Feature: Testing Nationality risk scenario

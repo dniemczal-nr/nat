@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@08PEPIngested" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @08PEPIngested
 
 Feature: Testing PEP ingested status risk scenario

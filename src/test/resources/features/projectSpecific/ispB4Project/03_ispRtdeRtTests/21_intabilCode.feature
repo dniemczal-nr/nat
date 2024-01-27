@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@21intabilCode" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @21intabilCode
 
 Feature: Testing Intabil code risk scenario

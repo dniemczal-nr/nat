@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@38customerSegment" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @38customerSegment
 
 Feature: Testing Customer segment risk scenario

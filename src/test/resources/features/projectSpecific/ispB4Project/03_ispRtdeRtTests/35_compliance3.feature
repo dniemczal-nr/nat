@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@35compliance3" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @35compliance3
 
 Feature: Testing Compliance risk 2 scenario

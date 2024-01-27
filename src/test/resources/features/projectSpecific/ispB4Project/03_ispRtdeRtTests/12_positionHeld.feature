@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@12positionHeld" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @12positionHeld
 
 Feature: Testing Position held risk scenario

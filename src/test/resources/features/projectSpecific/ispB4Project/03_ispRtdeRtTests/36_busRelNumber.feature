@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@36busRelNumber" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @36busRelNumber
 
 Feature: Testing Business relationship number risk scenario

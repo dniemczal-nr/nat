@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@29trusteeFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @29trusteeFlag
 
 Feature: Testing Trustee flag risk scenario

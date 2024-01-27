@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03ClassOfBeneficiaries" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @03ClassOfBeneficiaries
 
 Feature: Testing Class of beneficiaries scenario

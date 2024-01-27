@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@41economicGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @41economicGroup
 
 Feature: Testing Economic group risk scenario

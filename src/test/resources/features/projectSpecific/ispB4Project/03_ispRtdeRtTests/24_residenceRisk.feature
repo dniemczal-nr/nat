@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@24residenceRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @24residenceRisk
 
 Feature: Testing Residence risk scenario

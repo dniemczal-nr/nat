@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@16countryOfIncorporation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @16countryOfIncorporation
 
 Feature: Testing Country of incorporation risk scenario
