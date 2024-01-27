@@ -1609,4 +1609,22 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.setOowFlag(oowFlag);
     }
+
+    @When("^I adjust PEP flag with \"(.*)\"$")
+    public void iAdjustPepFlagWith(String pepStatus) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setPepStatus(pepStatus);
+    }
+
+    @When("^I adjust PEP type flag with \"(.*)\"$")
+    public void iAdjustPepTypeWith(String pepType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setPepType(pepType);
+    }
+
+    @When("^I adjust sanctioned flag with \"(.*)\"$")
+    public void iAdjustSanctionedFlagWith(String sanctioned) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setSanctionedFlag(sanctioned);
+    }
 }

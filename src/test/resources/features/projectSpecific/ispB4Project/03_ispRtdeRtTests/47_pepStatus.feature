@@ -1,0 +1,53 @@
+#mvn clean verify -Dcucumber.filter.tags="@47pepStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@IspCdd
+@IspRtdeRt
+@47pepStatus
+
+Feature: Testing WLM PEP Status risk scenario
+
+  Scenario Outline: I onboard customer, then verify WLM PEP Status risk scenario through ODD RT request
+    When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
+    And I adjust "CustomerTypeCode" factor with "<Type>"
+    And I send the prepared onboarding message
+    And I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for the customer with saved ID
+    And I select the first available Customer on Customers Page
+    And I adjust PEP flag with "<pepFlag>"
+    And I adjust "RequestType" factor with "ODD"
+    And I send the prepared onboarding message
+    Then I save the response for saved customer
+    And I assert that the Realtime response contains "<expected>"
+    And I assert that "WLM PEP Status Risk" is contributing for saved customer with "<value>"
+
+    Examples:
+      | orgUnit | expected      | value | Type | pepFlag |
+      | 80026   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80026   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 80026   | KAFKA-REQUEST | 0     | P    | No      |
+
+  Scenario Outline: I send an OB message and verify On other watchlist scenario
+    When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
+    And I adjust "CustomerTypeCode" factor with "<Type>"
+    And I send the prepared onboarding message
+    And I open NetReveal Environment
+    And I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for the customer with saved ID
+    And I select the first available Customer on Customers Page
+    And I adjust PEP flag with "<pepFlag>"
+    And I adjust "RequestType" factor with "ODD"
+    And I send the prepared onboarding message
+    Then I save the response for saved customer
+    And I assert that the Realtime response contains "<expected>"
+    And I assert that "WLM PEP Status Risk" is contributing for saved customer with "<value>"
+
+    Examples:
+      | orgUnit | expected      | value | Type | pepFlag |
+      | 80026   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80026   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 80026   | KAFKA-REQUEST | 0     | P    | No      |
