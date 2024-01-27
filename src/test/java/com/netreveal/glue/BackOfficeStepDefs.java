@@ -1603,4 +1603,10 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.setCrimeTerrorFlag(ctFlag);
     }
+
+    @When("^I adjust On Other Watchlist flag with \"(.*)\"$")
+    public void iAdjustOnOtherWatchlistFlagWith(String oowFlag) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setOowFlag(oowFlag);
+    }
 }

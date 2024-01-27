@@ -237,6 +237,15 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id, 'CustomerCrimeTerror')]")
     private WebElement crimeTerrorFlagLabel;
 
+    @FindBy(xpath = "//a[contains(@id, 'CustomerOnOtherWatchList')]")
+    private WebElement oowFlagLabel;
+
+    @FindBy(xpath = "//select[contains(@id, 'CustomerOnWatchListUpdate')]")
+    private WebElement oowFlagDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, 'CustomerOnWatchListSave')]")
+    private WebElement oowFlagSaveButton;
+
     @FindBy(xpath = "//select[contains(@id, 'CustomerCrimeTerror')]")
     private WebElement crimeTerrorDropdown;
 
@@ -270,6 +279,16 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             crimeTerrorSaveButton.click();
         } else {
             System.out.println("Incorrect flag value, only accepted are Yes/No, but provided is: " + yesOrNo);
+        }
+    }
+
+    public void setOowFlag(String oowFlag) {
+        if (oowFlag.equals("Yes") || oowFlag.equals("No")) {
+            oowFlagLabel.click();
+            utils.chooseValueFromSelectDropdown(oowFlagDropdown, oowFlag);
+            oowFlagSaveButton.click();
+        } else {
+            System.out.println("Incorrect flag value, only accepted are Yes/No, but provided is: " + oowFlag);
         }
     }
 
@@ -839,8 +858,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(adjustRiskButton);
         externalInfoScoreContributionField.clear();
         externalInfoScoreContributionField.sendKeys("150");
-        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton, initCommonNetRevealPage()
-                .getErrorOrWarningMessageWebElement());
+        // utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton, initCommonNetRevealPage()
+        //         .getErrorOrWarningMessageWebElement());
         utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
         String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
         scenarioDataContainer.putValue("testComment", commentValue);

@@ -26,10 +26,10 @@ Feature: Testing WLM Crime risk scenario
 
     Examples:
       | orgUnit | expected      | value | Type | ctFlag |
-      | 80026   | KAFKA-REQUEST | 55000 | C    | Yes    |
+      | 80026   | KAFKA-REQUEST | 55000 | P    | Yes    |
       | 80026   | KAFKA-REQUEST | 55000 | C    | Yes    |
       | 80026   | KAFKA-REQUEST | 0     | P    | No     |
-      | 80026   | KAFKA-REQUEST | 0     | P    | No     |
+      | 80026   | KAFKA-REQUEST | 0     | C    | No     |
 
   Scenario Outline: I send an OB message and verify WLM Crime risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -50,7 +50,7 @@ Feature: Testing WLM Crime risk scenario
 
     Examples:
       | orgUnit | expected      | value | Type | ctFlag |
-      | 80026   | KAFKA-REQUEST | 55000 | C    | Yes    |
+      | 80026   | KAFKA-REQUEST | 55000 | P    | Yes    |
       | 80026   | KAFKA-REQUEST | 55000 | C    | Yes    |
       | 80026   | KAFKA-REQUEST | 0     | P    | No     |
-      | 80026   | KAFKA-REQUEST | 0     | P    | No     |
+      | 80026   | KAFKA-REQUEST | 0     | C    | No     |
