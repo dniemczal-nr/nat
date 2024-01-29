@@ -146,9 +146,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     private void updateFile(String filePath, String updatedString) {
         try (FileWriter fileWriter = new FileWriter(filePath);
-
                  BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
-
             bufferedWriter.write(updatedString);
 
         } catch (IOException e) {
