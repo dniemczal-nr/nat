@@ -3205,7 +3205,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String expectedEditable;
-        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled]";
+        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled] "
+                + "| //textarea[contains(@name, '" + fieldName + "') and @disabled]";
 
         try {
             row.findElement(By.xpath(baseXpath));

@@ -11,7 +11,7 @@ Feature: [AML][P3][DNBPLATMIG-5603] AML - AML alert SLA Dashboard : On 'SLA Main
   @DNBPLATMIG-5603
   Scenario Outline: Validation if there is no error on SLA Maintenance Page
     When I log into application by login: "<user>" and password: "Password1"
-    And I select menu option: "Dashboards->Alerts dashboards->menu-item.DNB_Alerts_SLA_Dashboard.path" to call screen
+    And I select menu option: "Dashboards->Alerts dashboards->SLA Dashboard" to call screen
     # SLA Maintenance hyperlink
     And I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_SLA_Maintenance10_spanicon"
     And I click icon button with hint: "Edit"

@@ -123,8 +123,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
 
     Examples:
       | custID                    | label            | exclusionListValue         | category            |
-      #| 4297DisproveOnlyPEP       | PEP Matches      | Not PEP list               | Not the same person |
-      #| 4297DisproveOnlySP        | SELF PEP Matches | Self Declared Not PEP list | Same person         |
+      | 4297DisproveOnlyPEP       | PEP Matches      | Not PEP list               | Not the same person |
+      | 4297DisproveOnlySP        | SELF PEP Matches | Self Declared Not PEP list | Same person         |
       | 4297DisproveOnlySanctions | Sanction Matches | Not sanctioned list        | Not the same entity |
 
   @DNBPLATMIG-4297_3
