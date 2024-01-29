@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddPepAlertsSlaDashboardPage> {
+public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
 
     @FindBy(xpath = "//td[@class='dc-table-column _6']")
     List<WebElement> statuses;
@@ -28,8 +28,8 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
             + "//*[local-name()='g' and contains(@class, 'pie-label-group')]//*[local-name()='text' "
             + "and contains(text(), '%s')]";
 
-    public static WlmCddPepAlertsSlaDashboardPage initWlmCddPepAlertsSlaDashboardPage() {
-        return new WlmCddPepAlertsSlaDashboardPage().get();
+    public static SlaDashboardPage initSlaDashboardPage() {
+        return new SlaDashboardPage().get();
     }
 
     public List<WebElement> getStatuses() {
