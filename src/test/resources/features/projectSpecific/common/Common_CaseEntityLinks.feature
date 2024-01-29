@@ -29,10 +29,10 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | type                      | customer         |
-      | CDD - Employee            | Jens Stoltenberg |
-      | WLM - Employee            | Jens Stoltenberg |
-      | CDD - Employee            | TOM HOLLAND      |
+      | type           | customer         |
+      | CDD - Employee | Jens Stoltenberg |
+      | WLM - Employee | Jens Stoltenberg |
+      | CDD - Employee | TOM HOLLAND      |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
@@ -46,8 +46,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | type                      | customer         |
-      | CDD - Customer Acceptance | CHARLES TAYLOR   |
+      | type                      | customer       |
+      | CDD - Customer Acceptance | CHARLES TAYLOR |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking AML - External Alert to <customer>
@@ -147,7 +147,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
     Examples:
       | domain                    | status | customer         | customer2          | poSelectedNumberA_B               |
-      | CDD - Customer Acceptance | New    | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
+      | CDD - Customer Acceptance | Triage | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
       | CDD - Employee            | New    | Jens Stoltenberg | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
 
   @DNBPLATMIG-3174
@@ -250,7 +250,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
       | domain                    | status | customer     | action   |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | Reassign |
       | AML - Manual              | Triage | SAMI ELSSEID | Reassign |
-      | AML - External            | New    | SAMI ELSSEID | Assign   |
+      | AML - External            | Triage | SAMI ELSSEID | Assign   |
       | AML - Employee            | Triage | SAMI ELSSEID | Reassign |
 
   @DNBPLATMIG-3174
@@ -293,7 +293,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
     Examples:
       | domain                    | status | customer         |
-      | CDD - Customer Acceptance | New    | CHARLES TAYLOR   |
+      | CDD - Customer Acceptance | Triage | CHARLES TAYLOR   |
       | CDD - Employee            | New    | Jens Stoltenberg |
 
   @DNBPLATMIG-3174
