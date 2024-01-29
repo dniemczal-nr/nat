@@ -13,7 +13,7 @@ Feature: Testing Class of beneficiaries scenario
     And I send the prepared onboarding message
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
-    And I assert that "Business relations with main customers and providers Risk" is contributing for saved customer with "<value>"
+    And I assert that "Class of beneficiaries Risk" is contributing for saved customer with "<value>"
 
     Examples:
       | orgUnit | clBene | expected      | value | Type |

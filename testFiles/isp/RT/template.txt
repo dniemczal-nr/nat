@@ -143,6 +143,11 @@
             <ActiveClientFlag></ActiveClientFlag>
             <RealClientFlag></RealClientFlag>
             <FiscalCode></FiscalCode>
+            <CashTurnover></CashTurnover>
+            <NomineeShareholder></NomineeShareholder>
+            <HeadOfficeProvider></HeadOfficeProvider>
+            <OffshoreCompanies></OffshoreCompanies>
+            <OffshoreLegalPerson></OffshoreLegalPerson>
         </txn>
     </Data>
 </Message>
