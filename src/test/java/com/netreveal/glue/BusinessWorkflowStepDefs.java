@@ -66,9 +66,11 @@ import static com.google.common.truth.Truth.assertThat;
  * Link to Existing Case action$}
  * <li>{@link #iRunActionLinkToExistingCaseAndBackToDetails()                                                   I run
  * Link to Existing Case action and back to alert details$}
- * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithComment(String assignTo, String comment)                               I
+ * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithComment(String assignTo, String comment)
+ * I
  * run Reassign for Investigation action and assign alert to: "([^\"]*)" with comment: "([^"]*)"$}
- * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithCommentAndBackToAlertDetails(String assignTo, String comment)               I
+ * <li>{@link #iRunReassignForInvestigationActionAndAssignAlertToWithCommentAndBackToAlertDetails(String assignTo,
+ * String comment)               I
  * run Reassign for Investigation action and assign alert to: "([^\"]*)" with comment: "([^"]*)" and back to alert
  * details$}
  * <li>{@link #iRunActionReassignForDualControl(String assignTo)                                                I run
