@@ -5,6 +5,7 @@
 @147
 @Realtime_4eye
 
+
 Feature: 20 Alert Details Screen
 
     Background:
