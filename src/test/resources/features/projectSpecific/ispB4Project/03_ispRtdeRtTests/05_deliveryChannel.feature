@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@05deliveryChannel" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @05deliveryChannel
 
 Feature: Testing Delivery channel risk scenario

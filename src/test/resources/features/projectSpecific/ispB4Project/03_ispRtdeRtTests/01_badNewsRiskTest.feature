@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01BadNewsRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @01BadNewsRisk
 
 Feature: Testing Bad news Risk scenario

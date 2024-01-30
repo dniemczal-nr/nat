@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@06unwantedFlag" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @06unwantedFlag
 
 Feature: Testing Unwanted flag risk scenario

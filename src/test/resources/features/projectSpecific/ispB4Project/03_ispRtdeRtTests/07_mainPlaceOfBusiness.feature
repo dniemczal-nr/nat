@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@07mainPlaceOfBusiness" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @07mainPlaceOfBusiness
 
 Feature: Testing Main place of business risk scenario

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@02BusinessRelations" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCdd
-@IspOb
+@IspRtdeRt
 @02BusinessRelations
 
 Feature: Testing Business relations with main customers and providers scenario
