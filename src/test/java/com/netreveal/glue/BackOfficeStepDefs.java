@@ -70,6 +70,12 @@ public class BackOfficeStepDefs {
         customersPage.cddKybRiskAttributesAttrViewIsSet(view);
     }
 
+    @When("^I make sure that ID is set to descending on Customers Page$")
+    public void iMakeSureThatIdIsSetTodescendingOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.idIsDescending();
+    }
+
     @When("^I make sure that supplementary view is set to \"(.*)\" on Customers Page$")
     public void iMakeSureThatSupplementaryViewIsSetToOnCustomersPage(String view) {
         customersPage = CustomersPage.initCustomersPage();
@@ -626,6 +632,13 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.clickSearch();
+    }
+
+    @Then("^I check if first customer name has changed on Customers Page$")
+    public void iCheckIfFirstCustomerNameHasChanged() throws Throwable {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat((customersPage.returnFirstCustomerName().equals(
+                customersPage.returnRememberedFirstCustomerName()))).isFalse();
     }
 
     @When("^I get first Customer Name on Customers Page$")

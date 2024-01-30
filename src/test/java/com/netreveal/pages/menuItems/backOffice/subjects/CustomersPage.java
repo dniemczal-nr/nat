@@ -171,6 +171,13 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         }
     }
 
+    public void idIsDescending() {
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        }
+    }
+
     public void supplementaryAttrViewIsSet(String view) {
         if (view.equals("ab-collapse collapsed")) {
             By selectCollapsedView = By.xpath("//a[@id='EIMBHFS_OtherCustAttributesPartition'][@class='"
@@ -263,6 +270,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(firstAvailableAlert);
         String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + user + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public String returnFirstCustomerName() {
+        waits.waitForElementVisibility(firstMatchingCustomerName);
+        return firstMatchingCustomerName.getText();
+    }
+
+    public String returnRememberedFirstCustomerName() {
+        waits.waitForElementVisibility(firstMatchingCustomerName);
+        return scenarioDataContainer.getValue("customerName");
     }
 
     public void getFirstCustomerName() {

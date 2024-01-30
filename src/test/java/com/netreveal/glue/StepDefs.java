@@ -28,7 +28,6 @@ public class StepDefs {
                 .contains("Login");
     }
 
-    @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
         simpleSupport = new SimpleSupport();

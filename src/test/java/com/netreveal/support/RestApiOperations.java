@@ -12,6 +12,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.*;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
@@ -94,11 +97,61 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
                 line = reader.readLine();
+                System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
             }
             reader.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+
+    }
+
+    public void modifyXML(String filePath) throws Exception {
+        BufferedReader reader;
+        reader = new BufferedReader(new FileReader(filePath));
+        String line = reader.readLine();
+
+        if (line.length() > 0) {
+            String startString = "<CustomerSourceUniqueId>";
+            String endString = "</CustomerSourceUniqueId>";
+            String result = findSubstringBetween(line, startString, endString);
+            String tempLine = line;
+            Pattern pattern = Pattern.compile("(?<=-\\D*)(\\d+)$");
+            Matcher matcher = pattern.matcher(result);
+
+            if (matcher.find()) {
+
+                String originalNumbers = matcher.group();
+                String updatedNumbers = String.format("%03d", Integer.parseInt(originalNumbers) + 1);
+                String updatedString = result.replaceAll("(?<=-\\D*)\\d+$", updatedNumbers);
+                tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
+            }
+
+            updateFile(filePath, tempLine);
+        }
+    }
+
+    private static String findSubstringBetween(String input, String start, String end) {
+        int startIndex = input.indexOf(start);
+        int endIndex = input.indexOf(end);
+
+        if (startIndex != -1 && endIndex != -1 && startIndex < endIndex) {
+            return input.substring(startIndex + start.length(), endIndex);
+        } else {
+            return null;
+        }
+    }
+
+
+    private void updateFile(String filePath, String updatedString) {
+        try (FileWriter fileWriter = new FileWriter(filePath);
+                 BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
+            bufferedWriter.write(updatedString);
+
+        } catch (IOException e) {
+            System.err.println("An error occurred while saving the file: " + e.getMessage());
+        }
     }
 }
+

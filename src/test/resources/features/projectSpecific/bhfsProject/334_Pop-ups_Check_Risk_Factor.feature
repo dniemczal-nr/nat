@@ -6,7 +6,7 @@
 @334_Pop-ups_Check_Risk_Factor
 @BHFS-4296
 
-Feature: Project Specific - 333 - Check for pop-ups in IDV_Review
+Feature: Project Specific - 334 - Check for pop-ups in IDV_Review
 
   Background:
     Given I open NetReveal Environment

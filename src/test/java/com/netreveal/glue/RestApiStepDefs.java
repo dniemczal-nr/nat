@@ -28,6 +28,12 @@ public class RestApiStepDefs {
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
     }
 
+    @When("I update xml RT messages via REST API from file {string} and store Response Info")
+    public void iUpdateXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String filePath) throws Exception {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.modifyXML(filePath);
+    }
+
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -35,6 +41,8 @@ public class RestApiStepDefs {
         List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"));
+        System.out.println("expectedRtMessagesResultsFromFile");
+        System.out.println("responseInfo");
         assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }
 
