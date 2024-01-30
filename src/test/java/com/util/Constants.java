@@ -11,8 +11,11 @@ public class Constants {
     public static final String currentIterationNumberKey = "currentIterationNumber";
 
     public static final String sDefaultAppHostname = "10.222.21.209";
+    public static final String sDefaultZeppelinHostname = "10.222.21.209";
     public static final String sDefaultAppPort = "9090";
+    public static final String sDefaultZeppelinPort = "8088";
     public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String zeppelinLoginURL = "/#/";
     public static final String sIsCurrentIterationDelta = "true";
     public static final String sCurrentIterationNumber = "36";
 
@@ -47,7 +50,8 @@ public class Constants {
     public static final String sNordeaSmbdHostname = "nordeaSmbdHostname";
     public static final String sNordeaSmbdUsername = "nordeaSmbdUsername";
     public static final String sNordeaSmbdPassword = "nordeaSmbdPassword";
-
+    public static final String sZeppelinHostnameKey = "zeppelinHostname";
+    public static final String sZeppelinPortKey = "zeppelinPort";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sCommonQaUserPassword = "commonQaUserPassword";
