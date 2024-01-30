@@ -48,16 +48,15 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     Then I see value: "<custID>" in field: "CustNo" in the table
     And I see value: "<accountNo>" in field: "AccountNo" in the table
     When I run Request Block action
-    And I select value: "Block" from dropdown list with name: "workflowActionId"
-    Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "workflowReasonCode"
-    But I do not see value: "Real hit" in dropdown field: "workflowReasonCode"
-    When I run Block action with reason "Positive/true sanction or embargo hit - transaction frozen"
-    Then I see page with title: "Home Page"
+    And I select value: "Block" from dropdown list with name: "ACTION_CODE"
+    Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "REASON_CODE"
+    But I do not see value: "Real hit" in dropdown field: "REASON_CODE"
+    When I run Block action with reason "<reason>"
     And I logout from application
 
     Examples:
-      | messageID  | custID               | accountNo   | fileName                           |
-      | Real test4 | 02096044844_TEST_999 | 90018775399 | DNBPLATMIG-4786_AddTransaction.xml |
+      | messageID  | custID               | accountNo   | fileName                           | reason                                                     |
+      | Real test4 | 02096044844_TEST_999 | 90018775399 | DNBPLATMIG-4786_AddTransaction.xml | Positive/true sanction or embargo hit - transaction frozen |
 
   @DNBPLATMIG-4786_4
   Scenario: Materialized view
@@ -71,20 +70,34 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     @DNBPLATMIG-4786_5
   Scenario Outline: [AC S12] Customer rescoring
     When I go to Customer with id: "<custID>"
-    Then I see page with title: "EIM: Customer: <custName>"
-    When I click on tab with label: "Alerts"
+    And I click on tab with label: "Alerts"
     Then I see value: "WDR" in field: "ALERT_IDENTIFIER" in the table
     When I run rescore on current customer
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     And I wait and refresh after rescore
-    And I click on tab with part of label: "Override"
-    And I wait here for several seconds
-    Then I see following values in field
-      | VALUE                                        | FIELD NAME                                                          |
-      | SC015 Confirmed transactions Sanction Stop   | pairRight fieldspan_DNB_CDD_OverridesActived  platformRedBackground |
-      | Blocked WLM realtime transaction [Y/N]: Yes. | cell_CDD_ContributionInfo_1                                         |
+    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I logout from application
 
     Examples:
-      | custName        | custID               |
-      | OSAMA BIN LADEN | 02096044844_TEST_999 |
+      | custID               |
+      | 02096044844_TEST_999 |
+
+  @DNBPLATMIG-4548_2
+    @DNBPLATMIG-4786_5
+  Scenario Outline: [AC S12] Customer rescoring
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on tab with part of label: "Override"
+    And I wait here for several seconds
+    Then I see value: "<override>" in field: "pairRight fieldspan_DNB_CDD_OverridesActived  platformRedBackground"
+    And I see value: "<override>" in field: "cell_CDD_ContributionCheckName_1" in the table
+    And I see value: "Blocked WLM realtime transaction [Y/N]: Yes." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
+    And I see value: "Customer ID: <custID>, Alert ID: WDR" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
+    And I see value: "Reason Code: <reason>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
+    And I logout from application
+
+
+    Examples:
+      | custID               | override                                   | reason                                                                     |
+      | 02096044844_TEST_999 | SC015 Confirmed transactions Sanction Stop | R_DNB_WLM_WL_05 Positive/true sanction or embargo hit - transaction frozen |

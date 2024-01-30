@@ -37,8 +37,8 @@ Feature: [WLM][P2][DNBPLATMIG-4978] New workflow actions on alert not available 
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I select value: "Assign To Me" from dropdown list with name: "workflowActionId"
-    And I click button with label: "Perform"
+    And I select value: "Assign To Me" from dropdown list with name: "ACTION_CODE"
+    And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I click on tab with part of label: "Alert Details"
     Then I see value: "Under Investigation" in field: "pairRight fieldspan_WLM_AlertDetails_Status"
@@ -53,14 +53,14 @@ Feature: [WLM][P2][DNBPLATMIG-4978] New workflow actions on alert not available 
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I do not see following values in dropdown field
       | VALUE                           | DROPDOWN FIELD NAME |
-      | Close                           | workflowActionId    |
-      | Request Transaction Information | workflowActionId    |
+      | Close                           | ACTION_CODE         |
+      | Request Transaction Information | ACTION_CODE         |
     But I see following values in dropdown field
       | VALUE        | DROPDOWN FIELD NAME |
-      | Assign To Me | workflowActionId    |
-      | Assign       | workflowActionId    |
-      | Confirm      | workflowActionId    |
-      | Disprove     | workflowActionId    |
+      | Assign To Me | ACTION_CODE         |
+      | Assign       | ACTION_CODE         |
+      | Confirm      | ACTION_CODE         |
+      | Disprove     | ACTION_CODE         |
     And I logout from application
 
 

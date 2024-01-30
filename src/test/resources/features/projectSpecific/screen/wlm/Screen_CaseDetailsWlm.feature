@@ -70,7 +70,7 @@ Feature: [Case][P2] Screen WLM - Case Details
     And I click WLM Key Action button with label: "Link To New Case"
     Then I see value: "Assigned to <userName>. Comment: Assign to <userLogin>" in text field: "CASE_NARRATIVE"
     When I click button with label: "Save"
-    Then I see value: "Assigned to <userName>. Comment: Assign to <userLogin>" in text field: "CASE_NARRATIVE"
+    Then I see value: "Assigned to <userLogin>" in text field: "CASE_NARRATIVE"
     When I click icon button with hint: "Create New Case"
     Then I do not see value: "Assigned to <userName>. Comment: Assign to <userLogin>" in field: "CASE_NARRATIVE"
     And I logout from application

@@ -96,10 +96,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
-    And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
-    And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
-    And I see value: "ID: 650000000X2 Report Date: 01/10/2022" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
-    And I see value: "ID: 650000000X2 Report Date: 01/10/2023" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
+    And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
+    And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
+    And I see value: "ID: 650000000X2 Report Date: 01/10/2022" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
+    And I see value: "ID: 650000000X2 Report Date: 01/10/2023" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I logout from application
 
     Examples:
@@ -123,8 +123,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
-    And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
-    And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>"
+    And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
+    And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I logout from application
 
     Examples:

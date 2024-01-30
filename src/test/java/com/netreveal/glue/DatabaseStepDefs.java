@@ -395,6 +395,11 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
+    /**
+     * Update query is case sensitive (in opposite to general sql query, so use capital letters in the feature file
+     * i.e. When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY=null, DNB_CONT_ADDR_COUNTRY=null WHERE
+     * CUSTOMER_ID='<custID>'"
+     */
     @When("^I run DB update: \"([^\"]*)\"$")
     public void iRunUpdateQuery(String updateQuery) throws Throwable {
         //Regex management to make possible using variables in update queries
@@ -480,7 +485,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iRunDbUpdateFromFile(String fileName) throws IOException {
         LocalFileDetector localFileDetector = new LocalFileDetector();
         String path = "TestFiles/sqlQueries/" + fileName;
-        File localFile = localFileDetector.getLocalFile(path);
+        File localFile = localFileDetector.getLocalFile(new File(path).getCanonicalPath());
         String content = new String(Files.readAllBytes(Paths.get(localFile.getCanonicalPath())));
         try {
             PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);

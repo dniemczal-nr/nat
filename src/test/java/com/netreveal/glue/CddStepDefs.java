@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.other.ViewXmlReportPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
@@ -57,4 +58,11 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
             assertThat(weightedScoreStr.equals(weightedScore)).isTrue();
         }
     }
+
+    @Then("^I assert that value under field: \"([^\"]*)\" is \"([^\"]*)\" on View XML Report Page$")
+    public void iAssertThatValueUnderFieldIsOnViewXmlReportPage(String field, String value) {
+        ViewXmlReportPage viewXmlReportPage = ViewXmlReportPage.initViewXmlReportPage();
+        assertThat(viewXmlReportPage.getXmlValue(field).equals(value)).isTrue();
+    }
+
 }

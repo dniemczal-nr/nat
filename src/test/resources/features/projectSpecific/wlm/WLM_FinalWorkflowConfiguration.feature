@@ -1,7 +1,8 @@
 @all
 @wlm
 @P1
-@WLM_AlertWorkflow123
+@WLM_FinalWorkflowConfiguration
+
 Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] WLM - Final workflow verification
 
   Background:

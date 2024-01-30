@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddPepAlertsSlaDashboardPage> {
+public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
 
     @FindBy(xpath = "//td[@class='dc-table-column _6']")
     List<WebElement> statuses;
@@ -20,8 +20,16 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"
             + "]//ancestor::div[@class='dc-chart']//*[local-name()='g' and contains(@class, 'row')]";
 
-    public static WlmCddPepAlertsSlaDashboardPage initWlmCddPepAlertsSlaDashboardPage() {
-        return new WlmCddPepAlertsSlaDashboardPage().get();
+    String chartBarXpathWithBarTitle = "//span[@class ='title' and contains(text(),'%s')]//"
+            + "ancestor::div[@class='dc-chart']//*[local-name()='title' and contains(text(), '%s')]"
+            + "//ancestor::*[local-name()='g'][1]";
+
+    String partOfPieChartXpath = "//span[@class ='title' and contains(text(),'%s')]//ancestor::div[@class='dc-chart']"
+            + "//*[local-name()='g' and contains(@class, 'pie-label-group')]//*[local-name()='text' "
+            + "and contains(text(), '%s')]";
+
+    public static SlaDashboardPage initSlaDashboardPage() {
+        return new SlaDashboardPage().get();
     }
 
     public List<WebElement> getStatuses() {
@@ -38,5 +46,13 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
 
     public WebElement getSecondSearchBtn() {
         return secondSearchBtn;
+    }
+
+    public String getChartBarXpathWithBarTitle() {
+        return chartBarXpathWithBarTitle;
+    }
+
+    public String getPartOfPieChartXpath() {
+        return partOfPieChartXpath;
     }
 }

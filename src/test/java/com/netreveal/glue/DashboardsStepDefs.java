@@ -1,7 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.pages.menuItems.dashboards.alertsDashboards.WlmCddPepAlertsSlaDashboardPage;
+import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
@@ -15,9 +15,9 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
 
     @Then("^I see only alerts with status: \"(.*)\" on Dashboards Page$")
     public void iSeeOnlyAlertsWithStatusOnDashboardsPage(String status) {
-        WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
-                WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
-        List<WebElement> statuses = wlmCddPepAlertsSlaDashboardPage.getStatuses();
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        List<WebElement> statuses = slaDashboardPage.getStatuses();
         for (WebElement s: statuses) {
             assertThat(status.equals(s.getText())).isTrue();
         }
@@ -25,27 +25,43 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
 
     @Then("^I see only cases with type: \"(.*)\" on Dashboards Page$")
     public void iSeeOnlyCasesWithTypeOnDashboardsPage(String type) {
-        WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
-                WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
-        List<WebElement> types = wlmCddPepAlertsSlaDashboardPage.getTypes();
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        List<WebElement> types = slaDashboardPage.getTypes();
         for (WebElement t: types) {
             assertThat(type.equals(t.getText())).isTrue();
         }
     }
 
-    @Then("^I see \"(\\d*)\" bars in the chart with label: \"(.*)\"$")
-    public void iSeeBarsInTheChart(int numberOfBars, String label) {
-        WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
-                WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
-        String xpath = String.format(wlmCddPepAlertsSlaDashboardPage.getChartBarXpath(), label);
+    @Then("^I see \"(\\d*)\" bars in the chart with label: \"(.*)\" on Dashboard Page$")
+    public void iSeeBarsInTheChartWithLabelOnDashboardPage(int numberOfBars, String label) {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        String xpath = String.format(slaDashboardPage.getChartBarXpath(), label);
         List<WebElement> bars = driver.findElements(By.xpath(xpath));
         assertThat(numberOfBars).isEqualTo(bars.size());
     }
 
-    @When("^I click second search button on WLM/CDD PEP Alerts SLA Dashboard Page$")
-    public void iClickSecondSearchButtonOnWlmCddPepAlertsSlaDashboardPage() {
-        WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
-                WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
-        wlmCddPepAlertsSlaDashboardPage.getSecondSearchBtn().click();
+    @Then("^I see element with name: \"(.*)\" on the pie chart with title: \"(.*)\" on Dashboard Page$")
+    public void iSeeElementWithNameOnThePieChartWithTitleOnDashboardPage(String elementName, String pieTitle) {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        String xpath = String.format(slaDashboardPage.getPartOfPieChartXpath(), pieTitle, elementName);
+        driver.findElement(By.xpath(xpath));
+    }
+
+    @When("^I click on the bar with label: \"(.*)\" on the chart with the title: \"(.*)\"$")
+    public void iClickOnTheBarWithLabelOnTheChartWithTheTitle(String barTitle, String label) {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        String xpath = String.format(slaDashboardPage.getChartBarXpathWithBarTitle(), label, barTitle);
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I click second search button on SLA Dashboard Page$")
+    public void iClickSecondSearchButtonOnSlaDashboardPage() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        slaDashboardPage.getSecondSearchBtn().click();
     }
 }

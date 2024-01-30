@@ -69,7 +69,7 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     And I see value: "[FINAL_RISK_SCORE]" in field: "FINAL_RISK_SCORE" in section name: "Score Contributions"
     When I run test for following jira stories: "DNBPLATMIG-3170,DNBPLATMIG-2219"
     And I go to Customer with id: "[CUSTOMER_SOURCE_REF_ID]"
-    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
+    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "pairRight fieldspan_EIM_BioSummary_CustRefId"
     #Subjects-> Check CUSTOMER_SOURCE_REF_ID
     When I run test for following jira stories: "DNBPLATMIG-3101"
     And I click element with label: "Subjects"

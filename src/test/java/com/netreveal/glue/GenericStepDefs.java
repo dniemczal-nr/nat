@@ -2672,19 +2672,47 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
-     * in the cell before <br> tag.*/
+     * in the cell before <br> tag. Sometimes there are multiple cells with the same beginning. So, we need to pass the
+     * parameter rowNo. If we have only one number, just pass 1 or specified rowNo, if you want to validate a different
+     * cell
+     * <p><img src="../../../../../../TestFiles/docs/1.png" width="500"/></p>
+     * */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
-            + "value: \"([^\"]*)\"$")
-    public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValue(String value, String fieldName,
-                                                                               String firstValue) throws Throwable {
+            + "value: \"([^\"]*)\" and rowNo: \"(\\d*)\"$")
+    public void iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo(String value, String fieldName,
+                                                                                       String firstValue, int rowNo)
+            throws Throwable {
         value = utils.getOrConvertValue(value);
         firstValue = utils.getOrConvertValue(firstValue);
         //Xpaths defined in variables using tag structure
-        String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName,
-                firstValue);
+        String xpathTdClass = String.format("(//td[contains(@class,'%s') and contains(text(),'%s')])[%d]", fieldName,
+                firstValue, rowNo);
         String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
         List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
         assertThat(textStr.contains(value)).isTrue();
+        iWaitForProcessingEnd();
+    }
+
+    /** Method which validates elements after <br> tag in the source page. As firstValue pass the text, which is first
+     * in the cell before <br> tag. Sometimes there are multiple cells with the same beginning. So, we need to pass the
+     * parameter rowNo. If we have only one number, just pass 1 or specified rowNo, if you want to validate a different
+     * cell
+     * <p><img src="../../../../../../TestFiles/docs/1.png" width="500"/></p>
+     * */
+    @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\" with multiple lines in the table with given first "
+            + "value: \"([^\"]*)\" and rowNo: \"(\\d*)\"$")
+    public void iDoNotSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo(String value,
+                                                                                            String fieldName,
+                                                                                       String firstValue, int rowNo)
+            throws Throwable {
+        value = utils.getOrConvertValue(value);
+        firstValue = utils.getOrConvertValue(firstValue);
+        //Xpaths defined in variables using tag structure
+        String xpathTdClass = String.format("(//td[contains(@class,'%s') and contains(text(),'%s')])[%d]", fieldName,
+                firstValue, rowNo);
+        String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
+        List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
+        assertThat(textStr.contains(value)).isFalse();
         iWaitForProcessingEnd();
     }
 
@@ -3166,7 +3194,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    @And("^I check if field is editable$")
+    @Then("^I check if field is editable$")
     public void iCheckIfFieldIsEditable(String fieldName, String rowNumber, String isEditable, String sectionName)
             throws Throwable {
         int finalRowNumber = utils.getRowNumber(rowNumber);
@@ -3177,8 +3205,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String expectedEditable;
-        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled] | "
-                + "//a[contains(@class, 'disabledButton')]";
+        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled] "
+                + "| //textarea[contains(@name, '" + fieldName + "') and @disabled]";
 
         try {
             row.findElement(By.xpath(baseXpath));
@@ -4516,7 +4544,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     + "(@class, 'caret')]", columnName)));
             iClickOnColumnHeaderWithLabelToSort(columnName);
             iClickOnColumnHeaderWithLabelToSort(columnName);
-        } catch (NoSuchElementException e) {
+        } catch (NoSuchElementException | TimeoutException e) {
             //otherwise it's set as ascending or descending, so one click is enough
             iClickOnColumnHeaderWithLabelToSort(columnName);
         }
