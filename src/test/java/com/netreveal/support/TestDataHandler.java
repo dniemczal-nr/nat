@@ -1119,6 +1119,10 @@ public class TestDataHandler {
                             if (differences.size() > 0) {
                                 for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
                                     if (singleDiff.getValue().equals(" SIC")) {
+                                        localMessage = "IGNORED - 'SIC' in 'Check name' is the only thing that sets "
+                                                + "this entry apart from another. The other one has been marked as a "
+                                                + "SUCCESS";
+                                        nextAlert.setTestStatus(localMessage);
                                         alertsWithSameSubjectId.remove(singleDiff.getKey());
                                     }
                                 }
@@ -1228,7 +1232,7 @@ public class TestDataHandler {
                     + "\" - checking the associated BATCHWATCH alert ---"), null, finalMessage);
             finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
-
+            String messageFromMatchReasonCheck = "";
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -1271,6 +1275,7 @@ public class TestDataHandler {
                     }
                     boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
                     boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isMatchReasonValueAsExpected = true;
                     boolean isWatchlistIndexValueAsExpected = true;
 
                     if (alertsWithSameSubjectId.size() >= 1) {
@@ -1312,6 +1317,24 @@ public class TestDataHandler {
                         areValuesInAllMatchDataSameAsInFile = alertsWithSameSubjectId.size() > 0;
                     }
 
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            List<String> resultOfReasonNameCheck
+                                    = doesMatchReasonContainExpectedWatchlistFieldsNames(nextAlert.getMatchReason(),
+                                    currentSubjectId);
+                            boolean reasonNameResult = Boolean.parseBoolean(resultOfReasonNameCheck.get(0));
+                            messageFromMatchReasonCheck = resultOfReasonNameCheck.get(1);
+                            if (!reasonNameResult) {
+                                localMessage = "FAIL - 'Reason Name' does not contain expected values";
+                                nextAlert.setTestStatus(localMessage);
+                                iterator.remove();
+                            }
+                        }
+                        isMatchReasonValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
+
                     if (alertsWithSameSubjectId.size() > 1) {
                         iterator = alertsWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
@@ -1322,6 +1345,10 @@ public class TestDataHandler {
                             if (differences.size() > 0) {
                                 for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
                                     if (singleDiff.getValue().equals(" SIC")) {
+                                        localMessage = "IGNORED - 'SIC' in 'Check name' is the only thing that sets "
+                                                + "this entry apart from another. The other one has been marked as a "
+                                                + "SUCCESS";
+                                        nextAlert.setTestStatus(localMessage);
                                         alertsWithSameSubjectId.remove(singleDiff.getKey());
                                     }
                                 }
@@ -1349,6 +1376,15 @@ public class TestDataHandler {
                                             + " associated with the subjectID has not 'All match data' values "
                                             + "as in CUSTOMERS BATCHWATCH file. \n- Message from 'All match data' "
                                             + "check: \n" + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!isMatchReasonValueAsExpected) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
+                                            + " associated with the subjectID has not 'Reason name' value "
+                                            + "that meets requirements. \n- Message from 'Reason name' check: \n"
+                                            + messageFromMatchReasonCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
@@ -1619,6 +1655,7 @@ public class TestDataHandler {
                     + "\" - checking the associated RT alert ---"), null, finalMessage);
             finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
+            String messageFromMatchReasonCheck = "";
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -1658,6 +1695,7 @@ public class TestDataHandler {
                     }
                     boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
                     boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isMatchReasonValueAsExpected = true;
                     boolean isWatchlistIndexValueAsExpected = true;
 
                     if (alertsWithSameSubjectId.size() >= 1) {
@@ -1699,6 +1737,24 @@ public class TestDataHandler {
                         areValuesInAllMatchDataSameAsInFile = alertsWithSameSubjectId.size() > 0;
                     }
 
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            List<String> resultOfReasonNameCheck
+                                    = doesMatchReasonContainExpectedWatchlistFieldsNames(nextAlert.getMatchReason(),
+                                    currentSubjectId);
+                            boolean reasonNameResult = Boolean.parseBoolean(resultOfReasonNameCheck.get(0));
+                            messageFromMatchReasonCheck = resultOfReasonNameCheck.get(1);
+                            if (!reasonNameResult) {
+                                localMessage = "FAIL - 'Reason Name' does not contain expected values";
+                                nextAlert.setTestStatus(localMessage);
+                                iterator.remove();
+                            }
+                        }
+                        isMatchReasonValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
+
                     if (alertsWithSameSubjectId.size() > 1) {
                         iterator = alertsWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
@@ -1709,6 +1765,10 @@ public class TestDataHandler {
                             if (differences.size() > 0) {
                                 for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
                                     if (singleDiff.getValue().equals(" SIC")) {
+                                        localMessage = "IGNORED - 'SIC' in 'Check name' is the only thing that sets "
+                                                + "this entry apart from another. The other one has been marked as a "
+                                                + "SUCCESS";
+                                        nextAlert.setTestStatus(localMessage);
                                         alertsWithSameSubjectId.remove(singleDiff.getKey());
                                     }
                                 }
@@ -1737,6 +1797,15 @@ public class TestDataHandler {
                                             + " associated with the subjectID has not 'All match data' values "
                                             + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
                                             + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!isMatchReasonValueAsExpected) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
+                                            + " associated with the subjectID has not 'Reason name' value "
+                                            + "that meets requirements. \n- Message from 'Reason name' check: \n"
+                                            + messageFromMatchReasonCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
@@ -1943,6 +2012,10 @@ public class TestDataHandler {
                 return Config.getWatchlistTestFilesPath();
             case "Batch Alerts History":
                 return Config.getBatchAlertsHistoryFilesPath();
+            case "Batchwatch Alerts History":
+                return Config.getBatchwatchAlertsHistoryFilesPath();
+            case "RT Alerts History":
+                return Config.getRtAlertsHistoryFilesPath();
             default:
                 return null;
         }

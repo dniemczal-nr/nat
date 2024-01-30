@@ -129,6 +129,14 @@ public class Config {
         return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
     }
 
+    public static String getBatchwatchAlertsHistoryFilesPath() {
+        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getRtAlertsHistoryFilesPath() {
+        return sRtAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
@@ -236,6 +244,14 @@ public class Config {
 
     public static String getSvnBatchAlertsHistoryFileDirectory() {
         return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnBatchwatchAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchwatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnRtAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
