@@ -22,7 +22,6 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.NEW.ACTIONS"
     And I logout from application
-    Then I am on login page
 
 ########## 1986 Test Case 2,3 ##########
   @DNBPLATMIG-1986
@@ -43,12 +42,11 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
     And I do not see icon button with hint: "<iconBtn3>"
     Then I see icon button with hint: "<iconBtn4>"
     # Cards
-    And I select menu option: "Back Office->Cards" to call screen
+    When I select menu option: "Back Office->Cards" to call screen
 #    Then Icon Button with title: "Link selected cards(s) to an existing case" is disabled
 #    Then Icon Button with title: "Link selected card(s) to current case" is disabled
 #    And I do not see icon button with hint: "Create Case on selected cards(s)"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | menuOption                       | iconBtn1                                         | iconBtn2                               | iconBtn3                                         | iconBtn4                                      |
@@ -62,7 +60,7 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
 ########## 1997 Test Case 1 ##########
   @DNBPLATMIG-1997
   Scenario: [DNBPLATMIG-1997] ODD - Test for visibility of key actions in any alert
-    And I log into application by login: "odd_dnb" and password: "Password1"
+    When I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
@@ -74,12 +72,11 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.NEW.ACTIONS"
     And I logout from application
-    Then I am on login page
 
 ########## 1997 Test Case 2,3 ##########
   @DNBPLATMIG-1997
   Scenario Outline: [DNBPLATMIG-1997] ODD - Test for no functionality for Cases
-    And I log into application by login: "odd_dnb" and password: "Password1"
+    When I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
@@ -88,20 +85,19 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME    |
       | Permission denied | CASE_NAME    | 1          | Matching Alerts |
       | Permission denied | RELATED_CASE | 1          | Matching Alerts |
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    When I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I do not see any element with id: "DNB_CDD_AlertRelatedCasestab"
-    And I select menu option: "<menuOption>" to call screen
+    When I select menu option: "<menuOption>" to call screen
     Then I do not see icon button with hint: "<iconBtn1>"
     And I do not see icon button with hint: "<iconBtn2>"
     And I do not see icon button with hint: "<iconBtn3>"
-    Then I see icon button with hint: "<iconBtn4>"
+    But I see icon button with hint: "<iconBtn4>"
     # Cards
-    And I select menu option: "Back Office->Cards" to call screen
+    When I select menu option: "Back Office->Cards" to call screen
 #    Then Icon Button with title: "Link selected cards(s) to an existing case" is disabled
 #    Then Icon Button with title: "Link selected card(s) to current case" is disabled
 #    And I do not see icon button with hint: "Create Case on selected cards(s)"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | menuOption                       | iconBtn1                                         | iconBtn2                               | iconBtn3                                         | iconBtn4                                      |
@@ -114,27 +110,19 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
 
 ########## Test Case 1 ##########
   @DNBPLATMIG-2168
-  Scenario: [DNBPLATMIG-2168] CDD Alerts Write Access
-    When I log into application by login: "cdd_dnb" and password: "Password1"
+  Scenario Outline: [DNBPLATMIG-2168] Alerts Write Access for <section>
+    When I log into application by login: "<user>" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "<section>"
     And I click Key Action button with label: "Assign To Me"
 #    And I go to any active alert assigned to: "CDD DNB" with type: "CDD - Customer Acceptance" and status: "Under Investigation"
-    Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.USER_ALERT_UNDER_INVESTIGATION.ACTIONS"
+    Then I see workflow actions specified by configuration parameter: "<confParameter>"
     And I logout from application
-    Then I am on login page
 
-########## Test Case 2 ##########
-  @DNBPLATMIG-2168
-  Scenario: [DNBPLATMIG-2168] ODD Alerts Write Access
-    When I log into application by login: "odd_dnb" and password: "Password1"
-    And I enter value: "New" to filter field: "Status"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
-    And I click Key Action button with label: "Assign To Me"
-#    And I go to any active alert assigned to: "Test UserODDAlerts" with type: "CDD - ODD" and status: "Under Investigation"
-    Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.ASSIGNED_USER_ALERT_UNDER_INVESTIGATION.ACTIONS"
-    And I logout from application
-    Then I am on login page
+    Examples:
+      | user    | section    | confParameter                                                             |
+      | cdd_dnb | CDD Alerts | WORKFLOW.CDD.ALERT.STATUS.USER_ALERT_UNDER_INVESTIGATION.ACTIONS          |
+      | odd_dnb | ODD Alerts | WORKFLOW.ODD.ALERT.STATUS.ASSIGNED_USER_ALERT_UNDER_INVESTIGATION.ACTIONS |
 
   @DNBPLATMIG-2426
   Scenario: [DNBPLATMIG-2426] DNB CDD Write Access should not see Cases

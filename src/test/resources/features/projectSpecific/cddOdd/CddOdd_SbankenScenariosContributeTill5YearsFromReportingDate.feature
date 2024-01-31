@@ -48,7 +48,6 @@ Feature: [CDDODD][P1][DNBPLATMIG-5211] CDD ODD - Sbanken Scenarios to contribute
   @DNBPLATMIG-5211_3
   Scenario Outline: Validating customers - on SBanken list presence or absence
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
     And I run rescore on current customer
     And I click on tab with part of label: "Override (X)"
     Then I see following values in field
@@ -84,7 +83,6 @@ Feature: [CDDODD][P1][DNBPLATMIG-5211] CDD ODD - Sbanken Scenarios to contribute
     When I run DB update: "UPDATE DNB_CRR_SBANKEN_SAR_LIST SET report_date=TO_DATE('20-05-2018', 'DD-MM-YYYY') WHERE customer_source_ref_id='760105000'"
     And I unlock all entities
     And I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
     And I run rescore on current customer
     And I click on tab with part of label: "Override (X)"
     And I click refresh button

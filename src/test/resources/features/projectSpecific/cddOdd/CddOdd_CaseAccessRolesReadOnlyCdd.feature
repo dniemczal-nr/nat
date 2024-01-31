@@ -17,9 +17,8 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
     And I log into application by login: " test_user_case_cddreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    Then I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
 
     Examples:
@@ -32,29 +31,26 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
   @DNBPLATMIG-2700
   Scenario: [AC S1][DNBPLATMIG-3088][DNBPLATMIG-2700] Check default view page when viewing CDD historic 6.5 scores
     When I log into application by login: "admin" and password: "password"
-    Then I select menu option: "Back Office->Subjects->Customers" to call screen
+    And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
     And I enter value: "FI010166112" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click element with label: "CDD Risk"
-    And I run test for following jira stories: "DNBPLATMIG-2700"
-    And I see value: "PMNO" in text field: "pairRight fieldspan_DNB_CDD_OrgUnit "
-    And I clear step specific jiras
-    And I click button with text: "Score Contributions"
-    And I see section with name: "Historic CDD Scores"
+    Then I see value: "PMNO" in text field: "pairRight fieldspan_DNB_CDD_OrgUnit "
+    When I click button with text: "Score Contributions"
+    Then I see section with name: "Historic CDD Scores"
     And I see section with name: "Historic Score Contributions"
-    And I go to next page
+    When I go to next page
     And I click on link in row: "1" in field "cell_DNB_65_Historic_CDD_ContributionsLink_1" in section name: "Historic CDD Scores"
-    And I see text: "2" in section: "Historic CDD Scores"
+    Then I see text: "2" in section: "Historic CDD Scores"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] Search Cases CDD Read Only
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
@@ -114,19 +110,19 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     And I go to Customer with id: "[SUBJECT_SRC_REF_ID]"
     And I enter value: "[CASE_NAME]" to filter field: "Name"
     And I click on link in row: "1" in field " CASE_NAME" in section name: "Cases"
-    And I do not see icon button with hint: "Send notification"
+    Then I do not see icon button with hint: "Send notification"
     And I do not see icon button with hint: "Link an Alert to the Case"
 #    And I click element with label: "Current Alerts"
 #    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
 #    And I see warning containing message: "Your privileges do not allow you to view this screen"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And Icon Button with title: "Unlink Customer from Case" is disabled
     And I click element with label: "Other Associated Parties"
-    And I see value: "Permission denied" in field: " UNLINK_IMG_SRC" in row: "1" in section name: "Other Associated Parties"
-    And I select Entities tab in Assemble and View Case Information menu and go to: "Cards"
-    And I see value: "Permission denied" in field: " UNLINK_IMG_SRC" in row: "1" in section name: "Cards"
-    And I select Entities tab in Assemble and View Case Information menu and go to: "Minor Groups"
-    And Icon Button with title: "Unlink Case from Minor Group" is disabled
+    Then I see value: "Permission denied" in field: " UNLINK_IMG_SRC" in row: "1" in section name: "Other Associated Parties"
+    When I select Entities tab in Assemble and View Case Information menu and go to: "Cards"
+    Then I see value: "Permission denied" in field: " UNLINK_IMG_SRC" in row: "1" in section name: "Cards"
+    When I select Entities tab in Assemble and View Case Information menu and go to: "Minor Groups"
+    Then Icon Button with title: "Unlink Case from Minor Group" is disabled
 #    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
 #    And I see value: "Permission denied" in row: "1" in column with text: "Delete" in section name: "Attached Files"
     And I logout from application
@@ -136,14 +132,13 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2367][DNBPLATMIG-1990][DNBPLATMIG-2011] Key Actions no permission
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I do not see any key actions
+    Then I do not see any key actions
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
@@ -151,38 +146,34 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "CDD - Customer Acceptance", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I select current date to
-    And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I logout from application
+    And I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
+    And I go to Case with id: "[CASE_NAME]"
     And I select tab: "Add Note" in Assemble and View Case Information menu
     And I click button with label: "Cancel" in popup section
     And I click icon button with hint: "Export to CSV"
     And I select tab: "Audit" in Assemble and View Case Information menu
-    And I see section with name: "Audit Log"
-    Then I logout from application
+    Then I see section with name: "Audit Log"
+    And I logout from application
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
   @DNBPLATMIG-1859
   Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011][DNBPLATMIG-1859] Risk Score Analysis
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I select menu option: "Back Office->Subjects->Customers" to call screen
+    And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
     And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click element with label: "CDD Risk"
     And I click button with text: "Score Contributions"
-    And I see section with name: "Historic CDD Scores"
+    Then I see section with name: "Historic CDD Scores"
     And I see section with name: "Historic Score Contributions"
-    And I click button with text: "CDD Risk History"
+    When I click button with text: "CDD Risk History"
     And I click button with text: "Risk Score Analysis"
     And I click button with text: "Score Contributions"
-    And I see section with name: "Historic CDD Scores"
+    Then I see section with name: "Historic CDD Scores"
     And I see section with name: "Historic Score Contributions"
     And I logout from application
 

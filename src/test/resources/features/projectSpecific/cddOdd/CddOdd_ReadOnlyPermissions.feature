@@ -2,7 +2,7 @@
 @cdd_odd
 @P1
 @CDD_ODD_ReadOnly
-Feature: [BASE][P1]  CDD ODD - Alert Read Only
+Feature: [BASE][P1] CDD ODD - Alert Read Only
 
   Background:
     Given I open environment
@@ -10,7 +10,7 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
   @DNBPLATMIG-1995
     @DNBPLATMIG-2038
   Scenario Outline: [DNBPLATMIG-1995][DNBPLATMIG-2038] Test for Home Page
-    And I log into application by login: "admin" and password: "password"
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I enter value: "testuser_oddreadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
@@ -18,9 +18,8 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
     And I log into application by login: "<secondUser>" and password: "<secondUserPass>"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    Then I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
 
     Examples:
@@ -34,48 +33,46 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
 
   @DNBPLATMIG-1995
   Scenario: [DNBPLATMIG-1995] Test for invisibility of key actions in any Alert
-    And I log into application by login: "testuser_oddreadonly" and password: "Password1"
+    When I log into application by login: "testuser_oddreadonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I do not see any key actions
+    Then I do not see any key actions
     And I logout from application
 
   @DNBPLATMIG-1995
   @DNBPLATMIG-2146
   @DNBPLATMIG-2777
   Scenario: [DNBPLATMIG-1995][DNBPLATMIG-2146][DNBPLATMIG-2777] Test for no functionality for Cases and Alerts
-    And I log into application by login: "testuser_casereadonly" and password: "Password1"
+    When I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I do not see icon button with hint: "Link customer(s) to an existing case"
+    Then I do not see icon button with hint: "Link customer(s) to an existing case"
     And I do not see icon button with hint: "Create Alert on selected customer(s)"
-    And I select menu option: "Back Office->Accounts" to call screen
-    And I do not see icon button with hint: "Link selected Account(s) to an existing case"
+    When I select menu option: "Back Office->Accounts" to call screen
+    Then I do not see icon button with hint: "Link selected Account(s) to an existing case"
     And I do not see icon button with hint: "Create Alert on selected account(s)"
-    And I select menu option: "Back Office->Transactions" to call screen
-    And I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
+    When I select menu option: "Back Office->Transactions" to call screen
+    Then I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
     And I do not see icon button with hint: "Create Alert on selected Transaction(s)"
-    And I select menu option: "Back Office->Cards" to call screen
-    And I do not see icon button with hint: "Link selected cards(s) to an existing case"
+    When I select menu option: "Back Office->Cards" to call screen
+    Then I do not see icon button with hint: "Link selected cards(s) to an existing case"
     And I do not see icon button with hint: "Create Alert on selected cards(s)"
-    And I run test for following jira stories: "DNBPLATMIG-2777"
-    And I select menu option: "Group Work->All Cases" to call screen
+    When I select menu option: "Group Work->All Cases" to call screen
     And I enter value: "%0%" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I do not see button with label: "Save"
+    Then I do not see button with label: "Save"
     And I do not see any element with id: "EIM_Narrative_3EIM_CaseNarrativeCancel_20_spanicon"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2040
   Scenario Outline: [DNBPLATMIG-2040][DNBPLATMIG-2038][DNBPLATMIG-2146] Test for no functionality for Cases and Alerts
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "<menuOption>" to call screen
-    And I do not see icon button with hint: "<iconBtn1>"
+    Then I do not see icon button with hint: "<iconBtn1>"
     And I do not see icon button with hint: "<iconBtn2>"
 
     Examples:
@@ -111,15 +108,14 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     Then I see value: "Permission denied" in field: "ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    When I click element with label: "Audit Log"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click element with label: "Audit Log"
     Then I see value: "Permission denied" in field: "cell_EIM_AuditPerformedBy_2" in row: "1" in section name: "Audit Log"
     When I select tab: "Audit" in Assemble and View Alert Information menu
     And I select performed current date to with hint performed between to
     And I click button with label: "Search"
     Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3119
   Scenario Outline: [AC S3][DNBPLATMIG-3119] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
@@ -138,7 +134,7 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     And I store value in field: "ALERT_IDENTIFIER"
     And I click Key Action button with label: "Assign To Me"
     And I logout from application
-    When I log into application by login: "<user>" and password: "Password1"
+    And I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
@@ -152,7 +148,6 @@ Feature: [BASE][P1]  CDD ODD - Alert Read Only
     And I click button with label: "Search"
     Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | user                 | domain                    |

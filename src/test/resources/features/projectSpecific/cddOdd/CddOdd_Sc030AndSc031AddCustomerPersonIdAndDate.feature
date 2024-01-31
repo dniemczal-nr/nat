@@ -91,11 +91,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
   Scenario Outline: Rescoring customer
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    And I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
     And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I see value: "ID: 650000000X2 Report Date: 01/10/2022" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
@@ -103,8 +101,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     And I logout from application
 
     Examples:
-      | custID      | scenarioName                                                                              |
-      | 123456789XX | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: Yes. |
+      | custID      | comment         | scenarioName                                                                              |
+      | 123456789XX | DNBPLATMIG-5517 | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: Yes. |
 
   @DNBPLATMIG-5517_4
   Scenario: Update query
@@ -118,15 +116,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
   Scenario Outline: Rescoring customer
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    And I see value: "<scenarioName>" in field: "cell_CDD_ContributionInfo" in the table
     And I see value: "ID: 650000000X1 Report Date: 01/09/2020" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I see value: "ID: 650000000X1 Report Date: 08/10/2021" in field: "cell_CDD_ContributionInfo" with multiple lines in the table with given first value: "<scenarioName>" and rowNo: "1"
     And I logout from application
 
     Examples:
-      | custID      | scenarioName                                                                              |
-      | 123456789XX | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: Yes. |
+      | custID      | comment                | scenarioName                                                                              |
+      | 123456789XX | DNBPLATMIG-5517 vol. 2 | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: Yes. |

@@ -13,17 +13,6 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I see section with name: "Case List"
     And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2402
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Search Cases CDD write access
-    When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
-    And I logout from application
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
@@ -82,12 +71,10 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
-    When I run test for following jira stories: "DNBPLATMIG-2404"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    When I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I select value: "Norway PB" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Update Case Details"
     Then I see success containing message: "Workflow action completed."
-    When I clear step specific jiras
     And I logout from application
 
   @DNBPLATMIG-2402
@@ -97,13 +84,12 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
-    And I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
+    Then I see success containing message: "Workflow action completed"
+    When I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011

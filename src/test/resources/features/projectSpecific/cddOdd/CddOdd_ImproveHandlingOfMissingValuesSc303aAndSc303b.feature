@@ -55,17 +55,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   @DNBPLATMIG-5593_2
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID      |
-      | 1111075278A |
+      | custID      | comment                   |
+      | 1111075278A | DNBPLATMIG-5593 null null |
 
   @DNBPLATMIG-5593_1
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY and DNB_CONT_ADDR_COUNTRY to null after rescoring
@@ -95,17 +91,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   @DNBPLATMIG-5593_2
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID      |
-      | 1111075278A |
+      | custID      | comment                 |
+      | 1111075278A | DNBPLATMIG-5593 null XX |
 
   @DNBPLATMIG-5593_2
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY to null and DNB_CONT_ADDR_COUNTRY to XX after rescoring
@@ -135,17 +127,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   @DNBPLATMIG-5593_3
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID      |
-      | 1111075278A |
+      | custID      | comment                 |
+      | 1111075278A | DNBPLATMIG-5593 ZZ null |
 
   @DNBPLATMIG-5593_3
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to null after rescoring
@@ -175,17 +163,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   @DNBPLATMIG-5593_4
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID      |
-      | 1111075278A |
+      | custID      | comment               |
+      | 1111075278A | DNBPLATMIG-5593 ZZ XX |
 
   @DNBPLATMIG-5593_4
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to XX after rescoring

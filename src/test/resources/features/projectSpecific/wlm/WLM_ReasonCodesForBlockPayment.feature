@@ -72,16 +72,13 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "Alerts"
     Then I see value: "WDR" in field: "ALERT_IDENTIFIER" in the table
-    When I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID               |
-      | 02096044844_TEST_999 |
+      | custID               | comment         |
+      | 02096044844_TEST_999 | DNBPLATMIG-4786 |
 
   @DNBPLATMIG-4548_2
     @DNBPLATMIG-4786_5

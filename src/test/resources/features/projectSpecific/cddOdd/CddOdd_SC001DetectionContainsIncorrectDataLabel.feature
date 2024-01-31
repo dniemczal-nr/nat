@@ -63,49 +63,45 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
   @DNBPLATMIG-4463_2
   Scenario Outline: [AC S12] Configuration validation - orgunit: <orgUnit> included in configuration
     When I go to Customer with org unit: "<orgUnit>"
-    And I click on tab with part of label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I click on tab with part of label: "Override"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    When I click on tab with part of label: "Override"
     Then I see value: "SC001 AML SAR (Customer)" in field: "cell_CDD_ContributionCheckName" in the table
     And I logout from application
 
     Examples:
-      | orgUnit                 |
-      | Norway PB               |
-      | Denmark PB              |
-      | Finland PB              |
-      | Germany PB              |
-      | Sweden PB               |
-      | Norway PM               |
-      | Sweden PM               |
-      | Sweden LC               |
-      | Denmark LC              |
-      | Finland LC              |
-      | Germany LC              |
-      | Norway SME              |
-      | Sweden SME              |
-      | Denmark SME             |
-      | Finland SME             |
-      | Germany SME             |
-      | Norway Livsforsikring   |
-      | Norway Asset Management |
-      | Norway Markets          |
-      | Other                   |
+      | orgUnit                 | comment                                 |
+      | Norway PB               | DNBPLATMIG-4463 Norway PB               |
+      | Denmark PB              | DNBPLATMIG-4463 Denmark PB              |
+      | Finland PB              | DNBPLATMIG-4463 Finland PB              |
+      | Germany PB              | DNBPLATMIG-4463 Germany PB              |
+      | Sweden PB               | DNBPLATMIG-4463 Sweden PB               |
+      | Norway PM               | DNBPLATMIG-4463 Norway PM               |
+      | Sweden PM               | DNBPLATMIG-4463 Sweden PM               |
+      | Sweden LC               | DNBPLATMIG-4463 Sweden LC               |
+      | Denmark LC              | DNBPLATMIG-4463 Denmark LC              |
+      | Finland LC              | DNBPLATMIG-4463 Finland LC              |
+      | Germany LC              | DNBPLATMIG-4463 Germany LC              |
+      | Norway SME              | DNBPLATMIG-4463 Norway SME              |
+      | Sweden SME              | DNBPLATMIG-4463 Sweden SME              |
+      | Denmark SME             | DNBPLATMIG-4463 Denmark SME             |
+      | Finland SME             | DNBPLATMIG-4463 Finland SME             |
+      | Germany SME             | DNBPLATMIG-4463 Germany SME             |
+      | Norway Livsforsikring   | DNBPLATMIG-4463 Norway Livsforsikring   |
+      | Norway Asset Management | DNBPLATMIG-4463 Norway Asset Management |
+      | Norway Markets          | DNBPLATMIG-4463 Norway Markets          |
+      | Other                   | DNBPLATMIG-4463 Other                   |
 
   @DNBPLATMIG-4463_3
   Scenario Outline: [AC S12] Configuration validation - orgunit: <orgUnit> not included in configuration
     When I go to Customer with org unit: "<orgUnit>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I click on tab with part of label: "Override"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    When I click on tab with part of label: "Override"
     Then I do not see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
     And I logout from application
 
     Examples:
-      | orgUnit |
-      | UK LC   |
-      | UK SME  |
+      | orgUnit | comment                |
+      | UK LC   | DNBPLATMIG-4463 UK LC  |
+      | UK SME  | DNBPLATMIG-4463 UK SME |

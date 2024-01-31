@@ -30,7 +30,7 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click button with label: "Save"
     And I store value in field: "CASE_NAME"
     And I logout from application
-    When I log into application by login: "test_nor_cddcase" and password: "Password1"
+    And I log into application by login: "test_nor_cddcase" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I enter value: "[CASE_NAME]" to text field: "NAME"
@@ -45,7 +45,6 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
 #    And I create Altinn Report with caseReasons: "Annet"
 #    Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
@@ -59,7 +58,6 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
@@ -69,23 +67,22 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I create new Case with narrativeCase: "Test", type: "CDD - ODD", organizationUnit: "Germany PB"
 #  I see button with label: "Report to Regulator"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NON_NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
-    And I click Key Action button with label: "Report to Regulator"
+    When I click Key Action button with label: "Report to Regulator"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NON_NORWEGIAN_REPORTED.ACTIONS"
-    And I click Key Action button with label: "Reopen"
+    When I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-2865"
-    And I see case status: "Under Investigation"
-    And I clear step specific jiras
+    Then I see case status: "Under Investigation"
+    When I clear step specific jiras
     And I click Key Action button with label: "Report to Regulator"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click Key Action button with label: "Close"
     And I click button with label: "Save"
-    And I see case status: "Reported and Closed"
+    Then I see case status: "Reported and Closed"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
@@ -102,24 +99,23 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click button with label: "Save"
     And I store value in field: "CASE_NAME"
     And I logout from application
-    When I log into application by login: "test_non_nor_cddcase" and password: "Password1"
+    And I log into application by login: "test_non_nor_cddcase" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I go to Case with name: "[CASE_NAME]"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NOT_ASSIGNED_NON_NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
-    And I click Key Action button with label: "Report to Regulator"
+    When I click Key Action button with label: "Report to Regulator"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NON_NORWEGIAN_REPORTED.ACTIONS"
-    And I click Key Action button with label: "Reopen"
+    When I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
     And I click Key Action button with label: "Report to Regulator"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click Key Action button with label: "Close"
     And I click button with label: "Save"
-    And I see section with name: "Reported and Closed"
+    Then I see section with name: "Reported and Closed"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2281
   @DNBPLATMIG-2150
@@ -141,7 +137,7 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click button with label: "Save"
     And I store value in field: "CASE_NAME"
     And I logout from application
-    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I enter value: "[CASE_NAME]" to text field: "NAME"
@@ -152,7 +148,6 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_NOTASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2783
   @DNBPLATMIG-2944

@@ -45,22 +45,21 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
   @DNBPLATMIG-1878
   Scenario: [DNBPLATMIG-1878] Check if assign to me mass action works correctly for CDD alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    When I enter value: "New" to filter field: "Status"
+    And I enter value: "New" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I go to Home Page
-    When I enter value: "New" to filter field: "Status"
+    And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
     And I click on select check box in row: "2" in section name: "CDD Alerts"
     And I click icon button with hint: "Assign To Me"
-    When I select menu option: "Group Work->All Alerts" to call screen
+    And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see alert status: "Under Investigation"
+    Then I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1922
     @DNBPLATMIG-3147
@@ -103,21 +102,20 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.NEW.ACTIONS"
-    When I run test for following jira stories: "DNBPLATMIG-3048"
-    And I click Key Action button with label: "Assign To Me"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.NEW.ACTIONS"
+    When I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I click Key Action button with label: "Close"
     And I click button with label: "Save"
-    And I see case status: "Closed"
+    Then I see case status: "Closed"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.CLOSED.ACTIONS"
     And I see value: "Linked Closed" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
-    And I see alert status: "Linked Closed"
-    Then I logout from application
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
+    Then I see alert status: "Linked Closed"
+    And I logout from application
 
     Examples:
       | domain                    |
