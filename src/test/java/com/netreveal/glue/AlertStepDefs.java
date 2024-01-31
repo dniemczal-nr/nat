@@ -6,6 +6,7 @@ import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -18,6 +19,7 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
+    private Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -39,7 +41,7 @@ public class AlertStepDefs {
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);
-        createAlertStepTwoPage.fillDueDate();
+        createAlertStepTwoPage.fillDueDate(utils.getSampleDueDate());
         createAlertStepTwoPage.clickNextPageButton();
     }
 

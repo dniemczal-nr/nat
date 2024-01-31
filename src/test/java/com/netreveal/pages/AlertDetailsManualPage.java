@@ -849,9 +849,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isThereSuccessLabel() {
-        waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-        return successLabel.getText().contains(succesLabelCorrect);
+        waits.waitForProcessingToFinish(processingTable);
+        String successLabelCorrect = "Workflow action completed";
+        return successLabel.getText().contains(successLabelCorrect);
     }
 
     public boolean isThereStatus(String status) {
