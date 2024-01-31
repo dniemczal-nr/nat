@@ -23,9 +23,9 @@ public class RealtimeStepDefs {
     private final String channel = Config.getMqChannel();
     private final String queueManager = Config.getQManager();
     private final String inputQueueName = Config.getCustomerInputQueueName();
-    private final String outSloOneQueue = Config.getCusSloOneQueueName();
     private final String userId = Config.getMqUserId();
     private final String userPwd = Config.getMqUserPassword();
+    private String outputQueue;
     private String customerId;
     private ObXmlHandler obXmlHandler;
     private MqHandler mqHandler;
@@ -35,6 +35,7 @@ public class RealtimeStepDefs {
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
+        commonDataHolder.setOrgUnit(orgUnit);
         obXmlHandler = new ObXmlHandler();
         obXmlHandler.generateSampleMessage(orgUnit);
         this.customerId = obXmlHandler.getCustomerId();
@@ -68,19 +69,21 @@ public class RealtimeStepDefs {
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Thread.sleep(2500);
-        Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
+        outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
+        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
         response = mqHandler.getMsgContaining(enumeration, customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
             Thread.sleep(2500);
-            enumeration = mqHandler.getMessages(outSloOneQueue);
+            enumeration = mqHandler.getMessages(outputQueue);
             response = mqHandler.getMsgContaining(enumeration, customerId);
         }
     }
 
     @Then("I save the latest response for saved customer")
     public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
-        Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
+        outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
+        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
         response = mqHandler.getMsgContaining(enumeration, customerId);
     }
 
