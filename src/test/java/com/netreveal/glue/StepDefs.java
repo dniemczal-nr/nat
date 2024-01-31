@@ -6935,19 +6935,19 @@ public class StepDefs {
         customersPage.filterByAlertIdentifier(alertId);
     }
 
-    @When("^I open zeppelin auto test section$")
+    @When("^I open Zeppelin auto test section$")
     public void iOpenZeppelinAutoTestSection() {
         zeppelinPage = ZeppelinPage.initZeppelinPage();
         zeppelinPage.openNote(" AT ");
     }
 
-    @When("^I run all zeppelin paragraphs$")
+    @When("^I run all Zeppelin paragraphs$")
     public void iRunAllZeppelinParagraphs() throws InterruptedException {
         zeppelinPage = ZeppelinPage.initZeppelinPage();
         zeppelinPage.runAll();
     }
 
-    @Then("^I assert that zeppelin table row is correct:$")
+    @Then("^I assert that Zeppelin table row is correct:$")
     public void iAssertThatZeppelinTableRowIsCorrect(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         zeppelinPage = ZeppelinPage.initZeppelinPage();

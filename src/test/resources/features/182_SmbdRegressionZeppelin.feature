@@ -10,15 +10,15 @@ Feature: 182 Smbd Zeppelin regression
   @EBE000320-8247
   Scenario: 182 Smbd regression Zeppelin tests
     Given I open Zeppelin Environment
-    When I open zeppelin auto test section
-    And I run all zeppelin paragraphs
-    Then I assert that zeppelin table row is correct:
+    When I open Zeppelin auto test section
+    And I run all Zeppelin paragraphs
+    Then I assert that Zeppelin table row is correct:
       | Profile Key                                                                        | col1 | col2 |
       | FIMDNhMzY0ODIzYTU5ZGU3YjJmMzcxZDZmOGYwNm@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 8    | 268  |
       | FIMDg2ODZlMTk4OGM2OGEzOWIwNDhlMzE5ZDQzZj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 4    | 75   |
       | FIOGE2MWZiMDVjNWI5ODUwYzYzZmVhZDczM@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 4    | 75   |
       | FIOTkzMTQ4ZDIxMzQzYWY4ZWE5MmQ5ZDlkN@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 8    | 268  |
-    And I assert that zeppelin table row is correct:
+    And I assert that Zeppelin table row is correct:
       | Profile Key                                                                        | col1 | col2 |
       | FIM2ZhMmE5MzY1YzViYzEyNTVlZjdhZGEyN2FiYj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | SA   |      |
       | FIM2ZhMmE5MzY1YzViYzEyNTVlZjdhZGEyN2FiYj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | FI   |      |
