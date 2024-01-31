@@ -13,7 +13,9 @@ public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname).toUpperCase();
+    private static final String zeppelinHostName = getZeppelinHostName().toUpperCase();
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String zeppelinPort = System.getProperty(sZeppelinPortKey, sDefaultZeppelinPort);
     private static final String gridUrl = System.getProperty(gridUrlKey);
     private static final String headlessMode = System.getProperty(headlessKey);
     private static final Boolean isCurrentIterationDelta = Boolean.parseBoolean(System.getProperty(
@@ -68,6 +70,12 @@ public class Config {
         return loginURL;
     }
 
+    public static String getLoginZeppelinURL() {
+        String loginURL = "http://" + zeppelinHostName + ":" + getZeppelinPort() + zeppelinLoginURL;
+        System.out.println("Login URL: " + loginURL);
+        return loginURL;
+    }
+
     public static String getLoginRtURL() {
         String loginURL = "http://" + getProperty(sRTHostname, true)
                 + ":" + getAppPort() + appsLoginURL;
@@ -85,6 +93,10 @@ public class Config {
 
     public static String getDBPassword() {
         return getProperty(sDBPassword, true);
+    }
+
+    public static String getZeppelinHostName() {
+        return getProperty(sZeppelinHostnameKey, true);
     }
 
     public static String getAppHostName() {
@@ -106,6 +118,16 @@ public class Config {
             port = appPort;
         } else {
             port = getProperty(appPortKey, false);
+        }
+        return port;
+    }
+
+    public static String getZeppelinPort() {
+        String port;
+        if (properties.equals(sDefaultPropertyFilePath)) {
+            port = zeppelinPort;
+        } else {
+            port = getProperty(sZeppelinPortKey, false);
         }
         return port;
     }

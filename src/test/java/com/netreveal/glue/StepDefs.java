@@ -209,11 +209,18 @@ public class StepDefs {
     private UserGroupDetailsPage userGroupDetailsPage;
     private UserPage userPage;
     private UserRoleDetailsPage userRoleDetailsPage;
+    private ZeppelinPage zeppelinPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLoginURL());
+    }
+
+    @Given("^I open Zeppelin Environment$")
+    public void iOpenZeppelinEnvironment() {
+        loginPage = LoginPage.initLoginPage();
+        loginPage = loginPage.get().open(getLoginZeppelinURL());
     }
 
     @Given("^I open NetReveal RT Environment$")
@@ -6926,5 +6933,28 @@ public class StepDefs {
     public void iEnterIntoAlertIdentifierFilterFieldOnCustomerDetailsScreen(String alertId) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.filterByAlertIdentifier(alertId);
+    }
+
+    @When("^I open Zeppelin auto test section$")
+    public void iOpenZeppelinAutoTestSection() {
+        zeppelinPage = ZeppelinPage.initZeppelinPage();
+        zeppelinPage.openNote(" AT ");
+    }
+
+    @When("^I run all Zeppelin paragraphs$")
+    public void iRunAllZeppelinParagraphs() throws InterruptedException {
+        zeppelinPage = ZeppelinPage.initZeppelinPage();
+        zeppelinPage.runAll();
+    }
+
+    @Then("^I assert that Zeppelin table row is correct:$")
+    public void iAssertThatZeppelinTableRowIsCorrect(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        zeppelinPage = ZeppelinPage.initZeppelinPage();
+        System.out.println("entering for");
+        for (Map<String, String> row : list) {
+            zeppelinPage.isRowCorrect(row.get("Profile Key"), row.get("col1"),row.get("col2"));
+            System.out.println((row.get("Profile Key") + "," + row.get("col1") + "," + row.get("col2") + " Correct" ));
+        }
     }
 }
