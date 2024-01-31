@@ -8,14 +8,13 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
-import static com.util.Constants.sDefaultTestEnvironment;
 
 public class Config {
 
-    private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static ResourceBundle bundle;
 
     public static void setCustomPropertiesFileName() {
@@ -306,6 +305,10 @@ public class Config {
 
     public static String getCusSloOneQueueName() {
         return getProperty(sCusSloOneQueueName, false);
+    }
+
+    public static String getCusRomOneQueueName() {
+        return getProperty(sCusRomOneQueueName, false);
     }
 
     public static String getMqUserId() {
