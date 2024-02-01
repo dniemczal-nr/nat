@@ -12,9 +12,12 @@ public abstract class BaseBatchGenerator {
     }
 
     public String generateRowFromTemplate(String editorDriver) {
+        if (editorDriver.isEmpty()) {
+            return buildRow();
+        }
         String[] drivers = editorDriver.split(",");
         listOfFields = this.ifsTemplate.split("\\|");
-        for(String pair: drivers) {
+        for (String pair : drivers) {
             int key = Integer.parseInt(pair.split(":")[0]);
             String val = pair.split(":")[1];
             editField(key, val);
@@ -23,7 +26,12 @@ public abstract class BaseBatchGenerator {
     }
 
     public void editField(int key, String val) {
-        listOfFields[key] = val;
+        try {
+            listOfFields[key] = val;
+        } catch (NullPointerException exception) {
+            listOfFields = this.ifsTemplate.split("\\|");
+            listOfFields[key] = val;
+        }
     }
 
     public String buildRow() {

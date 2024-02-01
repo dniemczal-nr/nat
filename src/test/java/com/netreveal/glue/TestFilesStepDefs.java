@@ -321,4 +321,24 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
     }
+
+    @When("^I create a \"([^\"]*)\" and save it$")
+    public void iCreateAAndSaveIt(String fileName) {
+        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCustomersBatch());
+    }
+
+    @When("^I create a customer with \"([^\"]*)\" from template, edit it with \"([^\"]*)\" and put it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String edit) {
+        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(
+                Config.getCustomersTemplateBatch());
+        batchGenerator.generateRowFromTemplate(edit);
+        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        String row = batchGenerator.buildRow();
+        CommonDataHolder.getInstance().appendToCustomers(row);
+    }
+
+    @When("^I delete the file \"([^\"]*)\" from \"([^\"]*)\"$")
+    public void iDeleteTheFileFrom(String name, String filename) {
+        testDataHandler.removeFileFromLocalDirectory(filename, name);
+    }
 }

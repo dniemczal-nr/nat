@@ -7,10 +7,12 @@ public class CommonDataHolder {
 
     private String customerId;
     private String orgUnit;
+    private String customers;
 
     private CommonDataHolder() {
         customerId = "";
         orgUnit = "";
+        customers = "";
     }
 
     public static CommonDataHolder getInstance() {
@@ -43,5 +45,17 @@ public class CommonDataHolder {
             default:
                 return Config.getCusSloOneQueueName();
         }
+    }
+
+    public String getCustomersBatch() {
+        return customers;
+    }
+
+    public void setCustomers(String customers) {
+        this.customers = customers;
+    }
+
+    public void appendToCustomers(String customerRow) {
+        this.customers += customerRow;
     }
 }

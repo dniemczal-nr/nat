@@ -331,4 +331,7 @@ public class Config {
         return getProperty(sApplicationHostName, false);
     }
 
+    public static String getCustomersTemplateBatch() {
+        return sCustomerTemplateBatch;
+    }
 }
