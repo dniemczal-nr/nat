@@ -26,11 +26,11 @@
 	<contName>TESTBRUKER 1 ASAP</contName>
 	<createdBy>0</createdBy>
 	<creationTimestamp>202211030000</creationTimestamp>
-	<customerId>DNNO4297DisproveOnlySP</customerId>
+	<customerId>DNNO4297MatchOnlySP</customerId>
 	<customerIdType>RE</customerIdType>
 	<customerProspect>P</customerProspect>
 	<customerType>R</customerType>
-	<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+	<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 	<customerStatus77>P</customerStatus77>
 	<customerType77>P</customerType77>
 	<deceasedflag>N</deceasedflag>
@@ -52,7 +52,7 @@
 	<maxIntTrxSize>B</maxIntTrxSize>
 	<meansofintroduction>-1</meansofintroduction>
 	<nationalityCode>NO</nationalityCode>
-	<nationalId>4297DisproveOnlySP</nationalId>
+	<nationalId>4297MatchOnlySP</nationalId>
 	<negativemedia>N</negativemedia>
 	<nrIntTrx>A</nrIntTrx>
 	<nrTrxNaCountries>A</nrTrxNaCountries>
@@ -87,9 +87,9 @@
 			<firstName>Test</firstName>
 			<gender>K</gender>
 			<lastName>Testeson</lastName>
-			<nationalId>4297DisproveOnlySP</nationalId>
+			<nationalId>4297MatchOnlySP</nationalId>
 			<nationalityCode>NO</nationalityCode>
-			<PersonNationalId>4297DisproveOnlySP</PersonNationalId>
+			<PersonNationalId>4297MatchOnlySP</PersonNationalId>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
 			<personType>OWNR</personType>
 			<SelfPEPAssessmentStatus>T</SelfPEPAssessmentStatus>
@@ -97,10 +97,10 @@
 	</cicPersons>
 	<cicAddresses>
 		<cicAddress>
-			<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+			<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 			<line1>Gate 23</line1>
 			<addressType>MAIN</addressType>
-			<AddressId>MAIN_PMNO4297DisproveOnlySP                  </AddressId>
+			<AddressId>MAIN_PMNO4297MatchOnlySP                  </AddressId>
 			<country>NO</country>
 			<FromTimestamp>202211030855</FromTimestamp>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
@@ -109,10 +109,10 @@
 			<zipCode>655</zipCode>
 		</cicAddress>
 		<cicAddress>
-			<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+			<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 			<line1>MAIN</line1>
 			<addressType>CONTR</addressType>
-			<AddressId>CONTR_PMNO4297DisproveOnlySP                 </AddressId>
+			<AddressId>CONTR_PMNO4297MatchOnlySP                 </AddressId>
 			<country>ZZ</country>
 			<FromTimestamp>19000101000000</FromTimestamp>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
@@ -121,10 +121,10 @@
 			<zipCode>-1</zipCode>
 		</cicAddress>
 		<cicAddress>
-			<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+			<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 			<line1>MAIN</line1>
 			<addressType>COM</addressType>
-			<AddressId>COM_PMNO4297DisproveOnlySP                   </AddressId>
+			<AddressId>COM_PMNO4297MatchOnlySP                   </AddressId>
 			<country>ZZ</country>
 			<FromTimestamp>19000101000000</FromTimestamp>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
@@ -174,16 +174,16 @@
 			<PEPPosition>JOSCNS</PEPPosition>
 			<PEPRelationType>PART</PEPRelationType>
 			<PEPSource>CU</PEPSource>
-			<PersonNationalId>4297DisproveOnlySP</PersonNationalId>
+			<PersonNationalId>4297MatchOnlySP</PersonNationalId>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
 			<customercategory>TP</customercategory>
 			<customerStatus77>P</customerStatus77>
 			<customerType77>P</customerType77>
-			<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+			<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 			<organizationUnit77>
 				<code>PMNO</code>
 			</organizationUnit77>
-			<PEPCustomerId77>PMNO4297DisproveOnlySPFAMPEPZECU</PEPCustomerId77>
+			<PEPCustomerId77>PMNO4297MatchOnlySPFAMPEPZECU</PEPCustomerId77>
 		</PEPPerson>
 	</PEPRelationLists>
 	<cicPersons77>
@@ -195,17 +195,17 @@
 			<customercategory>CU</customercategory>
 			<customerStatus77>P</customerStatus77>
 			<customerType77>P</customerType77>
-			<CustomerId77>PMNO4297DisproveOnlySP</CustomerId77>
+			<CustomerId77>PMNO4297MatchOnlySP</CustomerId77>
 			<dob>1935/07/19</dob>
 			<firstName>Test</firstName>
 			<gender>K</gender>
 			<lastName>Testeson</lastName>
-			<nationalId>4297DisproveOnlySP</nationalId>
+			<nationalId>4297MatchOnlySP</nationalId>
 			<nationalityCode>NO</nationalityCode>
 			<organizationUnit77>
 				<code>PMNO</code>
 			</organizationUnit77>
-			<PersonNationalId>4297DisproveOnlySP</PersonNationalId>
+			<PersonNationalId>4297MatchOnlySP</PersonNationalId>
 			<PersonPartyId>DN221103510010849A</PersonPartyId>
 			<publicidtype>OP</publicidtype>
 			<SelfPEPAssessmentStatus>T</SelfPEPAssessmentStatus>
@@ -213,8 +213,8 @@
 	</cicPersons77>
 	<ConnectedParties>
 		<ConnectedParty>
-			<CustomerId1>PMNO4297DisproveOnlySP</CustomerId1>
-			<CustomerId2>PMNO4297DisproveOnlySP</CustomerId2>
+			<CustomerId1>PMNO4297MatchOnlySP</CustomerId1>
+			<CustomerId2>PMNO4297MatchOnlySP</CustomerId2>
 			<Deleted>N</Deleted>
 			<FromTimestamp>202211030000</FromTimestamp>
 			<LinkType>OWNER</LinkType>
@@ -222,8 +222,8 @@
 			<UBOFlag>N</UBOFlag>
 		</ConnectedParty>
 		<ConnectedParty>
-			<CustomerId1>PMNO4297DisproveOnlySP</CustomerId1>
-			<CustomerId2>PMNO4297DisproveOnlySP</CustomerId2>
+			<CustomerId1>PMNO4297MatchOnlySP</CustomerId1>
+			<CustomerId2>PMNO4297MatchOnlySP</CustomerId2>
 			<Deleted>N</Deleted>
 			<FromTimestamp>202211030855</FromTimestamp>
 			<LinkType>SLFPEP</LinkType>

@@ -39,12 +39,10 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following fields are editable
-      | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
-      | CommentText | Y           | 1          | Active Relationships Evaluation |
-      | CommentText | N           | 2          | Active Relationships Evaluation |
-      | CommentText | N           | 3          | Active Relationships Evaluation |
-      | CommentText | N           | 4          | Active Relationships Evaluation |
+    And I check if checkbox in field: "ReEval_Completed" in row: "1" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "2" is disabled and expect "false"
+    And I check if checkbox in field: "ReEval_Completed" in row: "3" is disabled and expect "false"
+    And I check if checkbox in field: "ReEval_Completed" in row: "4" is disabled and expect "false"
     And I logout from application
 
     Examples:
@@ -90,13 +88,11 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
     When I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "LOW RISK" and Comment
-    Then I check if following fields are editable
-      | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                     |
-      | CommentText | Y           | 1          | PEP Risk Relationship Evaluation |
-      | CommentText | Y           | 2          | PEP Risk Relationship Evaluation |
-      | CommentText | Y           | 3          | PEP Risk Relationship Evaluation |
-      | CommentText | N           | 4          | PEP Risk Relationship Evaluation |
-      | CommentText | N           | 5          | PEP Risk Relationship Evaluation |
+    Then I check if checkbox in field: "ReEval_Completed" in row: "1" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "2" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "3" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "4" is disabled and expect "false"
+    And I check if checkbox in field: "ReEval_Completed" in row: "5" is disabled and expect "false"
     And I logout from application
 
     Examples:
@@ -109,13 +105,11 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following fields are editable
-      | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
-      | CommentText | Y           | 1          | Active Relationships Evaluation |
-      | CommentText | Y           | 2          | Active Relationships Evaluation |
-      | CommentText | Y           | 3          | Active Relationships Evaluation |
-      | CommentText | N           | 4          | Active Relationships Evaluation |
-      | CommentText | N           | 5          | Active Relationships Evaluation |
+    And I check if checkbox in field: "ReEval_Completed" in row: "1" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "2" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "3" is disabled and expect "true"
+    And I check if checkbox in field: "ReEval_Completed" in row: "4" is disabled and expect "false"
+    And I check if checkbox in field: "ReEval_Completed" in row: "5" is disabled and expect "false"
     And I logout from application
 
     Examples:

@@ -148,16 +148,16 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
 #    And I logout from application
 
   @DNBPLATMIG-2010
-  @DNBPLATMIG-1202
-  @DNBPLATMIG-2268
-  Scenario: [DNBPLATMIG-2010][DNBPLATMIG-1202][DNBPLATMIG-2268] Change PEP risk for Contact person Related customer Screen test (PEP list)
+    @DNBPLATMIG-1202
+    @DNBPLATMIG-2268
+  Scenario Outline: [DNBPLATMIG-2010][DNBPLATMIG-1202][DNBPLATMIG-2268] Change PEP risk for Contact person Related customer Screen test (PEP list)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Linked To" if it is not opened
-    And I enter value: "Jens Stoltenberg" to text field: "SUBJECT_NAME"
+    And I enter value: "<custID>" to text field: "SUBJECT_SOURCE_REF_ID"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
     And I select value: "Active" from dropdown list: "ACTIVE_FLAG"
@@ -203,6 +203,10 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I logout from application
+
+    Examples:
+      | custID      |
+      | 1111075278A |
 
   @DNBPLATMIG-2387
   @DNBPLATMIG-3180
