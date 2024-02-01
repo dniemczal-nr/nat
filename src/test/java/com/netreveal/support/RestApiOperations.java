@@ -84,6 +84,22 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         return wlmResultValues;
     }
 
+    public String getRtMessageAlertIdInfoFromResponseBody(String xmlResponseBody) {
+        xmlResponseBody = xmlResponseBody.replace("\\n", "");
+        xmlResponseBody = xmlResponseBody.replace("\"", "");
+        String extractedWlmResult = testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+                "/result/alertID");
+        Map<String, String> wlmResultValues = new HashMap<>();
+
+        //wlmResultValues.put("messageResult", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+        //"/results//key[text()='trxId']//following-sibling::value"));
+        //wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
+
+        wlmResultValues.put("messageResult", extractedWlmResult);
+
+        return extractedWlmResult;
+    }
+
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
@@ -96,6 +112,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String responseBody = sendRequestToProcessRtMessage(line);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+                scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
                 line = reader.readLine();
                 System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
             }
