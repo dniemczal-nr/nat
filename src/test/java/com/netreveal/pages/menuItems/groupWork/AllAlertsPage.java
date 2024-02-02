@@ -291,6 +291,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
 
+    @FindBy(xpath = "//a[contains(@title, 'Select Generic View')]")
+    private WebElement switchToGenericView;
+
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
@@ -1109,6 +1112,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!pageView.equals("View: Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
+        }
+        return true;
+    }
+
+    public boolean assertThatIAmOnGenericScreen() {
+        String pageView = allAlertPageViewButton.getText();
+        if (!pageView.equals("View: Generic")) {
+            waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
+            waits.waitForElementToBeClickableAndClick(switchToGenericView);
         }
         return true;
     }
