@@ -146,9 +146,9 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status | customer         | customer2          | poSelectedNumberA_B               |
-      | CDD - Customer Acceptance | Triage | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
-      | CDD - Employee            | New    | Jens Stoltenberg | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
+      | domain                    | status              | customer         | customer2          | poSelectedNumberA_B               |
+      | CDD - Customer Acceptance | Under Investigation | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
+      | CDD - Employee            | New                 | Jens Stoltenberg | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
 
   @DNBPLATMIG-3174
   Scenario Outline: WLM Case - removed before Create Altinn Report
@@ -250,7 +250,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
       | domain                    | status | customer     | action   |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | Reassign |
       | AML - Manual              | Triage | SAMI ELSSEID | Reassign |
-      | AML - External            | Triage | SAMI ELSSEID | Assign   |
+      | AML - External            | Linked | SAMI ELSSEID | Assign   |
       | AML - Employee            | Triage | SAMI ELSSEID | Reassign |
 
   @DNBPLATMIG-3174
@@ -293,7 +293,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
     Examples:
       | domain                    | status | customer         |
-      | CDD - Customer Acceptance | Triage | CHARLES TAYLOR   |
+      | CDD - Customer Acceptance | Linked | CHARLES TAYLOR   |
       | CDD - Employee            | New    | Jens Stoltenberg |
 
   @DNBPLATMIG-3174

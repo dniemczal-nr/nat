@@ -33,7 +33,7 @@ public class AdministrationStepDefs extends BasePage<AdministrationStepDefs> {
         try {
             //unlocking entities when build is successful
             try {
-                genericStepDefs.iClickOnCheckBoxWithName("allbox");
+                genericStepDefs.iClickOnCheckBoxWithName("allbox_lock_manager_section_interactiveListTable");
                 genericStepDefs.iClickButtonWithLabel("Unlock Entity");
                 genericStepDefs.iClickButtonWithLabelinPopup("Save");
                 //when something goes wrong with the build, structure of unlocking entities looks different
