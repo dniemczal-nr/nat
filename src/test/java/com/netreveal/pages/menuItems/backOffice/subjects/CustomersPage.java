@@ -287,8 +287,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("customerName", firstMatchingCustomerName.getText());
     }
 
+    public void searchRememberedCustomerId() {
+        driver.findElement(By.id("EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"))
+                .sendKeys(scenarioDataContainer.getValue("customerId"));
+    }
+
     public void searchRememberedCustomerName() {
-        waits.waitForElementVisibility(firstMatchingCustomerName);
         driver.findElement(By.id("EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerName_7"))
                 .sendKeys(scenarioDataContainer.getValue("customerName"));
     }

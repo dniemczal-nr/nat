@@ -2572,19 +2572,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I make sure that select view is set to \"(.*)\" on All Alerts Page$")
-    public void iMakeSureThatSelectViewIsSetToOnAllAlertsPage(String view) {
-        By selectViewArrow = By.xpath("//a[contains(@title,'Select View')]/span");
-        waits.waitForElementToBeClickableAndClick(selectViewArrow);
-        if (view.equals("Generic")) {
-            By selectGenericView = By.xpath("//a[contains(@title,'Select Generic')]/span");
-            waits.waitForElementToBeClickableAndClick(selectGenericView);
-        } else if (view.equals("Watch List Manager")) {
-            By selectWatchListView = By.xpath("//a[contains(@title,'Select Watch List Manager')]/span");
-            waits.waitForElementToBeClickableAndClick(selectWatchListView);
-        }
-    }
-
     @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldWithLabel(String text, String fieldName) throws Throwable {
         String xpath = ".//div[@class='" + fieldName + "' and text()='" + text + "']";

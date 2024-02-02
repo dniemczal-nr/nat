@@ -40,6 +40,25 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putUsers(usersList);
     }
 
+    public boolean checkTimestampsForId() {
+        netRevealDatabase.loadQueryResultSet("SELECT \n"
+                        + "latest_open_timestamp, ww_creation_timestamp\n"
+                        + "FROM\n"
+                        + "ALERT_HEADER\n"
+                        + "WHERE\n"
+                        + "alert_identifier = '" + scenarioDataContainer.getValue("alertId") + "';");
+
+        ArrayList<String> latestOpenTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "latest_open_timestamp");
+        ArrayList<String> wwCreationTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "ww_creation_timestamp");
+        if ( latestOpenTimestamp.toString().equals(wwCreationTimestamp.toString())) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

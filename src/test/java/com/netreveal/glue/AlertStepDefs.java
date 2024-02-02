@@ -7,6 +7,7 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -57,6 +58,25 @@ public class AlertStepDefs {
     public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
+
+    @When("^I make sure that ID is set to descending on All Alerts Page$")
+    public void iMakeSureThatIdIsSetTodescendingOnCustomersPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.idIsDescending();
+    }
+
+    @When("^I make sure that select view is set to \"(.*)\" on All Alerts Page$")
+    public void iMakeSureThatSelectViewIsSetToOnAllAlertsPage(String view) {
+        By selectViewArrow = By.xpath("//a[contains(@title,'Select View')]/span");
+        allAlertsPage.waits.waitForElementToBeClickableAndClick(selectViewArrow);
+        if (view.equals("Generic")) {
+            By selectGenericView = By.xpath("//a[contains(@title,'Select Generic')]/span");
+            allAlertsPage.waits.waitForElementToBeClickableAndClick(selectGenericView);
+        } else if (view.equals("Watch List Manager")) {
+            By selectWatchListView = By.xpath("//a[contains(@title,'Select Watch List Manager')]/span");
+            allAlertsPage.waits.waitForElementToBeClickableAndClick(selectWatchListView);
+        }
     }
 
     @When("^I am clearing search criteria on All Alerts Page$")

@@ -655,6 +655,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return assignment.getText();
     }
 
+    public void idIsDescending() {
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        }
+    }
+
     public boolean isAlertIdentifierClickable() {
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(firstAlert);
