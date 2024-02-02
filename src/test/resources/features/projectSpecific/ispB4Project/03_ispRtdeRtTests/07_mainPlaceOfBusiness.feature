@@ -20,6 +20,9 @@ Feature: Testing Main place of business risk scenario
       | 80026   | AF              | KAFKA-REQUEST | 55000 | P    |
       | 80026   | AF              | KAFKA-REQUEST | 55000 | C    |
       | 80026   | FR              | KAFKA-REQUEST | 0     | C    |
+      | 80007   | GA              | KAFKA-REQUEST | 5000  | P    |
+      | 80007   | GA              | KAFKA-REQUEST | 5000  | C    |
+      | 80007   | FR              | KAFKA-REQUEST | 0     | C    |
 
 
 

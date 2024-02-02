@@ -21,6 +21,10 @@ Feature: Testing Customer segment risk scenario
       | 80026   | PUBLIC   | KAFKA-REQUEST | 0     | C    |
       | 80026   | PRIVBANK | KAFKA-REQUEST | 5000  | P    |
       | 80026   | PUBLIC   | KAFKA-REQUEST | 0     | P    |
+      | 80007   | PRIVBANK | KAFKA-REQUEST | 55000 | C    |
+      | 80007   | PUBLIC   | KAFKA-REQUEST | 1     | C    |
+      | 80007   | PRIVBANK | KAFKA-REQUEST | 55000 | P    |
+      | 80007   | PUBLIC   | KAFKA-REQUEST | 1     | P    |
 
 
 

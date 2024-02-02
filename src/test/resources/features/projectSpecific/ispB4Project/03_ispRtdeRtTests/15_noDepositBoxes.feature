@@ -20,6 +20,9 @@ Feature: Testing Number of safe deposit boxes risk scenario
       | 80026   | 0                | KAFKA-REQUEST | 0     | P    |
       | 80026   | 1                | KAFKA-REQUEST | 150   | P    |
       | 80026   | 1                | KAFKA-REQUEST | 150   | C    |
+      | 80007   | 0                | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 1                | KAFKA-REQUEST | 1     | P    |
+      | 80007   | 1                | KAFKA-REQUEST | 1     | C    |
 
 
 

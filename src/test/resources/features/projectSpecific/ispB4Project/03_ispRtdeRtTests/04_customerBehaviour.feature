@@ -20,6 +20,9 @@ Feature: Testing Customer behaviour scenario
       | 80026   | 02   | KAFKA-REQUEST | 5000  | P    |
       | 80026   | 09   | KAFKA-REQUEST | 0     | P    |
       | 80026   | 02   | KAFKA-REQUEST | 0     | C    |
+      | 80007   | 02   | KAFKA-REQUEST | 5000  | P    |
+      | 80007   | 09   | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 02   | KAFKA-REQUEST | 0     | C    |
 
 
 

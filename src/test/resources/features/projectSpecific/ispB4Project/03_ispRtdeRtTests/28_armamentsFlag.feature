@@ -20,6 +20,9 @@ Feature: Testing Armaments flag risk scenario
       | 80026   | Y       | KAFKA-REQUEST | 5000  | C    |
       | 80026   | N       | KAFKA-REQUEST | 0     | C    |
       | 80026   | Y       | KAFKA-REQUEST | 0     | P    |
+      | 80007   | Y       | KAFKA-REQUEST | 5000  | C    |
+      | 80007   | N       | KAFKA-REQUEST | 0     | C    |
+      | 80007   | Y       | KAFKA-REQUEST | 0     | P    |
 
 
 

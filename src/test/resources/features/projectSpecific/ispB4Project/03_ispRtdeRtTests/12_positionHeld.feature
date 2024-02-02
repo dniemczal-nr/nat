@@ -20,6 +20,9 @@ Feature: Testing Position held risk scenario
       | 80026   | 01      | KAFKA-REQUEST | 1500  | P    |
       | 80026   | 04      | KAFKA-REQUEST | 0     | P    |
       | 80026   | 01      | KAFKA-REQUEST | 0     | C    |
+      | 80007   | 01      | KAFKA-REQUEST | 1500  | P    |
+      | 80007   | 04      | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 01      | KAFKA-REQUEST | 0     | C    |
 
 
 

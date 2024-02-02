@@ -21,3 +21,7 @@ Feature: Testing Economic group risk scenario
       | 80026   | 04      | KAFKA-REQUEST | 55000 | C    |
       | 80026   | 99      | KAFKA-REQUEST | 0     | P    |
       | 80026   | 99      | KAFKA-REQUEST | 0     | C    |
+      | 80007   | 04      | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 04      | KAFKA-REQUEST | 0     | C    |
+      | 80007   | 99      | KAFKA-REQUEST | 0     | P    |
+
