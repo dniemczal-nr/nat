@@ -26,7 +26,7 @@ public class DatabaseStepDefs {
     @Then("^I make sure that on DB Timestamps have same value for remembered Alert ID$")
     public void iMakeSureThatOnDbTimestampsHaveSameWalueForRememberedAlertId() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        databaseDataHandler.checkTimestampsForId();
+        assertThat(databaseDataHandler.checkTimestampsForId()).isTrue();
     }
 
     @Given("I get and store example WLM alerts from DB")

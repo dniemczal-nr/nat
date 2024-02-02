@@ -107,7 +107,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         try {
             reader = new BufferedReader(new FileReader(xmlMessagesFileName));
             String line = reader.readLine();
-
             while (line != null && !line.equals("")) {
                 String responseBody = sendRequestToProcessRtMessage(line);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
@@ -134,14 +133,16 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             String endString = "</CustomerSourceUniqueId>";
             String result = findSubstringBetween(line, startString, endString);
             String tempLine = line;
-            Pattern pattern = Pattern.compile("(?<=-\\D*)(\\d+)$");
+            Pattern pattern = Pattern.compile("(?<=_)\\d*$|(?<=-)\\d*$");
             Matcher matcher = pattern.matcher(result);
 
             if (matcher.find()) {
 
                 String originalNumbers = matcher.group();
-                String updatedNumbers = String.format("%03d", Integer.parseInt(originalNumbers) + 1);
-                String updatedString = result.replaceAll("(?<=-\\D*)\\d+$", updatedNumbers);
+                String updatedNumbers = String.format("%0" + originalNumbers.length() + "d",
+                        Integer.parseInt(originalNumbers) + 1);
+                String updatedString = result.replaceAll("(?<=_)\\d*$|(?<=-)\\d*$", updatedNumbers);
+                scenarioDataContainer.putValue("customerId", updatedString);
                 tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
             }
 

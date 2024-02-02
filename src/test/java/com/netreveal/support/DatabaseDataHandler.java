@@ -46,15 +46,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                         + "FROM\n"
                         + "ALERT_HEADER\n"
                         + "WHERE\n"
-                        + "alert_identifier = 'CDDIDV1283136';");
+                        + "alert_identifier = '" + scenarioDataContainer.getValue("alertId") + "';");
 
         ArrayList<String> latestOpenTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "latest_open_timestamp");
-        System.out.println(latestOpenTimestamp);
         ArrayList<String> wwCreationTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "ww_creation_timestamp");
-        System.out.println();
-        if ( latestOpenTimestamp == wwCreationTimestamp ) {
+        if ( latestOpenTimestamp.toString().equals(wwCreationTimestamp.toString())) {
             return true;
         } else {
             return false;
