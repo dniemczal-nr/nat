@@ -16,13 +16,13 @@ Feature: CDD - 013 - Customer - Re-work the CDD Alert with Recommended To Accept
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that I am on the Watch List Manager screen on All Alerts Page
-    Then I filter the result by "Recommend to Accept" status on All Alerts Page
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2020 |
-      | Active/Inactive      | Active     |
-      | Type/Sub-Type        | CDD - ODD  |
+      | field                | value               |
+      | Created Between/From | 01/01/2020          |
+      | Active/Inactive      | Active              |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Status               | Recommend to Accept |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Rework" on CDD Alert Details Page
     And I add and save comment on the Reason and Comment page

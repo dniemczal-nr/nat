@@ -2274,10 +2274,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectAssignToMeLink();
     }
 
-    @Then("I assert that I am on the Watch List Manager screen on All Alerts Page")
-    public void iAssertThatIAmOnTheWatchListManagerScreenOnAllAlertsPage() {
+    @Then("I assert that I am on the {string} screen on All Alerts Page")
+    public void iAssertThatIAmOnTheScreenOnAllAlertsPage(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+        if (viewName.equals("Watch List Manager")) {
+            assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+        } else {
+            assertThat(allAlertsPage.assertThatIAmOnGenericScreen()).isTrue();
+        }
     }
 
     @When("I go to the the Audit Log on Alert Details Page")

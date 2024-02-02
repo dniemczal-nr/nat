@@ -16,13 +16,13 @@ Feature: CDD - 007 - Customer - Recommend to Accept
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that I am on the Watch List Manager screen on All Alerts Page
-    Then I filter the result by "Under Investigation" status on All Alerts Page
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2020 |
-      | Active/Inactive      | Active     |
-      | Type/Sub-Type        | CDD - ODD  |
+      | field                | value               |
+      | Created Between/From | 01/01/2020          |
+      | Active/Inactive      | Active              |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Status               | Under Investigation |
     Then I assert that first alert status is "Under Investigation" on the All Alerts Page
     And I select the first not locked CDD Alert on the All Alerts Page
     And I select key action "Recommend to Accept" on CDD Alert Details Page
