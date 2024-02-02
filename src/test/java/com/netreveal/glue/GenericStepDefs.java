@@ -2563,6 +2563,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"(.*)\" to text field with title: \"(.*)\"$")
+    public void iEnterValueToTextFieldWithTitle(String value, String title) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='" + title + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldWithLabel(String text, String fieldName) throws Throwable {
         String xpath = ".//div[@class='" + fieldName + "' and text()='" + text + "']";
