@@ -20,6 +20,9 @@ Feature: Testing Second level SAR risk scenario
       | 80026   | 01           | KAFKA-REQUEST | 5000  | P    |
       | 80026   | 01           | KAFKA-REQUEST | 5000  | C    |
       | 80026   | 99           | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 01           | KAFKA-REQUEST | 5000  | P    |
+      | 80007   | 01           | KAFKA-REQUEST | 5000  | C    |
+      | 80007   | 99           | KAFKA-REQUEST | 0     | P    |
 
 
 

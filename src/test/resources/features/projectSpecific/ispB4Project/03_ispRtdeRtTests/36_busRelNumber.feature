@@ -23,3 +23,8 @@ Feature: Testing Business relationship number risk scenario
       | 80026   | 3          | KAFKA-REQUEST | 1     | C    | SME               |
       | 80026   | 6          | KAFKA-REQUEST | 1     | C    | PRIVBANK          |
       | 80026   | 10         | KAFKA-REQUEST | 3     | C    | PERS - Upper Mass |
+      | 80007   | 0          | KAFKA-REQUEST | 0     | C    | PUBLIC            |
+      | 80007   | 2          | KAFKA-REQUEST | 0     | C    | INST              |
+      | 80007   | 3          | KAFKA-REQUEST | 1     | C    | SME               |
+      | 80007   | 6          | KAFKA-REQUEST | 1     | C    | PRIVBANK          |
+      | 80007   | 10         | KAFKA-REQUEST | 3     | C    | PERS - Upper Mass |

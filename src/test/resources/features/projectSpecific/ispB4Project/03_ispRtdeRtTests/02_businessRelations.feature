@@ -21,5 +21,10 @@ Feature: Testing Business relations with main customers and providers scenario
       | 80026   | 00       | KAFKA-REQUEST | 0     |
       | 80026   | 99       | KAFKA-REQUEST | 0     |
       | 80026   | 99,01,02 | KAFKA-REQUEST | 3     |
+      | 80007   | 01       | KAFKA-REQUEST | 55000 |
+      | 80007   | 02       | KAFKA-REQUEST | 55000 |
+      | 80007   | 00       | KAFKA-REQUEST | 0     |
+      | 80007   | 99       | KAFKA-REQUEST | 0     |
+      | 80007   | 99,01,03 | KAFKA-REQUEST | 55000 |
 
 
