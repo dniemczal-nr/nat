@@ -3221,13 +3221,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iCheckIfCheckboxInFieldInRowIsDisabledAndExpect(String fieldName, int rowNo, String expectation) {
         String checkboxXpath = String.format("(//td[contains(@class, '%s')]//input[contains(@type, 'checkbox')])[%d]",
                 fieldName, rowNo);
-        String isEnabled;
-        if (driver.findElement(By.xpath(checkboxXpath)).isEnabled()) {
-            isEnabled = "true";
-        } else {
-            isEnabled = "false";
-        }
-        assertThat(isEnabled.equals(expectation)).isTrue();
+        assertThat(driver.findElement(By.xpath(checkboxXpath)).isEnabled()).isEqualTo(Boolean.valueOf(expectation));
     }
 
     /**
