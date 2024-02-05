@@ -26,6 +26,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
+    private WebElement firstUserFromList;
+
     @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
     private WebElement mainCustomerId;
 
@@ -1098,7 +1101,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(massAssignButton);
         searchEimUsername.sendKeys(username);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
         provideActionComment();
     }
 
