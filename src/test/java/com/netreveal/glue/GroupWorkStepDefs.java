@@ -2298,14 +2298,14 @@ public class GroupWorkStepDefs {
         }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
-                .getActionFromAuditLog());
-        assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
-                .getStatusBeforeFromAuditLog());
-        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
-                .getStatusAfterFromAuditLog());
-        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
-                .getAuditReasonFromLog());
+        assertThat(alertDetailsManualPage
+                .getActionFromAuditLog()).isEqualTo(list.get(0).get("Action"));
+        assertThat(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog()).isEqualTo(list.get(0).get("Status Before"));
+        assertThat(alertDetailsManualPage
+                .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")
