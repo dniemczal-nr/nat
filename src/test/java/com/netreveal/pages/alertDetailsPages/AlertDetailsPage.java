@@ -216,6 +216,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "NORDWLM_CSSSelectReasonAndComment_Email":
             case "WLM__SelectReasonAndComment_Edit":
             case "WLM__SelectReasonCommentFlags":
+            case "NORDWLM__uiBatchSecuritiesAlert":
             case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
             case "WLM__SelectReasonAndComment_GetNext":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory":
