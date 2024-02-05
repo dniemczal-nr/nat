@@ -2784,34 +2784,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchForUserToAssignTo(String user) {
-        switch (user) {
-            case "cdd investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddInvestigatorFromList);
-                cddInvestigatorFromList.click();
-                break;
-            case "wlm investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(wlmInvestigatorFromList);
-                wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddSupervisorFromList);
-                cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
-        }
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForElementVisibility(cddInvestigatorFromList);
+        cddInvestigatorFromList.click();
     }
 
     public void leaveAndSaveComment() {
