@@ -19,7 +19,12 @@ Feature: Testing Unwanted flag risk scenario
       | orgUnit | unwantedFlag | expected      | value   | Type |
       | 80026   | Y            | KAFKA-REQUEST | 1000000 | P    |
       | 80026   | Y            | KAFKA-REQUEST | 1000000 | C    |
+      | 80026   | N            | KAFKA-REQUEST | 0       | P    |
       | 80026   | N            | KAFKA-REQUEST | 0       | C    |
+      | 80007   | Y            | KAFKA-REQUEST | 1000000 | P    |
+      | 80007   | Y            | KAFKA-REQUEST | 1000000 | C    |
+      | 80007   | N            | KAFKA-REQUEST | 0       | P    |
+      | 80007   | N            | KAFKA-REQUEST | 0       | C    |
 
 
 

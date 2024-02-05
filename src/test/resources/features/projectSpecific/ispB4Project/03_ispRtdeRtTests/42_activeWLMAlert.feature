@@ -21,3 +21,7 @@ Feature: Testing Active WLM alert risk scenario
       | 80026   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
       | 80026   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 80026   | KAFKA-REQUEST | 0     | C    | John Doe         |
+      | 80007   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
+      | 80007   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80007   | KAFKA-REQUEST | 0     | P    | John Doe         |
+      | 80007   | KAFKA-REQUEST | 0     | C    | John Doe         |
