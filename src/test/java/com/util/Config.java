@@ -334,4 +334,8 @@ public class Config {
     public static String getCustomersTemplateBatch() {
         return sCustomerTemplateBatch;
     }
+
+    public static String getAccountsTemplateBatch() {
+        return sAccountTemplateBatch;
+    }
 }

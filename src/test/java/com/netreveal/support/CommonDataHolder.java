@@ -2,17 +2,27 @@ package com.netreveal.support;
 
 import com.util.Config;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CommonDataHolder {
     private static CommonDataHolder dataHolderInstance;
 
     private String customerId;
     private String orgUnit;
     private String customers;
+    private List<String> processedCustomerIds;
+    private String accounts;
+    private String accountId;
+    private String cusAccLink;
 
     private CommonDataHolder() {
         customerId = "";
         orgUnit = "";
         customers = "";
+        processedCustomerIds = new ArrayList<>();
+        accounts = "";
+        cusAccLink = "";
     }
 
     public static CommonDataHolder getInstance() {
@@ -57,5 +67,26 @@ public class CommonDataHolder {
 
     public void appendToCustomers(String customerRow) {
         this.customers += customerRow;
+    }
+
+    public void addToProcessedCustomers(String id) {
+        processedCustomerIds.add(id);
+    }
+
+    public String getAccounts() {
+        return accounts;
+    }
+
+    public void appendToAccounts(String account) {
+        accounts += account;
+        cusAccLink += String.format("%s|%s|||\n", accountId, customerId);
+    }
+
+    public void setAccountId(String accountId) {
+        this.accountId = accountId;
+    }
+
+    public String getCusAccLink() {
+        return this.cusAccLink;
     }
 }

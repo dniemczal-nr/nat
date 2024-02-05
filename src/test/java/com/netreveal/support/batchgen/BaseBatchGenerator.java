@@ -1,4 +1,6 @@
-package com.netreveal.support;
+package com.netreveal.support.batchgen;
+
+import com.netreveal.support.CommonDataHolder;
 
 public abstract class BaseBatchGenerator {
     protected final String ifsTemplate;
