@@ -18,5 +18,5 @@ Feature: 05 Processing Product data for rtde tests
 
     Examples:
       | filename                         | filepath                   | orgunit |
-      | PRODUCT_SOURCE_TYPE_YYYYMMDD.txt | ./testFiles/isp/cdd/80026/ | 80026   |
       | PRODUCT_YYYYMMDD.txt             | ./testFiles/isp/cdd/80026/ | 80026   |
+      | PRODUCT_SOURCE_TYPE_YYYYMMDD.txt | ./testFiles/isp/cdd/80026/ | 80026   |
