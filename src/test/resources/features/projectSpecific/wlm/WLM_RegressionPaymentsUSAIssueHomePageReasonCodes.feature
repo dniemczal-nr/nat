@@ -22,7 +22,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] WLM - Regression Payments USA issue Home Pag
       | False match, but potential hit | REASON_CODE         |
       | Real hit                       | REASON_CODE         |
     When I select value: "Request Block" from dropdown list with name: "ACTION_CODE"
-    And I click button with label: "Perform"
+    And I click button with label: "Save"
     And I select value: "Block" from dropdown list with name: "ACTION_CODE"
     Then I see following values in dropdown field
       | VALUE                                                            | DROPDOWN FIELD NAME |
@@ -33,6 +33,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] WLM - Regression Payments USA issue Home Pag
       | Manually inserted due to internal policy/compliance (other bank) | REASON_CODE         |
       | Manually inserted due to blocked payment (other bank)            | REASON_CODE         |
       | Other                                                            | REASON_CODE         |
+  And I logout from application
 
   @DNBPLATMIG-5057_2
   Scenario Outline: Blocking alerts from All Alerts Page
@@ -48,6 +49,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] WLM - Regression Payments USA issue Home Pag
       | <value1> | REASON_CODE         |
       | <value2> | REASON_CODE         |
       | <value3> | REASON_CODE         |
+    And I logout from application
 
     Examples:
       | status          | action  | value1                                                     | value2                                                           | value3                                                |

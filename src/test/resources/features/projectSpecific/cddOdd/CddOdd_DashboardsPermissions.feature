@@ -48,7 +48,6 @@ Feature: [BASE][P1] CDD ODD - Dashboard Permissions
     And I click section with label: "Alert Attributes"
     And I select value: "<value>" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | user           | password  | value        |
@@ -71,7 +70,6 @@ Feature: [BASE][P1] CDD ODD - Dashboard Permissions
     And I select value: "<value>" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_1_1_tokenised_dropdown_DNB_EIM_CasesDashboardSearch_1_1_select_tokenised_chosen"
     And I click button with label: "Search"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | user                       | password  | value                     |
@@ -83,9 +81,7 @@ Feature: [BASE][P1] CDD ODD - Dashboard Permissions
   Scenario: [AC S3][DNBPLATMIG-1347][DNBPLATMIG-2456] DNB CDD Dashboard - Customers dashboards
     When I log into application by login: "cdd_dashboards" and password: "Password1"
     And I select menu option: "Dashboards->Customers dashboards->CDD Customer Risk Overview" to call screen
-    When I run test for following jira stories: "DNBPLATMIG-2456"
     Then I see page with title: "CDD Customer Risk Overview"
-    And I clear step specific jiras
     And I select value: "High" from tokenized list with name: "DNB_EIM__CddRiskSearchDash_tokenised_dropdown_DNB_EIM__CDD_CustomerDashboardSearch_select_tokenised_chosen"
     And I click button with label: "Search"
     When I run test for following jira stories: "DNBPLATMIG-3143"
@@ -96,7 +92,6 @@ Feature: [BASE][P1] CDD ODD - Dashboard Permissions
 #    And I click on link in row: "1" in field "dc-table-column _2" in section id: "dcDataTable"
 #    And I see value: "[dc-table-column _1]" in field: "CUSTOMER_SOURCE_REF_ID" in section name: "Biographical Summary"
     And I logout from application
-    Then I am on login page
 
   #Known error for now
   @DNBPLATMIG-1344

@@ -3217,6 +3217,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(expectedEditable).isEqualTo(isEditable);
     }
 
+    @Then("^I check if checkbox in field: \"([^\"]*)\" in row: \"(\\d*)\" is disabled and expect \"([true|false]*)\"$")
+    public void iCheckIfCheckboxInFieldInRowIsDisabledAndExpect(String fieldName, int rowNo, String expectation) {
+        String checkboxXpath = String.format("(//td[contains(@class, '%s')]//input[contains(@type, 'checkbox')])[%d]",
+                fieldName, rowNo);
+        assertThat(driver.findElement(By.xpath(checkboxXpath)).isEnabled()).isEqualTo(Boolean.valueOf(expectation));
+    }
+
     /**
      * It checks if the editable field in the row on section contains the expected value. If no the step (scenario)
      * will fail.

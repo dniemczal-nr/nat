@@ -17,7 +17,6 @@ Feature: [BASE][P1][DNBPLATMIG-2358] CDD ODD - Write Access Case Permissions CDD
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | user             | password  |

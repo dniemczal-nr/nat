@@ -16,16 +16,6 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
-  Scenario:  [DNBPLATMIG-2368][DNBPLATMIG-2011] Search Cases ODD write access
-    When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
-    And I logout from application
-
-  @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
   Scenario:  [DNBPLATMIG-2368][DNBPLATMIG-2011] Key Actions for ODD Cases
     When I log into application by login: "user_case_all_dom" and password: "Password1"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"

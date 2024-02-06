@@ -372,13 +372,40 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-2828
   @DNBPLATMIG-2733
   @DNBPLATMIG-2410
-    # Not closed when excluded alert
-  Scenario: [DNBPLATMIG-1257][DNBPLATMIG-2690][DNBPLATMIG-2828][DNBPLATMIG-2733][DNBPLATMIG-2410] Check Mass close WLM Action on Homepage
+  Scenario: Preparing Alert to the next scenario: New -> Under Investigation
+    # There is lack of alerts with Under Investigation status and plenty of alerts with status New. 
+    # This ones with Under Investigation status are 'corrupted' and they can't be used for the below
+    # scenario
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Batch Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click on tab with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+
+  @DNBPLATMIG-1257
+  @DNBPLATMIG-2690
+  @DNBPLATMIG-2828
+  @DNBPLATMIG-2733
+  @DNBPLATMIG-2410
+    # Not closed when excluded alert
+  Scenario: [DNBPLATMIG-1257][DNBPLATMIG-2690][DNBPLATMIG-2828][DNBPLATMIG-2733][DNBPLATMIG-2410] Check Mass close WLM Action on Homepage
+    # There is lack of alerts with Under Investigation status and plenty of alerts with status New. 
+    # This ones with Under Investigation status are 'corrupted' and they can't be used for the below
+    # scenario
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "WLM Batch Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click on tab with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I click WLM Key Action button with label: "Assign To Me"
+    Then I see alert status: "Under Investigation"
+    When I go to Home Page
+    And I click on tab with label: "WLM Batch Alerts"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     And I enter value: "Under Investigation" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
     And I click icon button with hint: "WLM - Batch Mass Action"
     And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section
     And I click button with label: "Save" in popup section

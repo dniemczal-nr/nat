@@ -19,23 +19,18 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I run test for following jira stories: "DNBPLATMIG-1865"
     Then I see value: "View" in field: "cell_DNB_XML_Report" in row: "1" in section name: "Customer CDD Risk History"
     When I clear step specific jiras
-    And I run rescore on current customer
+    And I run rescore on current customer with specified comment: "<comment>"
     And I run test for following jira stories: "DNBPLATMIG-2962"
     When I click button with label: "Rescore"
     Then I see value: "Warning: A new score will be calculated 20 seconds after you click the submit button." in field: "WARNING_1" in popup section
     When I click button with label: "Cancel" in popup section
     And I clear step specific jiras
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE          | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | AT Comment     | cell_CDD_Comment     | 1          | Customer CDD Risk History |
-      | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID      |
-      | 0101070010B |
+      | custID      | comment         |
+      | 0101070010B | DNBPLATMIG-3303 |
 
   @DNBPLATMIG-2418
     @DNBPLATMIG-3125
@@ -43,16 +38,13 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     @DNBPLATMIG-3126
     @DNBPLATMIG-3303
   Scenario Outline: [AC S1][AC S3] Performing rescoring by dnb_norwegian_aml_investigator (2nd rescore)
-    And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
-    And I click button with label: "Rescore"
-    And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
-    And I click button with label: "Submit" in popup section
-    And I wait and refresh after rescore
-    Then I see following values in table
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    And I see following values in table
       | VALUE            | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | New Rescore 2    | cell_CDD_Comment     | 1          | Customer CDD Risk History |
       | Aml Investigator | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
     When I run test for following jira stories: "DNBPLATMIG-3126"
     And I click element with label: "Audit Log"
@@ -72,22 +64,17 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I enter value: "admin lastname" to text field: "PERFORMED_BY_SUBJECT"
     And I click button with label: "Search"
     Then I see value: "admin lastname" in cell: "4" in row: "1" in section id: "EIM_CustHistoryAuditLogMatchingList"
-    And I clear step specific jiras
-    And I click element with label: "CDD Risk"
-    And I click button with label: "Rescore"
-    And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
-    And I click button with label: "Submit" in popup section
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
+    When I clear step specific jiras
+    And I run rescore on current customer with specified comment: "<secondComment>"
+    Then I wait and refresh after rescore, check value with name: "<secondComment>"
+    And I see following values in table
       | VALUE            | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | New Rescore      | cell_CDD_Comment     | 1          | Customer CDD Risk History |
       | Aml Investigator | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
     And I logout from application
 
     Examples:
-      | custID      |
-      | 0101070010B |
+      | custID      | comment                | secondComment          |
+      | 0101070010B | DNBPLATMIG-3303 vol. 2 | DNBPLATMIG-3303 vol. 3 |
 
   @DNBPLATMIG-2418
     @DNBPLATMIG-3125
@@ -97,22 +84,12 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
   Scenario Outline: [AC S1][AC S3] Performing rescoring by dnb_norwegian_aml_investigator (3rd rescore)
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "<custID>"
-    And I click element with label: "CDD Risk"
-    And I click button with label: "Rescore"
-    And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
-    And I click button with label: "Submit" in popup section
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE            | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | New Rescore 2    | cell_CDD_Comment     | 1          | Customer CDD Risk History |
-      | Aml Investigator | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
-    When I run test for following jira stories: "DNBPLATMIG-3126"
-    And I click element with label: "Audit Log"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    When I click element with label: "Audit Log"
     Then I see at least: "1" rows in section name: "Audit Log"
-    When I clear step specific jiras
-    And I select value: "Rescore Customer" from dropdown list with name: "DNB_ACTION_ID_SUBJECT"
+    When I select value: "Rescore Customer" from dropdown list with name: "DNB_ACTION_ID_SUBJECT"
     And I enter value: "Aml Investigator" to text field: "PERFORMED_BY_SUBJECT"
-    And I run test for following jira stories: "DNBPLATMIG-3279"
     And I select performed current date from
     And I select performed current date to
     And I store value in field: "ACTION_DATE_SUBJECT_TO"
@@ -127,5 +104,5 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I logout from application
 
     Examples:
-      | custID      |
-      | 0101070010B |
+      | custID      | comment                |
+      | 0101070010B | DNBPLATMIG-3303 vol. 4 |

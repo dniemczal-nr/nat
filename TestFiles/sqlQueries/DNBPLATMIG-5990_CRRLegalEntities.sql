@@ -1,0 +1,16 @@
+DECLARE
+rowNo INTEGER;
+BEGIN
+  -- Check, if the table is empty
+  SELECT COUNT(*) INTO rowNo FROM DNB_CRR_LEGAL_ENTITIES where CODE='UNKNOWN';
+  IF rowNo = 0 THEN
+    -- Entering data if the table is empty 
+    INSERT INTO DNB_CRR_LEGAL_ENTITIES (CODE, DESCRIPTION, ORGUNIT_CODE, RISK_LEVEL, RISK_SCORE, DELETED) VALUES ('UNKNOWN','UNKNOWN', 'SHA', 'HIGH', 85, 'N');
+    DBMS_OUTPUT.PUT_LINE('Entering data into DNB_CRR_LEGAL_ENTITIES');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Table is not empty. No data inserted');
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('SQL Error: ' || SQLERRM);
+END;

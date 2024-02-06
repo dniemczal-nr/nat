@@ -1546,6 +1546,22 @@ public class BackOfficeStepDefs {
         genericStep.iClickButtonWithLabelinPopup("Submit");
     }
 
+    @When("^I run rescore on current customer with specified comment: \"(.*)\"$")
+    public void iRunRescoreOnCurrentCustomerWithSpecifiedComment(String comment) throws Throwable {
+        genericStep.iClickOnTabWithLabel("CDD Risk");
+        // Check current number of rows (before run Rescore)
+        String sectionName = "Customer CDD Risk History";
+        WebElement section = genericStep.utils.getSectionByName(sectionName);
+        By xpath = By.xpath(genericStep.utils.getLocatorPropValue("XPATH_TABLE_ROWS"));
+        genericStep.utils.waitForElementVisibility(xpath);
+        int numberOfRowsBeforeRescore = section.findElements(xpath).size();
+        int numberOfRowsAfterRescore = -1;
+        // Run score
+        genericStep.iClickOnTabWithLabel("Rescore");
+        genericStep.iEnterValueToPopUpTextField(comment, "COMMENTS");
+        genericStep.iClickButtonWithLabelinPopup("Submit");
+    }
+
     @When("^I go to Account with number: \"(.*)\"$")
     public void iGoToAccountWithNumber(String accountNumber) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Back Office->Accounts");

@@ -11,14 +11,14 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only ODD
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] Risk Score Analysis and Score Contribution
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
-    Then I select menu option: "Back Office->Subjects->Customers" to call screen
+    And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
     And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click element with label: "CDD Risk"
     And I click on link with text: "Risk Score Analysis"
-    When I run test for following jira stories: "DNBPLATMIG-1859"
+    And I run test for following jira stories: "DNBPLATMIG-1859"
     And I click on link with text: "Score Contributions"
     And I logout from application
 

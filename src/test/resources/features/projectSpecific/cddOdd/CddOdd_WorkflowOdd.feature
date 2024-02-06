@@ -67,9 +67,9 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     Then I click on tab with label: "ODD SAR flagged"
     When I enter value: "New" to filter field: "Status"
-    When I enter value: "Cust_Name" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerName_filterCell_0"
-    When I enter value: "Alert_Identifier" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_AlertIdentifier_filterCell_0"
-    When I enter value: "Cust_Id" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerId_filterCell_0"
+    And I enter value: "Cust_Name" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerName_filterCell_0"
+    And I enter value: "Alert_Identifier" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_AlertIdentifier_filterCell_0"
+    And I enter value: "Cust_Id" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerId_filterCell_0"
     And I logout from application
 
   @DNBPLATMIG-2290
@@ -108,15 +108,15 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
   Scenario: [DNBPLATMIG-1922] Updated reason codes for ODD alerts
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
-    When I enter value: "New" to filter field: "Status"
+    And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Close"
-    And I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
+    Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
     And I see value: "Customer outside of strategy" in dropdown list with name: "REASON_CODE"
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
     And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
   @DNBPLATMIG-2894
@@ -129,20 +129,20 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I enter value: "123" to text field: "ALERT_SCORE"
     And I enter value: "01/09/2033" to text field: "DUE_DATE"
     And I click button with label: "Save"
-    And I do not see button with label: "Assign To Me"
+    Then I do not see button with label: "Assign To Me"
     And I logout from application
 
   @DNBPLATMIG-2324
   Scenario: [DNBPLATMIG-2324] Customer is implicated automatically on case created on ODD alert
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
-    When I enter value: "Under Investigation" to filter field: "Status"
+    And I enter value: "Under Investigation" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section name: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section name: "Customers"
     And I logout from application
 
   @DNBPLATMIG-2856
@@ -150,7 +150,7 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
   @DNBPLATMIG-3099
   Scenario: [AC S2][AC S3][DNBPLATMIG-2856][DNBPLATMIG-2745][DNBPLATMIG-3099] I check Mass Close for ODD Alerts (All Alerts)
     When I log into application by login: "odd_dnb" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select menu option: "Group Work->All Alerts" to call screen
 #    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -165,22 +165,18 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Customer Accepted" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_ODD_AllAlerts_MassClosePopUpDNB_ODD_MassClose_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I click button with label: "Clear"
+    Then I see success containing message: "Workflow action completed."
+    When I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    When I run test for following jira stories: "DNBPLATMIG-3099"
     Then I see value: "Closed" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Matching Alerts"
     And I see value: "DNB ODD" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
-    And I clear step specific jiras
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click button with label: "Audit"
-    And I see value: "Mass - Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    When I run test for following jira stories: "DNBPLATMIG-2745"
+    Then I see value: "Mass - Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I see value: "Closed" in field: "cell_EIM_AuditToStatus" in row: "1" in section name: "Audit Log"
-    And I clear step specific jiras
     # ODD New
-    Then I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
 #    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -195,42 +191,38 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Customer Accepted" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_ODD_AllAlerts_MassClosePopUpDNB_ODD_MassClose_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I click button with label: "Clear"
+    Then I see success containing message: "Workflow action completed."
+    When I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    When I run test for following jira stories: "DNBPLATMIG-3099"
     Then I see value: "Closed" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Matching Alerts"
     And I see value: "DNB ODD" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
-    And I clear step specific jiras
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click button with label: "Audit"
-    And I see value: "Mass - Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    When I run test for following jira stories: "DNBPLATMIG-2745"
+    Then I see value: "Mass - Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I see value: "Closed" in field: "cell_EIM_AuditToStatus" in row: "1" in section name: "Audit Log"
-    And I clear step specific jiras
-    Then I logout from application
+    And I logout from application
 
   @DNBPLATMIG-1878
   Scenario: [DNBPLATMIG-1878] Check if assign to me mass action works correctly for ODD alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    Then I click on tab with label: "ODD Alerts"
-    When I enter value: "New" to filter field: "Status"
+    And I click on tab with label: "ODD Alerts"
+    And I enter value: "New" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "ODD Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I go to Home Page
-    Then I click on tab with label: "ODD Alerts"
-    When I enter value: "New" to filter field: "Status"
+    And I click on tab with label: "ODD Alerts"
+    And I enter value: "New" to filter field: "Status"
     And I run test for following jira stories: "DNBPLATMIG-1610"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
     And I click on select check box in row: "2" in section name: "ODD Alerts"
     And I clear step specific jiras
     And I click icon button with hint: "Assign To Me"
     And I click element by id: "DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails_1110_spanicon"
-    And I see alert status: "Under Investigation"
+    Then I see alert status: "Under Investigation"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see alert status: "Under Investigation"
+    Then I see alert status: "Under Investigation"
     And I logout from application

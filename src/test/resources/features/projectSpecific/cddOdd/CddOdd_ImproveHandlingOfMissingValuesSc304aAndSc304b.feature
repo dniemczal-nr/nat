@@ -28,7 +28,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     # + btn to develop list with lists
     And I click element by id: "bInfoListsParentNode"
     # CRR_KYCCountries
-    And I click element by id: "correlation.sys_sm_field_shared_list_node_title.sys_sm_query_shared_lists_tree_viewbranch9797"
+    And I click on link with text: "CRR_KYCCountries"
+    # Click to close the list before a next test
+    And I click element by id: "bInfoListsParentNode"
     And I click button with label: "Manage Data"
     And I wait here for several seconds
     Then I see value: "VZ" in field: "shared-list-data-display"
@@ -93,17 +95,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
   @DNBPLATMIG-5668_2
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID     |
-      | TESTMAINXX |
+      | custID     | comment                   |
+      | TESTMAINXX | DNBPLATMIG-5668 null null |
 
   @DNBPLATMIG-5668_2
   Scenario Outline: Validation of triggering scenarios: <scenario> <connPartyId> after update (null) and rescoring
@@ -150,17 +148,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
   @DNBPLATMIG-5668_3
   Scenario Outline: Running rescore on the customer
     When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I run rescore on current customer
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see value: "AT Comment" in text field: "COMMENTS"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
 
     Examples:
-      | custID     |
-      | TESTMAINXX |
+      | custID     | comment                 |
+      | TESTMAINXX | DNBPLATMIG-5668 null XX |
 
   @DNBPLATMIG-5668_3
   Scenario Outline: Validation of triggering scenarios: <scenario> <connPartyId> after update country to XX and rescoring
