@@ -3,6 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
+import com.netreveal.support.batchgen.AccountsBatchGenerator;
+import com.netreveal.support.batchgen.CustomerBatchGenerator;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -89,7 +91,7 @@ public class TestFilesStepDefs {
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
     public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
-                                                                           String orgunit) {
+                                                                       String orgunit) {
         String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
         remoteServerConnection.putFileInRemoteDirectory(outputPath,
@@ -100,7 +102,7 @@ public class TestFilesStepDefs {
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
     public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath,
-                                                                       String orgunit) {
+                                                                    String orgunit) {
         String outputPath = filepath + filename;
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
         remoteServerConnection.putFileInRemoteDirectory(outputPath,
@@ -320,5 +322,44 @@ public class TestFilesStepDefs {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
+    }
+
+    @When("^I create customers file \"([^\"]*)\" and save it$")
+    public void iCreateCustomersAAndSaveIt(String fileName) {
+        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCustomersBatch());
+    }
+
+    @When("^I create accounts file \"([^\"]*)\" and save it$")
+    public void iCreateAccountsAAndSaveIt(String fileName) {
+        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getAccounts());
+    }
+
+    @When("^I create CAL file \"([^\"]*)\" and save it$")
+    public void iCreateCALFileAndSaveIt(String fileName) {
+        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCusAccLink());
+    }
+
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
+        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(
+                Config.getCustomersTemplateBatch());
+        batchGenerator.generateRowFromTemplate(edit);
+        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
+        CommonDataHolder.getInstance().setOrgUnit(orgunit);
+        String row = batchGenerator.buildRow();
+        CommonDataHolder.getInstance().appendToCustomers(row);
+    }
+
+    @When("^I delete the file \"([^\"]*)\" from \"([^\"]*)\"$")
+    public void iDeleteTheFileFrom(String name, String filename) {
+        testDataHandler.removeFileFromLocalDirectory(filename, name);
+    }
+
+    @When("^I create an account with \"([^\"]*)\" from template, edit it with \"([^\"]*)\"$")
+    public void iCreateAnAccountWithFromTemplateEditItWith(String suffix, String edit) {
+        AccountsBatchGenerator batchGenerator = new AccountsBatchGenerator(
+                Config.getAccountsTemplateBatch());
+        String row = batchGenerator.createAccountForHeldCustomer(edit, suffix);
     }
 }
