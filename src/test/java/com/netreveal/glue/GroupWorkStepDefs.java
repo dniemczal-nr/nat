@@ -423,7 +423,7 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionCdd(keyAction);
+        alertDetailsManualPage.selectCddAlertKeyAction(keyAction);
     }
 
     @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
@@ -1851,7 +1851,7 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
     }
 
     @When("I select key action {string} on Case Details Page")
@@ -2359,6 +2359,6 @@ public class GroupWorkStepDefs {
     @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
     public void iAssignAlertToUsingMassActionAssignOnTheCddAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.assignUserMassActionCDD(user);
+        alertDetailsManualPage.assignUserCddMassAction(user);
     }
 }
