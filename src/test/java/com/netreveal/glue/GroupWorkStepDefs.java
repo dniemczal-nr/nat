@@ -423,7 +423,7 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionCDD(keyAction);
+        alertDetailsManualPage.selectCddAlertKeyAction(keyAction);
     }
 
     @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
@@ -1851,7 +1851,7 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
     }
 
     @When("I select key action {string} on Case Details Page")
@@ -2298,14 +2298,14 @@ public class GroupWorkStepDefs {
         }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
-                .getActionFromAuditLog());
-        assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
-                .getStatusBeforeFromAuditLog());
-        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
-                .getStatusAfterFromAuditLog());
-        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
-                .getAuditReasonFromLog());
+        assertThat(alertDetailsManualPage
+                .getActionFromAuditLog()).isEqualTo(list.get(0).get("Action"));
+        assertThat(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog()).isEqualTo(list.get(0).get("Status Before"));
+        assertThat(alertDetailsManualPage
+                .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")
@@ -2359,6 +2359,6 @@ public class GroupWorkStepDefs {
     @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
     public void iAssignAlertToUsingMassActionAssignOnTheCddAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.assignUserMassActionCDD(user);
+        alertDetailsManualPage.assignUserCddMassAction(user);
     }
 }

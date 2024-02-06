@@ -26,8 +26,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
+    private WebElement firstUserFromList;
+
     @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
     private WebElement mainCustomerId;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
+    private WebElement firstRowStatus;
 
     @FindBy(xpath = "//span[contains(@id,'ontextSwitch')]/img/parent::span")
     private WebElement chooseViewDropdown;
@@ -1095,7 +1101,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(massAssignButton);
         searchEimUsername.sendKeys(username);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
         provideActionComment();
     }
 
@@ -1143,11 +1149,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public boolean assertThatFirstAlertStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        WebElement firstRowStatus =
-                driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
         String firstStatus = firstRowStatus.getText();
-        String expectedStatus = status;
-        return (firstStatus.equals(expectedStatus));
+        return (firstStatus.equals(status));
     }
 
     public void fillSearchMainCustomerIdField(String id) {

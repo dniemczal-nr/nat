@@ -500,11 +500,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')]//span")
-    private WebElement anyKeyActionButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
+    private WebElement anyWlmAlertKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]/a[1]")
-    private WebElement anyCddKeyActionsButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[1]")
+    private WebElement anyCddAlertKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
@@ -810,9 +810,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
     private WebElement wlmInvestigatorFromList;
-
-    @FindBy(xpath = "//a[contains(@title, 'Cdd Investigator')]")
-    private WebElement cddInvestigatorFromList;
 
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
@@ -2281,10 +2278,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectAlertKeyActionWlm(String action) {
+    public void selectWlmAlertKeyAction(String action) {
         waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        actionLinkNewCase.moveToElement(anyWlmAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -2385,9 +2382,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectKeyActionCDD(String action) {
+    public void selectCddAlertKeyAction(String action) {
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyCddKeyActionsButton).perform();
+        actionLinkNewCase.moveToElement(anyCddAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignCddActionButton);
@@ -2784,34 +2781,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchForUserToAssignTo(String user) {
-        switch (user) {
-            case "Cdd Investigator*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddInvestigatorFromList);
-                cddInvestigatorFromList.click();
-                break;
-            case "wlm investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(wlmInvestigatorFromList);
-                wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddSupervisorFromList);
-                cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
-        }
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
     public void leaveAndSaveComment() {
@@ -2843,40 +2818,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         universalSaveButton.click();
     }
 
-
-    public void assignUserMassActionCDD(String user) {
-        String universalComment = "Test Auto Comment";
-
+    public void assignUserCddMassAction(String user) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
         waits.waitForElementToBeClickableAndClick(massAssignButton);
-        switch (user) {
-            case "wlm investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(wlmInvestigatorFromList);
-                wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Investigator*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddInvestigatorFromList);
-                cddInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddSupervisorFromList);
-                cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
-        }
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 }
