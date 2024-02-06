@@ -29,6 +29,7 @@ Feature: CDD - 002 - Customer - Assign alert to user
     When I search and select for "Cdd investigator*" user in group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert is assigned to user "Cdd Investigator Cdd Investigator" on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After        | Reason                    |
