@@ -28,7 +28,7 @@ Feature: CDD - 017 - Customer - Link To Current Case Action on Alert
       | Active/Inactive | Inactive          |
       | Status          | Closed - Rejected |
     And I select the first available alert on All Alerts Page
-    And I select key action "Link to Current Case" on Alert Details Page
+    And I select key action "Link to Current Case" on CDD Alert Details Page
     And I continue linking to current Case action with action on save "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Linked"
 
