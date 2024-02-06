@@ -2617,7 +2617,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I click element with title: \"(.*)\"$")
     public void iClickElementWithTitle(String title) {
-        By elementXpath = By.xpath("//button[contains(@title,'" + title + "')]");
+        By elementXpath = By.xpath("//button[contains(@title,'" + title + "')] |"
+                + " //a[contains(@title,'" + title + "')]");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
     }

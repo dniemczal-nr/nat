@@ -426,7 +426,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
+    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]"
+            + "| //a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')] "
+            + "| //a[contains(@id,'WLMBHFS_BatchAlert')][contains(@id,'tab')]")
     private WebElement alertManagementTab;
 
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
