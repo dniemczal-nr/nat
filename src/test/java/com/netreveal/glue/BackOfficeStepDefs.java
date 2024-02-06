@@ -1570,4 +1570,11 @@ public class BackOfficeStepDefs {
         genericStep.iClickOnLinkWithText(accountNumber);
         genericStep.iWaitForProcessingEnd();
     }
+
+    @When("^I click on CDD Risk Link on Main KYC/CDD Risk Factors Section on Customer Details Page$")
+    public void iClickOnCddRiskLinkOnMainKycCddRiskFactorsSectionOnCustomerDetailsPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickCddRiskOnMainKycCddRiskFactorsSection();
+    }
+
 }

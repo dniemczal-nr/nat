@@ -92,6 +92,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "//td//span[contains(@class, 'CDDRisk ')]/a[contains(text(),'High') or contains(text(),'Low') or "
+            + "contains(text(),'Standard') or contains(text(),'Increased')]")
+    private WebElement cddRiskLink;
+
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
@@ -246,5 +250,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void clickCddRiskOnMainKycCddRiskFactorsSection() {
+        waits.waitForElementToBeClickableAndClick(cddRiskLink);
     }
 }

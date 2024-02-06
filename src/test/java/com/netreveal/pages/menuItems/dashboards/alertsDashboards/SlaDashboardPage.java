@@ -14,7 +14,7 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
     @FindBy(xpath = "//td[contains(@class,'dc-table-column _3')]")
     List<WebElement> types;
 
-    @FindBy(xpath = "//div[@id='bottomButtons-DNB_WLM_CDD_DashboardSearch']//span[text()='Search']")
+    @FindBy(xpath = "//div[contains(@id,'SLA_DashboardSearch')]//span[contains(text(),'Search')]")
     WebElement secondSearchBtn;
 
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"

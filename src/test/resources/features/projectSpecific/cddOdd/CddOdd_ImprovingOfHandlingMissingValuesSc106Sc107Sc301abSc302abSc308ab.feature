@@ -79,22 +79,25 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
   Scenario Outline: Validation if needed scenarios are present in the customer CDD Risk tab
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "<tab>"
+    And I click element by id: "<id>"
     Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
     And I logout from application
 
     Examples:
-      | custID     | tab           | scenario                                                 |
-      | MS_01.1041 | Geography (X) | SC308a Incorporation in AML risk country (Customer)      |
-      | MS_01.1041 | Geography (X) | SC308b Incorporation in Tax Haven country (Customer)     |
-      | MS_01.1041 | Geography (X) | SC301a Business Location in AML risk country (Customer)  |
-      | MS_01.1041 | Geography (X) | SC301b Business Location in Tax Haven country (Customer) |
-      | MS_01.1041 | Customer (X)  | SC106 Entity type                                        |
-      | MS_01.1041 | Customer (X)  | SC107 Industry                                           |
+      | custID     | id                          | scenario                                                 |
+      # Geography
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | SC308a Incorporation in AML risk country (Customer)      |
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | SC308b Incorporation in Tax Haven country (Customer)     |
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | SC301a Business Location in AML risk country (Customer)  |
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | SC301b Business Location in Tax Haven country (Customer) |
+      # Customer
+      | MS_01.1041 | DNB_CRR_PillarCusDetailstab | SC106 Entity type                                        |
+      | MS_01.1041 | DNB_CRR_PillarCusDetailstab | SC107 Industry                                           |
 
     # Corporate customer null
 
   @DNBPLATMIG-5590_1
+    #@alamakota1
   Scenario Outline: Update queries for corporate customer
     When I run DB update: "UPDATE CUSTOMERS SET <fieldName>=null WHERE CUSTOMER_ID='<custID>'"
 
@@ -106,6 +109,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | INCORPORATION_COUNTRY_CODE    | MS_01.1041 |
 
   @DNBPLATMIG-5590_1
+    #@alamakota1
   Scenario Outline: Rescoring corporate customer after update to null
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
@@ -114,26 +118,30 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     Examples:
       | custID     | comment                                 |
-      | MS_01.1041 | DNBPLATMIG-5668 null corporate customer |
+      | MS_01.1041 | DNBPLATMIG-5590 null corporate customer |
 
   @DNBPLATMIG-5590_1
+    #@alamakota1
   Scenario Outline: Validation after changing values to null
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "<tab>"
+    And I click element by id: "<id>"
     Then I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "<firstRow>"
     And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "<secondRow>"
     And I logout from application
 
     Examples:
-      | custID     | tab           | value                     | firstRow | secondRow |
-      | MS_01.1041 | Geography (X) | Missing data field input. | 1        | 2         |
-      | MS_01.1041 | Geography (X) | Missing data field input. | 3        | 4         |
-      | MS_01.1041 | Customer (X)  | Missing data field input. | 1        | 2         |
+      | custID     | id                          | value                     | firstRow | secondRow |
+      # Geography
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | 1        | 2         |
+      | MS_01.1041 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | 3        | 4         |
+      # Customer
+      | MS_01.1041 | DNB_CRR_PillarCusDetailstab | Missing data field input. | 1        | 2         |
 
     # Corporate customer ZZ / XX / YY
 
   @DNBPLATMIG-5590_2
+   # @alamakota1
   Scenario Outline: Update queries for corporate customer
     When I run DB update: "UPDATE CUSTOMERS SET <fieldName>='<value>' WHERE CUSTOMER_ID='<custID>'"
 
@@ -145,6 +153,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | INCORPORATION_COUNTRY_CODE    | YY    | MS_01.1041 |
 
   @DNBPLATMIG-5590_2
+    #@alamakota1
   Scenario Outline: Rescoring corporate customer after update to ZZ / XX / YY
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
@@ -153,7 +162,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     Examples:
       | custID     | comment                                     |
-      | MS_01.1041 | DNBPLATMIG-5668 ZZ XX YY corporate customer |
+      | MS_01.1041 | DNBPLATMIG-5590 ZZ XX YY corporate customer |
 
   @DNBPLATMIG-5668_2
   Scenario Outline: Validation of triggering scenarios: <scenario> <connPartyId> after update (null) and rescoring
