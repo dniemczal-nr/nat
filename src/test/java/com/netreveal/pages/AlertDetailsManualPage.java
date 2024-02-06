@@ -500,11 +500,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')]//span")
-    private WebElement anyKeyActionButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
+    private WebElement anyWlmKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]/a[1]")
-    private WebElement anyCddKeyActionsButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[1]")
+    private WebElement anyCddKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
@@ -2281,7 +2281,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectAlertKeyActionWlm(String action) {
         waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        actionLinkNewCase.moveToElement(anyWlmKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -2382,9 +2382,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectKeyActionCDD(String action) {
+    public void selectKeyActionCdd(String action) {
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyCddKeyActionsButton).perform();
+        actionLinkNewCase.moveToElement(anyCddKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignCddActionButton);

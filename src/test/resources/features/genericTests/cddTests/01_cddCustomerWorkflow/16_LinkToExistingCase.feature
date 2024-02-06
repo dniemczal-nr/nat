@@ -21,7 +21,7 @@ Feature: CDD - 016 - Customer - Link To Existing Case Action on Alert
       | Active/Inactive | Inactive          |
       | Status          | Closed - Rejected |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Case" on CDD Alert Details Page
     And I continue linking to existing Case action with action on save "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Linked"
 

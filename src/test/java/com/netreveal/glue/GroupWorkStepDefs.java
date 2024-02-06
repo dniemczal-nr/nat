@@ -423,7 +423,7 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionCDD(keyAction);
+        alertDetailsManualPage.selectKeyActionCdd(keyAction);
     }
 
     @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
