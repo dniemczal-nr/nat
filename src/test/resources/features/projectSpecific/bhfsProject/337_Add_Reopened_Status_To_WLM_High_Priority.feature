@@ -4,15 +4,14 @@
 @All
 @NetRevealGenericPermissionsCdd
 @337_Add_Reopened_Status_To_WLM_High_Priority
-@BHFS-4453
+@BHFS-4380
 @screenshot
-
 
 Feature: Project Specific - 336 - Check if alerts are displaying and available
   Background:
     Given I open NetReveal Environment
 
-  @BHFS-4546
+  @BHFS-4477
   Scenario Outline: Check if alerts are displaying and available
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -41,7 +40,7 @@ Feature: Project Specific - 336 - Check if alerts are displaying and available
       | admin  | ./testFiles/realTimeMessages/message_4546_KYB.xml         |
       | admin  | ./testFiles/realTimeMessages/message_4439_IDV.xml         |
 
-  @WIP
+  @BHFS-4477
   Scenario Outline: Check if alerts are displaying and available
     When I log into NetReveal as "<user>"
     And I am on Main Menu
