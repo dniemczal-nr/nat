@@ -68,6 +68,7 @@ public class AlertStepDefs {
 
     @When("^I make sure that select view is set to \"(.*)\" on All Alerts Page$")
     public void iMakeSureThatSelectViewIsSetToOnAllAlertsPage(String view) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
         By selectViewArrow = By.xpath("//a[contains(@title,'Select View')]/span");
         allAlertsPage.waits.waitForElementToBeClickableAndClick(selectViewArrow);
         if (view.equals("Generic")) {
@@ -132,7 +133,7 @@ public class AlertStepDefs {
 
     @Then("^I assert that first Alert is assigned to user \"(.*)\" on All Alerts Page$")
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String assignment) {
-        assertThat(allAlertsPage.getAssignment().contains(assignment));
+        assertThat(allAlertsPage.getAssignment().contains(assignment)).isTrue();
     }
 
     @When("^I am updating description area with text on Alert Details Page$")
@@ -168,7 +169,7 @@ public class AlertStepDefs {
     }
 
     @Then("^I assert that Alert is assigned to \"(.*)\" in Open AML Alerts Tab$")
-    public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+    public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) {
         assertThat(alertDetailsManualPage.isAppropriateAssignmentPresentInOpenAMLAlertsTab(assignment)).isTrue();
     }
 
