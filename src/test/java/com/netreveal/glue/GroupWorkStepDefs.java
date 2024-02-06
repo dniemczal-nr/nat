@@ -242,7 +242,7 @@ public class GroupWorkStepDefs {
     @When("^I link Alert to current Case on All Alerts Page$")
     public void iLinkAlertToCurrentCaseOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideActionComment();
     }
@@ -297,14 +297,14 @@ public class GroupWorkStepDefs {
     @When("^I am linking Alert to new Case Mass Action$")
     public void iAmLinkingAlertToNewCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToNewCase();
     }
 
     @When("^I am linking Alert to Existing Case Mass Action$")
     public void iAmLinkingAlertToNewExistingCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToExistingCase();
     }
 
@@ -319,7 +319,7 @@ public class GroupWorkStepDefs {
     @When("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToExistingCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.chooseLinkAlertToExistingCaseIcon();
     }
 
@@ -344,7 +344,7 @@ public class GroupWorkStepDefs {
     @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
@@ -1150,10 +1150,10 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
     }
 
-    @When("^I select first alert checkbox on All Alerts Page$")
+    @When("^I select first not locked Alert checkbox on All Alerts Page$")
     public void iSelectFirstAlertCheckboxOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
     }
 
     @When("^I send Notification to \"(.*)\" on All Alerts Page \\(Mass Action\\)$")
@@ -2348,12 +2348,6 @@ public class GroupWorkStepDefs {
     public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
-    }
-
-    @Then("I select first checkbox on CDD All Alerts Page")
-    public void iSelectFirstCheckboxOnCddAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectTheFirstCddCheckbox();
     }
 
     @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")

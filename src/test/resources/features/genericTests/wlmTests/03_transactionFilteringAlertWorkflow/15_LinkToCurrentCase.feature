@@ -117,7 +117,7 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
       | Date From       | 01/01/2000            |
       | Active/Inactive | Inactive              |
       | Status          | Blocked               |
-    And I select first alert checkbox on All Alerts Page
+    And I select first not locked Alert checkbox on All Alerts Page
     And I select Link to Current Case mass action icon on All Alerts Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
