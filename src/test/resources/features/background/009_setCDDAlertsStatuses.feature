@@ -34,12 +34,22 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Then I assert that Alert status is "Under Investigation" on Alert Details Page
 
     Examples:
-      | Sub-type      |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
+      | Sub-type  |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
 
   @AlertRecommendToReject
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Reject"
@@ -64,11 +74,15 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Then I assert that Alert status is "Recommend to Reject" on Alert Details Page
 
     Examples:
-      | Sub-type      |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
+      | Sub-type  |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
 
   @RecommendToAccept
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Accept"
@@ -93,10 +107,13 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Then I assert that Alert status is "Recommend to Accept" on Alert Details Page
 
     Examples:
-      | Sub-type      |
-      | CDD - ODD     |
-      | CDD - ODD     |
-      | CDD - ODD     |
+      | Sub-type  |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
 
   @AlertClosedRejected
   Scenario Outline: Switching CDD Alert from Status "Recommend to Reject" to "Closed-Rejected"
@@ -121,9 +138,11 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Then I assert that Alert status is "Closed - Rejected" on Alert Details Page
 
     Examples:
-      | Sub-type      |
-      | CDD - ODD     |
-      | CDD - ODD     |
+      | Sub-type  |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
 
   @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked"
@@ -155,5 +174,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Then I assert that Alert status is "Linked" on Alert Details Page
 
     Examples:
-      | Sub-type      |
-      | CDD - ODD     |
+      | Sub-type  |
+      | CDD - ODD |
+      | CDD - ODD |
+      | CDD - ODD |
