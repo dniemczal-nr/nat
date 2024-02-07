@@ -1577,4 +1577,10 @@ public class BackOfficeStepDefs {
         customersPage.clickCddRiskOnMainKycCddRiskFactorsSection();
     }
 
+    @Then("^I check if customer with id: \"(.*)\" has a role: \"(.*)\" in rowNo: \"(\\d*)\" on Customer Page$")
+    public void iCheckIfCustomerWithIdHasARoleInRowNoOnCustomerPage(String custId, String role, int rowNo) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.checkRoleForCustomer(custId, role, rowNo);
+    }
+
 }

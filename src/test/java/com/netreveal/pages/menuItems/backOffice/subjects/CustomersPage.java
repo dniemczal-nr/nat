@@ -255,4 +255,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void clickCddRiskOnMainKycCddRiskFactorsSection() {
         waits.waitForElementToBeClickableAndClick(cddRiskLink);
     }
+
+    public void checkRoleForCustomer(String custId, String role, int rowNo){
+        String xpath = String.format("(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')][contains(text(),'%s')]"
+                + "//ancestor::tr//td[contains(@class, 'LINKED_AS')][contains(text(),'%s')])[%d]", custId, role, rowNo);
+        waits.waitForElementInvisibility(By.xpath(xpath));
+    }
 }
