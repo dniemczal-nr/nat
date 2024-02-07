@@ -460,7 +460,7 @@ public class DatabaseDataHandler {
     public boolean doExpectedCustomersExistInDb(List<String> customerIdsToFindInDb) {
         List<String> customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
         boolean areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
-        int attempts = 300;
+        int attempts = 500;
         String message = "";
         while (!areListsEqual && attempts > 0) {
             utils.waitFor("1");

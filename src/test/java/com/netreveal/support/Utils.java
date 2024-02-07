@@ -706,7 +706,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public  String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
+    public String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
         int index = 0;
         for (int i = 0; i < n; i++) {
             index = input.indexOf(target, index + 1);
@@ -800,7 +800,6 @@ public class Utils extends BasePage<Utils> {
             if (!result) {
                 logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
             }
-
         } else {
             logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
         }
