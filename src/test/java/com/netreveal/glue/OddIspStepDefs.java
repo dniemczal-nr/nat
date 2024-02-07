@@ -41,7 +41,8 @@ public class OddIspStepDefs {
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
             String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
             result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
-        } while (result.contains("1") && tries-- > 0);
+        }
+        while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer is awaiting scoring already"));
         }
@@ -81,7 +82,8 @@ public class OddIspStepDefs {
             } else {
                 isRescoredAlready = true;
             }
-        } while (i < 10 && !isRescoredAlready);
+        }
+        while (i < 10 && !isRescoredAlready);
         if (!isRescoredAlready) {
             throw (new Exception("Not rescored yet"));
         }

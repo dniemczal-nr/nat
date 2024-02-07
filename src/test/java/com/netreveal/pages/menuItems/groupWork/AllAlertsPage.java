@@ -157,7 +157,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
-
+    @FindBy(xpath = "//input[contains(@id,'EIM_AlertsSearch__EIM_SearchAlertsCustomerSourceRefId')]")
+    private WebElement customerSourceRefId;
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
 
@@ -196,8 +197,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'SaveMass')]")
     private WebElement saveMassActionButton;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "//a[contains(@title, 'Alert Identifier')]")
     private WebElement firstAvailableAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
@@ -361,6 +361,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
+                        break;
+                    case "Customer Source Ref Id":
+                        waits.waitForElementVisibility(customerSourceRefId);
+                        customerSourceRefId.clear();
+                        customerSourceRefId.sendKeys(allAlerts.getCustomerRefId());
                         break;
                     default:
                         break;
@@ -703,7 +708,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("window.scrollBy(0,1000)", "");
+            waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        } catch (TimeoutException | ElementClickInterceptedException e) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("window.scrollBy(0,1000)", "");
+            waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        }
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
@@ -1090,10 +1103,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectAssignToMeLink() {
-        if (!assignToMeLink.isDisplayed()) {
-            nextResultPage.click();
-            waits.waitForElementToBeClickableAndClick(assignToMeLink);
-        }
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollBy(0,1000)", "");
         waits.waitForElementToBeClickableAndClick(assignToMeLink);
     }
 

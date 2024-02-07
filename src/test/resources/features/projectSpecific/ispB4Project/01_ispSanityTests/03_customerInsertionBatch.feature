@@ -4,6 +4,7 @@
 @NetRevealSanity
 @IspSanity
 @IspBatch
+@03Sanity
 
 Feature: 03 Put data to be processed by BatchBridge Data Acquisition
 
@@ -12,11 +13,13 @@ Feature: 03 Put data to be processed by BatchBridge Data Acquisition
     And I set SFTP Channel connection with BATCH server
 
   Scenario: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
+    Given I create a customer with "ODDKD" from template, for "80026", edit it with "0:20220531000000,25:AF,26:AF,27:AF" and put it into the file
+    And I create a customer with "WRKFLW_" from template, for "80026", edit it with "0:20220531000000,25:AF,26:AF,27:AF" and put it into the file
+    And I create a customer with "WRKFLW_" from template, for "80026", edit it with "0:20220531000000,25:AF,26:AF,27:AF" and put it into the file
+    And I create a customer with "WRKFLW_" from template, for "80026", edit it with "0:20220531000000,25:AF,26:AF,27:AF" and put it into the file
+    And I create a customer with "WRKFLW_" from template, for "80026", edit it with "0:20220531000000,25:AF,26:AF,27:AF" and put it into the file
+    And I create customers file "CUSTOMERS_YYYYMMDD.txt" and save it
     When I increment endofday by one for orgUnit code: "80026"
     And I read and store date from endofday file from BATCH server for orgUnit code: "80026"
-    And I copy file "CUSTOMERS_YYYYMMDD.txt" and name it using stored endofday date and remember it
-    Then I put remembered test file with CUSTOMER Entity Type into waiting folder
-    And I assert that remembered test file with CUSTOMER Entity Type is in done folder
-    And I assert that remembered test file with CUSTOMER Entity Type is not in bad folder
-    And I remove new created EntityType CUSTOMER test file
-
+    And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into "80026" orgunit directory
+    And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
