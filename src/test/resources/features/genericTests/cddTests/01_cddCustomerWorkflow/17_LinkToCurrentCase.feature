@@ -14,8 +14,9 @@ Feature: CDD - 017 - Customer - Link To Current Case Action on Alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field     | value      |
-      | Date From | 01/05/2009 |
+      | field     | value               |
+      | Date From | 01/05/2009          |
+      | Status    | Under Investigation |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu
