@@ -91,14 +91,14 @@ public class OddIspStepDefs {
 
     @Given("^I wait for alerts to be generated for customers with id containing: \"(.*)\"$")
     public void iWaitForVCddCustomerInscopeToBeEmpty(String customerIdPart) throws InterruptedException {
-        String query = "select count(1) as AHC from alert_header " +
-                "where customer_id like '%" + customerIdPart +
-                "%' and ww_creation_timestamp > current_timestamp - 0.5;";
+        String query = "select count(1) as AHC from alert_header "
+                + "where customer_id like '%" + customerIdPart
+                + "%' and ww_creation_timestamp > current_timestamp - 0.5;";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         waits = new Waits();
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
         boolean alertsPresent = !result.equalsIgnoreCase("0");
-        for(int i = 0; i < 10 && !alertsPresent; i++) {
+        for (int i = 0; i < 10 && !alertsPresent; i++) {
             waits.waitForSeconds(String.valueOf(30));
             result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
             alertsPresent = !result.equalsIgnoreCase("0");

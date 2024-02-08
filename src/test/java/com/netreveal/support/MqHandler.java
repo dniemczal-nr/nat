@@ -3,9 +3,9 @@ package com.netreveal.support;
 import com.ibm.mq.jms.*;
 import com.ibm.msg.client.wmq.*;
 
-import javax.jms.Queue;
 import javax.jms.*;
 import java.util.*;
+import javax.jms.Queue;
 
 public class MqHandler {
     private final int port;
