@@ -12,7 +12,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
 
   Background:
     Given I open NetReveal Environment
-    And I set connection with BATCH server
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with BATCH server
 
   Scenario Outline: Check if New Alert is generated from data provided by BatchBridge Data Acquisition
@@ -22,7 +22,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
     And I remove EntityType <entityType> file with the same name as the newly created one from Acquisition Done folder if exists
     And I put new created EntityType <entityType> test file into a waiting folder
     And I wait 90 seconds for new created EntityType <entityType> test file in Acquisition Done folder
-    And I get & store "CustomerSourceRefId" column value from row 1 from new created test file with EntityType <entityType>
+    And I get & store "CustomerSourceRefId" column value from row "1" from new created test file with EntityType <entityType>
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
