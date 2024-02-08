@@ -91,6 +91,7 @@ public class OddIspStepDefs {
 
     @Given("I wait for V_CDD_CUSTOMER_INSCOPE to be empty")
     public void iWaitForVCddCustomerInscopeToBeEmpty() throws InterruptedException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         if (waits == null) {
             waits = new Waits();
         }
