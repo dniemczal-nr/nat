@@ -10,7 +10,7 @@ Feature: 05 ODD Workflow Sanity
 
   Background:
     Given I open NetReveal Environment
-    And I wait for V_CDD_CUSTOMER_INSCOPE to be empty
+    And I wait for alerts to be generated for customers with id containing: "WRKFLW"
 
   Scenario: CDD - 001 - User can perform key action assign
     When I log into NetReveal as "admin"

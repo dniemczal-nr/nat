@@ -49,7 +49,7 @@ public class OddIspStepDefs {
     }
 
     @When("^I mark the \"(.*)\" for rescore by changing the flag")
-    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) throws Exception {
+    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("UPDATE CUSTOMER_DYNAMIC SET NEED_RESCORE_FLAG='Y' WHERE CUSTOMER_ID='%s'", customer);
         databaseDataHandler.executeUpdateStatementAndCommit(query);
@@ -89,26 +89,20 @@ public class OddIspStepDefs {
         }
     }
 
-    @Given("I wait for V_CDD_CUSTOMER_INSCOPE to be empty")
-    public void iWaitForVCddCustomerInscopeToBeEmpty() throws InterruptedException {
+    @Given("^I wait for alerts to be generated for customers with id containing: \"(.*)\"$")
+    public void iWaitForVCddCustomerInscopeToBeEmpty(String customerIdPart) throws InterruptedException {
+        String query = "select count(1) as AHC from alert_header " +
+                "where customer_id like '%" + customerIdPart +
+                "%' and ww_creation_timestamp > current_timestamp - 0.5;";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        if (waits == null) {
-            waits = new Waits();
+        waits = new Waits();
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+        boolean alertsPresent = !result.equalsIgnoreCase("0");
+        for(int i = 0; i < 10 && !alertsPresent; i++) {
+            waits.waitForSeconds(String.valueOf(30));
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+            alertsPresent = !result.equalsIgnoreCase("0");
         }
-        boolean isRescoredAlready = false;
-        String query = "select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE";
-        String result;
-        int i = 0;
-        do {
-            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
-            if (!result.equalsIgnoreCase("0")) {
-                i++;
-                waits.waitForSeconds("30");
-            } else {
-                isRescoredAlready = true;
-            }
-        }
-        while (i < 10 && !isRescoredAlready);
     }
 
     @Then("I wait for the saved customer to be out of the view V_CDD_CUSTOMER_INSCOPE")
