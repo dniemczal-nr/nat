@@ -3217,10 +3217,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(expectedEditable).isEqualTo(isEditable);
     }
 
-    @Then("^I check if checkbox in field: \"([^\"]*)\" in row: \"(\\d*)\" is disabled and expect \"([true|false]*)\"$")
-    public void iCheckIfCheckboxInFieldInRowIsDisabledAndExpect(String fieldName, int rowNo, String expectation) {
+    @Then("^I check if checkbox in field: \"([^\"]*)\" in row: \"(\\d*)\" is enabled and expect \"([true|false]*)\"$")
+    public void iCheckIfCheckboxInFieldInRowIsEnabledAndExpect(String fieldName, int rowNo, String expectation) {
         String checkboxXpath = String.format("(//td[contains(@class, '%s')]//input[contains(@type, 'checkbox')])[%d]",
-                fieldName, rowNo);
+                fieldName, rowNo) + " | " + String.format("(//td[contains(@class, '%s')]//ancestor::td//"
+                + "input[contains(@type, 'checkbox')])[%d]", fieldName, rowNo);
         assertThat(driver.findElement(By.xpath(checkboxXpath)).isEnabled()).isEqualTo(Boolean.valueOf(expectation));
     }
 

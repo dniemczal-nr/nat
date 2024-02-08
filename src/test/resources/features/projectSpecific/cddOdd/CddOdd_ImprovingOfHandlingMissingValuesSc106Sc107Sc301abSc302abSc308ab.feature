@@ -181,6 +181,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
   Scenario Outline: Validation of triggering scenarios after update (ZZ / XX / YY) and rescoring - Customer Pillar
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
+    # Customer Pillar
     And I click element by id: "DNB_CRR_PillarCusDetailstab"
     Then I see value: "Legal Entity Code: XX not defined in the Shared List." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Legal Entity Code: XX not defined in the Shared List." and rowNo: "1"
     And I see value: "Nace CODE: XX not defined in the Shared List." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Nace CODE: XX not defined in the Shared List." and rowNo: "1"
@@ -190,3 +191,5 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | custID    |
       # Customer SC106 and SC107
       | 760105000 |
+
+    # TODO SC302a and SC302b. For that it's necessary to create several methods for configuration management.

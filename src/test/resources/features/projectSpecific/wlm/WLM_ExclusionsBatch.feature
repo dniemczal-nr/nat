@@ -170,20 +170,10 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
 #    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     Then I see alert status: "New"
     When I click WLM Key Action button with label: "Assign To Me"
-    And I run test for following jira stories: "DNBPLATMIG-2247"
-    And I click on tab with label: "PEP Risk Relationship Evaluation"
-    And I clear step specific jiras
     And I click on tab with part of label: "SELF PEP Matches"
     And I select value: "Confirmed Self Declared PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "National PEP" from dropdown list with name: "CATEGORY"
     And I click button with label: "Exclude"
-    And I click on tab with label: "PEP Risk Relationship Evaluation"
-    And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
-    And I click button with label: "Update"
-    And I run test for following jira stories: "DNBPLATMIG-3066"
-    And I click element by text: "PEP Risk"
-    But I do not see any value in row: "1" in field with header: "Pep Risk" in section name: "PEP Risk Relationship Evaluation"
-    When I clear step specific jiras
     And I run test for following jira stories: "DNBPLATMIG-2606"
     And I click on tab with part of label: "PEP Matches"
     And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
@@ -191,6 +181,10 @@ Feature: [WLM_BATCH][P2] WLM - Exclusions Batch
     And I click button with label: "Exclude"
     And I clear step specific jiras
     And I click on tab with label: "PEP Risk Relationship Evaluation"
+    And I run test for following jira stories: "DNBPLATMIG-3066"
+    And I click element by text: "PEP Risk"
+    But I do not see any value in row: "1" in field with header: "Pep Risk" in section name: "PEP Risk Relationship Evaluation"
+    When I clear step specific jiras
     And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
     And I click WLM Key Action button with label: "Match"
