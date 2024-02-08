@@ -89,6 +89,27 @@ public class OddIspStepDefs {
         }
     }
 
+    @Given("I wait for V_CDD_CUSTOMER_INSCOPE to be empty")
+    public void iWaitForVCddCustomerInscopeToBeEmpty() throws InterruptedException {
+        if (waits == null) {
+            waits = new Waits();
+        }
+        boolean isRescoredAlready = false;
+        String query = "select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE";
+        String result;
+        int i = 0;
+        do {
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            if (!result.equalsIgnoreCase("0")) {
+                i++;
+                waits.waitForSeconds("30");
+            } else {
+                isRescoredAlready = true;
+            }
+        }
+        while (i < 10 && !isRescoredAlready);
+    }
+
     @Then("I wait for the saved customer to be out of the view V_CDD_CUSTOMER_INSCOPE")
     public void iWaitForTheSavedCustomerToBeOutOfTheViewVCddCustomerInscope() throws Exception {
         iWaitForTheCustomerToBeOutOfTheViewVCddCustomerInscope(CommonDataHolder.getInstance().getCustomerId());

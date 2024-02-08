@@ -17,6 +17,6 @@ Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
     Examples:
       | customer | score |
-      | ODDKD%   | 55003 |
+      | ODDKD_01 | 55003 |
 
 
