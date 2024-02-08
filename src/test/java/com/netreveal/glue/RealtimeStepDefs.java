@@ -1,20 +1,16 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.CommonDataHolder;
-import com.netreveal.support.MqHandler;
-import com.netreveal.support.ObXmlHandler;
-import com.util.Config;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import org.xml.sax.SAXException;
+import com.netreveal.support.*;
+import com.util.*;
+import io.cucumber.java.en.*;
+import org.xml.sax.*;
 
-import javax.jms.JMSException;
-import javax.xml.parsers.ParserConfigurationException;
-import java.io.IOException;
-import java.util.Enumeration;
-import java.util.Objects;
+import javax.jms.*;
+import javax.xml.parsers.*;
+import java.io.*;
+import java.util.*;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 
 public class RealtimeStepDefs {
@@ -30,7 +26,7 @@ public class RealtimeStepDefs {
     private ObXmlHandler obXmlHandler;
     private MqHandler mqHandler;
     private String response;
-    private CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
+    private final CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
 
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
@@ -101,8 +97,6 @@ public class RealtimeStepDefs {
 
     @Then("^I assert that the Realtime response does not contain \"(.*)\"$")
     public void iAssertThatTheResponseDoesNotContain(String notContain) {
-        assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>")
-                .doesNotContainIgnoringCase(notContain)
-                .doesNotContainIgnoringCase("response timeout");
+        assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").doesNotContainIgnoringCase(notContain).doesNotContainIgnoringCase("response timeout");
     }
 }
