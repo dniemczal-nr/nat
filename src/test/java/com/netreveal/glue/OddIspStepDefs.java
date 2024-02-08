@@ -93,7 +93,7 @@ public class OddIspStepDefs {
     public void iWaitForVCddCustomerInscopeToBeEmpty(String customerIdPart) throws InterruptedException {
         String query = "select count(1) as AHC from alert_header "
                 + "where customer_id like '%" + customerIdPart
-                + "%' and ww_creation_timestamp > current_timestamp - 0.5;";
+                + "%' and ww_creation_timestamp > current_timestamp - 0.5";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         waits = new Waits();
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");

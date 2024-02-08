@@ -362,4 +362,9 @@ public class TestFilesStepDefs {
                 Config.getAccountsTemplateBatch());
         String row = batchGenerator.createAccountForHeldCustomer(edit, suffix);
     }
+
+    @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
+    public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
+        remoteServerConnection.putFileInRemoteDirectory(inputFile, outputPath);
+    }
 }
