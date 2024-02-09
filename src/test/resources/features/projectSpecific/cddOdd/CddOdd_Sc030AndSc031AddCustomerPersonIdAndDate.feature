@@ -70,17 +70,16 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
     And I click on tab with part of label: "Subjects"
-    Then I see value: "650000000X1" in field: "CUSTOMER_SOURCE_REF_ID" in row: "3" in section name: "Customers"
-    And I see value: "DISP" in field: "LINKED_AS" in row: "3" in section name: "Customers"
-    And I see value: "FAMPEP" in field: "LINKED_AS" in row: "4" in section name: "Customers"
-    And I see value: "650000000X1" in field: "CUSTOMER_SOURCE_REF_ID" in row: "4" in section name: "Customers"
-    And I see value: "650000000X2" in field: "CUSTOMER_SOURCE_REF_ID" in row: "5" in section name: "Customers"
-    And I see value: "BO" in field: "LINKED_AS" in row: "5" in section name: "Customers"
+    Then I check if customer with id: "<custID>" has a role: "SLFPEP" in rowNo: "1" on Customer Page
+    And I check if customer with id: "<custID>" has a role: "SLFPEP" in rowNo: "2" on Customer Page
+    And I check if customer with id: "<firstConnParty>" has a role: "FAMPEP" in rowNo: "1" on Customer Page
+    And I check if customer with id: "<firstConnParty>" has a role: "DISP" in rowNo: "1" on Customer Page
+    And I check if customer with id: "<secConnParty>" has a role: "BO" in rowNo: "1" on Customer Page
     And I logout from application
 
     Examples:
-      | custID      |
-      | 123456789XX |
+      | custID      | firstConnParty | secConnParty |
+      | 123456789XX | 650000000X1    | 650000000X2  |
 
   @DNBPLATMIG-5517_2
   Scenario: Select queries

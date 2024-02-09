@@ -14,6 +14,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
   Scenario Outline: [AC S1][AC S2] Create Altinn Report - Create new case and in Altinn Case Report select many values from
   Reason-codes fields and check this data in Reporting Institution
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
     #    Edit Branch NO
     And I run test for following jira stories: "DNBPLATMIG-968,DNBPLATMIG-1039"

@@ -32,6 +32,7 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
     When I click on tab with label: "Alert Details"
     And I store value in field: "ALERT_IDENTIFIER"
     When I select value: "Release" from dropdown list with name: "ACTION_CODE"
+    And I enter value: "DNBPLATMIG-4549 <datasource>" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see warning containing message: "DNBWRN0001 - Dual Control is required. Reassign the alert for Dual Control."
     When I select value: "Reassign for Dual Control" from dropdown list with name: "ACTION_CODE"

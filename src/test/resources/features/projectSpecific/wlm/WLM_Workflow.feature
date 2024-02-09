@@ -394,6 +394,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     # This ones with Under Investigation status are 'corrupted' and they can't be used for the below
     # scenario
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I click on tab with label: "WLM Batch Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
@@ -611,6 +612,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I add the "Detection Check" column to the result section on all alerts
     And I add the "Check Reason" column to the result section on all alerts

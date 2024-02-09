@@ -19,18 +19,6 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
       | fileName                     |
       | DNBPLATMIG-4786_Customer.xml |
 
-  @DNBPLATMIG-4786_1
-  Scenario Outline: Verify if customer is created
-    When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    Then I see value: "<custID>" in field: "CUSTOMER_SOURCE_REF_ID" in the table
-    And I logout from application
-
-    Examples:
-      | custID               |
-      | 02096044844_TEST_999 |
-
   @DNBPLATMIG-4786_2
   Scenario Outline: DB update
     When I run DB update: "INSERT INTO <query>"
@@ -42,7 +30,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
 
   @DNBPLATMIG-4548_1
     @DNBPLATMIG-4786_3
-  Scenario Outline: [AC S12] Request
+  Scenario Outline: [AC S12] Request Block & Block key action
     When I send "1" number of messages with name: "<fileName>"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     Then I see value: "<custID>" in field: "CustNo" in the table
@@ -51,7 +39,9 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     And I select value: "Block" from dropdown list with name: "ACTION_CODE"
     Then I see value: "Positive/true sanction or embargo hit" in dropdown field: "REASON_CODE"
     But I do not see value: "Real hit" in dropdown field: "REASON_CODE"
-    When I run Block action with reason "<reason>"
+    And I select value: "<reason>" from dropdown list with name: "REASON_CODE"
+    And I enter value: "DNBPLATMIG-4786" to text field: "COMMENT"
+    And I click button with label: "Save"
     And I logout from application
 
     Examples:

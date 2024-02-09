@@ -1570,4 +1570,17 @@ public class BackOfficeStepDefs {
         genericStep.iClickOnLinkWithText(accountNumber);
         genericStep.iWaitForProcessingEnd();
     }
+
+    @When("^I click on CDD Risk Link on Main KYC/CDD Risk Factors Section on Customer Details Page$")
+    public void iClickOnCddRiskLinkOnMainKycCddRiskFactorsSectionOnCustomerDetailsPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickCddRiskOnMainKycCddRiskFactorsSection();
+    }
+
+    @Then("^I check if customer with id: \"(.*)\" has a role: \"(.*)\" in rowNo: \"(\\d*)\" on Customer Page$")
+    public void iCheckIfCustomerWithIdHasARoleInRowNoOnCustomerPage(String custId, String role, int rowNo) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.checkRoleForCustomer(custId, role, rowNo);
+    }
+
 }

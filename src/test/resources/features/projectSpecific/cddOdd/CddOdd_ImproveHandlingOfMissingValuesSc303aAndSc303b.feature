@@ -67,7 +67,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY and DNB_CONT_ADDR_COUNTRY to null after rescoring
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Geography (X)"
+    #Geography tab
+    And I click element by id: "DNB_CRR_PillarGeoDetailstab"
     Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
     And I see value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
     And I see value: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"

@@ -184,6 +184,7 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"

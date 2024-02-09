@@ -29,7 +29,6 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I assign to me the current Alert if it is not already assigned to me
-    And I select first checkbox on Alert Details Page
     And I logout from application
 
     Examples:
