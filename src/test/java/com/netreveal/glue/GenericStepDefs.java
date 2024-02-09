@@ -719,8 +719,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
-                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) "
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] "
                 + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
