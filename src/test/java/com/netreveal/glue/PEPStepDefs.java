@@ -1,7 +1,9 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.other.PepRiskEvaluationPage;
 import com.netreveal.support.Utils;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -14,6 +16,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class PEPStepDefs extends BasePage<PEPStepDefs> {
 
     private final GenericStepDefs genericStep;
+    public PepRiskEvaluationPage pepRiskEvaluationPage;
     public Utils utils;
 
     public PEPStepDefs(GenericStepDefs genericStep) {
@@ -70,5 +73,13 @@ public class PEPStepDefs extends BasePage<PEPStepDefs> {
         genericStep.iClickOnTabWithPartOfLabel(label);
         genericStep.iClickOnCheckBoxWithName("allbox");
         genericStep.iClickButtonWithLabel("Clear Exclusion");
+    }
+
+    @Then("I verify if checkbox Re-Evaluation Completed in rowNo: \"(\\d*)\" is enabled "
+            + "and expect \"([true|false]*)\"$")
+    public void iVerifyIfCheckboxReEvaluationCompletedInRowNoIsEnabledAndExpect(int rowNo, String expectation) {
+        pepRiskEvaluationPage = PepRiskEvaluationPage.initPepRiskEvaluationPage();
+        assertThat(pepRiskEvaluationPage.isReEvaluationCompletedEnabledInRow(rowNo)).isEqualTo(
+                Boolean.valueOf(expectation));
     }
 }

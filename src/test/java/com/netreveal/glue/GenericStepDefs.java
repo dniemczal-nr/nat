@@ -3219,8 +3219,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I check if checkbox in field: \"([^\"]*)\" in row: \"(\\d*)\" is enabled and expect \"([true|false]*)\"$")
     public void iCheckIfCheckboxInFieldInRowIsEnabledAndExpect(String fieldName, int rowNo, String expectation) {
-        String checkboxXpath = String.format("(//td[contains(@class, '%s')]//input[contains(@type, 'checkbox')])[%d]",
-                fieldName, rowNo) + " | " + String.format("(//td[contains(@class, '%s')]//ancestor::td//"
+        String checkboxXpath = String.format("(//td[contains(@class, '%s')]//ancestor::td//"
                 + "input[contains(@type, 'checkbox')])[%d]", fieldName, rowNo);
         assertThat(driver.findElement(By.xpath(checkboxXpath)).isEnabled()).isEqualTo(Boolean.valueOf(expectation));
     }
