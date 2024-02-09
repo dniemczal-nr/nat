@@ -143,6 +143,16 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    public String stringChildMerger(String locator) {
+
+        WebElement element = driver.findElement(By.xpath(locator));
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(element.getText());
+        String result = stringBuilder.toString();
+        return result;
+
+    }
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";

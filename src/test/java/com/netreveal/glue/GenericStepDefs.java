@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
@@ -36,6 +37,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private CommonNetRevealPage commonNetRevealPage;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -1329,6 +1331,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I see selected value: \"([^\"]*)\" in dropdown with id: \"([^\"]*)\"$")
+    public void iSeeSelectedDropdownWithId(String value, String id) {
+        String xpath = "//option[@selected='selected'][text()='" + value + "']/parent::select[@id='" + id + "']";
+        assertThat(driver.findElement(By.xpath(xpath))).isNotNull();
+    }
+
+
     @Then("^I see selected value: \"([^\"]*)\" in radio button with name: \"([^\"]*)\"$")
     public void iSeeSelectedRadioButtonWithTitle(String value, String name) {
         String xpath = ".//input[@type='radio' and @name='" + name + "' and @value='" + value + "']";
@@ -2282,6 +2291,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
                 + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
         waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see queue config$")
+    public void iSeeTextIn() throws Throwable {
+        String result = utils.stringChildMerger("//div[contains(@class,'logicalExpression')]");
+        assertThat(result.equals("Domain Equals Sanctions & PEP AND\n"
+                + "(\n"
+                + "    AlertStatus Equals New OR AlertStatus Equals Under Review OR AlertStatus Equals Reopened (WLM)\n"
+                + ")\n"
+                + "AND AssignedTo IS NULL")).isTrue();
     }
 
     @When("^I see any text in section: \"(.*)\"$")
