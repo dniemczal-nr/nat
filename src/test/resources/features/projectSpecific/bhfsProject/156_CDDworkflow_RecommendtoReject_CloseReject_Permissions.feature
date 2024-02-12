@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_156_CDDworkflow_RecommendtoReject_CloseReject_Permissions" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_156_CDDworkflow_RecommendtoReject_CloseReject_Permissions"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

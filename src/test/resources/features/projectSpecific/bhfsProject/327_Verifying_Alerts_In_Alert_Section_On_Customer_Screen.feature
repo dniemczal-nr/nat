@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@327_Verifying_Alerts_In_Alert_Section_On_Customer_Screen" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@327_Verifying_Alerts_In_Alert_Section_On_Customer_Screen"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

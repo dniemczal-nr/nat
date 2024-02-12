@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@328_Open_CDD_KYC_Alerts_Alert_ID_Field_Link" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@328_Open_CDD_KYC_Alerts_Alert_ID_Field_Link"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@331_Check_if_exlusion_list_is_not_visible_alert" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@331_Check_if_exlusion_list_is_not_visible_alert"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

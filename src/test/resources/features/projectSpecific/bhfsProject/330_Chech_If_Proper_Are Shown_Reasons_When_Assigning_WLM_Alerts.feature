@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@330_Chech_If_Proper_Are_Shown_Reasons_When_Assigning_WLM_Alerts" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@330_Chech_If_Proper_Are_Shown_Reasons_When_Assigning_WLM_Alerts"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
