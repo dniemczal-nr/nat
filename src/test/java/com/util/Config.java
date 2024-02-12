@@ -197,6 +197,10 @@ public class Config {
         return getProperty(sUserDataDefaultPassword, false);
     }
 
+    public static String getUserDataInvestigatorPassword() {
+        return getProperty(sUserDataInvestigatorPassword, false);
+    }
+
     public static String getBatchServerUserName() {
         return getProperty(sBatchServerUserName, false);
     }

@@ -38,6 +38,7 @@ public class Constants {
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
+    public static final String sUserDataInvestigatorPassword = "userDataInvestigatorPassword";
 
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
