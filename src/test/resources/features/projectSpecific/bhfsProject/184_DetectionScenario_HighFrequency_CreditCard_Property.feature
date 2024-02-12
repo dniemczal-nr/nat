@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_184_DetectionScenario_HighFrequency_CreditCard_Property" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_184_DetectionScenario_HighFrequency_CreditCard_Property"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

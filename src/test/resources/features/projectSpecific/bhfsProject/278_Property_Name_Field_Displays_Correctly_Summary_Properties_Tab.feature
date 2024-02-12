@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_278_Property_Name_Field_Displays_Correctly_Summary_Properties_Tab" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_278_Property_Name_Field_Displays_Correctly_Summary_Properties_Tab"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

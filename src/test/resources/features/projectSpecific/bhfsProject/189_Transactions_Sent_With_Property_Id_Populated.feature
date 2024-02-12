@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_189_Transactions_Sent_With_Property_Id_Populated" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_189_Transactions_Sent_With_Property_Id_Populated"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_176_RemovingNotnull_AccountID_TransactionsTable" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_176_RemovingNotnull_AccountID_TransactionsTable"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_316_WLM_S&P_Alerts_Subject_Prospect_Should_Have_Alert_Tag_As_CA" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_316_WLM_S&P_Alerts_Subject_Prospect_Should_Have_Alert_Tag_As_CA"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

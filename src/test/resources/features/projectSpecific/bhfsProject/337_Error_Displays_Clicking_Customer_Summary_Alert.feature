@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@337_Add_Reopened_Status_To_WLM_High_Priority" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@337_Add_Reopened_Status_To_WLM_High_Priority" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
@@ -8,6 +8,7 @@
 @screenshot
 
 Feature: Project Specific - 336 - Check if alerts are displaying and available
+
   Background:
     Given I open NetReveal Environment
 

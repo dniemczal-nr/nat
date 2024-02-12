@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@333_Check_Duplicates_Status_In_filters" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@333_Check_Duplicates_Status_In_filters" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

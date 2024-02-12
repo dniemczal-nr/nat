@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@326_KYB_Alert_Access_And_Screen_Details" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@326_KYB_Alert_Access_And_Screen_Details"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

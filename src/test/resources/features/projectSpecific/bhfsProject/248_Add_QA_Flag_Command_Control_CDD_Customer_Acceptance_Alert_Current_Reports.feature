@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_248_Add_QA_Flag_Command_Control_CDD_Customer_Acceptance_Alert_Current_Reports" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_248_Add_QA_Flag_Command_Control_CDD_Customer_Acceptance_Alert_Current_Reports"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

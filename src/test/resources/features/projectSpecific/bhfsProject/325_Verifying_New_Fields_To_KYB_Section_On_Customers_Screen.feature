@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@325_Verifying_New_Fields_To_KYB_Section_On_Customers_Screen.feature" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@325_Verifying_New_Fields_To_KYB_Section_On_Customers_Screen.feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

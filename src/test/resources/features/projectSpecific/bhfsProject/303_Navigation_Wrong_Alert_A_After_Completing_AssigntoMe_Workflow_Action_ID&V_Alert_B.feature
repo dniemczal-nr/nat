@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_303_Navigation_Wrong_Alert_A_After_Completing_AssigntoMe_Workflow_Action_ID&V_Alert_B" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_303_Navigation_Wrong_Alert_A_After_Completing_AssigntoMe_Workflow_Action_ID&V_Alert_B"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
