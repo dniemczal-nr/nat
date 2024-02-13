@@ -16,12 +16,12 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class TestFilesStepDefs {
 
+    private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private final Utils utils = new Utils();
+    private final Waits waits = new Waits();
+    private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private Utils utils = new Utils();
-    private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
@@ -239,13 +239,13 @@ public class TestFilesStepDefs {
         allAlertsPage.expandAllSearchFilters();
         String value = utils.getVariable(storedValue);
         switch (storedValue) {
-            case "CustomerSourceRefId":
+            case "CustomerSourceRefId" -> {
                 allAlertsPage.fillDateFromField("01/05/2009");
                 allAlertsPage.fillSearchSubjectIdField(value);
                 allAlertsPage.fillSubTypeField("Sanctions & PEP");
-                break;
-            default:
-                break;
+            }
+            default -> {
+            }
         }
         for (int count = 0; count <= attempts; count++) {
             try {
@@ -339,6 +339,11 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCusAccLink());
     }
 
+    @When("^I create empty CCL file \"([^\"]*)\" and save it$")
+    public void iCreateAnEmptyCCLFileAndSaveIt(String filename) {
+        testDataHandler.createNewFile(".", filename, "\n");
+    }
+
     @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
     public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(
@@ -360,7 +365,7 @@ public class TestFilesStepDefs {
     public void iCreateAnAccountWithFromTemplateEditItWith(String suffix, String edit) {
         AccountsBatchGenerator batchGenerator = new AccountsBatchGenerator(
                 Config.getAccountsTemplateBatch());
-        String row = batchGenerator.createAccountForHeldCustomer(edit, suffix);
+        batchGenerator.createAccountForHeldCustomer(edit, suffix);
     }
 
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")

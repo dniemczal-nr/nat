@@ -17,10 +17,7 @@ public class AccountsBatchGenerator extends BaseBatchGenerator {
         editField(1, accountId);
         editField(2, accountId);
         editField(3, customerId);
-        //        editField(18, product source type code);
         editField(28, CommonDataHolder.getInstance().getOrgUnit());
-        //        editField(65, account purpose);
-        //        editField(74, account nature);
         String account = buildRow();
         CommonDataHolder.getInstance().appendToAccounts(account);
         return account;

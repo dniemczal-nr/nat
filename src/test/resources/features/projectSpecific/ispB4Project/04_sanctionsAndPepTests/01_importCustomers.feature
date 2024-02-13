@@ -19,7 +19,7 @@ Feature: Importing customers for full checks
 
     Examples:
       | filepath                                           | orgunit |
-      | ./testFiles/isp/wlmsp/customers/deltaChecks/00038/ | 00038   |
-      | ./testFiles/isp/wlmsp/customers/deltaChecks/80007/ | 80007   |
-      | ./testFiles/isp/wlmsp/customers/deltaChecks/80026/ | 80026   |
-      | ./testFiles/isp/wlmsp/customers/deltaChecks/80031/ | 80031   |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/00038/ | 00038   |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/80007/ | 80007   |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/80026/ | 80026   |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/80031/ | 80031   |
