@@ -7,7 +7,7 @@
 @BHFS-4317
 @screenshot
 
-Feature: Project Specific - 345 - Check if Outcome button not is visible
+Feature: Project Specific - 348 - Check if Outcome button not is visible
 
   Background:
     Given I open NetReveal Environment
