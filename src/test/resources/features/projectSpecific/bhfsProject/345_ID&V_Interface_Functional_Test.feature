@@ -8,6 +8,7 @@
 @screenshot
 
 Feature: Project Specific - 345 - Check if IDV Interface is working properly
+
   Background:
     Given I open NetReveal Environment
 

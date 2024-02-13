@@ -1337,7 +1337,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath))).isNotNull();
     }
 
-
     @Then("^I see selected value: \"([^\"]*)\" in radio button with name: \"([^\"]*)\"$")
     public void iSeeSelectedRadioButtonWithTitle(String value, String name) {
         String xpath = ".//input[@type='radio' and @name='" + name + "' and @value='" + value + "']";
@@ -2294,7 +2293,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see queue config$")
-    public void iSeeTextIn() throws Throwable {
+    public void iSeeQueueConfig() throws Throwable {
         String result = utils.stringChildMerger("//div[contains(@class,'logicalExpression')]");
         assertThat(result.equals("Domain Equals Sanctions & PEP AND\n"
                 + "(\n"

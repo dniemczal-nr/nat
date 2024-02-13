@@ -144,13 +144,10 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String stringChildMerger(String locator) {
-
         WebElement element = driver.findElement(By.xpath(locator));
-        StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(element.getText());
-        String result = stringBuilder.toString();
+        String result = new String();
+        result = result + element.getText();
         return result;
-
     }
 
     public void callScreen(String menuOption) {
