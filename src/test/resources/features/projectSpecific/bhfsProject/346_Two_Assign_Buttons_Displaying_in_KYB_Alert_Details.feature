@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsKyb
 @PRO_346_Two_Assign_Buttons_Displaying_in_KYB_Alert_Details
-@BHFSGEP-4654
+@BHFS-4654
 @screenshot
 
 Feature: Project Specific - 346 - Two Assign buttons are displaying in KYB Alert Details screen -> Key Actions

@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsWlm
 @PRO_347_WLM_Workflow_Remove_Disprove_Action_From_Reopened_Status
-@BHFSGEP-4493
+@BHFS-4493
 @screenshot
 
 Feature: Project Specific - 347 - WLM Workflow Remove Disprove Action From the Reopened Status
