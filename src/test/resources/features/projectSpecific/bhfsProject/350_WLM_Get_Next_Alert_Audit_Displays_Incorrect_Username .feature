@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @350_WLM_Get_Next_Alert_Audit_Displays_Incorrect_Username
-@BHFS-4701
+@BHFS-4675
 @screenshot
 
 Feature: Project Specific - 350 - Check if audit log show proper username
