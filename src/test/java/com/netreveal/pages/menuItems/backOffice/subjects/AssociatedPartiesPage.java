@@ -291,7 +291,6 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
                 createPersonalAssociatedParty.click();
                 break;
             case "Corporate":
-                createAssociatedPartyDropdown.click();
                 createCorporateAssociatedParty.click();
                 break;
             default:
@@ -305,7 +304,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
             case ("Personal"):
                 fillTheAssociatedPartyTitle();
                 fillTheAssociatedPersonNameLastname();
-                selectPersonAssociationPArtyNationality();
+                selectPersonAssociationPartyNationality();
                 createPartyButton.click();
                 break;
             case ("Corporate"):
@@ -336,7 +335,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         corporateNameInput.sendKeys("Auto Test Corp");
     }
 
-    public void selectPersonAssociationPArtyNationality() {
+    public void selectPersonAssociationPartyNationality() {
         Select nationalityDropDown = new Select((driver.findElement(By.name("NATIONALITY"))));
         nationalityDropDown.selectByVisibleText("Afghanistan");
     }

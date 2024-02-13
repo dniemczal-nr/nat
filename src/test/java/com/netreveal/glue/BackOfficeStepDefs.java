@@ -6,7 +6,6 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -439,13 +438,13 @@ public class BackOfficeStepDefs {
 
     @When("I unlink all listed entities from Case on Case Details Page")
     public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
-        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
 
     @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
     public void iAssertThatNoEntityIsLinkedToCaseOnTheCurrentEntityViewOnCaseDetailsPage() {
-        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
@@ -1586,13 +1585,13 @@ public class BackOfficeStepDefs {
         customerDetailsPage.getCaseName();
     }
 
-    @And("I select the create {} Associated Party button")
+    @When("I select the create {} Associated Party button")
     public void iSelectTheCreateTypeAssociatedPartyButton(String type) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.createAssociationParty(type);
     }
 
-    @And("I fill the New Associated Party pop up window's fields for {}")
+    @When("I fill the New Associated Party pop up window's fields for {}")
     public void iFillTheNewAssociatedPartyPopUpWindowSFields(String type) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillTheAssociatedPartyPopUp(type);

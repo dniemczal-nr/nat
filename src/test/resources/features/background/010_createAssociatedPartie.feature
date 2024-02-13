@@ -14,7 +14,7 @@ Feature: 010 - Create a set of the Associated Parties
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I select the create <type> Associated Party button
-    And I fill the New Associated Party pop up window's fields for <type>
+    Then I fill the New Associated Party pop up window's fields for <type>
 
     Examples:
       | user  | type     |
@@ -36,7 +36,7 @@ Feature: 010 - Create a set of the Associated Parties
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I select the create <type> Associated Party button
-    And I fill the New Associated Party pop up window's fields for <type>
+    Then I fill the New Associated Party pop up window's fields for <type>
 
     Examples:
       | user  | type      |
