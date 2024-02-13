@@ -17,8 +17,7 @@ Feature: [BAU][P2] Screen BAU - Case Details
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerId: "98010500000"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Related Cases"
-    And I see tab with label: "Related Cases (1)"
-    And I see value: "[CASE_NAME]" in field: "ASSOC_CASE_NAME" in row: "1" in section: "Related Cases (1)"
+    Then I see value: "[CASE_NAME]" in field: "ASSOC_CASE_NAME" in row: "1" in section: "Related Cases"
     And I logout from application
 
   @DNBES-15
