@@ -677,7 +677,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'CloseFail')]")
     private WebElement closeFailButton;
 
-
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
 
