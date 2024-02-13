@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@338_Reopened_Status_WLM_Level_1_group" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@@345_ID&V_Interface_Functional_Test" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
