@@ -17,15 +17,15 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     When I run DB update from file: "DNBPLATMIG-5668.sql"
 
   @DNBPLATMIG-5593_Prerequirements
-  Scenario: Validation if VZ list added properly - Database
-    When I select all values from "DNB_CRR_KYC_COUNTRIES" where "CODE='VZ'"
-
-  @DNBPLATMIG-5593_Prerequirements
   Scenario: Refreshing list
     When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
     And I click button with label: "List Refresh"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout from application
+
+  @DNBPLATMIG-5593_Prerequirements
+  Scenario: Validation if VZ list added properly - Database
+    When I select all values from "DNB_CRR_KYC_COUNTRIES" where "CODE='VZ'"
 
   @DNBPLATMIG-5593_Prerequirements
   Scenario: Validation if VZ list added properly - GUI
