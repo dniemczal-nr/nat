@@ -269,9 +269,9 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I make sure that value is set to descending on Alert Details Page$")
-    public void iMakeSureThatIdIsSetTodescendingOnCustomersPage() {
+    public void iMakeSureThatIdIsSetTodescendingOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.idIsDescending();
+        alertDetailsManualPage.valueIsDescending();
     }
 
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "

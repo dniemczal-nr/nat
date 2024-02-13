@@ -990,7 +990,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void idIsDescending() {
+    public void valueIsDescending() {
         String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
         if (utils.isElementPresent(By.xpath(path))) {
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
