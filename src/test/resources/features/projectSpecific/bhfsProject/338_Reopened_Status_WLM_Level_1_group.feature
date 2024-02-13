@@ -6,7 +6,6 @@
 @338_Reopened_Status_WLM_Level_1_group
 @BHFS-4454
 @screenshot
-  @WIP
 
 Feature: Project Specific - 336 - Check if configuration is as expected
 
