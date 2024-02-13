@@ -12,7 +12,7 @@ Feature: Project Specific - 350 - Check if audit log show proper username
   Background:
     Given I open NetReveal Environment
 
-  @BHFS-3792
+  @BHFS-4786
   Scenario Outline: Check if audit log show proper username
     When I log into NetReveal as "<user>"
     And I am on Main Menu
