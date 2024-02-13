@@ -22,6 +22,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
+    @FindBy(xpath = "//td[contains(@class,'LINK_TYPE') and not(contains(text(),'Automatic'))]")
+    private WebElement firstLinkTypeOfNonAutomaticallyLinkedAccount;
+
+    @FindBy(xpath = "//td[contains(@class,'LINK_TYPE')]//a[contains(@id,'LinkedAs')]")
+    private WebElement firstLinkedTypeIcon;
+
+    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
+    private WebElement resetResultViewButton;
+
     @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
     private WebElement keyActionHover;
 
@@ -273,6 +285,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'SearchAccount_AccountName')]")
     private WebElement accountNameField;
 
+    @FindBy(xpath = "//input[contains(@title,'Status')]")
+    private WebElement accountStatusField;
+
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableToSelectAccount;
 
@@ -318,7 +333,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
-    @FindBy(xpath = "(//table[contains(@id,'AMLOpenForCust')]//"
+    @FindBy(xpath = "(//table[contains(@id,'AlertsSearchResults')]//"
             + "td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstOpenAmlAvailableCheckbox;
 
@@ -349,10 +364,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'SearchAssociatedPartyName')]")
     private WebElement searchAssociatedPartyName;
 
-    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "(//a[contains(@id,'Unlink')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a/img")
     private WebElement firstUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
@@ -982,7 +997,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isWorkflowSuccessMsgPresent() {
-        String path = "//p[contains(text(), 'Workflow action completed')]";
+        String path = "//p[contains(text(), 'Workflow action completed')] | //div[contains(text(), 'Workflow action completed')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1401,7 +1416,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            Thread.sleep(3000);
+            utils.wait(3000);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
@@ -1848,16 +1863,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedRelationshipTypePresent() {
-        String path = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'"
-                + scenarioDataContainer.getValue("linkedType") + "')]";
+        String path = "//tr/td[contains(@class,'LINK_TYPE')][contains(text(),'"
+                + scenarioDataContainer.getValue("linkedType") + "')]/a[1]";
         waits.waitForElementVisibility(firstAlertEntitiesRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void changeRelationshipType() {
-        waits.waitForElementVisibility(firstLinkedType);
-        String firstLinkedTypeText = firstLinkedType.getText();
-        waits.waitForElementToBeClickableAndClick(firstLinkedTypeCloud);
+        waits.waitForElementVisibility(firstLinkTypeOfNonAutomaticallyLinkedAccount);
+        String firstLinkedTypeText = firstLinkTypeOfNonAutomaticallyLinkedAccount.getText();
+        waits.waitForElementToBeClickableAndClick(firstLinkedTypeIcon);
         waits.waitForElementToBeClickableAndClick(linkedTypeDropdown);
         if (firstLinkedTypeText.equals("Referential Information")) {
             waits.waitForElementToBeClickableAndClick(linkedTypeEvidence);
@@ -1867,6 +1882,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             scenarioDataContainer.putValue("linkedType", "Referential Information");
         }
         waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+    }
+
+    public boolean isAnyAccountLinkedAsNonAutomatic() {
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(firstLinkTypeOfNonAutomaticallyLinkedAccount);
+    }
+
+    public void changeRelationshipTypeOfAccount(String newRelationshipType) {
+        if (isAnyAccountLinkedAsNonAutomatic()) {
+            String firstLinkedTypeText = firstLinkTypeOfNonAutomaticallyLinkedAccount.getText();
+            scenarioDataContainer.putValue("previousRelationshipType", firstLinkedTypeText);
+            scenarioDataContainer.putValue("newRelationshipType", newRelationshipType);
+            waits.waitForElementToBeClickableAndClick(firstLinkedTypeIcon);
+            utils.chooseValueFromSelectDropdown(linkedTypeDropdown, newRelationshipType);
+            waits.waitForElementVisibility(linkedTypeDropdown);
+            waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+        }
+
     }
 
     public void clickLinkAssociatedPartyToCurrentAlertIcon() {
@@ -1917,24 +1950,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
         waits.waitForProcessingToFinish(processingTable);
-        if (utils.isElementPresent(firstDeleteTrashIcon)) {
-            waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
-            waits.waitForProcessingToFinish(processingTable);
-        }
     }
 
     public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'documentDescription')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("documentComment")
-                + "')] | //td[contains(@class,'AttachedFiles_Comment') and contains(text(),'"
-                + scenarioDataContainer.getValue("documentComment") + "')]");
+        By locator = By.xpath("//table[contains(@id,'Attached')]//td[contains(@class,'Comment')"
+                + " and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
     }
 
     public void clickAttachFileButton() {
         waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 
     public void clickUploadFileButton() {
@@ -2000,21 +2033,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementVisibility(customersSection);
                 waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
                 waits.waitForElementVisibility(customerIdField);
-                customerIdField.clear();
-                customerIdField.sendKeys("%" + customerId + i + "%");
+                customerIdField.sendKeys("%C%");
                 searchButton.click();
-                waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+                String dependentAvailableToSelectCustomer = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[" + i + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(dependentAvailableToSelectCustomer));
             }
         }
     }
 
     public void linkAccountIfThereIsNoAccountLinked(String accountName) {
         waits.waitForElementVisibility(accountsSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !isAnyAccountLinkedAsNonAutomatic()) {
             waits.waitForElementToBeClickableAndClick(linkAccountToAlertArrow);
             waits.waitForElementVisibility(accountNameField);
             accountNameField.clear();
+            accountStatusField.clear();
             accountNameField.sendKeys(accountName);
+            accountStatusField.sendKeys("is active");
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
         }
@@ -2022,7 +2057,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void linkTransactionIfThereIsNoTransactionLinked(String id) {
         waits.waitForElementVisibility(transactionsSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
             waits.waitForElementVisibility(noRecordsFoundLabel);
             searchTransactionId.clear();

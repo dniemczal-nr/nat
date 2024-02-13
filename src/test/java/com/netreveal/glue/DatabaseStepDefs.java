@@ -1,20 +1,24 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
+import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
-    private TestDataHandler testDataHandler;
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private Utils utils = Utils.getInstance();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -38,28 +42,38 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
-            + " from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        testDataHandler = new TestDataHandler();
+    @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
+        String fileName = utils.getVariable("rememberedFileName");
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+                testDataHandler.getListOfCustomersIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
+                        Config.getCustomerTestFilesPath() + File.separator
+                                + "lastCustomersPutDate.txt"));
+    }
+
+    @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
+    public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
+                scenarioDataContainer.getList("rememberedList"), "1999-09-09");
+        if (scenarioDataContainer.getAlerts().size() > 0) {
+            scenarioDataContainer.putValue("doOldAlertsExists", "yes");
+        } else {
+            scenarioDataContainer.putValue("doOldAlertsExists", "no");
+        }
     }
 
     @When("I get and store the date of the last QA build from the DB")
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
+        String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
@@ -67,8 +81,16 @@ public class DatabaseStepDefs {
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
-        testDataHandler = new TestDataHandler();
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
+        boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+        assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+    }
+
+    @Then("I assert that data for generated Batch alerts in DB is correct")
+    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
+            throws Exception {
+        String fileName = utils.getVariable("rememberedFileName");
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
     }
 }

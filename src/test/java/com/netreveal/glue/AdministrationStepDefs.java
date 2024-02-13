@@ -11,7 +11,6 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -20,8 +19,8 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
-    private Utils utils = new Utils();
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private Utils utils = Utils.getInstance();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
@@ -86,7 +85,7 @@ public class AdministrationStepDefs {
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
-    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) throws IOException {
+    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.chooseUsersConfigFile(usersConfigFileName);
     }
@@ -107,5 +106,11 @@ public class AdministrationStepDefs {
     public void iClickOnImportButtonOnImportConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.clickOnImportButton();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Configuration Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnConfigurationPage() {
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        assertThat(importConfigurationPage.isSuccessNotificationPresent()).isTrue();
     }
 }

@@ -17,15 +17,14 @@ Feature: WLM - S&P - 025 - Case - Generate Correspondence
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new WLM case with following data and save
-      | field             | value             |
-      | Name              | Create Case Test  |
-      | Description       | Create Case |
-      | Type/Sub-Type     | Sanctions & PEP   |
-      | Organization Unit | Group             |
+      | field             | value            |
+      | Name              | Create Case Test |
+      | Description       | Create Case      |
+      | Type/Sub-Type     | Sanctions & PEP  |
+      | Organization Unit | Group            |
     Then I see successfully created Case on case Details Page
     When I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
-    And I unlink all listed entities from Case on Case Details Page
     And I link Customer to current Case in Customers tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page
     When I select first entity checkbox on Case Details Page

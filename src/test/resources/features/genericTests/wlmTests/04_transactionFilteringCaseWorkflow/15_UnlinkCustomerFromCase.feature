@@ -19,7 +19,7 @@ Feature: WLM - TF - 015 - Case - Unlink Customer from Case
     And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
-    And I link Customer To new Case on Customers Page (Mass Action)
+    And I link Customer To new "Transaction Filtering" Case on Customers Page - Mass Action
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page

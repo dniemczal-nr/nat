@@ -36,8 +36,12 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//td[contains(@id,'EIM_InvestigatAlert')]/input[contains(@id,'AlertId')]")
     private WebElement alertIdFilterField;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
+    @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkToAccounts2')]")
     private WebElement linkAccountToNewAlertButton;
+
+    @FindBy(xpath = "(//div[contains(@id,'EIM_InvestigatAlertLinkAccounts')]"
+            + "//span[contains(@class,'right iconButtonDropdown ')])]")
+    private WebElement linkAccountToNewAlertDropdownButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement descriptionField;
@@ -158,32 +162,13 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isRememberedAlertIdPresent() throws InterruptedException {
+    public boolean isRememberedAlertIdPresent() {
+        waits.waitForElementVisibility(firstAlertRow);
+        alertIdFilterField.sendKeys(scenarioDataContainer.getValue("alertId"));
+        waits.waitForElementVisibility(firstAlertRow);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementVisibility(firstAlertRow);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")));
-        while (isNextPagePresent) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            if (utils.isElementPresent(
-                    driver.findElement(
-                            By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                    + "[not(contains(@class,'disabled'))]")))) {
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")).click();
-                Thread.sleep(4000);
-            }
-            waits.waitForElementVisibility(firstAlertRow);
-            isNextPagePresent = utils.isElementPresent(driver.findElement(
-                    By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                            + "[not(contains(@class,'disabled'))]")));
-        }
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -207,6 +192,14 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
                 + "/span/following-sibling::a";
         boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+        }
         while (nextPagePresent && !found) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
@@ -215,18 +208,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
+
             }
             goToNextPage.click();
             Thread.sleep(3000);
             nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
-        }
-        if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-        } else {
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
         }
         return found;
     }

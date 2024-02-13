@@ -9,6 +9,8 @@ import java.util.List;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RestApiStepDefs {
+    private ScenarioDataContainer scenarioDataContainer;
+    private TerminalCommandExecutor terminalCommandExecutor;
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
@@ -21,17 +23,17 @@ public class RestApiStepDefs {
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
+    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
-        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-        TestDataHandler testDataHandler = new TestDataHandler();
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
         List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
-                scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
+                scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }

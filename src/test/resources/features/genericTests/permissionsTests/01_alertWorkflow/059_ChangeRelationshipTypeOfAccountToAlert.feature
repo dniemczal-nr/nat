@@ -19,7 +19,7 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
       | field           | value                     |
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
-    And I am searching for all alerts on All Alerts Page
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Alert Details Page

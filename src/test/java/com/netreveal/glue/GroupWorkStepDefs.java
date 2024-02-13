@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
@@ -28,6 +29,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -197,7 +199,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I select the first not locked Case on All Cases Page$")
-    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
+    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
     }
@@ -433,10 +435,10 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
     }
 
-    @When("^I fill required fields and save to create a Minor Group$")
-    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup() {
+    @When("I fill required fields to create {string} Minor Group, remember its name and click save")
+    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup(String minorGroupType) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.fillRequiredFields();
+        allMinorGroupsPage.fillRequiredFields(minorGroupType);
         allMinorGroupsPage.clickSave();
     }
 
@@ -850,14 +852,14 @@ public class GroupWorkStepDefs {
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickClearButton();
-        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("caseId"));
+        allCasesPage.fillCaseIdField(scenarioDataContainer.getValue("caseId"));
         allCasesPage.clickSearch();
     }
 
     @When("I search for stored Alternative Case ID on All Cases Page")
     public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
+        allCasesPage.fillAlternativeCaseIdField(scenarioDataContainer.getValue("altCaseID "));
         allCasesPage.clickSearch();
     }
 
@@ -896,6 +898,16 @@ public class GroupWorkStepDefs {
 
     @When("^I link Case to existing Minor Group \\(mass action\\) on all Cases Page$")
     public void iLinkCaseToExistingMinorGroupMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCaseToExistingMinorGroupButton();
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillMinorGroupName(scenarioDataContainer.getValue("minorGroupName"));
+        allCasesPage.clickSearch();
+        allCasesPage.selectFirstAvailableMinorGroup();
+    }
+
+    @When("^I link Case to remembered existing Minor Group \\(mass action\\) on all Cases Page$")
+    public void iLinkCaseToRememberedExistingMinorGroupMassActionOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickLinkCaseToExistingMinorGroupButton();
         allCasesPage.clickSearch();
@@ -1048,6 +1060,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
     }
 
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
@@ -1444,6 +1457,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I reset result view on Alert Details Page")
+    public void iResetResultViewOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        allAlertsPage.resetResultView();
+    }
+
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1451,7 +1470,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
-    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) {
+    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
         allCasesPage.selectUserToWhomCaseWillBeAssigned(user);
@@ -2099,7 +2118,7 @@ public class GroupWorkStepDefs {
     @When("I continue mass action filling Comment in Mass Action Popup on All Alerts Page")
     public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        utils = new Utils();
+        utils = Utils.getInstance();
         allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("Test"));
     }
 
@@ -2118,14 +2137,14 @@ public class GroupWorkStepDefs {
     @When("I fill and remember Comment on All Alerts Page")
     public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        utils = new Utils();
+        utils = Utils.getInstance();
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
-        utils = new Utils();
+        utils = Utils.getInstance();
         alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 

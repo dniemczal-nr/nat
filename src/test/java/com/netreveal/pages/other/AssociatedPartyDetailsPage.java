@@ -1,12 +1,12 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -15,6 +15,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]//img")
     private WebElement addItemButton;
+
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
 
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
     private WebElement arrestDetailsOption;
@@ -34,7 +37,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveInformationButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(@id,'Associated')][contains(text(),'Save')]")
     private WebElement saveAssociatedInformationButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
@@ -94,7 +97,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
     private WebElement caseIdField;
 
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchCase_SearchResult')]//tbody//tr[not(.//img)]"
+            + "//td[contains(concat(' ',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
@@ -106,7 +110,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
     private WebElement arrestDetailsInformation;
 
-    @FindBy(xpath = "//img[contains(@alt,'Attach File')]")
+    @FindBy(xpath = "//label[contains(@name,'AttachedFile')]")
     private WebElement attachFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
@@ -145,7 +149,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Unlink')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
+            +   "[not(td/img[@alt='Row locked'])])/td/a/img[contains(@alt,'Unlink')]")
     private WebElement unlinkFirstEntityButton;
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
@@ -157,7 +162,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OtherAssociatedParties')]")
     private WebElement otherAssociatePartySectionForCaseEntity;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Related As')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
+            + "[not(td/img[@alt='Row locked'])])/td/a/img[@alt='Related As']")
     private WebElement firstRelatedAsButton;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'Business Associate')]")
@@ -205,6 +211,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//span[contains(@id,'CDDRiskFactors')][contains(text(),'Save')]")
     private WebElement saveCddRiskButton;
+
+    @FindBy(xpath = "//span[@class=' cs-icon cs-icon-chevron-right']")
+    private WebElement goToNextPage;
 
     @FindBy(xpath = "//a[contains(@id,'PEP_Edit')]/img")
     private WebElement editPepButton;
@@ -334,7 +343,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
     private WebElement dueDateField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
@@ -536,16 +545,34 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isRememberedCaseNamePresent() {
+    public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
+        boolean found = false;
+        String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
+                + "/span/following-sibling::a";
+        boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        while (nextPagePresent && !found) {
+            if (caseName.length() > 25) {
+                String displayedCaseName = caseName.substring(0, 25);
+                String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+            } else {
+                String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+            }
+            goToNextPage.click();
+            Thread.sleep(3000);
+            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path));
         }
+        return found;
     }
 
     public void selectRememberedCase() {
@@ -629,19 +656,21 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "Test.png";
-        scenarioDataContainer.putValue("documentName", fileName);
-        File file = new File("testFiles/attachments/" + fileName + "");
-        String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        addFile.sendKeys(absolutePath);
+        waits.waitForProcessingToFinish(processingTable);
+        String fileName = "Test.jpg";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentComment", uniqueText);
+        File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
     public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForProcessingToFinish(processingTable);
+        By locator = By.xpath("//table[contains(@id,'Attached')]//td[contains(@class,'Comment')"
+                + "]//span[contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]");
+        return utils.isElementPresent(locator);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
@@ -652,6 +681,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+            waits.waitForElementToBeClickableAndClick(saveButton);
+
         }
     }
 
@@ -749,6 +780,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         }
         String path = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -786,7 +818,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void linkAssociatedPartyIfThereIsNoAssociatedPartyLinked(String associatedPartyName) {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherAssociatedPartyButton);
             waits.waitForElementVisibility(associatedPartyNameField);
             associatedPartyNameField.clear();
@@ -874,6 +906,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isRememberedPepTypeFactorPresent() {
         String path = "(//span[contains(@class,'AssocPartyPEP_TYPE')])[2]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("pepSelectedOption") + "')]";
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 

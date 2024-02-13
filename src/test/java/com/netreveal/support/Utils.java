@@ -12,6 +12,7 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -23,6 +24,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Path;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -46,6 +48,17 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+    private static Utils instance;
+
+    public static Utils getInstance() {
+        if (instance == null) {
+            instance = new Utils();
+        }
+        return instance;
+    }
+
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");
@@ -92,6 +105,12 @@ public class Utils extends BasePage<Utils> {
         } else {
             replacementContainer.put(variable, value);
         }
+    }
+
+    public String getCurrentDateFormatted(String pattern) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Calendar c = Calendar.getInstance();
+        return simpleDateFormat.format(c.getTime());
     }
 
     public void goToMainMenuSection() throws InterruptedException {
@@ -466,6 +485,10 @@ public class Utils extends BasePage<Utils> {
     public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
         while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        if (isElementPresent(loopStopIndicator)) {
+            throw new RuntimeException("The loop was unexpectedly stopped");
         }
     }
 
@@ -570,7 +593,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception ex) {
             throw new RuntimeException("Error converting to String", ex);
         }
-
         return messages;
     }
 
@@ -650,6 +672,19 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String addZeroPrefixToGetTargetLength(String initialValue, int targetNumberLength) {
+        int numberOfZerosToAdd = 0;
+        if (initialValue.length() < targetNumberLength) {
+            numberOfZerosToAdd = targetNumberLength - initialValue.length();
+        }
+        StringBuilder numberBuilder = new StringBuilder(initialValue);
+        while (numberOfZerosToAdd > 0) {
+            numberBuilder.insert(0,"0");
+            numberOfZerosToAdd--;
+        }
+        return numberBuilder.toString();
+    }
+
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
         try {
@@ -657,5 +692,35 @@ public class Utils extends BasePage<Utils> {
             waits.waitForElementInvisibility(By.xpath(tableProcessing));
         } catch (Exception ignored) {
         }
+    }
+
+    public String getListAsSingleMultilineValue(List<String> list) {
+        StringBuilder content = new StringBuilder();
+        for (String singleRow : list) {
+            content.append(singleRow);
+            if (!content.toString().equals("")) {
+                content.append("\n");
+            }
+        }
+        return content.toString();
+    }
+
+    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
+        int nextLetter = -1;
+        for (int i = 65; i < 91; i++) {
+            if ((int) currentLetter == i) {
+                for (int j = i; j < 91; j++) {
+                    if (String.valueOf((char) (j + 1)).matches(regex)) {
+                        nextLetter = j + 1;
+                        i = 91;
+                        j = 91;
+                    }
+                }
+            }
+        }
+        if (nextLetter == -1) {
+            throw new Exception("There is no next letter in specified range");
+        }
+        return String.valueOf((char) nextLetter);
     }
 }

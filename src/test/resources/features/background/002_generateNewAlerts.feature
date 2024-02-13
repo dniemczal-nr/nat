@@ -45,6 +45,43 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Kaitlyn Heaphy |
       | admin | Kaitlyn Heaphy |
       | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
@@ -96,6 +133,41 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Ubi Lipae      |
       | admin | Ubi Lipae      |
       | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
@@ -121,16 +193,45 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I am providing and submitting a search criteria on Create Alert:
-      | field             | value                     |
-      | Type/Sub-Type     | AML                       |
-      | Description       | BEST                      |
-      | Organization Unit | Europe                    |
-      | Score             | 55                        |
+      | field             | value  |
+      | Type/Sub-Type     | AML    |
+      | Description       | BEST   |
+      | Organization Unit | Europe |
+      | Score             | 55     |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Triage" on Alert Details Page
 
     Examples:
       | users |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
       | admin |
       | admin |
       | admin |

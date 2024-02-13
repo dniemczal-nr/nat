@@ -26,6 +26,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
+    private WebElement mainCustomerId;
+
     @FindBy(xpath = "//span[contains(@id,'ontextSwitch')]/img/parent::span")
     private WebElement chooseViewDropdown;
 
@@ -149,7 +152,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//a[contains(text(),'Assign to me')])[1]")
     private WebElement assignToMe;
 
-    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')] | //div[contains(@id,'Status')]//input")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
@@ -179,7 +182,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]/label")
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+            + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")
@@ -299,6 +303,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
+            waits.waitForProcessingToFinish(processingTable);
         }
     }
 
@@ -342,6 +347,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
                         createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -1132,6 +1138,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             return false;
         }
+    }
+
+    public void fillSearchMainCustomerIdField(String id) {
+        mainCustomerId.clear();
+        mainCustomerId.sendKeys(id);
     }
 
     public void selectTheFirstCddCheckbox() {

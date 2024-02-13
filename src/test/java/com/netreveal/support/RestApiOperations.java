@@ -21,7 +21,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     private final ObjectMapper jsonMapper = new ObjectMapper();
     private final XmlMapper xmlMapper = new XmlMapper();
-    private final TestDataHandler testDataHandler = new TestDataHandler();
+    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
 
     public String getToken() {
@@ -44,7 +44,10 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             root = jsonMapper.readTree(response.body().toString());
-        } catch (IOException | InterruptedException e) {
+            if (root.get("error").asText() != null) {
+                throw new RuntimeException("Response ERROR description:" + root.get("error_description").asText());
+            }
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
         return root.get("access_token").asText();
@@ -53,7 +56,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public String sendRequestToProcessRtMessage(String xmlMessage) {
         try {
             HttpClient httpClient = HttpClient.newHttpClient();
-
             HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToProcessRtMessage()))
                     .headers("Content-Type", "application/xml", "Authorization", "Bearer " + getToken())
                     .POST(HttpRequest.BodyPublishers.ofString(xmlMessage)).build();
@@ -80,9 +82,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
-
         try {
-            reader = new BufferedReader(new FileReader(xmlMessagesFileName));
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
             String line = reader.readLine();
 
             while (line != null && !line.equals("")) {

@@ -18,9 +18,9 @@ Feature: AML - 003 - Alert - Assign an Alert
       | field           | value                     |
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
+      | Status          | New                       |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I filter results by "Status" column with "Triage" value
-    And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page

@@ -75,7 +75,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
 
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();

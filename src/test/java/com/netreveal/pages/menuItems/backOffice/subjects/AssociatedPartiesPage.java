@@ -46,7 +46,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//select[contains(@id,'PARTY_TYPE_CODE')]")
     private WebElement associatedPartyTypeField;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')])/label[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][not(following-sibling::td/img[@alt='Row locked'])]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")

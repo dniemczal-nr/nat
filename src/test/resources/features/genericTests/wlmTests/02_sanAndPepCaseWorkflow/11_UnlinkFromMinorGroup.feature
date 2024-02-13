@@ -15,12 +15,9 @@ Feature: WLM - S&P - 011 - Case - Unlink Case from Minor Group
   Scenario Outline: Unlink Case from Minor Group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Minor Groups"
-    And I am providing and submitting a search criteria on All Minor Groups Page:
-      | field         | value           |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Status        | New             |
-    And I select first available Minor Group
+    And I open menu item: "My Work->My Minor Groups->Create Minor Group"
+    And I fill required fields to create "Sanctions & PEP" Minor Group, remember its name and click save
+    Then I assert that Minor Group is created successfully and is in status: "New"
     And I navigate to "Cases" tab on Minor Group Details Page
     And I link another Case to this Minor Group on Minor Group Details Page
     And I unlink all Cases from the Minor Group on Minor Group Details Page

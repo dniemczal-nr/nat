@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
+import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -24,6 +25,7 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
     public void iAmSearchingForAllCustomersOnCustomersPage() {
@@ -636,6 +638,12 @@ public class BackOfficeStepDefs {
         customersPage.chooseFirstCustomerCheckbox();
     }
 
+    @When("^I get and store first Customer Id on Customers Page$")
+    public void iGetAndStoreFirstCustomerIdOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.getFirstAvailableCustomerId();
+    }
+
     @When("^I link Customer To new Alert on Customers Page \\(Mass Action\\)$")
     public void iLinkCustomerToNewAlertOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
@@ -650,7 +658,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -733,7 +741,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
-    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() throws InterruptedException {
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
@@ -958,11 +966,11 @@ public class BackOfficeStepDefs {
         customerDetailsPage.fillRequiredToCreateNewCaseFields();
     }
 
-    @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
-    public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
+    @When("I link Customer To new {string} Case on Customers Page - Mass Action")
+    public void iLinkCustomerToNewCaseOnCustomersPageMassAction(String caseType) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToNewCaseIcon();
-        customersPage.fillRequiredToCreateNewCaseFields();
+        customersPage.fillRequiredToCreateNewCaseFields(caseType);
     }
 
     @When("^I link Customer to new Case on Customer Details Page$")
@@ -994,6 +1002,14 @@ public class BackOfficeStepDefs {
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
         customersPage.getSecondCaseName();
+    }
+
+    @When("^I link Customer to remembered Existing Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewCreatedExistingCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToExistingCaseIcon();
+        customersPage.findCaseById(scenarioDataContainer.getValue("caseId"));
+        customersPage.selectFirstCase();
     }
 
     @When("^I link Account To new Case in Summary tab on Account Details Page$")
@@ -1159,7 +1175,7 @@ public class BackOfficeStepDefs {
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
         cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%A%");
+        cardDetailsPage.findCaseById("%C%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }
@@ -1183,7 +1199,7 @@ public class BackOfficeStepDefs {
     public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
         employeeDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        employeeDetailsPage.findCaseById("%A%");
+        employeeDetailsPage.findCaseById("%C%");
         employeeDetailsPage.getFirstCaseName();
         employeeDetailsPage.selectFirstCase();
     }
@@ -1196,7 +1212,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page$")
-    public void iAssertThatCaseIsLinkedToAssociatedPartyInCaseTabOnAssociatedPartyDetailsPage() {
+    public void iAssertThatCaseIsLinkedToAssociatedPartyInCaseTabOnAssociatedPartyDetailsPage() throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -1246,8 +1262,7 @@ public class BackOfficeStepDefs {
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        associatedPartyDetailsPage.findCaseById("%A%");
-        associatedPartyDetailsPage.getFirstCaseName();
+        associatedPartyDetailsPage.findCaseById("%C%");
         associatedPartyDetailsPage.selectFirstCase();
     }
 
@@ -1309,7 +1324,6 @@ public class BackOfficeStepDefs {
     @When("^I attach document on Associated Party Details Page$")
     public void iAttachDocumentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickAttachFileButton();
         associatedPartyDetailsPage.fillRequiredToAttachFileFields();
         associatedPartyDetailsPage.clickSave();
     }
