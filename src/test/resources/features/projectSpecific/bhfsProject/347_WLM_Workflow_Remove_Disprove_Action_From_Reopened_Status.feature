@@ -29,3 +29,6 @@ Feature: Project Specific - 347 - WLM Workflow Remove Disprove Action From the R
       | admin                | Generic |
       | test-wlmsupervisor   | Generic |
       | test-wlminvestigator | Generic |
+      | test-wlml3           | Generic |
+      | test-wlml4           | Generic |
+      | test-wlml5           | Generic |

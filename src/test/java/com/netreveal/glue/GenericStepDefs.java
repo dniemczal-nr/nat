@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
@@ -36,6 +37,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private CommonNetRevealPage commonNetRevealPage;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -717,8 +719,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
-                + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
-                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) "
+                + "[not(contains(@id,'Limiter'))] | .//table[@id='"
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] "
                 + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
@@ -1327,6 +1329,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (radiobutton.isSelected()) {
             radiobutton.click();
         }
+    }
+
+    @Then("^I see selected value: \"([^\"]*)\" in dropdown with id: \"([^\"]*)\"$")
+    public void iSeeSelectedDropdownWithId(String value, String id) {
+        String xpath = "//option[@selected='selected'][text()='" + value + "']/parent::select[@id='" + id + "']";
+        assertThat(driver.findElement(By.xpath(xpath))).isNotNull();
     }
 
     @Then("^I see selected value: \"([^\"]*)\" in radio button with name: \"([^\"]*)\"$")
@@ -2282,6 +2290,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
                 + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
         waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see queue config$")
+    public void iSeeQueueConfig() throws Throwable {
+        String result = utils.stringChildMerger("//div[contains(@class,'logicalExpression')]");
+        assertThat(result.equals("Domain Equals Sanctions & PEP AND\n"
+                + "(\n"
+                + "    AlertStatus Equals New OR AlertStatus Equals Under Review OR AlertStatus Equals Reopened (WLM)\n"
+                + ")\n"
+                + "AND AssignedTo IS NULL")).isTrue();
     }
 
     @When("^I see any text in section: \"(.*)\"$")
