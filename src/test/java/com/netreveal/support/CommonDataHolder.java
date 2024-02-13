@@ -15,6 +15,7 @@ public class CommonDataHolder {
     private String accounts;
     private String accountId;
     private String cusAccLink;
+    private int numberOfSignals;
 
     private CommonDataHolder() {
         customerId = "";
@@ -88,5 +89,13 @@ public class CommonDataHolder {
 
     public String getCusAccLink() {
         return this.cusAccLink;
+    }
+
+    public void setNumberOfSignals(int numberOfSignals) {
+        this.numberOfSignals = numberOfSignals;
+    }
+
+    public int getNumberOfSignals() {
+        return numberOfSignals;
     }
 }
