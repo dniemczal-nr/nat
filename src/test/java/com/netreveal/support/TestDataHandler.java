@@ -699,6 +699,7 @@ public class TestDataHandler {
             case "PEPA":
             case "PEPU":
             case "PEPD":
+            case "PEPEA":
                 return "(PEP)";
             case "SANCT":
                 return "(SNC)";
