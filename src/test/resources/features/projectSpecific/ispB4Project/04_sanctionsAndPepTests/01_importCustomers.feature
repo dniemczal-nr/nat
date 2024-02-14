@@ -16,7 +16,6 @@ Feature: Importing customers for full checks
     And I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     Then I insert file "CUSTOMERS_YYYYMMDD.txt" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
 
-
     Examples:
       | filepath                                           | orgunit |
       | ./testFiles/isp/wlmsp/customers/fullChecks/00038/ | 00038   |

@@ -44,7 +44,7 @@ public class OddIspStepDefs {
         }
         while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
-            throw (new Exception("Customer is awaiting scoring already"));
+            throw (new Exception("Customer has not been rescored after three minutes. Failing test..."));
         }
     }
 
@@ -90,7 +90,7 @@ public class OddIspStepDefs {
     }
 
     @Given("^I wait for alerts to be generated for customers with id containing: \"(.*)\"$")
-    public void iWaitForVCddCustomerInscopeToBeEmpty(String customerIdPart) throws InterruptedException {
+    public void iWaitForAlertsToBeGeneratedForCustomersWithIdContaining(String customerIdPart) throws InterruptedException {
         String query = "select count(1) as AHC from alert_header "
                 + "where customer_id like '%" + customerIdPart
                 + "%' and ww_creation_timestamp > current_timestamp - 0.5";

@@ -16,9 +16,7 @@ Feature: 05 WLM CCL trigger and wait for finish
     And I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     And I insert file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./" with correct end of day into "<orgunit>" orgunit directory
     And I delete the file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./"
-    Then I wait to have number of deleted full delta signals increased by "1" than stored for "1800" seconds
-
-
+    Then I wait to have number of deleted delta signals increased by "1" than stored for "1800" seconds
 
     Examples:
       | orgunit |

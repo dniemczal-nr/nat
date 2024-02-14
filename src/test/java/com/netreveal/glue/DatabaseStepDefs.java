@@ -138,7 +138,7 @@ public class DatabaseStepDefs {
         }
     }
 
-    @Then("^I wait to have number of deleted full delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
     public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);

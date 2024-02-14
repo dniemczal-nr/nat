@@ -15,7 +15,6 @@ Feature: Importing customers for delta checks
     And I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     Then I insert file "CUSTOMERS_YYYYMMDD.txt" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
 
-
     Examples:
       | filepath                                           | orgunit |
       | ./testFiles/isp/wlmsp/customers/deltaChecks/00038/ | 00038   |
