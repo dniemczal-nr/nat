@@ -76,10 +76,17 @@ public class PEPStepDefs extends BasePage<PEPStepDefs> {
     }
 
     @Then("I verify if checkbox Re-Evaluation Completed in rowNo: \"(\\d*)\" is enabled "
-            + "and expect \"([true|false]*)\"$")
-    public void iVerifyIfCheckboxReEvaluationCompletedInRowNoIsEnabledAndExpect(int rowNo, String expectation) {
+            + "and expect \"([true|false]*)\" on Pep Risk Evaluation Page$")
+    public void iVerifyIfCheckboxReEvaluationCompletedInRowNoIsEnabledAndExpectOnPepRiskEvaluationPage(
+            int rowNo, String expectation) {
         pepRiskEvaluationPage = PepRiskEvaluationPage.initPepRiskEvaluationPage();
         assertThat(pepRiskEvaluationPage.isReEvaluationCompletedEnabledInRow(rowNo)).isEqualTo(
                 Boolean.valueOf(expectation));
+    }
+
+    @When("^I click on checkbox Re-Evaluation Completed in rowNo: \"(\\d*)\" on Pep Risk Evaluation Page$")
+    public void iClickOnCheckboxReEvaluationCompletedInRowNoOnPepRiskEvaluationPage(int rowNo) {
+        pepRiskEvaluationPage = PepRiskEvaluationPage.initPepRiskEvaluationPage();
+        pepRiskEvaluationPage.clickCheckboxEvaluationCompletedInRow(rowNo);
     }
 }

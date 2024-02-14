@@ -28,6 +28,7 @@ Feature: [WLM][P2] Risk Re-Evaluation when PEP exclusion expired - for Norwegian
     And I assign to me the current Alert if it is not already assigned to me
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<pepExclusionList>", Category: "<category>" and Comment
     And I logout from application
+
     Examples:
       | custID      | label       | pepExclusionList   | category          |
       | 123456777LF | PEP Matches | Confirmed PEP list | International PEP |

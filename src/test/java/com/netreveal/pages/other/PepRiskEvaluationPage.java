@@ -14,4 +14,10 @@ public class PepRiskEvaluationPage extends CommonNetRevealPage<PepRiskEvaluation
                 + "'checkbox')])[%d]", rowNo);
         return driver.findElement(By.xpath(checkboxXpath)).isEnabled();
     }
+
+    public void clickCheckboxEvaluationCompletedInRow(int rowNo) {
+        String checkboxXpath = String.format("(//td[contains(@class, 'ReEval_Completed')]//input[contains(@type, "
+                + "'checkbox')])[%d]", rowNo);
+        driver.findElement(By.xpath(checkboxXpath)).click();
+    }
 }

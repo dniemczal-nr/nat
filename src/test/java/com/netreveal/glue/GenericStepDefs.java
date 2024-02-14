@@ -2252,10 +2252,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param label e.g. label="Search"
      * @throws Throwable exception
      */
-    @And("^I do not see button with label: \"([^\"]*)\"$")
+    @Then("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='" + label
-                + "']/span[text()='" + label + "'] | .//span[text()='" + label + "']";
+                + "'] | .//span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             if (driver.findElement(By.xpath(xpath)).isDisplayed()) {
                 throw new Exception(label + " was found while it should not be available.");
