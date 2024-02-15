@@ -29,9 +29,7 @@ Feature: 010 - Create a set of the Associated Parties
       | admin | Personal |
 
   @createCorporateAssociatedParties
-
   Scenario Outline: 010 - Corporate Associated Parties are created
-
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
