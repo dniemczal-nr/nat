@@ -2,13 +2,13 @@ package com.netreveal.support.batchgen;
 
 import com.netreveal.support.CommonDataHolder;
 
-public class AccountsBatchGenerator extends BaseBatchGenerator {
+public final class AccountsBatchGenerator extends BaseBatchGenerator {
 
     public AccountsBatchGenerator(String ifsTemplate) {
         super(ifsTemplate);
     }
 
-    public String createAccountForHeldCustomer(String definition, String suffix) {
+    public void createAccountForHeldCustomer(String definition, String suffix) {
         super.generateRowFromTemplate(definition);
         String customerId = CommonDataHolder.getInstance().getCustomerId();
         String accountId = customerId + suffix;
@@ -20,7 +20,6 @@ public class AccountsBatchGenerator extends BaseBatchGenerator {
         editField(28, CommonDataHolder.getInstance().getOrgUnit());
         String account = buildRow();
         CommonDataHolder.getInstance().appendToAccounts(account);
-        return account;
     }
 
 }

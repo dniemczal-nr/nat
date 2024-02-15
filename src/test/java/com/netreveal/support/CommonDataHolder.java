@@ -1,29 +1,27 @@
 package com.netreveal.support;
 
 import com.util.Config;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.apache.logging.log4j.*;
 
 public class CommonDataHolder {
+    private static final Logger logger = LogManager.getLogger();
     private static CommonDataHolder dataHolderInstance;
-
     private String customerId;
     private String orgUnit;
     private String customers;
-    private List<String> processedCustomerIds;
     private String accounts;
     private String accountId;
     private String cusAccLink;
     private int numberOfSignals;
+    private int numberOfMatchingReasons;
 
     private CommonDataHolder() {
         customerId = "";
         orgUnit = "";
         customers = "";
-        processedCustomerIds = new ArrayList<>();
         accounts = "";
         cusAccLink = "";
+        numberOfMatchingReasons = 0;
     }
 
     public static CommonDataHolder getInstance() {
@@ -50,12 +48,10 @@ public class CommonDataHolder {
     }
 
     public String getFirstLevelResponseOutputQueueOne() {
-        switch (orgUnit) {
-            case "80007":
-                return Config.getCusRomOneQueueName();
-            default:
-                return Config.getCusSloOneQueueName();
+        if (orgUnit.equals("80007")) {
+            return Config.getCusRomOneQueueName();
         }
+        return Config.getCusSloOneQueueName();
     }
 
     public String getCustomersBatch() {
@@ -68,10 +64,6 @@ public class CommonDataHolder {
 
     public void appendToCustomers(String customerRow) {
         this.customers += customerRow;
-    }
-
-    public void addToProcessedCustomers(String id) {
-        processedCustomerIds.add(id);
     }
 
     public String getAccounts() {
@@ -91,11 +83,22 @@ public class CommonDataHolder {
         return this.cusAccLink;
     }
 
+    public int getNumberOfSignals() {
+        return numberOfSignals;
+    }
+
     public void setNumberOfSignals(int numberOfSignals) {
         this.numberOfSignals = numberOfSignals;
     }
 
-    public int getNumberOfSignals() {
-        return numberOfSignals;
+    public int getNumberOfMatchingReasons() {
+        return numberOfMatchingReasons;
+    }
+
+    public void setNumberOfMatchingReasons(int numberOfMatchingReasons) {
+        logger.info("""
+                Number of reasons related to this customer for specified check found: %d
+                """.formatted(numberOfMatchingReasons));
+        this.numberOfMatchingReasons = numberOfMatchingReasons;
     }
 }
