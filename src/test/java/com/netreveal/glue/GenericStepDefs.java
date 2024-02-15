@@ -868,6 +868,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It clears given text filed in popup section- this is a name of the database column from the field definition.
+     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
+     * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
+     *
+     * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
+     * @throws Throwable exception
+     */
+    @When("^I clear text field: \"([^\"]*)\"in popup section$")
+    public void iClearTextFieldInPopupSection(String fieldName) throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
+        WebElement element = section.findElement(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript(
+                "arguments[0].value='" + utils.getOrConvertValue("").replace("\n", "\\n")
+                        .replace("\r", "\\r")
+                        + "';", element);
+    }
+
+    /**
      * It enters a value to the given popup text filed - this is a name of the database column from the field
      * definition.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"

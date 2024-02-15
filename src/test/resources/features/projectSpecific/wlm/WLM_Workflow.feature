@@ -395,6 +395,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     # scenario
     When I log into application by login: "admin" and password: "password"
     And I unlock all entities
+    And I go to Home Page
     And I click on tab with label: "WLM Batch Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
