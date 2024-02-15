@@ -1023,7 +1023,7 @@ public class TestDataHandler {
 
                         if (!doesAllMatchDataContainExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
                                 nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
-                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                                corporateIndividual.equals("I") ? "individual" : "entity")) {
                             if (getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
@@ -1248,7 +1248,7 @@ public class TestDataHandler {
 
                         if (!doesAllMatchDataContainExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
                                 nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
-                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                                corporateIndividual.equals("I") ? "individual" : "entity")) {
                             if (getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
@@ -1671,7 +1671,7 @@ public class TestDataHandler {
 
                         if (!doesAllMatchDataContainExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
                                 nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
-                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                                corporateIndividual.equals("I") ? "individual" : "entity")) {
                             if (getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
                                     .contains("NAA")) {
                                 if (!nextAlert.getCheckName().toLowerCase().contains(
@@ -2023,30 +2023,9 @@ public class TestDataHandler {
     }
 
     public void writeToConsoleZurichGroupsNames() {
-        String[] list = {"DK_S_ZHA",
-                "DK_S_ZHD",
-                "DK_S_ZHC",
-                "DK_S_PRE",
-                "FI_S_ZHA",
-                "FI_S_ZHD",
-                "FI_S_ZHC",
-                "FI_S_PRE",
-                "FI_P_ZHA",
-                "FI_P_ZHD",
-                "FI_P_ZHC",
-                "NO_S_ZHA",
-                "NO_S_ZHD",
-                "NO_S_ZHC",
-                "NO_S_PRE",
-                "NO_P_ZHA",
-                "NO_P_ZHD",
-                "NO_P_ZHC",
-                "SGP_CLAIMS",
-                "SGP_POLICY",
-                "SE_S_ZHA",
-                "SE_S_ZHD",
-                "SE_S_ZHC",
-                "SE_S_PRE"};
+        String[] list = {
+                "ES_S_SAB", "SG_S_PRE", "ME_S_GEMS", "MX_SIVI_UL", "MX_SABE_UL", "ZN_SR_SF", "GB_SR_GW"
+        };
 
         for (String name : list) {
             System.out.println(name + "_CMPLNC_PRD");

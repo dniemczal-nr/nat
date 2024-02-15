@@ -80,7 +80,7 @@ public class TestFilesStepDefs {
         }
     }
 
-    @When("^I write Zurich groups names")
+    @When("I write Zurich groups names")
     public void iWriteZurichGroupNames() {
         testDataHandler.writeToConsoleZurichGroupsNames();
     }
