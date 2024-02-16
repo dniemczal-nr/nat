@@ -165,7 +165,6 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
                     }
                     System.out.print(columnValue + " " + rsmd.getColumnName(i));
                     utils.putVariable(rsmd.getColumnName(i), columnValue);
-                    System.out.println(columnValue);
                 }
                 System.out.println("");
             }
