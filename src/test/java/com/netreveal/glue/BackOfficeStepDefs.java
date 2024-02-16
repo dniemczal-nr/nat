@@ -440,13 +440,13 @@ public class BackOfficeStepDefs {
 
     @When("I unlink all listed entities from Case on Case Details Page")
     public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
-        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
 
     @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
     public void iAssertThatNoEntityIsLinkedToCaseOnTheCurrentEntityViewOnCaseDetailsPage() {
-        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
@@ -1597,5 +1597,17 @@ public class BackOfficeStepDefs {
     public void iGetCaseNameOnCaseDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.getCaseName();
+    }
+
+    @When("I select the create {} Associated Party button")
+    public void iSelectTheCreateTypeAssociatedPartyButton(String type) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.createAssociationParty(type);
+    }
+
+    @When("I fill the New Associated Party pop up window's fields for {}")
+    public void iFillTheNewAssociatedPartyPopUpWindowSFields(String type) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.fillTheAssociatedPartyPopUp(type);
     }
 }

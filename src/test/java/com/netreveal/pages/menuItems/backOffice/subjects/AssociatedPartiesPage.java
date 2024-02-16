@@ -3,7 +3,9 @@ package com.netreveal.pages.menuItems.backOffice.subjects;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedPartiesPage> {
 
@@ -62,6 +64,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//a[contains(@id,'AssociatedParties_Create')]")
+    private WebElement createPartyButton;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement scoreField;
 
@@ -94,6 +99,36 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     @FindBy(xpath = "//ul[li/a[contains(@title, 'Personal') or contains(@title, 'Corporate')]]")
     private WebElement createAssociatedPartyDropdown;
+
+    @FindBy(xpath = "//a[contains(@id, 'CreateAssociatedParty2_dd_icon')]")
+    private WebElement createAssociationPartyList;
+
+    @FindBy(xpath = "//a[contains(@id, 'AddPersonalEIM_AssociatedParty')]")
+    private WebElement createPersonalAssociatedParty;
+
+    @FindBy(xpath = "//a[contains(@id, 'AddCorporateEIM_AssociatedParty_CreateAssociatedParty')]")
+    private WebElement createCorporateAssociatedParty;
+
+    @FindBy(xpath = "//div[contains(@id, 'screenPopupContainer')]")
+    private WebElement newAssociatedPartyPopUpWindow;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_Title')]")
+    private WebElement newPartyTitleInput;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_FirstName')]")
+    private WebElement newPersonalPartyFirstName;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_MiddleName')]")
+    private WebElement newPersonalPartyMiddleName;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_LastName')]")
+    private WebElement newPersonalPartyLastName;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_Profession')]")
+    private WebElement newPersonalPartyOccupation;
+
+    @FindBy(xpath = "//input[contains(@id, 'Party_CompanyName')]")
+    private WebElement corporateNameInput;
 
     public static AssociatedPartiesPage initAssociatedPartiesPage() {
         return new AssociatedPartiesPage().get();
@@ -246,5 +281,62 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("associatedPartyName") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void createAssociationParty(String type) {
+        Actions action = new Actions(driver);
+        action.moveToElement(createAssociationPartyList).perform();
+        switch (type) {
+            case "Personal":
+                createPersonalAssociatedParty.click();
+                break;
+            case "Corporate":
+                createCorporateAssociatedParty.click();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void fillTheAssociatedPartyPopUp(String type) {
+        waits.waitForElementVisibility(newAssociatedPartyPopUpWindow);
+        switch (type) {
+            case ("Personal"):
+                fillTheAssociatedPartyTitle();
+                fillTheAssociatedPersonNameLastname();
+                selectPersonAssociationPartyNationality();
+                createPartyButton.click();
+                break;
+            case ("Corporate"):
+                fillTheCorporateAssociationPartyPopUp();
+                createPartyButton.click();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void fillTheAssociatedPartyTitle() {
+        newPartyTitleInput.click();
+        newPartyTitleInput.clear();
+        newPartyTitleInput.sendKeys("Auto Test Party Title");
+    }
+
+    public void fillTheAssociatedPersonNameLastname() {
+        newPersonalPartyFirstName.clear();
+        newPersonalPartyFirstName.sendKeys("Auto Person First Name");
+        newPersonalPartyLastName.clear();
+        newPersonalPartyLastName.sendKeys("Auto Person Last Name");
+    }
+
+    public void fillTheCorporateAssociationPartyPopUp() {
+        corporateNameInput.click();
+        corporateNameInput.clear();
+        corporateNameInput.sendKeys("Auto Test Corp");
+    }
+
+    public void selectPersonAssociationPartyNationality() {
+        Select nationalityDropDown = new Select((driver.findElement(By.name("NATIONALITY"))));
+        nationalityDropDown.selectByVisibleText("Afghanistan");
     }
 }
