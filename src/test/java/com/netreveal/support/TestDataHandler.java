@@ -144,7 +144,7 @@ public class TestDataHandler {
         mappedData.get(testFileIdForThisEntityType).replace(columnName, newValue);
 
         String content = buildTestFileRowFromMappedData(mappedData.get(testFileIdForThisEntityType));
-        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, content);
+        createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, content);
     }
 
     public LinkedHashMap<String, String> getRowFromTestFile(int rowNo, EntityType entityType, String sourceFileName) {
@@ -192,7 +192,7 @@ public class TestDataHandler {
                 newFileContent.append("\n");
             }
         }
-        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+        createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
     public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
@@ -211,7 +211,7 @@ public class TestDataHandler {
                 newFileContent.append("\n");
             }
         }
-        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+        createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
     public void copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
@@ -232,7 +232,7 @@ public class TestDataHandler {
                 newFileContent.append("\n");
             }
         }
-        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+        createNewTextFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
     public String replaceSubstringOfValue(String value, int beginIndex, int endIndex, String newValue) {
@@ -251,7 +251,7 @@ public class TestDataHandler {
         String fileContent = readLocalFile(localTestFilePath);
         if (fileContent.contains(oldSequence)) {
             fileContent = fileContent.replace(oldSequence, newSequence);
-            createNewFile(localFilePath, localFileName, fileContent);
+            createNewTextFile(localFilePath, localFileName, fileContent);
         } else {
             logger.warn("replaceSequenceInLocalFile() -> The sequence to be replaced '"
                     + oldSequence + "' was not found in the file. " + "Nothing was replaced.");
@@ -279,7 +279,7 @@ public class TestDataHandler {
         }
     }
 
-    public void createNewFile(String outputFilePath, String outputFileName, String content) {
+    public void createNewTextFile(String outputFilePath, String outputFileName, String content) {
         String fullPath = outputFilePath + "/" + outputFileName;
         try {
             FileWriter myWriter = new FileWriter(fullPath);
@@ -1102,7 +1102,7 @@ public class TestDataHandler {
                             boolean reasonNameResult = Boolean.parseBoolean(resultOfReasonNameCheck.get(0));
                             messageFromMatchReasonCheck = resultOfReasonNameCheck.get(1);
                             if (!reasonNameResult) {
-                                localMessage = "FAIL - 'Reason Name' does not contain expected values";
+                                localMessage = "FAIL - 'Match Reason' does not contain expected values";
                                 nextAlert.setTestStatus(localMessage);
                                 iterator.remove();
                             }
@@ -1540,7 +1540,7 @@ public class TestDataHandler {
         LinkedHashMap<String, LinkedHashMap<String, String>> newFileMapWithOrderedKeys = setParsedFileColumnsOrderTo(
                 headersNewOrder, fileParsedToMap);
         String newFileContent = createCsvFileContentFromMappedData(newFileMapWithOrderedKeys, separator, true);
-        createNewFile(localPath, fileName, newFileContent);
+        createNewTextFile(localPath, fileName, newFileContent);
     }
 
     public String createCsvFileContentFromMappedData(
@@ -1919,7 +1919,7 @@ public class TestDataHandler {
         String path = filePath + File.separator + fileName;
         StringBuilder content = new StringBuilder(readLocalFile(path));
         content.append("\n").append(contentToAdd);
-        createNewFile(filePath, fileName, content.toString());
+        createNewTextFile(filePath, fileName, content.toString());
     }
 
     public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
@@ -1994,7 +1994,8 @@ public class TestDataHandler {
                             + "'was already used and has been UPDATED to: '" + subjectIdForPotentialUpdate + "' <<<");
                 }
             }
-            createNewFile(customersPath, customerTestFileName, utils.getListAsSingleMultilineValue(finalFileContent));
+            createNewTextFile(customersPath, customerTestFileName,
+                    utils.getListAsSingleMultilineValue(finalFileContent));
         } else {
             logger.error(" >>> File: '" + customerTestFileName + "' is EMPTY <<<");
             throw new Exception(" >>> File: ' + customerTestFileName + ' is EMPTY <<< ");

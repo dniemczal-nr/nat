@@ -101,7 +101,7 @@ public class RemoteServerStepDefs {
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
-            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+            testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", now);
             scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
         } else {
@@ -167,7 +167,7 @@ public class RemoteServerStepDefs {
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
-        testDataHandler.createNewFile(filePath, "endofday.txt",
+        testDataHandler.createNewTextFile(filePath, "endofday.txt",
                 scenarioDataContainer.getValue("CURRENTDAY"));
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
@@ -188,7 +188,7 @@ public class RemoteServerStepDefs {
         String sourcePath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteSource);
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDestination);
         String fileContent = remoteServerOperations.readFileFromRemoteDirectory(filename, sourcePath);
-        testDataHandler.createNewFile(localTestFilesPath, filename, fileContent);
+        testDataHandler.createNewTextFile(localTestFilesPath, filename, fileContent);
     }
 
     @When("I assert that file {string} appeared in {string} remote server directory waiting up to {int} seconds")

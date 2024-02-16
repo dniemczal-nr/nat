@@ -58,12 +58,12 @@ public class Constants {
     public static final String sBatchServerHost1 = "batchServerHost1";
     public static final String sBatchServerPrivateKeyLocalPath1 = "batchServerPrivateKeyLocalPath1";
     public static final String sBatchServerPort1 = "batchServerPort1";
-    
+
     public static final String sBatchServerUserName2 = "batchServerUserName2";
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
-    
+
     public static final String sBatchServerUserName3 = "batchServerUserName3";
     public static final String sBatchServerHost3 = "batchServerHost3";
     public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
@@ -88,18 +88,24 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
-    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
+
+    //CROSS ENVIRONMENT DATA
+    public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
+    public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
+    public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
+    public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
+    public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+
+    //ENVIRONMENT DEPENDENT DATA
+    public static final String sTestDataAcquisitionFolderPath = "/watchlist/testDataAcquisition";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
-    public static final String sBatchAlertsHistoryFilesPath = sTestDataFolderPath + "/batchAlertsHistory";
-    public static final String sBatchwatchAlertsHistoryFilesPath = sTestDataFolderPath + "/batchwatchAlertsHistory";
-    public static final String sRtAlertsHistoryFilesPath = sTestDataFolderPath + "/rtAlertsHistory";
+    public static final String sBatchAlertsHistoryFilesPath = "/batchAlertsHistory";
+    public static final String sBatchwatchAlertsHistoryFilesPath = "/batchwatchAlertsHistory";
+    public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
-    public static final String sWatchlistTestFilesPath = sTestDataFolderPath + "/watchlist/worldcheck";
-    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
-    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
-    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
-    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
-    public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+    public static final String sGroupsErrorsFolderPath = "/userGroupsErrors";
+    public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
 }
