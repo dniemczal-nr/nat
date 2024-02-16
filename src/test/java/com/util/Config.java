@@ -146,7 +146,7 @@ public class Config {
     }
 
     public static String getSqlQueriesFolderPath() {
-        return getEnvironmentDependentDataFolderPath() + sSqlQueriesFolderPath;
+        return sSqlQueriesFolderPath;
     }
 
     public static String getTestDataFolderPath() {
