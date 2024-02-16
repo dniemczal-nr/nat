@@ -18,7 +18,6 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
       | admin | password | DNBPLATMIG-4549_SWIFT_DE.xml |
 
   @DNBPLATMIG-4549
-    @alamakota1
   Scenario Outline: [AC S12] Create dual control for usd payments mt103 within swift_xx (workflow changes)
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
