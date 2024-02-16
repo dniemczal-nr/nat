@@ -171,7 +171,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
-    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\" and store it as a variable: "
+    @When("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\" and store it as a variable: "
             + "\"([^\"]*)\"$")
     public void iSelectValueFromWhereAndStoreItAsAVariable(String value, String queryName, String stepCondition,
                                                            String variable)
@@ -215,7 +215,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
         //if there is only one cell, loop while(rs.next()) is not executing
         if (utils.getVariable("cellsNum").equals("1")) {
-            utils.putVariable(value, rs.getString(value));
+            utils.putVariable(variable, rs.getString(value));
         } else {
             //printing results on console and putting them into variable
             int columnsNumber = rsmd.getColumnCount();

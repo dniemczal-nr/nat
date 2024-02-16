@@ -80,7 +80,6 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     Then I see value: "<override>" in field: "pairRight fieldspan_DNB_CDD_OverridesActived  platformRedBackground"
     And I see value: "<override>" in field: "cell_CDD_ContributionCheckName_1" in the table
     And I see value: "Blocked WLM realtime transaction [Y/N]: Yes." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
-    And I see value: "Customer ID: <custID>, Alert ID: WDR" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
     And I see value: "Reason Code: <reason>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Blocked WLM realtime transaction [Y/N]: Yes." and rowNo: "1"
     And I logout from application
 

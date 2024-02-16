@@ -8,10 +8,11 @@ Feature: [WLM][P1][DNBPLATMIG-4706] Screen WLM - Map out whether the payment wit
   Background:
     Given I open environment
 
+    # Message sent in the build
+
   @DNBPLATMIG-4706
   Scenario Outline: [AC S14] Map out whether the payment within DS_US is a IBIS domestic ACH IATs or a IBIS Canadian ACH
     When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "DNBPLATMIG-4706_DSUS.xml"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
     And I open section with text: "Supplementary Attributes" if it is not opened
@@ -23,5 +24,5 @@ Feature: [WLM][P1][DNBPLATMIG-4706] Screen WLM - Map out whether the payment wit
     And I logout from application
 
     Examples:
-      | messageID        |
-      | 77881D5GGGFFFEFD |
+      | messageID                      |
+      | DSTEST#US#0#77881D5GGGFFFEFD#0 |

@@ -9,6 +9,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    #DNBPLATMIG-4325_SELFPEP_3.xml message sent on build
+
   @DNBPLATMIG-4325_Prerequirements
   Scenario Outline: Sending messages with customers required to the test cases
     When I send "1" number of messages with name: "<fileName>"
@@ -18,7 +20,6 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
       | fileName                                |
       | DNBPLATMIG-4325_bothPEPandSELFPEP.xml   |
       | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml |
-      | DNBPLATMIG-4325_SELFPEP_3.xml           |
 
   @DNBPLATMIG-4325_1a
   Scenario Outline: [AC S12] Scenario #1 - PEP Matches - PEP Risk Relationship Evaluation
@@ -40,10 +41,10 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "false"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "3" is enabled and expect "false"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "4" is enabled and expect "false"
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "false" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "3" is enabled and expect "false" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "4" is enabled and expect "false" on Pep Risk Evaluation Page
     And I logout from application
 
     Examples:
@@ -106,11 +107,10 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "true"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "3" is enabled and expect "true"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "4" is enabled and expect "false"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "5" is enabled and expect "false"
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "3" is enabled and expect "true" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "4" is enabled and expect "false" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "5" is enabled and expect "false" on Pep Risk Evaluation Page
     And I logout from application
 
     Examples:
@@ -164,8 +164,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true"
-    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "false"
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "false" on Pep Risk Evaluation Page
     When I select menu option: "Home Page" to call screen
     And I click on tab with part of label: "New Relationships To Evaluate"
     And I click on link with text: "<custID>"

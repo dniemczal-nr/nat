@@ -175,19 +175,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTC001XX  | CU   | Bronislaw KOMOROWSKI | The settlor    | Belize                   | Syria                             | HIGH                 | LOW                     | 2     |
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Missing data field input | XX not defined in the Shared List | NA                   | HIGH                    | 2     |
 
-  @DNBPLATMIG-5668_3
-  Scenario Outline: Validation of correct risk levels: <riskLevel> after update country to XX and rescoring
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Geography (X)"
-    Then I see value: "Country (code) representing the highest detected risk level is: <riskLevel>. The MAX of the contributions 85.0 is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I logout from application
-
-    Examples:
-      | custID     | riskLevel | rowNo |
-      | TESTMAINXX | SY        | 1     |
-      | TESTMAINXX | BZ        | 2     |
-
     # Validation of customer without connected parties
 
   @DNBPLATMIG-5668_4

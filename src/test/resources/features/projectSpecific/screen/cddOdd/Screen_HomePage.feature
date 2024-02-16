@@ -91,8 +91,8 @@ Feature: [CDD][P2] Screen CDD ODD - Home Page
     And I enter value: "Awaiting Information" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
     And I click icon button with hint: "Assign"
-    And I see warning containing message: "WRN5598 - You can only mass assign CDD alerts in a status of 'New' or 'Under Investigation'."
-    And I clear filters on interactive section
+    Then I see warning containing message: "WRN5598 - You can only mass assign CDD alerts in a status of 'New' or 'Under Investigation'."
+    When I clear filters on interactive section
     And I enter value: "New" to filter field: "Status"
     And I enter value: "Norway SME" to filter field: "Org. Unit"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
@@ -100,22 +100,21 @@ Feature: [CDD][P2] Screen CDD ODD - Home Page
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
 #    Assign to me
-    And I clear filters on interactive section
+    When I clear filters on interactive section
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
     And I click icon button with hint: "Assign To Me"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
 #    ODD
-    And I click element with label: "ODD Alerts"
+    When I click element with label: "ODD Alerts"
     And I enter value: "Awaiting Information" to filter field: "Status"
     And I enter value: "Norway" to filter field: "Org. Unit"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
     And I click icon button with hint: "Assign"
-    And I see warning containing message: "You can only mass assign ODD alerts in a status of 'New', 'Under Investigation' or 'Linked'"
-    And I clear filters on interactive section
+    Then I see warning containing message: "You can only mass assign ODD alerts in a status of 'New', 'Under Investigation' or 'Linked'"
+    When I clear filters on interactive section
     And I enter value: "New" to filter field: "Status"
     And I enter value: "Norway SME" to filter field: "Org. Unit"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
@@ -124,13 +123,13 @@ Feature: [CDD][P2] Screen CDD ODD - Home Page
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
 #    Assign to me
-    And I enter value: "New" to filter field: "Status"
+    When I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
     And I click icon button with hint: "Assign To Me"
-    And I see success containing message: "Workflow action completed"
-    Then I logout from application
+    Then I see success containing message: "Workflow action completed"
+    And I logout from application
 
   @DNBPLATMIG-1704
     @DNBPLATMIG-2467

@@ -868,6 +868,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It clears given text filed in popup section- this is a name of the database column from the field definition.
+     * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
+     * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
+     *
+     * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
+     * @throws Throwable exception
+     */
+    @When("^I clear text field: \"([^\"]*)\"in popup section$")
+    public void iClearTextFieldInPopupSection(String fieldName) throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
+        WebElement element = section.findElement(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript(
+                "arguments[0].value='" + utils.getOrConvertValue("").replace("\n", "\\n")
+                        .replace("\r", "\\r")
+                        + "';", element);
+    }
+
+    /**
      * It enters a value to the given popup text filed - this is a name of the database column from the field
      * definition.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
@@ -2252,10 +2272,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param label e.g. label="Search"
      * @throws Throwable exception
      */
-    @And("^I do not see button with label: \"([^\"]*)\"$")
+    @Then("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='" + label
-                + "']/span[text()='" + label + "'] | .//span[text()='" + label + "']";
+                + "'] | .//span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             if (driver.findElement(By.xpath(xpath)).isDisplayed()) {
                 throw new Exception(label + " was found while it should not be available.");
