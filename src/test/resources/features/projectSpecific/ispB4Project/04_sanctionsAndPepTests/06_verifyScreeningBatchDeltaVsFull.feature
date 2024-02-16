@@ -11,14 +11,23 @@ Feature: 06 Verify if customer has relevant match against delta checks
     Then I assert that the number of reasons stored is higher or equal "<expected>"
 
     Examples:
-      | customer               | reasonGroup                                                                                        | expected |
-      | NAT_6_3_1_3_P01_SLO    | DELTA SUBJECT NAME AGAINST WC APPLICABLE SANCTIONS                                                 |1         |
-      | NAT_6_3_1_3_N01_SLO    | DELTA SUBJECT NAME AGAINST WC APPLICABLE SANCTIONS                                                 |0         |
-      | NAT_6_3_1_4_P01_SLO    | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                                                   |1         |
-      | NAT_6_3_1_4_P02_SLO    | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                                                   |1         |
-      | NAT_6_3_1_4_N01_SLO    | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                                                   |0         |
-      | NAT_6_3_1_4_N02_SLO    | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                                                   |0         |
-      | NAT_6_3_2_1_3_P01_SLO  | DELTA ENTITY SUBJECT NAME WITHOUT VAT NUMBER AGAINST WC APPLICABLE EMBARGOS                        |1         |
+      | customer              | reasonGroup                                                                 | expected |
+      | NAT_6_3_1_3_P01_SLO   | DELTA SUBJECT NAME AGAINST WC APPLICABLE SANCTIONS                          | 1        |
+      | NAT_6_3_1_4_P01_SLO   | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                            | 1        |
+      | NAT_6_3_1_4_P02_SLO   | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT                            | 1        |
+      | NAT_6_3_2_1_3_P01_SLO | DELTA ENTITY SUBJECT NAME WITHOUT VAT NUMBER AGAINST WC APPLICABLE EMBARGOS | 1        |
+
+  Scenario Outline: 06 Verify that the customer does not have a match against specific delta check
+    When I fetch the number of reasons for "<customer>" and "<reasonGroup>" and store it
+    Then I assert that the number of reasons stored is equal zero
+
+    Examples:
+      | customer            | reasonGroup                                        |
+      | NAT_6_3_1_3_N01_SLO | DELTA SUBJECT NAME AGAINST WC APPLICABLE SANCTIONS |
+      | NAT_6_3_1_4_N01_SLO | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT   |
+      | NAT_6_3_1_4_N02_SLO | DELTA SUBJECT NAME AND DOBS AGAINST WC APP SANCT   |
+
+
 #      | NAT_6_3_2_1_3_N01_SLO  | DELTA ENTITY SUBJECT NAME WITHOUT VAT NUMBER AGAINST WC APPLICABLE EMBARGOS                        |
 #      | NAT_6_3_2_1_4_P01_SLO  | DELTA ENTITY SUBJECT NAME WITHOUT VAT NUMBER AGAINST WC APPLICABLE ANTITERRORISM                   |
 #      | NAT_6_3_2_1_4_N01_SLO  | DELTA ENTITY SUBJECT NAME WITHOUT VAT NUMBER AGAINST WC APPLICABLE ANTITERRORISM                   |

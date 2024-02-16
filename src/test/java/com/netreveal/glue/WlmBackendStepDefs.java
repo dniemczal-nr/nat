@@ -27,4 +27,9 @@ public final class WlmBackendStepDefs {
     public void iAssertThatTheNumberOfReasonsStoredIsHigherThan(String expected) {
         assertThat(commonDataHolder.getNumberOfMatchingReasons()).isGreaterThanOrEqualTo(Integer.parseInt(expected));
     }
+
+    @Then("^I assert that the number of reasons stored is equal zero$")
+    public void iAssertThatTheNumberOfReasonsStoredIsEqualZero() {
+        assertThat(commonDataHolder.getNumberOfMatchingReasons()).isEqualTo(0);
+    }
 }
