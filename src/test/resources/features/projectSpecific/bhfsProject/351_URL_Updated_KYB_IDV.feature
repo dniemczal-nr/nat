@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@351_URL_Updated_KYB_IDV.feature " rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@351_URL_Updated_KYB_IDV" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

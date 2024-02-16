@@ -90,6 +90,15 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
+    public String checkValuesOnLookupTable(String queue) {
+        netRevealDatabase.loadQueryResultSet("SELECT * FROM lookup WHERE lookup_type = '" + queue + "' "
+                + "and lookup_code = 'CA-NonSanctions';");
+        ArrayList<String> lookupDesc = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "lookup_desc");
+        System.out.println(lookupDesc.get(0));
+        return lookupDesc.get(0);
+    }
+
     public boolean checkKYBFieldsCustomers() throws ParseException {
         netRevealDatabase.loadQueryResultSet("SELECT "
                 + "ORBIS_ID,"
