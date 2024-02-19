@@ -38,7 +38,6 @@ public final class WlmBackendStepDefs {
         assertThat(commonDataHolder.getNumberOfMatchingReasons()).isEqualTo(0);
     }
 
-
     @When("^I wait to have \"(.*)\" imported within last two hours for \"(.*)\" seconds at maximum$")
     public void iWaitToHaveImportedWithinLastTwoHoursForSecondsAtMaximum(String listName, String waitFor) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

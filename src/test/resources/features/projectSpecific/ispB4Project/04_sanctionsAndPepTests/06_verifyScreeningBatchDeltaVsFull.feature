@@ -3,7 +3,6 @@
 @IspWlmSP
 @06WLMSP
 
-
 Feature: 06 Verify if customer has relevant match against delta checks
 
   Scenario Outline: 06 Verify if customer has relevant match against delta checks
