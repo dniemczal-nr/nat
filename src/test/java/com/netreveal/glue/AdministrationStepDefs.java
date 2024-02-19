@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -13,6 +14,7 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -27,6 +29,7 @@ public class AdministrationStepDefs {
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     
     @When("I search group {string} on Groups Page")
@@ -62,9 +65,12 @@ public class AdministrationStepDefs {
                 groupsPage.goToUserGroupExpectForDisableButtonAndBack(groupName);
                 finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
             } catch (Exception e) {
-                utils.saveFile(utils.takeScreenshotAndReturnFile(), Config.getGroupsErrorsFolderPath()
+                String currentScreenshotsDirectoryName = scenarioDataContainer.getValue("currentDirectoryName");
+                String screenshotPath = Config.getScreenshotsFilesPath()
+                        + File.separator + currentScreenshotsDirectoryName
                         + "/userGroupErrorScreenshot_" + groupName + "_"
-                        + utils.getTextWithUniqueTimestamp("") + ".png");
+                        + utils.getTextWithUniqueTimestamp("") + ".png";
+                utils.saveFile(utils.takeScreenshotAndReturnFile(), screenshotPath);
                 finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName, e) + "\n";
                 e.printStackTrace();
                 isThereAnyProblem = true;
@@ -73,7 +79,8 @@ public class AdministrationStepDefs {
                 mainMenuPage.goToPage("Administration->Authentication->Groups");
             }
         }
-        assertWithMessage(finalMessage).that(isThereAnyProblem).isFalse();
+        scenarioDataContainer.appendToTestFinalMessage(finalMessage);
+        scenarioDataContainer.putValue("userGroupsTestResult", Boolean.toString(isThereAnyProblem));
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")

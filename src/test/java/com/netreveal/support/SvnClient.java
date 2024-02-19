@@ -216,6 +216,8 @@ public class SvnClient {
                 return Config.getSvnBatchwatchAlertsHistoryFileDirectory();
             case "RT Alerts History":
                 return Config.getSvnRtAlertsHistoryFileDirectory();
+            case "Screenshots":
+                return Config.getSvnScreenshotsDirectory();
             default:
                 return null;
         }

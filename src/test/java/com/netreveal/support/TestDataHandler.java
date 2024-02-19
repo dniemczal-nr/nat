@@ -290,6 +290,11 @@ public class TestDataHandler {
         }
     }
 
+    public void createNewLocalDirectory(String localPath, String directoryName) {
+        File folder = new File(localPath + File.separator + directoryName);
+        folder.mkdir();
+    }
+
     public String generateRandomCustomerId() {
         int random = (int) (Math.random() * 1000000 + 1);
         return "CUSTEST-" + random;
@@ -2018,6 +2023,8 @@ public class TestDataHandler {
                 return Config.getBatchwatchAlertsHistoryFilesPath();
             case "RT Alerts History":
                 return Config.getRtAlertsHistoryFilesPath();
+            case "Screenshots":
+                return Config.getScreenshotsFilesPath();
             default:
                 return null;
         }

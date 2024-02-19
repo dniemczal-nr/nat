@@ -72,16 +72,17 @@ public class SvnStepDefs {
 
     @When("I put file {string} from {string} local test files to SVN {string} folder")
     public void iPutFileFromLocalTestFilesToSvnFolder(String fileName, String source, String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
         if (fileName.contains("remembered:")) {
             fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
         }
         if (destination.contains("inJenkinsBuildFolder:")) {
             destination = destination.replace("inJenkinsBuildFolder:", "");
+            destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                    + Config.getJenkinsBuildInfo();
         }
 
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
-        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
-                + Config.getJenkinsBuildInfo();
         svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
                 sourcePath, "File put by AutoTestFramework");
     }

@@ -137,6 +137,10 @@ public class Config {
         return getEnvironmentDependentDataFolderPath() + sRtAlertsHistoryFilesPath;
     }
 
+    public static String getScreenshotsFilesPath() {
+        return getEnvironmentDependentDataFolderPath() + sScreenshotsFolderPath;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return getEnvironmentDependentDataFolderPath() + sBatchwatchCustomerTestFilesPath;
     }
@@ -159,10 +163,6 @@ public class Config {
 
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
-    }
-
-    public static String getGroupsErrorsFolderPath() {
-        return getEnvironmentDependentDataFolderPath() + sGroupsErrorsFolderPath;
     }
 
     public static String getUsersTestFilesFolderPath() {
@@ -260,6 +260,10 @@ public class Config {
 
     public static String getSvnRtAlertsHistoryFileDirectory() {
         return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnScreenshotsDirectory() {
+        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnScreenshotsFolder;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {

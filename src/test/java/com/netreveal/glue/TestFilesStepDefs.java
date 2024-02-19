@@ -184,6 +184,15 @@ public class TestFilesStepDefs {
         testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
 
+    @When("I create new {string} directory with timestamp added in {string} test files directory")
+    public void iCreateNewDirectoryInTestFilesDirectory(String directoryName, String destination) {
+        String now = utils.getCurrentDateFormatted("yyyyMMddHHmm");
+        directoryName += "_" + now;
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.createNewLocalDirectory(localTestFilesPath, directoryName);
+        scenarioDataContainer.putValue("currentDirectoryName", directoryName);
+    }
+
     @When("I get and store as list rows of {string} file from local {string} test files directory")
     public void iGetAndStoreAsListRowsOfFileFromLocalTestFilesDirectory(String fileName, String sourceLocalFolder) {
         String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder) + File.separator
