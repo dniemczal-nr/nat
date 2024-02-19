@@ -69,13 +69,23 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         return utils.isElementPresent(By.xpath(xpath));
     }
 
-    public String logProblemWithGroup(String groupName) {
-        logger.warn("{}", "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!");
-        return "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!";
+    public String logProblemWithGroup(String groupName, Exception e) {
+        String problemDescription = "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!\n"
+                + "Error Message: " + e.getMessage();
+        logger.warn("{}", problemDescription);
+        return problemDescription;
     }
 
     public String logSuccessfulGroupSearch(String groupName) {
-        logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
-        return "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
+        String successDescription = "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
+        logger.info(successDescription);
+        return successDescription;
+    }
+
+    public void goToUserGroupExpectForDisableButtonAndBack(String groupName) {
+        searchGroupWithName(groupName);
+        selectGroupWithName(groupName);
+        waitForDisableButtonToBeClickable();
+        clickBackButton();
     }
 }

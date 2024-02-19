@@ -1,0 +1,69 @@
+<!-- 
+    Copyright © BAE Systems plc 2019
+-->
+<schedule name="Acquisition Schedule" comments="Acquisition Schedule">
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLDET/scheduleconfig_aml.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AML-SA/scheduleconfig_aml_bd.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLAGT/ALERT-GENERATION/scheduleconfig_amlagt_alert_generation.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLAGT/ALERT-GENERATION/scheduleconfig_amlagt_customer_update.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AML-CB/scheduleconfig_aml_cb.xml</import>	 -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLDET/scheduleconfig_amldet.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLCBDET/scheduleconfig_amlcbdet.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLCUSTDET/scheduleconfig_amlcustdet.xml</import> -->
+	
+
+	<!--<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPTSP/PROD_SYNCH/scheduleconfig_prod_synch.xml</import>-->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLORCH/scheduleconfig_amlorch.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDD/scheduleconfig_cdd.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDD/scheduleconfig_cdd_periodic_rescore.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDD/scheduleconfig_cdd_rescore_all.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDD/scheduleconfig_cdd_rescore_cp.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDD/scheduleconfig_CDD_Upgrade_to_4.1.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDDCPS/scheduleconfig_cddcps_update_BO_flag.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDDAUS/scheduleconfig_cddaus.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CTR/scheduleconfig_CTR_bb.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/EIMAGT/ALERT-GENERATION/scheduleconfig_EIMAGT.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/IETAML/scheduleconfig_ietaml.xml</import> -->
+    <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM//scheduleconfig_daily_reporting.xml</import>
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(batchbridge).xml</import>
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(deltavsfull).xml</import>
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(fullvsdelta).xml</import>
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(fullvsfull).xml</import>
+	
+	<!-- ZIC-939: Full v. delta trigger commented out by default, remove comments and restart batch to start schedule -->
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(zic_crontrigger).xml</import>
+	
+	<!--<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlm(crontrigger).xml</import>-->
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlmThrChangeReScreen.xml</import>
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLM/scheduleconfig_wlmAcqReScreen.xml</import>
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/IETWLM/scheduleconfig_IETWLMTF_AlertEscalate.xml</import> -->
+	<!-- <<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/IETWLM/scheduleconfig_IETWLM.xml</import> -->
+	<import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/IETWLMSP/scheduleconfig_IETWLMSP.xml</import>
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/ODDIS/scheduleconfig_cdd_ind.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/ODDIS/scheduleconfig_cdd_agg.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDDAAT/scheduleconfig_CDDAAT.xml</import> -->
+	<!-- read the documentation in BuildNotes before removing this comment
+        <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/CDDTPDI/scheduleconfig_CDDTPDI.xml</import> -->
+
+	<!--import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLMMIG/schedule_alert_migration.xml</import-->			
+	<!--import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/WLMMIG/schedule_alert_migration_flagFile.xml</import-->
+    <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/ComplianceTestingHelper/scheduleconfig_CTH.xml</import>	
+    <!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLTestingHelper/scheduleconfig_AMLTH.xml</import>	 -->
+	
+	    
+		
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPT/scheduleconfig_simulator.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPT/scheduleconfig_simulator_smbd.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPT/scheduleconfig_fingerprint.xml</import> -->
+
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPT/scheduleconfig_parameterization.xml</import> -->
+	<!-- <import>/opt/netreveal/ZURICH_BATCH/conf/acquisition/AMLOPT/scheduleconfig_profilestorebuild.xml</import> -->
+</schedule>

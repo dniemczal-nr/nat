@@ -16,6 +16,7 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private Utils utils = new Utils();
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {

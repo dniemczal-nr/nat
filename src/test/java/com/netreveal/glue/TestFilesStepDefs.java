@@ -75,12 +75,12 @@ public class TestFilesStepDefs {
         boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
         boolean condition2 = scenarioDataContainer.getValue("doOldAlertsExists").equals("yes");
         if (condition1 && !condition2) {
-            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+            testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
                     "subjectsIdsAlreadyEnteredByBatch.txt", "");
         }
     }
 
-    @When("^I write Zurich groups names")
+    @When("I write Zurich groups names")
     public void iWriteZurichGroupNames() {
         testDataHandler.writeToConsoleZurichGroupsNames();
     }
@@ -95,7 +95,7 @@ public class TestFilesStepDefs {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
         String content = scenarioDataContainer.getValue("rememberedWatchlist") + "~"
                 + nativeAliasesFileName + "~4";
-        testDataHandler.createNewFile(path, "flag.txt", content);
+        testDataHandler.createNewTextFile(path, "flag.txt", content);
     }
 
     @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
@@ -159,7 +159,7 @@ public class TestFilesStepDefs {
     public void iStoreRememberedCronScheduleDatetimeInFile(String lastSetCronScheduleDatetimeFile, String destination) {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         String rememberedCroneDatetime = scenarioDataContainer.getValue("newCronDatetime");
-        testDataHandler.createNewFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
+        testDataHandler.createNewTextFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
     }
 
     @When("I get and store RT messages data from file {string}")
@@ -181,7 +181,7 @@ public class TestFilesStepDefs {
         content = content.equals("CURRENT LOCAL TIME") ? now : content;
         content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
-        testDataHandler.createNewFile(localTestFilesPath, fileName, content);
+        testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")
@@ -212,7 +212,7 @@ public class TestFilesStepDefs {
     @When("I save remembered watchlist name to {string} file")
     public void iSaveRememberedWatchlistNameToFile(String lastWatchlistNameFile) {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
-        testDataHandler.createNewFile(path, lastWatchlistNameFile,
+        testDataHandler.createNewTextFile(path, lastWatchlistNameFile,
                 scenarioDataContainer.getValue("rememberedWatchlist"));
     }
 
@@ -226,7 +226,7 @@ public class TestFilesStepDefs {
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
                 scenarioDataContainer.getAlerts(), separator);
         String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
-        testDataHandler.createNewFile(path, finalFileName, finalFileContent);
+        testDataHandler.createNewTextFile(path, finalFileName, finalFileContent);
         String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
                 "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
         testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);

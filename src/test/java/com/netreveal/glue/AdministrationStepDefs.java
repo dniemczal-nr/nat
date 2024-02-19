@@ -59,14 +59,13 @@ public class AdministrationStepDefs {
         String finalMessage = "";
         for (String groupName : groupNamesList) {
             try {
-                groupsPage.searchGroupWithName(groupName);
-                groupsPage.selectGroupWithName(groupName);
-                groupsPage.waitForDisableButtonToBeClickable();
-                commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-                commonNetRevealPage.clickBackButton();
+                groupsPage.goToUserGroupExpectForDisableButtonAndBack(groupName);
                 finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
             } catch (Exception e) {
-                finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName) + "\n";
+                utils.saveFile(utils.takeScreenshotAndReturnFile(), Config.getGroupsErrorsFolderPath()
+                        + "/userGroupErrorScreenshot_" + groupName + "_"
+                        + utils.getTextWithUniqueTimestamp("") + ".png");
+                finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName, e) + "\n";
                 e.printStackTrace();
                 isThereAnyProblem = true;
                 mainMenuPage = MainMenuPage.initMainMenuPage();

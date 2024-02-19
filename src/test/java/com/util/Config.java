@@ -114,35 +114,35 @@ public class Config {
     }
 
     public static String getTestDataAcquisitionFolderPath() {
-        return sTestDataAcquisitionFolderPath;
+        return getEnvironmentDependentDataFolderPath() + sTestDataAcquisitionFolderPath;
     }
 
     public static String getTransactionTestFilesPath() {
-        return sTransactTestFilesPath;
+        return getEnvironmentDependentDataFolderPath() + sTransactTestFilesPath;
     }
 
     public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sCustomerTestFilesPath;
     }
 
     public static String getBatchAlertsHistoryFilesPath() {
-        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sBatchAlertsHistoryFilesPath;
     }
 
     public static String getBatchwatchAlertsHistoryFilesPath() {
-        return sBatchAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sBatchAlertsHistoryFilesPath;
     }
 
     public static String getRtAlertsHistoryFilesPath() {
-        return sRtAlertsHistoryFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sRtAlertsHistoryFilesPath;
     }
 
     public static String getBatchwatchCustomerTestFilesPath() {
-        return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sBatchwatchCustomerTestFilesPath;
     }
 
     public static String getWatchlistTestFilesPath() {
-        return sWatchlistTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentDependentDataFolderPath() + sWatchlistTestFilesPath;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -153,8 +153,16 @@ public class Config {
         return sTestDataFolderPath;
     }
 
+    public static String getEnvironmentDependentDataFolderPath() {
+        return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
+    }
+
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
+    }
+
+    public static String getGroupsErrorsFolderPath() {
+        return getEnvironmentDependentDataFolderPath() + sGroupsErrorsFolderPath;
     }
 
     public static String getUsersTestFilesFolderPath() {

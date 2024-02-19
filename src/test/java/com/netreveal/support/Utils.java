@@ -17,7 +17,9 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -102,6 +104,17 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(c.getTime());
     }
 
+    public File takeScreenshotAndReturnFile() {
+        return ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+    }
+
+    public void saveFile(File file, String destinationPath) {
+        try {
+            Files.copy(file.toPath(), new File(destinationPath).toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     public void waitUntilTime(String targetTime) {
         LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
@@ -706,7 +719,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public  String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
+    public String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
         int index = 0;
         for (int i = 0; i < n; i++) {
             index = input.indexOf(target, index + 1);
@@ -800,7 +813,6 @@ public class Utils extends BasePage<Utils> {
             if (!result) {
                 logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
             }
-
         } else {
             logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
         }
