@@ -62,7 +62,9 @@ public class AdministrationStepDefs {
                 groupsPage.goToUserGroupExpectForDisableButtonAndBack(groupName);
                 finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
             } catch (Exception e) {
-                utils.saveFile(utils.takeScreenshotAndReturnFile(), Config.getGroupsErrorsFolderPath()) ;
+                utils.saveFile(utils.takeScreenshotAndReturnFile(), Config.getGroupsErrorsFolderPath()
+                        + "/userGroupErrorScreenshot_" + groupName + "_"
+                        + utils.getTextWithUniqueTimestamp("") + ".png");
                 finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName, e) + "\n";
                 e.printStackTrace();
                 isThereAnyProblem = true;
