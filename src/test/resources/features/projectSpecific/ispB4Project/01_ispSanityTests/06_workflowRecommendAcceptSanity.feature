@@ -4,19 +4,28 @@
 @NetRevealSanity
 @IspSanity
 @IspWorkflow
+@06IspSanity
 
 Feature: 06 ODD Workflow Sanity
 
   Background:
     Given I open NetReveal Environment
+    And I wait for alerts to be generated for customers with id containing: "WRKFLW"
 
   Scenario: CDD - 002 - User can perform key action Recommend to accept
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for the customer with id "ODDKD_101"
-    And I select the first available Customer on Customers Page
-    And I click on "Under" CDD alert on the summary page
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I wait here for: "5" seconds
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                  | value               |
+      | Alert ID               | C%                  |
+      | Active/Inactive        | Active              |
+      | Status                 | Under Investigation |
+      | Type/Sub-Type          | CDD - ODD           |
+      | Customer Source Ref Id | WRKFLW%             |
+    And I select the first available alert on All Alerts Page
     And I select key action "Recommend to Accept" on CDD Alert Details Page
     And I add and save comment and additional comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page

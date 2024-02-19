@@ -5,6 +5,8 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.Map;
@@ -12,6 +14,7 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertThat;
 
 public class DatabaseStepDefs {
+    private final Logger logger = LogManager.getLogger(this);
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
@@ -78,5 +81,88 @@ public class DatabaseStepDefs {
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
+    }
+
+    @Given("I check the number of full screening signals today and store it")
+    public void iCheckTheNumberOfFullScreeningSignalsTodayAndStoreIt() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Full'
+                and orgunit_code = 'SHARED'
+                and business_day = (
+                    select to_char(current_timestamp,'yyyymmdd') from dual
+                )""", "SIGNALS");
+        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
+        System.out.println("SIGNALS_INITIALLY: " + signals);
+    }
+
+    @Given("I check the number of delta screening signals from last 12 hours and store it")
+    public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                """
+                        select count(1) as SIGNALS from calendar_signal
+                        where signal_group_name = 'WLM Delta'
+                        and update_timestamp > current_timestamp - 0.5""", "SIGNALS");
+        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
+        System.out.println("SIGNALS_INITIALLY: " + signals);
+    }
+
+    @Then("^I wait to have increased number of deleted full screening signals than stored for \"([^\"]*)\" seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedFullScreeningSignalsThanStoredForSeconds(String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = """
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Full'
+                and orgunit_code = 'SHARED'
+                and business_day = (
+                    select to_char(current_timestamp,'yyyymmdd') from dual
+                )
+                and deleted = 'Y'""";
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        boolean isFinished = signals > previousSignals;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            isFinished = signals > previousSignals;
+        }
+        if (isFinished) {
+            logger.info("The WLM full signal has been deleted.");
+        } else {
+            logger.warn("The WLM full signal has not been deleted, or something went wrong. Marking the feature as failed");
+            throw new Exception("Number of delted WLM calendar signals has not increased.");
+        }
+    }
+
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = """
+                        select count(1) as SIGNALS from calendar_signal
+                        where signal_group_name = 'WLM Delta'
+                        and update_timestamp > current_timestamp - 0.5
+                        and deleted = 'Y'""";
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        final int signalsIncrement = Integer.parseInt(numberOfSignals);
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        boolean isFinished = signals == previousSignals + signalsIncrement;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            isFinished = signals == previousSignals + signalsIncrement;
+        }
+        if (isFinished) {
+            logger.info("The WLM delta signals have been deleted.");
+            logger.info("Number of signals: " + signalsIncrement);
+        } else {
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
+            throw new Exception("Number of deleted WLM calendar signals has not increased.");
+        }
     }
 }

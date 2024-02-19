@@ -4,7 +4,7 @@ import com.netreveal.support.CommonDataHolder;
 import com.util.ifs.CustomersFields;
 import org.apache.commons.lang.RandomStringUtils;
 
-public class CustomerBatchGenerator extends BaseBatchGenerator {
+public final class CustomerBatchGenerator extends BaseBatchGenerator {
     public CustomerBatchGenerator(String template) {
         super(template);
     }
@@ -13,7 +13,7 @@ public class CustomerBatchGenerator extends BaseBatchGenerator {
         try {
             CustomersFields fields = CustomersFields.valueOf(smName.toUpperCase());
             editField(fields.getValue(), value);
-            System.out.println(String.format("{0}:{1} value added to the customer", smName, value));
+            System.out.printf("%s:%s value added to the customer%n", smName, value);
         } catch (IllegalArgumentException e) {
             System.out.println("Not a valid services manager name, exiting the test... ");
             e.printStackTrace();
@@ -26,7 +26,6 @@ public class CustomerBatchGenerator extends BaseBatchGenerator {
 
     public void randomiseIdAndName() {
         String id = RandomStringUtils.randomAlphanumeric(16);
-        CommonDataHolder.getInstance().addToProcessedCustomers(id);
         CommonDataHolder.getInstance().setCustomerId(id);
         CustomersFields field1 = CustomersFields.CUSTOMERSOURCEUNIQUEID;
         editField(field1.getValue() - 1, id);

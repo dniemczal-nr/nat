@@ -16,7 +16,7 @@ Feature: 04 Check if the customer marked for scoring is getting ODD rescore
     And I assert that the "<customer>"'s risk value is equal to the "<score>"
 
     Examples:
-      | customer  | score |
+      | customer | score |
       | ODDKD_101 | 55003 |
 
 

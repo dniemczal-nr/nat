@@ -19,6 +19,7 @@ public class AllAlerts {
     private String typeSubTypeFilter;
     private String statusFilter;
     private String createdBetweenFrom;
+    private String customerRefId;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -27,6 +28,9 @@ public class AllAlerts {
                 break;
             case "Type/Sub-Type":
                 typeSubType = value;
+                break;
+            case "Customer Source Ref Id":
+                customerRefId = value;
                 break;
             case "Alert Source":
                 alertSource = value;
@@ -151,5 +155,9 @@ public class AllAlerts {
 
     public String getStatusFilter() {
         return statusFilter;
+    }
+
+    public String getCustomerRefId() {
+        return customerRefId;
     }
 }

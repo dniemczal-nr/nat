@@ -2222,6 +2222,12 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
     }
 
+    @Then("I assert that I am on the generic view on All Alerts Page")
+    public void iAssertThatIAmOnTheGenericViewOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isFalse();
+    }
+
     @When("I go to the the Audit Log on Alert Details Page")
     public void iGoToTheTheAuditLogOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

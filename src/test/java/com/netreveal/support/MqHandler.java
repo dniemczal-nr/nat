@@ -1,10 +1,11 @@
 package com.netreveal.support;
 
-import com.ibm.mq.jms.MQConnectionFactory;
-import com.ibm.msg.client.wmq.WMQConstants;
+import com.ibm.mq.jms.*;
+import com.ibm.msg.client.wmq.*;
 
 import javax.jms.*;
-import java.util.Enumeration;
+import java.util.*;
+import javax.jms.Queue;
 
 public class MqHandler {
     private final int port;
@@ -63,8 +64,7 @@ public class MqHandler {
             Message message = (Message) enumeration.nextElement();
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
-                if (payload.contains(contained)
-                        && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                     latestMessageContaining = payload;
                 }
             }

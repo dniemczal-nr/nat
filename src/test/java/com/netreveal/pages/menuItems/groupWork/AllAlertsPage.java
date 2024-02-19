@@ -3,10 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -19,282 +16,195 @@ import java.util.concurrent.TimeUnit;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
-    public static AllAlertsPage initAllAlertsPage() {
-        return new AllAlertsPage().get();
-    }
-
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
-
     @FindBy(xpath = "//span[contains(@id,'ontextSwitch')]/img/parent::span")
     private WebElement chooseViewDropdown;
-
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Generic')]")
     private WebElement selectGenericViewButton;
-
     @FindBy(xpath = "(//a[contains(@id,'MassAction') and contains(@title,'Key Actions')])[1]")
     private WebElement massKeyActionDropdown;
-
     @FindBy(xpath = "//a[contains(@title,'Sanctions & PEP & Adverse Media')]")
     private WebElement sanAndPepAndAmMassActionButton;
-
     @FindBy(xpath = "//select[contains(@name,'ACTION_CODE')]")
     private WebElement actionDropdownOnMassActionPopup;
-
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdownOnMassActionPopup;
-
     @FindBy(xpath = "//span[contains(@class,'eassign') and contains(@class,'eckBox')]//input[@type='checkbox']")
     private WebElement reassignUserCheckbox;
-
     @FindBy(xpath = "//textarea[contains(@name,'COMMENT')]")
     private WebElement commentFieldOnMassActionPopup;
-
     @FindBy(xpath = "//span[contains(@class,'group')]//div")
     private WebElement inGroupDropdown;
-
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Watc')]")
     private WebElement selectWatchListManagerViewButton;
-
     @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
     private WebElement changeOrResetViewDropdown;
-
     @FindBy(xpath = "(//a[contains(@class,'eset') and contains(@class,'utton')])[1]")
     private WebElement resetResultViewButton;
-
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
     private WebElement backButton;
-
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]")
     private WebElement alertsSearchResultsTable;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
-
     @FindBy(xpath = "(//td[contains(@class,'RELATED_CASE')]//img)[1]")
     private WebElement firstRelatedCase;
-
     @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Assign')]//img)[1]")
     private WebElement firstRelatedCaseAssignButton;
-
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
-
     @FindBy(xpath = "//input[contains(@id,'searchEIMUser_userName')]")
     private WebElement searchEimUsername;
-
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement alertSearchResultsTableProcessing;
-
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
-
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
     private WebElement typeSubTypeFilterInput;
-
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
-
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'From')]")
     private WebElement numberOfMatchesFromFilter;
-
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'To')]")
     private WebElement numberOfMatchesToFilter;
-
     @FindBy(xpath = "//select[contains(@id,'RISK')]")
     private WebElement riskDropDown;
-
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
-
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
-
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
-
     @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
     private WebElement linkedToLabel;
-
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
     private WebElement dateFrom;
-
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
-
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
-
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
     private WebElement plusMinusColumns;
-
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
-
     @FindBy(xpath = "//input[contains(@id, 'CaseID')]")
     private WebElement searchCaseIdInput;
-
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
-
     @FindBy(xpath = "//div[contains(@class,'warning')]")
     private WebElement warning;
-
     @FindBy(xpath = "//div[contains(text(),'Description')]")
     private WebElement description;
-
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
-
     @FindBy(xpath = "(//a[contains(text(),'Assign to me')])[1]")
     private WebElement assignToMe;
-
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')] | //div[contains(@id,'Status')]//input")
     private WebElement alertStatus;
-
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
-
     @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
-
+    @FindBy(xpath = "//input[contains(@id,'EIM_AlertsSearch__EIM_SearchAlertsCustomerSourceRefId')]")
+    private WebElement customerSourceRefId;
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
-
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_AllAlerts_EmployeeName')]")
     private WebElement relationshipManagerFilterCell;
-
     @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_CaseStatus')]/span/input")
     private WebElement caseStatusFilterCell;
-
     @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_CaseStatus')]/span/button")
     private WebElement caseStatusFilterArrowToDropdown;
-
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CaseReason')]")
     private WebElement caseReasonFilterCell;
-
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_PepFlag')]")
     private WebElement pepFilterCell;
-
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
-
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]/label")
     private WebElement firstCheckboxButton;
-
     @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")
     private WebElement firstCddCheckbox;
-
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
-
     @FindBy(xpath = "//textarea[contains(@id,'ReasonAndComment')]")
     private WebElement commentField;
-
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
-
     @FindBy(xpath = "//span[contains(@id,'SaveMass')]")
     private WebElement saveMassActionButton;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "//a[contains(@title, 'Alert Identifier')]")
     private WebElement firstAvailableAlert;
-
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstAvailableNotLockedAlertCheckbox;
-
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]")
     private WebElement secondAvailableNotLockedAlertCheckbox;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableNotLockedAlertId;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[2]")
     private WebElement secondAvailableNotLockedAlertId;
-
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;
-
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
     private WebElement linkAlertToExistingCaseButton;
-
     @FindBy(xpath = "//input[contains(@id,'SearchCases_CaseIdentifier')]")
     private WebElement searchCaseId;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableCase;
-
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement alertDetailsHeader;
-
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
-
     @FindBy(xpath = "//span[contains(@id,'clear')]")
     private WebElement clearButton;
-
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
     private WebElement assignIcon;
-
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
-
     @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
             + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
-
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
-
     @FindBy(xpath = "//input[contains(@id,'AssignedTo')]")
     private WebElement assignToTextArea;
-
     @FindBy(xpath = "//span[contains(@id,'AlertSearchNotify')]/img")
     private WebElement sendNotificationIcon;
-
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement nameField;
-
     @FindBy(xpath = "(//td[contains(@class,'UserResults_userName')]/a)[1]")
     private WebElement firstMatchingUser;
-
     @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
     private WebElement notificationMessageField;
-
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
-
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
     private WebElement emailsSection;
-
     @FindBy(xpath = "//img[contains(@alt,'Send Email')]")
     private WebElement sendEmailIcon;
-
     @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
     private WebElement addresseeField;
-
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
-
     @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
     private WebElement outcomeButton;
-
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert0')]")
     private WebElement allAlertPageViewButton;
-
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
-
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
-
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
-
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
+
+    public static AllAlertsPage initAllAlertsPage() {
+        return new AllAlertsPage().get();
+    }
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -361,6 +271,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
+                        break;
+                    case "Customer Source Ref Id":
+                        waits.waitForElementVisibility(customerSourceRefId);
+                        customerSourceRefId.clear();
+                        customerSourceRefId.sendKeys(allAlerts.getCustomerRefId());
                         break;
                     default:
                         break;
@@ -541,7 +456,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.chooseValueFromSelectDropdown(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -552,13 +467,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectActiveIncative(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.chooseValueFromSelectDropdown(activeFlag, status);
     }
 
     public void selectAlertInStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickable(alertStatus);
         utils.chooseValueFromSelectDropdown(alertStatus, status);
     }
@@ -703,7 +618,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectFirstAvailableAlert() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("window.scrollBy(0,1000)", "");
+            waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        } catch (TimeoutException | ElementClickInterceptedException e) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("window.scrollBy(0,1000)", "");
+            waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+        }
     }
 
     public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
@@ -985,12 +908,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectOptionFromMassActionDropdown(String option) {
-        switch (option) {
-            case "SanAndPepAndAm":
-                utils.chooseValueFromAnyDropdown(massKeyActionDropdown, sanAndPepAndAmMassActionButton);
-                break;
-            default:
-                logger.info("\"" + option + "\"" + " - NO SUCH MASS ACTION IMPLEMENTED");
+        if (option.equals("SanAndPepAndAm")) {
+            utils.chooseValueFromAnyDropdown(massKeyActionDropdown, sanAndPepAndAmMassActionButton);
+        } else {
+            logger.info("\"" + option + "\"" + " - NO SUCH MASS ACTION IMPLEMENTED");
         }
     }
 
@@ -1071,6 +992,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         for (String name : getMatchingUsersNamesList()) {
             if (!name.contains(peersNameBeginning)) {
                 result = false;
+                break;
             }
         }
         return result;
@@ -1090,10 +1012,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectAssignToMeLink() {
-        if (!assignToMeLink.isDisplayed()) {
-            nextResultPage.click();
-            waits.waitForElementToBeClickableAndClick(assignToMeLink);
-        }
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollBy(0,1000)", "");
         waits.waitForElementToBeClickableAndClick(assignToMeLink);
     }
 
@@ -1128,11 +1048,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
         String firstStatus = firstRowStatus.getText();
         String expectedStatus = status;
-        if (firstStatus.equals(expectedStatus)) {
-            return true;
-        } else {
-            return false;
-        }
+        return firstStatus.equals(expectedStatus);
     }
 
     public void selectTheFirstCddCheckbox() {

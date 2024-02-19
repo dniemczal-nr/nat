@@ -2,7 +2,7 @@ package com.netreveal.support.batchgen;
 
 import com.netreveal.support.CommonDataHolder;
 
-public abstract class BaseBatchGenerator {
+public abstract sealed class BaseBatchGenerator permits AccountsBatchGenerator, CustomerBatchGenerator {
     protected final String ifsTemplate;
     protected CommonDataHolder dataHolder;
     protected String[] listOfFields;
@@ -13,9 +13,10 @@ public abstract class BaseBatchGenerator {
         dataHolder = CommonDataHolder.getInstance();
     }
 
-    public String generateRowFromTemplate(String editorDriver) {
+    public void generateRowFromTemplate(String editorDriver) {
         if (editorDriver.isEmpty()) {
-            return buildRow();
+            buildRow();
+            return;
         }
         String[] drivers = editorDriver.split(",");
         listOfFields = this.ifsTemplate.split("\\|");
@@ -24,7 +25,7 @@ public abstract class BaseBatchGenerator {
             String val = pair.split(":")[1];
             editField(key, val);
         }
-        return buildRow();
+        buildRow();
     }
 
     public void editField(int key, String val) {

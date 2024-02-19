@@ -1,0 +1,2 @@
+ID	NAME	TYPE	REMARK
+10	nameeuro	typeeuro	remarkeuro

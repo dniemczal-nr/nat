@@ -41,14 +41,15 @@ public class OddIspStepDefs {
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
             String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
             result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
-        } while (result.contains("1") && tries-- > 0);
+        }
+        while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
-            throw (new Exception("Customer is awaiting scoring already"));
+            throw (new Exception("Customer has not been rescored after three minutes. Failing test..."));
         }
     }
 
     @When("^I mark the \"(.*)\" for rescore by changing the flag")
-    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) throws Exception {
+    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("UPDATE CUSTOMER_DYNAMIC SET NEED_RESCORE_FLAG='Y' WHERE CUSTOMER_ID='%s'", customer);
         databaseDataHandler.executeUpdateStatementAndCommit(query);
@@ -81,9 +82,26 @@ public class OddIspStepDefs {
             } else {
                 isRescoredAlready = true;
             }
-        } while (i < 10 && !isRescoredAlready);
+        }
+        while (i < 10 && !isRescoredAlready);
         if (!isRescoredAlready) {
             throw (new Exception("Not rescored yet"));
+        }
+    }
+
+    @Given("^I wait for alerts to be generated for customers with id containing: \"(.*)\"$")
+    public void iWaitForAlertsToBeGeneratedForCustomersWithIdContaining(String customerIdPart) throws InterruptedException {
+        String query = "select count(1) as AHC from alert_header "
+                + "where customer_id like '%" + customerIdPart
+                + "%' and ww_creation_timestamp > current_timestamp - 0.5";
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        waits = new Waits();
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+        boolean alertsPresent = !result.equalsIgnoreCase("0");
+        for (int i = 0; i < 10 && !alertsPresent; i++) {
+            waits.waitForSeconds(String.valueOf(30));
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+            alertsPresent = !result.equalsIgnoreCase("0");
         }
     }
 
