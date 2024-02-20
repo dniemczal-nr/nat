@@ -771,6 +771,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I select all values from multi-choice dropdown list with name: \"([^\"]*)\"$")
+    public void iSelectAllValuesFromMultiChoiceDropdownListWithName(String listName) {
+        WebElement dropdown = driver.findElement(By.name(listName));
+        Select select = new Select(dropdown);
+        select.deselectAll();
+        List<WebElement> options = select.getOptions();
+        if (select.isMultiple()) {
+            Iterator var = options.iterator();
+            while (var.hasNext()) {
+                WebElement option = (WebElement)var.next();
+                if (!option.isSelected()) {
+                    option.click();
+                }
+            }
+        }
+    }
+
     /**
      * It checks if value is selected. Can be used for single or multichoice dropdowns as well.
      *
@@ -1683,7 +1700,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } catch (StaleElementReferenceException e) {
             executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
         }
-
         iWaitForProcessingEnd();
     }
 
@@ -4115,12 +4131,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
+    /**
+     * To use this method, you need to enter value into filter field. Then, this method checks, if only entered value
+     * is visible on the specified fieldname in the table
+     */
     @Then("^I am validating filtering for column with fieldname: \"([^\"]*)\" and value: \"([^\"]*)\"$")
     public void iAmValidatingFilteringForColumnWithFieldnameAndValue(String fieldname, String value) throws Throwable {
         WebElement nextButton = driver.findElement(By.xpath(
                 "//a[contains(@class,'fg-button ui-button ui-state-default next')]"));
         String columnXpath = String.format("//td[contains(@class, '%s')]", fieldname);
         List<WebElement> pageElements;
+        value = utils.getOrConvertValue(value);
 
         //Collecting all elements from column
         while (true) {

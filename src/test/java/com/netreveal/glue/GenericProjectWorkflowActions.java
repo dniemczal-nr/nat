@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.project_specific.ProjectWorklowActions;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -13,6 +14,8 @@ import org.testng.Assert;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -313,11 +316,20 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
      *
      * @param message e.g. warningMessage="Dual Control is required. Reassign the alert for Dual Control."
      */
-    @And("^I see message with text: \"([^\"]*)\"$")
-    public void iSeeMessageWithText(String message) {
+    @Then("^I see message with text: \"([^\"]*)\"$")
+    public void iSeeMessageWithText(String message) throws Throwable {
         String xpath = ".//div[@class='warning' or @class='success' or @class='error']";
-        utils.waitForElementVisibility(By.xpath(xpath));
-        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(message);
+        //Regex management to make possible using variables in warning/success/error messages
+        //Variables should be place between '[]' i.e. [ALERT_IDENTIFIER]
+        Pattern pattern = Pattern.compile("\\[(.*?)]");
+        Matcher matcher = pattern.matcher(message);
+        String key;
+        if (matcher.find()) {
+            key = utils.getOrConvertValue("[" + matcher.group(1) + "]");
+            message = message.replaceAll("\\[(.*?)]", key);
+            utils.waitForElementVisibility(By.xpath(xpath));
+            assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(message);
+        }
     }
 
     /**
@@ -326,7 +338,7 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
      *
      * @param warningMessage e.g. warningMessage="Dual Control is required. Reassign the alert for Dual Control."
      */
-    @And("^I see warning containing message: \"([^\"]*)\"$")
+    @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningMessageWithText(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
         utils.waitForElementVisibility(By.xpath(xpath));

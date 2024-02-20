@@ -18,6 +18,9 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameTextField;
 
+    @FindBy(xpath = "//div[contains(@id, 'Favourite')]//a[contains(@title, 'Select User')][1]")
+    private WebElement firstUserOnMyFavouriteUsersSection;
+
     public void chooseUserGroup(String userGroup) {
         String group = "%" + userGroup + "%";
         groupNameTextField.sendKeys(group);
@@ -26,6 +29,15 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
 
     public void chooseUser() {
         waits.waitForElementToBeClickableAndClick(firstUserOnList);
+    }
+
+    public void rememberFirstUserOnMyFavouriteUsersSection() {
+        scenarioDataContainer.putValue("firstUserOnMyFavouriteUsersSection",
+                firstUserOnMyFavouriteUsersSection.getText());
+    }
+
+    public String getFirstUserOnMyFavouriteUsersSectionFromContainer() {
+        return scenarioDataContainer.getValue("firstUserOnMyFavouriteUsersSection");
     }
 
 }
