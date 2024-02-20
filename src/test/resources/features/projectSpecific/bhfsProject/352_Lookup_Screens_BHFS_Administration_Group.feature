@@ -6,7 +6,6 @@
 @352_Lookup_Screens_BHFS_Administration_Group
 @BHFS-4701
 @screenshot
-  @WIP
 
 Feature: Project Specific - 352 - Check Lookup Screens from BHFS Administration Group
 
@@ -30,7 +29,8 @@ Feature: Project Specific - 352 - Check Lookup Screens from BHFS Administration 
     When I click element by text: "CA-NonSanctions"
     And I enter value: "1000" to text field with Id: "EIMBHFS_Lookup_Edit__EIMBHFS_Lookup_Desc"
     And I click element by id: "save_spanicon"
-    Then I look for on DB lookup table with value "1000" for "<queue>" lookup queue
+    Then I see text: "1000" in: "cell_EIMBHFS_Lookup_Desc"
+    And I look for on DB lookup table with value "1000" for "<queue>" lookup queue
 
     Examples:
      | user     | queue            |
