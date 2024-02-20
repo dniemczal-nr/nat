@@ -488,7 +488,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I navigate to \"(.*)\" tab on Associated Party Details Page$")
-    public void iNavigateToTabOnAssociatedPartyDetailsPage(String tab) {
+    public void iNavigateToTabOnAssociatedPartyDetailsPage(String tab) throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToTab(tab);
     }
