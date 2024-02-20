@@ -1481,12 +1481,16 @@ public class TestDataHandler {
     }
 
     public String getAlertListAsCsvContent(List<Alert> alertList, String separator) {
-        ArrayList<String> contentList = new ArrayList<>();
-        contentList.add(getMapKeysAsCsvHeaderRow(alertList.get(0).getAlertDataAsMap(), separator));
-        for (Alert alert : alertList) {
-            contentList.add(getMapValuesAsCsvRow(alert.getAlertDataAsMap(), separator));
+        if (alertList.size() > 0) {
+            ArrayList<String> contentList = new ArrayList<>();
+            contentList.add(getMapKeysAsCsvHeaderRow(alertList.get(0).getAlertDataAsMap(), separator));
+            for (Alert alert : alertList) {
+                contentList.add(getMapValuesAsCsvRow(alert.getAlertDataAsMap(), separator));
+            }
+            return utils.getListAsSingleMultilineValue(contentList);
+        } else {
+            return null;
         }
-        return utils.getListAsSingleMultilineValue(contentList);
     }
 
     public String insertOrderRowToCsvContent(String content, String separator, boolean headersExist,

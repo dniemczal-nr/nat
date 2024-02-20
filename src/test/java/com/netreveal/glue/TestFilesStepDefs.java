@@ -235,10 +235,14 @@ public class TestFilesStepDefs {
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
                 scenarioDataContainer.getAlerts(), separator);
         String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
-        testDataHandler.createNewTextFile(path, finalFileName, finalFileContent);
-        String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
-                "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
-        testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+        if (finalFileContent == null) {
+            testDataHandler.createNewTextFile(path, finalFileName, "ALERTS NOT FOUND IN DB");
+        } else {
+            testDataHandler.createNewTextFile(path, finalFileName, finalFileContent);
+            String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
+                    "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
+            testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+        }
         scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
 
