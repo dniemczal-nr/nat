@@ -53,7 +53,7 @@ public class AdministrationStepDefs {
     }
 
     
-    @Then("I check if groups from file {string} exist and are enabled on Groups Page")
+    @Then("I check if groups from file {string} exist and are enabled and remember the results on Groups Page")
     public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
         List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
@@ -81,6 +81,12 @@ public class AdministrationStepDefs {
         }
         scenarioDataContainer.appendToTestFinalMessage(finalMessage);
         scenarioDataContainer.putValue("userGroupsTestResult", Boolean.toString(isThereAnyProblem));
+    }
+
+    @When("I assert that all User Groups exist and are enabled")
+    public void iAssertThatAllUserGroupsExistAndAreEnabled() {
+        assertWithMessage(scenarioDataContainer.getTestFinalMessage())
+                .that(Boolean.parseBoolean(scenarioDataContainer.getValue("userGroupsTestResult"))).isTrue();
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
