@@ -2675,6 +2675,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see link with field: \"([^\"]*)\" and text: \"([^\"]*)\"$")
+    public void iSeeLinkWithFieldAndText(String fieldName, String text) throws Throwable {
+        String xpath = String.format("//a[contains(@class, '%s') and contains(text(), '%s')]", fieldName, text);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in \"(\\d*)\" row$")
     public void iSeeValueInFieldInRow(String value, String fieldName, int row) throws Throwable {
         String xpath = String.format("(//span[contains(@class, '%s') and contains(text(), '%s')])[%d]", fieldName,
