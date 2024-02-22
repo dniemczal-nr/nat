@@ -292,7 +292,9 @@ public class TestDataHandler {
 
     public void createNewLocalDirectory(String localPath, String directoryName) {
         File folder = new File(localPath + File.separator + directoryName);
-        folder.mkdir();
+        if (!folder.mkdir()) {
+            throw new RuntimeException("Directory '" + folder.getPath() + "' have not been created");
+        }
     }
 
     public String generateRandomCustomerId() {
@@ -2054,6 +2056,10 @@ public class TestDataHandler {
                 return Config.getRtAlertsHistoryFilesPath();
             case "Screenshots":
                 return Config.getScreenshotsFilesPath();
+            case "Environment Dependent Data":
+                return Config.getEnvironmentDependentDataFolderPath();
+            case "Environment":
+                return Config.getEnvironmentFolderPath();
             default:
                 return null;
         }
@@ -2159,5 +2165,10 @@ public class TestDataHandler {
                     + "column names is different from the passed number of values.");
         }
         return resultMap;
+    }
+
+    public boolean doesLocalFileOrFolderExist(String localPath) {
+        File fileOrFolder = new File(localPath);
+        return fileOrFolder.exists();
     }
 }

@@ -118,39 +118,39 @@ public class Config {
     }
 
     public static String getTestDataAcquisitionFolderPath() {
-        return getEnvironmentDependentDataFolderPath() + sTestDataAcquisitionFolderPath;
+        return getEnvironmentFolderPath() + sTestDataAcquisitionFolderPath;
     }
 
     public static String getTransactionTestFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sTransactTestFilesPath;
+        return getEnvironmentFolderPath() + sTransactTestFilesPath;
     }
 
     public static String getCustomerTestFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sCustomerTestFilesPath;
+        return getEnvironmentFolderPath() + sCustomerTestFilesPath;
     }
 
     public static String getBatchAlertsHistoryFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sBatchAlertsHistoryFilesPath;
+        return getEnvironmentFolderPath() + sBatchAlertsHistoryFilesPath;
     }
 
     public static String getBatchwatchAlertsHistoryFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sBatchAlertsHistoryFilesPath;
+        return getEnvironmentFolderPath() + sBatchAlertsHistoryFilesPath;
     }
 
     public static String getRtAlertsHistoryFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sRtAlertsHistoryFilesPath;
+        return getEnvironmentFolderPath() + sRtAlertsHistoryFilesPath;
     }
 
     public static String getScreenshotsFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sScreenshotsFolderPath;
+        return getEnvironmentFolderPath() + sScreenshotsFolderPath;
     }
 
     public static String getBatchwatchCustomerTestFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sBatchwatchCustomerTestFilesPath;
+        return getEnvironmentFolderPath() + sBatchwatchCustomerTestFilesPath;
     }
 
     public static String getWatchlistTestFilesPath() {
-        return getEnvironmentDependentDataFolderPath() + sWatchlistTestFilesPath;
+        return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -161,8 +161,12 @@ public class Config {
         return sTestDataFolderPath;
     }
 
-    public static String getEnvironmentDependentDataFolderPath() {
+    public static String getEnvironmentFolderPath() {
         return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getEnvironmentDependentDataFolderPath() {
+        return sEnvironmentDependentDataFolderPath;
     }
 
     public static String getGroupsTestFilesFolderPath() {

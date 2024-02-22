@@ -6,6 +6,8 @@ import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.util.List;
@@ -15,6 +17,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class TestFilesStepDefs {
 
+    private static final Logger logger = LogManager.getLogger();
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
@@ -193,10 +196,25 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putValue("currentDirectoryName", directoryName);
     }
 
+    @When("I create new {string} directory in {string} test files directory if it does not exist")
+    public void iCreateNewDirectoryInTestFilesDirectoryIfItDoesNotExist(String directoryName, String destination) {
+        if (directoryName.equals("environment_name")) {
+            directoryName = Config.getAppTestEnvironment();
+        }
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String localFolderPath = localTestFilesPath + File.separator + directoryName;
+        if (!testDataHandler.doesLocalFileOrFolderExist(localFolderPath)) {
+            testDataHandler.createNewLocalDirectory(localTestFilesPath, directoryName);
+        } else {
+            logger.info("Directory '" + directoryName + "' already exists in destination local directory. "
+                    + "New folder have not been created. ");
+        }
+    }
+
     @When("I get and store as list rows of {string} file from local {string} test files directory")
     public void iGetAndStoreAsListRowsOfFileFromLocalTestFilesDirectory(String fileName, String sourceLocalFolder) {
-        String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder) + File.separator
-                + fileName;
+        String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder)
+                + File.separator + fileName;
         List<String> contentList = testDataHandler.readLocalFileAndGetNotEmptyRows(sourceFileLocalPath);
         scenarioDataContainer.putList("rememberedList", contentList);
     }

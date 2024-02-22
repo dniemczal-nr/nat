@@ -109,6 +109,9 @@ public class SvnStepDefs {
         if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
             svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
                     sourcePath, "File put by AutoTestFramework");
+        } else {
+            logger.info("File '" + fileName + "' already exists in destination SVN directory. "
+                    + "File have not been put in SVN destination.");
         }
     }
 
