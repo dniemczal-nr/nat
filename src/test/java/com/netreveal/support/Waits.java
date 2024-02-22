@@ -106,7 +106,7 @@ public class Waits extends BasePage<Waits> {
     }
 
     public void waitForSeconds(Number howLong) throws InterruptedException {
-        Thread.sleep(Duration.ofSeconds(howLong.longValue()));
+        waitForSeconds(String.valueOf(howLong));
     }
 
     public void waitForProcessingToFinish(WebElement processingField) {
