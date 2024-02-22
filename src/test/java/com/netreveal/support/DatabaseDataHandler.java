@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private SimpleSupport simpleSupport;
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
@@ -37,22 +37,22 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void storeExampleWlmAlertsData() {
-        netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
-                + "select * from (\n"
-                + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
-                + ",ar.ALERT_KEY\n"
-                + "from alert_reasons ar\n"
-                + "group by ar.alert_key)arcte\n"
-                + "where arcte.wl_counts > 0\n"
-                + ")\n"
-                + "select "
-                + "mrcte.*\n"
-                + ",ah.alert_identifier\n"
-                + ",ws.name as alert_status\n"
-                + "from mrcte\n"
-                + "join alert_header ah on mrcte.alert_key = ah.alerT_key\n"
-                + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
-                + "where ww_domain_code = 'WLM_PEP' limit 5000");
+        netRevealDatabase.loadQueryResultSet("""
+                with mrcte as(
+                select * from (
+                select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts
+                ,ar.ALERT_KEY
+                from alert_reasons ar
+                group by ar.alert_key)arcte
+                where arcte.wl_counts > 0
+                )
+                select mrcte.*
+                ,ah.alert_identifier
+                ,ws.name as alert_status
+                from mrcte
+                join alert_header ah on mrcte.alert_key = ah.alerT_key
+                join workflow_statuses ws on ws.id = ah.ww_status_id
+                where ww_domain_code = 'WLM_PEP' limit 5000""");
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
@@ -274,5 +274,28 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "WHERE DETECTION_TIMESTAMP > CURRENT_TIMESTAMP - 0.4";
         String result = executeSelectStatementAndGetSpecificColumn(query, "NEW_DETECTIONS");
         return Integer.parseInt(result);
+    }
+    
+    public boolean isListImportedWithErrors(String listName) {
+        String queryForError = """
+                select
+                case when count(1) <> '0' then 'True' else 'False' end as ERROR
+                from list_definition
+                where list_definition_name = '%s'
+                and import_state <> '-5'
+                """.formatted(listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+    }
+
+    public boolean isListImportedLately(String listName) {
+        String queryImported = """
+                select
+                case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED
+                from list_definition
+                where list_definition_name = '%s'
+                and import_start_timestamp > current_timestamp - 0.15
+                and import_completed_timestamp > import_start_timestamp
+                """.formatted(listName);
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
     }
 }

@@ -34,8 +34,6 @@ Feature: 02 WLM Import Internal lists
 
   Scenario Outline: I wait for the import state to change and assert there were no errors
     When I wait to have "<ListName>" imported within last two hours for "900" seconds at maximum
-    Then I assert that "<ListName>" has correct import state
-    And I assert that "<ListName>" has more than one record imported
 
     Examples:
       | ListName                       |

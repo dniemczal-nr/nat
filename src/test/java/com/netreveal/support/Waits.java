@@ -8,6 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
+
 public class Waits extends BasePage<Waits> {
 
     public void waitForElementVisibility(WebElement locator) {
@@ -101,6 +103,10 @@ public class Waits extends BasePage<Waits> {
     public void waitForSeconds(String time) throws InterruptedException {
         //noinspection IntegerMultiplicationImplicitCastToLong
         Thread.sleep(1000 * Integer.parseInt(time));
+    }
+
+    public void waitForSeconds(Number howLong) throws InterruptedException {
+        Thread.sleep(Duration.ofSeconds(howLong.longValue()));
     }
 
     public void waitForProcessingToFinish(WebElement processingField) {
