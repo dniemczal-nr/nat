@@ -350,7 +350,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return new AssociatedPartyDetailsPage().get();
     }
 
-    public void navigateToTab(String tab) {
+    public void navigateToTab(String tab) throws InterruptedException {
+        waits.waitForSeconds("2");
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

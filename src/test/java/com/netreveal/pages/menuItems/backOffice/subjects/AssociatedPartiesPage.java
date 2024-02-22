@@ -2,10 +2,11 @@ package com.netreveal.pages.menuItems.backOffice.subjects;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.*;
 
 public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedPartiesPage> {
 
@@ -144,6 +145,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     }
 
     public void selectTheFirstAvailableAssociatedParty() {
+        driver.navigate().refresh();
+        waits.waitForElementVisibility(firstAssociatedParty);
         waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
     }
 
