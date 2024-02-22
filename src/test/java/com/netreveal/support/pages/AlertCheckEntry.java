@@ -2,7 +2,7 @@ package com.netreveal.support.pages;
 
 import java.util.HashMap;
 
-public class Alert {
+public class AlertCheckEntry {
 
     private String alertId;
     private String autoTestId;
@@ -22,17 +22,17 @@ public class Alert {
     private String matchReason;
     private String testStatus;
 
-    public Alert() {
+    public AlertCheckEntry() {
     }
 
-    public Alert(String alertId, String status, String numberOfMatches) {
+    public AlertCheckEntry(String alertId, String status, String numberOfMatches) {
         this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
     }
 
-    public Alert(String alertId, String status, String numberOfMatches, String actionInAuditLog,
-                 String actionNotInAuditLog) {
+    public AlertCheckEntry(String alertId, String status, String numberOfMatches, String actionInAuditLog,
+                           String actionNotInAuditLog) {
         this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
@@ -48,9 +48,9 @@ public class Alert {
         return matchReason;
     }
 
-    public Alert(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId,
-                 String listName, String checkName, String allMatchData, String sourceSystem, String watchlistIndex,
-                 String matchReason) {
+    public AlertCheckEntry(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId,
+                           String listName, String checkName, String allMatchData, String sourceSystem,
+                           String watchlistIndex, String matchReason) {
         this.alertId = alertId;
         this.autoTestId = autoTestId;
         this.matchScore = matchScore;
@@ -189,7 +189,7 @@ public class Alert {
                 sourceSystem = value;
                 break;
             default:
-                System.out.println("Alert.setValues() - NO SUCH FIELD");
+                System.out.println("AlertCheckEntry.setValues() - NO SUCH FIELD");
                 break;
         }
     }

@@ -15,7 +15,7 @@ Feature: Send RT messages and check if alerts are generated as expected
     And I verify data in DB for RT alerts generated from file "<file>" and store results
     And I save stored alerts in csv file with "deltaVsFullRtAlerts" name, put it locally in "RT Alerts History" test files and remember as "rtAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "RT Alerts History" folder
-    And I put file "remembered:rtAlertsFile" from "RT Alerts History" local test files to SVN "inJenkinsBuildFolder:RT Alerts History" folder
+    And I put file "remembered:rtAlertsFile" from "RT Alerts History" local test files to SVN "inJenkinsBuildFolder:RT Alerts History" folder replacing it if exists
     Then I assert that selected data for generated RT alert in DB is the same as that in XML messages file
 
     Examples:

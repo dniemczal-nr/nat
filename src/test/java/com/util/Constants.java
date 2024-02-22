@@ -38,8 +38,11 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
     public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-    public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/automationTestsWorkspace";
+
+    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData";
+    public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
+            + "/automationTestsWorkspace";
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
     public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";

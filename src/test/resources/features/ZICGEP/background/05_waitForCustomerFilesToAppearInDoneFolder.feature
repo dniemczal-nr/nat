@@ -9,8 +9,8 @@ Feature: Wait for CUSTOMERS files to appear in Done Folder on Batch servers
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
 
-    When I get and store CUSTOMERS file name for orgUnit "ARG" from SVN "Automation Tests Workspace" folder
-    And I get and store CUSTOMERS file name for orgUnit "CAN" from SVN "Automation Tests Workspace" folder
+    When I get and store CUSTOMERS file name for orgUnit "ARG" from SVN "Automation Tests Environment Workspace" folder
+    And I get and store CUSTOMERS file name for orgUnit "CAN" from SVN "Automation Tests Environment Workspace" folder
     Then I assert that file "remembered:ARG" appeared in "DONE" remote server directory waiting up to 1200 seconds
     And I assert that file "remembered:CAN" appeared in "DONE" remote server directory waiting up to 1200 seconds
 
@@ -18,9 +18,9 @@ Feature: Wait for CUSTOMERS files to appear in Done Folder on Batch servers
 
     Given I set connection with 2 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    When I get and store CUSTOMERS file name for orgUnit "ITA" from SVN "Automation Tests Workspace" folder
-    And I get and store CUSTOMERS file name for orgUnit "USA" from SVN "Automation Tests Workspace" folder
-    And I get and store CUSTOMERS file name for orgUnit "LUX" from SVN "Automation Tests Workspace" folder
+    When I get and store CUSTOMERS file name for orgUnit "ITA" from SVN "Automation Tests Environment Workspace" folder
+    And I get and store CUSTOMERS file name for orgUnit "USA" from SVN "Automation Tests Environment Workspace" folder
+    And I get and store CUSTOMERS file name for orgUnit "LUX" from SVN "Automation Tests Environment Workspace" folder
     Then I assert that file "remembered:ITA" appeared in "DONE" remote server directory waiting up to 1200 seconds
     And I assert that file "remembered:USA" appeared in "DONE" remote server directory waiting up to 1200 seconds
     And I assert that file "remembered:LUX" appeared in "DONE" remote server directory waiting up to 1200 seconds

@@ -202,8 +202,12 @@ public class SvnClient {
         switch (svnTestFilesName) {
             case "CUSTOMERS":
                 return Config.getSvnCustomersFileDirectory();
+            case "Test Data":
+                return Config.getSvnTestDataDirectory();
             case "Automation Tests Workspace":
                 return Config.getSvnAutomationTestsWorkspaceDirectory();
+            case "Automation Tests Environment Workspace":
+                return Config.getSvnAutomationTestsEnvironmentWorkspaceDirectory();
             case "SQL queries":
                 return Config.getSvnSqlFilesDirectory();
             case "Batchwatch CUSTOMERS":

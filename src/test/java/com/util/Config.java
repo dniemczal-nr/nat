@@ -77,6 +77,10 @@ public class Config {
         return logoutURL;
     }
 
+    public static String getAppTestEnvironment() {
+        return appTestEnvironment;
+    }
+
     public static String getAcquisitionFolderOnBatchServerPath() {
         return sAcquisitionFolderOnBatchServerPath;
     }
@@ -251,22 +255,32 @@ public class Config {
     }
 
     public static String getSvnBatchAlertsHistoryFileDirectory() {
-        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchAlertsHistoryFilesFolder;
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
+                + sSvnBatchAlertsHistoryFilesFolder;
     }
 
     public static String getSvnBatchwatchAlertsHistoryFileDirectory() {
-        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnBatchwatchAlertsHistoryFilesFolder;
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
+                + sSvnBatchwatchAlertsHistoryFilesFolder;
     }
 
     public static String getSvnRtAlertsHistoryFileDirectory() {
-        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
     }
 
     public static String getSvnScreenshotsDirectory() {
-        return getSvnAutomationTestsWorkspaceDirectory() + File.separator + sSvnScreenshotsFolder;
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator + sSvnScreenshotsFolder;
+    }
+
+    public static String getSvnTestDataDirectory() {
+        return sSvnTestDataDirectory;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return sSvnAutomationTestsWorkspaceDirectory;
+    }
+
+    public static String getSvnAutomationTestsEnvironmentWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
 

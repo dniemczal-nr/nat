@@ -1,6 +1,6 @@
 package com.netreveal.support;
 
-import com.netreveal.support.pages.Alert;
+import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -72,11 +72,12 @@ public class DatabaseDataHandler {
                 "alert_status");
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i), statusesList.get(i),
+                    numberOfMatchesList.get(i)));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlerts(alertCheckEntryList);
     }
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
@@ -101,34 +102,35 @@ public class DatabaseDataHandler {
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
-        Alert phantomAlert = simpleSupport.getPhantomAlert();
+        AlertCheckEntry phantomAlertCheckEntry = simpleSupport.getPhantomAlert();
 
         String withs = "";
-        withs = phantomAlert.getActionNotInAuditLog() != null ? withs
+        withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
                 + ", alerts_with_action_in_audit_log as(\n"
                 + "        select ah.alert_key from alert_header ah\n"
                 + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
                 + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
                 + "        where ww_domain_code = 'WLM_PEP'\n"
-                + "        and wal.entity_name = 'WL Alert'\n"
-                + "        and wa.name like '%ZIC%" + phantomAlert.getActionNotInAuditLog() + "%'\n"
+                + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
                 + "        )\n" : withs;
 
         String joins = "";
-        joins = phantomAlert.getActionInAuditLog() != null ? joins
+        joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
                 + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
                 + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
-        conditions = phantomAlert.getAlertId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlert.getAlertId() + "'\n" : conditions;
-        conditions = phantomAlert.getStatus() != null ? conditions + " and ws.name = '"
-                + phantomAlert.getStatus() + "'\n" : conditions;
-        conditions = phantomAlert.getNumberOfMatches() != null ? conditions + " and wl_counts = "
-                + phantomAlert.getNumberOfMatches() + "\n" : conditions;
-        conditions = phantomAlert.getActionInAuditLog() != null ? conditions + "and wal.entity_name = 'WL Alert'\n"
-                + "and wa.name like '%ZIC%" + phantomAlert.getActionInAuditLog() + "%'\n" : conditions;
-        conditions = phantomAlert.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
+        conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
+                + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
+                + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
+                + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
+        conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
+                + "and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
                 + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
@@ -159,12 +161,13 @@ public class DatabaseDataHandler {
                 "alert_status");
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i), statusesList.get(i),
+                    numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
+        String alertId = alertCheckEntryList.size() > 0 ? alertCheckEntryList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -218,9 +221,9 @@ public class DatabaseDataHandler {
         ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_reason");
 
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i),
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
                     autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
@@ -233,7 +236,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlerts(alertCheckEntryList);
     }
 
     public String getAndStoreCurrentTimeFromDb() {
@@ -306,9 +309,9 @@ public class DatabaseDataHandler {
         ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_reason");
 
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i),
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
                     autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
@@ -321,7 +324,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlerts(alertCheckEntryList);
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -376,9 +379,9 @@ public class DatabaseDataHandler {
         ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_reason");
 
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i),
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
                     autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
@@ -391,7 +394,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlerts(alertCheckEntryList);
     }
 
     public void changeZurichOrgUnitFlags() {

@@ -14,7 +14,7 @@ Feature: Check if Batch alerts were generated as expected
     And I verify data in DB for generated Batch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatch_<orgUnit>" name, put it locally in "Batch Alerts History" test files and remember as "batchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder replacing it if exists
     And I assert that data for generated Batch alerts in DB is correct
     Examples:
       | orgUnit |
@@ -28,7 +28,7 @@ Feature: Check if Batch alerts were generated as expected
     And I verify data in DB for generated Batch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatch_<orgUnit>" name, put it locally in "Batch Alerts History" test files and remember as "batchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder replacing it if exists
     And I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -43,7 +43,7 @@ Feature: Check if Batch alerts were generated as expected
     And I verify data in DB for generated Batch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatch_<orgUnit>" name, put it locally in "Batch Alerts History" test files and remember as "batchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder replacing it if exists
     And I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -58,7 +58,7 @@ Feature: Check if Batch alerts were generated as expected
     And I verify data in DB for generated Batch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatch_<orgUnit>" name, put it locally in "Batch Alerts History" test files and remember as "batchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder replacing it if exists
     And I assert that data for generated Batch alerts in DB is correct
 
     Examples:
@@ -73,7 +73,7 @@ Feature: Check if Batch alerts were generated as expected
     And I verify data in DB for generated Batch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatch_<orgUnit>" name, put it locally in "Batch Alerts History" test files and remember as "batchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batch Alerts History" folder
-    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder
+    And I put file "remembered:batchAlertsFile" from "Batch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batch Alerts History" folder replacing it if exists
     And I assert that data for generated Batch alerts in DB is correct
 
     Examples:
