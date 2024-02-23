@@ -268,6 +268,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I not see element with id: \"([^\"]*)\"$")
+    public void iNotSeeElementWithId(String elementId) throws Throwable {
+        List<WebElement> action = driver.findElements(By.xpath(elementId));
+        assertThat(action.isEmpty()).isTrue();
+    }
+
     @When("^I click element by class: \"([^\"]*)\"$")
     public void iClickElementByClass(String elementClass) throws Throwable {
         JavascriptExecutor js = (JavascriptExecutor)driver;

@@ -95,8 +95,38 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "and lookup_code = 'CA-NonSanctions';");
         ArrayList<String> lookupDesc = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "lookup_desc");
-        System.out.println(lookupDesc.get(0));
         return lookupDesc.get(0);
+    }
+
+    public boolean checkValuesOnAlertTable(String customerCategoryCodeSource,String flag) throws InterruptedException {
+        Thread.sleep(1000 * Integer.parseInt("5"));
+        netRevealDatabase.loadQueryResultSet("select"
+                + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                + " alert_identifier, alert_tag"
+                + " from alert_header"
+                + " where customer_id like "
+                + "'" + scenarioDataContainer.getValue("customerId")  + "'"
+                + "and alert_tag like '" + flag + "'"
+                + " order by ww_creation_timestamp limit 20;");
+
+        ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "customer_category_code");
+        ArrayList<String> alertIdentifier = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_identifier");
+        ArrayList<String> alertTag = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_tag");
+        if (customerCategoryCode.get(0) != null) {
+            assertThat(customerCategoryCode.get(0).equals(customerCategoryCodeSource)).isTrue();
+            assertThat(alertIdentifier.get(0).equals(scenarioDataContainer.getValue("alertId"))).isTrue();
+            if (flag.equals("null")) {
+                assertThat(alertTag.get(0)).isNull();
+            } else {
+                assertThat(alertTag.get(0).equals(flag)).isTrue();
+            }
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean checkKYBFieldsCustomers() throws ParseException {
