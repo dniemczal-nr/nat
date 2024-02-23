@@ -20,7 +20,7 @@ Feature: Project Specific - 339 - Check if message is processed as expected
     And I open menu item: "Back Office->Subject->Customers"
     And I search remembered Customer ID on Customers Page
     And I click element by id: "Search"
-    When I select the first available Customer on Customers Page
+    And I select the first available Customer on Customers Page
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I select the first available alert on Customer Page
     And I am getting Alert ID from main content on Alert Details Page

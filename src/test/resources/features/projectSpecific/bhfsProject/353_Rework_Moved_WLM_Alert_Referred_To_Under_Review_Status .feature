@@ -23,7 +23,7 @@ Feature: Project Specific - 353 - Check if Outcome button not is visible
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I not see element with id: "WLMBHFS_Rework_ReferredToUnderreview_spanicon"
+    Then I not see element with id: "WLMBHFS_Rework_ReferredToUnderreview_spanicon"
 
     Examples:
      | user                  |

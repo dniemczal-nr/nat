@@ -20,7 +20,7 @@ Feature: Project Specific - 340 - Check if message is processed as expected
     And I open menu item: "Back Office->Subject->Customers"
     And I search remembered Customer ID on Customers Page
     And I click element by id: "Search"
-    When I select the first available Customer on Customers Page
+    And I select the first available Customer on Customers Page
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "WSR" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page

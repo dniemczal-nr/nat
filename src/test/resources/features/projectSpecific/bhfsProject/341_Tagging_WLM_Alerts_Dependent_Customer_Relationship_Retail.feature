@@ -26,8 +26,8 @@ Feature: Project Specific - 341 - Check if message is processed as expected
     And I enter value: "WSR" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
     And I am getting Alert ID from main content on Alert Details Page
-    When I see alert on DB with "PROSPECT" customer code and "CA" flag value and remembered customer
-    Then I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4538_CUS_A.xml" and temporary replace "CustomerCategoryCode" with "RETAIL" and store Response Info
+    Then I see alert on DB with "PROSPECT" customer code and "CA" flag value and remembered customer
+    When I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4538_CUS_A.xml" and temporary replace "CustomerCategoryCode" with "RETAIL" and store Response Info
     And I click element by id: "back"
     And I wait here for: "40" seconds
     And I make sure that value is set to descending on Alert Details Page

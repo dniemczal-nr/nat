@@ -99,7 +99,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public boolean checkValuesOnAlertTable(String customerCategoryCodeSource,String flag) throws InterruptedException {
-        Thread.sleep(1000 * Integer.parseInt("5"));
+        Thread.sleep(1000 * 5);
         netRevealDatabase.loadQueryResultSet("select"
                 + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
                 + " alert_identifier, alert_tag"
