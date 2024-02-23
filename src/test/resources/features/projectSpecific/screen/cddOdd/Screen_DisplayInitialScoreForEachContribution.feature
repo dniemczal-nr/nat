@@ -10,17 +10,6 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
 
     # msg sent in prerequirements
 
-  @DNBPLATMIG-5056_Prerequirements
-    @DNBPLATMIG-1993_Prerequirements
-  Scenario Outline: Sending messages
-    When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                     |
-      |  |
-
   @DNBPLATMIG-5056_1
     @DNBPLATMIG-1993
   Scenario Outline: CDD Risk tab

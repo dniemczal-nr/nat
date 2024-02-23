@@ -5,7 +5,7 @@
   # because application doesn't process message before next scenario starts. This feature file's goal is preventing
   # such situations
 
-Feature: Cases Migration - prerequirements
+Feature: CDD ODD - prerequirements
 
   Background:
     Given I open environment
