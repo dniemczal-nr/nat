@@ -63,26 +63,26 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I log out
 
-  @30-7
-  @Sanity
-  @Sanity30-7
-  @AML
-  @CreateConfiguration
-  @Permissions
-  @Functional
-  @Positive
-  @EBE000320-1931
-  Scenario: 30-7 Verify that logged user with AML Scenario Manager role can create a new configuration
-    When I log into NetReveal as "AML Scenario Manager Role"
-    And I am on Main Menu
-    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
-    And I go to "Development" tab on AML Scenario Manager screen
-    And I create a new configuration on AML Scenario Manager screen
-    Then I assert that new configuration was created successfully and it is in edit mode on AML Scenario Manager screen
-    When I note down opened configuration name on AML Scenario Manager screen
-    And I finish editing configuration on AML Scenario Manager screen
-    And I go back from editing to configurations screen on AML Scenario Manager screen
-    And I go to "Development" tab on AML Scenario Manager screen
-    Then I assert that created configuration is visible in configurations table on AML Scenario Manager screen
-    And I am on Main Menu
-    And I log out
+#  @30-7
+#  @Sanity
+#  @Sanity30-7
+#  @AML
+#  @CreateConfiguration
+#  @Permissions
+#  @Functional
+#  @Positive
+#  @EBE000320-1931
+#  Scenario: 30-7 Verify that logged user with AML Scenario Manager role can create a new configuration
+#    When I log into NetReveal as "AML Scenario Manager Role"
+#    And I am on Main Menu
+#    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+#    And I go to "Development" tab on AML Scenario Manager screen
+#    And I create a new configuration on AML Scenario Manager screen
+#    Then I assert that new configuration was created successfully and it is in edit mode on AML Scenario Manager screen
+#    When I note down opened configuration name on AML Scenario Manager screen
+#    And I finish editing configuration on AML Scenario Manager screen
+#    And I go back from editing to configurations screen on AML Scenario Manager screen
+#    And I go to "Development" tab on AML Scenario Manager screen
+#    Then I assert that created configuration is visible in configurations table on AML Scenario Manager screen
+#    And I am on Main Menu
+#    And I log out

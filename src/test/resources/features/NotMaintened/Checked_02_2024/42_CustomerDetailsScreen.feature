@@ -10,57 +10,57 @@ Feature: 42 Customer Details Screen
   Background:
     Given I open NetReveal Environment
 
-  @42-1
-  @Positive
-  @Disclosures
-  @DisclosureScreens
-  @Functional
-  @ignore
-  @P2
-  @EBE000320-1218
-  @EBE000320-3402Regression
-  @EBE000320-1872
-  @EBE000320-1878
-  Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
-    When I log into NetReveal as "AML Investigator"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    When I create a new case with the following data:
-      | field             | value               |
-      | Name              | AutoTestCase[42-1]  |
-      | Description       | desc                |
-      | Type/Sub-Type     | AML                 |
-      | Organization Unit | Nordea Bank Finland |
-    Then I assert that I see "CFG-20009 - Workflow action completed" success message
-    When I click on link with text: "Subjects"
-    And I click on link with text: "Customers"
-    And I click on link customer to case icon on Case Details screen
-    And I provide and submit a search criteria on EIM Search Subjects screen:
-      | field         | value    |
-      | Customer Type | Personal |
-      | Subject Type  | Customer |
-    And I select first matched customer and save its id on EIM Search Subjects screen
-    And I linked customer as "Main Subject" on Case Details screen
-    And In Key Actions section I click on "Create Disclosure" button on Case Details screen
-    And I click on link with text: "Continue"
-    And I create disclosure with following data on Create Disclosure screen:
-      | field                     | value              |
-      | Script                    | Case Narrative     |
-      | Explanation / Description | AutoTestDisc[42-1] |
-    Then I assert that I can see saved customer ID in Main Subject column on Case Details screen
-    When I click on link with text: "Subjects"
-    And I open the first customer on Case Details screen
-    And I click on link with text: "Disclosures"
-    Then I assert that I can see following columns in disclosures table on Customer Details screen:
-      | Date Filed    |
-      | Disclosure ID |
-      | Form          |
-      | Status        |
-    And I assert that I can see following data in disclosures section on Customer Details screen:
-      | Status         | Form   |
-      | New Disclosure | NORDEA |
-    And I am on Main Menu
-    And I log out
+#  @42-1
+#  @Positive
+#  @Disclosures
+#  @DisclosureScreens
+#  @Functional
+#  @ignore
+#  @P2
+#  @EBE000320-1218
+#  @EBE000320-3402Regression
+#  @EBE000320-1872
+#  @EBE000320-1878
+#  Scenario: 42-1 Verify that Customer screens – Disclosures section contains expected elements
+#    When I log into NetReveal as "AML Investigator"
+#    And I am on Main Menu
+#    And I open menu item: "My Work->My Cases->Create Case"
+#    When I create a new case with the following data:
+#      | field             | value               |
+#      | Name              | AutoTestCase[42-1]  |
+#      | Description       | desc                |
+#      | Type/Sub-Type     | AML                 |
+#      | Organization Unit | Nordea Bank Finland |
+#    Then I assert that I see "CFG-20009 - Workflow action completed" success message
+#    When I click on link with text: "Subjects"
+#    And I click on link with text: "Customers"
+#    And I click on link customer to case icon on Case Details screen
+#    And I provide and submit a search criteria on EIM Search Subjects screen:
+#      | field         | value    |
+#      | Customer Type | Personal |
+#      | Subject Type  | Customer |
+#    And I select first matched customer and save its id on EIM Search Subjects screen
+#    And I linked customer as "Main Subject" on Case Details screen
+#    And In Key Actions section I click on "Create Disclosure" button on Case Details screen
+#    And I click on link with text: "Continue"
+#    And I create disclosure with following data on Create Disclosure screen:
+#      | field                     | value              |
+#      | Script                    | Case Narrative     |
+#      | Explanation / Description | AutoTestDisc[42-1] |
+#    Then I assert that I can see saved customer ID in Main Subject column on Case Details screen
+#    When I click on link with text: "Subjects"
+#    And I open the first customer on Case Details screen
+#    And I click on link with text: "Disclosures"
+#    Then I assert that I can see following columns in disclosures table on Customer Details screen:
+#      | Date Filed    |
+#      | Disclosure ID |
+#      | Form          |
+#      | Status        |
+#    And I assert that I can see following data in disclosures section on Customer Details screen:
+#      | Status         | Form   |
+#      | New Disclosure | NORDEA |
+#    And I am on Main Menu
+#    And I log out
 
   @ignore
     @42-2

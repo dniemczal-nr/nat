@@ -78,6 +78,7 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     private void fillSearchCustomersForm(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerNameField);
+        openSupplementaryAttributesSection();
         utils.fillTextField(customerNameField, eimSearchSubjects.getCustomerName());
         utils.fillTextField(customerIdField, eimSearchSubjects.getCustomerId());
         utils.selectElementByVisibleText(customerTypeSelect, eimSearchSubjects.getCustomerType());

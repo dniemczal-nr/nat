@@ -4,7 +4,6 @@
 @NetReveal
 @AmlAlertTasksScreen
 @AML
-
 Feature: 127 AML Alert Tasks Screen
 
   Background:

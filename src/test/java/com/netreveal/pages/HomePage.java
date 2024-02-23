@@ -107,6 +107,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     }
 
     public void clickOkButton() {
+        waits.waitForElementVisibility(okButton);
         waits.waitForElementToBeClickableAndClick(okButton);
     }
 }

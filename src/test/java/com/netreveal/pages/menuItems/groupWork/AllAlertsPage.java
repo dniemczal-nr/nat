@@ -111,7 +111,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToExistingCase')]//img")
     private WebElement linkToAnExistingCaseButton;
 
-    @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//span[contains(@id,'LinkToCurrentCase')]//img")
+    @FindBy(xpath = "//a[not(contains(@class, 'disabledButton'))]//img[contains(@alt,"
+            + "'Link selected alert(s) to the current case')]")
     private WebElement linkToTheCurrentCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'EIM__AlertsList_AddNote_Popup')]")
