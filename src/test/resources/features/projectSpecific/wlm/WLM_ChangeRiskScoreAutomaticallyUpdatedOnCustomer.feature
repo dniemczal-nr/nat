@@ -9,19 +9,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4297_Prerequirements
-  Scenario Outline: [AC S12] Sending messages
-    When I send "1" number of messages with name: "<message>"
-    And I logout from application
-
-    Examples:
-      | message                                    |
-      | DNBPLATMIG-4297_Close.xml                  |
-      | DNBPLATMIG-4297_Disprove_OnlyPEP.xml       |
-      | DNBPLATMIG-4297_Disprove_OnlySanctions.xml |
-      | DNBPLATMIG-4297_Disprove_OnlySELFPEP.xml   |
-      | DNBPLATMIG-4297_Match_OnlyPEP.xml          |
-      | DNBPLATMIG-4297_Match_OnlySELFPEP.xml      |
+    # msgs sent in prerequirements
 
   @DNBPLATMIG-4297_Prerequirements
   Scenario Outline: [AC S12] Assigning alerts

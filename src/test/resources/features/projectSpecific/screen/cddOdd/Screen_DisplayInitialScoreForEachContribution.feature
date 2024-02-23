@@ -8,6 +8,8 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
   Background:
     Given I open environment
 
+    # msg sent in prerequirements
+
   @DNBPLATMIG-5056_Prerequirements
     @DNBPLATMIG-1993_Prerequirements
   Scenario Outline: Sending messages
@@ -17,7 +19,7 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
 
     Examples:
       | fileName                     |
-      | DNBPLATMIG_5056_Customer.xml |
+      |  |
 
   @DNBPLATMIG-5056_1
     @DNBPLATMIG-1993

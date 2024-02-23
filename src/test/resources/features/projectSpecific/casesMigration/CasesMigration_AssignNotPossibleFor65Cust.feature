@@ -8,6 +8,8 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4330] Cases Migration - Assign the sele
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # msg sent in prerequirements
+
   @DNBPLATMIG-4330_1
   Scenario Outline: [AC S12] Creating alerts and case
     When I create "AML" alert on customer with id: "<custID>"

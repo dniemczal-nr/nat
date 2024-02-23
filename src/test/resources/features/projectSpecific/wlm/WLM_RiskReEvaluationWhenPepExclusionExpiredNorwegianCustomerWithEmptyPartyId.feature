@@ -9,14 +9,7 @@ Feature: [WLM][P2] Risk Re-Evaluation when PEP exclusion expired - for Norwegian
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-5541
-  Scenario Outline: Sending message
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                              |
-      | DNBPLATMIG-5541_SanctionPEPSLFPEP.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-5541
   Scenario Outline: PEP Exclusion on customer <custID> - <label>

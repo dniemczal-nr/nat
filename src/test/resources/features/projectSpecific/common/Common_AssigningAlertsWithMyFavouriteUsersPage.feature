@@ -8,15 +8,7 @@ Feature: [Common][P2][DNBPLATMIG-5546][POC] Assigning alerts - to be able to pri
   Background:
     Given I open environment
 
-  @DNBPLATMIG-5546
-  Scenario Outline: Sending message
-    When I log into application by login: "admin" and password: "password"
-    And I send "20" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName            |
-      | DNBPLATMIG-5546.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-5546
   Scenario: Permission edition

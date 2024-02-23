@@ -13,15 +13,7 @@ Feature: [WLM][P2][DNBPLATMIG-5586] Change DASHBOARD - WLM Transaction Filtering
 
     # Prerequirements
 
-  @DNBPLATMIG-5586_1_Prerequirements
-  Scenario Outline: Sending messages
-    When I send "20" number of messages with name: "<messageName>"
-    And I logout from application
-
-    Examples:
-      | messageName                |
-      | DNBPLATMIG-5586_Alert1.xml |
-      | DNBPLATMIG-5586_Alert2.xml |
+    # msgs sent in prerequirements
 
   @DNBPLATMIG-5586_1_Prerequirements
   Scenario Outline: Performing key action: <dropdownValue>

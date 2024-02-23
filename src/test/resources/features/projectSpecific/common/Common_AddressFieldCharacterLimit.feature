@@ -9,9 +9,7 @@ Feature: [COMMON][P2][DNBPLATMIG-5622] Address field character limit
     Given I open environment
     And I log into application by login: "dnb_aml_analyst" and password: "Password1"
 
-  @DNBPLATMIG-5622
-  Scenario: Providing data (updating customer with address 70 chars length if it's not provided)
-    When I run DB update from file: "DNBPLATMIG-5622.sql"
+    # dbupdate performed in prerequirements
 
   @DNBPLATMIG-5622
   Scenario Outline: Creating a new case and linking customer to it
@@ -23,7 +21,7 @@ Feature: [COMMON][P2][DNBPLATMIG-5622] Address field character limit
 
     Examples:
       | custID    | address                                                                                        |
-      # if changing, change in sql as well !
+      # if changing, change in sql as well!
       | 300105000 | 8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 70, City, FREDERICK, 30066 |
 
   @DNBPLATMIG-5622
