@@ -34,6 +34,14 @@ public class RestApiStepDefs {
         restApiOperations.modifyXML(filePath);
     }
 
+    @When("I send xml RT messages via REST API from file {string} and temporary replace {string} with {string} "
+            + "and store Response Info")
+    public void iUpdateXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String filePath,String tag,
+                                                                           String content) throws Exception {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendTempXML(filePath,tag,content);
+    }
+
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
