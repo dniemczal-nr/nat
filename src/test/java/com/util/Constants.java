@@ -79,6 +79,11 @@ public class Constants {
     public static final String sIgsServerPort = "igsServerPort";
 
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge-CAT";
+
+    public static final String sFileSpecsOnBatchServerPath2 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";

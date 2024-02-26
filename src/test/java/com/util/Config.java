@@ -85,6 +85,14 @@ public class Config {
         return sAcquisitionFolderOnBatchServerPath;
     }
 
+    public static String getFileSpecsOnBatchServerPath1() {
+        return sFileSpecsOnBatchServerPath1;
+    }
+
+    public static String getFileSpecsOnBatchServerPath2() {
+        return sFileSpecsOnBatchServerPath2;
+    }
+
     public static String getBatchwatchFolderOnBatchServerPath() {
         return sBatchwatchFolderOnBatchServerPath;
     }
