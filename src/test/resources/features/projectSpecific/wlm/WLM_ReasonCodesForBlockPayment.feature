@@ -10,14 +10,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] WLM - Reason codes for Bloc
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4786_Prerequirements
-  Scenario Outline: Sending message with a customer
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                     |
-      | DNBPLATMIG-4786_Customer.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-4786_2
   Scenario Outline: DB update

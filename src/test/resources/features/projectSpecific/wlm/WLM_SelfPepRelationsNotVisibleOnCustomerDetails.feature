@@ -10,16 +10,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I log into application by login: "admin" and password: "password"
 
     #DNBPLATMIG-4325_SELFPEP_3.xml message sent on build
-
-  @DNBPLATMIG-4325_Prerequirements
-  Scenario Outline: Sending messages with customers required to the test cases
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                                |
-      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml   |
-      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml |
+    # rest sent in prerequirements
 
   @DNBPLATMIG-4325_1a
   Scenario Outline: [AC S12] Scenario #1 - PEP Matches - PEP Risk Relationship Evaluation

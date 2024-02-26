@@ -9,14 +9,7 @@ Feature: [WLM][P1] Querying List Data on Standard Lists returns random results w
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-5440
-  Scenario Outline: Sending message
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName            |
-      | DNBPLATMIG-5440.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-5440
   Scenario Outline: PEP Exclusion on customer <custID>

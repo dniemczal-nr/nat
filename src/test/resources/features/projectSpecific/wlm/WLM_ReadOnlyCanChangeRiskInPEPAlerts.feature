@@ -8,15 +8,7 @@ Feature: [WLM][P2][DNBPLATMIG-4779] WLM - Read only access gives access to chang
   Background:
     Given I open environment
 
-  @DNBPLATMIG-4779_Prerequirements
-  Scenario Outline: [AC S12] Sending message
-    When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "<message>"
-    And I logout from application
-
-    Examples:
-      | message                                |
-      | DNBPLATMIG-4779_OnlyPEPForWlmBatch.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-4779_Prerequirements
   Scenario Outline: [AC S12] Assigning alert to write permission user

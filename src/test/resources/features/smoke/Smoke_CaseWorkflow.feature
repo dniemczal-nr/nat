@@ -1,5 +1,5 @@
 @all
-@aml
+@smoke
 @P1
 @AML_Case_Workflows
 

@@ -10,16 +10,7 @@ Feature: [CDDODD][P1][DNBPLATMIG-5211] CDD ODD - Sbanken Scenarios to contribute
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-5211_1
-  Scenario Outline: Sending messages
-    When I send "1" number of messages with name: "<message>"
-
-    Examples:
-      | message                   |
-      | DNBPLATMIG-5211_Basic.xml |
-      | DNBPLATMIG-5211_LCGB.xml  |
-      | DNBPLATMIG-5211_PBGB.xml  |
-      | DNBPLATMIG-5211_SMGB.xml  |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-5211_2
   Scenario Outline: Query

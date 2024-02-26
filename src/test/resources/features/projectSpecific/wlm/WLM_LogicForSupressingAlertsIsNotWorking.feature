@@ -8,10 +8,11 @@ Feature: [WLM][P1][DNBPLATMIG-4621] WLM - Logic for supressing alerts in cust_xx
   Background:
     Given I open environment
 
+    #msg sent in prerequirements
+
   @DNBPLATMIG-4621
   Scenario Outline: [AC S14] Changing Address for out of Norway
     When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "DNBPLATMIG-4621_Cust.xml"
     And I go to Customer with name: "<custName>"
     And I click on tab with label: "Alerts"
     Then I see following values in table

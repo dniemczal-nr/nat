@@ -8,14 +8,7 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4716_Prerequirements
-  Scenario Outline: Sending message with KVH Customer
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                        |
-      | DNBPLATMIG-4716_CustomerKVH.xml |
+  # msg sent in prerequirements
 
   @DNBPLATMIG-4716_Prerequirements
   Scenario Outline: Running update

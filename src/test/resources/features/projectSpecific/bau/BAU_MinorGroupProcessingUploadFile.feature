@@ -9,7 +9,6 @@ Feature: [BAU][P2][DNBES-186] BAU - Minor Group Upload files
 
   @DNBES-186
   Scenario: Minor Group Processing - Add documents to minor group
-    Then I am on login page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
     And I enter value: "Test Minor Group" to text field: "NAME"

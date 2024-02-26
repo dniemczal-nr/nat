@@ -8,16 +8,7 @@ Feature: [BASE][P2][DNBPLATMIG-3397] Screen WLM - CustomerId needs to be stored 
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-3397
-  Scenario Outline: [AC S7] Sending message for the next scenarios
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                     |
-      | DNBPLATMIG-3397_Customer.xml |
-      | DNBPLATMIG-3397_Alert.xml    |
-
+    # msg sent in prerequirements
 
   @DNBPLATMIG-3397
   Scenario Outline: [AC S7] Validating alert

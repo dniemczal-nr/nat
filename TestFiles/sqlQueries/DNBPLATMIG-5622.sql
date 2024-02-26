@@ -1,0 +1,16 @@
+DECLARE
+rowNo INTEGER;
+BEGIN
+  -- Check, if the table is empty
+  SELECT COUNT(*) INTO rowNo FROM CUSTOMERS WHERE CUSTOMER_TYPE_CODE='C' AND LENGTH(ADDRESS)>50;
+  IF rowNo = 0 THEN
+    -- Entering data if the table is empty 
+    UPDATE CUSTOMERS SET ADDRESS='8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 8731 RUSSIA LANE 70' where CUSTOMER_ID='300105000';
+    DBMS_OUTPUT.PUT_LINE('Updating data on Customers with long address');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Table is not empty. No data inserted');
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('SQL Error: ' || SQLERRM);
+END;

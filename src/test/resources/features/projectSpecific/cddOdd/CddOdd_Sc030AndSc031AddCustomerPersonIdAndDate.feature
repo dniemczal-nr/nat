@@ -9,16 +9,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5517] CDD - SC030 & SC031 Add customer and cont
     Given I open environment
 
     # Prerequirements
-
-  @DNBPLATMIG-5517_Prerequirements
-  Scenario Outline: Sending message with a customer
-    When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                     |
-      | DNBPLATMIG-5517_Customer.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-5517_Prerequirements
   Scenario Outline: Inserting queries into DB - DNB_CRR_SBANKEN_SAR_LIST

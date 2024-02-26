@@ -5,6 +5,7 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.other.WlmTransactionFilteringAlertDetailsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -16,6 +17,7 @@ public class AlertStepDefs {
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
+    private WlmTransactionFilteringAlertDetailsPage wlmTransactionFilteringAlertDetailsPage;
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -150,4 +152,20 @@ public class AlertStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkEmployeeToCurrentCaseIcon();
     }
+
+    @When("^I remember favourite user for Assign key action$")
+    public void iRememberFavouriteUserForAssignKeyAction() {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        searchEimUserToAssignAlertPage.rememberFirstUserOnMyFavouriteUsersSection();
+    }
+
+    @When("^I assert that alert was assigned to the correct favourite user$")
+    public void iAssertThatAlertWasAssignedToTheCorrectFavouriteUser() {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        wlmTransactionFilteringAlertDetailsPage = WlmTransactionFilteringAlertDetailsPage
+                .initWlmTransactionFilteringAlertDetailsPage();
+        assertThat(searchEimUserToAssignAlertPage.getFirstUserOnMyFavouriteUsersSectionFromContainer()
+                .equals(wlmTransactionFilteringAlertDetailsPage.getAssignedToUser())).isTrue();
+    }
+
 }

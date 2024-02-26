@@ -9,14 +9,7 @@ Feature: [WLM][P2][DNBPLATMIG-4684] Expired relationships to evaluate
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4684
-  Scenario Outline: Sending message
-    When I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName            |
-      | DNBPLATMIG-4684.xml |
+    # msg sent in prerequirements
 
   @DNBPLATMIG-4684
   Scenario Outline: <label> Exclusion

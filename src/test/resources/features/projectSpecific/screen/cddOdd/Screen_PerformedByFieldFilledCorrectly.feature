@@ -12,8 +12,8 @@ Feature: [CDD][P2][DNBPLATMIG-4715][DNBPLATMIG-3383] Screen CDD ODD - "Performed
     @DNBPLATMIG-4715_1
     @DNBPLATMIG-3383_1
   Scenario Outline: [AC S13] testData1 Message provided
-    When I send "1" number of messages with name: "DNBPLATMIG-4715_testData1.xml"
-    And I go to Customer with id: "<custID>"
+    # msg sent in prerequirements
+    When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
     Then I see following values in table
       | VALUE                       | FIELD NAME  | ROW NUMBER | SECTION NAME              |

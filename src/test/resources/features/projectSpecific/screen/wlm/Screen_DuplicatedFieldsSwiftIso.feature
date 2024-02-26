@@ -7,22 +7,7 @@ Feature: [WLM][P2][DNBPLATMIG-3983] Screen WLM - Two new fields related to Swift
   Background:
     Given I open environment
 
-  @DNBPLATMIG-3983
-  Scenario Outline: [AC S12] Sending messages
-    When I log into application by login: "admin" and password: "password"
-    And I send "1" number of messages with name: "<fileName>"
-    And I logout from application
-
-    Examples:
-      | fileName                      |
-      | DNBPLATMIG-3983_Denmark.xml   |
-      | DNBPLATMIG-3983_Finland.xml   |
-      | DNBPLATMIG-3983_Germany.xml   |
-      | DNBPLATMIG-3983_Norway.xml    |
-      | DNBPLATMIG-3983_Shanghai.xml  |
-      | DNBPLATMIG-3983_Singapore.xml |
-      | DNBPLATMIG-3983_Sweden.xml    |
-      | DNBPLATMIG-3983_UK.xml        |
+    # msgs sent in prerequirements
 
   @DNBPLATMIG-3983
   Scenario Outline: [AC S12] Two new fields related to Swift ISO

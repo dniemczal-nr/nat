@@ -11,10 +11,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     
     # Prerequirements
     # Procedure adding entry added in the build
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Adding VZ list
-    When I run DB update from file: "DNBPLATMIG-5668.sql"
+  # Adding VZ list running in prerequirements
 
   @DNBPLATMIG-5668_Prerequirements
   Scenario: Validation if VZ list added properly - Database

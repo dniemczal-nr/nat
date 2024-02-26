@@ -9,24 +9,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4463_Prerequirements
-  Scenario Outline: Sending messages
-    When I send "1" number of messages with name: "<messageName>"
-    And I logout from application
-
-    Examples:
-      | messageName              |
-      | DNBPLATMIG-4463_LCGB.xml |
-      | DNBPLATMIG-4463_MAXX.xml |
-      | DNBPLATMIG-4463_PBDE.xml |
-      | DNBPLATMIG-4463_PBSE.xml |
-      | DNBPLATMIG-4463_SMDE.xml |
-      | DNBPLATMIG-4463_SMSE.xml |
-      | DNBPLATMIG-4463_AMNO.xml |
-      | DNBPLATMIG-4463_OTHR.xml |
-      | DNBPLATMIG-4463_PBFI.xml |
-      | DNBPLATMIG-4463_SMFI.xml |
-      | DNBPLATMIG-4463_SMGB.xml |
+    #msgs sent in prerequirements
 
   @DNBPLATMIG-4463_1
   Scenario: [AC S12] Configuration validation
