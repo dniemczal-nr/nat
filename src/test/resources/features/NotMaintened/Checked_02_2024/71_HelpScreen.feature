@@ -4,7 +4,6 @@
 @BasePlat
 @MainMenu
 @NetReveal
-
 Feature: 71 Help menu item
 
   Background:
@@ -38,22 +37,22 @@ Feature: 71 Help menu item
       | User Role                 | Page                              | URL                                  |
       | AML Scenario Manager Role | Help->Scenario Manager User Guide | /Scenario%20Manager%20UI%20Guide.pdf |
 
-  @ignore
-  @71-2
-  @P2
-  @AML
-  @Permissions
-  @Functional
-  @Positive
-  @EBE000320-1036
-  Scenario Outline: 71-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    And I open menu item: "<Page>"
-    Then I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | User Role                  | Page        |
-      | System Administration Role | Help->About |
+#  @ignore
+#  @71-2
+#  @P2
+#  @AML
+#  @Permissions
+#  @Functional
+#  @Positive
+#  @EBE000320-1036
+#  Scenario Outline: 71-1 Logged user with <User Role> role can open <Page> item from menu and it is displayed correctly
+#    When I log into NetReveal as "<User Role>"
+#    And I am on Main Menu
+#    And I open menu item: "<Page>"
+#    Then I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'
+#    And I am on Main Menu
+#    And I log out
+#
+#    Examples:
+#      | User Role                  | Page        |
+#      | System Administration Role | Help->About |

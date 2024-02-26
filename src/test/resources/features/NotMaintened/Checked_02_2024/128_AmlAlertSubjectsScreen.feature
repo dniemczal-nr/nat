@@ -123,40 +123,40 @@ Feature: 128 AML Alert Subjects Screen
       | AML Read-Only Nordea Bank group | Other Associated Parties | Link to Current Alert                                |
       | AML Read-Only Nordea Bank group | Other Associated Parties | Create Associated Party                              |
 
-  @128-4
-    @ignore
-    @Functional
-    @Negative
-    @AML
-    @BasePlat
-    @Permissions
-    @Visibility
-    @ActionUnavailable
-  Scenario Outline: 128-4 Verify that the "<User>" user cannot click on the "<Action>" action button on the AML Alert Subjects screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field    | value      |
-      | Alert ID | <Alert ID> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I click button with label: "Subjects"
-    And I click on tab with label: "<Tab>"
-    Then I assert that the "<Action>" action button is inactive on the AML Alert Subjects screen
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Alert ID    | Tab                      | Action                |
-      | AML Read-Only Nordea Bank group | A2104026927 | Customers                | Unlink                |
-      | AML Read-Only Nordea Bank group | A2104026927 | Employees                | Unlink                |
-      | AML Read-Only Nordea Bank group | A2104026927 | Other Associated Parties | Unlink                |
-      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Employee         |
-      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Customer         |
-      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Associated Party |
+#  @128-4
+#    @ignore
+#    @Functional
+#    @Negative
+#    @AML
+#    @BasePlat
+#    @Permissions
+#    @Visibility
+#    @ActionUnavailable
+#  Scenario Outline: 128-4 Verify that the "<User>" user cannot click on the "<Action>" action button on the AML Alert Subjects screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field    | value      |
+#      | Alert ID | <Alert ID> |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    And I click button with label: "Subjects"
+#    And I click on tab with label: "<Tab>"
+#    Then I assert that the "<Action>" action button is inactive on the AML Alert Subjects screen
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Alert ID    | Tab                      | Action                |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Customers                | Unlink                |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Employees                | Unlink                |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Other Associated Parties | Unlink                |
+#      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Employee         |
+#      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Customer         |
+#      | AML Read-Only Nordea Bank group | A2104026927 | All Subjects: Tree View  | Link Associated Party |
 
   @128-5
     @ignore
@@ -231,33 +231,33 @@ Feature: 128 AML Alert Subjects Screen
       | User                            |
       | AML Read-Only Nordea Bank group |
 
-  @128-7
-    @ignore
-    @Functional
-    @Positive
-    @AML
-    @BasePlat
-    @Permissions
-  Scenario Outline: 128-7 Verify that the "<User>" user can access the <Subject> Details screen from the AML Alert Subjects screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field    | value      |
-      | Alert ID | <Alert ID> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I click button with label: "Subjects"
-    And I click on tab with label: "<Tab>"
-    And I click on the first name in the "<Tab>" table on the AML Alert Subjects screen
-    Then I assert that screen ID of the page contains: "<Screen ID>"
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Alert ID    | Tab                      | Subject          | Screen ID                            |
-      | AML Read-Only Nordea Bank group | A2104026927 | Customers                | Customer         | EIM__CorporateCustomerSummary        |
-      | AML Read-Only Nordea Bank group | A2104026927 | Employees                | Employee         | EIM_Employee_Details                 |
-      | AML Read-Only Nordea Bank group | A2104026927 | Other Associated Parties | Associated Party | EIM__PersonalAssociatedParty_Details |
+#  @128-7
+#    @ignore
+#    @Functional
+#    @Positive
+#    @AML
+#    @BasePlat
+#    @Permissions
+#  Scenario Outline: 128-7 Verify that the "<User>" user can access the <Subject> Details screen from the AML Alert Subjects screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field    | value      |
+#      | Alert ID | <Alert ID> |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    And I click button with label: "Subjects"
+#    And I click on tab with label: "<Tab>"
+#    And I click on the first name in the "<Tab>" table on the AML Alert Subjects screen
+#    Then I assert that screen ID of the page contains: "<Screen ID>"
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Alert ID    | Tab                      | Subject          | Screen ID                            |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Customers                | Customer         | EIM__CorporateCustomerSummary        |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Employees                | Employee         | EIM_Employee_Details                 |
+#      | AML Read-Only Nordea Bank group | A2104026927 | Other Associated Parties | Associated Party | EIM__PersonalAssociatedParty_Details |

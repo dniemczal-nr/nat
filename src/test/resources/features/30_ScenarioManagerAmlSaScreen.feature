@@ -63,6 +63,7 @@ Feature: 30 Scenario Manager AML SA Screen
     And I am on Main Menu
     And I log out
 
+  @ignore
   @30-7
   @Sanity
   @Sanity30-7

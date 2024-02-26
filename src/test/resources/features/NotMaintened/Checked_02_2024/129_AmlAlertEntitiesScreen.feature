@@ -140,100 +140,100 @@ Feature: 129 AML Alert Entities Screen
       | AML Read-Only Nordea Bank group | Events         | Link selected Event(s) to an existing case           |
       | AML Read-Only Nordea Bank group | Events         | Create a new alert on selected Event(s)              |
 
-  @129-4
-    @ignore
-    @Functional
-    @Negative
-    @AML
-    @BasePlat
-    @Permissions
-    @Visibility
-    @ActionUnavailable
-  Scenario Outline: 129-4 Verify that the "<User>" user cannot click on the "<Action>" action button under the "<Tab>" tab on the AML Alert Entities screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field    | value      |
-      | Alert ID | <Alert ID> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I click button with label: "Entities"
-    And I click on tab with label: "<Tab>"
-    Then I assert that the "<Action>" action button is inactive on the AML Alert Entities screen
-    And I am on Main Menu
-    And I log out
+#  @129-4
+#    @ignore
+#    @Functional
+#    @Negative
+#    @AML
+#    @BasePlat
+#    @Permissions
+#    @Visibility
+#    @ActionUnavailable
+#  Scenario Outline: 129-4 Verify that the "<User>" user cannot click on the "<Action>" action button under the "<Tab>" tab on the AML Alert Entities screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field    | value      |
+#      | Alert ID | <Alert ID> |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    And I click button with label: "Entities"
+#    And I click on tab with label: "<Tab>"
+#    Then I assert that the "<Action>" action button is inactive on the AML Alert Entities screen
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Alert ID    | Tab          | Action                          |
+#      | AML Read-Only Nordea Bank group | A2104026930 | Accounts     | Unlink                          |
+##      | AML Read-Only Nordea Bank group | A2104026930 | Transactions | Unlink                          |
+##      | AML Read-Only Nordea Bank group | A2104026930 | Events       | Link another event to the Alert |
+#
+#  @129-5
+#    @ignore
+#    @Functional
+#    @Negative
+#    @AML
+#    @BasePlat
+#    @Permissions
+#    @Visibility
+#    @AddNoteAction
+#    @ActionUnavailable
+#  Scenario Outline: 129-5 Verify that the "<User>" user cannot perform the "Add Note" action under the "Related Alerts" tab on the AML Alert Entities screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field    | value      |
+#      | Alert ID | <Alert ID> |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    And I click button with label: "Entities"
+#    And I click on tab with label: "Related Alerts"
+#    And I select the first alert under the Related Alerts tab on the AML Alert Entities screen
+#    And I click on the "Add Note" action button on the AML Alert Entities screen
+#    Then I assert that I cannot see the "Save" action button on the AML Alert Entities screen
+#    And I click on the "Cancel" action button on the AML Alert Entities screen
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Alert ID    |
+#      | AML Read-Only Nordea Bank group | A2104026930 |
 
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Alert ID    | Tab          | Action                          |
-      | AML Read-Only Nordea Bank group | A2104026930 | Accounts     | Unlink                          |
-      | AML Read-Only Nordea Bank group | A2104026930 | Transactions | Unlink                          |
-      | AML Read-Only Nordea Bank group | A2104026930 | Events       | Link another event to the Alert |
-
-  @129-5
-    @ignore
-    @Functional
-    @Negative
-    @AML
-    @BasePlat
-    @Permissions
-    @Visibility
-    @AddNoteAction
-    @ActionUnavailable
-  Scenario Outline: 129-5 Verify that the "<User>" user cannot perform the "Add Note" action under the "Related Alerts" tab on the AML Alert Entities screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field    | value      |
-      | Alert ID | <Alert ID> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I click button with label: "Entities"
-    And I click on tab with label: "Related Alerts"
-    And I select the first alert under the Related Alerts tab on the AML Alert Entities screen
-    And I click on the "Add Note" action button on the AML Alert Entities screen
-    Then I assert that I cannot see the "Save" action button on the AML Alert Entities screen
-    And I click on the "Cancel" action button on the AML Alert Entities screen
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Alert ID    |
-      | AML Read-Only Nordea Bank group | A2104026930 |
-
-  @129-6
-    @ignore
-    @Functional
-    @Positive
-    @AML
-    @BasePlat
-    @Permissions
-  Scenario Outline: 129-6 Verify that the "<User>" user can access the <Entity> Details screen from the AML Alert Entities screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Generic"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field    | value      |
-      | Alert ID | <Alert ID> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I click button with label: "Entities"
-    And I click on tab with label: "<Tab>"
-    And I click on the first "<Value>" value in the results table on the AML Alert Entities screen
-    Then I assert that screen ID of the page contains: "<Screen ID>"
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Alert ID    | Tab            | Value            | Entity      | Screen ID                       |
-      | AML Read-Only Nordea Bank group | A2104026930 | Related Alerts | Alert Identifier | Alert       | AML__iAlertDetails_Manual_v32   |
-      | AML Read-Only Nordea Bank group | A2104026930 | Related Cases  | Case Name        | Case        | AML__iCaseDetails_v32           |
-      | AML Read-Only Nordea Bank group | A2104026930 | Accounts       | Account ID       | Account     | EIM_Case_SubjectAccountDetails  |
-      | AML Read-Only Nordea Bank group | A2104026930 | Transactions   | Transaction ID   | Transaction | EIM__iTransactionSummaryDetails |
+#  @129-6
+#    @ignore
+#    @Functional
+#    @Positive
+#    @AML
+#    @BasePlat
+#    @Permissions
+#  Scenario Outline: 129-6 Verify that the "<User>" user can access the <Entity> Details screen from the AML Alert Entities screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Alerts"
+#    And I switch All Alerts screen view to "Generic"
+#    And I provide and submit a search criteria on All Alerts screen:
+#      | field    | value      |
+#      | Alert ID | <Alert ID> |
+#    And I open the first not locked alert from the search results list on All Alerts screen
+#    And I click button with label: "Entities"
+#    And I click on tab with label: "<Tab>"
+#    And I click on the first "<Value>" value in the results table on the AML Alert Entities screen
+#    Then I assert that screen ID of the page contains: "<Screen ID>"
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Alert ID    | Tab            | Value            | Entity      | Screen ID                       |
+#      | AML Read-Only Nordea Bank group | A2104026930 | Related Alerts | Alert Identifier | Alert       | AML__iAlertDetails_Manual_v32   |
+#      | AML Read-Only Nordea Bank group | A2104026930 | Related Cases  | Case Name        | Case        | AML__iCaseDetails_v32           |
+#      | AML Read-Only Nordea Bank group | A2104026930 | Accounts       | Account ID       | Account     | EIM_Case_SubjectAccountDetails  |
+#      | AML Read-Only Nordea Bank group | A2104026930 | Transactions   | Transaction ID   | Transaction | EIM__iTransactionSummaryDetails |

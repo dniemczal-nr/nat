@@ -110,65 +110,65 @@ Feature: 135 AML Case Entities Screen
       | AML Read-Only Nordea Bank group | Events         |
       | AML Read-Only Nordea Bank group | Minor Groups   |
 
-  @135-4
-    @ignore
-    @Functional
-    @Negative
-    @AML
-    @BasePlat
-    @Permissions
-    @Visibility
-    @ActionUnavailable
-  Scenario Outline: 135-4 Verify that the "<User>" user cannot unlink an entity under the "<Tab>" tab on the AML Case Entities screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases screen:
-      | field           | value             |
-      | Case Identifier | <Case Identifier> |
-    And I open the first not locked case from the search results list on All Cases screen
-    And I click button with label: "Entities"
-    And I click on tab with label: "<Tab>"
-    Then I assert that the Unlink action button is inactive on the AML Case Entities screen
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Case Identifier | Tab            |
-      | AML Read-Only Nordea Bank group | C210401390      | Current Alerts |
-      | AML Read-Only Nordea Bank group | C210401390      | Related Cases  |
-      | AML Read-Only Nordea Bank group | C210401390      | Accounts       |
-      | AML Read-Only Nordea Bank group | C210401390      | Transactions   |
-
-  @135-5
-    @ignore
-    @Functional
-    @Positive
-    @AML
-    @BasePlat
-    @Permissions
-  Scenario Outline: 135-5 Verify that the "<User>" user can access the <Entity> Details screen from the AML Case Entities screen
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases screen:
-      | field           | value             |
-      | Case Identifier | <Case Identifier> |
-    And I open the first not locked case from the search results list on All Cases screen
-    And I click button with label: "Entities"
-    And I click on tab with label: "<Tab>"
-    And I click on the first "<Value>" value in the results table on the AML Case Entities screen
-    Then I assert that screen ID of the page contains: "<Screen ID>"
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-3737
-    Examples:
-      | User                            | Case Identifier | Tab            | Value            | Entity      | Screen ID                       |
-      | AML Read-Only Nordea Bank group | C210401390      | Current Alerts | Alert Identifier | Alert       | AML__iAlertDetails_Manual_v32   |
-      | AML Read-Only Nordea Bank group | C210401390      | Related Cases  | Case Name        | Case        | AML__iCaseDetails_v32           |
-      | AML Read-Only Nordea Bank group | C210401390      | Accounts       | Account ID       | Account     | EIM_Case_SubjectAccountDetails  |
-      | AML Read-Only Nordea Bank group | C210401390      | Transactions   | Transaction ID   | Transaction | EIM__iTransactionSummaryDetails |
+#  @135-4
+#    @ignore
+#    @Functional
+#    @Negative
+#    @AML
+#    @BasePlat
+#    @Permissions
+#    @Visibility
+#    @ActionUnavailable
+#  Scenario Outline: 135-4 Verify that the "<User>" user cannot unlink an entity under the "<Tab>" tab on the AML Case Entities screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Cases"
+#    And I provide and submit a search criteria on All Cases screen:
+#      | field           | value             |
+#      | Case Identifier | <Case Identifier> |
+#    And I open the first not locked case from the search results list on All Cases screen
+#    And I click button with label: "Entities"
+#    And I click on tab with label: "<Tab>"
+#    Then I assert that the Unlink action button is inactive on the AML Case Entities screen
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Case Identifier | Tab            |
+#      | AML Read-Only Nordea Bank group | C210401390      | Current Alerts |
+##      | AML Read-Only Nordea Bank group | C210401390      | Related Cases  |
+##      | AML Read-Only Nordea Bank group | C210401390      | Accounts       |
+##      | AML Read-Only Nordea Bank group | C210401390      | Transactions   |
+#
+#  @135-5
+#    @ignore
+#    @Functional
+#    @Positive
+#    @AML
+#    @BasePlat
+#    @Permissions
+#  Scenario Outline: 135-5 Verify that the "<User>" user can access the <Entity> Details screen from the AML Case Entities screen
+#    When I log into NetReveal as "<User>"
+#    And I am on Main Menu
+#    And I open menu item: "Group Work->All Cases"
+#    And I provide and submit a search criteria on All Cases screen:
+#      | field           | value             |
+#      | Case Identifier | <Case Identifier> |
+#    And I open the first not locked case from the search results list on All Cases screen
+#    And I click button with label: "Entities"
+#    And I click on tab with label: "<Tab>"
+#    And I click on the first "<Value>" value in the results table on the AML Case Entities screen
+#    Then I assert that screen ID of the page contains: "<Screen ID>"
+#    And I am on Main Menu
+#    And I log out
+#
+#    @P3
+#    @EBE000320-3737
+#    Examples:
+#      | User                            | Case Identifier | Tab            | Value            | Entity      | Screen ID                       |
+#      | AML Read-Only Nordea Bank group | C210401390      | Current Alerts | Alert Identifier | Alert       | AML__iAlertDetails_Manual_v32   |
+#      | AML Read-Only Nordea Bank group | C210401390      | Related Cases  | Case Name        | Case        | AML__iCaseDetails_v32           |
+#      | AML Read-Only Nordea Bank group | C210401390      | Accounts       | Account ID       | Account     | EIM_Case_SubjectAccountDetails  |
+#      | AML Read-Only Nordea Bank group | C210401390      | Transactions   | Transaction ID   | Transaction | EIM__iTransactionSummaryDetails |
