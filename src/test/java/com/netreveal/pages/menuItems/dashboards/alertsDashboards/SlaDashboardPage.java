@@ -17,6 +17,9 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
     @FindBy(xpath = "//div[contains(@id,'SLA_DashboardSearch')]//span[contains(text(),'Search')]")
     WebElement secondSearchBtn;
 
+    @FindBy(xpath = "(//strong)[1]")
+    WebElement amountOfAlerts;
+
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"
             + "]//ancestor::div[@class='dc-chart']//*[local-name()='g' and contains(@class, 'row')]";
 
@@ -50,6 +53,14 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
 
     public String getChartBarXpathWithBarTitle() {
         return chartBarXpathWithBarTitle;
+    }
+
+    public void getAmountOfAlertsAndPutItInScenarioDataContainer() {
+        scenarioDataContainer.putValue("amountOfAlerts", amountOfAlerts.getText());
+    }
+
+    public String getAmountOfAlertsFromScenarioDataContainer() {
+        return scenarioDataContainer.getValue("amountOfAlerts");
     }
 
     public String getPartOfPieChartXpath() {

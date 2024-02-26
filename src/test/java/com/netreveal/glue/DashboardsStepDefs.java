@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardInactivePage;
 import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -63,5 +64,29 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
         SlaDashboardPage slaDashboardPage =
                 SlaDashboardPage.initSlaDashboardPage();
         slaDashboardPage.getSecondSearchBtn().click();
+    }
+
+    @When("^I am getting amount of alerts on SLA Dashboard Page$")
+    public void iAmGettingAmountOfAlertsOnSlaDashboardPage() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        slaDashboardPage.getAmountOfAlertsAndPutItInScenarioDataContainer();
+    }
+
+    @When("^I am getting amount of alerts on SLA Dashboard Inactive Page$")
+    public void iAmGettingAmountOfAlertsOnSlaDashboardInactivePage() {
+        SlaDashboardInactivePage slaDashboardInactivePage =
+                SlaDashboardInactivePage.initSlaDashboardInactivePage();
+        slaDashboardInactivePage.getAmountOfAlertsAndPutItInScenarioDataContainer();
+    }
+
+    @When("^I see stored amount of alerts on Dashboard inactive pages$")
+    public void iSeeStoredAmountOfAlertsOnDashboardInactivePages() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        SlaDashboardInactivePage slaDashboardInactivePage =
+                SlaDashboardInactivePage.initSlaDashboardInactivePage();
+        assertThat(slaDashboardPage.getAmountOfAlertsFromScenarioDataContainer().equals(slaDashboardInactivePage
+                .getAmountOfAlertsFromScenarioDataContainer())).isTrue();
     }
 }

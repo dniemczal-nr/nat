@@ -327,9 +327,9 @@ public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkfl
         if (matcher.find()) {
             key = utils.getOrConvertValue("[" + matcher.group(1) + "]");
             message = message.replaceAll("\\[(.*?)]", key);
-            utils.waitForElementVisibility(By.xpath(xpath));
-            assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(message);
         }
+        utils.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(message);
     }
 
     /**
