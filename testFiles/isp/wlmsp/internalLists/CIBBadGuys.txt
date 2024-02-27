@@ -1,0 +1,4 @@
+ID	NAME	BIC	IBAN	ADDRESS	PLACE	COUNTRY	REASON	OTHER	TAX_NUMBER
+0	Kerim Uzun								
+1	John Doe								55152535
+2	Abdullah Uzun								

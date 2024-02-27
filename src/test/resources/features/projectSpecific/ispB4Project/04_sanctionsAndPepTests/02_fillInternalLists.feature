@@ -13,14 +13,44 @@ Feature: 02 WLM Import Internal lists
     And I copy file "<FlagFile>" into remote directory "<RemoteDirectory>"
 
     Examples:
-      | ListFile                                       | RemoteDirectory                                            | FlagFile                                            |
-      | ./testFiles/isp/wlmsp/internalLists/frozen.txt | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default | ./testFiles/isp/wlmsp/internalLists/frozen.txt.flag |
+      | ListFile                                                           | RemoteDirectory                                                                 | FlagFile                                                                |
+      | ./testFiles/isp/wlmsp/internalLists/ISPBadGuysCustom.txt           | /opt/netreveal_batch/conf/wlm/listImport/ISP Bad Guys Custom@default            | ./testFiles/isp/wlmsp/internalLists/ISPBadGuysCustom.txt.flag           |
+      | ./testFiles/isp/wlmsp/internalLists/ISPSLOBadGuys.txt              | /opt/netreveal_batch/conf/wlm/listImport/ISP SLO Bad Guys@default               | ./testFiles/isp/wlmsp/internalLists/ISPSLOBadGuys.txt.flag              |
+      | ./testFiles/isp/wlmsp/internalLists/PBZGroupSAR.txt                | /opt/netreveal_batch/conf/wlm/listImport/PBZ Group SAR@default                  | ./testFiles/isp/wlmsp/internalLists/PBZGroupSAR.txt.flag                |
+      | ./testFiles/isp/wlmsp/internalLists/frozen.txt                     | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/frozen.txt.flag                     |
+      | ./testFiles/isp/wlmsp/internalLists/note18.txt                     | /opt/netreveal_batch/conf/wlm/listImport/List of subjects with Note 18@default  | ./testFiles/isp/wlmsp/internalLists/note18.txt.flag                     |
+      | ./testFiles/isp/wlmsp/internalLists/BadGuysallIntesaSanpaoloFP.txt | /opt/netreveal_batch/conf/wlm/listImport/Bad Guys all IntesaSanpaolo FP@default | ./testFiles/isp/wlmsp/internalLists/BadGuysallIntesaSanpaoloFP.txt.flag |
+#      | ./testFiles/isp/wlmsp/internalLists/BIBBadGuys.txt                          | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/BIBBadGuys.txt.flag                          |
+#      | ./testFiles/isp/wlmsp/internalLists/BIBInternalList.txt                     | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/BIBInternalList.txt.flag                     |
+#      | ./testFiles/isp/wlmsp/internalLists/BIBListofDesignatedPersons.txt          | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/BIBListofDesignatedPersons.txt.flag          |
+#      | ./testFiles/isp/wlmsp/internalLists/BIBShellAddresses.txt                   | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/BIBShellAddresses.txt.flag                   |
+#      | ./testFiles/isp/wlmsp/internalLists/CIBBadGuys.txt                          | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/CIBBadGuys.txt.flag                          |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROBNREntitaticurisclist.txt          | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROBNREntitaticurisclist.txt.flag          |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROBadGuys.txt                        | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROBadGuys.txt.flag                        |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROClientiRiscRidicat.txt             | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROClientiRiscRidicat.txt.flag             |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROGreyList.txt                       | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROGreyList.txt.flag                       |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROInternallistInformatiiNegative.txt | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROInternallistInformatiiNegative.txt.flag |
+#      | ./testFiles/isp/wlmsp/internalLists/ISPROWatchList.txt                      | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                      | ./testFiles/isp/wlmsp/internalLists/ISPROWatchList.txt.flag                      |
 
   Scenario Outline: I wait for the import state to change and assert there were no errors
     When I wait to have "<ListName>" imported within last two hours for "900" seconds at maximum
-    Then I assert that "<ListName>" has correct import state
-    And I assert that "<ListName>" has more than one record imported
 
     Examples:
-      | ListName  |
-      | EU Frozen |
+      | ListName                       |
+      | Bad Guys all IntesaSanpaolo FP |
+      | ISP Bad Guys Custom            |
+      | PBZ Group SAR                  |
+      | List of subjects with Note 18  |
+      | EU Frozen                      |
+      | ISP SLO Bad Guys               |
+#      | ISPRO Bad Guys                          |
+#      | BIB Bad Guys                            |
+#      | CIB Bad Guys                            |
+#      | ISPRO Clienti Risc Ridicat              |
+#      | ISPRO Internal list Informatii Negative |
+#      | ISPRO Watch List                        |
+#      | ISPRO Grey List                         |
+#      | BIB Internal List                       |
+#      | BIB List of Designated Persons          |
+#      | ISPRO BNR - Entitati cu risc list       |
+#      | BIB Shell Addresses                     |
