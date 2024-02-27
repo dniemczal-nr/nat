@@ -17,8 +17,18 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
     @FindBy(xpath = "//div[contains(@id,'SLA_DashboardSearch')]//span[contains(text(),'Search')]")
     WebElement secondSearchBtn;
 
-    @FindBy(xpath = "(//strong)[1]")
+    @FindBy(xpath = "//span[contains(text(), 'Alerts matching search criteria above: ')]//strong")
     WebElement amountOfAlerts;
+
+    @FindBy(xpath = "//div[contains(@id, 'dcDataCount')]//strong")
+    WebElement amountOfRows;
+
+    @FindBy(xpath = "//tr[contains(@class, 'dc-table-row')]")
+    List<WebElement> rows;
+
+    @FindBy(xpath = "//td[contains(@class, 'First_Reason')][contains(text(), 'Total SUM')]"
+            + "//following-sibling::td[contains(@class, 'TOTAL_Sum')]")
+    WebElement totalSum;
 
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"
             + "]//ancestor::div[@class='dc-chart']//*[local-name()='g' and contains(@class, 'row')]";
@@ -59,11 +69,31 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
         scenarioDataContainer.putValue("amountOfAlerts", amountOfAlerts.getText());
     }
 
+    public void getSizeOfAlertsTableAndPutItInScenarioDataContainer() {
+        scenarioDataContainer.putValue("sizeOfAlertsTable", String.valueOf(rows.size()));
+    }
+
+    public String getSizeOfAlertsTableFromScenarioDataContainer() {
+        return scenarioDataContainer.getValue("sizeOfAlertsTable");
+    }
+
     public String getAmountOfAlertsFromScenarioDataContainer() {
         return scenarioDataContainer.getValue("amountOfAlerts");
     }
 
+    public String getAmountOfRows() {
+        return amountOfRows.getText();
+    }
+
+    public String getTotalSumFromScenarioDataContainer() {
+        return scenarioDataContainer.getValue("totalSum");
+    }
+
     public String getPartOfPieChartXpath() {
         return partOfPieChartXpath;
+    }
+
+    public void getTotalSumAndPutItInScenarioDataContainer() {
+        scenarioDataContainer.putValue("totalSum", totalSum.getText());
     }
 }

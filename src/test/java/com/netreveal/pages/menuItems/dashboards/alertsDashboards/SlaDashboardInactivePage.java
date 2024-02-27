@@ -17,8 +17,12 @@ public class SlaDashboardInactivePage extends CommonNetRevealPage<SlaDashboardIn
     @FindBy(xpath = "//div[contains(@id,'SLA_DashboardSearch')]//span[contains(text(),'Search')]")
     WebElement secondSearchBtn;
 
-    @FindBy(xpath = "(//strong)[1]")
+    @FindBy(xpath = "//span[contains(text(), 'Alerts matching search criteria above: ')]//strong")
     WebElement amountOfAlerts;
+
+    @FindBy(xpath = "//td[contains(@class, 'First_Reason')][contains(text(), 'Total SUM')]"
+            + "//following-sibling::td[contains(@class, 'TOTAL_Sum')]")
+    WebElement totalSum;
 
     String chartBarXpath = "//span[@class ='title' and contains(text(),'%s')"
             + "]//ancestor::div[@class='dc-chart']//*[local-name()='g' and contains(@class, 'row')]";
@@ -65,5 +69,9 @@ public class SlaDashboardInactivePage extends CommonNetRevealPage<SlaDashboardIn
 
     public String getPartOfPieChartXpath() {
         return partOfPieChartXpath;
+    }
+
+    public String getTotalSum() {
+        return totalSum.getText();
     }
 }
