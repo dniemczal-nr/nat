@@ -23,3 +23,4 @@ Feature: Create local and SVN directories that are essential for the proper func
     And I create new "watchlist/testDataAcquisition/TRANSACTIONS" directory in "Environment" test files directory if it does not exist
     And I create new "watchlist/testDataAcquisition/CUSTOMERS" directory in "Environment" test files directory if it does not exist
     And I create new "watchlist/testDataAcquisition/batchwatch" directory in "Environment" test files directory if it does not exist
+    And I create new "watchlist/testDataAcquisition/batchwatch/CUSTOMERS" directory in "Environment" test files directory if it does not exist

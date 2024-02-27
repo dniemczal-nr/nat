@@ -1,0 +1,98 @@
+-- (optional) set all processing flags to 'N'
+-- this will enforce that the test data customers will hit only against intended lists
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='N', SANC_FLAG='N', ADVM_FLAG='N', INT_FLAG='N'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='ITA'
+      )
+;
+
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='N', SANC_FLAG='N', ADVM_FLAG='N', INT_FLAG='N'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='ARG'
+      )
+;
+
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='N', SANC_FLAG='N', ADVM_FLAG='N', INT_FLAG='N'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='CAN'
+      )
+;
+
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='N', SANC_FLAG='N', ADVM_FLAG='N', INT_FLAG='N'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='USA'
+      )
+;
+
+-- set sanc_flag=Y for ITA
+UPDATE ZIC_ORGUNITS_FLAGS
+SET SANC_FLAG='Y'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='ITA'
+      )
+;
+-- set pep_flag=2 for ARG
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='2'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='ARG'
+      )
+;
+-- set pep_flag=4 for CAN
+UPDATE ZIC_ORGUNITS_FLAGS
+SET PEP_FLAG='4'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='CAN'
+      )
+;
+-- set advm_flag=Y for USA
+UPDATE ZIC_ORGUNITS_FLAGS
+SET ADVM_FLAG='Y'
+WHERE ORGUNIT_CODE IN
+      (
+          SELECT ouc.ORGUNIT_CODE
+            FROM ORGANIZATION_UNITS ouc
+            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID
+            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID
+           WHERE oup.ORGUNIT_CODE='USA'
+      )
+;
