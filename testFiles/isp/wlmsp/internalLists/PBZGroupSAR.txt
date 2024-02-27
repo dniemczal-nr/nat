@@ -1,8 +1,8 @@
 ID	LEGAL_NAME	NAME	DATE_OF_BIRTH	PLACE_OF_BIRTH	ADDRESS	ITALIAN_TAX_CODE
-0	Carlos Carlos	John Doe	2024/01/01
-1	John Doe	Diaz	2024/01/01
-2	Federico	Mendoza	1980/07/01
-3	Lucia	Santana	1981/02/02
-4	John	Doe	2024/01/01
-5	John	Doe	1983/03/03
-6	Garcia Salamanca	Doe	2024/01/01
+00000000000	Carlos Carlos	John Doe	2024/01/01	pob	add	ital
+00000000001	John Doe	Diaz	2024/01/01	pob	add	ital
+00000000002	Federico	Mendoza	1980/07/01	pob	add	ital
+00000000003	Lucia	Santana	1981/02/02	pob	add	ital
+00000000004	John	Doe	2024/01/01	pob	add	ital
+00000000005	John	Doe	1983/03/03	pob	add	ital
+00000000006	Garcia Salamanca	Doe	2024/01/01	pob	add	ital

@@ -1,2 +1,2 @@
 ID	NAME	TYPE	REASON
-0	Mirek Kopacz
+00000000000	Mirek Kopacz	t1	r1
