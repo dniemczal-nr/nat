@@ -59,7 +59,7 @@ public class WlmBackendSupport {
         String query = """
                 select count(1) as reasons from alert_reasons
                 where reason_entity_id = '%s'
-                and UPPER(reason_group) = '%s'""".formatted(customer, reasonGroup);
+                and UPPER(reason_group) = '%s'""".formatted(customer, reasonGroup.toUpperCase());
         return Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "reasons"));
     }
 }
