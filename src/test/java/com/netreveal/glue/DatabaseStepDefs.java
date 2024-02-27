@@ -70,7 +70,7 @@ public class DatabaseStepDefs {
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 scenarioDataContainer.getList("rememberedList"), "1999-09-09", "delta");
-        if (scenarioDataContainer.getAlerts().size() > 0) {
+        if (scenarioDataContainer.getAlertCheckEntries().size() > 0) {
             scenarioDataContainer.putValue("doOldAlertsExists", "yes");
         } else {
             scenarioDataContainer.putValue("doOldAlertsExists", "no");

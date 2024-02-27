@@ -251,7 +251,7 @@ public class TestFilesStepDefs {
         String separator = ";";
         String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
         String finalFileContent = testDataHandler.getAlertListAsCsvContent(
-                scenarioDataContainer.getAlerts(), separator);
+                scenarioDataContainer.getAlertCheckEntries(), separator);
         String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         if (finalFileContent == null) {
             testDataHandler.createNewTextFile(path, finalFileName, "ALERTS NOT FOUND IN DB");

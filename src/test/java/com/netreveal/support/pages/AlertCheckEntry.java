@@ -1,6 +1,7 @@
 package com.netreveal.support.pages;
 
 import java.util.HashMap;
+import java.util.List;
 
 public class AlertCheckEntry {
 
@@ -194,20 +195,29 @@ public class AlertCheckEntry {
         }
     }
 
-    public HashMap<String, String> getAlertDataAsMap() {
-        HashMap<String, String> alertData = new HashMap<>();
-        alertData.put("alertId", this.alertId);
-        alertData.put("autoTestId", this.autoTestId);
-        alertData.put("matchScore", this.matchScore);
-        alertData.put("subjectName", this.subjectName);
-        alertData.put("subjectId", this.subjectId);
-        alertData.put("listName", this.listName);
-        alertData.put("checkName", this.checkName);
-        alertData.put("allMatchData", this.allMatchData);
-        alertData.put("sourceSystem", this.sourceSystem);
-        alertData.put("watchlistIndex", this.watchlistIndex);
-        alertData.put("matchReason", this.matchReason);
-        alertData.put("testStatus", this.testStatus);
-        return alertData;
+    public HashMap<String, String> getAlertCheckEntryDataAsMap() {
+        HashMap<String, String> alertCheckEntryData = new HashMap<>();
+        alertCheckEntryData.put("alertId", this.alertId);
+        alertCheckEntryData.put("autoTestId", this.autoTestId);
+        alertCheckEntryData.put("matchScore", this.matchScore);
+        alertCheckEntryData.put("subjectName", this.subjectName);
+        alertCheckEntryData.put("subjectId", this.subjectId);
+        alertCheckEntryData.put("listName", this.listName);
+        alertCheckEntryData.put("checkName", this.checkName);
+        alertCheckEntryData.put("allMatchData", this.allMatchData);
+        alertCheckEntryData.put("sourceSystem", this.sourceSystem);
+        alertCheckEntryData.put("watchlistIndex", this.watchlistIndex);
+        alertCheckEntryData.put("matchReason", this.matchReason);
+        alertCheckEntryData.put("testStatus", this.testStatus);
+        return alertCheckEntryData;
+    }
+
+    public static boolean doesAlertCheckEntryListContainSubjectId(List<AlertCheckEntry> list, String subjectId) {
+        for (AlertCheckEntry alertCheckEntry : list) {
+            if (alertCheckEntry.getSubjectId().equals(subjectId)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

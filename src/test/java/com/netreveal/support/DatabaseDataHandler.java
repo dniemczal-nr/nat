@@ -77,7 +77,7 @@ public class DatabaseDataHandler {
             alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i), statusesList.get(i),
                     numberOfMatchesList.get(i)));
         }
-        scenarioDataContainer.putAlerts(alertCheckEntryList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
@@ -236,7 +236,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertCheckEntryList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public String getAndStoreCurrentTimeFromDb() {
@@ -324,7 +324,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertCheckEntryList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
@@ -394,7 +394,7 @@ public class DatabaseDataHandler {
                     matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertCheckEntryList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public void changeZurichOrgUnitFlags() {

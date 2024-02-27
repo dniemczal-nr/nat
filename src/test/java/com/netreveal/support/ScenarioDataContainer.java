@@ -58,11 +58,11 @@ public class ScenarioDataContainer {
         return userList;
     }
 
-    public void putAlerts(List<AlertCheckEntry> alertCheckEntryList) {
+    public void putAlertCheckEntries(List<AlertCheckEntry> alertCheckEntryList) {
         this.alertCheckEntryList = alertCheckEntryList;
     }
 
-    public List<AlertCheckEntry> getAlerts() {
+    public List<AlertCheckEntry> getAlertCheckEntries() {
         return alertCheckEntryList;
     }
 
