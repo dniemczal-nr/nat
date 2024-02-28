@@ -100,14 +100,25 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public boolean checkValuesOnAlertTable(String customerCategoryCodeSource,String flag) throws InterruptedException {
         Thread.sleep(1000 * 5);
-        netRevealDatabase.loadQueryResultSet("select"
-                + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
-                + " alert_identifier, alert_tag"
-                + " from alert_header"
-                + " where customer_id like "
-                + "'" + scenarioDataContainer.getValue("customerId")  + "'"
-                + "and alert_tag like '" + flag + "'"
-                + " order by ww_creation_timestamp limit 20;");
+        if (flag.equals("null")) {
+            netRevealDatabase.loadQueryResultSet("select"
+                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                    + " alert_identifier, alert_tag"
+                    + " from alert_header"
+                    + " where customer_id like "
+                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
+                    + "and alert_tag is Null"
+                    + " order by ww_creation_timestamp limit 20;");
+        } else {
+            netRevealDatabase.loadQueryResultSet("select"
+                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                    + " alert_identifier, alert_tag"
+                    + " from alert_header"
+                    + " where customer_id like "
+                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
+                    + "and alert_tag like '" + flag + "'"
+                    + " order by ww_creation_timestamp limit 20;");
+        }
 
         ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "customer_category_code");
@@ -115,6 +126,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "alert_identifier");
         ArrayList<String> alertTag = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_tag");
+        System.out.println(scenarioDataContainer.getValue("customerId"));
         if (customerCategoryCode.get(0) != null) {
             assertThat(customerCategoryCode.get(0).equals(customerCategoryCodeSource)).isTrue();
             assertThat(alertIdentifier.get(0).equals(scenarioDataContainer.getValue("alertId"))).isTrue();

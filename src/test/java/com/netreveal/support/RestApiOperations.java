@@ -123,6 +123,56 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     }
 
+    public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,
+                                                         String customer1FilePath,String customer2FilePath) {
+        BufferedReader reader;
+        BufferedReader readerParent;
+        BufferedReader readerChild;
+        Map<String, Map<String, String>> responseInfo = new HashMap<>();
+
+        try {
+            reader = new BufferedReader(new FileReader(xmlMessagesFileName));
+            String line = reader.readLine();
+            readerParent = new BufferedReader(new FileReader(customer1FilePath));
+            String lineParent = readerParent.readLine();
+            readerChild = new BufferedReader(new FileReader(customer2FilePath));
+            String lineChild = readerChild.readLine();
+
+            if (lineParent.length() > 0 && lineChild.length() > 0) {
+                String startString = "<CustomerSourceUniqueId1>";
+                String endString = "</CustomerSourceUniqueId1>";
+                String result = findSubstringBetween(line, startString, endString);
+                startString = "<CustomerSourceUniqueId>";
+                endString = "</CustomerSourceUniqueId>";
+                String resultChild = findSubstringBetween(lineChild, startString, endString);
+                line = line.replaceAll(result, resultChild);
+
+                startString = "<CustomerSourceUniqueId2>";
+                endString = "</CustomerSourceUniqueId2>";
+                result = findSubstringBetween(line, startString, endString);
+                startString = "<CustomerSourceUniqueId>";
+                endString = "</CustomerSourceUniqueId>";
+                String resultParent = findSubstringBetween(lineParent, startString, endString);
+                line = line.replaceAll(result, resultParent);
+            }
+
+
+            while (line != null && !line.equals("")) {
+                String responseBody = sendRequestToProcessRtMessage(line);
+                String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
+                responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+                scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
+                line = reader.readLine();
+                System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+
+    }
+
     public void modifyXML(String filePath) throws Exception {
         BufferedReader reader;
         reader = new BufferedReader(new FileReader(filePath));
@@ -143,6 +193,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                         Integer.parseInt(originalNumbers) + 1);
                 String updatedString = result.replaceAll("(?<=_)\\d*$|(?<=-)\\d*$", updatedNumbers);
                 scenarioDataContainer.putValue("customerId", updatedString);
+                System.out.println(scenarioDataContainer.getValue("customerId"));
                 tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
             }
 
