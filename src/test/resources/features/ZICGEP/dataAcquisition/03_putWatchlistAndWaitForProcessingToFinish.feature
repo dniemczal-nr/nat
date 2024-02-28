@@ -17,7 +17,7 @@ Feature: Put WATCHLIST to BATCH server and wait for it to be processed
     And I get file "<watchlistName2>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I get file "<aliasesFile>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I create test file "<saveLastWatchlistNameFile>" with content "<watchlistName2>" in "WATCHLIST" test files directory
-    And I put file "<saveLastWatchlistNameFile>" from "WATCHLIST" local test files to SVN automationTestsWorkspace folder if it does not exist there
+    And I put file "<saveLastWatchlistNameFile>" from "WATCHLIST" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
     And I get file "<saveLastWatchlistNameFile>" from SVN automationTestsWorkspace folder and put it locally in "WATCHLIST" test files
     And I read "<saveLastWatchlistNameFile>" file to decide whether "<watchlistName1>" list or "<watchlistName2>" list should be put in the system
     And I create flag file needed for watchlist files to be processed using "<aliasesFile>" aliases file

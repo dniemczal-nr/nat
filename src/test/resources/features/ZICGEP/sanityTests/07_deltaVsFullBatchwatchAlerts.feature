@@ -14,7 +14,7 @@ Feature: Check if Batchwatch alerts were generated as expected
     And I verify data in DB for generated Batchwatch alerts and store results
     And I save stored alerts in csv file with "deltaVsFullAlertsFromBatchwatch" name, put it locally in "Batchwatch Alerts History" test files and remember as "batchwatchAlertsFile"
     And I create new directory with current Jenkins Build Info as name in SVN "Batchwatch Alerts History" folder
-    And I put file "remembered:batchwatchAlertsFile" from "Batchwatch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batchwatch Alerts History" folder
+    And I put file "remembered:batchwatchAlertsFile" from "Batchwatch Alerts History" local test files to SVN "inJenkinsBuildFolder:Batchwatch Alerts History" folder replacing it if exists
     Then I assert that data for generated Batchwatch alerts from stored file data is correct in DB
 
     Examples:

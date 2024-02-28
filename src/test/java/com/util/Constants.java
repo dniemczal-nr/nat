@@ -38,11 +38,15 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
     public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-    public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/automationTestsWorkspace";
+
+    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData";
+    public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
+            + "/automationTestsWorkspace";
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
     public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
+    public static final String sSvnScreenshotsFolder = "errorsScreenshots";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -75,6 +79,11 @@ public class Constants {
     public static final String sIgsServerPort = "igsServerPort";
 
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge-CAT";
+
+    public static final String sFileSpecsOnBatchServerPath2 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
@@ -106,6 +115,6 @@ public class Constants {
     public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
-    public static final String sGroupsErrorsFolderPath = "/userGroupsErrors";
+    public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
 }

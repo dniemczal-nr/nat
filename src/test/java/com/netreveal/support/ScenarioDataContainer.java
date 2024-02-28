@@ -1,6 +1,6 @@
 package com.netreveal.support;
 
-import com.netreveal.support.pages.Alert;
+import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 
 import java.util.*;
@@ -22,7 +22,7 @@ public class ScenarioDataContainer {
     private HashMap<String, LinkedHashMap<String, LinkedHashMap<String, String>>> mapsContainer = new LinkedHashMap<>();
     private HashMap<String, List<String>> listContainer = new HashMap<>();
     private List<User> userList = new ArrayList<>();
-    private List<Alert> alertList = new ArrayList<>();
+    private List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
     private Map<String, String> map = new LinkedHashMap<>();
@@ -58,12 +58,12 @@ public class ScenarioDataContainer {
         return userList;
     }
 
-    public void putAlerts(List<Alert> alertList) {
-        this.alertList = alertList;
+    public void putAlertCheckEntries(List<AlertCheckEntry> alertCheckEntryList) {
+        this.alertCheckEntryList = alertCheckEntryList;
     }
 
-    public List<Alert> getAlerts() {
-        return alertList;
+    public List<AlertCheckEntry> getAlertCheckEntries() {
+        return alertCheckEntryList;
     }
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {

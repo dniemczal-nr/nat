@@ -10,7 +10,7 @@ Feature: Prepare the prerequisites to initiate the Full vs Delta screening proce
     And I set SFTP Channel connection with connected REMOTE server
 
     When I create test file "<lastSetCronScheduleDatetimeSaveFile>" with content "1999-09-09 00:00" in "WATCHLIST" test files directory
-    And I put file "<lastSetCronScheduleDatetimeSaveFile>" from "WATCHLIST" local test files to SVN automationTestsWorkspace folder if it does not exist there
+    And I put file "<lastSetCronScheduleDatetimeSaveFile>" from "WATCHLIST" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
     When I get file "<acquisitionScheduleFile>" from "Acquisition schedule" REMOTE server directory and save it in local "WATCHLIST" test files directory
     And I get file "<cronScheduleConfigFile>" from "Cron schedule" REMOTE server directory and save it in local "WATCHLIST" test files directory
     And I set time in "<cronScheduleConfigFile>" file that CRON detection job should start in 10 minutes

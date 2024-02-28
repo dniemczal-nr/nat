@@ -196,21 +196,21 @@ public class SimpleSupport {
     }
 
     
-    private Alert phantomAlert;
+    private AlertCheckEntry phantomAlertCheckEntry;
 
     
     public void setPhantomAlert(List<Map<String, String>> listOfFieldMaps) {
-        phantomAlert = new Alert();
+        phantomAlertCheckEntry = new AlertCheckEntry();
         for (Map<String, String> fieldMap : listOfFieldMaps) {
             String field = fieldMap.get("field");
             String value = fieldMap.get("value");
-            phantomAlert.setValues(field, value);
+            phantomAlertCheckEntry.setValues(field, value);
         }
     }
 
     
-    public Alert getPhantomAlert() {
-        return phantomAlert;
+    public AlertCheckEntry getPhantomAlert() {
+        return phantomAlertCheckEntry;
     }
 
     private LoginHelper loginHelper;

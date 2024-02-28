@@ -12,12 +12,13 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I set SFTP Channel connection with connected REMOTE server
     When I get file "<sqlThatSetsFlags>" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
     And I run an sql script to change some flags for the purposes of screening process
+    And I get file "filespec_CUSTOMERS.xml" from "Filespecs path 1" REMOTE server directory and save it in local "CUSTOMERS" test files directory
     Then I assert that zurich OrgUnit flags are properly changed in DB
 
     When I create test file "<lastPutDateFile>" with content "1999-09-09 00:00" in "CUSTOMERS" test files directory
     And I create test file "<subjectIdPutHistoryFile>" with content "" in "CUSTOMERS" test files directory
-    And I put file "<subjectIdPutHistoryFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
-    And I put file "<lastPutDateFile>" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
+    And I put file "<subjectIdPutHistoryFile>" from "CUSTOMERS" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
+    And I put file "<lastPutDateFile>" from "CUSTOMERS" local test files to SVN "Automation Tests Environment Workspace" folder if it does not exist there
     And I get file "<subjectIdPutHistoryFile>" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get file "<lastPutDateFile>" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
     And I get and store the date of the last QA build from the DB
