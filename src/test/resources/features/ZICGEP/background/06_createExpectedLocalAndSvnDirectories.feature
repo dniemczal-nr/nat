@@ -9,13 +9,13 @@ Feature: Create local and SVN directories that are essential for the proper func
     When I create new directory with "automationTestsWorkspace" as name in SVN "Test Data" folder if it does not exist
     And I create new directory with "environment_name" as name in SVN "Automation Tests Workspace" folder if it does not exist
     And I create new directory with "rtAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
-    And I create new directory with "errorScreenshots" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
+    And I create new directory with "errorsScreenshots" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
     And I create new directory with "batchAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
     And I create new directory with "batchwatchAlertsHistory" as name in SVN "Automation Tests Environment Workspace" folder if it does not exist
 
     And I create new "environment_name" directory in "Environment Dependent Data" test files directory if it does not exist
     And I create new "rtAlertsHistory" directory in "Environment" test files directory if it does not exist
-    And I create new "errorScreenshots" directory in "Environment" test files directory if it does not exist
+    And I create new "errorsScreenshots" directory in "Environment" test files directory if it does not exist
     And I create new "batchwatchAlertsHistory" directory in "Environment" test files directory if it does not exist
     And I create new "watchlist" directory in "Environment" test files directory if it does not exist
     And I create new "watchlist/worldcheck" directory in "Environment" test files directory if it does not exist
