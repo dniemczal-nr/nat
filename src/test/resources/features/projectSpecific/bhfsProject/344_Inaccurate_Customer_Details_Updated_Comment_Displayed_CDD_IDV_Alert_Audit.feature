@@ -24,7 +24,7 @@ Feature: Project Specific - 344 - Check if Audit log is showing proper comment
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I select the first available alert on Customer Page
     And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60_spanicon"
-    And I see text: "IDV Alert created" in: ""
+    Then I see text: "IDV Alert created" in: ""
 
     Examples:
       | user   |
