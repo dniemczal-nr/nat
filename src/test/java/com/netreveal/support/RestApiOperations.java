@@ -120,7 +120,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
-
     }
 
     public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,
@@ -156,7 +155,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 line = line.replaceAll(result, resultParent);
             }
 
-
             while (line != null && !line.equals("")) {
                 String responseBody = sendRequestToProcessRtMessage(line);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
@@ -170,7 +168,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
-
     }
 
     public void modifyXML(String filePath) throws Exception {
