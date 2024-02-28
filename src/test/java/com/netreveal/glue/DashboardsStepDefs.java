@@ -95,11 +95,10 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
         SlaDashboardPage slaDashboardPage =
                 SlaDashboardPage.initSlaDashboardPage();
         slaDashboardPage.getSizeOfAlertsTableAndPutItInScenarioDataContainer();
-        System.out.println("1: " + slaDashboardPage.getSizeOfAlertsTableFromScenarioDataContainer());
-        System.out.println("2: " + slaDashboardPage
-                .getAmountOfRows());
-        assertThat(slaDashboardPage.getSizeOfAlertsTableFromScenarioDataContainer().equals(slaDashboardPage
-                .getAmountOfRows())).isTrue();
+        String tableSizeStr = slaDashboardPage.getSizeOfAlertsTableFromScenarioDataContainer();
+        //There is a constaint in application to display 100 records
+        int lengthOfAlertsTable = (slaDashboardPage.getAmountOfRows() > 100) ? 100 : slaDashboardPage.getAmountOfRows();
+        assertThat(tableSizeStr.equals(String.valueOf(lengthOfAlertsTable))).isTrue();
     }
 
     @Then("^I assert that total sum from Dashboard Inactive Page is the same as on SLA Dashboard Page$")
@@ -108,7 +107,7 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
                 SlaDashboardPage.initSlaDashboardPage();
         SlaDashboardInactivePage slaDashboardInactivePage =
                 SlaDashboardInactivePage.initSlaDashboardInactivePage();
-        assertThat(slaDashboardInactivePage.getTotalSum().equals(slaDashboardPage
+        assertThat(String.valueOf(slaDashboardInactivePage.getTotalSum()).equals(slaDashboardPage
                 .getTotalSumFromScenarioDataContainer())).isTrue();
     }
 

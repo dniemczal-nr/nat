@@ -81,8 +81,8 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
         return scenarioDataContainer.getValue("amountOfAlerts");
     }
 
-    public String getAmountOfRows() {
-        return amountOfRows.getText();
+    public int getAmountOfRows() {
+        return Integer.parseInt(amountOfRows.getText());
     }
 
     public String getTotalSumFromScenarioDataContainer() {
