@@ -1,15 +1,18 @@
 package com.netreveal.support;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.*;
+import org.testng.asserts.*;
 
-import static com.util.Constants.DEFAULT_WAIT_INTERVAL_IN_SECONDS;
+import java.util.*;
+import java.util.function.*;
+
+import static com.util.Constants.*;
 
 public class WlmBackendSupport {
-    private final String listName;
-    private final DatabaseDataHandler databaseDataHandler;
     private final Waits waits;
     private final Logger logger;
+    private String listName;
+    private final DatabaseDataHandler databaseDataHandler;
     private boolean isWithErrors;
     private boolean isImportedLately;
 
@@ -60,6 +63,30 @@ public class WlmBackendSupport {
                 select count(1) as reasons from alert_reasons
                 where reason_entity_id = '%s'
                 and UPPER(reason_group) = '%s'""".formatted(customer, reasonGroup.toUpperCase());
-        return Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "reasons"));
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "reasons"));
+    }
+
+    public void verifyNumberOfReasonsForDetectionForCustomerGroup(List<List<String>> inputData, boolean detectionsExpected) {
+        SoftAssert softAssert = new SoftAssert();
+        Predicate<Integer> numberOfDetections = detectionsExpected ? n -> n > 0 : n -> n == 0;
+        for (List<String> row : inputData) {
+            this.listName = row.get(1);
+            int numberOfReasons = this.getNumberOfReasonsForDetection(row.get(0), row.get(1));
+            System.out.printf("""
+                    Number of reasons for check %s
+                    For customer %s
+                    Is equal to %s%n""", row.get(1), row.get(0), numberOfReasons);
+            softAssert.assertTrue(numberOfDetections.test(numberOfReasons), """
+                    Number of reasons for check %s
+                    For customer %s
+                    Is equal to %s
+                    While expected is %s
+                    """.formatted(row.get(1), row.get(0), numberOfReasons, detectionsExpected ? "at least one" : "zero"));
+        }
+        softAssert.assertAll();
+    }
+
+    public void verifyNumberOfReasonsForDetectionForCustomerGroup(List<List<String>> inputData) {
+        verifyNumberOfReasonsForDetectionForCustomerGroup(inputData, true);
     }
 }
