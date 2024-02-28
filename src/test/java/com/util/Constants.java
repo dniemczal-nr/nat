@@ -46,7 +46,7 @@ public class Constants {
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
     public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
-    public static final String sSvnScreenshotsFolder = "errorScreenshots";
+    public static final String sSvnScreenshotsFolder = "errorsScreenshots";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -115,6 +115,6 @@ public class Constants {
     public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
-    public static final String sScreenshotsFolderPath = "/errorScreenshots";
+    public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
 }
