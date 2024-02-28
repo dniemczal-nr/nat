@@ -1,2 +1,2 @@
 ID	NAME	BIC	IBAN	ADDRESS	PLACE	COUNTRY	REASON	OTHER
-0	Eray Gokcen							
+00000000000	Eray Gokcen	b	ib	add	pl	cnt	re	oth

@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.CommonDataHolder;
-import com.netreveal.support.WlmBackendSupport;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import com.netreveal.support.*;
+import io.cucumber.java.en.*;
+
+import java.util.*;
 
 import static org.assertj.core.api.Assertions.*;
 
@@ -32,5 +32,19 @@ public final class WlmBackendStepDefs {
         WlmBackendSupport wlmBackendSupport = new WlmBackendSupport(listName);
         wlmBackendSupport.iterateCheckingToCheckImportResults(waitFor);
         wlmBackendSupport.assertInternalListImportWasFine();
+    }
+
+    @When("I fetch the number of reasons for customers and reason groups and check they have at least one")
+    public void iFetchTheNumberOfReasonsForCustomerAndReasonGroupsAndCheckTheyHaveAtLeastOne(List<List<String>> rows) {
+        assertThat(rows.isEmpty()).isFalse();
+        WlmBackendSupport wlmBackendSupport = new WlmBackendSupport();
+        wlmBackendSupport.verifyNumberOfReasonsForDetectionForCustomerGroup(rows);
+    }
+
+    @When("I fetch the number of reasons for customers and reason groups and check they do not have any")
+    public void iFetchTheNumberOfReasonsForCustomerAndReasonGroupsAndStoreThem(List<List<String>> rows) {
+        assertThat(rows.isEmpty()).isFalse();
+        WlmBackendSupport wlmBackendSupport = new WlmBackendSupport();
+        wlmBackendSupport.verifyNumberOfReasonsForDetectionForCustomerGroup(rows, false);
     }
 }
