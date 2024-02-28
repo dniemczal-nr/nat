@@ -43,7 +43,7 @@ Feature: Project Specific - 353 - Check if Outcome button not is visible
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
-    And I run action: "Refer"
+    And I run action: "Refer" with reason: "Investigation Needed"
     And I run action: "Rework"
 
     Examples:
