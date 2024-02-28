@@ -1,13 +1,13 @@
-#mvn clean verify -Dcucumber.filter.tags="@338_Reopened_Status_WLM_Level_1_group" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@343_Tagging_WLM_Alerts_Dependent_Customer_Relationship_Connecting_CP_Retail" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@338_Reopened_Status_WLM_Level_1_group
+@343_Tagging_WLM_Alerts_Dependent_Customer_Relationship_Connecting_CP_Retail
 @BHFS-4463
 @screenshot
 
-Feature: Project Specific - 336 - Check if configuration is as expected
+Feature: Project Specific - 343 - Check if configuration is as expected
   Background:
     Given I open NetReveal Environment
 
