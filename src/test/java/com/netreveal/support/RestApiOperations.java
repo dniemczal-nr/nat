@@ -150,6 +150,38 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
     }
 
+    public void sendTempXML(String filePath,String tag,String content) throws Exception {
+        BufferedReader reader;
+        reader = new BufferedReader(new FileReader(filePath));
+        Map<String, Map<String, String>> responseInfo = new HashMap<>();
+        String line = reader.readLine();
+        String tempLine = line;
+        if (line.length() > 0) {
+            String startString = "<" + tag + ">";
+            String endString = "</" + tag + ">";
+            String result = findSubstringBetween(line, startString, endString);
+            tempLine = line;
+
+            tempLine = tempLine.replaceAll(result, content);
+            System.out.println(tempLine);
+        }
+        try {
+            while (tempLine != null && !tempLine.equals("")) {
+                String responseBody = sendRequestToProcessRtMessage(tempLine);
+                String messageId = testDataHandler.getElementTextFromXmlByXpath(tempLine, "//Message/Id");
+                responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+                scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
+                tempLine = reader.readLine();
+                System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
     private static String findSubstringBetween(String input, String start, String end) {
         int startIndex = input.indexOf(start);
         int endIndex = input.indexOf(end);

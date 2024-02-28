@@ -52,6 +52,19 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
+    @When("I look for on DB lookup table with value \"([^\"]*)\" for \"([^\"]*)\" lookup queue$")
+    public void iLookForOnDBLookupTableWithValueForLookupQueue(String value ,String queue) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkValuesOnLookupTable(queue).equals(value)).isTrue();
+    }
+
+    @When("I see alert on DB with \"([^\"]*)\" customer code and \"([^\"]*)\" flag value and remembered customer$")
+    public void iSeeAlertNnDBWithValuesAndRememberedCustomer(String customerCategoryCode, String flag)
+            throws InterruptedException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkValuesOnAlertTable(customerCategoryCode,flag)).isTrue();
+    }
+
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
             + " from CUSTOMERS file {string}")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {

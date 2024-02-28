@@ -674,6 +674,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
     private WebElement closeCaseButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'CloseFail')]")
+    private WebElement closeFailButton;
+
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
 
@@ -984,6 +987,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
             waits.waitForElementToBeClickableAndClick(outcomeButton);
             commentAndSubmitOutcome();
+        }
+    }
+
+    public void valueIsDescending() {
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
         }
     }
 
@@ -2178,6 +2188,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close":
                 keyAction(closeCaseButton);
+                break;
+            case "Close Fail":
+                keyAction(closeFailButton);
                 break;
             case "Reopen":
                 keyAction(reopenCaseButton);
