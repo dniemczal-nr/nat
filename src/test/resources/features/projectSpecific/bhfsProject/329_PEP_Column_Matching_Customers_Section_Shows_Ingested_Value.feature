@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @329_PEP_Column_Matching_Customers_Section_Shows_Ingested_Value
-@BHFS-4228
+@BHFS-2016
 @screenshot
 
 Feature: Project Specific - 329 - Verifying PEP Column Matching Customers Section
@@ -12,7 +12,7 @@ Feature: Project Specific - 329 - Verifying PEP Column Matching Customers Sectio
   Background:
     Given I open NetReveal Environment
 
-@BHFS-4260
+@BHFS-4268
 Scenario Outline: Check if PEP Column is visible and can be changed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
