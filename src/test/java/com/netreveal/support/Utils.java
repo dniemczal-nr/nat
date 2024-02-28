@@ -111,6 +111,7 @@ public class Utils extends BasePage<Utils> {
     public void saveFile(File file, String destinationPath) {
         try {
             Files.copy(file.toPath(), new File(destinationPath).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            logger.info("SCREENSHOT '" + file.getName() +"' have been saved TO: ");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
