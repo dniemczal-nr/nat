@@ -23,6 +23,7 @@ Feature: Project Specific - 336 - Check if alerts are displaying and available
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
+    And I clear field with title: "Alert Identifier"
     And I click element with title: "Alert Identifier"
     Then I get Alert ID from main content on Alert Details Page
     When I click element by id: "back"
@@ -56,6 +57,7 @@ Feature: Project Specific - 336 - Check if alerts are displaying and available
     And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_spanicon"
     And I click element with title: "Name:"
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
+    And I clear field with title: "Alert Identifier"
     And I click element with title: "Alert Identifier"
     Then I get Alert ID from main content on Alert Details Page
     When I click element by id: "back"

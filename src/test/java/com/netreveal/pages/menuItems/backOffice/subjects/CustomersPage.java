@@ -289,6 +289,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void searchRememberedCustomerId() {
         driver.findElement(By.id("EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"))
+                .clear();
+        driver.findElement(By.id("EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"))
                 .sendKeys(scenarioDataContainer.getValue("customerId"));
     }
 

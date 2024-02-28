@@ -16,11 +16,23 @@ Feature: Project Specific - 349 - Check if Close Fail has detailed reasons
   Scenario Outline: Check if Close Fail has detailed reasons
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4439_IDV.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4439_IDV.xml" and store Response Info
+    And I open menu item: "Group Work->All Alerts"
+    And I search remembered Alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I run action: "Assign To Me"
+    And I run action: "Recommend to Fail" with reason: "Fail-customer to resubmit ID&V"
+    And I logout
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
+    And I enter value: "0" to text field with Id: "EIMBHFS_AlertsSearchResults_interactiveListTable_EIMBHFS_AgeInDays_2_filterCell_0"
+    And I enter value: "0" to text field with Id: "EIMBHFS_AlertsSearchResults_interactiveListTable_EIMBHFS_AgeInDays_2_filterCell_1"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action "Close Fail" on WLM Alert Details Page
