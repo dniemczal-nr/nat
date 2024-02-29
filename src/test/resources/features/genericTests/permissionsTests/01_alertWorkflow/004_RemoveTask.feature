@@ -19,6 +19,7 @@ Feature: Permissions - 004 - Alert - Remove Task
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task is there is no Task added on Alert Details Page
     And I get task description from first available task on Alert Details Page
+    And I click on link with text: "Due Date"
     And I delete first task using trash icon on Alert Details Page
     Then I assert that task is deleted on Alert Details Page
 

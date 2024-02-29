@@ -28,6 +28,15 @@ public class RestApiStepDefs {
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
     }
 
+    @When("I send xml RT messages via REST API from link file {string} and use {string} customer and {string}"
+            + " customer from files")
+    public void iSendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String messagesFilePath,
+                String customer1FilePath,String customer2FilePath) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(messagesFilePath,
+                customer1FilePath,customer2FilePath);
+    }
+
     @When("I update xml RT messages via REST API from file {string} and store Response Info")
     public void iUpdateXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String filePath) throws Exception {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
