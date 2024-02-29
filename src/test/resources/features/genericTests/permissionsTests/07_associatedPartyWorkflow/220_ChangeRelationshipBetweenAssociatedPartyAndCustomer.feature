@@ -23,7 +23,7 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |

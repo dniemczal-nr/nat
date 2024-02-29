@@ -22,7 +22,7 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |

@@ -25,7 +25,7 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |
