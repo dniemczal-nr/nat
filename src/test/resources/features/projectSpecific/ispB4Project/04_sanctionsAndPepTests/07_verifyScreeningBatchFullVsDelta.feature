@@ -257,9 +257,6 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_5_1_P01_CIB    | Full Subject Name against List of subjects with Note 18                                        |
       | NAT_6_5_5_1_P01_ISPRO  | Full Subject Name against List of subjects with Note 18                                        |
       | NAT_6_5_5_1_P01_ISPSLO | Full Subject Name against List of subjects with Note 18                                        |
-      | NAT_6_5_6_1_P01_BIB    | Full ISP SLO Bad Guys name check                                                               |
-      | NAT_6_5_6_1_P01_CIB    | Full ISP SLO Bad Guys name check                                                               |
-      | NAT_6_5_6_1_P01_ISPRO  | Full ISP SLO Bad Guys name check                                                               |
       | NAT_6_5_6_1_P01_ISPSLO | Full ISP SLO Bad Guys name check                                                               |
       | NAT_6_5_7_1_P01_BIB    | Full BIB Internal List check                                                                   |
       | NAT_6_5_8_1_P01_BIB    | Full BIB List of Designated Persons check                                                      |
@@ -461,3 +458,6 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_8_1_N01_BIB    | Full BIB List of Designated Persons check                                                      |
       | NAT_6_5_8_1_N02_BIB    | Full BIB List of Designated Persons check                                                      |
       | NAT_6_5_9_1_N01_ISPRO  | Full subject name against Delta ISPRO BNR - Entitati cu risc list                              |
+      | NAT_6_5_6_1_P01_BIB    | Full ISP SLO Bad Guys name check                                                               |
+      | NAT_6_5_6_1_P01_CIB    | Full ISP SLO Bad Guys name check                                                               |
+      | NAT_6_5_6_1_P01_ISPRO  | Full ISP SLO Bad Guys name check                                                               |

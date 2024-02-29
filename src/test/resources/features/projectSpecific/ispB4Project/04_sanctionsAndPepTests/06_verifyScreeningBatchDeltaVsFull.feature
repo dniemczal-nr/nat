@@ -257,9 +257,6 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_5_1_P01_CIB    | Delta Subject Name against List of subjects with Note 18                                           |
       | NAT_6_5_5_1_P01_ISPRO  | Delta Subject Name against List of subjects with Note 18                                           |
       | NAT_6_5_5_1_P01_ISPSLO | Delta Subject Name against List of subjects with Note 18                                           |
-      | NAT_6_5_6_1_P01_BIB    | Delta ISP SLO Bad Guys name check                                                                  |
-      | NAT_6_5_6_1_P01_CIB    | Delta ISP SLO Bad Guys name check                                                                  |
-      | NAT_6_5_6_1_P01_ISPRO  | Delta ISP SLO Bad Guys name check                                                                  |
       | NAT_6_5_6_1_P01_ISPSLO | Delta ISP SLO Bad Guys name check                                                                  |
       | NAT_6_5_7_1_P01_BIB    | Delta BIB Internal List check                                                                      |
       | NAT_6_5_8_1_P01_BIB    | Delta BIB List of Designated Persons check                                                         |
@@ -461,3 +458,6 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_8_1_N01_BIB    | Delta BIB List of Designated Persons check                                                         |
       | NAT_6_5_8_1_N02_BIB    | Delta BIB List of Designated Persons check                                                         |
       | NAT_6_5_9_1_N01_ISPRO  | Delta subject name against Full ISPRO BNR - Entitati cu risc list                                  |
+      | NAT_6_5_6_1_P01_BIB    | Delta ISP SLO Bad Guys name check                                                                  |
+      | NAT_6_5_6_1_P01_CIB    | Delta ISP SLO Bad Guys name check                                                                  |
+      | NAT_6_5_6_1_P01_ISPRO  | Delta ISP SLO Bad Guys name check                                                                  |
