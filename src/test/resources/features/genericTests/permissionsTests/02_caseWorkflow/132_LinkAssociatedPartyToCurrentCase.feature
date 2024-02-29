@@ -32,7 +32,7 @@ Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |

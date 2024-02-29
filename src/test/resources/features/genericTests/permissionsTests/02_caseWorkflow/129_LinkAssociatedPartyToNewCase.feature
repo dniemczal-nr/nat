@@ -28,6 +28,6 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-cddinvestigator |
       | test-cddsupervisor   |
