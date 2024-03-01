@@ -6,5 +6,5 @@ ID	LEGAL_NAME	NAME	DATE_OF_BIRTH	PLACE_OF_BIRTH	ADDRESS	ITALIAN_TAX_CODE
 00000000004	John	Doe	2024/01/01	pob	add	ital
 00000000005	John	Doe	1983/03/03	pob	add	ital
 00000000006	Garcia Salamanca	Doe		pob	add	ital
-00000000007	Carlos Carlos	John Doe		pob	add	ital
-00000000008	John Doe	Diaz	2024/01/01	pob	add	ital
+00000000007	Carlos Carlos			pob	add	ital
+00000000008		Diaz		pob	add	ital

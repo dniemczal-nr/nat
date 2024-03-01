@@ -216,7 +216,6 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_1_6_P05_ISPRO  | Full Individual Subject Name against ISP Bad Guys Custom with DOB                              |
       | NAT_6_5_1_6_P05_ISPSLO | Full Individual Subject Name against ISP Bad Guys Custom with DOB                              |
       | NAT_6_5_10_1_P01_ISPRO | Full subject name against Delta ISPRO Grey List                                                |
-      | NAT_6_5_10_2_P02_ISPRO | Full subject name against Delta ISPRO Grey List                                                |
       | NAT_6_5_11_1_P01_ISPRO | Full subject name against Delta ISPRO Internal list Informatii Negative                        |
       | NAT_6_5_12_1_P01_ISPRO | Full subject name against Delta ISPRO Watch list                                               |
       | NAT_6_5_13_1_P01_ISPRO | Full subject name against Delta ISPRO Bad Guys                                                 |
@@ -226,7 +225,7 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_15_3_1_P01_CIB | Full subject Tax or VAT number detection against CIB Bad Guys                                  |
       | NAT_6_5_15_3_1_P02_CIB | Full subject Tax or VAT number detection against CIB Bad Guys                                  |
       | NAT_6_5_15_3_1_P03_CIB | Full subject Tax or VAT number detection against CIB Bad Guys                                  |
-      | NAT_6_5_16_1_P01_ISPRO | Full ISPRO Clienti Risc Ridicat check - id                                                     |
+      | NAT_6_5_16_1_P01_ISPRO | Full ISPRO Clienti Risc Ridicat customer_id                                                     |
       | NAT_6_5_17_1_P01_BIB   | Full subject address against Delta BIB Shell Addresses                                         |
       | NAT_6_5_17_2_P02_BIB   | Full subject address against Delta BIB Shell Addresses                                         |
       | NAT_6_5_2_1_P01_BIB    | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
