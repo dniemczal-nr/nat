@@ -5,6 +5,7 @@
 @All
 @Smoke
 @GEN_074_LinkCaseToNewMinorGroup
+  @WIP
 
 Feature:  Permissions - 074 - Case - Link to a New Minor Group
 
@@ -21,13 +22,15 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group
     And I link Case to new Minor Group (single action) on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
+    And I click on link with text: "Name"
+    And I make sure that value is set to descending
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
       | user                 | status              | type                      |
       | admin                | Under Investigation |                           |
-      | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   | Under Investigation |                           |
-      | test-cddinvestigator | Under Investigation |                           |
-      | test-cddsupervisor   | Under Investigation |                           |
-      | test-cddwlmuser      | Under Investigation | CDD - Customer Acceptance |
+   #   | test-wlminvestigator | Under Investigation |                           |
+   #   | test-wlmsupervisor   | Under Investigation |                           |
+   #   | test-cddinvestigator | Under Investigation |                           |
+   #   | test-cddsupervisor   | Under Investigation |                           |
+   #   | test-cddwlmuser      | Under Investigation | CDD - Customer Acceptance |

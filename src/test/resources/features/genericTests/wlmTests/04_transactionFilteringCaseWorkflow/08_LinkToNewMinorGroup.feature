@@ -28,6 +28,8 @@ Feature: WLM - TF - 008 - Case - Link Case to new Minor Group
     And I select the first available case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
+    And I click on link with text: "Name"
+    And I make sure that value is set to descending
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
@@ -48,6 +50,8 @@ Feature: WLM - TF - 008 - Case - Link Case to new Minor Group
     And I link Case to new Minor Group (single action) on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
+    And I click on link with text: "Name"
+    And I make sure that value is set to descending
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
