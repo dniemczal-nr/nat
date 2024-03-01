@@ -25,7 +25,7 @@ Feature: Project Specific - 346 - Two Assign buttons are displaying in KYB Alert
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see text: "Assign" in: " ACTION_RESOURCE_KEY"
+    Then I see text: "Assign" in section: "WLM_KeyActions_SanctionsAndPEP"
 
     Examples:
       | user  | view    |
