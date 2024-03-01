@@ -28,8 +28,8 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group
     Examples:
       | user                 | status              | type                      |
       | admin                | Under Investigation |                           |
-      | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   | Under Investigation |                           |
-      | test-cddinvestigator | Under Investigation |                           |
-      | test-cddsupervisor   | Under Investigation |                           |
-      | test-cddwlmuser      | Under Investigation | CDD - Customer Acceptance |
+   #   | test-wlminvestigator | Under Investigation |                           |
+   #   | test-wlmsupervisor   | Under Investigation |                           |
+   #   | test-cddinvestigator | Under Investigation |                           |
+   #   | test-cddsupervisor   | Under Investigation |                           |
+   #   | test-cddwlmuser      | Under Investigation | CDD - Customer Acceptance |

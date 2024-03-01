@@ -10,7 +10,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
     @Override
     public ChromeOptions getCapabilities() {
         ChromeOptions chromeOptions = super.getCapabilities();
-        chromeOptions.addArguments("--no-sandbox");
+        //   chromeOptions.addArguments("--no-sandbox");
         chromeOptions.addArguments("--disable-dev-shm-usage");
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
