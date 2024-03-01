@@ -7,7 +7,7 @@
 @BHFS-4463
 @screenshot
 
-Feature: Project Specific - 343 - Check if configuration is as expected
+Feature: Project Specific - 343 - Check if message is processed as expected
   Background:
     Given I open NetReveal Environment
 
