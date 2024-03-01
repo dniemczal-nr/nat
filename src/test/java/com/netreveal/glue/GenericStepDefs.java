@@ -284,6 +284,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     }
 
+    @When("^I make sure that value is set to descending$")
+    public void iMakeSureThatIdIsSetTodescendingOnAlertDetailsPage() {
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')] "
+                + "| //a[contains(@id,'EIM_CaseEntitiesMinorGroups_sort0')]";
+        if (utils.isElementPresent(By.xpath(path))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        }
+    }
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
