@@ -5,7 +5,6 @@
 @All
 @Smoke
 @GEN_074_LinkCaseToNewMinorGroup
-  @WIP
 
 Feature:  Permissions - 074 - Case - Link to a New Minor Group
 
