@@ -11,8 +11,8 @@ import static com.util.Constants.*;
 public class WlmBackendSupport {
     private final Waits waits;
     private final Logger logger;
-    private String listName;
     private final DatabaseDataHandler databaseDataHandler;
+    private String listName;
     private boolean isWithErrors;
     private boolean isImportedLately;
 
@@ -30,11 +30,16 @@ public class WlmBackendSupport {
     }
 
     public void iterateCheckingToCheckImportResults(String howLong) throws InterruptedException {
+        verifyStandardListImportResults();
         for (int i = 0; i < Integer.parseInt(howLong) && !isImportedLately && !isWithErrors; i += DEFAULT_WAIT_INTERVAL_IN_SECONDS) {
             waits.waitForSeconds(DEFAULT_WAIT_INTERVAL_IN_SECONDS);
-            isWithErrors = databaseDataHandler.isListImportedWithErrors(listName);
-            isImportedLately = databaseDataHandler.isListImportedLately(listName);
+            verifyStandardListImportResults();
         }
+    }
+
+    private void verifyStandardListImportResults() {
+        isWithErrors = databaseDataHandler.isListImportedWithErrors(listName);
+        isImportedLately = databaseDataHandler.isListImportedLately(listName);
     }
 
     public void assertInternalListImportWasFine() throws Exception {
