@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
+import java.util.regex.Pattern;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -788,15 +789,19 @@ public class TestDataHandler {
         for (String matchReasonName : extractedMatchReasonNames) {
             expectedMatchReason += matchReasonName + "+";
         }
-        if (extractedMatchReasonNames.size() == 1 && extractedMatchReasonNames.get(0).equals("Name")) {
-            expectedMatchReason = "Name only";
-        }
         String matchReasonNameCode = getInformationFromSubjectId(subjectId, "matchReason");
         expectedMatchReason = utils.removeLastSequenceOccurrence(expectedMatchReason, "\\+");
         String reasonNameAbbrev = translateMatchReasonCodeToAbbrevFromMatchReason(matchReasonNameCode);
         expectedMatchReason += " " + reasonNameAbbrev;
         boolean result;
-        result = matchReason.contains(expectedMatchReason);
+        if (extractedMatchReasonNames.size() == 1 && extractedMatchReasonNames.get(0).equals("Name")) {
+            expectedMatchReason = "Name only.*" + reasonNameAbbrev;
+            expectedMatchReason = expectedMatchReason.replace("(", "\\(");
+            expectedMatchReason = expectedMatchReason.replace(")", "\\)");
+            result = Pattern.matches(expectedMatchReason, matchReason);
+        } else {
+            result = matchReason.contains(expectedMatchReason);
+        }
         if (!result) {
             finalMessage.append(" >>>").append(" BAD NEWS - 'Match Reason' does not "
                     + " contain: '").append(expectedMatchReason).append("'\n");
