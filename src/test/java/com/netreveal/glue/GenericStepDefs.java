@@ -1973,15 +1973,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param listName e.g. listName="Branch No"
      * @throws Throwable exception
      */
-    @And("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\"$")
-    public void iSelectValueFromTokenizedListWithName(String value, String listName) throws Throwable {
+    @When("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\"$")
+    public void iSelectValueFromTokenizedListWithName(String value, String listName) {
         By xpath = By.xpath(
                 ".//span[label[contains(text(),'" + listName + "')]]/following-sibling::span/div | .//span/div[@id='"
                         + listName + "'] | .//span/div/div[@id='" + listName + "'] | .//span/div[contains(@id,'"
                         + listName + "')]");
         WebElement element = driver.findElement(xpath);
         element.click();
-        xpath = By.xpath(".//li[text()='" + value + "']");
+        xpath = By.xpath(String.format("//li[contains(text(),'%s')]", value));
         WebElement list = utils.waitForElementVisibility(xpath);
         list.click();
     }
@@ -4246,10 +4246,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param dateField e.g. dateField="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in date field: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in date field: \"([^\"]*)\"$")
     public void iSeeValueInDateFieldWithLabel(String value, String dateField) throws Throwable {
         String convertedValue = utils.getOrConvertValue(value);
-        String xpath = ".//span/input[@name='" + dateField + "']";
+        String xpath = String.format("//input[@name='%s']", dateField);
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
         iWaitForProcessingEnd();

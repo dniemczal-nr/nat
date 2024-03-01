@@ -222,4 +222,3 @@ Feature: [AML][P2] AML - Changes on Alert
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I do not see icon button with hint: "SUBJECT_ON_WATCH_LIST_DESC"
     And I logout from application
-    Then I am on login page

@@ -80,7 +80,7 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
         slaDashboardInactivePage.getAmountOfAlertsAndPutItInScenarioDataContainer();
     }
 
-    @When("^I see stored amount of alerts on Dashboard inactive pages$")
+    @Then("^I see stored amount of alerts on Dashboard inactive pages$")
     public void iSeeStoredAmountOfAlertsOnDashboardInactivePages() {
         SlaDashboardPage slaDashboardPage =
                 SlaDashboardPage.initSlaDashboardPage();
@@ -89,4 +89,33 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
         assertThat(slaDashboardPage.getAmountOfAlertsFromScenarioDataContainer().equals(slaDashboardInactivePage
                 .getAmountOfAlertsFromScenarioDataContainer())).isTrue();
     }
+
+    @Then("^I check if number of alerts shows correct value$")
+    public void iCheckIfNumberOfAlertsShowsCorrectValue() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        slaDashboardPage.getSizeOfAlertsTableAndPutItInScenarioDataContainer();
+        String tableSizeStr = slaDashboardPage.getSizeOfAlertsTableFromScenarioDataContainer();
+        //There is a constaint in application to display 100 records
+        int lengthOfAlertsTable = (slaDashboardPage.getAmountOfRows() > 100) ? 100 : slaDashboardPage.getAmountOfRows();
+        assertThat(tableSizeStr.equals(String.valueOf(lengthOfAlertsTable))).isTrue();
+    }
+
+    @Then("^I assert that total sum from Dashboard Inactive Page is the same as on SLA Dashboard Page$")
+    public void iAssertThatTotalSumFromDashboardInactivePageIsTheSameAsOnSlaDashboardPage() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        SlaDashboardInactivePage slaDashboardInactivePage =
+                SlaDashboardInactivePage.initSlaDashboardInactivePage();
+        assertThat(String.valueOf(slaDashboardInactivePage.getTotalSum()).equals(slaDashboardPage
+                .getTotalSumFromScenarioDataContainer())).isTrue();
+    }
+
+    @When("^I am getting total sum from SLA Dashboard Page$")
+    public void iAmGettingTotalSumFromSlaDashboardPage() {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        slaDashboardPage.getTotalSumAndPutItInScenarioDataContainer();
+    }
+
 }
