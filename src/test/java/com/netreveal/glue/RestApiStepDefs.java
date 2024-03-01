@@ -23,7 +23,8 @@ public class RestApiStepDefs {
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
+    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath)
+            throws InterruptedException {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
     }

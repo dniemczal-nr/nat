@@ -330,21 +330,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + minorGroup + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
-        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-        if (!isNextPagePresent) {
+        if (utils.isElementPresent(By.xpath(path))) {
             return utils.isElementPresent(By.xpath(path));
         } else {
-            while (isNextPagePresent) {
-                if (utils.isElementPresent(By.xpath(path))) {
-                    return utils.isElementPresent(By.xpath(path));
-                }
-                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                    nextPageButton.click();
-                }
-                isNextPagePresent = utils.isElementPresent(nextPageButton);
-            }
+            return false;
         }
-        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickLinkCaseToExistingMinorGroupButton() {

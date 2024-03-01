@@ -100,7 +100,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         return extractedWlmResult;
     }
 
-    public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
+    public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) throws InterruptedException {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
 
@@ -120,6 +120,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+        wait.wait(1000 * 5);
     }
 
     public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,
