@@ -7,7 +7,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
 
   Scenario: 06 Verify if customer has relevant match against delta checks
     When I fetch the number of reasons for customers and reason groups and check they have at least one
-      | NAT_6_3_1_3_P01_BIB | Delta Subject Name against WC Applicable Sanctions |
+      | NAT_6_3_1_3_P01_BIB    | Delta Subject Name against WC Applicable Sanctions                                                 |
       | NAT_6_3_1_3_P01_CIB    | Delta Subject Name against WC Applicable Sanctions                                                 |
       | NAT_6_3_1_3_P01_RO     | Delta Subject Name against WC Applicable Sanctions                                                 |
       | NAT_6_3_1_3_P01_SLO    | Delta Subject Name against WC Applicable Sanctions                                                 |
@@ -217,6 +217,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_1_6_P05_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
       | NAT_6_5_10_1_P01_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
       | NAT_6_5_10_1_P02_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
+      | NAT_6_5_10_2_P02_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
       | NAT_6_5_11_1_P01_ISPRO | Delta subject name against Full ISPRO Internal list Informatii Negative                            |
       | NAT_6_5_12_1_P01_ISPRO | Delta subject name against Full ISPRO Watch list                                                   |
       | NAT_6_5_13_1_P01_ISPRO | Delta subject name against Full ISPRO Bad Guys                                                     |
@@ -226,7 +227,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_15_3_1_P01_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P02_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P03_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
-      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat check - id                                                        |
+      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat customer_id                                                        |
       | NAT_6_5_17_1_P01_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_17_2_P02_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_2_1_P01_BIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
@@ -257,9 +258,6 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_5_1_P01_CIB    | Delta Subject Name against List of subjects with Note 18                                           |
       | NAT_6_5_5_1_P01_ISPRO  | Delta Subject Name against List of subjects with Note 18                                           |
       | NAT_6_5_5_1_P01_ISPSLO | Delta Subject Name against List of subjects with Note 18                                           |
-      | NAT_6_5_6_1_P01_BIB    | Delta ISP SLO Bad Guys name check                                                                  |
-      | NAT_6_5_6_1_P01_CIB    | Delta ISP SLO Bad Guys name check                                                                  |
-      | NAT_6_5_6_1_P01_ISPRO  | Delta ISP SLO Bad Guys name check                                                                  |
       | NAT_6_5_6_1_P01_ISPSLO | Delta ISP SLO Bad Guys name check                                                                  |
       | NAT_6_5_7_1_P01_BIB    | Delta BIB Internal List check                                                                      |
       | NAT_6_5_8_1_P01_BIB    | Delta BIB List of Designated Persons check                                                         |
@@ -424,7 +422,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_15_1_1_N01_CIB | Delta subject name without adress detection against CIB Bad Guys                                   |
       | NAT_6_5_15_2_1_N01_CIB | Delta subject name with adress detection against CIB Bad Guys                                      |
       | NAT_6_5_15_3_1_N01_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
-      | NAT_6_5_16_1_N01_ISPRO | Delta ISPRO Clienti Risc Ridicat check - id                                                        |
+      | NAT_6_5_16_1_N01_ISPRO | Delta ISPRO Clienti Risc Ridicat customer_id                                                       |
       | NAT_6_5_2_1_N01_BIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
       | NAT_6_5_2_1_N01_CIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
       | NAT_6_5_2_1_N01_ISPRO  | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
@@ -461,3 +459,6 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_8_1_N01_BIB    | Delta BIB List of Designated Persons check                                                         |
       | NAT_6_5_8_1_N02_BIB    | Delta BIB List of Designated Persons check                                                         |
       | NAT_6_5_9_1_N01_ISPRO  | Delta subject name against Full ISPRO BNR - Entitati cu risc list                                  |
+      | NAT_6_5_6_1_P01_BIB    | Delta ISP SLO Bad Guys name check                                                                  |
+      | NAT_6_5_6_1_P01_CIB    | Delta ISP SLO Bad Guys name check                                                                  |
+      | NAT_6_5_6_1_P01_ISPRO  | Delta ISP SLO Bad Guys name check                                                                  |

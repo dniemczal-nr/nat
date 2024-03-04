@@ -1,2 +1,4 @@
 ID	ADDRESS	CITY	POSTAL CODE	COUNTRY	COMMENT
-1	Serbska,Poznan,987987,FR				
+1	Serbska, Poznan, Winogrody, 987987, AD				C
+2	Serbska, Poznan, Winogrody, 987987, FR				C
+3	Serbska,Poznan,987987,FRAD				C
