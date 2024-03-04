@@ -38,7 +38,6 @@ Feature: [Common][P3][DNBPLATMIG-4451] Screen Common - Inactive filter unavailab
       | Under Investigation         | ALERT_STATUS        |
     When I select value: "<status>" from dropdown list: "ALERT_STATUS"
     And I click second search button on SLA Dashboard Page
-    And I click on tab with label: "Alerts Dashboard"
     Then I see only alerts with status: "<status>" on Dashboards Page
     And I logout from application
 
@@ -73,7 +72,6 @@ Feature: [Common][P3][DNBPLATMIG-4451] Screen Common - Inactive filter unavailab
       | Unlinked                  | ALERT_STATUS        |
     When I select value: "<status>" from dropdown list: "ALERT_STATUS"
     And I click second search button on SLA Dashboard Page
-    And I click on tab with label: "Alerts Dashboard"
     Then I see value: "No Data Returned" in field: "prepended"
     And I logout from application
 

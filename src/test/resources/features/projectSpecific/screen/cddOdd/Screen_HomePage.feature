@@ -41,13 +41,13 @@ Feature: [CDD][P2] Screen CDD ODD - Home Page
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
-    When I run test for following jira stories: "DNBPLATMIG-1744"
+    And I run test for following jira stories: "DNBPLATMIG-1744"
     And I click on link with text: "Mass - Close"
     And I select value: "Customer Accepted" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_ODD_MassActionWorkflow_PopupDNB_ODD_SaveMassAction10_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I enter value: "New" to filter field: "Status"
+    Then I see success containing message: "Workflow action completed."
+    When I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -64,71 +64,7 @@ Feature: [CDD][P2] Screen CDD ODD - Home Page
     And I select value: "Customer Accepted" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_ODD_MassActionWorkflow_PopupDNB_ODD_SaveMassAction10_spanicon"
-    And I see warning containing message: "You are able to Close alerts only in status New or Under Investigation."
-    Then I logout from application
-
-  @DNBPLATMIG-1704
-  Scenario: [DNBPLATMIG-1704] Mass assign in CDD/ODD homepage
-    When I log into application by login: "admin" and password: "password"
-    And I enter value: "New" to filter field: "Status"
-    And I enter value: "Norway SME" to filter field: "Org. Unit"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Assign"
-    And I enter value: "aml controller" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    And I click on tab with label: "Alert Management"
-    And I store value in field: "ALERT_IDENTIFIER"
-    And I logout from application
-    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I go to Home Page
-    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click Key Action button with label: "Request For Information"
-    And I click button with label: "Save"
-    And I go to Home Page
-    And I enter value: "Awaiting Information" to filter field: "Status"
-    And I click on select check box in row: "1" in section name: "CDD Alerts"
-    And I click icon button with hint: "Assign"
-    Then I see warning containing message: "WRN5598 - You can only mass assign CDD alerts in a status of 'New' or 'Under Investigation'."
-    When I clear filters on interactive section
-    And I enter value: "New" to filter field: "Status"
-    And I enter value: "Norway SME" to filter field: "Org. Unit"
-    And I click on select check box in row: "1" in section name: "CDD Alerts"
-    And I click icon button with hint: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    Then I see success containing message: "Workflow action completed"
-#    Assign to me
-    When I clear filters on interactive section
-    And I enter value: "New" to filter field: "Status"
-    And I click on select check box in row: "1" in section name: "CDD Alerts"
-    And I click icon button with hint: "Assign To Me"
-    Then I see success containing message: "Workflow action completed"
-#    ODD
-    When I click element with label: "ODD Alerts"
-    And I enter value: "Awaiting Information" to filter field: "Status"
-    And I enter value: "Norway" to filter field: "Org. Unit"
-    And I click on select check box in row: "1" in section name: "ODD Alerts"
-    And I click icon button with hint: "Assign"
-    Then I see warning containing message: "You can only mass assign ODD alerts in a status of 'New', 'Under Investigation' or 'Linked'"
-    When I clear filters on interactive section
-    And I enter value: "New" to filter field: "Status"
-    And I enter value: "Norway SME" to filter field: "Org. Unit"
-    And I click on select check box in row: "1" in section name: "ODD Alerts"
-    And I click icon button with hint: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    Then I see success containing message: "Workflow action completed"
-#    Assign to me
-    When I enter value: "New" to filter field: "Status"
-    And I click on select check box in row: "1" in section name: "ODD Alerts"
-    And I click icon button with hint: "Assign To Me"
-    Then I see success containing message: "Workflow action completed"
+    Then I see warning containing message: "You are able to Close alerts only in status New or Under Investigation."
     And I logout from application
 
   @DNBPLATMIG-1704
