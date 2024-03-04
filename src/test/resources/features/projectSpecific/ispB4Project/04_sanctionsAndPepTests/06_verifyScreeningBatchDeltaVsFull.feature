@@ -227,7 +227,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_15_3_1_P01_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P02_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P03_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
-      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat check - id                                                        |
+      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat customer_id                                                        |
       | NAT_6_5_17_1_P01_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_17_2_P02_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_2_1_P01_BIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |

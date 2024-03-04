@@ -420,7 +420,7 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_15_1_1_N01_CIB | Full subject name without adress detection against CIB Bad Guys                                |
       | NAT_6_5_15_2_1_N01_CIB | Full subject name with adress detection against CIB Bad Guys                                   |
       | NAT_6_5_15_3_1_N01_CIB | Full subject Tax or VAT number detection against CIB Bad Guys                                  |
-      | NAT_6_5_16_1_N01_ISPRO | Full ISPRO Clienti Risc Ridicat check - id                                                     |
+      | NAT_6_5_16_1_N01_ISPRO | Full ISPRO Clienti Risc Ridicat customer_id                                                     |
       | NAT_6_5_2_1_N01_BIB    | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
       | NAT_6_5_2_1_N01_CIB    | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
       | NAT_6_5_2_1_N01_ISPRO  | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
