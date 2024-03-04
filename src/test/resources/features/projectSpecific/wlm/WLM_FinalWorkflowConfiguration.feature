@@ -9,18 +9,7 @@ Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] WLM - Final workflow verifica
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-145
-  @DNBPLATMIG-299
-  Scenario:  Check actions Reassign for Investigation and Request Block on alert in status New
-    When I unlock all entities
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I set variable: "MESSAGE_ID" with value: "%0%"
-    And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
-    And I run action: "Reassign for Investigation", status in: "New", status out: "New", reason: "", assign to: "admin lastname"
-    And I wait for end of the processing
-    And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
-    And I run action: "Request Block", status in: "New", status out: "Block Requested", reason: "", assign to: ""
-    And I logout from application
+    # Reassign for Investigation key action is tested i.a. under DNBPLATMIG-3436
 
   @DNBPLATMIG-145
   @DNBPLATMIG-299

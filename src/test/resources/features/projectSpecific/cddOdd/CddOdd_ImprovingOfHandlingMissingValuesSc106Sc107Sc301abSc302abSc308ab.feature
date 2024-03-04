@@ -135,7 +135,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       # Customer
       | 760105000 | DNB_CRR_PillarCusDetailstab | Missing data field input. | 1        | 2         |
 
-    # Corporate customer ZZ / XX / YY
+    # Corporate customer AA / XX / YY
 
   @DNBPLATMIG-5590_2
   Scenario Outline: Update queries for corporate customer
@@ -145,11 +145,12 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | fieldName                     | value | custID    |
       | DNB_LEGAL_ENTITY_TYPE         | XX    | 760105000 |
       | BUSINESS_TYPE                 | XX    | 760105000 |
-      | DNB_PRIMARY_BUSINESS_LOCATION | ZZ    | 760105000 |
+      # Overriden by DNBPLATMIG-5845; ZZ is now equal to null, so should be used different code as invalid country code
+      | DNB_PRIMARY_BUSINESS_LOCATION | AA    | 760105000 |
       | INCORPORATION_COUNTRY_CODE    | YY    | 760105000 |
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Rescoring corporate customer after update to ZZ / XX / YY
+  Scenario Outline: Rescoring corporate customer after update to AB / XX / YY
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
@@ -157,10 +158,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     Examples:
       | custID    | comment                                     |
-      | 760105000 | DNBPLATMIG-5590 ZZ XX YY corporate customer |
+      | 760105000 | DNBPLATMIG-5590 AA XX YY corporate customer |
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (ZZ / XX / YY) and rescoring - Geography Pillar
+  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Geography Pillar
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Geography Pillar
@@ -172,13 +173,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
     Examples:
       | custID    | value                                                                         |
       #  SC301a and SC301b
-      | 760105000 | Customer Business Location (main address): ZZ not defined in the Shared List. |
+      | 760105000 | Customer Business Location (main address): AA not defined in the Shared List. |
       #  SC308a and SC309b
-      | 760105000 | Customer Country of Incorporation:YY not defined in the Shared List.          |
+      | 760105000 | Customer Country of Incorporation: YY not defined in the Shared List.         |
 
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (ZZ / XX / YY) and rescoring - Customer Pillar
+  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Customer Pillar
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Customer Pillar

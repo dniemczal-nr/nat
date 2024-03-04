@@ -45,12 +45,21 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | 4297MatchOnlySP           |
 
   @DNBPLATMIG-4297_1a
-  Scenario Outline: [AC S12] Close Action - Validation of Customer CDD Risk History Table
+  Scenario Outline: [AC S12] Close Action
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I click WLM Key Action button with label: "Close"
     And I enter random value to text field: "COMMENT"
     And I click button with label: "Save"
-    And I go to Customer with id: "<custID>"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
+
+    Examples:
+      | custID    |
+      | 4297Close |
+
+  @DNBPLATMIG-4297_1a
+  Scenario Outline: [AC S12] Close Action - Validation of Customer CDD Risk History Table
+    When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
     And I wait and refresh after rescore
     And I wait and refresh after rescore
