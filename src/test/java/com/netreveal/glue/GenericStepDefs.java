@@ -1268,7 +1268,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see status: \"([^\"]*)\"$")
     public void iSeeStatus(String statusName) {
         String currentStatus = "";
-        String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab'] | .//h3/a[@id='EIM_AlertKeyActiontab'] ";
+        String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab'] | .//h3/a[@id='EIM_AlertKeyActiontab'] "
+                + "| .//h3/a[@id='WLM_KeyActions_SanctionsAndPEPtab']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
         assertThat(currentStatus).matches(statusName);
