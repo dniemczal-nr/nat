@@ -7,7 +7,7 @@
 @BHFS-4660
 @screenshot
 
-Feature: Project Specific - 353 -  Check if Refer action was moved to Under Review
+Feature: Project Specific - 354 - Check if Refer action was moved to Under Review
 
   Background:
     Given I open NetReveal Environment
