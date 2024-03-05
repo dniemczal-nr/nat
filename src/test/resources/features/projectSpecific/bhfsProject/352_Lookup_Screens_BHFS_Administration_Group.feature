@@ -7,7 +7,7 @@
 @BHFS-4701
 @screenshot
 
-Feature: Project Specific - 354 - Check Lookup Screens from BHFS Administration Group
+Feature: Project Specific - 352 - Check Lookup Screens from BHFS Administration Group
 
   Background:
     Given I open NetReveal Environment
