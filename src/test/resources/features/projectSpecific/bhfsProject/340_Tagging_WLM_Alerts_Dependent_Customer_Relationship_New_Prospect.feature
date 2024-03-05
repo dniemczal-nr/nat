@@ -6,7 +6,6 @@
 @340_Tagging_WLM_Alerts_Dependent_Customer_Relationship_New_Prospect
 @BHFS-4463
 @screenshot
-  @WIP
 
 Feature: Project Specific - 340 - Check if message is processed as expected
   Background:
