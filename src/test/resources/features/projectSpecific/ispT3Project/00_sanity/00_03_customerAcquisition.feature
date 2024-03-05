@@ -12,7 +12,7 @@ Feature: 00 Sanity - 03 - Batch customer acquisition
     And I set SFTP Channel connection with BATCH server
 
   Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
-    When I read and store date from endofday file from BATCH server for orgUnit code: "80026"
+    When I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     And I insert file "<filename>" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
 
     Examples:

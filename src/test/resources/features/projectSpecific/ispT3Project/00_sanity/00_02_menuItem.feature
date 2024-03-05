@@ -17,5 +17,5 @@ Feature: 00 Sanity - 02 - Menu items availability
 
     # To be amended after configuration is deployed
     Examples:
-      | user                  | page                                                                     | title                                | isItemAvailable | isStepActive |
-      | 80026_cdd_aml_fx_user | My Work                                                                  |                                      | is              | is not       |
+      | user                  | page    | title | isItemAvailable | isStepActive |
+      | 80026_cdd_aml_fx_user | My Work |       | is              | is not       |
