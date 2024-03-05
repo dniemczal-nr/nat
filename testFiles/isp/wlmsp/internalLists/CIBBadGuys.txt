@@ -1,0 +1,4 @@
+ID	NAME	BIC	IBAN	ADDRESS	PLACE	COUNTRY	REASON	OTHER	TAX_NUMBER
+00000000000	Kerim Uzun	b	i	a	p	c	r	o	t
+00000000001	John Doe								55152535
+00000000002	Abdullah Uzun	BIC	i	Poznan Bukowska	p	c	r	o	t

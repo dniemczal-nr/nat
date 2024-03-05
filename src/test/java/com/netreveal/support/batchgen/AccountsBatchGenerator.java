@@ -1,0 +1,25 @@
+package com.netreveal.support.batchgen;
+
+import com.netreveal.support.CommonDataHolder;
+
+public final class AccountsBatchGenerator extends BaseBatchGenerator {
+
+    public AccountsBatchGenerator(String ifsTemplate) {
+        super(ifsTemplate);
+    }
+
+    public void createAccountForHeldCustomer(String definition, String suffix) {
+        super.generateRowFromTemplate(definition);
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String accountId = customerId + suffix;
+        CommonDataHolder.getInstance().setAccountId(accountId);
+        editField(0, accountId);
+        editField(1, accountId);
+        editField(2, accountId);
+        editField(3, customerId);
+        editField(28, CommonDataHolder.getInstance().getOrgUnit());
+        String account = buildRow();
+        CommonDataHolder.getInstance().appendToAccounts(account);
+    }
+
+}
