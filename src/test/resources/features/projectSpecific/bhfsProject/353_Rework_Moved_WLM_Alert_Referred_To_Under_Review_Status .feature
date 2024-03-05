@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@348_WLM_Remove_Outcome_Functionality_Referred_Status" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@353_Rework_Moved_WLM_Alert_Referred_To_Under_Review_Status" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
@@ -7,13 +7,13 @@
 @BHFS-4660
 @screenshot
 
-Feature: Project Specific - 353 - Check if Outcome button not is visible
+Feature: Project Specific - 353 - Check if Rework action was moved to Under Review
 
   Background:
     Given I open NetReveal Environment
 
   @BHFS-3071
-  Scenario Outline: Check if Outcome button not is visible
+  Scenario Outline: Check if rework action not visible on status Referred
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -30,7 +30,7 @@ Feature: Project Specific - 353 - Check if Outcome button not is visible
      | test-wlminvestigator  |
 
   @BHFS-3071
-  Scenario Outline: Check if Outcome button not is visible
+  Scenario Outline: Check if Rework action was moved to Under Review
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4560_WLM.xml" and store Response Info
