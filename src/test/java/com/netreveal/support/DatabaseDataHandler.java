@@ -12,7 +12,6 @@ import java.util.Map;
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private SimpleSupport simpleSupport;
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
         return new DatabaseDataHandler().get();
@@ -69,7 +68,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
-        simpleSupport = new SimpleSupport();
+        SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
         Alert phantomAlert = simpleSupport.getPhantomAlert();
 
