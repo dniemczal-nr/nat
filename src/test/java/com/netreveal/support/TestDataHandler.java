@@ -9,8 +9,14 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpressionException;
+import javax.xml.xpath.XPathFactory;
 import java.io.*;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -19,23 +25,14 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-import javax.xml.xpath.XPath;
-import javax.xml.xpath.XPathConstants;
-import javax.xml.xpath.XPathExpressionException;
-import javax.xml.xpath.XPathFactory;
-
 public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
+    private static TestDataHandler instance;
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
     private Utils utils = new Utils();
-
-    private static TestDataHandler instance;
 
     public static TestDataHandler getInstance() {
         if (instance == null) {
@@ -1484,5 +1481,25 @@ public class TestDataHandler {
             logger.error(" <<< File \"" + oldFileName + "\" was NOT renamed >>> ");
             throw new RuntimeException();
         }
+    }
+
+    public List<String> getListOfCustomerIdsFromCustomerFile(String fileName) {
+        return null; // TODO
+    }
+
+    public String getColumnValueFromTestFileRow(EntityType entityType, String fileName, String columnName, int rowNo) {
+        return null; // TODO
+    }
+
+    public String generateRandomCustomerId() {
+        return null; // TODO
+    }
+
+    public void copyTestFileRowChangingColumnValueInSpecifiedRow(EntityType entityType, String defaultTestFileName, String outputFileName, String customerSourceRefId, String randomCustomerId, String s) {
+
+    }
+
+    public void getAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+
     }
 }

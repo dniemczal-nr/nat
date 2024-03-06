@@ -500,7 +500,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I navigate to \"(.*)\" tab on Associated Party Details Page$")
-    public void iNavigateToTabOnAssociatedPartyDetailsPage(String tab) {
+    public void iNavigateToTabOnAssociatedPartyDetailsPage(String tab) throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToTab(tab);
     }
@@ -976,7 +976,7 @@ public class BackOfficeStepDefs {
     public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToNewCaseIcon();
-        customersPage.fillRequiredToCreateNewCaseFields();
+        customersPage.fillRequiredToCreateNewCaseFields("case type");
     }
 
     @When("^I link Customer to new Case on Customer Details Page$")

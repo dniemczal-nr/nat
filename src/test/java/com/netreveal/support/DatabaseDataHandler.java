@@ -5,6 +5,7 @@ import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -188,7 +189,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    ""
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -246,7 +248,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    ""
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -275,7 +278,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String result = executeSelectStatementAndGetSpecificColumn(query, "NEW_DETECTIONS");
         return Integer.parseInt(result);
     }
-    
+
     public boolean isListImportedWithErrors(String listName) {
         String queryForError = """
                 select
@@ -297,5 +300,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
         return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+    }
+
+    public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
+        return null;
     }
 }

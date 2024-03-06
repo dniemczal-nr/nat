@@ -80,4 +80,8 @@ public enum EntityType {
         int random = (int) (Math.random() * 1000000 + 1);
         return "TRATEST-" + random;
     }
+
+    public String getDefaultIdNameOfTestFile() {
+        return null; //todo
+    }
 }

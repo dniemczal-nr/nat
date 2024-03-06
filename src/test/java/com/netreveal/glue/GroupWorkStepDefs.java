@@ -199,7 +199,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I select the first not locked Case on All Cases Page$")
-    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
+    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
     }
@@ -207,7 +207,7 @@ public class GroupWorkStepDefs {
     @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
     public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
         allCasesPage = allCasesPage.initAllCasesPage();
-        allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "7");
+        allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", 7);
     }
 
     @Then("^I assert that Case with correct ID is displayed on All Cases Page$")
@@ -438,7 +438,7 @@ public class GroupWorkStepDefs {
     @When("^I fill required fields and save to create a Minor Group$")
     public void iFillRequiredFieldsAndSaveToCreateAMinorGroup() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.fillRequiredFields();
+        allMinorGroupsPage.fillRequiredFields(",ompr group name");
         allMinorGroupsPage.clickSave();
     }
 
@@ -1453,7 +1453,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
-    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) {
+    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
         allCasesPage.selectUserToWhomCaseWillBeAssigned(user);

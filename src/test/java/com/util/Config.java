@@ -338,4 +338,36 @@ public class Config {
     public static String getAccountsTemplateBatch() {
         return sAccountTemplateBatch;
     }
+
+    public static String getSqlQueriesFolderPath() {
+        return null; // TODO
+    }
+
+    public static String getBatchwatchCustomerTestFilesPath() {
+        return null;
+    }
+
+    public static String getAccountTestFilesPath() {
+        return null; //TODO
+    }
+
+    public static String getCustomerAccountLinkTestFilesPath() {
+        return null; // TODO
+    }
+
+    public static String getBatchwatchFolderOnBatchServerPath() {
+        return null; // TODO
+    }
+
+    public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return null; // TODO
+    }
+
+    public static String getSvnSqlFilesDirectory() {
+        return null; // TODO
+    }
+
+    public static String getSvnBatchwatchCustomersFileDirectory() {
+        return null; // TODO
+    }
 }
