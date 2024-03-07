@@ -26,6 +26,12 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
     @FindBy(xpath = "//tr[contains(@class, 'dc-table-row')]")
     List<WebElement> rows;
 
+    @FindBy(xpath = "(//td[contains(@class, 'WW_CREATION_TIMESTAMP')])[1]")
+    WebElement alertCreationTimestamp;
+
+    @FindBy(xpath = "(//td[contains(@class, 'WW_DUE_TIMESTAMP')])[1]")
+    WebElement alertDueDateTimestamp;
+
     @FindBy(xpath = "//td[contains(@class, 'First_Reason')][contains(text(), 'Total SUM')]"
             + "//following-sibling::td[contains(@class, 'TOTAL_Sum')]")
     WebElement totalSum;
@@ -65,8 +71,20 @@ public class SlaDashboardPage extends CommonNetRevealPage<SlaDashboardPage> {
         return chartBarXpathWithBarTitle;
     }
 
+    public String getAlertDueDateTimestamp() {
+        return alertDueDateTimestamp.getText();
+    }
+
     public void getAmountOfAlertsAndPutItInScenarioDataContainer() {
         scenarioDataContainer.putValue("amountOfAlerts", amountOfAlerts.getText());
+    }
+
+    public void getAlertCreationTimestampAndPutItInScenarioDataContainer() {
+        scenarioDataContainer.putValue("alertCreationTimestamp", alertCreationTimestamp.getText());
+    }
+
+    public String getAlertCreationTimestampFromScenarioDataContainer() {
+        return scenarioDataContainer.getValue("alertCreationTimestamp");
     }
 
     public void getSizeOfAlertsTableAndPutItInScenarioDataContainer() {

@@ -1987,6 +1987,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It selects one value from the tokenized list having a list name listName in popup section - this is a name
+     * of the database column from the field definition. The value can be from the replacement container variable
+     * [STORED_VARIABLE]"
+     * @param value    e.g. value="(BRANCH 0022)"
+     * @param listName e.g. listName="Branch No"
+     * @throws Throwable exception
+     */
+    @When("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\" in popup section$")
+    public void iSelectValueFromTokenizedListWithNameInPopupSection(String value, String listName) {
+        WebElement section = utils.getPopupSectionByName("");
+        By xpath = By.xpath(
+                ".//span[label[contains(text(),'" + listName + "')]]/following-sibling::span/div | "
+                        + ".//span/div[@id='" + listName + "'] | .//span/div/div[@id='" + listName + "'] | "
+                        + ".//span/div[contains(@id,'" + listName + "')]");
+        WebElement element = section.findElement(xpath);
+        element.click();
+        xpath = By.xpath(String.format("//li[contains(text(),'%s')]", value));
+        WebElement list = utils.waitForElementVisibility(xpath);
+        list.click();
+    }
+
+    /**
      * It clicks on the link in the given field, row and section, e.g. link on the alert identifier to jump to its
      * details There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the field definition.

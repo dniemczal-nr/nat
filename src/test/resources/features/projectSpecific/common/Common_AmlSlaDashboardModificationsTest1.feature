@@ -2,6 +2,7 @@
 @common
 @P2
 @Common_AmlSlaDashboardModifications
+@Common_AmlSlaDashboardModificationsTest1
 
 Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
 

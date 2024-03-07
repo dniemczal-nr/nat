@@ -25,8 +25,12 @@ Feature: Common - prerequirements
     And I logout from application
 
     Examples:
-      | number | fileName                     |
+      | number | fileName              |
       # CustId: DNBPLATMIG5381
-      | 1      | DNBPLATMIG-5381.xml          |
+      | 1      | DNBPLATMIG-5381.xml   |
       # Relevant WLM - Filtering Transaction alerts
-      | 20     | DNBPLATMIG-5546.xml          |
+      | 20     | DNBPLATMIG-5546.xml   |
+      # Alerts with SLA
+      | 1      | DNBPLATMIG-5381_1.xml |
+      | 1      | DNBPLATMIG-5381_2.xml |
+      | 1      | DNBPLATMIG-5381_3.xml |
