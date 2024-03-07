@@ -29,6 +29,12 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.checkTimestampsForId()).isTrue();
     }
 
+    @Then("^I make sure that on DB prescreen flag have expected value for remembered customer ID$")
+    public void iMakeSureThatNnDBPrescreenFlagHaveExpectedValueForRememberedCustomerId() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkPrescreenFlag()).isTrue();
+    }
+
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

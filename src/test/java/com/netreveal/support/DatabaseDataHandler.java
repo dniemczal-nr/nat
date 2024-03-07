@@ -59,6 +59,20 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
     }
 
+    public boolean checkPrescreenFlag() {
+        netRevealDatabase.loadQueryResultSet("select prescreen_flag"
+                + "from bhfs_customers_ext"
+                + "where customer_id = '" + scenarioDataContainer.getValue("customerId") + "';");
+
+        ArrayList<String> prescreenFlag = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "prescreen_flag");
+        if ( prescreenFlag.toString().equals("PR")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

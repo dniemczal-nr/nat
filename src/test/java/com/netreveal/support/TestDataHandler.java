@@ -151,6 +151,14 @@ public class TestDataHandler {
         return singleRowToChange;
     }
 
+    public void copyExplicitFile(String sourceFilePath, String outputPath) {
+        try {
+            Files.copy(new File(sourceFilePath).toPath(), new File(outputPath).toPath(),
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     public void copyTestFileChangingAllValuesInSpecifiedColumn(EntityType entityType, String sourceFileName,
                                                                String outputFileName, String columnName,

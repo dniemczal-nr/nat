@@ -219,9 +219,9 @@ public class TestFilesStepDefs {
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
 
-    @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
-    public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServer() {
+        String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endofday);
     }
