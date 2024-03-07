@@ -1,7 +1,10 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.*;
-import com.netreveal.support.*;
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
+import com.netreveal.pages.LoginPage;
+import com.netreveal.pages.MainMenuPage;
+import com.netreveal.support.SimpleSupport;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

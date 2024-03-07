@@ -28,4 +28,13 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
         waits.waitForElementToBeClickableAndClick(firstUserOnList);
     }
 
+    public SearchEimUserToAssignAlertPage typeUserNameToBeSearched(String user) {
+        groupNameTextField.sendKeys(user);
+        return this;
+    }
+
+    public SearchEimUserToAssignAlertPage clickOnSearch() {
+        waits.waitForElementToBeClickableAndClick(search);
+        return this;
+    }
 }

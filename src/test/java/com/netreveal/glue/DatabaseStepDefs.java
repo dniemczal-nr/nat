@@ -1,7 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
-import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -9,27 +8,29 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
-import java.text.ParseException;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.google.common.truth.Truth.assertWithMessage;
+import static com.google.common.truth.Truth.assertThat;
 
 public class DatabaseStepDefs {
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private final Logger logger = LogManager.getLogger(this);
+    private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
-    private static final Logger logger = LogManager.getLogger();
-
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private Utils utils = new Utils();
+    private TestDataHandler testDataHandler;
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.storeAllUsersData();
+    }
+
+    @Then("I assert that there are new detections present")
+    public void iAssertThatThereAreNewDetectionsPresent() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        int numberOfNewDetections = databaseDataHandler.getNumberOfNewDetections();
+        System.out.println("Number of new detections: " + numberOfNewDetections);
+        assertThat(numberOfNewDetections).isAtLeast(1);
     }
 
     @Given("I get and store example WLM alerts from DB")
@@ -48,133 +49,120 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
+        testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
-        String fileName = utils.getVariable("rememberedFileName");
+    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
+            + " from CUSTOMERS file {string}")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomersIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
-                        Config.getCustomerTestFilesPath() + File.separator
-                                + "lastCustomersPutDate.txt"));
-    }
-
-    @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
-    public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                scenarioDataContainer.getList("rememberedList"), "1999-09-09");
-        if (scenarioDataContainer.getAlerts().size() > 0) {
-            scenarioDataContainer.putValue("doOldAlertsExists", "yes");
-        } else {
-            scenarioDataContainer.putValue("doOldAlertsExists", "no");
-        }
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
     }
 
     @When("I get and store the date of the last QA build from the DB")
-    public void iGetAndStoreTheDateOfTheLastQaBuildFromDb() {
+    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
+        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
-    }
-
-    @When("I check & store CURRENTDAY date in NetReveal DB")
-    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String currentDay = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
-                "select CURRENTDAY from calendar_state", "CURRENTDAY");
-        logger.info("CURRENTDAY: " + currentDay);
-        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
-    }
-
-    @Then("I check if there exists new AML detection process for current ENDOFDAY in amlorch_job_run "
-            + "DB table")
-    public void iCheckIfThereExistsNewAmlDetectionProcessForCurrentEndofdayInAmlorchJobRunDbTable() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(
-                scenarioDataContainer.getValue("endofday"));
-        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
-                + "WHERE 1=1 \n"
-                + "AND to_char(amr.START_DATE, 'YYYY-MM-DD') = '" + endOfDayFormatted + "'\n"
-                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
-                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
-                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'";
-        int attempts = 300;
-        String message = "";
-        boolean doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
-                query, "START_DATE") != null;
-        while (!doesEntryExist && attempts > 0) {
-            utils.waitFor("1");
-            doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
-                    query, "START_DATE") != null;
-            if (!doesEntryExist) {
-                message = "Waiting to find expected entry in amlorch_job_run. " + --attempts
-                        + " attempts left.";
-                logger.info(message);
-            }
-        }
-        String startDateColumnValue = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
-                query, "START_DATE");
-        message = "I checked if the entry in amlorch_job_run exists for current ENDOFDAY using the query: \n"
-                + query + "\n";
-        if (attempts > 0) {
-            logger.info(message);
-        } else {
-            message += "\nThere is no expected entry in amlorch_job_run.\n";
-            logger.error(message);
-        }
-        assertWithMessage(message).that(startDateColumnValue != null).isTrue();
-    }
-
-    @When("I get and store START_DATE of last AML detection entry from amlorch_job_run DB table")
-    public void iGetLastDateOfEventTimestampFromSmbdDetectionDbTable() throws ParseException {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
-                + "WHERE 1=1 \n"
-                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
-                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
-                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'"
-                + "ORDER BY amr.CREATED_TIMESTAMP DESC\n"
-                + "FETCH FIRST 1 ROWS ONLY";
-        String startDate = databaseDataHandler.getFromQueryResultFirstValueOfColumn(query, "START_DATE");
-        logger.info("START_DATE of last AML detection entry: '" + startDate + "'\n -> obtained as result of the query:\n"
-                + query + "\n");
-        startDate = utils.getDateFormatted(startDate, "yyyy-MM-dd");
-        scenarioDataContainer.putValue("startDate", startDate);
-    }
-
-    @When("I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date")
-    public void iUpdateCurrentdayValueInCalendarStateDbTableIfTheDateIsEarlierThanEndofdayDate() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String endOfDate = scenarioDataContainer.getValue("endofday");
-        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(endOfDate);
-        String currentDayFormatted = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("CURRENTDAY"));
-        boolean isCurrentDayEarlierThanEndOfDay = utils.compareTwoStringDates(currentDayFormatted, "yyyy-MM-dd",
-                endOfDayFormatted, "yyyy-MM-dd") < 0;
-        if (isCurrentDayEarlierThanEndOfDay) {
-            databaseDataHandler.updateCurrentdayInDb(endOfDate);
-        }
     }
 
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
-        boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
-        assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+        testDataHandler = new TestDataHandler();
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
     }
 
-    @Then("I assert that data for generated Batch alerts in DB is correct")
-    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect()
-            throws Exception {
-        String fileName = utils.getVariable("rememberedFileName");
-        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
-        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
-                .isTrue();
+    @Given("I check the number of full screening signals today and store it")
+    public void iCheckTheNumberOfFullScreeningSignalsTodayAndStoreIt() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Full'
+                and orgunit_code = 'SHARED'
+                and business_day = (
+                    select to_char(current_timestamp,'yyyymmdd') from dual
+                )""", "SIGNALS");
+        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
+        System.out.println("SIGNALS_INITIALLY: " + signals);
+    }
+
+    @Given("I check the number of delta screening signals from last 12 hours and store it")
+    public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                """
+                        select count(1) as SIGNALS from calendar_signal
+                        where signal_group_name = 'WLM Delta'
+                        and update_timestamp > current_timestamp - 0.5""", "SIGNALS");
+        CommonDataHolder.getInstance().setNumberOfSignals(Integer.parseInt(signals));
+        System.out.println("SIGNALS_INITIALLY: " + signals);
+    }
+
+    @Then("^I wait to have increased number of deleted full screening signals than stored for \"([^\"]*)\" seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedFullScreeningSignalsThanStoredForSeconds(String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = """
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Full'
+                and orgunit_code = 'SHARED'
+                and business_day = (
+                    select to_char(current_timestamp,'yyyymmdd') from dual
+                )
+                and deleted = 'Y'""";
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        boolean isFinished = signals > previousSignals;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            isFinished = signals > previousSignals;
+        }
+        if (isFinished) {
+            logger.info("The WLM full signal has been deleted.");
+        } else {
+            logger.warn("The WLM full signal has not been deleted, or something went wrong. Marking the feature as failed");
+            throw new Exception("Number of delted WLM calendar signals has not increased.");
+        }
+    }
+
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals, String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = """
+                        select count(1) as SIGNALS from calendar_signal
+                        where signal_group_name = 'WLM Delta'
+                        and update_timestamp > current_timestamp - 0.5
+                        and deleted = 'Y'""";
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        final int signalsIncrement = Integer.parseInt(numberOfSignals);
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        boolean isFinished = signals == previousSignals + signalsIncrement;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            isFinished = signals == previousSignals + signalsIncrement;
+        }
+        if (isFinished) {
+            logger.info("The WLM delta signals have been deleted.");
+            logger.info("Number of signals: " + signalsIncrement);
+        } else {
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
+            throw new Exception("Number of deleted WLM calendar signals has not increased.");
+        }
     }
 }

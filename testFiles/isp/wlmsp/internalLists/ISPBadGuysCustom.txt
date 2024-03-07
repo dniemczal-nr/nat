@@ -1,0 +1,14 @@
+ID	LIST_NAME	ACTIVATION	LAST_NAME	FIRST_NAME	ACTIVATION_DATE	DEACTIVATION_DATE	ALIAS	SECONDARY_ALIAS	ALSO_CALLED	CATEGORY	SUB_CATEGORY	POSITION	AGE	DATE_OF_BIRTH	PLACE_OF_BIRTH	DEATH_DATE	COMPANIES	PASSPORT	SSN	ADDRESS	COUNTRY	SEX	LINK_TO_OTHER_IDS	FURTHER_INFORMATION	KEYWORDS	EXTERNAL_INFORMATION	CATEGORY_UPDATE	CITIZENSHIP	CENSUS_DATE	LAST_CHANGE_DATE	EDITOR	AGE_DATE	DATE_OF_INSERTION	UPDATE_DATE
+1			Thomson	Scott			XYZ							2024/01/01																				2025/03/03
+2			Doe	John			Panda							2024/01/01																				2025/03/03
+3			Doe	John			4445556669							2024/01/01																				2025/03/03
+4			Doe	John			XYZ							2024/01/01																				2025/03/03
+5			Lopez	Maria			XYZ							1980/07/01																				2025/03/03
+6			Doe	John			Zebra							1981/07/01																				2025/03/03
+7			Gloria	Gonzales			XYZ							1982/03/03																				2025/03/03
+8			Doe	John			Mouse							1983/04/04																				2025/03/03
+9			Doe	John			XYZ							1980/01/01																				2025/03/03
+10			Lopez	Maria			XYZ																											2025/03/03
+11			Thomson	Scott			XYZ																											2025/03/03
+12			Doe	John			Panda																											2025/03/03
+13			Doe	John			4445556669																											2025/03/03

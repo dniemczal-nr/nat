@@ -6,7 +6,7 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
-import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.CommonDataHolder;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -25,7 +25,7 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
     public void iAmSearchingForAllCustomersOnCustomersPage() {
@@ -45,6 +45,18 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType,
                 customerCategory);
+    }
+
+    @When("^I am searching for the customer with id \"(.*)\"")
+    public void iAmSearchingForTheCustomerWithId(String customerId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId);
+    }
+
+    @When("I am searching for the customer with saved ID")
+    public void iAmSearchingForTheCustomerWithSavedId() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByUqId(commonDataHolder.getCustomerId());
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and type \"(.*)\" and unit \"(.*)\"$")
@@ -440,13 +452,13 @@ public class BackOfficeStepDefs {
 
     @When("I unlink all listed entities from Case on Case Details Page")
     public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
 
     @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
     public void iAssertThatNoEntityIsLinkedToCaseOnTheCurrentEntityViewOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
@@ -638,12 +650,6 @@ public class BackOfficeStepDefs {
         customersPage.chooseFirstCustomerCheckbox();
     }
 
-    @When("^I get and store first Customer Id on Customers Page$")
-    public void iGetAndStoreFirstCustomerIdOnCustomersPage() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.getFirstAvailableCustomerId();
-    }
-
     @When("^I link Customer To new Alert on Customers Page \\(Mass Action\\)$")
     public void iLinkCustomerToNewAlertOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
@@ -658,7 +664,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -966,11 +972,11 @@ public class BackOfficeStepDefs {
         customerDetailsPage.fillRequiredToCreateNewCaseFields();
     }
 
-    @When("I link Customer To new {string} Case on Customers Page - Mass Action")
-    public void iLinkCustomerToNewCaseOnCustomersPageMassAction(String caseType) {
+    @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToNewCaseIcon();
-        customersPage.fillRequiredToCreateNewCaseFields(caseType);
+        customersPage.fillRequiredToCreateNewCaseFields("case type");
     }
 
     @When("^I link Customer to new Case on Customer Details Page$")
@@ -1002,14 +1008,6 @@ public class BackOfficeStepDefs {
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
         customersPage.getSecondCaseName();
-    }
-
-    @When("^I link Customer to remembered Existing Case on Customers Page \\(Mass Action\\)$")
-    public void iLinkCustomerToRememberedExistingCaseOnCustomersPageMassAction() {
-        customersPage = CustomersPage.initCustomersPage();
-        customersPage.clickLinkCustomerToExistingCaseIcon();
-        customersPage.findCaseById(scenarioDataContainer.getValue("caseId"));
-        customersPage.selectFirstCase();
     }
 
     @When("^I link Account To new Case in Summary tab on Account Details Page$")
@@ -1175,7 +1173,7 @@ public class BackOfficeStepDefs {
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
         cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%C%");
+        cardDetailsPage.findCaseById("%A%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }
@@ -1199,7 +1197,7 @@ public class BackOfficeStepDefs {
     public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
         employeeDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        employeeDetailsPage.findCaseById("%C%");
+        employeeDetailsPage.findCaseById("%A%");
         employeeDetailsPage.getFirstCaseName();
         employeeDetailsPage.selectFirstCase();
     }
@@ -1324,6 +1322,7 @@ public class BackOfficeStepDefs {
     @When("^I attach document on Associated Party Details Page$")
     public void iAttachDocumentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickAttachFileButton();
         associatedPartyDetailsPage.fillRequiredToAttachFileFields();
         associatedPartyDetailsPage.clickSave();
     }
@@ -1599,15 +1598,33 @@ public class BackOfficeStepDefs {
         customerDetailsPage.getCaseName();
     }
 
-    @When("I select the create {} Associated Party button")
-    public void iSelectTheCreateTypeAssociatedPartyButton(String type) {
-        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.createAssociationParty(type);
+    @When("^I adjust Crime Terror flag with \"(.*)\"$")
+    public void iAdjustCrimeTerrorFlagWith(String ctFlag) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setCrimeTerrorFlag(ctFlag);
     }
 
-    @When("I fill the New Associated Party pop up window's fields for {}")
-    public void iFillTheNewAssociatedPartyPopUpWindowSFields(String type) {
-        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillTheAssociatedPartyPopUp(type);
+    @When("^I adjust On Other Watchlist flag with \"(.*)\"$")
+    public void iAdjustOnOtherWatchlistFlagWith(String oowFlag) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setOowFlag(oowFlag);
+    }
+
+    @When("^I adjust PEP flag with \"(.*)\"$")
+    public void iAdjustPepFlagWith(String pepStatus) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setPepStatus(pepStatus);
+    }
+
+    @When("^I adjust PEP type flag with \"(.*)\"$")
+    public void iAdjustPepTypeWith(String pepType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setPepType(pepType);
+    }
+
+    @When("^I adjust sanctioned flag with \"(.*)\"$")
+    public void iAdjustSanctionedFlagWith(String sanctioned) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.setSanctionedFlag(sanctioned);
     }
 }
