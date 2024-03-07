@@ -113,27 +113,37 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public boolean checkValuesOnAlertTable(String customerCategoryCodeSource,String flag) throws InterruptedException {
-        Thread.sleep(1000 * 5);
-        if (flag.equals("null")) {
-            netRevealDatabase.loadQueryResultSet("select"
-                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
-                    + " alert_identifier, alert_tag"
-                    + " from alert_header"
-                    + " where customer_id like "
-                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
-                    + "and alert_tag is Null"
-                    + " order by ww_creation_timestamp limit 20;");
-        } else {
-            netRevealDatabase.loadQueryResultSet("select"
-                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
-                    + " alert_identifier, alert_tag"
-                    + " from alert_header"
-                    + " where customer_id like "
-                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
-                    + "and alert_tag like '" + flag + "'"
-                    + " order by ww_creation_timestamp limit 20;");
+        boolean querySuccess = false;
+        int timeout = 0;
+        while (!querySuccess) {
+            if (flag.equals("null")) {
+                netRevealDatabase.loadQueryResultSet("select"
+                        + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                        + " alert_identifier, alert_tag"
+                        + " from alert_header"
+                        + " where customer_id like "
+                        + "'" + scenarioDataContainer.getValue("customerId") + "'"
+                        + "and alert_tag is Null"
+                        + " order by ww_creation_timestamp limit 20;");
+            } else {
+                netRevealDatabase.loadQueryResultSet("select"
+                        + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                        + " alert_identifier, alert_tag"
+                        + " from alert_header"
+                        + " where customer_id like "
+                        + "'" + scenarioDataContainer.getValue("customerId") + "'"
+                        + "and alert_tag like '" + flag + "'"
+                        + " order by ww_creation_timestamp limit 20;");
+            }
+            ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "customer_category_code");
+            if (!customerCategoryCode.isEmpty() || timeout == 15) {
+                querySuccess = true;
+            } else {
+                timeout++;
+                Thread.sleep(1000 * 5);
+            }
         }
-
         ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "customer_category_code");
         ArrayList<String> alertIdentifier = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -145,6 +155,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             assertThat(customerCategoryCode.get(0).equals(customerCategoryCodeSource)).isTrue();
             assertThat(alertIdentifier.get(0).equals(scenarioDataContainer.getValue("alertId"))).isTrue();
             if (flag.equals("null")) {
+
                 assertThat(alertTag.get(0)).isNull();
             } else {
                 assertThat(alertTag.get(0).equals(flag)).isTrue();

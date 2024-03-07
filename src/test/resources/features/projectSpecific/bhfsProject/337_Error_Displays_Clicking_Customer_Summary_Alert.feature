@@ -1,9 +1,9 @@
-#mvn clean verify -Dcucumber.filter.tags="@337_Add_Reopened_Status_To_WLM_High_Priority" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@337_Error_Displays_Clicking_Customer_Summary_Alert.feature" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@337_Add_Reopened_Status_To_WLM_High_Priority
+@337_Error_Displays_Clicking_Customer_Summary_Alert.feature
 @BHFS-4380
 @screenshot
 
