@@ -120,7 +120,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
-        Thread.sleep(1000 * 60);
+        Thread.sleep(1000 * 5);
     }
 
     public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,
