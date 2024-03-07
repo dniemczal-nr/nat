@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
@@ -42,17 +43,31 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public boolean checkTimestampsForId() {
         netRevealDatabase.loadQueryResultSet("SELECT \n"
-                        + "latest_open_timestamp, ww_creation_timestamp\n"
-                        + "FROM\n"
-                        + "ALERT_HEADER\n"
-                        + "WHERE\n"
-                        + "alert_identifier = '" + scenarioDataContainer.getValue("alertId") + "';");
+                + "latest_open_timestamp, ww_creation_timestamp\n"
+                + "FROM\n"
+                + "ALERT_HEADER\n"
+                + "WHERE\n"
+                + "alert_identifier = '" + scenarioDataContainer.getValue("alertId") + "';");
 
         ArrayList<String> latestOpenTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "latest_open_timestamp");
         ArrayList<String> wwCreationTimestamp = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "ww_creation_timestamp");
-        if ( latestOpenTimestamp.toString().equals(wwCreationTimestamp.toString())) {
+        if (latestOpenTimestamp.toString().equals(wwCreationTimestamp.toString())) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkPrescreenFlag() {
+        netRevealDatabase.loadQueryResultSet("select prescreen_flag"
+                + "from bhfs_customers_ext"
+                + "where customer_id = '" + scenarioDataContainer.getValue("customerId") + "';");
+
+        ArrayList<String> prescreenFlag = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "prescreen_flag");
+        if (prescreenFlag.toString().equals("PR")) {
             return true;
         } else {
             return false;
@@ -98,28 +113,60 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return lookupDesc.get(0);
     }
 
-    public boolean checkValuesOnAlertTable(String customerCategoryCodeSource,String flag) throws InterruptedException {
-        Thread.sleep(1000 * 5);
-        if (flag.equals("null")) {
+    public void checkCustomerOnTable() throws InterruptedException {
+        boolean querySuccess = false;
+        int timeout = 0;
+        while (!querySuccess) {
             netRevealDatabase.loadQueryResultSet("select"
                     + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
                     + " alert_identifier, alert_tag"
                     + " from alert_header"
                     + " where customer_id like "
-                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
-                    + "and alert_tag is Null"
+                    + "'" + scenarioDataContainer.getValue("customerId") + "'"
                     + " order by ww_creation_timestamp limit 20;");
-        } else {
-            netRevealDatabase.loadQueryResultSet("select"
-                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
-                    + " alert_identifier, alert_tag"
-                    + " from alert_header"
-                    + " where customer_id like "
-                    + "'" + scenarioDataContainer.getValue("customerId")  + "'"
-                    + "and alert_tag like '" + flag + "'"
-                    + " order by ww_creation_timestamp limit 20;");
+            ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "customer_category_code");
+            if (!customerCategoryCode.isEmpty() || timeout == 15) {
+                querySuccess = true;
+            } else {
+                timeout++;
+                Thread.sleep(1000 * 5);
+            }
         }
+    }
 
+    public boolean checkValuesOnAlertTable(String customerCategoryCodeSource, String flag) throws InterruptedException {
+        boolean querySuccess = false;
+        int timeout = 0;
+        while (!querySuccess) {
+            if (flag.equals("null")) {
+                netRevealDatabase.loadQueryResultSet("select"
+                        + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                        + " alert_identifier, alert_tag"
+                        + " from alert_header"
+                        + " where customer_id like "
+                        + "'" + scenarioDataContainer.getValue("customerId") + "'"
+                        + "and alert_tag is Null"
+                        + " order by ww_creation_timestamp limit 20;");
+            } else {
+                netRevealDatabase.loadQueryResultSet("select"
+                        + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                        + " alert_identifier, alert_tag"
+                        + " from alert_header"
+                        + " where customer_id like "
+                        + "'" + scenarioDataContainer.getValue("customerId") + "'"
+                        + "and alert_tag like '" + flag + "'"
+                        + " order by ww_creation_timestamp limit 20;");
+            }
+            ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "customer_category_code");
+            if (!customerCategoryCode.isEmpty() || timeout == 15) {
+                querySuccess = true;
+            } else {
+                timeout++;
+                Thread.sleep(1000 * 5);
+            }
+        }
         ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "customer_category_code");
         ArrayList<String> alertIdentifier = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -131,6 +178,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             assertThat(customerCategoryCode.get(0).equals(customerCategoryCodeSource)).isTrue();
             assertThat(alertIdentifier.get(0).equals(scenarioDataContainer.getValue("alertId"))).isTrue();
             if (flag.equals("null")) {
+
                 assertThat(alertTag.get(0)).isNull();
             } else {
                 assertThat(alertTag.get(0).equals(flag)).isTrue();
@@ -151,7 +199,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "BVD_SOURCE_DATE "
                 + "FROM"
                 + " BHFS_CUSTOMERS_EXT "
-                +  "WHERE CUSTOMER_ID = '" + scenarioDataContainer.getValue("customerId") + "'");
+                + "WHERE CUSTOMER_ID = '" + scenarioDataContainer.getValue("customerId") + "'");
 
         ArrayList<String> orbisId = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "ORBIS_ID");
@@ -166,8 +214,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         ArrayList<String> bvdSourceDate = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "BVD_SOURCE_DATE");
         if (orbisId.get(0) != null) {
-            SimpleDateFormat inputDateFormat =  new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
-            SimpleDateFormat outputDateFormat =  new SimpleDateFormat("yyyy-MM-dd");
+            SimpleDateFormat inputDateFormat = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+            SimpleDateFormat outputDateFormat = new SimpleDateFormat("yyyy-MM-dd");
             Date date = inputDateFormat.parse(scenarioDataContainer.getValue("sourceDate"));
             String inputString = scenarioDataContainer.getValue("adminUrl");
             String last7Chars = inputString.substring(inputString.length() - 7);

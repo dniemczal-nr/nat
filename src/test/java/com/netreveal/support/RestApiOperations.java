@@ -15,7 +15,6 @@ import java.util.*;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 
-
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public static RestApiOperations initRestApiOperations() {
@@ -120,7 +119,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
-        Thread.sleep(1000 * 5);
     }
 
     public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,

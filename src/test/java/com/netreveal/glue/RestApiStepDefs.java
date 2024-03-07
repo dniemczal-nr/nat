@@ -1,9 +1,11 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +13,11 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RestApiStepDefs {
+
+    public Utils utils;
+    private TestDataHandler testDataHandler = new TestDataHandler();
+    private DatabaseDataHandler databaseDataHandler = new DatabaseDataHandler();
+    private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
@@ -27,6 +34,17 @@ public class RestApiStepDefs {
             throws InterruptedException {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+        databaseDataHandler.checkCustomerOnTable();
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        File fileToRemove = new File(outputPath);
+        fileToRemove.delete();
     }
 
     @When("I send xml RT messages via REST API from link file {string} and use {string} customer and {string}"

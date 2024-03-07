@@ -5,6 +5,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.IOException;
@@ -61,6 +62,16 @@ public class SshStepDefs {
                 + "<'|wc -l";
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(queueName, response);
+    }
+
+    @When("^I increment endofday by one")
+    public void iIncrementEndofdayByOne() {
+        String command = "cd ../../opt/netreveal/batch/data/acquisition"
+                + "filename=\"endofday.txt\"\ncurrent_date=$(cat \"$filename\")\n"
+                + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
+                + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
+                + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     /**

@@ -21,7 +21,6 @@ Feature: Project Specific - 349 - Check if Close Fail has detailed reasons
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I run action: "Assign To Me"
     And I run action: "Recommend to Fail" with reason: "Fail-customer to resubmit ID&V"
     And I logout
     When I log into NetReveal as "admin"
