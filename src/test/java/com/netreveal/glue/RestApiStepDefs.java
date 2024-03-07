@@ -16,6 +16,7 @@ public class RestApiStepDefs {
 
     public Utils utils;
     private TestDataHandler testDataHandler = new TestDataHandler();
+    private DatabaseDataHandler databaseDataHandler = new DatabaseDataHandler();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
@@ -33,6 +34,7 @@ public class RestApiStepDefs {
             throws InterruptedException {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+        databaseDataHandler.checkCustomerOnTable();
     }
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
