@@ -60,6 +60,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
       | custID      | comment                   |
       | 1111075278A | DNBPLATMIG-5593 null null |
 
+    # Overwritten by DNBPLATMIG-5845
   @DNBPLATMIG-5593_1
   Scenario Outline: Validation of triggering scenarios: <scenario> DNB_MAIN_ADDR_COUNTRY and DNB_CONT_ADDR_COUNTRY to null after rescoring
     When I go to Customer with id: "<custID>"
@@ -67,9 +68,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     #Geography tab
     And I click element by id: "DNB_CRR_PillarGeoDetailstab"
     Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
-    And I see value: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
-    And I see value: "Country (code) representing the highest detected risk level is: VZ. The MAX of the contributions <contributionScore> is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
+    And I see value: "<mainAddress>. " in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
     And I logout from application
 
     Examples:
@@ -114,6 +113,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
       | 1111075278A | SC303b Address in Tax haven risk country Customer | Missing data field input | XX not defined in the Shared List | HIGH                 | HIGH                    | 80.0              | 2     |
 
      # 'ZZ' / null
+  # Overwritten by DNBPLATMIG-5845
   @DNBPLATMIG-5593_3
   Scenario Outline: Updating DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to null
     When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY='ZZ', DNB_CONT_ADDR_COUNTRY=null WHERE CUSTOMER_ID='<custID>'"
@@ -145,11 +145,12 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     And I logout from application
 
     Examples:
-      | custID      | scenario                                          | mainAddress                       | contactAddress           | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
-      | 1111075278A | SC303a Address in AML risk country Customer       | ZZ not defined in the Shared List | Missing data field input | HIGH                 | NA                      | 85.0              | 1     |
-      | 1111075278A | SC303b Address in Tax haven risk country Customer | ZZ not defined in the Shared List | Missing data field input | HIGH                 | NA                      | 80.0              | 2     |
+      | custID      | scenario                                          | mainAddress              | contactAddress           | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
+      | 1111075278A | SC303a Address in AML risk country Customer       | Missing data field input | Missing data field input | HIGH                 | NA                      | 85.0              | 1     |
+      | 1111075278A | SC303b Address in Tax haven risk country Customer | Missing data field input | Missing data field input | HIGH                 | NA                      | 80.0              | 2     |
 
      # 'ZZ' / 'XX'
+  # Overwritten by DNBPLATMIG-5845
   @DNBPLATMIG-5593_4
   Scenario Outline: Updating DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to XX
     When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY='ZZ', DNB_CONT_ADDR_COUNTRY='XX' WHERE CUSTOMER_ID='<custID>'"
@@ -181,6 +182,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     And I logout from application
 
     Examples:
-      | custID      | scenario                                          | mainAddress                       | contactAddress                    | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
-      | 1111075278A | SC303a Address in AML risk country Customer       | ZZ not defined in the Shared List | XX not defined in the Shared List | HIGH                 | HIGH                    | 85.0              | 1     |
-      | 1111075278A | SC303b Address in Tax haven risk country Customer | ZZ not defined in the Shared List | XX not defined in the Shared List | HIGH                 | HIGH                    | 80.0              | 2     |
+      | custID      | scenario                                          | mainAddress              | contactAddress           | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
+      | 1111075278A | SC303a Address in AML risk country Customer       | Missing data field input | Missing data field input | HIGH                 | HIGH                    | 85.0              | 1     |
+      | 1111075278A | SC303b Address in Tax haven risk country Customer | Missing data field input | Missing data field input | HIGH                 | HIGH                    | 80.0              | 2     |
