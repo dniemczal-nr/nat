@@ -11,39 +11,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     
     # Prerequirements
     # Procedure adding entry added in the build
-  # Adding VZ list running in prerequirements
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Validation if VZ list added properly - Database
-    When I select all values from "DNB_CRR_KYC_COUNTRIES" where "CODE='VZ'"
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Validation if VZ list added properly - GUI
-    When I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
-    And I click on tab with label: "Production"
-    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section name: "Production"
-    # + btn to develop list with lists
-    And I click element by id: "bInfoListsParentNode"
-    # CRR_KYCCountries
-    And I click on link with text: "CRR_KYCCountries"
-    # Click to close the list before a next test
-    And I click element by id: "bInfoListsParentNode"
-    And I click button with label: "Manage Data"
-    And I wait here for several seconds
-    Then I see value: "VZ" in field: "shared-list-data-display"
-    And I logout from application
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Refreshing list
-    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
-    And I click button with label: "List Refresh"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
-
-  @DNBPLATMIG-5668_Prerequirements_msg
-  Scenario: Sending message
-    When I send "1" number of messages with name: "DNBPLATMIG-5668_customerWithConnParties.xml"
-    And I logout from application
+    # msg sent in prerequirements
+    # Adding VZ list running in prerequirements
+    # List refreshment added in prerequirements
     
     # Test
     # Validation of elements directly after sending message

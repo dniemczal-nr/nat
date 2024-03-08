@@ -991,6 +991,23 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     }
 
     /**
+     * I go to Customer with id and Organization Unit (orgUnit)
+     *
+     * @throws Throwable exception
+     */
+    @When("^I go to Customer with id: \"([^\"]*)\" and org unit: \"([^\"]*)\"$")
+    public void iGoToCustomerWithIdAndOrgUnit(String id, String orgUnit) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(id, "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        genericStep.iSelectValueFromDropdownList(orgUnit, "ORGUNIT_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
      * I go to Case with id (CASE_IDENTIFIER)
      *
      * @throws Throwable exception

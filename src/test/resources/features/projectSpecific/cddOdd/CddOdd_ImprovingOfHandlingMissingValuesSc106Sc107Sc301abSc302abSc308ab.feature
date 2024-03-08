@@ -11,54 +11,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     # Prerequirements
     # Procedure adding entry added in the build
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Adding lists
-    When I run DB update from file: "<file>"
-
-    Examples:
-      | file                                          |
-      | DNBPLATMIG-5990_CRR_KYCCountries.sql          |
-      | DNBPLATMIG-5990_CRREconomicActivitiesList.sql |
-      | DNBPLATMIG-5990_CRRLegalEntities.sql          |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Validation if list added properly - Database
-    When I select all values from "<tableName>" where "<condition>"
-
-    Examples:
-      | tableName                        | condition                     |
-      | DNB_CRR_KYC_COUNTRIES            | CODE='VZ'                     |
-      | DNB_CRR_ECONOMIC_ACTIVITIES_LIST | RTRIM(LTRIM(CODE)) ='Unknown' |
-      | DNB_CRR_LEGAL_ENTITIES           | CODE='UNKNOWN'                |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Validation if list added properly - GUI - <list>
-    When I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
-    And I click on tab with label: "Production"
-    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section name: "Production"
-    # + btn to develop list with lists
-    And I click element by id: "bInfoListsParentNode"
-    And I click element by text: "<list>"
-    # reset + btn for the next test
-    And I click element by id: "bInfoListsParentNode"
-    And I click button with label: "Manage Data"
-    And I wait here for several seconds
-    Then I see value: "<value>" in field: "shared-list-data-display"
-    And I logout from application
-
-    Examples:
-      | list                       | value   |
-      | CRR_KYCCountries           | VZ      |
-      | CRR_EconomicActivitiesList | Unknown |
-      | CRR_LegalEntities          | UNKNOWN |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario: Refreshing list
-    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
-    And I click button with label: "List Refresh"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
+    # List refreshments added in prerequirements
 
     # Test
 
