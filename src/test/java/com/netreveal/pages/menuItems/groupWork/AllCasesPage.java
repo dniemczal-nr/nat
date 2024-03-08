@@ -329,6 +329,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String minorGroup = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + minorGroup + "')]";
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(minorGroupNameColumn);
         if (utils.isElementPresent(By.xpath(path))) {
             return utils.isElementPresent(By.xpath(path));
