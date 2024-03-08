@@ -201,7 +201,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
     private WebElement trashIcon;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNoteBtn')]/img")
+    @FindBy(xpath = "//span[contains(@id,'AddNote')]//img[contains(@class, 'ab-image')]")
     private WebElement addNoteToAlertButton;
 
     @FindBy(xpath = "//span[contains(@id,'Exclude')]")

@@ -17,6 +17,7 @@ Feature: Permissions - 006 - Alert - Remove Document
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                 |
+      | Date From       | 01/01/2000            |
       | Type/Sub-Type   | Transaction Filtering |
       | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
