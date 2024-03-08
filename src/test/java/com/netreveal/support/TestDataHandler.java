@@ -1195,16 +1195,27 @@ public class TestDataHandler {
                                 verificationResult = false;
                             }
                         } else {
-                            localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                            boolean areThereCnmAndNonCnmValues = AlertCheckEntry
+                                    .doesAnyAlertCheckEntryOnListContainValueInField(
+                                            alertCheckEntriesWithSameSubjectId, "Match Reason", "CNM")
+                                    && AlertCheckEntry.doesAnyAlertCheckEntryOnListContainValueInField(
+                                    alertCheckEntriesWithSameSubjectId, "Match Reason", "only (");
+                            ;
+
+                            if (alertCheckEntriesWithSameSubjectId.size() == 2 && areThereCnmAndNonCnmValues) {
+                                localMessage = "SUCCESS - 2 ENTRIES MEET CONDITIONS";
+                            } else {
+                                localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                                logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than "
+                                        + "one DB entry that meets preconditions for the alert associated with the  "
+                                        + "SubjectId. Further verification of the alert aborted.\n(The SQL query "
+                                        + " below returned too much entries for the SubjectId)\n"
+                                        + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
+                                verificationResult = false;
+                            }
                             for (AlertCheckEntry alertCheckEntry : alertCheckEntriesWithSameSubjectId) {
                                 alertCheckEntry.setTestStatus(localMessage);
                             }
-                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one "
-                                    + "DB entry that meets preconditions for the alert associated with the SubjectId. "
-                                    + "Further verification of the alert aborted.\n(The SQL query below returned "
-                                    + "too much entries for the SubjectId)\n"
-                                    + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
-                            verificationResult = false;
                         }
                     } else {
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated "
