@@ -4,7 +4,7 @@
 @Common_AmlSlaDashboardModifications
 @Common_AmlSlaDashboardModificationsTest1
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 1
 
   Background:
     Given I open environment

@@ -4489,6 +4489,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It clicks on the tab with part of the label, when tab is present. It's useful when there is no
+     * type of element (i.e. alert) specified in the test and some elements are visible under particular
+     * tab and on different type these elements are not under this tab i.e. element Last Updated By in
+     * AML - External is visible under Alert Management tab and in rest AML alerts is visible on main page
+     *
+     * @param label e.g. label="Audit Log"
+     */
+    @When("^I click on tab with part of label: \"([^\"]*)\" if it exists$")
+    public void iClickOnTabWithPartOfLabelIfItExists(String label) throws Throwable {
+        String xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
+        try {
+            utils.waitForElementVisibility(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            System.out.println("There is no such label");
+        }
+        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
+    }
+
+    /**
      * Store numeric value from tab with label.
      * <p>HTML snippet to inspect: {@code
      * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
@@ -4497,7 +4516,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Audit Log (1234)" 1234 will be stored as label
      */
-    @And("^I store numeric value from tab with part of the label: \"([^\"]*)\"$")
+    @When("^I store numeric value from tab with part of the label: \"([^\"]*)\"$")
     public void iStoreNumericValueFromTabWithPartOfTheLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"), utils.getOrConvertValue(label));
         utils.waitForElementVisibility(By.xpath(xpath));

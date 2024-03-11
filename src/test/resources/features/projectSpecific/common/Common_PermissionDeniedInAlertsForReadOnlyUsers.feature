@@ -17,9 +17,9 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
     And I click button with label: "Search"
     And I click icon button with hint: "Other Details"
     Then I see value: "Permission denied" in field: "pairRight fieldspan_EIM_AlertListOtherDetails_LastUpdatedBy" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I click on first link in field "ALERT_IDENTIFIER" in section name: "<sectionName>"
-    And I click on tab with part of label: "Alert Management"
+    When I click icon button with hint: "Close" in popup section
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "<sectionName>"
+    And I click on tab with part of label: "Alert Management" if it exists
     Then I see following values in field
       | VALUE             | FIELD NAME               |
       | Permission denied | <assignedToFieldName>    |

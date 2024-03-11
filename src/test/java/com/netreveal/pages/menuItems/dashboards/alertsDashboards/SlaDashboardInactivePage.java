@@ -75,9 +75,16 @@ public class SlaDashboardInactivePage extends CommonNetRevealPage<SlaDashboardIn
     }
 
     public int getTotalSum() {
-        int sum = 0;
-        for (int i = 0; i < totalSumsOnCddAndWlmTabs.size(); i++) {
-            sum = sum + Integer.parseInt(totalSumsOnCddAndWlmTabs.get(i).getText());
+        int sum;
+        try {
+            //in inactive AML Dashboard Page totalSum is given
+            sum = Integer.parseInt(totalSum.getText());
+        } catch (Exception e) {
+            //in WLM and CDD it has to be counted
+            sum = 0;
+            for (int i = 0; i < totalSumsOnCddAndWlmTabs.size(); i++) {
+                sum = sum + Integer.parseInt(totalSumsOnCddAndWlmTabs.get(i).getText());
+            }
         }
         return sum;
     }

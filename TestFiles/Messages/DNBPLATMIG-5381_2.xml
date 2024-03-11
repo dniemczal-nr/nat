@@ -1,5 +1,5 @@
 <Message>
-<Id><![CDATA[TESTID0001]]]></Id>
+<Id><![CDATA[TESTID0002]]]></Id>
 <Type><![CDATA[XML]]></Type>
 <Sequence><![CDATA[Daily-EXTERNAL_ALERT-Data]]></Sequence>
 <Data><![CDATA[<txn>
@@ -13,11 +13,11 @@
   <DomainCode>AML-EXTERNAL</DomainCode>
   <OrgUnitCode>PBNO</OrgUnitCode>
   <AlertText>EA17 - Transactions with financial havens</AlertText>
-  <CustomerSourceUniqueId>PMNODN210211510014944A_TEST_40</CustomerSourceUniqueId>
+  <CustomerSourceUniqueId>PBNODN210211510014944A_TEST_40</CustomerSourceUniqueId>
   <CustomerSourceRefId>02096044844_TEST_40</CustomerSourceRefId>
   <CustomerName>PATRICK CHINAMASA</CustomerName>
   <CustomerSegment>BU</CustomerSegment>
-  <CustomerOrgunitCode>PMNO</CustomerOrgunitCode>
+  <CustomerOrgunitCode>PBNO</CustomerOrgunitCode>
   <AccountSourceUniqueId>ACCTEST-533-20090105</AccountSourceUniqueId>
   <AccountSourceRefId>REFACCTEST53320090105</AccountSourceRefId>
   <AccountSegment></AccountSegment>
