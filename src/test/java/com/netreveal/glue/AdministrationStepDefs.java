@@ -3,16 +3,20 @@ package com.netreveal.glue;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.authentication.groupSubpages.GroupDetailsPage;
+import com.netreveal.pages.menuItems.administration.authentication.groupSubpages.GroupRolesPage;
 import com.netreveal.pages.menuItems.administration.authorisation.OrganisationalUnitsPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
+import com.netreveal.support.helperRecords.Role;
 import com.netreveal.support.pages.OrganisationalUnitsPageSupport;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.HashSet;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -121,5 +125,32 @@ public class AdministrationStepDefs {
         var organisationalUnitsPage = OrganisationalUnitsPage.initOrganisationalUnitsPage();
         var organisationalUnitsPageSupport = OrganisationalUnitsPageSupport.getSupport(organisationalUnitsPage);
         organisationalUnitsPageSupport.test(orgunitsRows);
+    }
+
+    @When("^I check for presence of the \"([^\"]*)\" group$")
+    public void iCheckForPresenceOfTheGroup(String groupName) {
+        var groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.searchGroupWithName(groupName);
+    }
+
+    @When("I click on the first group displayed")
+    public void iClickOnTheFirstGroupDisplayed() {
+        var groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectFirstAvailableGroup();
+    }
+
+    @When("^I navigate to \"([^\"]*)\" tab on the group screen$")
+    public void iNavigateToTabOnTheGroupScreen(String groupScreenTab) {
+        var groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.navigateToSpecifiedTab(groupScreenTab);
+    }
+
+    @Then("I check for presence of the following role")
+    public void iCheckForPresenceOfTheFollowingRole(List<List<String>> roleDefinition) {
+        Role expectedRoleDefinition = new Role(roleDefinition.get(0));
+        var groupRolesPage = GroupRolesPage.initGroupRolesPage();
+        HashSet<Role> actualRoleDefinitions = groupRolesPage.getRolesForThisGroup();
+        boolean contains = actualRoleDefinitions.contains(expectedRoleDefinition);
+        assertThat(contains).isTrue();
     }
 }

@@ -61,4 +61,8 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
         return "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
     }
+
+    public void selectFirstAvailableGroup() {
+        groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a")).click();
+    }
 }
