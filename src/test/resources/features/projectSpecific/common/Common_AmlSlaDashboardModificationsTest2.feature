@@ -1,10 +1,10 @@
 @all
-#@common
+@common
 @P2
 @Common_AmlSlaDashboardModifications
 @Common_AmlSlaDashboardModificationsTest2
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 2
 
   Background:
     Given I open environment
@@ -83,16 +83,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
       | EA17         | EA17 - Transactions with financial havens | 3_Low    | 10  | Working Day | PBNO - Norway PB | PBNO             | PMNO - Norway PM | PMNO           |
 
   @DNBPLATMIG-5381_2
-  Scenario: Recalculating SLA and Due Date
-     # View: Alerts List
-    When I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_Alerts_SLA_Dashboard_AlertsListButton40_spanicon"
-    And I enter value: "<detectionScenario>" to filter field: "Detection Scenario"
-    And I click on checkbox with name: "allbox_DNB_AlertsSLADashboardListView2_interactiveListTable"
-    And I click button with label: "Recalculate SLA and Due Date"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
-
-  @DNBPLATMIG-5381_2
   Scenario Outline: Recalculating SLA and Due Date - validation when SLA is valid
      # View: Alerts List
     When I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_Alerts_SLA_Dashboard_AlertsListButton40_spanicon"
@@ -128,7 +118,7 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
   Scenario Outline: Checking Due Date on particular alerts
     When I go to Alert with id: "<alertID>"
     And I click on tab with label: "Alert Management"
-    Then I assert that alert has correct sla equal to: "<days>" based on Created on date and due date
+    Then I assert that alert has correct sla equal to: "<days>" based on Created on date and due date on AML details Page
     And I logout from application
 
     Examples:
