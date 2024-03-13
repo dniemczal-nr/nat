@@ -90,7 +90,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
   # Overwritten by DNBPLATMIG-5845
   @DNBPLATMIG-5593_3
   Scenario Outline: Updating DNB_MAIN_ADDR_COUNTRY to ZZ and DNB_CONT_ADDR_COUNTRY to null
-    When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY='AA', DNB_CONT_ADDR_COUNTRY=null WHERE CUSTOMER_ID='<custID>'"
+    When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY='ZZ', DNB_CONT_ADDR_COUNTRY=null WHERE CUSTOMER_ID='<custID>'"
 
     Examples:
       | custID        |
@@ -153,9 +153,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     And I click on tab with label: "CDD Risk"
     And I click on tab with label: "Geography (X)"
     Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "Main Address: AA <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
-    And I see value: "Contact Address: XX <contactAddress>. Risk Level for code VZ: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
-    And I see value: "Country (code) representing the highest detected risk level is: VZ. The MAX of the contributions <contributionScore> is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
+    And I see value: "Main Address: AA <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: AA <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
+    And I see value: "Contact Address: XX <contactAddress>. Risk Level for code VZ: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: AA <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
+    And I see value: "Country (code) representing the highest detected risk level is: VZ. The MAX of the contributions <contributionScore> is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Main Address: AA <mainAddress>. Risk Level for code VZ: <riskLevelMainAddress>." and rowNo: "<rowNo>"
     And I logout from application
 
     Examples:
