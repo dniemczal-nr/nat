@@ -3,10 +3,12 @@ package com.netreveal.glue;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.authorisation.*;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
+import com.netreveal.support.pages.*;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -112,5 +114,18 @@ public class AdministrationStepDefs {
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         assertThat(importConfigurationPage.isSuccessNotificationPresent()).isTrue();
+    }
+
+    @Then("I check for presence of the following orgunits")
+    public void iCheckForPresenceOfTheFollowingOrgunits(List<List<String>> orgunitsRows) {
+        var organisationalUnitsPage = OrganisationalUnitsPage.initOrganisationalUnitsPage();
+        var organisationalUnitsPageSupport = OrganisationalUnitsPageSupport.getSupport(organisationalUnitsPage);
+        organisationalUnitsPageSupport.test(orgunitsRows);
+    }
+
+    @When("^I check for presence of the \"([^\"]*)\" group$")
+    public void iCheckForPresenceOfTheGroup(String groupName) {
+        var groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.searchGroupWithName(groupName);
     }
 }

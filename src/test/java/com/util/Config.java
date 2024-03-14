@@ -232,6 +232,14 @@ public class Config {
         return getProperty(sUserDataDefaultPassword, false);
     }
 
+    public static String getCusSloOneQueueName() {
+        return getProperty(sCusSloOneQueueName, false);
+    }
+
+    public static String getCusRomOneQueueName() {
+        return getProperty(sCusRomOneQueueName, false);
+    }
+
     public static String getBatchServerUserName(int batchServerNo) {
         switch (batchServerNo) {
             case 2:

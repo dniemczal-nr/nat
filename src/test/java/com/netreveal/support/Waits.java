@@ -103,6 +103,10 @@ public class Waits extends BasePage<Waits> {
         Thread.sleep(1000 * Integer.parseInt(time));
     }
 
+    public void waitForSeconds(int time) throws InterruptedException {
+        waitForSeconds(String.valueOf(time));
+    }
+
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
             waitForElementVisibility(processingField, 5);
