@@ -1259,7 +1259,9 @@ public class TestDataHandler {
                 + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
-                + "sanctions native aliases'\n");
+                + "sanctions native aliases'\n"
+                + "5. 'Match Reason' is consistent with the embedded one in subjectID\n"
+                + "6. If SubjectId starts with '995' we expect that alert will not be generated\n");
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
 
@@ -1703,7 +1705,9 @@ public class TestDataHandler {
                 + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
-                + "sanctions native aliases'\n");
+                + "sanctions native aliases'\n"
+                + "5. 'Match Reason' is consistent with the embedded one in subjectID\n"
+                + "6. If SubjectId starts with '995' we expect that alert will not be generated\n");
         StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
 
@@ -1713,7 +1717,7 @@ public class TestDataHandler {
         List<AlertCheckEntry> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlertCheckEntries());
         List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
         boolean verificationResult = true;
-        List<AlertCheckEntry> alertChecksWithSameSubjectId;
+        List<AlertCheckEntry> alertCheckEntriesWithSameSubjectId;
 
         for (String currentSubjectId : subjectIdListFromRtMessagesFile) {
             List<String> currentAllMatchDataList = new ArrayList<>();
@@ -1727,11 +1731,11 @@ public class TestDataHandler {
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
-                alertChecksWithSameSubjectId = extractListOfAlertChecksWithSameSubjectId(alertsDataFromDb,
+                alertCheckEntriesWithSameSubjectId = extractListOfAlertChecksWithSameSubjectId(alertsDataFromDb,
                         currentSubjectId);
 
-                if (alertChecksWithSameSubjectId.size() > 0) {
-                    Iterator<AlertCheckEntry> iterator = alertChecksWithSameSubjectId.iterator();
+                if (alertCheckEntriesWithSameSubjectId.size() > 0) {
+                    Iterator<AlertCheckEntry> iterator = alertCheckEntriesWithSameSubjectId.iterator();
                     while (iterator.hasNext()) {
                         AlertCheckEntry nextAlertCheckEntry = iterator.next();
                         String corporateIndividual = getInformationFromSubjectId(currentSubjectId,
@@ -1762,14 +1766,14 @@ public class TestDataHandler {
                             }
                         }
                     }
-                    boolean areAllMatchDataNamesOrCheckNameCorrect = alertChecksWithSameSubjectId.size() > 0;
+                    boolean areAllMatchDataNamesOrCheckNameCorrect = alertCheckEntriesWithSameSubjectId.size() > 0;
                     boolean areValuesInAllMatchDataSameAsInFile = true;
                     boolean isMatchReasonValueAsExpected = true;
                     boolean isWatchlistIndexValueAsExpected = true;
 
-                    if (alertChecksWithSameSubjectId.size() >= 1) {
+                    if (alertCheckEntriesWithSameSubjectId.size() >= 1) {
                         String expectedWatchlistId = getInformationFromSubjectId(currentSubjectId, "watchlistId");
-                        iterator = alertChecksWithSameSubjectId.iterator();
+                        iterator = alertCheckEntriesWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
                             AlertCheckEntry nextAlertCheckEntry = iterator.next();
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
@@ -1782,11 +1786,11 @@ public class TestDataHandler {
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
                             }
                         }
-                        isWatchlistIndexValueAsExpected = alertChecksWithSameSubjectId.size() > 0;
+                        isWatchlistIndexValueAsExpected = alertCheckEntriesWithSameSubjectId.size() > 0;
                     }
 
-                    if (alertChecksWithSameSubjectId.size() >= 1) {
-                        iterator = alertChecksWithSameSubjectId.iterator();
+                    if (alertCheckEntriesWithSameSubjectId.size() >= 1) {
+                        iterator = alertCheckEntriesWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
                             AlertCheckEntry nextAlertCheckEntry = iterator.next();
                             List<String> resultOfAllMatchDataCheck
@@ -1803,11 +1807,11 @@ public class TestDataHandler {
                                 currentAllMatchDataList.add(nextAlertCheckEntry.getAllMatchData());
                             }
                         }
-                        areValuesInAllMatchDataSameAsInFile = alertChecksWithSameSubjectId.size() > 0;
+                        areValuesInAllMatchDataSameAsInFile = alertCheckEntriesWithSameSubjectId.size() > 0;
                     }
 
-                    if (alertChecksWithSameSubjectId.size() >= 1) {
-                        iterator = alertChecksWithSameSubjectId.iterator();
+                    if (alertCheckEntriesWithSameSubjectId.size() >= 1) {
+                        iterator = alertCheckEntriesWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
                             AlertCheckEntry nextAlertCheckEntry = iterator.next();
                             List<String> resultOfReasonNameCheck
@@ -1821,16 +1825,16 @@ public class TestDataHandler {
                                 iterator.remove();
                             }
                         }
-                        isMatchReasonValueAsExpected = alertChecksWithSameSubjectId.size() > 0;
+                        isMatchReasonValueAsExpected = alertCheckEntriesWithSameSubjectId.size() > 0;
                     }
 
-                    if (alertChecksWithSameSubjectId.size() > 1) {
-                        iterator = alertChecksWithSameSubjectId.iterator();
+                    if (alertCheckEntriesWithSameSubjectId.size() > 1) {
+                        iterator = alertCheckEntriesWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
                             AlertCheckEntry nextAlertCheckEntry = iterator.next();
                             Map<AlertCheckEntry, String> differences
                                     = compareAlertCheckFromListWithOtherOnesFromSameList(nextAlertCheckEntry,
-                                    alertChecksWithSameSubjectId, "Check Name");
+                                    alertCheckEntriesWithSameSubjectId, "Check Name");
                             if (differences.size() > 0) {
                                 for (Map.Entry<AlertCheckEntry, String> singleDiff : differences.entrySet()) {
                                     if (singleDiff.getValue().equals(" SIC")) {
@@ -1838,18 +1842,18 @@ public class TestDataHandler {
                                                 + "this entry apart from another. The other one has been marked as a "
                                                 + "SUCCESS";
                                         nextAlertCheckEntry.setTestStatus(localMessage);
-                                        alertChecksWithSameSubjectId.remove(singleDiff.getKey());
+                                        alertCheckEntriesWithSameSubjectId.remove(singleDiff.getKey());
                                     }
                                 }
                             }
                         }
                     }
 
-                    if (alertChecksWithSameSubjectId.size() == 1) {
-                        alertChecksWithSameSubjectId.get(0).setTestStatus("SUCCESS");
+                    if (alertCheckEntriesWithSameSubjectId.size() == 1) {
+                        alertCheckEntriesWithSameSubjectId.get(0).setTestStatus("SUCCESS");
                         logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
-                    } else if (alertChecksWithSameSubjectId.size() == 0) {
+                    } else if (alertCheckEntriesWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
                         if (!areAllMatchDataNamesOrCheckNameCorrect) {
                             currentAllMatchDataList.add("- Found 'Check name' entries: ");
@@ -1889,16 +1893,26 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
-                        for (AlertCheckEntry alertCheckEntry : alertChecksWithSameSubjectId) {
+                        boolean areThereCnmAndNonCnmValues = AlertCheckEntry
+                                .doesAnyAlertCheckEntryOnListContainValueInField(
+                                        alertCheckEntriesWithSameSubjectId, "Match Reason", "CNM")
+                                && AlertCheckEntry.doesAnyAlertCheckEntryOnListContainValueInField(
+                                alertCheckEntriesWithSameSubjectId, "Match Reason", "only (");
+
+                        if (alertCheckEntriesWithSameSubjectId.size() == 2 && areThereCnmAndNonCnmValues) {
+                            localMessage = "SUCCESS - 2 ENTRIES MEET CONDITIONS";
+                        } else {
+                            localMessage = "NOT ONLY THIS ENTRY MEETS THE TEST CONDITIONS";
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than "
+                                    + "one DB entry that meets preconditions for the alert associated with the  "
+                                    + "SubjectId. Further verification of the alert aborted.\n(The SQL query "
+                                    + " below returned too much entries for the SubjectId)\n"
+                                    + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
+                            verificationResult = false;
+                        }
+                        for (AlertCheckEntry alertCheckEntry : alertCheckEntriesWithSameSubjectId) {
                             alertCheckEntry.setTestStatus(localMessage);
                         }
-                        logWarnAndBuildFinalMessage(new StringBuilder("  >>> WARNING >>> There is more than one DB "
-                                + "entry that meets preconditions for the alert associated with the SubjectId. Further"
-                                + " verification of the alert aborted.\n(The SQL query below returned too much "
-                                + " entries for the SubjectId)\n"
-                                + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
-                        verificationResult = false;
                     }
                 } else {
                     logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert associated with"
@@ -2044,7 +2058,8 @@ public class TestDataHandler {
         return subjectId;
     }
 
-    public void changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds)
+    public void changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(String customerTestFileName, String
+            fileWithUsedIds)
             throws Exception {
         String customersPath = Config.getCustomerTestFilesPath();
         List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomersFile(customerTestFileName);
@@ -2198,7 +2213,8 @@ public class TestDataHandler {
         }
     }
 
-    public LinkedHashMap<String, String> matchColumnNamesWithValues(List<String> columnNameList, String[] valuesArray) {
+    public LinkedHashMap<String, String> matchColumnNamesWithValues(List<String> columnNameList, String[]
+            valuesArray) {
         LinkedHashMap<String, String> resultMap = null;
         if (columnNameList.size() == valuesArray.length) {
             resultMap = new LinkedHashMap<>();
