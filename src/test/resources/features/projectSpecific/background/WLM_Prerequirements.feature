@@ -47,7 +47,7 @@ Feature: WLM - prerequirements
       | 1      | DNBPLATMIG-4786_Customer.xml               |
       # CustId: 123456777LF
       | 1      | DNBPLATMIG-5541_SanctionPEPSLFPEP.xml      |
-      # CustId: 111111
+      # CustId: DNBPLATMIG43251
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml      |
-      # CustId: 11111111
+      # CustId: DNBPLATMIG43252
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml    |

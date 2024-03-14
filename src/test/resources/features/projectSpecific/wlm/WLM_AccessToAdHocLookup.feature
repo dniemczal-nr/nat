@@ -14,23 +14,24 @@ Feature: [WLM][P2][DNBPLATMIG-4638] WLM - Access to AdHoc lookup
     When I select menu option: "<menuPath>" to call screen
     Then I see page with title: "<pageTitle>"
     And I see following values in dropdown field
-      | VALUE              | DROPDOWN FIELD NAME |
-      | CUST_CN            | DS_ID               |
-      | CUST_DE            | DS_ID               |
-      | CUST_DK            | DS_ID               |
-      | CUST_FI            | DS_ID               |
-      | CUST_GB            | DS_ID               |
-      | CUST_NENO          | DS_ID               |
-      | CUST_NO            | DS_ID               |
-      | CUST_SE            | DS_ID               |
-      | CUST_SG            | DS_ID               |
-      | CUST_US            | DS_ID               |
-      | CUST_VALIDATION    | DS_ID               |
-      | DS_US              | DS_ID               |
-      | FREETEXT_SCREENING | DS_ID               |
-      | SWIFT              | DS_ID               |
-      | SWIFT_ISO_20022_US | DS_ID               |
-      | SWIFT_US           | DS_ID               |
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | CUST_CN                | DS_ID               |
+      | CUST_DE                | DS_ID               |
+      | CUST_DK                | DS_ID               |
+      | CUST_FI                | DS_ID               |
+      | CUST_GB                | DS_ID               |
+      | CUST_NENO              | DS_ID               |
+      | CUST_NO                | DS_ID               |
+      | CUST_SE                | DS_ID               |
+      | CUST_SG                | DS_ID               |
+      | CUST_US                | DS_ID               |
+      | CUST_VALIDATION        | DS_ID               |
+      | DS_US                  | DS_ID               |
+      # Overwritten by DNBPLATMIG-5800
+      | MANUAL_LOOKUPSCREENING | DS_ID               |
+      | SWIFT                  | DS_ID               |
+      | SWIFT_ISO_20022_US     | DS_ID               |
+      | SWIFT_US               | DS_ID               |
     And I logout from application
 
     Examples:

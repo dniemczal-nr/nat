@@ -2,9 +2,9 @@
 @common
 @P2
 @Common_AmlSlaDashboardModifications
-@Common_AmlSlaDashboardModificationsTest2
+@Common_AmlSlaDashboardModificationsTestAMLSLADashboardPage
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 2
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard Page
 
   Background:
     Given I open environment

@@ -2,9 +2,9 @@
 @common
 @P2
 @Common_AmlSlaDashboardModifications
-@Common_AmlSlaDashboardModificationsTest1
+@Common_AmlSlaDashboardModificationsNewPageValidation
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 1
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - New Page Validation
 
   Background:
     Given I open environment

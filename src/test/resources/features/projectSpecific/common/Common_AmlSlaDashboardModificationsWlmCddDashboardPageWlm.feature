@@ -2,9 +2,9 @@
 @common
 @P2
 @Common_AmlSlaDashboardModifications
-@Common_AmlSlaDashboardModificationsTest3
+@Common_AmlSlaDashboardModificationsTestWLMCDDDashboardPageWLM
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 3
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard Page (WLM)
 
   Background:
     Given I open environment
@@ -36,24 +36,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications Test 3
       | WLM Scenario | SANCTIONS   | WLM - Employee | 9   | AMNO    | WLM_EMP        |
       | WLM Scenario | PEP         | WLM - Employee | 11  | AMNO    | WLM_EMP        |
       | WLM Scenario | SELFPEP     | WLM - Employee | 12  | AMNO    | WLM_EMP        |
-
-  @DNBPLATMIG-5381_3
-  Scenario Outline: Adding exemplary CDD scenario
-    When I click arrow icon button with hint: "Add New Scenario" and choose text link: "<textLink>"
-    And I select value: "<typeSubtype>" from dropdown list with name: "V_DOMAIN_CODE" in popup section
-    And I enter value: "<sla>" to text field: "V_SLA_DAYS" in popup section
-    And I select value: "<orgUnit>" from tokenized list with name: "DNB_WLM_CDD_Scenarios_SLA_AddOrgunitCode_1_tokenised_dropdown_DNB_WLM_CDD_Scenarios_SLA_AddNewCDDScenario_select_tokenised_chosen" in popup section
-    And I click button with label: "Add Scenario" in popup section
-    Then I see value: "<sla>" in field: "SLA_DESCRIPTION" in the table
-    And I see value: "<typeSubtype>" in field: "DOMAIN_ID" in the table
-    When I click button with label: "Audit Log"
-    Then I see value: "Add Scenario (Mass Action)" in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_TypeAction" in the table
-    And I see value: "New Scenario PEP_OTHER with domain CDD and org unit <orgUnit> was added." in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_Comment" in the table
-    And I logout from application
-
-    Examples:
-      | textLink     | typeSubtype               | sla | orgUnit |
-      | CDD Scenario | CDD - Customer Acceptance | 11  | AMNO    |
 
   @DNBPLATMIG-5381_3
   Scenario Outline: Editing scenario (Mass Action)

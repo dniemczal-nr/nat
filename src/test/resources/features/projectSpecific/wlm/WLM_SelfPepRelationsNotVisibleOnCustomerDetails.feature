@@ -23,8 +23,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | alertID | custID | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
-      | WCR%    | 111111 | PEP Matches | Confirmed PEP list | International PEP | 1        | 1      |
+      | alertID | custID          | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
+      | WCR%    | DNBPLATMIG43251 | PEP Matches | Confirmed PEP list | International PEP | 1        | 1      |
 
   @DNBPLATMIG-4325_1b
   Scenario Outline: [AC S12] Scenario #1 - PEP Matches
@@ -39,8 +39,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | custID |
-      | 111111 |
+      | custID          |
+      | DNBPLATMIG43251 |
 
   @DNBPLATMIG-4325_1b
   Scenario Outline: [AC S12] Scenario #1 - SELF PEP Matches - Run PEP Relationship Evaluation
@@ -50,8 +50,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | alertID | custID | PEPlabel         | PEPExclList                      | Category          | rowBegin | rowEnd |
-      | WCR%    | 111111 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
+      | alertID | custID          | PEPlabel         | PEPExclList                      | Category          | rowBegin | rowEnd |
+      | WCR%    | DNBPLATMIG43251 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
 
   @DNBPLATMIG-4325_1c
   Scenario Outline: [AC S12] Scenario #1 - SELF PEP Matches - Verifying of PEP Relationship Evaluation
@@ -71,8 +71,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | custID |
-      | 111111 |
+      | custID          |
+      | DNBPLATMIG43251 |
 
   @DNBPLATMIG-4325_2a
   Scenario Outline: [AC S12] Scenario #2 - SELF PEP Matches - run PEP Risk Relationship Evaluation
@@ -89,8 +89,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | alertID | custID   | PEPlabel         | PEPExclList                      | Category          | rowBegin | rowEnd |
-      | WCR%    | 11111111 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
+      | alertID | custID          | PEPlabel         | PEPExclList                      | Category          | rowBegin | rowEnd |
+      | WCR%    | DNBPLATMIG43252 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
 
   @DNBPLATMIG-4325_2c
   Scenario Outline: [AC S12] Scenario #2 - SELF PEP Matches - Verification of PEP Risk Relationship Evaluation
@@ -105,8 +105,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | custID   |
-      | 11111111 |
+      | custID          |
+      | DNBPLATMIG43252 |
 
   @DNBPLATMIG-4325_2b
   Scenario Outline: [AC S12] Scenario #2 - PEP Matches
@@ -141,8 +141,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
       | Comment    | Y           | 5          | Active Relationships Evaluation |
 
     Examples:
-      | alertID | custID   | custName          | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
-      | WCR%    | 11111111 | PATRICK CHINAMASA | PEP Matches | Confirmed PEP list | International PEP | 5        | 5      |
+      | alertID | custID          | custName          | PEPlabel    | PEPExclList        | Category          | rowBegin | rowEnd |
+      | WCR%    | DNBPLATMIG43252 | PATRICK CHINAMASA | PEP Matches | Confirmed PEP list | International PEP | 5        | 5      |
 
   @DNBPLATMIG-4325_3
   Scenario Outline: [AC S12] Scenario #3 - SELF PEP Matches
@@ -169,5 +169,5 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I logout from application
 
     Examples:
-      | alertID | custID | custName      | PEPlabel         | PEPExclList                      | Category          |
-      | WCR%    | 222222 | Test Testeson | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP |
+      | alertID | custID          | custName      | PEPlabel         | PEPExclList                      | Category          |
+      | WCR%    | DNBPLATMIG43253 | Test Testeson | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP |
