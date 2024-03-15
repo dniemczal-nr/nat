@@ -743,6 +743,9 @@ public class BackOfficeStepDefs {
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
     public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.expandAlertsSearchSection();
+        accountDetailPage.clickClearButtonToClearSearchCriteria();
+        accountDetailPage.searchRememberedAlertIdOnAccountDetails();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
 
