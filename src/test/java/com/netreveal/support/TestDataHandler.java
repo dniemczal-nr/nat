@@ -1230,7 +1230,7 @@ public class TestDataHandler {
                             alertCheckEntry.setTestStatus(localMessage);
                         }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> " + localMessage + "\n"
-                                + "(The SQL query below have not returned such alert)\n"
+                                + "(The SQL query below have returned such alert)\n"
                                 + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                         verificationResult = false;
                     } else {
@@ -1488,7 +1488,7 @@ public class TestDataHandler {
                             alertCheckEntry.setTestStatus(localMessage);
                         }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> " + localMessage + "\n"
-                                + "(The SQL query below have not returned such alert)\n"
+                                + "(The SQL query below have returned such alert)\n"
                                 + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                         verificationResult = false;
                     } else {
@@ -1949,7 +1949,7 @@ public class TestDataHandler {
                             alertCheckEntry.setTestStatus(localMessage);
                         }
                         logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> " + localMessage + "\n"
-                                + "(The SQL query below have not returned such alert)\n"
+                                + "(The SQL query below have returned such alert)\n"
                                 + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                         verificationResult = false;
                     } else {
