@@ -3,7 +3,7 @@
 @T3BasePlatform
 @T3_04_01
 
-Feature: 05 Base platform - 01 - Orgunit configuration
+Feature: 04 Base platform - 01 - Orgunit configuration
 
   Background:
     Given I open NetReveal Environment

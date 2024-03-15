@@ -2,17 +2,22 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
-import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.authentication.groupSubpages.GroupDetailsPage;
+import com.netreveal.pages.menuItems.administration.authentication.groupSubpages.GroupRolesPage;
+import com.netreveal.pages.menuItems.administration.authorisation.DomainsPage;
+import com.netreveal.pages.menuItems.administration.authorisation.EditDomainPage;
 import com.netreveal.pages.menuItems.administration.authorisation.OrganisationalUnitsPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.helperRecords.Domain;
+import com.netreveal.support.helperRecords.Role;
 import com.netreveal.support.pages.OrganisationalUnitsPageSupport;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.HashSet;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -20,11 +25,8 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class AdministrationStepDefs {
 
-    private GroupsPage groupsPage;
-    private final Utils utils = new Utils();
     private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private MainMenuPage mainMenuPage;
-    private UsersPage usersPage;
+    private GroupsPage groupsPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
 
@@ -66,24 +68,24 @@ public class AdministrationStepDefs {
         List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
                 Config.getGroupsTestFilesFolderPath() + "/" + groupNamesFile);
         boolean isThereAnyProblem = false;
-        String finalMessage = "";
+        StringBuilder finalMessage = new StringBuilder();
         for (String groupName : groupNamesList) {
             try {
                 groupsPage.searchGroupWithName(groupName);
                 groupsPage.selectGroupWithName(groupName);
                 groupsPage.waitForDisableButtonToBeClickable();
                 groupsPage.clickBackButton();
-                finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
+                finalMessage.append(groupsPage.logSuccessfulGroupSearch(groupName)).append("\n");
             } catch (Exception e) {
-                finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName) + "\n";
+                finalMessage.append(groupsPage.logProblemWithGroup(groupName)).append("\n");
                 e.printStackTrace();
                 isThereAnyProblem = true;
-                mainMenuPage = MainMenuPage.initMainMenuPage();
+                MainMenuPage mainMenuPage = MainMenuPage.initMainMenuPage();
                 mainMenuPage.goToMainMenuSection();
                 mainMenuPage.goToPage("Administration->Authentication->Groups");
             }
         }
-        assertWithMessage(finalMessage).that(isThereAnyProblem).isFalse();
+        assertWithMessage(finalMessage.toString()).that(isThereAnyProblem).isFalse();
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
@@ -121,5 +123,46 @@ public class AdministrationStepDefs {
         var organisationalUnitsPage = OrganisationalUnitsPage.initOrganisationalUnitsPage();
         var organisationalUnitsPageSupport = OrganisationalUnitsPageSupport.getSupport(organisationalUnitsPage);
         organisationalUnitsPageSupport.test(orgunitsRows);
+    }
+
+    @When("^I check for presence of the \"([^\"]*)\" group$")
+    public void iCheckForPresenceOfTheGroup(String groupName) {
+        var groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.searchGroupWithName(groupName);
+    }
+
+    @When("I click on the first group displayed")
+    public void iClickOnTheFirstGroupDisplayed() {
+        var groupsPage = GroupsPage.initGroupsPage();
+        groupsPage.selectFirstAvailableGroup();
+    }
+
+    @When("^I navigate to \"([^\"]*)\" tab on the group screen$")
+    public void iNavigateToTabOnTheGroupScreen(String groupScreenTab) {
+        var groupDetailsPage = GroupDetailsPage.initGroupDetailsPage();
+        groupDetailsPage.navigateToSpecifiedTab(groupScreenTab);
+    }
+
+    @Then("I check for presence of the following role")
+    public void iCheckForPresenceOfTheFollowingRole(List<List<String>> roleDefinition) {
+        Role expectedRoleDefinition = new Role(roleDefinition.get(0));
+        var groupRolesPage = GroupRolesPage.initGroupRolesPage();
+        HashSet<Role> actualRoleDefinitions = groupRolesPage.getRolesForThisGroup();
+        boolean contains = actualRoleDefinitions.contains(expectedRoleDefinition);
+        assertThat(contains).isTrue();
+    }
+
+    @Then("^I open the expected \"([^\"]*)\"$")
+    public void iOpenTheExpected(String domainName) {
+        var domainsPage = DomainsPage.initDomainsPage();
+        domainsPage.clickOnTheDomain(domainName);
+    }
+
+    @Then("I check for presence of the following domain with its parent on edit domain screen")
+    public void iCheckForPresenceOfTheFollowingDomainWithItsParentOnEditDomainScreen(List<List<String>> domainsDefinition) {
+        Domain expectedDomain = new Domain(domainsDefinition.get(0));
+        var editDomainpage = EditDomainPage.initEditDomainPage();
+        Domain actualDomain = editDomainpage.getDomainInformation();
+        assertThat(actualDomain).isEqualTo(expectedDomain);
     }
 }
