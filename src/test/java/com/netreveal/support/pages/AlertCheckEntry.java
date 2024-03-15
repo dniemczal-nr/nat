@@ -49,6 +49,14 @@ public class AlertCheckEntry {
         return matchReason;
     }
 
+    public String getAutoTestId() {
+        return autoTestId;
+    }
+
+    public String getTestStatus() {
+        return testStatus;
+    }
+
     public AlertCheckEntry(String alertId, String autoTestId, String matchScore, String subjectName, String subjectId,
                            String listName, String checkName, String allMatchData, String sourceSystem,
                            String watchlistIndex, String matchReason) {
@@ -145,7 +153,7 @@ public class AlertCheckEntry {
         this.actionNotInAuditLog = actionNotInAuditLog;
     }
 
-    public void setValues(String field, String value) {
+    public void setFieldValue(String field, String value) {
         switch (field) {
             case "Alert Id":
                 alertId = value;
@@ -195,6 +203,44 @@ public class AlertCheckEntry {
         }
     }
 
+    public String getFieldValue(String field) {
+        switch (field) {
+            case "Alert Id":
+                return getAlertId();
+            case "AutoTest Id":
+                return getAutoTestId();
+            case "Status":
+                return getStatus();
+            case "Number Of Matches":
+                return getNumberOfMatches();
+            case "Type/SubType":
+                return getTypeSubType();
+            case "Action In AuditLog":
+                return getActionInAuditLog();
+            case "Action Not In AuditLog":
+                return getActionNotInAuditLog();
+            case "Match Score":
+                return getMatchScore();
+            case "Subject Name":
+                return getSubjectName();
+            case "Subject Id":
+                return getSubjectId();
+            case "List Name":
+                return getListName();
+            case "Check Name":
+                return getCheckName();
+            case "All Match Data":
+                return getAllMatchData();
+            case "Source System":
+                return getSourceSystem();
+            case "Match Reason":
+                return getMatchReason();
+            default:
+                System.out.println("AlertCheckEntry.getFieldValue() - NO SUCH FIELD");
+                return null;
+        }
+    }
+
     public HashMap<String, String> getAlertCheckEntryDataAsMap() {
         HashMap<String, String> alertCheckEntryData = new HashMap<>();
         alertCheckEntryData.put("alertId", this.alertId);
@@ -212,9 +258,10 @@ public class AlertCheckEntry {
         return alertCheckEntryData;
     }
 
-    public static boolean doesAlertCheckEntryListContainSubjectId(List<AlertCheckEntry> list, String subjectId) {
+    public static boolean doesAnyAlertCheckEntryOnListContainValueInField(List<AlertCheckEntry> list, String field,
+                                                                          String value) {
         for (AlertCheckEntry alertCheckEntry : list) {
-            if (alertCheckEntry.getSubjectId().equals(subjectId)) {
+            if (alertCheckEntry.getFieldValue(field).contains(value)) {
                 return true;
             }
         }

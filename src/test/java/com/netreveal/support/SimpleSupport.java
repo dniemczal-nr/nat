@@ -204,7 +204,7 @@ public class SimpleSupport {
         for (Map<String, String> fieldMap : listOfFieldMaps) {
             String field = fieldMap.get("field");
             String value = fieldMap.get("value");
-            phantomAlertCheckEntry.setValues(field, value);
+            phantomAlertCheckEntry.setFieldValue(field, value);
         }
     }
 
