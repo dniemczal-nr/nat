@@ -399,6 +399,7 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
   @DNBPLATMIG-2779
   Scenario Outline: Preparing data - alerts with status Awaiting Information
     When I log into application by login: "<user>" and password: "<password>"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -413,6 +414,8 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
     And I click WLM Key Action button with label: "Request For Information"
     And I enter random value to text field: "COMMENT"
     And I click button with label: "Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
 
     Examples:
       | user      | password  |
@@ -454,8 +457,9 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-3399
-  Scenario: [AC S7][DNBPLATMIG-3399] The Reason value populated in Audit log for mass close action is not displayed correctly
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+  Scenario Outline: [AC S7][DNBPLATMIG-3399] The Reason value populated in Audit log for mass close action is not displayed correctly
+    When I log into application by login: "<user>" and password: "Password1"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -470,10 +474,14 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
     And I click on select check box in row: "3" in section name: "Matching Alerts"
     And I store value in field: "ALERT_IDENTIFIER" in row: "3" in section name: "Matching Alerts"
     And I click arrow icon button with hint: "Mass Close" and choose text link: "AML - Close"
-    Then I select value: "Duplicate" from dropdown list with name: "REASON_CODE" in popup section
+    And I select value: "Duplicate" from dropdown list with name: "REASON_CODE" in popup section
     And I enter value: "Test" to text field: "COMMENT" in popup section
     And I click element by id: "DNB_AML_AllAlerts_MassClosePopUpDNB_AML_MassClose_SaveMassAction10_spanicon"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I select tab: "Audit" in Assemble and View Alert Information menu
-    And I see value: "Mass Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    Then I see value: "Mass Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
+
+    Examples:
+      | user                         |
+      | dnb_norwegian_aml_controller |

@@ -15,7 +15,8 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Adding exemplary CDD scenario
-    When I click arrow icon button with hint: "Add New Scenario" and choose text link: "<textLink>"
+    When I change user: "dnb_aml_analyst" settings if there is force change password screen
+    And I click arrow icon button with hint: "Add New Scenario" and choose text link: "<textLink>"
     And I select value: "<typeSubtype>" from dropdown list with name: "V_DOMAIN_CODE" in popup section
     And I enter value: "<sla>" to text field: "V_SLA_DAYS" in popup section
     And I select value: "<orgUnit>" from tokenized list with name: "DNB_WLM_CDD_Scenarios_SLA_AddOrgunitCode_1_tokenised_dropdown_DNB_WLM_CDD_Scenarios_SLA_AddNewCDDScenario_select_tokenised_chosen" in popup section

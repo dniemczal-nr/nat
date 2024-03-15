@@ -11,8 +11,9 @@ Feature: [BASE][P2][DNBPLATMIG-2345] Common - Permissions for Generic Home Page
     @DNBPLATMIG-1987
   Scenario Outline: [DNBPLATMIG-1987] AML, CDD and WLM Real Time Home Page
     When I log into application by login: "<user>" and password: "<password>"
+    And I change user: "<user>" settings if there is force change password screen
     Then I see section with name: "<section>"
-    And I do not see button with label: "Switch to Generic Homepage"
+    But I do not see button with label: "Switch to Generic Homepage"
     And I logout from application
 
     Examples:
@@ -22,20 +23,30 @@ Feature: [BASE][P2][DNBPLATMIG-2345] Common - Permissions for Generic Home Page
       | dnb_wlm_rt | Password1 | WLM Payments |
 
   @DNBPLATMIG-2345
-  Scenario: ODD Home Page
-    When I log into application by login: "odd_dnb" and password: "Password1"
-    Then I click on tab with label: "ODD Alerts"
-    Then I click on tab with label: "ODD SAR flagged"
-    And I do not see button with label: "Switch to Generic Homepage"
+  Scenario Outline: ODD Home Page
+    When I log into application by login: "<user>" and password: "Password1"
+    And I change user: "<user>" settings if there is force change password screen
+    And I click on tab with label: "ODD Alerts"
+    And I click on tab with label: "ODD SAR flagged"
+    Then I do not see button with label: "Switch to Generic Homepage"
     And I logout from application
 
+    Examples:
+      | user    |
+      | odd_dnb |
+
   @DNBPLATMIG-2345
-  Scenario:  WLM Batch Home Page
-    When I log into application by login: "wlm_batch" and password: "Password1"
-    Then I click on tab with label: "WLM Batch Alerts"
-    Then I click on tab with label: "WLM Alerts CDD/ODD"
-    Then I click on tab with label: "New Relationships To Evaluate"
-    Then I click on tab with label: "Expired Relationships to Evaluate"
-    And I do not see button with label: "Switch to Generic Homepage"
+  Scenario Outline:  WLM Batch Home Page
+    When I log into application by login: "<user>" and password: "Password1"
+    And I click on tab with label: "WLM Batch Alerts"
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I click on tab with label: "New Relationships To Evaluate"
+    And I click on tab with label: "Expired Relationships to Evaluate"
+    Then I do not see button with label: "Switch to Generic Homepage"
     And I logout from application
+
+    Examples:
+      | user    |
+      | odd_dnb |
+
 

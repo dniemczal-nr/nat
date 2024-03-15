@@ -11,6 +11,7 @@ Feature: [AML][P1] Common - Alerts workflows
   @DNBPLATMIG-1702
   Scenario: [DNBPLATMIG-1702] Controller can see Assign and Assign to Me buttons
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I change user: "dnb_norwegian_aml_controller" settings if there is force change password screen
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"

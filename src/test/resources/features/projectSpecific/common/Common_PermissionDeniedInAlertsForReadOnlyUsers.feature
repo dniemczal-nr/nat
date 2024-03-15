@@ -7,10 +7,11 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
 
   Background:
     Given I open environment
-
+    
   @DNBPLATMIG-3989_1
   Scenario Outline: [AC S14] Read-Only users
     When I log into application by login: "<user>" and password: "<password>"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "<view>"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"

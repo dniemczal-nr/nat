@@ -59,8 +59,3 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Common - Change in Org structure for Mark
       | UK Markets              | ORGUNIT_ID          |
       | USA Markets             | ORGUNIT_ID          |
     And I logout from application
-
-
-
-
-

@@ -14,7 +14,8 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
   @DNBPLATMIG-5381_2
   Scenario: EA17 SLA validation
     # AML Scenarios SLA link
-    When I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_AML_SLA30_spanicon"
+    When I change user: "dnb_aml_analyst" settings if there is force change password screen
+    And I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_AML_SLA30_spanicon"
     And I enter value: "EA17" to filter field: "Scenario Code"
     Then I see value: "1 working day" in field: "SLA_DESCRIPTION" in the table
     And I logout from application
