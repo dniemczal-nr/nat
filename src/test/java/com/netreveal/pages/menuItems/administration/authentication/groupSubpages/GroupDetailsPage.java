@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public final class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
+
     @FindBy(xpath = "//a[contains(@id, 'Details')]")
     private WebElement detailsTab;
     @FindBy(xpath = "//a[contains(@id, 'GroupMembers')]")

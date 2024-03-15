@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 
 public final class GroupRolesPage extends CommonNetRevealPage<GroupRolesPage> {
+
     @FindBy(xpath = "//table[contains(@id, 'base_GroupRoles')]/tbody/tr")
     private List<WebElement> rolesRows;
 
