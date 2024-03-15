@@ -1614,7 +1614,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             return false;
         } else {
             String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("accountId") + "')]";
+                    + scenarioDataContainer.getValue("accountNumber") + "')]";
             waits.waitForElementVisibility(firstAvailableToSelectAccount);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1622,7 +1622,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectRememberedAccount() {
         String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("accountId") + "')]";
+                + scenarioDataContainer.getValue("accountNumber") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
