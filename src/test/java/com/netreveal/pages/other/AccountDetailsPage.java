@@ -85,7 +85,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//div[contains(@id, 'EntityAlertsSearch')]//span[contains(@class, 'collapse')]")
     private WebElement expandAlertsSearchArrow;
 
-    @FindBy(xpath = "//input[contains(@id,'EIM_EntityAlertsSearch__EIM_AlertSubjectSearch_ID')]")
+    @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch')]")
     private WebElement searchAlertIdField;
 
     @FindBy(xpath = "//span[contains(@id,'clear')]")
@@ -111,7 +111,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     public void clickClearButtonToClearSearchCriteria() {
         waits.waitForElementToBeClickableAndClick(clearButton);
     }
-
 
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
