@@ -91,6 +91,24 @@ public class SvnStepDefs {
                 sourcePath, "File put by AutoTestFramework");
     }
 
+    @When("I put folder {string} from {string} local test files to SVN {string} folder replacing it if exists")
+    public void iPutFolderFromLocalTestFilesToSvnFolderReplacingItIfExists(String folderName, String source,
+                                                                         String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        if (folderName.contains("remembered:")) {
+            folderName = scenarioDataContainer.getValue(folderName.replace("remembered:", ""));
+        }
+        if (destination.contains("inJenkinsBuildFolder:")) {
+            destination = destination.replace("inJenkinsBuildFolder:", "");
+            destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                    + Config.getJenkinsBuildInfo();
+        }
+
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        svnClient.putLocalFolderOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, folderName,
+                sourcePath, "Folder put by AutoTestFramework");
+    }
+
     @When("I create new directory with current Jenkins Build Info as name in SVN {string} folder")
     public void iCreateNewDirectoryWithCurrentJenkinsBuildInfoAsNameInSvnFolder(String destination) {
         String folderName = Config.getJenkinsBuildInfo();

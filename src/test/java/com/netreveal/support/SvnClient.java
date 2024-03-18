@@ -10,7 +10,7 @@ import org.tmatesoft.svn.core.io.ISVNEditor;
 import org.tmatesoft.svn.core.io.SVNRepository;
 import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
 import org.tmatesoft.svn.core.io.diff.SVNDeltaGenerator;
-import org.tmatesoft.svn.core.wc.SVNWCUtil;
+import org.tmatesoft.svn.core.wc.*;
 
 import java.io.*;
 
@@ -131,6 +131,22 @@ public class SvnClient {
             } else {
                 throw new RuntimeException(e);
             }
+        }
+    }
+
+    public void putLocalFolderOnSvnRepositoryReplacingIfExists(String svnDirectory, String folderName,
+                                                               String localSourcePath, String commitMessage) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            ISVNAuthenticationManager authManager = repository.getAuthenticationManager();
+            ISVNOptions options = SVNWCUtil.createDefaultOptions(true);
+            SVNCommitClient commitClient = new SVNCommitClient(authManager, options);
+            SVNURL destinationURL = repository.getLocation();
+            File localFolder = new File(localSourcePath + File.separator + folderName);
+            commitClient.doImport(localFolder, destinationURL, commitMessage, null,
+                    true, true, SVNDepth.INFINITY);
+        } catch (SVNException e) {
+            e.printStackTrace();
         }
     }
 
