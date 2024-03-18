@@ -7,10 +7,10 @@ import org.openqa.selenium.support.FindBy;
 
 public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
-    @FindBy(id = "EIM_ChangeAlertType__EIM_DescriptionCreateAlert")
+    @FindBy(id = "NORDEIM_ChangeAlertType__EIM_DescriptionCreateAlert")
     private WebElement description;
 
-    @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
+    @FindBy(id = "NORDEIM_ChangeAlertType__DOMAIN_ID")
     private WebElement domainType;
 
     @FindBy(xpath = "//select[@name=\"ORGUNIT_ID\" and contains(@id, \"ORGUNIT_ID\")]")
