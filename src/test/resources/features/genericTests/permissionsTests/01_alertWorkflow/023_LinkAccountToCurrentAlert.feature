@@ -33,7 +33,7 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     And I link Account To current Alert on Accounts Page (Mass Action)
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Alert Details Page
-    Then I assert that remembered Account is present on Alert Details Page
+    Then I assert that remembered Account ID is present on Alert Details Page
     When I select remembered Account on Alert Details Page
     And I navigate to "Alerts" tab on Account Details Page
     Then I assert that Alert with remembered id is present on Account Details Page

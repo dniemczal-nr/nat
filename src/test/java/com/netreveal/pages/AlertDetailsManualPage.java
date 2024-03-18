@@ -1608,7 +1608,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isRememberedAccountPresent() {
+    public boolean isRememberedAccountIdPresent() {
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("accountId") + "')]";
+            waits.waitForElementVisibility(firstAvailableToSelectAccount);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public boolean isRememberedAccountNumberPresent() {
         waits.waitForElementVisibility(accountsSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1621,6 +1633,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectRememberedAccount() {
+        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("accountId") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectRememberedAccountNumber() {
         String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("accountNumber") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
