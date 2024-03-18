@@ -4,8 +4,11 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import static com.util.Config.getLoginURL;
 
 public class LoginPage extends BasePage<LoginPage> {
 
@@ -36,8 +39,11 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = ("//b[contains(text(),'swa Simulation Login Form')]"))
     private WebElement swaSimulationLoginTextISP;
 
+    @FindBy(xpath = "//body/center/h1")
+    private WebElement errorMessage;
+
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private final Utils utils = new Utils();
 
     public static LoginPage initLoginPage() {
         return new LoginPage();
@@ -69,14 +75,20 @@ public class LoginPage extends BasePage<LoginPage> {
 
     public void loginToNetReveal(String username, String password, int tries) {
         boolean success = false;
-        while (!success && tries > 0) {
+        try {
+            while (!success && tries > 0) {
+                fillUsernameAndPassword(username, password);
+                loginButton.click();
+                success = wasLoginSuccessful();
+                tries -= 1;
+            }
+            if (!success) {
+                throw new IllegalStateException("Login Failed");
+            }
+        } catch (TimeoutException e) {
+            open(getLoginURL());
             fillUsernameAndPassword(username, password);
             loginButton.click();
-            success = wasLoginSuccessful();
-            tries -= 1;
-        }
-        if (!success) {
-            throw new IllegalStateException("Login Failed");
         }
     }
 
