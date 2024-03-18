@@ -14,7 +14,7 @@ Feature: [COMMON][P2][DNBPLATMIG-5622] Address field character limit
   @DNBPLATMIG-5622
   Scenario Outline: Creating a new case and linking customer to it
     When I change user: "dnb_aml_analyst" settings if there is force change password screen
-    When I create new Case with narrativeCase: "DNBPLATMIG-5622", type: "AML - Suspicious Activity", organizationUnit: "Norway PB"
+    And I create new Case with narrativeCase: "DNBPLATMIG-5622", type: "AML - Suspicious Activity", organizationUnit: "Norway PB"
     And I am getting Case ID from main content on Case Details Page
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     Then I see link with field: "node noLink" and text: "<address>"
