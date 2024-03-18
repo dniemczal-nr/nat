@@ -12,6 +12,7 @@ Feature: Screen - prerequirements
     And I log into application by login: "admin" and password: "password"
 
   @screen_sendMessage
+    @alamakota1
   Scenario Outline: Sending messages
     When I send "<number>" number of messages with name: "<fileName>"
     And I logout from application
@@ -36,3 +37,5 @@ Feature: Screen - prerequirements
       | 1      | DNBPLATMIG-3983_UK.xml        |
       # SWIFT transactions
       | 7      | SWIFT_transaction_check.txt   |
+      # DS_US alert
+      | 1      | DNBPLATMIG-4706_DSUS.xml      |
