@@ -48,5 +48,3 @@ Feature: [BASE][P2][DNBPLATMIG-2345] Common - Permissions for Generic Home Page
     Examples:
       | user    |
       | odd_dnb |
-
-
