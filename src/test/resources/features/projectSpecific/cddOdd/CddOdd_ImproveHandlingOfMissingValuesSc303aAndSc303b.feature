@@ -159,6 +159,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5593] Improve handling of missing values SC303a
     And I logout from application
 
     Examples:
-      | custID    | orgUnit                 | scenario                                          | mainAddress                    | contactAddress                    | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
-      | 123456789 | Norway Asset Management | SC303a Address in AML risk country Customer       | not defined in the Shared List | XX not defined in the Shared List | HIGH                 | HIGH                    | 85.0              | 1     |
-      | 123456789 | Norway Asset Management | SC303b Address in Tax haven risk country Customer | not defined in the Shared List | XX not defined in the Shared List | HIGH                 | HIGH                    | 80.0              | 2     |
+      | custID    | orgUnit                 | scenario                                          | mainAddress                    | contactAddress                 | riskLevelMainAddress | riskLevelContactAddress | contributionScore | rowNo |
+      | 123456789 | Norway Asset Management | SC303a Address in AML risk country Customer       | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 85.0              | 1     |
+      | 123456789 | Norway Asset Management | SC303b Address in Tax haven risk country Customer | not defined in the Shared List | not defined in the Shared List | HIGH                 | HIGH                    | 80.0              | 2     |

@@ -63,13 +63,15 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I logout from application
 
   @DNBPLATMIG-1572
+    # TODO Extend Scenario with triggering scenarios included in the ticket and check results
   Scenario: [DNBPLATMIG-1572] Check if ODD SAR Section works correctly on Homepage
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    Then I click on tab with label: "ODD SAR flagged"
-    When I enter value: "New" to filter field: "Status"
-    And I enter value: "Cust_Name" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerName_filterCell_0"
-    And I enter value: "Alert_Identifier" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_AlertIdentifier_filterCell_0"
-    And I enter value: "Cust_Id" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerId_filterCell_0"
+    And I click on tab with label: "ODD SAR flagged"
+    And I enter value: "New" to filter field: "Status"
+    And I enter value: "Cust_Name" to filter field: "Customer Name"
+    And I enter value: "Alert_Identifier" to filter field: "Alert Identifier"
+    And I enter value: "Customer ID" to filter field: "Alert Identifier"
+    Then I see at least: "1" rows in section name: "ODD SAR flagged"
     And I logout from application
 
   @DNBPLATMIG-2290

@@ -15,7 +15,7 @@ public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage
 
     @FindBy(xpath = "//input[contains(@name, 'DUE_TIMESTAMP')]")
     WebElement dueDate;
-    
+
     public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
         return new AmlAlertDetailsPage().get();
     }
