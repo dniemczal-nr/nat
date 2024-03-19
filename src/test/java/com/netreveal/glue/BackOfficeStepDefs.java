@@ -698,7 +698,7 @@ public class BackOfficeStepDefs {
     @When("^I get first Account Id on Accounts Page$")
     public void iGetFirstAccountIdOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
-        accountsPage.getFirstAccountName();
+        accountsPage.getFirstAccountId();
     }
 
     @When("^I select first Account checkbox on Accounts Page$")
