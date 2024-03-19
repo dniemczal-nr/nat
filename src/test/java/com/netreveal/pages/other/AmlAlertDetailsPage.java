@@ -9,15 +9,16 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class AmlAlertDetailsPage extends CommonNetRevealPage<AmlAlertDetailsPage> {
-    public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
-        return new AmlAlertDetailsPage().get();
-    }
 
     @FindBy(xpath = "//input[contains(@name, 'CREATED_ON')]")
     WebElement createdOnDate;
 
     @FindBy(xpath = "//input[contains(@name, 'DUE_TIMESTAMP')]")
     WebElement dueDate;
+    
+    public static AmlAlertDetailsPage initAmlAlertDetailsPage() {
+        return new AmlAlertDetailsPage().get();
+    }
 
     public String getCreatedOnDate() {
         //skipping hours

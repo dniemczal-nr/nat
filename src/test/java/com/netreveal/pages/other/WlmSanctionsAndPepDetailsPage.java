@@ -6,15 +6,15 @@ import org.openqa.selenium.support.FindBy;
 
 public class WlmSanctionsAndPepDetailsPage extends CommonNetRevealPage<WlmSanctionsAndPepDetailsPage> {
 
-    public static WlmSanctionsAndPepDetailsPage initWlmSanctionsAndPepDetailsPage() {
-        return new WlmSanctionsAndPepDetailsPage().get();
-    }
-
     @FindBy(xpath = "//input[contains(@name, 'CREATION_TIMESTAMP')]")
     WebElement createdOnDate;
 
     @FindBy(xpath = "//input[contains(@name, 'DUE_TIMESTAMP')]")
     WebElement dueDate;
+
+    public static WlmSanctionsAndPepDetailsPage initWlmSanctionsAndPepDetailsPage() {
+        return new WlmSanctionsAndPepDetailsPage().get();
+    }
 
     public String getCreatedOnDate() {
         return createdOnDate.getAttribute("value");

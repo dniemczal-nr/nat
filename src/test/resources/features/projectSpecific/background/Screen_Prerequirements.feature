@@ -12,7 +12,6 @@ Feature: Screen - prerequirements
     And I log into application by login: "admin" and password: "password"
 
   @screen_sendMessage
-    @alamakota1
   Scenario Outline: Sending messages
     When I send "<number>" number of messages with name: "<fileName>"
     And I logout from application
