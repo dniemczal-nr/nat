@@ -3,16 +3,27 @@ package com.netreveal.glue;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardInactivePage;
 import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardPage;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import java.util.List;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
+    public Utils utils;
+    public DatabaseStepDefs dbStepDefs;
+
+    public DashboardsStepDefs(Utils utils, DatabaseStepDefs dbStepDefs) {
+        this.utils = utils;
+        this.dbStepDefs = dbStepDefs;
+    }
 
     @Then("^I see only alerts with status: \"(.*)\" on Dashboards Page$")
     public void iSeeOnlyAlertsWithStatusOnDashboardsPage(String status) {
@@ -52,9 +63,11 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
     }
 
     @When("^I click on the bar with label: \"(.*)\" on the chart with the title: \"(.*)\"$")
-    public void iClickOnTheBarWithLabelOnTheChartWithTheTitle(String barTitle, String label) {
+    public void iClickOnTheBarWithLabelOnTheChartWithTheTitle(String barTitle, String label)
+            throws NoSuchFieldException {
         SlaDashboardPage slaDashboardPage =
                 SlaDashboardPage.initSlaDashboardPage();
+        barTitle = utils.getOrConvertValue(barTitle);
         String xpath = String.format(slaDashboardPage.getChartBarXpathWithBarTitle(), label, barTitle);
         driver.findElement(By.xpath(xpath)).click();
     }
@@ -116,6 +129,26 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
         SlaDashboardPage slaDashboardPage =
                 SlaDashboardPage.initSlaDashboardPage();
         slaDashboardPage.getTotalSumAndPutItInScenarioDataContainer();
+    }
+
+    @Then("^I assert that sla due date is actually: \"(\\d*)\" working days$")
+    public void iAssertThatSlaDueDateIsActuallyWorkingDays(int numDays) {
+        SlaDashboardPage slaDashboardPage =
+                SlaDashboardPage.initSlaDashboardPage();
+        slaDashboardPage.getAlertCreationTimestampAndPutItInScenarioDataContainer();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        formatter = formatter.withLocale(Locale.ENGLISH);
+        LocalDate date = LocalDate.parse(slaDashboardPage.getAlertCreationTimestampFromScenarioDataContainer(),
+                formatter);
+        int addedDays = 0;
+        while (addedDays < numDays) {
+            date = date.plusDays(1);
+            if (!(date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY)) {
+                addedDays++;
+            }
+        }
+        assertThat(date.format(formatter).equals(slaDashboardPage.getAlertDueDateTimestamp()))
+                .isTrue();
     }
 
 }

@@ -80,6 +80,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4625] Common - Oueuing and Routing
   @DNBPLATMIG-4625_3
   Scenario Outline: Permissions: <user>, <option>
     When I log into application by login: "<user>" and password: "Password1"
+    And I create user with login: "<user>", firstName: "Queue", lastName: "Manager", password: "Password1", groups: "Prg-NR_Denmark_ManageQueues-DNB|Prg-NR_Finland_ManageQueues-DNB|Prg-NR_Germany_ManageQueues-DNB|Prg-NR_Norway_ManageQueues-DNB|Prg-NR_Shanghai_ManageQueues-DNB|Prg-NR_Singapore_ManageQueues-DNB|Prg-NR_Sweden_ManageQueues-DNB|Prg-NR_UK_ManageQueues-DNB|Prg-NR_USA_ManageQueues-DNB" if I can't login
     Then I see menu option: "<option>"
 
     Examples:

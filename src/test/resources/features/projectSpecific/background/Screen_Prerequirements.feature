@@ -36,3 +36,5 @@ Feature: Screen - prerequirements
       | 1      | DNBPLATMIG-3983_UK.xml        |
       # SWIFT transactions
       | 7      | SWIFT_transaction_check.txt   |
+      # DS_US alert
+      | 1      | DNBPLATMIG-4706_DSUS.xml      |

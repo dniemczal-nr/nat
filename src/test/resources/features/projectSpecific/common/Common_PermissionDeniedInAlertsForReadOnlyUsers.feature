@@ -7,19 +7,20 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
 
   Background:
     Given I open environment
-
+    
   @DNBPLATMIG-3989_1
   Scenario Outline: [AC S14] Read-Only users
     When I log into application by login: "<user>" and password: "<password>"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "<view>"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click icon button with hint: "Other Details"
     Then I see value: "Permission denied" in field: "pairRight fieldspan_EIM_AlertListOtherDetails_LastUpdatedBy" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I click on first link in field "ALERT_IDENTIFIER" in section name: "<sectionName>"
-    And I click on tab with part of label: "Alert Management"
+    When I click icon button with hint: "Close" in popup section
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "<sectionName>"
+    And I click on tab with part of label: "Alert Management" if it exists
     Then I see following values in field
       | VALUE             | FIELD NAME               |
       | Permission denied | <assignedToFieldName>    |

@@ -263,7 +263,13 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I click button with label: "Search"
     And I wait for end of the processing
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click AML Key Action button with label: "Assign"
+    # first it's needed to unlink alert before Reassign
+    And I click AML Key Action button with label: "Unlink"
+    And I click button with label: "Save"
+    And I click AML Key Action button with label: "Reassign"
+    # Reassign
+    And I select first value from dropdown list with name: "REASON_CODE"
+    And I click button with label: "Save"
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
@@ -288,8 +294,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status | customer     |
-      | AML - External            | Linked | SAMI ELSSEID |
+      | domain         | status | customer     |
+      | AML - External | Linked | SAMI ELSSEID |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - Linking <type> Alert to <customer>
@@ -345,9 +351,9 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status | customer         |
+      | domain                    | status              | customer         |
       | CDD - Customer Acceptance | Under Investigation | CHARLES TAYLOR   |
-      | CDD - Employee            | New    | Jens Stoltenberg |
+      | CDD - Employee            | New                 | Jens Stoltenberg |
 
   @DNBPLATMIG-3174
   Scenario Outline: WLM Case - removed before Create Altinn Report

@@ -5,9 +5,16 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.other.AmlAlertDetailsPage;
+import com.netreveal.pages.other.WlmSanctionsAndPepDetailsPage;
 import com.netreveal.pages.other.WlmTransactionFilteringAlertDetailsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -18,6 +25,8 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private WlmTransactionFilteringAlertDetailsPage wlmTransactionFilteringAlertDetailsPage;
+    private AmlAlertDetailsPage amlAlertDetailsPage;
+    private WlmSanctionsAndPepDetailsPage wlmSanctionsAndPepDetailsPage;
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -159,13 +168,52 @@ public class AlertStepDefs {
         searchEimUserToAssignAlertPage.rememberFirstUserOnMyFavouriteUsersSection();
     }
 
-    @When("^I assert that alert was assigned to the correct favourite user$")
+    @Then("^I assert that alert was assigned to the correct favourite user$")
     public void iAssertThatAlertWasAssignedToTheCorrectFavouriteUser() {
         searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         wlmTransactionFilteringAlertDetailsPage = WlmTransactionFilteringAlertDetailsPage
                 .initWlmTransactionFilteringAlertDetailsPage();
         assertThat(searchEimUserToAssignAlertPage.getFirstUserOnMyFavouriteUsersSectionFromContainer()
                 .equals(wlmTransactionFilteringAlertDetailsPage.getAssignedToUser())).isTrue();
+    }
+
+    @Then("^I assert that alert has correct sla equal to: \"(\\d*)\" based on Created on date and due date "
+            + "on AML details Page$")
+    public void iAssertThatAlertHasCorrectSlaEqualToBasedOnCreatedOnDateAndDueDateOnAmlDetailsPage(int numDays) {
+        amlAlertDetailsPage = AmlAlertDetailsPage.initAmlAlertDetailsPage();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        formatter = formatter.withLocale(Locale.ENGLISH);
+        //Create on date: String -> LocalDate
+        LocalDate date = LocalDate.parse(amlAlertDetailsPage.getCreatedOnDate(),
+                formatter);
+        int addedDays = 0;
+        while (addedDays < numDays) {
+            date = date.plusDays(1);
+            if (!(date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY)) {
+                addedDays++;
+            }
+        }
+        assertThat(date.format(formatter).equals(amlAlertDetailsPage.getDueDate())).isTrue();
+    }
+
+    @Then("^I assert that alert has correct sla equal to: \"(\\d*)\" based on Created on date and due date "
+            + "on WLM Sanctions and Pep details Page$")
+    public void iAssertThatAlertHasCorrectSlaEqualToBasedOnCreatedOnDateAndDueDateOnWlmSanctionsAndPepDetailsPage(
+            int numDays) {
+        wlmSanctionsAndPepDetailsPage = WlmSanctionsAndPepDetailsPage.initWlmSanctionsAndPepDetailsPage();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        formatter = formatter.withLocale(Locale.ENGLISH);
+        //Create on date: String -> LocalDate
+        LocalDate date = LocalDate.parse(wlmSanctionsAndPepDetailsPage.getCreatedOnDate(),
+                formatter);
+        int addedDays = 0;
+        while (addedDays < numDays) {
+            date = date.plusDays(1);
+            if (!(date.getDayOfWeek() == DayOfWeek.SATURDAY || date.getDayOfWeek() == DayOfWeek.SUNDAY)) {
+                addedDays++;
+            }
+        }
+        assertThat(date.format(formatter).equals(wlmSanctionsAndPepDetailsPage.getDueDate())).isTrue();
     }
 
 }

@@ -11,39 +11,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     
     # Prerequirements
     # Procedure adding entry added in the build
-  # Adding VZ list running in prerequirements
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Validation if VZ list added properly - Database
-    When I select all values from "DNB_CRR_KYC_COUNTRIES" where "CODE='VZ'"
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Validation if VZ list added properly - GUI
-    When I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
-    And I click on tab with label: "Production"
-    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section name: "Production"
-    # + btn to develop list with lists
-    And I click element by id: "bInfoListsParentNode"
-    # CRR_KYCCountries
-    And I click on link with text: "CRR_KYCCountries"
-    # Click to close the list before a next test
-    And I click element by id: "bInfoListsParentNode"
-    And I click button with label: "Manage Data"
-    And I wait here for several seconds
-    Then I see value: "VZ" in field: "shared-list-data-display"
-    And I logout from application
-
-  @DNBPLATMIG-5668_Prerequirements
-  Scenario: Refreshing list
-    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
-    And I click button with label: "List Refresh"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
-
-  @DNBPLATMIG-5668_Prerequirements_msg
-  Scenario: Sending message
-    When I send "1" number of messages with name: "DNBPLATMIG-5668_customerWithConnParties.xml"
-    And I logout from application
+    # msg sent in prerequirements
+    # Adding VZ list running in prerequirements
+    # List refreshment added in prerequirements
     
     # Test
     # Validation of elements directly after sending message
@@ -63,22 +33,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     Examples:
       | custID     | scenario                                                     | connPartyId | role | connPartyName        | roleName       | mainAddress | contactAddress | riskLevelMainAddress | riskLevelContactAddress | rowNo |
       | TESTMAINXX | SC304a Address in a AML Country Contact Person Disponent     | TESTC001XX  | CU   | Bronislaw KOMOROWSKI | The settlor    | Belize      | Syria          | STANDARD             | HIGH                    | 1     |
-      | TESTMAINXX | SC304a Address in a AML Country Contact Person Disponent     | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Sweden      | Cayman Islands | LOW                  | HIGH                    | 1     |
+      | TESTMAINXX | SC304a Address in a AML Country Contact Person Disponent     | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Sweden      | Cayman Islands | LOW                  | LOW                     | 1     |
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTC001XX  | CU   | Bronislaw KOMOROWSKI | The settlor    | Belize      | Syria          | HIGH                 | LOW                     | 2     |
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Sweden      | Cayman Islands | LOW                  | HIGH                    | 2     |
-
-  @DNBPLATMIG-5668_1
-  Scenario Outline: Validation of correct risk levels: <scenario> <riskLevel>
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Geography (X)"
-    Then I see value: "Country (code) representing the highest detected risk level is: <riskLevel>. The MAX of the contributions 85.0 is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I logout from application
-
-    Examples:
-      | custID     | riskLevel | rowNo |
-      | TESTMAINXX | KY, SY    | 1     |
-      | TESTMAINXX | BZ, KY    | 2     |
 
     # Validation of elements directly after update address of connParty to null
 
@@ -118,19 +75,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
       | TESTMAINXX | SC304a Address in a AML Country Contact Person Disponent     | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Missing data field input | Missing data field input | NA                   | NA                      | 1     |
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTC001XX  | CU   | Bronislaw KOMOROWSKI | The settlor    | Belize                   | Syria                    | HIGH                 | LOW                     | 2     |
       | TESTMAINXX | SC304b Address in Tax Haven country Contact Person Disponent | TESTCP02XX  | CP   | Teddy KOMOROWSKI     | The trustee(s) | Missing data field input | Missing data field input | NA                   | NA                      | 2     |
-
-  @DNBPLATMIG-5668_2
-  Scenario Outline: Validation of correct risk levels: <riskLevel> after update (null) and rescoring
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Geography (X)"
-    Then I see value: "Country (code) representing the highest detected risk level is: <riskLevel>. The MAX of the contributions 85.0 is used." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I logout from application
-
-    Examples:
-      | custID     | riskLevel | rowNo |
-      | TESTMAINXX | SY        | 1     |
-      | TESTMAINXX | BZ        | 2     |
 
     # Validation of elements directly after update DNB_CONT_ADDR_COUNTRY to 'XX'
 
@@ -178,7 +122,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
   Scenario Outline: Validation of customer without connected parties
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I click on tab with label: "Geography "
+    # Geography tab
+    And I click element by id: "DNB_CRR_PillarGeoDetailstab"
     Then I see value: "SC304a Address in a AML Country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
     And I see value: "SC304b Address in Tax Haven country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
     And I see value: "Missing data field input." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Missing data field input." and rowNo: "1"

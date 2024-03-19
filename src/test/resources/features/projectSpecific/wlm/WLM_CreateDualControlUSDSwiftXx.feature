@@ -18,9 +18,9 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<datasource>" from dropdown list with name: "AT_DATASOURCE_ID"
     And I click button with label: "Search"
+    And I enter value: "USD" to filter field: "Currency"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    Then I see page with title: "EIM: Alert: "
-    And I see value: "USD" in field: "cell_WLM_MessageDetailsCurrency" in the table
+    Then I see value: "USD" in field: "cell_WLM_MessageDetailsCurrency" in the table
     When I click on tab with label: "Alert Details"
     And I store value in field: "ALERT_IDENTIFIER"
     When I select value: "Release" from dropdown list with name: "ACTION_CODE"

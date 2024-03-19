@@ -1987,6 +1987,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It selects one value from the tokenized list having a list name listName in popup section - this is a name
+     * of the database column from the field definition. The value can be from the replacement container variable
+     * [STORED_VARIABLE]"
+     * @param value    e.g. value="(BRANCH 0022)"
+     * @param listName e.g. listName="Branch No"
+     * @throws Throwable exception
+     */
+    @When("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\" in popup section$")
+    public void iSelectValueFromTokenizedListWithNameInPopupSection(String value, String listName) {
+        WebElement section = utils.getPopupSectionByName("");
+        By xpath = By.xpath(
+                ".//span[label[contains(text(),'" + listName + "')]]/following-sibling::span/div | "
+                        + ".//span/div[@id='" + listName + "'] | .//span/div/div[@id='" + listName + "'] | "
+                        + ".//span/div[contains(@id,'" + listName + "')]");
+        WebElement element = section.findElement(xpath);
+        element.click();
+        xpath = By.xpath(String.format("//li[contains(text(),'%s')]", value));
+        WebElement list = utils.waitForElementVisibility(xpath);
+        list.click();
+    }
+
+    /**
      * It clicks on the link in the given field, row and section, e.g. link on the alert identifier to jump to its
      * details There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the field definition.
@@ -4467,6 +4489,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It clicks on the tab with part of the label, when tab is present. It's useful when there is no
+     * type of element (i.e. alert) specified in the test and some elements are visible under particular
+     * tab and on different type these elements are not under this tab i.e. element Last Updated By in
+     * AML - External is visible under Alert Management tab and in rest AML alerts is visible on main page
+     *
+     * @param label e.g. label="Audit Log"
+     */
+    @When("^I click on tab with part of label: \"([^\"]*)\" if it exists$")
+    public void iClickOnTabWithPartOfLabelIfItExists(String label) throws Throwable {
+        String xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
+        try {
+            utils.waitForElementVisibility(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            System.out.println("There is no such label");
+        }
+        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
+    }
+
+    /**
      * Store numeric value from tab with label.
      * <p>HTML snippet to inspect: {@code
      * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
@@ -4475,7 +4516,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Audit Log (1234)" 1234 will be stored as label
      */
-    @And("^I store numeric value from tab with part of the label: \"([^\"]*)\"$")
+    @When("^I store numeric value from tab with part of the label: \"([^\"]*)\"$")
     public void iStoreNumericValueFromTabWithPartOfTheLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"), utils.getOrConvertValue(label));
         utils.waitForElementVisibility(By.xpath(xpath));

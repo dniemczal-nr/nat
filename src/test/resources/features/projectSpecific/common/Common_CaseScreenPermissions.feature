@@ -8,8 +8,9 @@ Feature: [Case][P2] Common - Case Screen Permission
     Given I open environment
 
   @DNBPLATMIG-3197
-  Scenario: [AC S1][DNBPLATMIG-3197] Save button is missing in Narrative section
-    When I log into application by login: "user_case_all_dom" and password: "Password1"
+  Scenario Outline: [AC S1][DNBPLATMIG-3197] Save button is missing in Narrative section
+    When I log into application by login: "<user>" and password: "Password1"
+    And I change user: "<user>" settings if there is force change password screen
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway LC"
     And I enter value: "Test123" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save" in section name: "Narrative"
@@ -20,6 +21,10 @@ Feature: [Case][P2] Common - Case Screen Permission
     And I select tab: "Case Details" in Assemble and View Case Information menu
     Then I see value: "Test" in text field: "CASE_NARRATIVE"
     And I logout from application
+
+    Examples:
+      | user              |
+      | user_case_all_dom |
 
   @DNBPLATMIG-3006
   Scenario Outline: [AC S2][DNBPLATMIG-3006] AML Controller Users with access to %ReadOnly_Case% groups are able to view Altinn Information section in a Case
@@ -48,7 +53,8 @@ Feature: [Case][P2] Common - Case Screen Permission
   @DNBPLATMIG-2971
   Scenario Outline: [AC S2][DNBPLATMIG-2971] Incorrect Case details are displayed when User creates Employee Case on Org Unit to
   which it does not have permission to Case_Employee group
-    When I log into application by login: "case_emp_denmark" and password: "Password1"
+    When I log into application by login: "<user>" and password: "Password1"
+    And I create user with login: "<user>", firstName: "Case", lastName: "emp_denmark", password: "Password1", groups: "Prg-NR_Denmark_PB_Case_Employee-DNB|Prg-NR_Finland_PB_Case-DNB|Prg-NR_Login-DNB" if I can't login
     And I click button with label: "Create New Case"
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
@@ -69,18 +75,18 @@ Feature: [Case][P2] Common - Case Screen Permission
     And I logout from application
 
     Examples:
-      | domain                    | orgunit    |
-      | AML - Manual              | Finland PB |
-      | AML - Suspicious Activity | Finland PB |
-      | AML - External            | Finland PB |
-      | CDD - Customer Acceptance | Finland PB |
-      | CDD - ODD                 | Finland PB |
-      | WLM - Sanctions & PEP     | Finland PB |
-      | AML - Employee            | Denmark PB |
-      | AML - External Employee   | Denmark PB |
-      | CDD - Employee            | Denmark PB |
-      | ODD - Employee            | Denmark PB |
-      | WLM - Employee            | Denmark PB |
+      | user             | domain                    | orgunit    |
+      | case_emp_denmark | AML - Manual              | Finland PB |
+      | case_emp_denmark | AML - Suspicious Activity | Finland PB |
+      | case_emp_denmark | AML - External            | Finland PB |
+      | case_emp_denmark | CDD - Customer Acceptance | Finland PB |
+      | case_emp_denmark | CDD - ODD                 | Finland PB |
+      | case_emp_denmark | WLM - Sanctions & PEP     | Finland PB |
+      | case_emp_denmark | AML - Employee            | Denmark PB |
+      | case_emp_denmark | AML - External Employee   | Denmark PB |
+      | case_emp_denmark | CDD - Employee            | Denmark PB |
+      | case_emp_denmark | ODD - Employee            | Denmark PB |
+      | case_emp_denmark | WLM - Employee            | Denmark PB |
 
       #dnbplatmig3215a groups:
       #Prg-NR_Login-DNB
@@ -97,6 +103,7 @@ Feature: [Case][P2] Common - Case Screen Permission
     @DNBPLATMIG-3215
   Scenario Outline: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - Creating case validation
     When I log into application by login: "<user>" and password: "Password1"
+    And I create user with login: "<user>", firstName: "Dnbplatmig", lastName: "<lastName>", password: "Password1", groups: "Prg-NR_Login-DNB|<groups>" if I can't login
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     Then I assert that value: "AML - Manual" is selected in dropdown list with name: "DOMAIN_ID"
     And I see following values in dropdown field
@@ -117,10 +124,10 @@ Feature: [Case][P2] Common - Case Screen Permission
     And I logout from application
 
     Examples:
-      | user            | message                                                                                          | value     |
-      | dnbplatmig3215a | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Norway PB |
-      | dnbplatmig3215a | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Shared    |
-      | dnbplatmig3215  | Workflow action completed.                                                                       | Shared    |
+      | user            | lastName | groups                                                                                               | message                                                                                          | value     |
+      | dnbplatmig3215a | 3215a    | Prg-NR_Norway_PB_AML-DNB\|Prg-NR_Norway_PB_Case_Employee-DNB\|Prg-NR_Norway_PM_Case_Employee-DNB     | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Norway PB |
+      | dnbplatmig3215a | 3215a    | Prg-NR_Norway_PB_AML-DNB\|Prg-NR_Norway_PB_Case_Employee-DNB\|Prg-NR_Norway_PM_Case_Employee-DNB     | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Shared    |
+      | dnbplatmig3215  | 3215     | Prg-NR_Denmark_PB_Case-DNB\|Prg-NR_Denmark_PB_Case_Employee-DNB\|Prg-NR_Finland_PB_Case_Employee-DNB | Workflow action completed.                                                                       | Shared    |
 
   @DNBPLATMIG-2971
     @DNBPLATMIG-3215

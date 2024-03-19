@@ -26,6 +26,7 @@ Feature: [Common][P2][DNBPLATMIG-5546][POC] Assigning alerts - to be able to pri
   @DNBPLATMIG-5546
   Scenario Outline: Adding <value> users to favourite for <user>
     When I log into application by login: "<user>" and password: "<password>"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Administration->Authentication->My Favourite Users" to call screen
     And I click button with label: "Add New Favourite Users"
     And I enter value: "<value>" to filter field: "Username"

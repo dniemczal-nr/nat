@@ -11,54 +11,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     # Prerequirements
     # Procedure adding entry added in the build
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Adding lists
-    When I run DB update from file: "<file>"
-
-    Examples:
-      | file                                          |
-      | DNBPLATMIG-5990_CRR_KYCCountries.sql          |
-      | DNBPLATMIG-5990_CRREconomicActivitiesList.sql |
-      | DNBPLATMIG-5990_CRRLegalEntities.sql          |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Validation if list added properly - Database
-    When I select all values from "<tableName>" where "<condition>"
-
-    Examples:
-      | tableName                        | condition                     |
-      | DNB_CRR_KYC_COUNTRIES            | CODE='VZ'                     |
-      | DNB_CRR_ECONOMIC_ACTIVITIES_LIST | RTRIM(LTRIM(CODE)) ='Unknown' |
-      | DNB_CRR_LEGAL_ENTITIES           | CODE='UNKNOWN'                |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario Outline: Validation if list added properly - GUI - <list>
-    When I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
-    And I click on tab with label: "Production"
-    And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section name: "Production"
-    # + btn to develop list with lists
-    And I click element by id: "bInfoListsParentNode"
-    And I click element by text: "<list>"
-    # reset + btn for the next test
-    And I click element by id: "bInfoListsParentNode"
-    And I click button with label: "Manage Data"
-    And I wait here for several seconds
-    Then I see value: "<value>" in field: "shared-list-data-display"
-    And I logout from application
-
-    Examples:
-      | list                       | value   |
-      | CRR_KYCCountries           | VZ      |
-      | CRR_EconomicActivitiesList | Unknown |
-      | CRR_LegalEntities          | UNKNOWN |
-
-  @DNBPLATMIG-5590_Prerequirements
-  Scenario: Refreshing list
-    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
-    And I click button with label: "List Refresh"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
+    # List refreshments added in prerequirements
 
     # Test
 
@@ -135,7 +88,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       # Customer
       | 760105000 | DNB_CRR_PillarCusDetailstab | Missing data field input. | 1        | 2         |
 
-    # Corporate customer ZZ / XX / YY
+    # Corporate customer AA / XX / YY
 
   @DNBPLATMIG-5590_2
   Scenario Outline: Update queries for corporate customer
@@ -145,11 +98,12 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | fieldName                     | value | custID    |
       | DNB_LEGAL_ENTITY_TYPE         | XX    | 760105000 |
       | BUSINESS_TYPE                 | XX    | 760105000 |
-      | DNB_PRIMARY_BUSINESS_LOCATION | ZZ    | 760105000 |
+      # Overriden by DNBPLATMIG-5845; ZZ is now equal to null, so should be used different code as invalid country code
+      | DNB_PRIMARY_BUSINESS_LOCATION | AA    | 760105000 |
       | INCORPORATION_COUNTRY_CODE    | YY    | 760105000 |
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Rescoring corporate customer after update to ZZ / XX / YY
+  Scenario Outline: Rescoring corporate customer after update to AB / XX / YY
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
@@ -157,10 +111,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     Examples:
       | custID    | comment                                     |
-      | 760105000 | DNBPLATMIG-5590 ZZ XX YY corporate customer |
+      | 760105000 | DNBPLATMIG-5590 AA XX YY corporate customer |
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (ZZ / XX / YY) and rescoring - Geography Pillar
+  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Geography Pillar
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Geography Pillar
@@ -172,13 +126,13 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
     Examples:
       | custID    | value                                                                         |
       #  SC301a and SC301b
-      | 760105000 | Customer Business Location (main address): ZZ not defined in the Shared List. |
+      | 760105000 | Customer Business Location (main address): AA not defined in the Shared List. |
       #  SC308a and SC309b
-      | 760105000 | Customer Country of Incorporation:YY not defined in the Shared List.          |
+      | 760105000 | Customer Country of Incorporation: YY not defined in the Shared List.         |
 
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (ZZ / XX / YY) and rescoring - Customer Pillar
+  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Customer Pillar
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Customer Pillar

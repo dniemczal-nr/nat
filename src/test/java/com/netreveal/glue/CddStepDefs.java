@@ -46,16 +46,17 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
             String initialScore = driver.findElement(By.xpath(initialScoreXpath)).getText();
             String weight = driver.findElement(By.xpath(weightXpath)).getText();
             String weightedScore = driver.findElement(By.xpath(weightedScoreXpath)).getText();
-            int weightedScoreFromOp;
+            // parsing weightedScore from screen to double
+            double weightedScoreFromScreen = Double.parseDouble(weightedScore);
+            double weightedScoreFromOp;
             try {
-                int initialScoreInt = Integer.parseInt(initialScore);
-                int weightInt = Integer.parseInt(weight);
+                double initialScoreInt = Double.parseDouble(initialScore);
+                double weightInt = Double.parseDouble(weight);
                 weightedScoreFromOp = (initialScoreInt * weightInt) / 100;
             } catch (NumberFormatException e) {
                 weightedScoreFromOp = 0;
             }
-            String weightedScoreStr = Integer.toString(weightedScoreFromOp);
-            assertThat(weightedScoreStr.equals(weightedScore)).isTrue();
+            assertThat(weightedScoreFromOp).isEqualTo(weightedScoreFromScreen);
         }
     }
 

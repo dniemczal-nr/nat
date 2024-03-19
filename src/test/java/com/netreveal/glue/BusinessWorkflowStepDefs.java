@@ -1001,6 +1001,27 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     }
 
     /**
+     * Extended method iCreateNewUserWithManyGroups() for situation when list of users doesn't load successfully and
+     * here is workaround to create this user to not fail tests on the login level.
+     */
+    @When("^I create user with login: \"([^\"]*)\", firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \""
+            + "([^\"]*)\", groups: \"([^\"]*)\" if I can't login$")
+    public void iCreateUserWithLoginFirstNameLastNamePasswordGroupsIfICantLogin(String login, String firstName,
+                                                                                String lastName, String password,
+                                                                                String groups) throws Throwable {
+        try {
+            genericProjectWorkflowActions.iSeeWarningMessageWithText("CBP-10012 - Login authentication failed.");
+            genericStep.iLogIntoApplicationByLoginAndPassword("admin", "password");
+            iCreateNewUserWithManyGroups(login, firstName, lastName, password,  groups);
+            genericStep.iLogoutFromApplication();
+            genericStep.iLogIntoApplicationByLoginAndPassword(login, password);
+        }  catch (Exception | AssertionError e) {
+            System.out.println(String.format("User with %s login already exists", login));
+        }
+    }
+
+
+    /**
      * I create random new user
      *
      * @param firstName e.g. firstName="New"

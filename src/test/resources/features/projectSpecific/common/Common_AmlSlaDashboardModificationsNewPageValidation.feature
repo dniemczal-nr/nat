@@ -2,8 +2,9 @@
 @common
 @P2
 @Common_AmlSlaDashboardModifications
+@Common_AmlSlaDashboardModificationsNewPageValidation
 
-Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
+Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - New Page Validation
 
   Background:
     Given I open environment
@@ -16,6 +17,7 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications
 
   @DNBPLATMIG-5381_1
   Scenario: Validation of links on the top right corner
+    When I change user: "dnb_aml_analyst" settings if there is force change password screen
     Then I see element with label: "View: Alerts List"
     And I see element with label: "AML Scenarios SLA"
     And I see element with label: "WLM/CDD Scenarios SLA"

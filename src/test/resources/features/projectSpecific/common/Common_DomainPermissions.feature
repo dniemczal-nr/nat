@@ -22,6 +22,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Common - Domains permissions
   @DNBPLATMIG-2981
   Scenario Outline: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view - <menuItem>
     When I log into application by login: "<user>" and password: "Password1"
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Back Office-><menuItem>" to call screen
     And I enter value: "* " to text field: "<textField>"
     And I click button with label: "Search"
