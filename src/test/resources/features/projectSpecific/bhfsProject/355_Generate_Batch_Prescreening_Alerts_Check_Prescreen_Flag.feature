@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@355_Generate_Batch_Prescreening_Alerts_Check_Prescreen_Flag .feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@355_Generate_Batch_Prescreening_Alerts_Check_Prescreen_Flag"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

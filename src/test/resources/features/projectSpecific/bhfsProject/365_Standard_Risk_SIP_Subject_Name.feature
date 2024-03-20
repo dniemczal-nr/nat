@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@365_Standard_Risk_SIP_Subject_Name.feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@365_Standard_Risk_SIP_Subject_Namee"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@363_Standard_Risk_PEP_Alternate_Name_DOB_CTRY.feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@363_Standard_Risk_PEP_Alternate_Name_DOB_CTRY"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All

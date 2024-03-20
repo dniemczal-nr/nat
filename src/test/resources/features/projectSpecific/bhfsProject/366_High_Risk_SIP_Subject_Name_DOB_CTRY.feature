@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@366_High_Risk_SIP_Subject_Name_DOB_CTRY.feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@366_High_Risk_SIP_Subject_Name_DOB_CTRY"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
