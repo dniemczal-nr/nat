@@ -10,4 +10,4 @@ Feature: 04 Testing scenario DS02 - SMBD Jobs
   Scenario: I send the commands to run profiling, detection and tagging jobs
     When I run profiling for "3200" SM model, "80026" orgunit and "20200531" day
     And I run detection for "3200" SM model, "80026" orgunit and "2020-05-31" day
-    And I run transaction tagging for "80026" orgunit and "20220531" day
+    And I run transaction tagging for "80026" orgunit and "20200531" day
