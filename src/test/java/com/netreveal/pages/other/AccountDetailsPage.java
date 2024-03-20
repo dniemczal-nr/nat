@@ -82,6 +82,36 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@class,'disabled')][contains(@id,'interactiveListTable')][contains(text(),'Next')]")
     private WebElement disabledNextPageButton;
 
+    @FindBy(xpath = "//div[contains(@id, 'EntityAlertsSearch')]//span[contains(@class, 'collapse')]")
+    private WebElement expandAlertsSearchArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch')]")
+    private WebElement searchAlertIdField;
+
+    @FindBy(xpath = "//span[contains(@id,'clear')]")
+    private WebElement clearButton;
+
+    public void expandAlertsSearchSection() {
+        if (!searchAlertIdField.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(expandAlertsSearchArrow);
+        }
+    }
+
+    public void searchRememberedAlertIdOnAccountDetails() {
+        waits.waitForElementVisibility(searchAlertIdField);
+        waits.waitForElementToBeClickable(searchAlertIdField);
+        searchAlertIdField.clear();
+        searchAlertIdField.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (utils.isElementPresent(searchButton)) {
+            searchButton.click();
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void clickClearButtonToClearSearchCriteria() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));

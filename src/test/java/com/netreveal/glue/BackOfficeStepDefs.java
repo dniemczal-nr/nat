@@ -698,7 +698,7 @@ public class BackOfficeStepDefs {
     @When("^I get first Account Id on Accounts Page$")
     public void iGetFirstAccountIdOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
-        accountsPage.getFirstAccountName();
+        accountsPage.getFirstAccountId();
     }
 
     @When("^I select first Account checkbox on Accounts Page$")
@@ -743,6 +743,9 @@ public class BackOfficeStepDefs {
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
     public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
+        accountDetailPage.expandAlertsSearchSection();
+        accountDetailPage.clickClearButtonToClearSearchCriteria();
+        accountDetailPage.searchRememberedAlertIdOnAccountDetails();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
 

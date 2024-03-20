@@ -119,6 +119,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     }
 
     public boolean isRememberedAlertDescriptionPresent() {
+        transactionAlertDescriptionField.clear();
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
