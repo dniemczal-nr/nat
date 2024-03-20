@@ -1,10 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags=@DS01_SBD -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@IspAmlTests
-@DS01_FULL
-@DS01_SMBD
+@IspAmlTestsPrereq
+@02_smbdFileProcessing
 
-Feature: 02 Testing scenario DS01 - SMBD processing
+Feature: 02 SMBD files processing
 
   Background:
     Given I set connection with SMBD server

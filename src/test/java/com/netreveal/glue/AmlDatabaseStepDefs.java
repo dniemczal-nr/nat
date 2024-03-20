@@ -11,14 +11,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AmlDatabaseStepDefs {
     private DatabaseDataHandler databaseDataHandler;
 
-    @When("^I insert the monitor for the following data$")
-    public void iMarkTheCustomerForRescoreByChangingTheFlag(List<List<String>> monitorDefinition) {
+    @When("^I insert the monitor for the following customer$")
+    public void iInsterTheMonitorForTheFollowingCustomer(List<List<String>> monitorDefinition) {
         List<String> myMonitorDefinition = monitorDefinition.get(0);
         String query = """
                 insert into customer_monitoring_list
                 (customer_id, list_id, expiry_date, creation_timestamp, organisational_unit)
                 values ('%s',
                 (select shared_list_id from shared_list where name = 'CustomerMonitoringList'
+                and application_domain_id = (select ID from domains where name = 'AML - Suspicious Activity')),
+                to_date ('%s', 'YYYY-MM-DD HH24:MI:SS'), to_timestamp ('%s',
+                'YYYY-MM-DD HH24:MI:SS.FF'), '%s')""".formatted(myMonitorDefinition.get(0),
+                myMonitorDefinition.get(1),
+                myMonitorDefinition.get(2),
+                myMonitorDefinition.get(3));
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.executeInsertStatementAndCommit(query);
+    }
+
+    @When("^I insert the monitor for the following account")
+    public void iInsterTheMonitorForTheFollowingAccount(List<List<String>> monitorDefinition) {
+        List<String> myMonitorDefinition = monitorDefinition.get(0);
+        String query = """
+                insert into account_monitoring_list
+                (account_id, list_id, expiry_date, creation_timestamp, organisational_unit)
+                values ('%s',
+                (select shared_list_id from shared_list where name = 'AccountMonitoringList'
                 and application_domain_id = (select ID from domains where name = 'AML - Suspicious Activity')),
                 to_date ('%s', 'YYYY-MM-DD HH24:MI:SS'), to_timestamp ('%s',
                 'YYYY-MM-DD HH24:MI:SS.FF'), '%s')""".formatted(myMonitorDefinition.get(0),
