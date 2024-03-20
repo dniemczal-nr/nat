@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@356_High_Risk_PEP_Subject_Name.feature
+@356_High_Risk_PEP_Subject_Name
 @BHFS-4670
 @screenshot
 

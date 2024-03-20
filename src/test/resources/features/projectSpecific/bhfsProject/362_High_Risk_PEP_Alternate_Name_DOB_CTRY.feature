@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@362_High_Risk_PEP_Alternate_Name_DOB_CTRY.feature
+@362_High_Risk_PEP_Alternate_Name_DOB_CTRY
 @BHFS-4670
 @screenshot
 

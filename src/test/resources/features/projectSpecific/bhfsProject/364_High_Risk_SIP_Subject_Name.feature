@@ -3,10 +3,9 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@364_High_Risk_SIP_Subject_Name.feature
+@364_High_Risk_SIP_Subject_Name
 @BHFS-4670
 @screenshot
-  @WIP
 
 Feature: Project Specific - 364 - Check outcome for High Risk SIPs Subject Name
 

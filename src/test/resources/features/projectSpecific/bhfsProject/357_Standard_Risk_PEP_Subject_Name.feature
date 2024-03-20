@@ -1,23 +1,23 @@
-#mvn clean verify -Dcucumber.filter.tags="@360_High_Risk_PEP_Alternate_Name .feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@357_Standard_Risk_PEP_Subject_Name.feature"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@360_High_Risk_PEP_Alternate_Name.feature
+@357_Standard_Risk_PEP_Subject_Name
 @BHFS-4670
 @screenshot
 
-Feature: Project Specific - 360 - Check outcome for High Risk PEPs Alternate Name
+Feature: Project Specific - 357 - Check outcome for Standard Risk PEPs Subject Name
 
   Background:
     And I open NetReveal Environment
 
-  @BHFS-4882
-  Scenario Outline: Check outcome for High Risk PEPs Alternate Name
+  @BHFS-4879
+  Scenario Outline: Check outcome for Standard Risk PEPs Subject Name
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4882_WLM.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4882_WLM.xml" and store Response Info
+    And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4879_WLM.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4879_WLM.xml" and store Response Info
     And I open menu item: "Back Office->Subjects->Customers"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on Customers Page
     And I search remembered Customer ID on Customers Page
@@ -26,8 +26,8 @@ Feature: Project Specific - 360 - Check outcome for High Risk PEPs Alternate Nam
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "WSR%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     Then I see text: "No records found" in: "dataTables_empty"
-    When I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4882_WLM.xml" and store Response Info
-    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4882_WLM.xml" and temporary replace "CustomerTypeCode" with "P" and store Response Info
+    When I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4879_WLM.xml" and store Response Info
+    And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4879_WLM.xml" and temporary replace "CustomerTypeCode" with "P" and store Response Info
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I search remembered Customer ID on Customers Page
@@ -36,7 +36,7 @@ Feature: Project Specific - 360 - Check outcome for High Risk PEPs Alternate Nam
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "WSR%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    Then I see text: "Delta Alternate Name against Factiva PFA for HR PEPS" in: "cell_WLM_MatchCheck_Name_v47"
+    Then I see text: "Delta Subject Name against Factiva PFA for HR PEPS" in: "cell_WLM_MatchCheck_Name_v47"
 
     Examples:
       | user     |

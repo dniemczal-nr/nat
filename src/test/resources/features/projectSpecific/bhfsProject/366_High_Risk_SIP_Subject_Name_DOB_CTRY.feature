@@ -3,10 +3,9 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@366_High_Risk_SIP_Subject_Name_DOB_CTRY.feature
+@366_High_Risk_SIP_Subject_Name_DOB_CTRY
 @BHFS-4670
 @screenshot
-  @WIP
 
 Feature: Project Specific - 366 - Check outcome for High Risk SIPs Subject Name DOB and CTRY
 

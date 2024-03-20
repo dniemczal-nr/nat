@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@361_Standard_Risk_PEP_Alternate_Name.feature
+@361_Standard_Risk_PEP_Alternate_Name
 @BHFS-4670
 @screenshot
 

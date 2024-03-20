@@ -3,10 +3,9 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@365_Standard_Risk_SIP_Subject_Name.feature
+@365_Standard_Risk_SIP_Subject_Name
 @BHFS-4670
 @screenshot
-  @WIP
 
 Feature: Project Specific - 365 - Check outcome for Standard Risk SIPs Subject Name
 
