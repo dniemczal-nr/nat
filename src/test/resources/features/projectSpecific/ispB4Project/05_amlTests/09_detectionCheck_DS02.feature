@@ -12,6 +12,6 @@ Feature: 05 Testing scenario DS02 - Detection check
       | <customerID> | <scenarioPrefix> | <smId> |
 
     Examples:
-      | customerID          | scenarioPrefix | smId |
-      | PB1_DS01HO_CUST_P02 | DS01           | 3200 |
-      | PB1_DS01HO_CUST_P01 | DS01           | 3200 |
+      | customerID           | scenarioPrefix | smId |
+      | PB01_DS02HO_CUST_P01 | DS01           | 3200 |
+      | PB01_DS02HO_CUST_P02 | DS01           | 3200 |
