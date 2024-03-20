@@ -8,6 +8,6 @@ Feature: 04 Testing scenario DS01 - UI actions
     Given I set connection with SMBD server
 
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026
-    When I run profiling for "3300" SM model, "80026" orgunit and "20200531" day
-    And I run detection for "3300" SM model, "80026" orgunit and "2020-05-31" day
+    When I run profiling for "3200" SM model, "80026" orgunit and "20200531" day
+    And I run detection for "3200" SM model, "80026" orgunit and "2020-05-31" day
     And I run transaction tagging for "80026" orgunit and "20220531" day
