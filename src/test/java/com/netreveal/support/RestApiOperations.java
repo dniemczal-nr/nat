@@ -206,10 +206,10 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         if (line.length() > 0) {
             String startString = "<" + tag + ">";
             String endString = "</" + tag + ">";
-            String result = findSubstringBetween(line, startString, endString);
+            String result = findSubstringBetween(line, startString, endString) + "<";
             tempLine = line;
 
-            tempLine = tempLine.replaceAll(result, content);
+            tempLine = tempLine.replaceAll(result, content + "<");
             System.out.println(tempLine);
         }
         try {
