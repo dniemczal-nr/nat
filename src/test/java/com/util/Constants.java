@@ -77,5 +77,6 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
     public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+
     public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
 }

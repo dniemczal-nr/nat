@@ -1,10 +1,11 @@
 package com.netreveal.pages.menuItems.administration.authentication.groupSubpages;
 
-import com.netreveal.pages.*;
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.*;
+import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public final class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage> {
+
     @FindBy(xpath = "//a[contains(@id, 'Details')]")
     private WebElement detailsTab;
     @FindBy(xpath = "//a[contains(@id, 'GroupMembers')]")
@@ -13,7 +14,6 @@ public final class GroupDetailsPage extends CommonNetRevealPage<GroupDetailsPage
     private WebElement rolesTab;
     @FindBy(xpath = "//a[contains(@id, 'EffectivePermissions')]")
     private WebElement effectivePermissionsTab;
-
 
     public static GroupDetailsPage initGroupDetailsPage() {
         return new GroupDetailsPage().get();

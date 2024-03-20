@@ -8,6 +8,7 @@ import org.openqa.selenium.support.*;
 import java.util.*;
 
 public final class GroupRolesPage extends CommonNetRevealPage<GroupRolesPage> {
+
     @FindBy(xpath = "//table[contains(@id, 'base_GroupRoles')]/tbody/tr")
     private List<WebElement> rolesRows;
 
