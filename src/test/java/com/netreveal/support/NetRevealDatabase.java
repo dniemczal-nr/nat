@@ -82,4 +82,8 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
         return resultList;
     }
+
+    public ResultSet getQueryResultSet() {
+        return resultSet;
+    }
 }

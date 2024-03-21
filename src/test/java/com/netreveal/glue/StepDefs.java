@@ -5,10 +5,14 @@ import com.netreveal.pages.HomePage;
 import com.netreveal.pages.LoginPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.helperRecords.NrMenuItem;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
+
+import java.util.HashSet;
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -19,6 +23,7 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
+    private HashSet<NrMenuItem> menuItems;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -117,5 +122,23 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @When("I fetch and store all of the menu items available")
+    public void iFetchAndStoreAllOfTheMenuItemsAvailable() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+    }
+
+    @Then("I compare the actual menu items with expected")
+    public void iCompareTheActualMenuItemsWithExpected(List<List<String>> expectedMenuItems) {
+        HashSet<NrMenuItem> expectedMenuItemsSet = new HashSet<>();
+        for (List<String> row:expectedMenuItems) {
+            expectedMenuItemsSet.add(new NrMenuItem(row.get(0)));
+        }
+        for (var expectedMenuItem : expectedMenuItemsSet) {
+            boolean isPresent = commonNetRevealPage.isItemPresent(expectedMenuItem.name());
+            System.out.println(expectedMenuItem.name() + isPresent);
+        }
+        System.out.println(expectedMenuItemsSet);
     }
 }

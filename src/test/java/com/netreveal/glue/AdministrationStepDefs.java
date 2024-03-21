@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.administration.authorisation.EditDomainPage
 import com.netreveal.pages.menuItems.administration.authorisation.OrganisationalUnitsPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
+import com.netreveal.support.GroupConfigurationSupport;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.helperRecords.Domain;
 import com.netreveal.support.helperRecords.Role;
@@ -17,6 +18,7 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.List;
 
@@ -29,6 +31,7 @@ public class AdministrationStepDefs {
     private GroupsPage groupsPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private HashSet<Role> actualGroupRoles;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -164,5 +167,14 @@ public class AdministrationStepDefs {
         var editDomainpage = EditDomainPage.initEditDomainPage();
         Domain actualDomain = editDomainpage.getDomainInformation();
         assertThat(actualDomain).isEqualTo(expectedDomain);
+    }
+
+    @When("I fetch and store all of the groups, with underlying information")
+    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() throws SQLException {
+    }
+
+    @Then("I compare the groups configured with the following expected set")
+    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) throws SQLException {
+        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet);
     }
 }
