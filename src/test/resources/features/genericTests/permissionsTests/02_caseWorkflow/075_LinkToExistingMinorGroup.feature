@@ -14,6 +14,10 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
   Scenario Outline: Checking if user with permissions can link case to a existing minor group (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I open menu item: "My Work->My Minor Groups->Create Minor Group"
+    And I fill required fields to create "AML - Suspicious Activity" Minor Group, remember its name and click save
+    Then I assert that Minor Group is created successfully and is in status: "New"
+    And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field           | value                     |

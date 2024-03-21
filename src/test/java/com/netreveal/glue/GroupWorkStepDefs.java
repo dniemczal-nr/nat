@@ -941,15 +941,6 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableMinorGroup();
     }
 
-    @When("^I link Case to remembered existing Minor Group \\(mass action\\) on all Cases Page$")
-    public void iLinkCaseToRememberedExistingMinorGroupMassActionOnAllCasesPage() {
-        allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.clickLinkCaseToExistingMinorGroupButton();
-        allCasesPage.clickSearch();
-        allCasesPage.iGetFirstSearchedMinorGroupName();
-        allCasesPage.selectFirstAvailableMinorGroup();
-    }
-
     @Then("^I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page$")
     public void iAssertThatExistingMinorGroupIsLinkedToCaseInEntitiesTabOnCaseDetailsPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
