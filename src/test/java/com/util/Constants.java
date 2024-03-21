@@ -44,6 +44,8 @@ public class Constants {
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
+    public static final String sCusSloOneQueueName = "cusSloOneQueueName";
+    public static final String sCusRomOneQueueName = "cusRomOneQueueName";
 
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
@@ -75,4 +77,6 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
     public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+
+    public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
 }

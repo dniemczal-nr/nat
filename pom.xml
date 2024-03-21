@@ -114,6 +114,11 @@
             <version>2.6</version>
         </dependency>
         <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.24.2</version>
+        </dependency>
+        <dependency>
             <groupId>com.jcraft</groupId>
             <artifactId>jsch</artifactId>
            <version>0.1.55</version>
@@ -144,6 +149,12 @@
             <artifactId>svnkit</artifactId>
             <version>1.9.3</version>
         </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.infinispan.images</groupId>-->
+<!--            <artifactId>config-generator</artifactId>-->
+<!--            <version>8.37.1-SNAPSHOT</version>-->
+<!--            <scope>test</scope>-->
+<!--        </dependency>-->
     </dependencies>
 
     <repositories>
@@ -233,8 +244,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.10.1</version>
                 <configuration>
-                    <source>11</source>
-                    <target>11</target>
+                    <source>16</source>
+                    <target>16</target>
                 </configuration>
             </plugin>
 
