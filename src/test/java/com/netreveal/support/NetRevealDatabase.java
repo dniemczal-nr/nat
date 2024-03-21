@@ -37,6 +37,17 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
     }
 
+    public void executeSqlInsertQuery(String a) {
+        try {
+            setConnection();
+            Statement statement = connection.createStatement();
+            statement.executeUpdate(a);
+            connection.close();
+        } catch (Exception e) {
+            ErrHandler.handleErr(e);
+        }
+    }
+
     public void setConnection() {
         loadDbDriver();
         if (connection == null) {
