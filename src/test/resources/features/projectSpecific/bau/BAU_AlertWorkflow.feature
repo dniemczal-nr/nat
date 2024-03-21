@@ -8,6 +8,8 @@ Feature: [BAU][P2] BAU - Alert Workflow
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # Features from @DNBES-305 already covered in different scenarios
+
   @DNBES-17
   Scenario Outline: [DNBES-17] Home Page - The text field and reason drop down must not be mandatory in following mass actions: reassigning an alert, Linking to an existing case
     When I create new Alert with alertDescription: "Test", type: "<type>", organizationUnit: "Norway Eiendom", score: "99"
@@ -32,35 +34,6 @@ Feature: [BAU][P2] BAU - Alert Workflow
     Examples:
       | type                      |
       | AML - Suspicious Activity |
-
-  @DNBES-17
-  Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Request for information, Reopening an alert, Linking to an existing case
-    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
-#    And I reassign alert with username: "userek test"
-    And I click AML Key Action button with label: "Request for Information"
-    And I click button with label: "Save"
-    And I see alert status: "Awaiting Information"
-    And I click AML Key Action button with label: "Information Received"
-    And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
-    And I enter value: "Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I see alert status: "Triage"
-    And I click AML Key Action button with label: "Close"
-    And I select first value from dropdown list with name: "REASON_CODE"
-    And I enter value: "Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I see alert status: "Closed"
-    And I click AML Key Action button with label: "Reopen"
-    And I click button with label: "Save"
-    And I click AML Key Action button with label: "Link To Existing Case"
-    And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
 
   @DNBES-17
   Scenario: [DNBES-17] Searching Alerts screen - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
@@ -118,50 +91,24 @@ Feature: [BAU][P2] BAU - Alert Workflow
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
 
-#  @DNBES-57
-#  Scenario: Alert Workflow - AML Migration 7.7 Phase2: When an alert is "assigned to me" this action should disappear, and "assign" function should be edited to "reassign". This is should only be the workflow for Alerts NOT for cases.
-#    Then I am on login page
-#    When I log into application by login: "admin" and password: "password"
-#    And I click on tab with label: "AML Alerts"
-#    And I click radio button with label: "Unassigned"
-#    And I enter value: "AML - Suspicious Activity" to filter field: "Type/Sub-Type"
-#    And I click button with label: "Search"
-#    And I click on first link in field "ALERT_IDENTIFIER" in section name: "AML Alerts"
-#    And I see alert status: "New"
-#    Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.NEW_NOT_ASSIGNED.ACTIONS"
-#    And I click Key Action button with label: "Assign To Me"
-#    And I see alert status: "Triage"
-#    Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.TRIAGE_ASSIGNED.ACTIONS"
-#    And I click Key Action button with label: "Reassign"
-#    And I click button with label: "Save"
-#    And I enter value: "userek test" to text field: "USER_NAME"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-#    And I see alert status: "Triage"
-#    Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.TRIAGE_NOT_ASSIGNED.ACTIONS"
-#    Then I logout from application
-#    Then I am on login page
-
-  @DNBES-305
-  Scenario: [DNBES-305] New reason code for closing of Transaction Monitoring Alerts
-    When I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I click Key Action button with label: "Reassign"
-    And I select value: "Suspicious activity unrelated to scenario triggers." from dropdown list with name: "REASON_CODE"
+  @DNBES-57
+  Scenario: Alert Workflow - AML Migration 7.7 Phase2: When an alert is "assigned to me" this action should disappear, and "assign" function should be edited to "reassign". This is should only be the workflow for Alerts NOT for cases.
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "AML Alerts"
+    And I click radio button with label: "Unassigned"
+    And I enter value: "AML - Suspicious Activity" to filter field: "Type/Sub-Type"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "AML Alerts"
+    And I see alert status: "New"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.NEW_NOT_ASSIGNED.ACTIONS"
+    When I click Key Action button with label: "Assign To Me"
+    Then I see alert status: "Triage"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.TRIAGE_ASSIGNED.ACTIONS"
+    When I click Key Action button with label: "Reassign"
     And I click button with label: "Save"
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click Key Action button with label: "Close"
-    Then I see following values in dropdown field
-      | VALUE                                                          | DROPDOWN FIELD NAME |
-      | Activity that warrants close follow-up.                        | REASON_CODE         |
-      | Awaiting further activity.                                     | REASON_CODE         |
-      | Customer behavior appears normal.                              | REASON_CODE         |
-      | Customer behavior appears normal.                              | REASON_CODE         |
-      | Previously MT-reported. Awaiting submitting additional report. | REASON_CODE         |
-      | Sent BU - unrelated to scenario triggers.                      | REASON_CODE         |
-      | Suspicious activity. Sent to AMLU for further investigation.   | REASON_CODE         |
-    When I select value: "Awaiting further activity." from dropdown list with name: "REASON_CODE"
-    And I enter value: "test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    Then I see alert status: "Closed"
+    Then I see alert status: "Triage"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.AML.ALERT.STATUS.TRIAGE_NOT_ASSIGNED.ACTIONS"
+    And I logout from application
