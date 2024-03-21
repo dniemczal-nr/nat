@@ -8,7 +8,7 @@ public class Constants {
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "beast91.qa.ui.1.fs.caws.local";
+    public static final String sDefaultAppHostname = "nds308.qa.ui.1.fs.caws.local";
     public static final String sDefaultAppPort = "8080";
     public static final String sDefaultTestEnvironment = "qa1";
     public static final String appsLoginURL = "/netreveal/login.do";
