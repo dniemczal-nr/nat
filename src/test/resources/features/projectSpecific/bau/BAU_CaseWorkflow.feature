@@ -2,6 +2,7 @@
 @bau
 @P2
 @CaseWorkflowsBAU
+
 Feature: [BAU][P2] BAU - Case Workflow
 
   Background:

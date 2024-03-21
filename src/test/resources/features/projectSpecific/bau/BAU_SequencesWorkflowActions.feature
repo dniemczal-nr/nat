@@ -2,6 +2,7 @@
 @bau
 @P2
 @SequencesAndWorkflowActionsBAU
+  
 Feature: [BAU][P2][DNBES-178] BAU - Sequences And Workflow Actions - Defect ISO3 code in sequences and workflows actions
 
   Background:
