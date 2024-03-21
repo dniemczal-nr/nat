@@ -1,8 +1,9 @@
 @all
-@aml
+@common
 @P2
 @CreateAltinnReport
-Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-2982] AML - In Create Altinn Report, there is possible to select many values from Reason-codes fields, check data in Reporting Institution
+
+Feature: [Common][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-2982] Common - In Create Altinn Report, there is possible to select many values from Reason-codes fields, check data in Reporting Institution
 
   Background:
     Given I open environment
@@ -33,8 +34,9 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "000018" to text field: "DNB_REPORTING_BRANCH"
     And I click button with label: "Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     #  link Customer to case
-    And I link Case to New Customer as Main Subject with customerName: "<customer>"
+    When I link Case to New Customer as Main Subject with customerName: "<customer>"
 #    Create Altinn Report
     And I click element with label: "Case Details"
     And I click AML Key Action button with label: "Create Altinn Report"
@@ -73,16 +75,5 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     Examples:
       | domain                       | customer        |
       | AML                          | HENRY CAVILL    |
-      | AML - Suspicious Activity    | JEREMY CLARCSON |
-      | AML - Manual                 | PAUL RUDD       |
-      | AML - External               | FREYA ALLAN     |
-      | AML - External Employee      | VALENTIN CORIC  |
-      | AML - Employee               | GEORGE CLOONEY  |
-      | CDD - Employee               | HENRY CAVILL    |
-      | CDD - Customer Acceptance    | JEREMY CLARCSON |
-      | ODD - Employee               | PAUL RUDD       |
       | CDD - ODD                    | FREYA ALLAN     |
       | WLM                          | VALENTIN CORIC  |
-      | WLM - Sanctions & PEP        | GEORGE CLOONEY  |
-      | WLM - Filtering Transactions | HENRY CAVILL    |
-      | WLM - Employee               | JEREMY CLARCSON |

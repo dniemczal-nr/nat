@@ -1,0 +1,151 @@
+Feature: Not working feature
+
+  # Space for aggregating not working scenarios to come back to them in the free time
+
+  @DNBPLATMIG-1077
+  @DNBPLATMIG-2335
+  Scenario: [DNBPLATMIG-1077][DNBPLATMIG-2335] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
+    When I run test for following jira stories: "DNBPLATMIG-802"
+    And I log into application by login: "admin" and password: "password"
+    And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I store value in field: "CASE_NAME"
+    And I hove over element with title: "Case Details"
+    # Here fails, it can't clicks on Attached File
+    And I click icon button with hint: "Attached File"
+    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
+    And I click radio button with label: "External"
+    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
+    And I click button with label: "Save"
+    And I click icon button with hint: "Attach File"
+    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
+    And I click radio button with label: "Internal"
+    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
+    And I click button with label: "Save"
+    And I click key action type: "Close" on Case Details Page
+    And I click button with label: "Save"
+    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
+    And I click icon button with hint: "Attach File"
+    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
+    And I see value: "Internal" in text field: "pairRight fieldspan_DNB_Document_Classification_Name "
+    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
+    And I click button with label: "Save"
+    And I logout from application
+    Then I am on login page
+
+    # Scenario not ready
+
+  @DNBPLATMIG-2984
+  Scenario Outline: Check Key action 'Return For Update' from status 'Pending Approval Altinn' (aml_norwegian_invest)
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+#    And I select menu option: "Administration->Authentication->Users" to call screen
+#    And I enter value: "dnb_norwegian_aml_investigator" to filter field: "Login"
+#    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+#    And I click on tab with label: "Details"
+#    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
+#    And I click button with label: "Save"
+#    And I go to Home Page
+    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I store value in field: "CASE_NAME"
+    And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
+    And I click Key Action button with label: "Create Altinn Report"
+    And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
+    And I click button with label: "Save"
+    And I click Key Action button with label: "Assign"
+    And I enter value: "aml investigator" to text field: "USER_NAME"
+    And I select value: "Prg-NR_Norway_Eiendom_Altinn_Case-DNB" from dropdown list: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    And I see case status: "Pending Approval Altinn"
+    # Test
+    And I logout from application
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I enter value: "[CASE_NAME]" to filter field: "Case Reference"
+    And I do not see any value in column name: "Submission Status" in section: "Case List"
+    And I do not see any value in column name: "Error Type" in section: "Case List"
+    And I do not see any value in column name: "Last Updated Timestamp" in section: "Case List"
+    And I click on link in row: "1" in field "CASE_REFERENCE" in section name: "Case List"
+    And I click Key Action button with label: "Resubmit"
+    And I click button with label: "Save"
+    And I see case status: "Altinn Review"
+    And I go to Home Page
+    And I enter value: "[CASE_NAME]" to filter field: "Case Reference"
+    And I see value: "Altinn Review" in field: "STATUS_NAME" in row: "1" in section name: "Case List"
+    And I do not see any value in column name: "Submission Status" in section: "Case List"
+    And I do not see any value in column name: "Error Type" in section: "Case List"
+    And I do not see any value in column name: "Last Updated Timestamp" in section: "Case List"
+    And I logout from application
+
+    Examples:
+      | domain                    |
+      | AML - Suspicious Activity |
+      | AML - Manual              |
+      | AML - External            |
+      | CDD - Customer Acceptance |
+      | CDD - ODD                 |
+      | WLM - Sanctions & PEP     |
+
+    # Scenario not ready
+
+  @DNBPLATMIG-2984
+  Scenario Outline: Check Key action 'Return For Update' from status 'Pending Approval Altinn' (Employee Case user)
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+#    And I select menu option: "Administration->Authentication->Users" to call screen
+#    And I enter value: "admin" to filter field: "Login"
+#    And I enter value: "admin" to filter field: "First Name"
+#    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+#    And I click on tab with label: "Details"
+#    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
+#    And I click button with label: "Save"
+#    And I go to Home Page
+    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I store value in field: "CASE_NAME"
+    And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
+    And I click Key Action button with label: "Assign"
+    And I enter value: "User EmplCase" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
+    And I click Key Action button with label: "Create Altinn Report"
+    And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
+    And I click button with label: "Save"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    And I see case status: "Pending Approval Altinn"
+    # Test
+    And I logout from application
+    When I log into application by login: "user_case_all_empl_dom" and password: "Password1"
+    And I enter value: "[CASE_NAME]" to filter field: "Case Reference"
+    And I do not see any value in column name: "Submission Status" in section: "Case List"
+    And I do not see any value in column name: "Error Type" in section: "Case List"
+    And I do not see any value in column name: "Last Updated Timestamp" in section: "Case List"
+    And I click on link in row: "1" in field "CASE_REFERENCE" in section name: "Case List"
+    And I click Key Action button with label: "Resubmit"
+    And I click button with label: "Save"
+    And I see case status: "Altinn Review"
+    And I go to Home Page
+    And I enter value: "[CASE_NAME]" to filter field: "Case Reference"
+    And I see value: "Altinn Review" in field: " STATUS_NAME" in row: "1" in section name: "Case List"
+    And I do not see any value in column name: "Submission Status" in section: "Case List"
+    And I do not see any value in column name: "Error Type" in section: "Case List"
+    And I do not see any value in column name: "Last Updated Timestamp" in section: "Case List"
+#    And I select menu option: "Administration->Authentication->Users" to call screen
+#    And I enter value: "admin" to filter field: "Login"
+#    And I enter value: "admin" to filter field: "First Name"
+#    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+#    And I click on tab with label: "Details"
+#    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
+#    And I click button with label: "Save"
+    And I logout from application
+
+    Examples:
+      | domain                  |
+      | AML - External Employee |
+      | AML - Employee          |
+      | CDD - Employee          |
+      | ODD - Employee          |
+      | WLM - Employee          |
