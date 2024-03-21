@@ -6,6 +6,7 @@ import com.netreveal.pages.LoginPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.helperRecords.NrMenuItem;
+import com.netreveal.support.pages.MenuItemHelper;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -13,6 +14,7 @@ import io.qameta.allure.Step;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -24,6 +26,7 @@ public class StepDefs {
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
     private HashSet<NrMenuItem> menuItems;
+    private MenuItemHelper menuHelper;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -130,15 +133,21 @@ public class StepDefs {
     }
 
     @Then("I compare the actual menu items with expected")
-    public void iCompareTheActualMenuItemsWithExpected(List<List<String>> expectedMenuItems) {
-        HashSet<NrMenuItem> expectedMenuItemsSet = new HashSet<>();
-        for (List<String> row:expectedMenuItems) {
-            expectedMenuItemsSet.add(new NrMenuItem(row.get(0)));
-        }
-        for (var expectedMenuItem : expectedMenuItemsSet) {
-            boolean isPresent = commonNetRevealPage.isItemPresent(expectedMenuItem.name());
-            System.out.println(expectedMenuItem.name() + isPresent);
-        }
-        System.out.println(expectedMenuItemsSet);
+    public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
+
+        HashSet<NrMenuItem> expectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+
+        HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> !Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+
+        menuHelper = MenuItemHelper.initMenuItemHelper();
+        boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
+        boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
+        assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
     }
 }

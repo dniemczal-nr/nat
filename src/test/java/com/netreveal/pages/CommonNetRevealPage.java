@@ -156,10 +156,6 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public boolean isItemPresent(String pathToMenuItem) {
-        /**
-         * Path to menu item should be like
-         * My work->My alerts->My SP Alerts
-         */
         WebElement iterElement = navigationMenu;
         for (Iterator<String> it = Arrays.stream(pathToMenuItem.split("->")).iterator(); it.hasNext(); ) {
             String submenuText = it.next();
@@ -175,11 +171,35 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return true;
     }
 
+    public boolean isSubmenuPresent(String pathToSubmenu) {
+        WebElement iterElement = navigationMenu;
+        for (Iterator<String> it = Arrays.stream(pathToSubmenu.split("->")).iterator(); it.hasNext(); ) {
+            String submenuText = it.next();
+            iterElement = getSubmenuByText(iterElement, submenuText);
+            if (iterElement == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private WebElement getLastLevelMenuItem(WebElement iterElement, String submenuText) {
-        return iterElement.findElement(By.xpath("./div/ul/li/a[text()='%s']".formatted(submenuText)));
+        WebElement toReturn = null;
+        try {
+            toReturn = iterElement.findElement(By.xpath("./div/ul/li/a[text()='%s']".formatted(submenuText)));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("No element: " + submenuText);
+        }
+        return toReturn;
     }
 
     private WebElement getSubmenuByText(WebElement iterElement, String submenuText) {
-        return iterElement.findElement(By.xpath("./div/ul/li/span[text()='%s']/..".formatted(submenuText)));
+        WebElement toReturn = null;
+        try {
+            toReturn = iterElement.findElement(By.xpath("./div/ul/li/span[text()='%s']/..".formatted(submenuText)));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("No element: " + submenuText);
+        }
+        return toReturn;
     }
 }
