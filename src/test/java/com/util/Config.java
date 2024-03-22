@@ -159,6 +159,18 @@ public class Config {
         return getProperty(sDBPassword, false);
     }
 
+    public static String getAutoTestDBConnectString() {
+        return getProperty(sAutoTestDBConnectionString, false);
+    }
+
+    public static String getAutoTestDBUserName() {
+        return getProperty(sAutoTestDBUsername, false);
+    }
+
+    public static String getAutoTestDBPassword() {
+        return getProperty(sAutoTestDBPassword, false);
+    }
+
     public static String getDBDriverName() {
         return getProperty(Constants.sDBDriverName, false);
     }

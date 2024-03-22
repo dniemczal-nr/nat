@@ -20,6 +20,10 @@ public class Constants {
     public static final String sDBPassword = "DbPassword";
     public static final String sDBDriverName = "DbDriverName";
 
+    public static final String sAutoTestDBConnectionString = "AutoTestDbConnectionString";
+    public static final String sAutoTestDBUsername = "AutoTestDbUsername";
+    public static final String sAutoTestDBPassword = "AutoTestDbPassword";
+
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";

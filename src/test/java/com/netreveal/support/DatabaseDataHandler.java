@@ -11,7 +11,8 @@ import java.util.Map;
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initDatabase();
+    private AutoTestDatabase autoTestDatabase = AutoTestDatabase.initDatabase();
     private SimpleSupport simpleSupport;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 

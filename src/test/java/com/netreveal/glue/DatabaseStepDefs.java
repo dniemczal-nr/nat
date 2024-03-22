@@ -22,7 +22,7 @@ public class DatabaseStepDefs {
     private DatabaseDataHandler databaseDataHandler;
     private static final Logger logger = LogManager.getLogger();
 
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initDatabase();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
 
