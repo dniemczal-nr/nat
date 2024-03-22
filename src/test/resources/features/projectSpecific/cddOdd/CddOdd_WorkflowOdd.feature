@@ -2,7 +2,7 @@
 @cdd_odd
 @P1
 @ODD_Workflows
-Feature: [BASE][P1] CDD ODD - Workflow CDD
+Feature: [BASE][P1] CDD ODD - Workflow ODD
 
   Background:
     Given I open environment
@@ -222,7 +222,7 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     And I click icon button with hint: "Assign To Me"
     And I click element by id: "DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails_1110_spanicon"
     Then I see alert status: "Under Investigation"
-    When I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"

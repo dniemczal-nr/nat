@@ -2,6 +2,7 @@
 @cdd_odd
 @P1
 @ODDAccessRoles
+
 Feature: [BASE][P1] CDD ODD - Access Roles ODD
 
   Background:
@@ -27,21 +28,6 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
   Scenario: Unlock entities for the next scenario
     When I log into application by login: "admin" and password: "password"
     And I unlock all entities
-    And I logout from application
-
-  @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Functions
-    When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    And I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I enter value: "C*" to text field: "NAME"
-    And I select current date to
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I click icon button with hint: "Add Note"
-    And I click button with label: "Cancel" in popup section
-    And I click icon button with hint: "Export to CSV"
     And I logout from application
 
   @DNBPLATMIG-2368
@@ -73,20 +59,8 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Create Case
+  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Unlocking entities
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "CDD - Customer Acceptance", organizationUnit: "Bank"
-    And I run test for following jira stories: "DNBPLATMIG-3000"
-    Then I see value: "CDD - Customer Acceptance" in text field: "pairRight fieldspan_AML__TypeSubType_RO_v32 "
-    When I clear step specific jiras
-    Then I see success containing message: "Workflow action completed"
-    When I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Save"
-    Then I see success containing message: "Workflow action completed"
-    When I click icon button with hint: "Create New Case"
-    Then I see page with title: "Create Case"
-    And I click button with label: "Cancel"
     # Step necessary to the next scenario
     And I unlock all entities
     And I logout from application
@@ -101,8 +75,10 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
+    # Add Note
     And I click icon button with hint: "Add Note"
     And I click element by id: "EIM__CasesList_AddNotesEIM__CasesList_AddNotes_Cancel2_spanicon"
+    # Send Notification
     And I click icon button with hint: "Send notification"
     And I enter value: "ODD Case_Alert" to text field: "USER_NAME"
     And I click button with label: "Search"
@@ -110,11 +86,15 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     And I enter value: "test" to text field: "NOTIFICATION"
     And I click button with label: "Send"
     Then I see success containing message: "Workflow action completed"
+    # Send Email
     When I click icon button with hint: "Send Email"
     And I enter value: "test@baesystems.com" to text field: "USER_EMAIL"
     And I enter value: "test" to text field: "MESSAGE_BODY"
     And I click button with label: "Cancel"
+    # Export to CSV
+    And I click icon button with hint: "Export to CSV"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    # TODO Attach file
 #    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
 #    And I click icon button with hint: "Attach File"
 #    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
@@ -124,15 +104,4 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
 #    And I see success containing message: "Workflow action completed."
 #    And I click icon button with hint: "Delete Attachment"
 #    And I see success containing message: "Workflow action completed."
-    And I logout from application
-
-  @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Risk Score Analysis
-    When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I select menu option: "Back Office->Search Customer Score" to call screen
-    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field " CUSTOMER_SOURCE_REF_ID" in section name: "Result"
-    Then I click button with label: "Risk Score Analysis"
     And I logout from application

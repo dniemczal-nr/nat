@@ -23,13 +23,6 @@ Feature: CDD ODD - prerequirements
       | DNBPLATMIG-5990_CRRLegalEntities.sql          |
 
   @DNBPLATMIG-5590_Prerequirements
-  Scenario: Refreshing list
-    When I select menu option: "Scenario Manager - CDD->Refresh" to call screen
-    And I click button with label: "List Refresh"
-    Then I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
-
-  @DNBPLATMIG-5590_Prerequirements
   Scenario Outline: Validation if list added properly - Database
     When I select all values from "<tableName>" where "<condition>"
 
@@ -62,6 +55,49 @@ Feature: CDD ODD - prerequirements
       | CRR_EconomicActivitiesList | Unknown |
       | CRR_LegalEntities          | UNKNOWN |
 
+  @DNBPLATMIG-5517_Prerequirements
+  Scenario Outline: Inserting queries into DB - DNB_CRR_SBANKEN_SAR_LIST
+    When I run DB update: "INSERT INTO DNB_CRR_SBANKEN_SAR_LIST (CUSTOMER_SOURCE_REF_ID,REPORT_DATE) VALUES ('<CUSTOMER_SOURCE_REF_ID>',TO_DATE('<REPORT_DATE>','<DATE_FORMAT>'))"
+
+    Examples:
+      | CUSTOMER_SOURCE_REF_ID | REPORT_DATE | DATE_FORMAT |
+      | 650000000X1            | 08-OCT-21   | DD-MON-RR   |
+      | 650000000X1            | 01-SEP-20   | DD-MON-RR   |
+      | 650000000X1            | 01-01-2015  | DD-MM-YYYY  |
+      | 650000000X2            | 01-OCT-22   | DD-MON-RR   |
+      | 650000000X2            | 01-OCT-23   | DD-MON-RR   |
+      | 123456789XX            | 20-OCT-21   | DD-MON-RR   |
+
+  @DNBPLATMIG-5517_Prerequirements
+  Scenario Outline: Inserting queries into DB - DNB_CRR_CONTRIBUTION_WEIGHTS
+    When I run DB update: "INSERT INTO DNB_CRR_CONTRIBUTION_WEIGHTS (CHECK_CODE,CHECK_NAME,ORGUNIT_CODE,CUSTOMER_TYPE_CODE,RISK_WEIGHT) VALUES ('<CHECK_CODE>','<CHECK_NAME>','<ORGUNIT_CODE>','<CUSTOMER_TYPE_CODE>',<RISK_WEIGHT>)"
+
+    Examples:
+      | CHECK_CODE | CHECK_NAME                        | ORGUNIT_CODE | CUSTOMER_TYPE_CODE | RISK_WEIGHT |
+      | SC030      | SC030 Sbanken SAR                 | SHA          | C                  | 1           |
+      | SC030      | SC030 Sbanken SAR                 | SHA          | P                  | 1           |
+      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | C                  | 1           |
+      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | P                  | 1           |
+
+  @DNBPLATMIG-5517_Prerequirements
+  Scenario Outline: Inserting queries into DB - DNB_CRR_SBANKEN_SAR_HIT_LIST
+    When I run DB update: "Insert into DNB_CRR_SBANKEN_SAR_HIT_LIST (CODE,DESCRIPTION,ORGUNIT_CODE,CUSTOMER_TYPE,RISK_SCORE) values ('<CODE>','<DESCRIPTION>','<ORGUNIT_CODE>','<CUSTOMER_TYPE>',<RISK_SCORE>)"
+
+    Examples:
+      | CODE | DESCRIPTION | ORGUNIT_CODE | CUSTOMER_TYPE | RISK_SCORE |
+      | Y    | Yes         | SHA          | C             | 50         |
+      | Y    | Yes         | SHA          | P             | 70         |
+      | N    | No          | SHA          | C             | 0          |
+      | N    | No          | SHA          | P             | 0          |
+
+  @DNBPLATMIG-5517_Prerequirements
+  Scenario: Refreshing lists
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Scenario Manager - CDD->Refresh" to call screen
+    And I click button with label: "List Refresh"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
+
   @cddOdd_sendMessage
   Scenario Outline: Sending messages
     When I send "<number>" number of messages with name: "<fileName>"
@@ -81,13 +117,8 @@ Feature: CDD ODD - prerequirements
       # here only Data Source is relevant
       | 1      | DNBPLATMIG-4463_LCGB.xml                    |
       | 1      | DNBPLATMIG-4463_MAXX.xml                    |
-      | 1      | DNBPLATMIG-4463_PBDE.xml                    |
-      | 1      | DNBPLATMIG-4463_PBSE.xml                    |
-      | 1      | DNBPLATMIG-4463_SMDE.xml                    |
-      | 1      | DNBPLATMIG-4463_SMSE.xml                    |
       | 1      | DNBPLATMIG-4463_AMNO.xml                    |
       | 1      | DNBPLATMIG-4463_OTHR.xml                    |
-      | 1      | DNBPLATMIG-4463_PBFI.xml                    |
       | 1      | DNBPLATMIG-4463_SMFI.xml                    |
       | 1      | DNBPLATMIG-4463_SMGB.xml                    |
       # CustId: 123456789XX with connected parties

@@ -8,6 +8,8 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    #DNBPLATMIG-2783 and DNBPLATMIG-2944 covered by below scenarios
+
   @DNBPLATMIG-2945
     @DNBPLATMIG-3279
     @DNBPLATMIG-812

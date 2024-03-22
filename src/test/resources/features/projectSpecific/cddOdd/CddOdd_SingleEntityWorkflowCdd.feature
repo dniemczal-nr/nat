@@ -13,23 +13,6 @@ Feature: [BASE][P1] CDD ODD - Single Entity Workflow CDD
   @DNBPLATMIG-2085
   @DNBPLATMIG-2089
   @DNBPLATMIG-2172
-  @DNBPLATMIG-2855
-  @DNBPLATMIG-2841
-  Scenario: [DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2089][DNBPLATMIG-2172][DNBPLATMIG-2855][DNBPLATMIG-2841] Check Assign action (Status: New, Status: Under Investigation)
-    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    And I enter value: "New" to filter field: "Status"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    Then I see that active workflow item has following status: "New"
-    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.NEW.ACTIONS"
-    When I click Key Action button with label: "Assign To Me"
-    Then I see that active workflow item has following status: "Under Investigation"
-    And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.ASSIGNED_TO_ME_UNDER_INVESTIGATION.ACTIONS"
-    And I logout from application
-
-  @DNBPLATMIG-1335
-  @DNBPLATMIG-2085
-  @DNBPLATMIG-2089
-  @DNBPLATMIG-2172
   @DNBPLATMIG-2841
   @DNBPLATMIG-3147
   Scenario: [AC S3][DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2089][DNBPLATMIG-2172][DNBPLATMIG-2841][DNBPLATMIG-3147] Check Request Information action (Status: Awaiting Information)

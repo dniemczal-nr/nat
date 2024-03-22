@@ -217,4 +217,36 @@ Feature: [Case][P2] Common - Case Screen Permission
     When I click button with label: "Cancel"
     And I logout from application
 
+  @DNBPLATMIG-1990
+    @DNBPLATMIG-2367
+    @DNBPLATMIG-2011
+  Scenario Outline: [DNBPLATMIG-1990][DNBPLATMIG-2367][DNBPLATMIG-2011] Test for Home Page
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Administration->Authentication->Users" to call screen
+    And I enter value: "testuser_casereadonly" to filter field: "Login"
+    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
+    And I click on tab with label: "Details"
+    And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
+    And I click button with label: "Save"
+    And I logout from application
+    And I log into application by login: "testuser_casereadonly" and password: "Password1"
+    And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+
+    Examples:
+      | homePage                 |
+      | DNB_GenericHomePage      |
+
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-1990
+  @DNBPLATMIG-2011
+  Scenario: Key Actions no permission
+    When I log into application by login: "testuser_casereadonly" and password: "Password1"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I click button with label: "Clear"
+    And I select current date to
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    Then I do not see any key actions
+    And I logout from application
 
