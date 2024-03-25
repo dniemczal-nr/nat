@@ -22,7 +22,7 @@ Feature: CDD - 010 - Customer - Close Accept the CDD Alert with Recommended To R
       | Created Between/From | 01/01/2020          |
       | Active/Inactive      | Active              |
       | Type/Sub-Type        | CDD - ODD           |
-      | Status               | Recommend to Accept |
+      | Status               | Recommend to Reject |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Close Accept" on CDD Alert Details Page
     Then I add and save comment on the Reason and Comment page staying on the current Alert

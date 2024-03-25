@@ -1,27 +1,19 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 
 import java.sql.*;
 import java.util.ArrayList;
 
-public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
+public class NetRevealDatabase implements IDatabase {
 
     private ResultSet resultSet;
     private Connection connection;
+    private static NetRevealDatabase netRevealDatabase;
 
-    public static NetRevealDatabase initNetRevealDatabase() {
-        return new NetRevealDatabase().get();
-    }
-
-    public void loadDbDriver() {
-        try {
-            Class.forName(Config.getDBDriverName());
-        } catch (Exception e) {
-            System.out.println("Error loadDbDriver");
-            ErrHandler.handleErr(e);
-        }
+    public static NetRevealDatabase initDatabase() {
+        netRevealDatabase = netRevealDatabase == null ? new NetRevealDatabase() : netRevealDatabase;
+        return netRevealDatabase;
     }
 
     public void executeSqlUpdateQuery(String[] a) {
@@ -38,7 +30,6 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     }
 
     public void setConnection() {
-        loadDbDriver();
         if (connection == null) {
             try {
                 connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),

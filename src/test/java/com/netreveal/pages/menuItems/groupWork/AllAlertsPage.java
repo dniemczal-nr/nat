@@ -9,7 +9,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
@@ -190,7 +189,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
-    private WebElement firstCheckboxButton;
+    private WebElement firstNotLockedAlertCheckbox;
 
     @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")
     private WebElement firstCddCheckbox;
@@ -703,8 +702,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void chooseFirstAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+    public void chooseFirstNotLockedAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertCheckbox);
     }
 
     public void linkAlertToCurrentCase() {
@@ -845,7 +844,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseFirstAlertCheckBoxAllAlertsPage() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertCheckbox);
     }
 
     public void assignIconByClickinIcon() {
@@ -1156,12 +1155,5 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchMainCustomerIdField(String id) {
         mainCustomerId.clear();
         mainCustomerId.sendKeys(id);
-    }
-
-    public void selectTheFirstCddCheckbox() {
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].scrollIntoView(true);", firstCddCheckbox);
-        wait.until(ExpectedConditions.elementToBeClickable(firstCddCheckbox));
-        firstCddCheckbox.click();
     }
 }

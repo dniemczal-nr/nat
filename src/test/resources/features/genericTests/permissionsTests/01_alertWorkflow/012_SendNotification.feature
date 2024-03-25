@@ -24,7 +24,7 @@ Feature: Permissions - 012 - Alert - Send Notification
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
-    And I select first alert checkbox on All Alerts Page
+    And I select first not locked Alert checkbox on All Alerts Page
     And I am getting Alert ID from first Alert on All Alerts Page
     And I send Notification to "<massActionUser>" on All Alerts Page (Mass Action)
     And I search remembered Alert on All Alerts Page

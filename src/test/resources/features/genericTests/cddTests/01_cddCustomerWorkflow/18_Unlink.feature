@@ -21,7 +21,7 @@ Feature: CDD - 018 - Customer - Unlink Action on Alert
       | Active/Inactive | Active     |
       | Status          | Linked     |
     And I select the first available alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
+    And I select key action "Unlink" on CDD Alert Details Page
     And I continue unlinking action on Alert Details Page
     Then I assert that Alert status is "Closed - Rejected"
 
