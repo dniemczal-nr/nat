@@ -24,9 +24,6 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private SimpleSupport simpleSupport;
-    private HashSet<NrMenuItem> menuItems;
-    private MenuItemHelper menuHelper;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -42,13 +39,13 @@ public class StepDefs {
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.isHomeSpanAvailable());
+        assertThat(homePage.isHomeSpanAvailable()).isTrue();
     }
 
     @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        simpleSupport = new SimpleSupport();
+        SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
@@ -145,7 +142,7 @@ public class StepDefs {
                 .map(NrMenuItem::new)
                 .collect(Collectors.toCollection(HashSet::new));
 
-        menuHelper = MenuItemHelper.initMenuItemHelper();
+        MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
         boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
         boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
         assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
