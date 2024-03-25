@@ -135,6 +135,26 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
     }
 
+    public void checkCustomerOnTableExpectFailure() throws InterruptedException {
+        boolean querySuccess = false;
+        int timeout = 0;
+        while (!querySuccess) {
+            netRevealDatabase.loadQueryResultSet("select"
+                    + " ww_creation_timestamp, customer_id, customer_category_code, customer_type_code,"
+                    + " alert_identifier, alert_tag"
+                    + " from alert_header"
+                    + " where customer_id like "
+                    + "'" + scenarioDataContainer.getValue("customerId") + "'"
+                    + " order by ww_creation_timestamp limit 20;");
+            ArrayList<String> customerCategoryCode = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "customer_category_code");
+            Thread.sleep(1000 * 10);
+            if (customerCategoryCode.isEmpty()) {
+                querySuccess = true;
+            }
+        }
+    }
+
     public boolean checkValuesOnAlertTable(String customerCategoryCodeSource, String flag) throws InterruptedException {
         boolean querySuccess = false;
         int timeout = 0;

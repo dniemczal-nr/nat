@@ -37,6 +37,14 @@ public class RestApiStepDefs {
         databaseDataHandler.checkCustomerOnTable();
     }
 
+    @When("I send xml RT messages via REST API from file {string} and expect failure")
+    public void iSendXmlRtMessagesViaRestApiFromFileAndExpectFailure(String messagesFilePath)
+            throws InterruptedException {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+        databaseDataHandler.checkCustomerOnTableExpectFailure();
+    }
+
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into directory")
     public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath) {
         String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
