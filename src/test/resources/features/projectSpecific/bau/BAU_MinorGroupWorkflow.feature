@@ -2,6 +2,7 @@
 @bau
 @P2
 @MinorGroupWorkflowsBAU
+
 Feature: [BAU][P2][DNBES-259] BAU - Minor Group Workflow
 
   Background:

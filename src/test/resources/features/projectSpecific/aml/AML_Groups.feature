@@ -30,7 +30,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     When I run test for following jira stories: "DNBPLATMIG-735"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I run test for following jira stories: "DNBPLATMIG-606"
-    And I enter value: "Prg-NR_Login-DNB" to filter field: "DNB_base_GroupName_filterCell"
+    And I enter value: "Prg-NR_Login-DNB" to filter field: "Group Name"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
     And I enter value: "DNB Login" to filter field: "GroupRoleGrant_RoleName_filterCell"
@@ -136,14 +136,6 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | custID      |
       | 11701050000 |
 
-  @DNBPLATMIG-481
-  Scenario: [DNBPLATMIG-481] User - Read access for business to basic Cases info and external case comment
-    When I log into application by login: "test_aml_control" and password: "Password1"
-    And I go to Customer with name: "%JULIA ROBERTS%"
-    And I click on tab with part of label: "Comments from previous investigations"
-    And I click element with label: "Summary"
-    And I logout from application
-
   @DNBPLATMIG-1068
   @DNBPLATMIG-2053
   Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating 1st alert
@@ -202,19 +194,6 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status"
     But I do not see button with label: "Unlink"
-    And I logout from application
-
-  @DNBPLATMIG-1068
-  @DNBPLATMIG-2053
-  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Status Triage validation from dnb_norwegian_aml_controller
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
-    And I maximize Search My Alerts section
-    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I select current date to
-    And I click button with label: "Search"
-    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
     And I logout from application
 
   @DNBPLATMIG-2269

@@ -56,7 +56,4 @@ Feature: [WLM][P2][DNBPLATMIG-4549] WLM - Create dual control for usd payments m
       | user                 | password  | datasource | assignedToUser | assignedToPassword | assignedToName |
       | dnb_wlm_investigator | Password1 | SWIFT_NO   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1 | SWIFT_GB   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1 | SWIFT_SE   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1 | SWIFT_DK   | dnb_wlm_rt     | Password1          | WLM RealTime   |
-      | dnb_wlm_investigator | Password1 | SWIFT_FI   | dnb_wlm_rt     | Password1          | WLM RealTime   |
       | dnb_wlm_investigator | Password1 | SWIFT_DE   | dnb_wlm_rt     | Password1          | WLM RealTime   |

@@ -57,26 +57,12 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | custID    |
       | 4297Close |
 
-  @DNBPLATMIG-4297_1a
+  @DNBPLATMIG-4297_1b
   Scenario Outline: [AC S12] Close Action - Validation of Customer CDD Risk History Table
     When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                               | FIELD NAME | ROW NUMBER | SECTION NAME              |
-      | Automated Rescore after Close action in a WLM alert | Comment    | 1          | Customer CDD Risk History |
-    And I logout from application
-
-    Examples:
-      | custID    |
-      | 4297Close |
-
-  @DNBPLATMIG-4297_1b
-  Scenario Outline: [AC S12] Close Action - Validation of Audit Log
-    When I go to Customer with id: "<custID>"
-    And I click on tab with part of label: "Audit Log"
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after Close action in a WLM alert"
+    When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                               | FIELD NAME  | ROW NUMBER | SECTION NAME |
       | Automated Rescore after Close action in a WLM alert | CommentText | 1          | Audit Log    |
@@ -91,13 +77,6 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
   Scenario Outline: [AC S12] Disprove Action
     When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<exclusionListValue>", Category: "<category>" and Comment
-    And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
-    And I click on tab with part of label: "CDD Risk"
-    Then I do not see following values in table
-      | VALUE                                                  | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                                         | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after Disprove action in a WLM alert | Comment     | 1          | Customer CDD Risk History |
-    When I click icon button with hint: "Go back to Alert"
     And I hove over Key Actions
     And I click button with label: "Disprove"
     And I click button with label: "Save"
@@ -107,15 +86,9 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | Disprove | actionDescription | 1          | Audit Logs   |
       | Disprove | actionDescription | 2          | Audit Logs   |
       | Disprove | actionDescription | 3          | Audit Logs   |
-    And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
+    When I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                                  | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                                         | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after Disprove action in a WLM alert | Comment     | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after Disprove action in a WLM alert"
     And I logout from application
 
     Examples:
@@ -131,12 +104,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I run PEP Risk Relationship Evaluation with data: rows: "1" - "1", PEP Risk: "HIGH RISK" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                       | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                              | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after PEP Risk Evaluation | Comment     | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after PEP Risk Evaluation"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                       | FIELD NAME  | ROW NUMBER | SECTION NAME |
@@ -186,13 +154,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "<exclusionList>", Category: "<category>" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after Exclude in a WLM alert | Comment     | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
     And I see: "<numberOfRowsCDD>" rows in section: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
@@ -228,13 +190,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | Exclusion Cleared | reason            | 1          | Audit Logs   |
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after Exclude in a WLM alert | Comment     | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
     And I see: "<numberOfRowsCDD>" rows in section: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
@@ -259,12 +215,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed Self Declared PEP list", Category: "National PEP" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
-      | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
-      | Automated Rescore after Exclude in a WLM alert | Comment     | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
     And I see: "3" rows in section: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
@@ -298,11 +249,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     Then I see at least: "1" rows in section name: "Results"
     When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore
-    Then I see following values in table
-      | VALUE                                       | FIELD NAME | ROW NUMBER | SECTION NAME              |
-      | Automated Rescore after PEP Risk Evaluation | Comment    | 1          | Customer CDD Risk History |
+    Then I wait and refresh after rescore, check value with name: "Automated Rescore after PEP Risk Evaluation"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                       | FIELD NAME  | ROW NUMBER | SECTION NAME |

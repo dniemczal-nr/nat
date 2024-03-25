@@ -132,6 +132,8 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
 #    And I logout from application
 #    Then I am on login page
 
+  # covers DNBPLATMIG-145 and DNBPLATMIG-299
+
   @DNBPLATMIG-2139
   Scenario: [DNBPLATMIG-2139] Check if Block Requested works correctly
     When I log into application by login: "dnb_wlm_investigator" and password: "Password1"

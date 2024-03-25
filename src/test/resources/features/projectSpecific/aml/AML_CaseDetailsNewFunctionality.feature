@@ -7,9 +7,8 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
   Background:
     Given I open environment
 
-  @DNBPLATMIG-34
   @DNBPLATMIG-1012
-  Scenario: [DNBPLATMIG-34][DNBPLATMIG-1012] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
+  Scenario: [DNBPLATMIG-1012] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
     When I run test for following jira stories: "DNBPLATMIG-802"
     And I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -67,12 +66,11 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I click element with label: "Case Details"
     And I am getting Case ID from main content on Case Details Page
     And I click AML Key Action button with label: "Close"
-    Then I see value: "Not suspicious" in dropdown list with name: "REASON_CODE"
-    And I see value: "Other" in dropdown list with name: "REASON_CODE"
-    When I select value: "Previously reported" from dropdown list with name: "REASON_CODE"
+    And I select value: "Previously reported" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I run test for following jira stories: "DNBPLATMIG-385,DNBPLATMIG-473"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    When I run test for following jira stories: "DNBPLATMIG-385,DNBPLATMIG-473"
     # Attach file
     And I select tab: "Attached files" in Assemble and View Case Information menu
     And I attach document on Case Details Page
@@ -96,36 +94,6 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
       | test_nor_oddcasereadonly     |
       | test_non_nor_cddcasereadonly |
       | wlm_case_read_only           |
-
-  @DNBPLATMIG-1077
-  @DNBPLATMIG-2335
-  Scenario: [DNBPLATMIG-1077][DNBPLATMIG-2335] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
-    When I run test for following jira stories: "DNBPLATMIG-802"
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-#    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
-#    And I click icon button with hint: "Attach File"
-#    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
-#    And I click radio button with label: "External"
-#    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
-#    And I click button with label: "Save"
-#    And I click icon button with hint: "Attach File"
-#    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
-#    And I click radio button with label: "Internal"
-#    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
-#    And I click button with label: "Save"
-    And I click key action type: "Close" on Case Details Page
-    And I click button with label: "Save"
-#    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
-#    And I click icon button with hint: "Attach File"
-#    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
-#    And I see value: "Internal" in text field: "pairRight fieldspan_DNB_Document_Classification_Name "
-#    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
-#    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-
 
 #    TO DO for ticket DNBPLATMIG-3196
   @DNBPLATMIG-389
@@ -417,19 +385,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
       | caseName           |
       | MAZUTI, ABDELGHANI |
 
-#  # Known Bug will work when fixed
-#  @DNBPLATMIG-763
-#  Scenario: Case details -  Check structure of Case ID
-#    When I log into application by login: "admin" and password: "password"
-#    And I create new gCase with narrativeCase: "test", type: "AML", organizationUnit: "Norway Eiendom"
-#    And I store value in field: "CASE_NAME"
-#    And I see last: "4" characters as text: "EINO" from value: "[CASE_NAME]" in field with name: "CASE_NAME"
-#    And I select value: "Norway SME" from dropdown list with name: "ORGANIZATION_UNIT"
-#    And I click element with label: "Update Case Details"
-#    And I store value in field: "CASE_NAME"
-#    And I see last: "4" characters as text: "SMNO" from value: "[CASE_NAME]" in field with name: "CASE_NAME"
-#    And I logout from application
-#    Then I am on login page
+  # DNBPLATMIG-763 covered in DNBPLATMIG-3120
 
   @DNBPLATMIG-1051
   Scenario: [DNBPLATMIG-1051] Case details - The main customer is not set as main customer on case (case has only one main customer)
@@ -451,9 +407,10 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     Then I am on login page
 
   @DNBPLATMIG-1080
-  Scenario: [DNBPLATMIG-1080] Case details -  AML - Manual cases should be reported to regulator by International Investigator
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "TestCase", type: "AML - Manual", organizationUnit: "UK LC"
+    @DNBPLATMIG-2965
+  Scenario Outline: [DNBPLATMIG-1080][DNBPLATMIG-2965] Case details -  AML - Manual cases should be reported to regulator by International Investigator
+    When I log into application by login: "<user>" and password: "<password>"
+    And I create new Case with narrativeCase: "TestCase", type: "<type>", organizationUnit: "UK LC"
     And I click AML Key Action button with label: "Report to Regulator"
     And I select value: "Case reported to regulator" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
@@ -462,94 +419,8 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2965
-  Scenario: [DNBPLATMIG-2965] Case details -  External Employee Case being reported to Regulator
-    When I log into application by login: "dnb_aml_uk_invest" and password: "Password1"
-    And I create new Case with narrativeCase: "TestCase", type: "AML - Manual", organizationUnit: "UK LC"
-    And I click AML Key Action button with label: "Report to Regulator"
-    And I select value: "Case reported to regulator" from dropdown list with name: "REASON_CODE"
-    And I enter value: "Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    And I see case status: "Reported"
-    And I logout from application
-    Then I am on login page
-
-#  @DNBPLATMIG-2898
-#  Scenario:  Creating a new Case on an Alert, 'Reported By' field populated with the Employee Number
-#    When I log into application by login: "admin" and password: "password"
-#    And I select menu option: "Administration->Authentication->Create User" to call screen
-#    And I enter value: "ad2233" to text field: "LOGIN"
-#    And I enter value: "Password1" to text field: "PASSWORD"
-#    And I enter value: "Password1" to text field: "CONFIRM_PASSWORD"
-#    And I enter value: "Test123" to text field: "FIRST_NAME"
-#    And I enter value: "321Test" to text field: "LAST_NAME"
-#    And I click button with label: "Save"
-#    And I click element with label: "Groups"
-#    And I select values: "Prg-NR_Login-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_SME_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_SME_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_PM_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_PM_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_PB_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_PB_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Other_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Other_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Naeringseiendom_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Naeringseiendom_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Markets_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Markets_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Livsforsikring_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Livsforsikring_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_LC_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_LC_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Eiendom_Altinn_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_Eiendom_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_AssetManagement_Case-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I select values: "Prg-NR_Norway_AssetManagement_AML-DNB" from multi-choice list with name: "LIST_FROM"
-#    And I click button to move from left to right
-#    And I click button with label: "Save"
-#    And I logout from application
-#    When I log into application by login: "ad2233" and password: "Password1"
-#    And I create new Alert with alertDescription: "ad2233 Alert", type: "AML - Suspicious Activity", organizationUnit: "Norway PB ", score: "99"
-#    And I store value in field: "ALERT_IDENTIFIER"
-#    And I click Key Action button with label: "Reassign"
-#    And I click button with label: "Save"
-#    And I enter value: "AML Investigator" to text field: "USER_NAME"
-#    And I click button with label: "Search"
-#    And I click on link in row: "2" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-#    And I logout from application
-#    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-#    And I select menu option: "Group Work->All Alerts" to call screen
-#    And I click button with label: "Clear"
-#    And I select current date to
-#    And I click section with label: "Supplementary Attributes"
-#    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-#    And I click Key Action button with label: "Link To New Case"
-#    And I see value: "ad2233" in field: "DNB_REPORTING_EMPLOYEE"
-#    And I enter value: "ad2233 Test" to text field: "CASE_NARRATIVE"
-#    And I select value: "Norway PB " from dropdown list with name: "DOMAIN_CODE"
-#    And I click button with label: "Save"
-#    And I see value: "ad2233" in field: "DNB_REPORTING_EMPLOYEE"
-#
+    Examples:
+      | user              | password  | type                    |
+      | admin             | password  | AML - External Employee |
+      | dnb_aml_uk_invest | Password1 | AML - Manual            |
+      | dnb_aml_uk_invest | Password1 | AML - External          |

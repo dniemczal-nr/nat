@@ -8,6 +8,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5701] CDDODD - Risks under Change Risk button a
   Background:
     Given I open environment
 
+    # DNBPLATMIG-1308 covered by scenario below
+
   @DNBPLATMIG-5701
   Scenario Outline: Validation of risk duplication
     When I log into application by login: "admin" and password: "password"

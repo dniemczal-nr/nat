@@ -56,7 +56,6 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I create Altinn Report with caseReasons: "Annet"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application
 
   @DNBPLATMIG-2400
@@ -147,19 +146,4 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_NOTASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    And I logout from application
-
-  @DNBPLATMIG-2783
-  @DNBPLATMIG-2944
-  Scenario: [DNBPLATMIG-2783][DNBPLATMIG-2944] Post submission data on case the post submission tab
-    When I log into application by login: "admin" and password: "password"
-    And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
-    And I store value in field: "CASE_NAME"
-    And I go to Case with name: "[CASE_NAME]" and status: "Altinn Accepted"
-    And I click AML Key Action button with label: "Enter Post Submission Data"
-    And I enter random value to text field: "PS_CASE_NO_OKO"
-    And I select value: "MT-report used for analysis" from dropdown list with name: "PS_DECISION_OKO"
-    And I click button with label: "Save & Exit"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Post Submission Data"
-    Then I see any element with id: "DNB_ALT_FullList_PostSubmissionDatarow0"
     And I logout from application

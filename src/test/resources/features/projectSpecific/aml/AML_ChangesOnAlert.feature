@@ -35,6 +35,11 @@ Feature: [AML][P2] AML - Changes on Alert
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "<status>" in field: "pairRight fieldspan_AML__Status"
+    # DNBPLATMIG-878
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I select View with name: "Generic"
+    And I enter value: "<status>" to filter field: "Status"
+    Then I see value: "<status>" in field: "STATUS_RESOURCE_KEY" in the table
     And I logout from application
 
     Examples:
@@ -76,50 +81,16 @@ Feature: [AML][P2] AML - Changes on Alert
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "Closed" in field: "pairRight fieldspan_AML__Status"
-    And I logout from application
-
-  @DNBPLATMIG-1063
-  Scenario: [DNBPLATMIG-1063] Changes on Alert - Audit Log validation after close
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I am searching for an alert with a remembered id on All Alerts Page
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I select tab: "Audit" in Assemble and View Alert Information menu
+     # [DNBPLATMIG-1063] Audit Log
+    When I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Close" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
     Then I see value: "Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I see value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in text field: "COMMENT_TEXT"
     And I logout from application
 
-  @DNBPLATMIG-540
-  @DNBPLATMIG-478
-  @DNBPLATMIG-407
-  @DNBPLATMIG-676
-  Scenario: [DNBPLATMIG-540][DNBPLATMIG-478][DNBPLATMIG-407][DNBPLATMIG-676] Changes on Alert - Reopen
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I am searching for an alert with a remembered id on All Alerts Page
-    And I wait for end of the processing
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click AML Key Action button with label: "Reopen"
-    And I select value: "Justification Received" from dropdown list with name: "REASON_CODE"
-    And I enter value: "Test reopen" to text field: "COMMENT"
-    And I click button with label: "Save"
-    Then I see value: "Triage" in field: "pairRight fieldspan_AML__Status"
-    And I logout from application
-
-  @DNBPLATMIG-737
-  @DNBPLATMIG-738
-  @DNBPLATMIG-801
-  Scenario: [DNBPLATMIG-737][DNBPLATMIG-738][DNBPLATMIG-801] Changes on Alert - Link To New Case
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I am searching for an alert with a remembered id on All Alerts Page
-    And I wait for end of the processing
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click AML Key Action button with label: "Link To New Case"
-    And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
-    And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I click button with label: "Save"
-    Then I see value: "Linked" in field: " STATUS_RESOURCE_KEY" in the table
-    And I logout from application
+    # Actions under tickets: DNBPLATMIG-540, DNBPLATMIG-478, DNBPLATMIG-407, DNBPLATMIG-676 (Reopen), DNBPLATMIG-737,
+    # DNBPLATMIG-738, DNBPLATMIG-801 (Reopen) are covered under DNBPLATMIG-3328
 
   @DNBPLATMIG-760
   Scenario Outline: [DNBPLATMIG-760] Changes on Alert - Preparing alerts
@@ -133,49 +104,6 @@ Feature: [AML][P2] AML - Changes on Alert
       | testAMLAlerts1 | 10801050000 |
       | testAMLAlerts2 | 10801050000 |
       | testAMLAlerts3 | 10801050000 |
-
-  @DNBPLATMIG-787
-  @DNBPLATMIG-778
-  @DNBPLATMIG-878
-  Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Open AML Alerts tab validation
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I am searching for an alert with a remembered id on All Alerts Page
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click element with label: "Alert Details"
-    Then I see at least: "1" rows in section name: "Open AML Alerts"
-    And I logout from application
-
-  @DNBPLATMIG-787
-  @DNBPLATMIG-778
-  @DNBPLATMIG-878
-  Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Awaiting Information
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I click button with label: "Clear"
-    And I enter value: "19/11/2000" to text field: "CREATION_TIMESTAMP_FROM"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I click button with label: "Search"
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I click on select check box in row: "2" in section name: "Matching Alerts"
-    And I click icon button with hint: "Assign To Me"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I store value in field: "ALERT_IDENTIFIER"
-    Then I see value: "admin lastname" in field: "pairRight fieldspan_AML__AssignedTo"
-    When I click Key Action button with label: "Request for Information"
-    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
-    And I enter value: "Change status Test" to text field: "COMMENT"
-    And I click button with label: "Save"
-    Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
-    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
-    And I click refresh button
-    And I click button with label: "Clear"
-    And I select current date to
-    And I click button with label: "Search"
-    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
-    And I logout from application
 
   @DNBPLATMIG-417
   @DNBPLATMIG-853

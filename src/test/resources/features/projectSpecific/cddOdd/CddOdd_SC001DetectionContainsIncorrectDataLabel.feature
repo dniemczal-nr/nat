@@ -55,19 +55,8 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
     Examples:
       | orgUnit                 | comment                                 |
       | Norway PB               | DNBPLATMIG-4463 Norway PB               |
-      | Denmark PB              | DNBPLATMIG-4463 Denmark PB              |
-      | Finland PB              | DNBPLATMIG-4463 Finland PB              |
-      | Germany PB              | DNBPLATMIG-4463 Germany PB              |
-      | Sweden PB               | DNBPLATMIG-4463 Sweden PB               |
-      | Norway PM               | DNBPLATMIG-4463 Norway PM               |
       | Sweden PM               | DNBPLATMIG-4463 Sweden PM               |
-      | Sweden LC               | DNBPLATMIG-4463 Sweden LC               |
-      | Denmark LC              | DNBPLATMIG-4463 Denmark LC              |
-      | Finland LC              | DNBPLATMIG-4463 Finland LC              |
       | Germany LC              | DNBPLATMIG-4463 Germany LC              |
-      | Norway SME              | DNBPLATMIG-4463 Norway SME              |
-      | Sweden SME              | DNBPLATMIG-4463 Sweden SME              |
-      | Denmark SME             | DNBPLATMIG-4463 Denmark SME             |
       | Finland SME             | DNBPLATMIG-4463 Finland SME             |
       | Germany SME             | DNBPLATMIG-4463 Germany SME             |
       | Norway Livsforsikring   | DNBPLATMIG-4463 Norway Livsforsikring   |

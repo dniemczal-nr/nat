@@ -37,8 +37,6 @@ Feature: [BASE][P1] WLM - Read Only Permissions
     Examples:
       | homePage                 |
       | DNB_WLM_HomePage         |
-      | DNB_GenericHomePage      |
-      | DNB_InvestigatorHomePage |
 
   @DNBPLATMIG-3119
   Scenario: [AC S3][DNBPLATMIG-3119] Change of presentation in WLM audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden

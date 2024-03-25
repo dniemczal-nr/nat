@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @POC_SystemErrorOnAppSearchBtn
 Feature: [POC][P2][DNBPLATMIG-3154] Screen Common - System Error on application search button - button should be disabled across the entire application

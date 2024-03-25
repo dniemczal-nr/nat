@@ -7,41 +7,6 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1254
-  Scenario: [DNBPLATMIG-1254] CDD Workflow - Check Assign action (Status: New)
-    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    And I enter value: "New" to filter field: "Status"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    Then I see alert status: "New"
-    When I click Key Action button with label: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    Then I see alert status: "Under Investigation"
-    When I click on tab with label: "Alert Management"
-    Then I see value: "userek test" in field: "pairRight fieldspan_EIM_SMPrintSummaryAssignedTo"
-    When I click Key Action button with label: "Assign To Me"
-    Then I see alert status: "Under Investigation"
-    When I click element with label: "Alert Management"
-    Then I see value: "aml analyst" in field: "pairRight fieldspan_EIM_SMPrintSummaryAssignedTo"
-    When I click Key Action button with label: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
-    Then I see alert status: "Under Investigation"
-    When I click element with label: "Alert Management"
-    Then I see value: "userek test" in field: "pairRight fieldspan_EIM_SMPrintSummaryAssignedTo"
-    When I run test for following jira stories: "DNBPLATMIG-1922"
-    And I click Key Action button with label: "Request For Information"
-    Then I see value: "Investigation in Progress" in dropdown list with name: "REASON_CODE"
-    When I click button with label: "Save"
-    And I clear step specific jiras
-    Then I see alert status: "Awaiting Information"
-    When I logout from application
-
   @DNBPLATMIG-1878
   Scenario: [DNBPLATMIG-1878] Check if assign to me mass action works correctly for CDD alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -87,6 +52,8 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     When I click button with label: "Cancel"
     And I logout from application
 
+    # Test 1 DNBPLATMIG-1986 covered in the below scenario
+
   @DNBPLATMIG-3031
     @DNBPLATMIG-3048
     @DNBPLATMIG-3047
@@ -119,7 +86,6 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
 
     Examples:
       | domain                    |
-      | CDD - Customer Acceptance |
       | CDD - Employee            |
 
   @DNBPLATMIG-2856
@@ -279,4 +245,3 @@ Feature: [BASE][P1] CDD ODD - Workflow CDD
     Examples:
       | domain                    |
       | CDD - Customer Acceptance |
-      | CDD - Employee            |

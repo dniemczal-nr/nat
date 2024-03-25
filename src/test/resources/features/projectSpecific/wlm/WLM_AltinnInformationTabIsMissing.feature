@@ -17,4 +17,5 @@ Feature: [BASE][P1][DNBPLATMIG-2358] WLM - WLM case: Altinn information tab is m
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
+    Then I see tab with label: "Activities"
     And I logout from application
