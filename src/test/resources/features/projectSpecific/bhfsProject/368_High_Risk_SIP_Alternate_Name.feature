@@ -6,7 +6,6 @@
 @368_High_Risk_SIP_Alternate_Name
 @BHFS-4670
 @screenshot
-@WIP
 
 Feature: Project Specific - 368 - Check outcome for High Risk SIPs Alternate Name
 

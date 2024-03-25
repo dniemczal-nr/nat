@@ -6,7 +6,6 @@
 @370_High_Risk_SIP_Alternate_Name_DOB_CTRY
 @BHFS-4670
 @screenshot
-@WIP
 
 Feature: Project Specific - 370 - Check outcome for High Risk SIPs Alternate Name DOB and CTRY
 

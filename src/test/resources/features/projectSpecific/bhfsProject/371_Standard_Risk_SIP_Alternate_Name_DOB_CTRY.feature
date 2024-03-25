@@ -6,7 +6,6 @@
 @371_Standard_Risk_SIP_Alternate_Name_DOB_CTRY
 @BHFS-4670
 @screenshot
-@WIP
 
 Feature: Project Specific - 371 - Check outcome for Standard Risk SIPs Alternate Name DOB and CTRY
 

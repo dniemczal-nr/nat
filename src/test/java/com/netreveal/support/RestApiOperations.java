@@ -111,7 +111,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
                 scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
-                line = reader.readLine();
+                line = reader.readLine();;
                 System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
             }
             reader.close();
@@ -190,8 +190,8 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String updatedString = result.replaceAll("(?<=_)\\d*$|(?<=-)\\d*$", updatedNumbers);
                 scenarioDataContainer.putValue("customerId", updatedString);
                 System.out.println(scenarioDataContainer.getValue("customerId"));
-                tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
-            }
+              tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
+           }
 
             updateFile(filePath, tempLine);
         }

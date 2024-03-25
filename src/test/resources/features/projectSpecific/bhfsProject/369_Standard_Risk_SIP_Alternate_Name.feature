@@ -6,7 +6,6 @@
 @369_Standard_Risk_SIP_Alternate_Name
 @BHFS-4670
 @screenshot
-@WIP
 
 Feature: Project Specific - 369 - Check outcome for Standard Risk SIPs Alternate Name
 
