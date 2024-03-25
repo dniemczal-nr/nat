@@ -111,7 +111,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
                 scenarioDataContainer.putValue("alertId", getRtMessageAlertIdInfoFromResponseBody(responseBody));
-                line = reader.readLine();;
+                line = reader.readLine();
                 System.out.println(getRtMessageProcessInfoFromResponseBody(responseBody));
             }
             reader.close();
