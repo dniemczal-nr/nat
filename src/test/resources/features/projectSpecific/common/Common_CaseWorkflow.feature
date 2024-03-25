@@ -7,6 +7,7 @@ Feature: [AML][P1] Common - Case workflow
   Background:
     Given I open environment
 
+    # covers DNBPLATMIG-2617
   @DNBPLATMIG-1651
   Scenario Outline: [DNBPLATMIG-1651] WLM - Case workflows
     When I log into application by login: "<user>" and password: "Password1"

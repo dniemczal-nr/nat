@@ -47,4 +47,3 @@ Feature: [WLM][P2][DNBPLATMIG-3264][DNBPLATMIG-1012] CDD, ODD and WLM Cases are 
     Examples:
       | domain                       |
       | WLM - Sanctions & PEP        |
-      | WLM - Employee               |

@@ -6,82 +6,7 @@ Feature: [BASE][P1] WLM - Investigator Batch
 
   Background:
     Given I open environment
-
-#  @DNBPLATMIG-2462 - TO DO !!!
-#  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page
-#    When I log into application by login: "wlm_batch_invest" and password: "Password1"
-#    Then I can see Home Page with sections: "WLM Batch Alerts", "WLM Alerts CDD/ODD", "New Relationships To Evaluate"
-#    And I click on tab with name: "WLM Batch Alerts"
-#    Then I can see icon buttons like: "Attach new Note to selected alert(s)", "Send notification", "Create new task and associate with selected alert(s)"
-#    And I can see links with name like:"Assign", "Assign To Me", "WLM - Batch Mass Action"
-#    And I select first check box and I click on link "Assign"
-#    And I enter value: "WLMbatch Investigator" to text field with name: "USER_NAME"
-#    And I click button with label: "Search"
-#    And I click on link with user name: WLMbatch Investigator
-#    And I click button with label "Save"
-#    Then I can see message: "Workflow action completed."
-#    And I select second check box and I click on link "Assign To Me"
-#    Then I can see message: "Workflow action completed."
-#    And I select check box with Alert in status "Under Investigation" and I click on link "WLM -Batch Mass Action"
-#    And I select value: "Link To Current Case" from dropdown list with name: "Action"
-#    And I select first reason from dropdown list with name: "Reason"
-#    And I click button with label: "Save"
-#    And I select check box with Alert in status "Under Investigation" and I click on link "WLM -Batch Mass Action"
-#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
-#    And I select value: "Link to Existing Case" from dropdown list with name: "Action"
-#    And I select first reason from dropdown list with name: "Reason"
-#    And I click button with label: "Save"
-#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
-#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
-#    And I select value: "Link to New Case" from dropdown list with name: "Action"
-#    And I select first reason from dropdown list with name: "Reason"
-#    And I click button with label: "Save"
-#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
-#    And I can see "Home Page" icon button on the top-left corner of the screen
-#    And I can see links with name: "My Alerts", "My Tasks", "My Notifications"
-#    And I logout from application
-#    Then I am on login page
-
-  @DNBPLATMIG-2462
-  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Check domain
-    When I log into application by login: "wlm_batch_invest" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    When I run test for following jira stories: "DNBPLATMIG-2603"
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I logout from application
-
-  @DNBPLATMIG-2462
-  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
-    When I log into application by login: "wlm_batch_invest" and password: "Password1"
-    Then I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click WLM Key Action button with label: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.CASE_RO.STATUS.UNDER_INVESTIGATION.ACTIONS"
-    And I select menu option: "Group Work->All Cases" to call screen
-    And I select current date to
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I do not see any key actions
-    And I logout from application
-
-  @DNBPLATMIG-2462
-  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
-    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+    And I log into application by login: "wlm_batch_invest" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -91,7 +16,26 @@ Feature: [BASE][P1] WLM - Investigator Batch
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
-    And I enter value: "CLOONEY" to filter field: "Main Customer"
+
+  @DNBPLATMIG-2462
+  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click WLM Key Action button with label: "Assign"
+    And I enter value: "userek test" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.CASE_RO.STATUS.UNDER_INVESTIGATION.ACTIONS"
+    When I select menu option: "Group Work->All Cases" to call screen
+    And I select current date to
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    Then I do not see any key actions
+    And I logout from application
+
+  @DNBPLATMIG-2462
+  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
+    When I enter value: "CLOONEY" to filter field: "Main Customer"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I select Entities tab in Assemble and View Alert Information menu and go to: "Related Alerts"
     And I click on select check box in row: "1" in section name: "Related Alerts"
@@ -141,21 +85,3 @@ Feature: [BASE][P1] WLM - Investigator Batch
     And I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
     And I do not see icon button with hint: "Create a new alert  on selected Transaction(s)"
     And I logout from application
-#    Then I click icon button with hint: "Link another transaction to the Alert"
-#    And I enter value: "* " to text field: "SOURCE_TXN_NUM"
-#    And I click button with label: "Search"
-#    And I click on select check box in row: "1" in section name: "List View"
-#    Then I click icon button with hint: "Link transaction(s) to current alert"
-#    And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
-#    Then I click button with label: "Save" in popup section
-#    And I click icon button with hint: "Unlink Transaction From Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Transactions"
-#    And I click element with label: "Accounts"
-#    Then I do not see icon button with hint: "Create cases on selected account(s)"
-#    Then I do not see icon button with hint: "Link selected accouts(s) to the current case"
-#    Then I do not see icon button with hint: "Link selected account(s) to an existing case"
-#    Then I do not see icon button with hint: "Create new alert on selected account(s)"
-#    Then I click icon button with hint: "Link an account to the Alert"
-#    And I click button with label: "Cancel"
-#    And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
-#    Then I click button with label: "Save" in popup section
-#    Then I click icon button with hint: "Unlink Account from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Accounts"

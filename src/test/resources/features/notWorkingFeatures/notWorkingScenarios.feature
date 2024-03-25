@@ -174,3 +174,24 @@ Feature: Not working feature
     And I see value: "[PERFORMED_BY]" in column: "cell_DNB_CDD_PerformedBy_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
     And I logout from application
     Then I am on login page
+
+  @DNBPLATMIG-436
+  Scenario: [WLM[P1] Alert assigned user name should not appear in approver list when Reassign for dual control action is performed
+    When I log into application by login: "dualcontrol" and password: "Password1"
+    And I go to alert details related to message "AT#T#2019#FOT_DS_USD_DNBPLATMIG436_01" and store alert ID in ALERT_IDENTIFIER
+    And I run action: "Reassign for Dual Control"
+    And I enter value: "Dual Home Control" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I see no rows in section name: "Matching Users"
+    And I logout from application
+
+  @DNBPLATMIG-350
+  Scenario: [WLM[P1] DualControl workflow action enabled Role filter instead of Groups
+    When I log into application by login: "admin" and password: "password"
+    And I go to alert details related to message "AT#T#2019#FOT_DS_USD_DNBPLATMIG350_01" and store alert ID in ALERT_IDENTIFIER
+    And I run action: "Reassign for Dual Control"
+    And I enter value: "Dual Home Control" to text field: "USER_NAME"
+    And I select value: "Prg-NR_Norway_Approver_Payment-DNB" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I see at least: "1" rows in section name: "Matching Users"
+    And I logout from application

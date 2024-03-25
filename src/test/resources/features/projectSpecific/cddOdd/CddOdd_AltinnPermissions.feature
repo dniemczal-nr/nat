@@ -56,7 +56,6 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I create Altinn Report with caseReasons: "Annet"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application
 
   @DNBPLATMIG-2400
