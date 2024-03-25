@@ -3,7 +3,7 @@
 @T3BasePlatform
 @T3_04_05
 
-Feature: 04 Base platform - 04 - Menu item accessibility for Transaction filtering
+Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filtering
 
   Scenario: A test for asserting that the L1AnalystMaker can access all of the menu items specified
     When I open NetReveal Environment
