@@ -57,6 +57,9 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
+    private WebElement firstAvailableToSelectAccount;
+
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
     }
@@ -74,9 +77,9 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAccount);
     }
 
-    public void getFirstAccountName() {
-        waits.waitForElementVisibility(firstAvailableAccount);
-        scenarioDataContainer.putValue("accountId", firstAvailableAccount.getText());
+    public void getFirstAccountId() {
+        waits.waitForElementVisibility(firstAvailableToSelectAccount);
+        scenarioDataContainer.putValue("accountId", firstAvailableToSelectAccount.getText());
     }
 
     public void chooseFirstAccountCheckbox() {

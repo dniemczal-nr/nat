@@ -1213,16 +1213,28 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToSpecifiedTabInEntitiesTab(tabName);
     }
 
-    @Then("^I assert that remembered Account is present on Alert Details Page$")
-    public void iAssertThatRememberedAccountIsPresentOnAlertDetailsPage() {
+    @Then("^I assert that remembered Account ID is present on Alert Details Page$")
+    public void iAssertThatRememberedAccountIdIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedAccountIdPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Account Number is present on Alert Details Page$")
+    public void iAssertThatRememberedAccountNumberIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAccountNumberPresent()).isTrue();
     }
 
     @When("^I select remembered Account on Alert Details Page$")
     public void iSelectRememberedAccountOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectRememberedAccount();
+    }
+
+    @When("^I select remembered Account Number on Alert Details Page$")
+    public void iSelectRememberedAccountNumberOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedAccountNumber();
     }
 
     @When("^I link Account To current Alert in Account tab on Alert Details Page$")
@@ -1377,7 +1389,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered Account is not present in Accounts Tab on Alert Details Page$")
     public void iAssertThatRememberedAccountIsNotPresentInAccountsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedAccountIdPresent()).isFalse();
     }
 
     @When("^I get first available Transaction Id in Transactions Tab on Alert Details Page$")
