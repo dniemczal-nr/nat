@@ -11,8 +11,8 @@ import java.util.HashSet;
 import java.util.List;
 
 public class GroupConfigurationSupport {
-    private static GroupConfigurationSupport groupConfigurationSupport;
     private static final Logger logger = LogManager.getLogger();
+    private static GroupConfigurationSupport groupConfigurationSupport;
 
     public static GroupConfigurationSupport getSupport() {
         if (groupConfigurationSupport == null) {
@@ -21,20 +21,20 @@ public class GroupConfigurationSupport {
         return groupConfigurationSupport;
     }
 
-    public void test(List<List<String>> orgunitsRows) {
-        var rolesExpected = TypeConverter.twoDimStrListToOrgunitList(orgunitsRows);
+    public void test(List<List<String>> groupRows, String orgunit) {
+        var rolesExpected = TypeConverter.twoDimStrListToRoleSet(groupRows);
         HashSet<Role> roles;
         try {
-            roles = DatabaseDataHandler.initDatabaseDataHandler().getRolesFromResults();
+            roles = DatabaseDataHandler.initDatabaseDataHandler().getRolesFromResults(orgunit);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        var orgunitDifference = Sets.difference(roles, rolesExpected);
-        if (!orgunitDifference.isEmpty()) {
+        var symDifference = Sets.symmetricDifference(roles, rolesExpected);
+        if (!symDifference.isEmpty()) {
             logger.error("Some difference between expected and actual roles found");
             logger.error("Actual: \n%s".formatted(roles));
             logger.error("Expected: \n%s".formatted(rolesExpected));
-            logger.error("Difference: \n%s".formatted(orgunitDifference));
+            logger.error("Difference: \n%s".formatted(symDifference));
             throw new AssertionError("Roles and groups in config differ from expected");
         }
     }

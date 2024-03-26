@@ -312,7 +312,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public HashSet<Role> getRolesFromResults() throws SQLException {
         String query = """
-                select gr.name groupname, rl.name rolename, org.name orgname
+                select gr.name groupname, rl.name rolename, org.orgunit_code orgname
                 from grp_org_dom_role_relations rela,
                 groups gr,
                 roles rl,
@@ -324,6 +324,33 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and rl.deleted = 'N'
                 and org.deleted = 'N'
                 """;
+        HashSet<Role> configuredRoles = new HashSet<>();
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            configuredRoles.add(new Role(resultSet.getString(1),
+                    resultSet.getString(2),
+                    resultSet.getString(3)));
+        }
+        return configuredRoles;
+    }
+
+    public HashSet<Role> getRolesFromResults(String orgunit) throws SQLException {
+        String query = """
+                select gr.name groupname, rl.name rolename, org.orgunit_code orgname
+                from grp_org_dom_role_relations rela,
+                groups gr,
+                roles rl,
+                organization_units org
+                where gr.id = rela.group_id
+                and rl.id = rela.role_id
+                and org.id = rela.organization_id
+                and gr.deleted = 'N'
+                and rl.deleted = 'N'
+                and org.deleted = 'N'
+                and org.orgunit_code = '%s'
+                """.formatted(orgunit);
         HashSet<Role> configuredRoles = new HashSet<>();
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();

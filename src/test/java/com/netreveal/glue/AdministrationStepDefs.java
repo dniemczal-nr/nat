@@ -18,7 +18,6 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.List;
 
@@ -170,11 +169,12 @@ public class AdministrationStepDefs {
     }
 
     @When("I fetch and store all of the groups, with underlying information")
-    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() throws SQLException {
+    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() {
     }
 
     @Then("I compare the groups configured with the following expected set")
-    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) throws SQLException {
-        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet);
+    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) {
+        System.out.println(groupRolesExpectedSet);
+        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, groupRolesExpectedSet.get(0).get(2).trim());
     }
 }
