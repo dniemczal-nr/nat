@@ -8,6 +8,6 @@ Feature: 04 Testing scenario DS02 - SMBD Jobs
     Given I set connection with SMBD server
 
   Scenario: I send the commands to run profiling, detection and tagging jobs
-    When I run profiling for "3200" SM model, "80026" orgunit and "20200531" day
-    And I run detection for "3200" SM model, "80026" orgunit and "2020-05-31" day
-    And I run transaction tagging for "80026" orgunit and "20200531" day
+    When I run profiling for "given" SM model, "80026" orgunit and "20200531" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-05-31" day
+    And I run transaction tagging for "given" orgunit and "20200531" day

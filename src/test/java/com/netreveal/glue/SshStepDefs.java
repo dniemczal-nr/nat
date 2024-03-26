@@ -154,7 +154,8 @@ public class SshStepDefs {
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_detection.sh -beginDate %s -endDate %s -modelID %s -domain "SUSPICIOUS_ACTIVITY" -orgUnit %s
                 
-                """.formatted(day, day, smModel, orgunit);
+                """.formatted(day, day, Config.getAmlConfig(), orgunit);
+        System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
@@ -165,7 +166,8 @@ public class SshStepDefs {
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s
                 
-                """.formatted(day, smModel, orgunit);
+                """.formatted(day, Config.getAmlConfig(), orgunit);
+        System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
