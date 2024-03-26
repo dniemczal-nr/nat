@@ -2,7 +2,7 @@
 
 @B4AMLDS02
 
-Feature: 04 Testing scenario DS02 - SMBD Jobs
+Feature: 08 Testing scenario DS02 - SMBD Jobs
 
   Background:
     Given I set connection with SMBD server

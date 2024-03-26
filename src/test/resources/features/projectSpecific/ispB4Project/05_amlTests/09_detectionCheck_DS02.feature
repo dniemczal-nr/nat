@@ -2,7 +2,7 @@
 
 @B4AMLDS02
 
-Feature: 05 Testing scenario DS02 - Detection check
+Feature: 09 Testing scenario DS02 - Detection check
 
   Background:
     Given I set connection with SMBD server
@@ -12,6 +12,6 @@ Feature: 05 Testing scenario DS02 - Detection check
       | <customerID> | <scenarioPrefix> | <smId> |
 
     Examples:
-      | customerID           | scenarioPrefix | smId |
-      | PB01_DS02HO_CUST_P01 | DS01           | 3200 |
-      | PB01_DS02HO_CUST_P02 | DS01           | 3200 |
+      | customerID      | scenarioPrefix | smId |
+      | AUTO_DS02HO_P01 | DS02           | 3200 |
+      | AUTO_DS02HO_P02 | DS02           | 3200 |

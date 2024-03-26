@@ -12,8 +12,21 @@ Feature: 05 Testing scenario DS01 - Detection check
       | <customerID> | <scenarioPrefix> | <smId> |
 
     Examples:
-      | customerID           | scenarioPrefix | smId |
-      | PB01_DS01HO_CUST_P02  | DS01           | 3200 |
-      | PB01_DS01HO_CUST_P01  | DS01           | 3200 |
-      | PB01_DS02HO_CUST_P01 | DS01           | 3200 |
-      | PB01_DS02HO_CUST_P02 | DS01           | 3200 |
+      | customerID      | scenarioPrefix | smId |
+      | AUTO_DS01HO_P01 | DS01           | 3200 |
+      | AUTO_DS01HO_P02 | DS01           | 3200 |
+      | AUTO_DS02HO_P01 | DS02           | 3200 |
+      | AUTO_DS02HO_P02 | DS02           | 3200 |
+      | AUTO_DS03HO_P01 | DS03           | 3200 |
+      | AUTO_DS03HO_P02 | DS03           | 3200 |
+      | AUTO_DS04HO_P01 | DS04           | 3200 |
+      | AUTO_DS04HO_P02 | DS04           | 3200 |
+      | AUTO_DS04HO_P03 | DS04           | 3200 |
+      | AUTO_DS05HO_P01 | DS05           | 3200 |
+      | AUTO_DS05HO_P02 | DS05           | 3200 |
+      | AUTO_DS06HO_P01 | DS06           | 3200 |
+      | AUTO_DS06HO_P02 | DS06           | 3200 |
+      | AUTO_DS06HO_P03 | DS06           | 3200 |
+      | AUTO_DS06HO_P04 | DS06           | 3200 |
+      | AUTO_DS06HO_P05 | DS06           | 3200 |
+

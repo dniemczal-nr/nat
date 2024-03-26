@@ -2,7 +2,7 @@
 
 @B4AMLDS01
 
-Feature: 04 Testing scenario DS01 - UI actions
+Feature: 06 Testing scenario DS01 - SMBD Jobs
 
   Background:
     Given I set connection with SMBD server
