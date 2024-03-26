@@ -2,7 +2,10 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.support.*;
+import com.netreveal.support.NetRevealDatabase;
+import com.netreveal.support.RemoteServerConnection;
+import com.netreveal.support.Utils;
+import com.netreveal.support.Waits;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -142,7 +145,7 @@ public class SshStepDefs {
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_transaction_tagging.sh -orgUnit %s -processing_date %s
-                
+                                
                 """.formatted(orgunit, day);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
@@ -153,7 +156,7 @@ public class SshStepDefs {
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_detection.sh -beginDate %s -endDate %s -modelID %s -domain "SUSPICIOUS_ACTIVITY" -orgUnit %s
-                
+                                
                 """.formatted(day, day, Config.getAmlConfig(), orgunit);
         System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
@@ -162,10 +165,11 @@ public class SshStepDefs {
 
     @When("^I run profiling for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunProfilingForSmModelOrgunitAndDay(String smModel, String orgunit, String day) {
+        smModel = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s
-                
+                                
                 """.formatted(day, Config.getAmlConfig(), orgunit);
         System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
