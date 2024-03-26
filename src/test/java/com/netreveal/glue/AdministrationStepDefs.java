@@ -30,7 +30,6 @@ public class AdministrationStepDefs {
     private GroupsPage groupsPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
-    private HashSet<Role> actualGroupRoles;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
