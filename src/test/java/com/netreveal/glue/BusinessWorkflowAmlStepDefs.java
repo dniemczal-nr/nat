@@ -1530,7 +1530,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param value e.g. value="Test1"
      * @throws Throwable exception
      */
-    @And("^I wait and refresh after rescore, check value with name: \"([^\"]*)\"$")
+    @Then("^I wait and refresh after rescore, check value with name: \"([^\"]*)\"$")
     public void iWaitRefreshAfterRescoreCheckValue(String value) throws Throwable {
         String currentValue = "";
         String xpath = ".//td[@class='cell_CDD_Comment']/textarea[1]";
@@ -1544,7 +1544,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
                 break;
             }
         }
-        assertThat(currentValue).matches(value);
+        assertThat(currentValue).isEqualTo(value);
     }
 
     /**

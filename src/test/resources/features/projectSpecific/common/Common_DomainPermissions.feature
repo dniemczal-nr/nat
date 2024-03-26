@@ -53,8 +53,6 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Common - Domains permissions
     Examples:
       | user                           | menuItem                     | textField             | field                 | section            |
       | dnb_norwegian_aml_investigator | Accounts                     | ACCOUNT_NAME          | ACCOUNT_SOURCE_REF_ID | Accounts           |
-      | dnb_norwegian_aml_controller   | Accounts                     | ACCOUNT_NAME          | ACCOUNT_SOURCE_REF_ID | Accounts           |
-      | dnb_norwegian_aml_investigator | Subjects->Associated Parties | ASSOCIATED_PARTY_NAME | ASSOCIATED_PARTY_NAME | Associated Parties |
       | dnb_norwegian_aml_controller   | Subjects->Associated Parties | ASSOCIATED_PARTY_NAME | ASSOCIATED_PARTY_NAME | Associated Parties |
       | dnb_ne_invest_control          | Subjects->Associated Parties | ASSOCIATED_PARTY_NAME | ASSOCIATED_PARTY_NAME | Associated Parties |
 

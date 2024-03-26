@@ -1,43 +1,41 @@
 @all
-@common
+@cdd_odd
 @P3
-@CustomerRescore
-Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Common - Customer Processing Rescore/Change Risk
+@CddOdd_InconsistentDatesInCustomerCddRiskHistory
+
+Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Inconsistent dates in Customer CDD Risk History
 
   Background:
     Given I open environment
 
   @DNBPLATMIG-3304
-  Scenario: [AC S3] Inconsistent dates in Customer CDD Risk History
+  Scenario Outline: [AC S3] Validation of order action
     When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "1111075278A"
+    And I go to Customer with id: "<custID>"
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in section name: "Biographical Summary"
     And I click element with label: "CDD Risk"
     And I click button with label: "Rescore"
-    And I enter value: "Test1" to text field: "COMMENTS" in popup section
+    And I enter value: "<action1Comment>" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
-    And I wait and refresh after rescore
-    And I wait and refresh after rescore, check value with name: "Test1"
-    Then I see value: "Test1" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
+    Then I wait and refresh after rescore, check value with name: "<action1Comment>"
     When I click button with label: "Change Risk"
-    And I run test for following jira stories: "DNBPLATMIG-5715"
     And I select value: "Increased" from dropdown list with name: "NEW_ASSIGNED_RISK_LEVEL_ID" in popup section
-    And I enter value: "Test2" to text field: "COMMENTS" in popup section
+    And I enter value: "<action2Comment>" to text field: "COMMENTS" in popup section
     And I click button with label: "Save" in popup section
     Then I see following values in table in section with following name
-      | VALUE     | FIELD NAME                   | ROW NUMBER | SECTION NAME              |
-      | Manual    | cell_CDD_RiskSource          | 1          | Customer CDD Risk History |
-      | Increased | cell_CDD_AssignedRiskLevel_1 | 1          | Customer CDD Risk History |
-      | Test2     | cell_CDD_Comment             | 1          | Customer CDD Risk History |
+      | VALUE            | FIELD NAME                   | ROW NUMBER | SECTION NAME              |
+      | Manual           | cell_CDD_RiskSource          | 1          | Customer CDD Risk History |
+      | Increased        | cell_CDD_AssignedRiskLevel_1 | 1          | Customer CDD Risk History |
+      | <action2Comment> | cell_CDD_Comment             | 1          | Customer CDD Risk History |
     When I click button with label: "Change Risk"
     And I select value: "High" from dropdown list with name: "NEW_ASSIGNED_RISK_LEVEL_ID" in popup section
-    And I enter value: "Test3" to text field: "COMMENTS" in popup section
+    And I enter value: "<action3Comment>" to text field: "COMMENTS" in popup section
     And I click button with label: "Save" in popup section
     Then I see following values in table in section with following name
-      | VALUE  | FIELD NAME                   | ROW NUMBER | SECTION NAME              |
-      | Manual | cell_CDD_RiskSource          | 1          | Customer CDD Risk History |
-      | High   | cell_CDD_AssignedRiskLevel_1 | 1          | Customer CDD Risk History |
-      | Test3  | cell_CDD_Comment             | 1          | Customer CDD Risk History |
+      | VALUE            | FIELD NAME                   | ROW NUMBER | SECTION NAME              |
+      | Manual           | cell_CDD_RiskSource          | 1          | Customer CDD Risk History |
+      | High             | cell_CDD_AssignedRiskLevel_1 | 1          | Customer CDD Risk History |
+      | <action3Comment> | cell_CDD_Comment             | 1          | Customer CDD Risk History |
     When I click on link with text: "Risk Score Analysis"
     Then I see following values in table in section with following id
       | VALUE     | FIELD NAME                   | ROW NUMBER | SECTION ID                         |
@@ -71,8 +69,11 @@ Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Common - Customer Processing Rescore/Ch
       | High      | cell_CDD_AlertBO_CDDRisk | 4          | CDD Score History |
       | System    | cell_CDD_RiskSource      | 4          | CDD Score History |
     When I click button with label: "Rescore"
-    And I enter value: "Test4" to text field: "COMMENTS" in popup section
+    And I enter value: "<action4Comment>" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
+    And I click on tab with label: "Customer Audit Log"
+    Then I see value: "<action4Comment>" in text field: "COMMENT_TEXT"
+    When I click on tab with label: "CDD Score History"
     And I wait and refresh after rescore
     Then I see following values in table in section with following name
       | VALUE  | FIELD NAME               | ROW NUMBER | SECTION NAME      |
@@ -95,7 +96,7 @@ Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Common - Customer Processing Rescore/Ch
       | High      | cell_DNB_CDD_AlertBO_CDDRisk_OnSearchCustScore | 5          | CDD Score History |
       | System    | cell_DNB_CDD_RiskSource_OnSearchCustScore      | 5          | CDD Score History |
     When I click button with label: "Rescore"
-    And I enter value: "Test5" to text field: "COMMENTS" in popup section
+    And I enter value: "<action5Comment>" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
     And I wait and refresh after rescore
     Then I see following values in table in section with following name
@@ -103,6 +104,10 @@ Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Common - Customer Processing Rescore/Ch
       | High   | cell_DNB_CDD_AlertBO_CDDRisk_OnSearchCustScore | 1          | CDD Score History |
       | System | cell_DNB_CDD_RiskSource_OnSearchCustScore      | 1          | CDD Score History |
     And I logout from application
+
+    Examples:
+      | custID      | action1Comment  | action2Comment       | action3Comment       | action4Comment  | action5Comment  |
+      | 1111075278A | Test1 (Rescore) | Test2 (Changed risk) | Test3 (Changed risk) | Test4 (Rescore) | Test5 (Rescore) |
 
 
 

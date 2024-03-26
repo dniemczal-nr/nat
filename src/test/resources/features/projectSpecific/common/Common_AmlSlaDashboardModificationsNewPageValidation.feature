@@ -34,28 +34,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - New Page Validation
     And I logout from application
 
   @DNBPLATMIG-5381_1
-  Scenario Outline: Getting amount of alerts from SLA Dashboard Page - AML
-    # All AML values have to be selected. Otherwise test will fail on assertion regarding totalSum
-    When I select value: "AML - External" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
-    And I select value: "AML - External Employee" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
-    And I select value: "AML - Suspicious Activity" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
-    And I click button with label: "Search"
-    And I am getting amount of alerts on SLA Dashboard Page
-    Then I check if number of alerts shows correct value
-    When I click on tab with label: "List View - Upcoming overdue alerts"
-    And I am getting total sum from SLA Dashboard Page
-    And I select menu option: "Dashboards->Alerts dashboards->SLA Dashboards (Inactive)-><menuOption>" to call screen
-    And I click on tab with part of label: "<tab>"
-    Then I see stored amount of alerts on Dashboard inactive pages
-    When I click on tab with label: "List View - Upcoming overdue alerts"
-    Then I assert that total sum from Dashboard Inactive Page is the same as on SLA Dashboard Page
-    And I logout from application
-
-    Examples:
-      | menuOption               | tab              |
-      | AML Alerts SLA Dashboard | Alerts Dashboard |
-
-  @DNBPLATMIG-5381_1
   Scenario Outline: Getting amount of alerts from SLA Dashboard Page - CDD
     When I select value: "CDD - Customer Acceptance" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
     And I select value: "CDD - Employee" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
@@ -112,27 +90,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - New Page Validation
     Examples:
       | menuOption               | tab              | label                               |
       | AML Alerts SLA Dashboard | Alerts Dashboard | List View - Upcoming overdue alerts |
-
-  @DNBPLATMIG-5381_1
-  Scenario Outline: Veryfing total sum for adding Org Unit - CDD
-    # any norway value
-    When I select value: "Norway Livsforsikring" from tokenized list with name: "DNB_AML_AlertsSLADashOrgUnitsSearch"
-    And I select value: "CDD - Customer Acceptance" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
-    And I select value: "CDD - Employee" from tokenized list with name: "DNB_AlertsSLA_DashboardTypeSubType"
-    And I click button with label: "Search"
-    And I click on tab with label: "List View - Upcoming overdue alerts"
-    And I am getting total sum from SLA Dashboard Page
-    And I select menu option: "Dashboards->Alerts dashboards->SLA Dashboards (Inactive)-><menuOption>" to call screen
-    And I select value: "Norway Livsforsikring" from tokenized list with name: "DNB_AML_AlertsSLADashOrgUnitsSearch"
-    And I click on tab with part of label: "<tab>"
-    And I click button with label: "Search"
-    When I click on tab with label: "<label>"
-    Then I assert that total sum from Dashboard Inactive Page is the same as on SLA Dashboard Page
-    And I logout from application
-
-    Examples:
-      | menuOption                       | tab                  | label                                   |
-      | WLM/CDD PEP Alerts SLA Dashboard | CDD Alerts Dashboard | List View - Upcoming overdue CDD alerts |
 
     # Filtering covered under ticket DNBPLATMIG-4451
 

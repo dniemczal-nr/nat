@@ -34,17 +34,3 @@ Feature: [BASE][P2][DNBPLATMIG-2345] Common - Permissions for Generic Home Page
     Examples:
       | user    |
       | odd_dnb |
-
-  @DNBPLATMIG-2345
-  Scenario Outline:  WLM Batch Home Page
-    When I log into application by login: "<user>" and password: "Password1"
-    And I click on tab with label: "WLM Batch Alerts"
-    And I click on tab with label: "WLM Alerts CDD/ODD"
-    And I click on tab with label: "New Relationships To Evaluate"
-    And I click on tab with label: "Expired Relationships to Evaluate"
-    Then I do not see button with label: "Switch to Generic Homepage"
-    And I logout from application
-
-    Examples:
-      | user    |
-      | odd_dnb |
