@@ -4,7 +4,6 @@ import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -16,8 +15,7 @@ public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private Utils utils = new Utils();
+    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {
@@ -27,13 +25,13 @@ public class WatchlistManagerStepDefs {
 
     @When("^I change Processing Group to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeProcessingGroupToOnAdHocLookupPage(String processingGroup) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
     }
 
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
         adHocLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
@@ -58,10 +56,10 @@ public class WatchlistManagerStepDefs {
     public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage() {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateSnapshotButton();
-        String testText = utils.getTextWithUniqueTimestamp("Test");
-        scenarioDataContainer.putValue("modelName", testText);
-        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
-        modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);
+        String comment = System.getProperty("wlmComment");
+        scenarioDataContainer.putValue("modelName", comment);
+        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(comment);
+        modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup(comment);
         modelRepositoryPage.clickSaveButtonInCreateSnapshotPopup();
     }
 
