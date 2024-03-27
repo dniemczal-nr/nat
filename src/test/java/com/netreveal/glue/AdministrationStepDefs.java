@@ -80,13 +80,13 @@ public class AdministrationStepDefs {
             }
         }
         scenarioDataContainer.appendToTestFinalMessage(finalMessage);
-        scenarioDataContainer.putValue("userGroupsTestResult", Boolean.toString(isThereAnyProblem));
+        scenarioDataContainer.putValue("userGroupsProblemExists", Boolean.toString(isThereAnyProblem));
     }
 
     @When("I assert that all User Groups exist and are enabled")
     public void iAssertThatAllUserGroupsExistAndAreEnabled() {
         assertWithMessage(scenarioDataContainer.getTestFinalMessage())
-                .that(Boolean.parseBoolean(scenarioDataContainer.getValue("userGroupsTestResult"))).isTrue();
+                .that(Boolean.parseBoolean(scenarioDataContainer.getValue("userGroupsProblemExists"))).isFalse();
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
