@@ -20,6 +20,7 @@ Feature: [AML][P2][DNBPLATMIG-787] Ability to multi-select alerts and "Assign to
   Scenario: Assign to me mass action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "19/11/2000" to text field: "CREATION_TIMESTAMP_FROM"
     And I select current date to
