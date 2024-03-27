@@ -15,9 +15,6 @@ Feature: [BAU][P2][DNBPLATMIG-1078] Screen Common - Transaction
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "SOURCE_TXN_NUM"
     And I click button with label: "Search"
-#    And I reset to default view on interactive section
-#    And I click button with label: "Load View"
-#    And I click button with label: "Reset to Default View" in popup section
     Then I see following columns in section
       | COLUMN NAME            | SECTION NAME |
       | Transaction ID         | List View    |
@@ -56,24 +53,7 @@ Feature: [BAU][P2][DNBPLATMIG-1078] Screen Common - Transaction
       | Counterparty Country   | List View - Export |
       | Description            | List View - Export |
       | Account Balance        | List View - Export |
-#  Account Details -> Transactions -> List View
-#    And I click element with label: "List View"
-#    Then I see following columns in section
-#      | COLUMN NAME            | SECTION NAME |
-#      | Transaction ID         | List View    |
-#      | Origination Date       | List View    |
-#      | Posting Date           | List View    |
-#      | Account Ref ID         | List View    |
-#      | Customer Id            | List View    |
-#      | Currency               | List View    |
-#      | Base Amount            | List View    |
-#      | Transaction Type       | List View    |
-#      | Other Party Account No | List View    |
-#      | Counterparty Country   | List View    |
-#      | Description            | List View    |
-#      | Account Balance        | List View    |
 #  Customer Details -> Transactions -> List View
-#    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" where "1=1"
     When I go to Customer with id: "* "
     And I click element with label: "Transactions"
     Then I see following columns in section

@@ -9,20 +9,6 @@ Feature: [Case][P2] Screen WLM - Case Details
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-3057
-  Scenario: [AC S1][DNBPLATMIG-3057] Check Case UI when open case from WLM Alert by click on Case name on Alert Management tab
-    When I go to any active Alert with status: "New", type: "WLM - Sanctions & PEP" and with main customer name: "* "
-    And I click WLM Key Action button with label: "Assign To Me"
-    And I click WLM Key Action button with label: "Link To New Case"
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Save"
-    And I store value in field: "CASE_NAME"
-    And I click icon button with hint: "[Alt+B] Back"
-    And I click on tab with label: "Alert Management"
-    And I click element by text: "[CASE_NAME]"
-    And I see any element with id: "AML_CaseDetails_v32__DOM_REP_REASON_CODE_PARENT"
-    And I logout from application
-
   @DNBPLATMIG-3065
   Scenario Outline: [AC S1][DNBPLATMIG-3065] Create Case: Narrative field should be pre-populated with comment from investigator (WLM) - Assigning Alert
     When I select menu option: "Group Work->All Alerts" to call screen

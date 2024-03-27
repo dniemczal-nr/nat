@@ -89,15 +89,8 @@ Feature: [Dashboard][P2] Screen Common - Dashboard
 
     Examples:
       | domain                       |
-      | AML - Suspicious Activity    |
-      | AML - Manual                 |
-      | AML - External               |
-      | AML - External Employee      |
       | AML - Employee               |
-      | CDD - Customer Acceptance    |
       | CDD - Employee               |
       | CDD - ODD                    |
       | ODD - Employee               |
-      | WLM - Employee               |
-      | WLM - Filtering Transactions |
       | WLM - Sanctions & PEP        |

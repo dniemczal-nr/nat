@@ -37,41 +37,10 @@ Feature: [WLM_BATCH][P2] Screen WLM - Search Screen - Home Page
     And I see value: "[CALCULATED_RISK_LEVEL]" in field: "pairRight fieldspan_CDD_CustomerCDDRiskCaclulatedRiskLevel" in popup section
     And I see value: "[RISK_SOURCE]" in field: "pairRight fieldspan_CDD_CustomerCDDRiskRiskOwner" in popup section
     And I see value: "[PERFORMED_BY]" in field: "pairRight fieldspan_CDD_CustomerCDDRiskPerformedBy" in popup section
-#    And I see part of value: "[LAST_SCORE_DATE]" in field: "LAST_SCORE_DATE"
     When I click icon button with hint: "Close" in popup section
     And I logout from application
 
-  @DNBPLATMIG-2346
-  Scenario: [DNBPLATMIG-2346] Watch List Manager View
-    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    Then I see section with name: "Search for WLM Alerts"
-    And I see section with name: "Matching WLM Alerts"
-    When I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in dropdown field
-      | VALUE                        | DROPDOWN FIELD NAME |
-      | WLM - Employee               | DOMAIN_ID           |
-      | WLM - Filtering Transactions | DOMAIN_ID           |
-      | WLM - Sanctions & PEP        | DOMAIN_ID           |
-    When I click button with label: "Clear"
-    And I select current date to
-    And I click button with label: "Search"
-    Then I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "outerSectionWLM_AlertsSearchResults"
-    And I logout from application
-
-  @DNBPLATMIG-2346
-  Scenario: [DNBPLATMIG-2346] Check Type/subtype in All alerts
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I logout from application
+    # DNBPLATMIG-2346 is covered by every test with WLM View
 
   @DNBPLATMIG-2775
   Scenario Outline: [AC S3][DNBPLATMIG-2775] All alerts screen: For WLM RT alerts source should be displayed as Real Time (not Batch)

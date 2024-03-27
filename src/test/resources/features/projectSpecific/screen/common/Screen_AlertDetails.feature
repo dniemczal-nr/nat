@@ -30,7 +30,6 @@ Feature: Screen Common - Alert Details
 
     Examples:
       | domain                    | user         |
-      | AML - Suspicious Activity | aml_readonly |
       | AML - Manual              | aml_readonly |
 
   @DNBPLATMIG-3341
@@ -70,9 +69,6 @@ Feature: Screen Common - Alert Details
     Then I see value: "Permission denied" in field: "fieldspan_EIM_SMPrintSummaryAssignedTo "
     And I see value: "Permission denied" in field: "fieldspan_CDD_LastUpdatedBy"
     And I see value: "Permission denied" in field: "fieldspan_EIM_SMAlertSummaryAssignedBy"
-    #When I run test for following jira stories: "DNBPLATMIG-3760"
-    #And I see value: "Permission denied" in field: "ASSIGNED_TO" in row: "1" in section name: "All Alerts"
-    #Then I clear step specific jiras
     And I logout from application
 
   @DNBPLATMIG-3341

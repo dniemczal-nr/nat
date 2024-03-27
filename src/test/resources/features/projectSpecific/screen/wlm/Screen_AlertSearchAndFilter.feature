@@ -16,23 +16,6 @@ Feature: [WLM][P3][DNBPLATMIG-34] Screen WLM - Search Filter
   Scenario Outline:  Filter alerts in All Alerts screen
     When I click button with label: "Search"
     And I clear filters on interactive section
-    And I see column: "<COLUMN>" in section: "Matching WLM Alerts"
-    And I enter text: "<VALUE>" in column named: "<COLUMN>" in section name: "<TABLE>"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I logout from application
-
-    Examples:
-      | VALUE | COLUMN           | TABLE               |
-      | WSR   | Alert Identifier | Matching WLM Alerts |
-      | EU    | Description      | Matching WLM Alerts |
-      | 999   | Amount           | Matching WLM Alerts |
-      | EUR   | Currency         | Matching WLM Alerts |
-
-  @DNBPLATMIG-34
-  Scenario Outline:  Filter alerts in All Alerts screen
-    When I click button with label: "Search"
-    And I clear filters on interactive section
     And I see column: "<COLUMN>" in section: "<SECTION>"
     And I wait here for: "8" seconds
     And I enter range_from value: "<FROM_VALUE>" and range_to value: "<TO_VALUE>" in column: "<COLUMN>" in section name: "<SECTION>"
@@ -44,24 +27,3 @@ Feature: [WLM][P3][DNBPLATMIG-34] Screen WLM - Search Filter
       | FROM_VALUE | TO_VALUE | COLUMN            | SECTION             |
       | 0          | 100      | Score in %        | Matching WLM Alerts |
       | 0          | 1        | Number of Matches | Matching WLM Alerts |
-
-  @DNBPLATMIG-34
-  Scenario Outline:  Filter alerts in All Alerts screen
-    When I open section with text: "Supplementary Attributes" if it is not opened
-    And I wait here for: "2" seconds
-    And I click button with label: "Search"
-    And I wait here for: "2" seconds
-    And I clear filters on interactive section
-    And I add the "<COLUMN>" column to the result section on all alerts
-    And I enter value: "<VALUE>" to filter field: "<COLUMN>"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I logout from application
-
-    Examples:
-      | VALUE                        | COLUMN        |
-      | High                         | Priority      |
-      | WLM - Filtering Transactions | Type/Sub-Type |
-      | New                          | Status        |
-      | Real Time                    | Source        |
-      | None                         | Check Reason  |

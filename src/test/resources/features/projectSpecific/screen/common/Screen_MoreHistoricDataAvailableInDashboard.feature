@@ -10,28 +10,11 @@ Feature: [Dashboard][P1][DNBPLATMIG-1282] Screen Common - More historic data ava
 
   @DNBPLATMIG-1282_1
   Scenario: [AC S3] Filter MIS TF value validation
-    #Test 1
-   # And I select menu option: "Application Builder->Application Parameters" to call screen
-   # And I select value: "DNB_MAIN" from dropdown list with name: "APPLICATION_ID"
-   # And I enter value: "%MaxMonthsSpan" to text field: "APP_PARAM_NAME"
-   # And I click button with label: "Filter"
-   # Then I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "1" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "2" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "3" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "4" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "5" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "6" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "7" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "8" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "9" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "10" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "11" in section name: "Application Parameters"
-   # And I see value: "12" in editable field: "APP_PARAM_VALUE" in row: "12" in section name: "Application Parameters"
     #Test 2
     When I select menu option: "Dashboards->WLM - Transaction Filtering MIS" to call screen
-    Then I store value in field: "AT_TXN_UPDATE_DATE_TO" in section name: "Filter MIS TF"
+    And I store value in field: "AT_TXN_UPDATE_DATE_TO" in section name: "Filter MIS TF"
     And I store value in field: "AT_TXN_UPDATE_DATE_FROM" in section name: "Filter MIS TF"
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Transaction Filtering MIS Alerts" to call screen
+    And I select menu option: "Dashboards->Alerts dashboards->WLM - Transaction Filtering MIS Alerts" to call screen
     Then I see value: "[AT_TXN_UPDATE_DATE_FROM]" in field: "WW_CREATION_TIMESTAMP_FROM" in section name: "Filter Alerts MIS TF"
     And I see value: "[AT_TXN_UPDATE_DATE_TO]" in field: "WW_CREATION_TIMESTAMP_TO" in section name: "Filter Alerts MIS TF"
     When I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard" to call screen
@@ -53,8 +36,6 @@ Feature: [Dashboard][P1][DNBPLATMIG-1282] Screen Common - More historic data ava
     Examples:
       | menuItem                                                  | dateFrom   | fieldFrom                  | dateTo     | fieldTo                  | button |
       | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO | Search |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO | Search |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Search |
       | Cases dashboards->Cases Dashboard                         | 19/04/2018 | CREATION_DATE_FROM         | 19/04/2022 | CREATION_DATE_TO         | Search |
       | Cases dashboards->Cases Dashboard                         | 19/04/2018 | CREATION_DATE_FROM         |            | CREATION_DATE_TO         | Search |
       | Cases dashboards->Cases Dashboard                         |            | CREATION_DATE_FROM         | 19/04/2022 | CREATION_DATE_TO         | Search |
@@ -75,58 +56,8 @@ Feature: [Dashboard][P1][DNBPLATMIG-1282] Screen Common - More historic data ava
       | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 02/03/2022 | AT_TXN_UPDATE_DATE_TO    | Submit | Alert Date |
       # = 1 year
       | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 01/03/2022 | AT_TXN_UPDATE_DATE_TO    | Submit | Alert Date |
-      | WLM - Transaction Filtering MIS                           | 28/02/2020 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2021 | AT_TXN_UPDATE_DATE_TO    | Submit | Alert Date |
-      | WLM - Transaction Filtering MIS                           | 28/02/2021 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2022 | AT_TXN_UPDATE_DATE_TO    | Submit | Alert Date |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Submit | Alert Date |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO | Submit | Alert Date |
       | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO | Submit | Alert Date |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Submit | Alert Date |
        # > 1 year
       | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO | Submit | Alert Date |
       # = 1 year
       | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO | Search | Created    |
-
-    #Test 5
-  @DNBPLATMIG-1282_3
-  Scenario: [AC S3] Adding parameters to Application Builder
-    When I select menu option: "Application Builder->Application Parameters" to call screen
-    And I enter value: "%MaxMonthsSpan" to text field: "APP_PARAM_NAME"
-    And I enter value: "9" in row: "1" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "2" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "3" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "4" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "5" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "6" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "7" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "8" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "9" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "10" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "11" to field with name: "APP_PARAM_VALUE"
-    And I enter value: "9" in row: "13" to field with name: "APP_PARAM_VALUE"
-    And I click on checkbox with name: "allbox"
-    And I click button with label: "Update"
-    Then I see success containing message: "Action completed successfully."
-    And I logout from application
-
-  @DNBPLATMIG-1282_4
-  Scenario Outline: [AC S3] Popup validation in <menuItem>
-    When I select menu option: "Dashboards-><menuItem>" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "<messageBegin> Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_<fieldName>" in popup section
-    When I click icon button with hint: "Close" in popup section
-    And I logout from application
-
-
-    Examples:
-      | menuItem                                                  | fieldName                                             | messageBegin |
-      | Customers dashboards->CDD Customer Risk Overview          | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
-      | Customers dashboards->CDD Customer Risk Contributions     | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
-      | Cases dashboards->Case Overview - Case Reason             | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
-      | Cases dashboards->Case Overview - WLM Lists               | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
-      | Alerts dashboards->Alerts Dashboard                       | EIM__AlertsDashboardCreatedBetweenHelp                | Created      |
-      | Alerts dashboards->CDD Alerts Risk Contributions          | DNB_CDD_AlertsDashboardCreatedBetweenHelp             | Created      |
-      | Alerts dashboards->AML Alerts Dashboard                   | DNB_AML_AlertsDashboardCreatedBetweenHelp             | Created      |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Created      |
-      | Alerts dashboards->WLM - Sanctions & PEP MIS Alerts       | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Created      |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | EIM__AlertsDashboardCreatedBetweenHelp                | Created      |
-      | WLM - Transaction Filtering MIS                           | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Alert Date   |

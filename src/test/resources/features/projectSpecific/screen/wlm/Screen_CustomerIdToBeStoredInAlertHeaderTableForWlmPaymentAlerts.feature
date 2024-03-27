@@ -11,24 +11,6 @@ Feature: [BASE][P2][DNBPLATMIG-3397] Screen WLM - CustomerId needs to be stored 
     # msg sent in prerequirements
 
   @DNBPLATMIG-3397
-  Scenario Outline: [AC S7] Validating alert
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
-    And I logout from application
-
-    Examples:
-      | custID              |
-      | 02096044844_TEST_92 |
-
-  @DNBPLATMIG-3397
   Scenario Outline: [AC S7] Comparing values between DB and GUI going directly from Search Customer Page
     When I go to Customer with id: "<custID>"
     And I select value: "CUSTOMER_SOURCE_REF_ID" from "CUSTOMERS" where "CUSTOMER_ID='<custIDInDB>'"

@@ -15,6 +15,7 @@ Feature: [BAU][P2] Screen BAU - Search Details
     And I maximise section: "<section>"
     And I select value: "TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')" from "DUAL" where "1=1"
     Then I see value: "[TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')]" in text field: "CREATION_TIMESTAMP_FROM"
+    And I logout from application
 
     Examples:
       | menuOption                           | section           | periodOfTime |
@@ -27,6 +28,7 @@ Feature: [BAU][P2] Screen BAU - Search Details
     And I maximise section: "<section>"
     And I select value: "TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')" from "DUAL" where "1=1"
     Then I see value: "[TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')]" in text field: "<textField>"
+    And I logout from application
 
     Examples:
       | menuOption                                      | section           | periodOfTime | textField                  |
@@ -38,6 +40,7 @@ Feature: [BAU][P2] Screen BAU - Search Details
     When I select menu option: "<menuOption>" to call screen
     And I maximise section: "<section>"
     Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
+    And I logout from application
 
     Examples:
       | menuOption                           | section          |
@@ -50,6 +53,7 @@ Feature: [BAU][P2] Screen BAU - Search Details
     And I maximise section: "<section>"
     And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
+    And I logout from application
 
     Examples:
       | menuOption             | section           |
@@ -62,6 +66,7 @@ Feature: [BAU][P2] Screen BAU - Search Details
     And I maximise section: "Search for Alerts"
     And I open section with text: "Alert Attributes" if it is not opened
     And I select value: "AML - External Employee" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
+    And I logout from application
 
   @DNBES-252
   Scenario Outline: [DNBES-252] Add new domain in searching screen for Cases Dashboard search screen
