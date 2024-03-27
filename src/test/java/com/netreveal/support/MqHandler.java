@@ -1,11 +1,10 @@
 package com.netreveal.support;
 
-import com.ibm.mq.jms.*;
-import com.ibm.msg.client.wmq.*;
+import com.ibm.mq.jms.MQConnectionFactory;
+import com.ibm.msg.client.wmq.WMQConstants;
 
 import javax.jms.*;
-import java.util.*;
-import javax.jms.Queue;
+import java.util.Enumeration;
 
 public class MqHandler {
     private final int port;
@@ -33,14 +32,14 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        MessageProducer mProducer = session.createProducer(session.createQueue(queueName));
-        TextMessage textMessage = session.createTextMessage(message);
-        mProducer.send(textMessage);
-        mProducer.close();
-        session.close();
-        connection.close();
+        try (
+                Connection connection = connectionFactory.createConnection(userId, userPwd);
+                Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+                MessageProducer mProducer = session.createProducer(session.createQueue(queueName))
+        ) {
+            TextMessage textMessage = session.createTextMessage(message);
+            mProducer.send(textMessage);
+        }
     }
 
     public Enumeration<?> getMessages(String queueNm) throws JMSException {
@@ -50,12 +49,16 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        connection.start();
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        Queue queue = session.createQueue(queueNm);
-        QueueBrowser browser = session.createBrowser(queue);
-        return browser.getEnumeration();
+        Enumeration<?> toReturn;
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd)) {
+            try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
+                Queue queue = session.createQueue(queueNm);
+                try (QueueBrowser browser = session.createBrowser(queue)) {
+                    toReturn = browser.getEnumeration();
+                }
+            }
+        }
+        return toReturn;
     }
 
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {

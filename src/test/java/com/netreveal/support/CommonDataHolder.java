@@ -1,7 +1,8 @@
 package com.netreveal.support;
 
 import com.util.Config;
-import org.apache.logging.log4j.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class CommonDataHolder {
     private static final Logger logger = LogManager.getLogger();
@@ -48,10 +49,12 @@ public class CommonDataHolder {
     }
 
     public String getFirstLevelResponseOutputQueueOne() {
-        if (orgUnit.equals("80007")) {
-            return Config.getCusRomOneQueueName();
-        }
-        return Config.getCusSloOneQueueName();
+        return switch (orgUnit) {
+            case "80007" -> Config.getCusRomOneQueueName();
+            case "80031" -> Config.getCusCibOneQueueName();
+            case "00038" -> Config.getCusBibOneQueueName();
+            default -> Config.getCusSloOneQueueName();
+        };
     }
 
     public String getCustomersBatch() {
