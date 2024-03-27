@@ -104,6 +104,7 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
       | odd_dnb | ODD Alerts | WORKFLOW.ODD.ALERT.STATUS.ASSIGNED_USER_ALERT_UNDER_INVESTIGATION.ACTIONS |
 
   @DNBPLATMIG-2426
+    @alamakota1
   Scenario: [DNBPLATMIG-2426] DNB CDD Write Access should not see Cases
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
@@ -176,7 +177,7 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
     Then I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
 #    Customer
     When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "0101070000A" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see following values in table
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME       |

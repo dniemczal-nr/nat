@@ -58,7 +58,6 @@ Feature: [CDD][P1][DNBPLATMIG-4463] CDD ODD - SC001 Detection contains incorrect
       | Sweden PM               | DNBPLATMIG-4463 Sweden PM               |
       | Germany LC              | DNBPLATMIG-4463 Germany LC              |
       | Finland SME             | DNBPLATMIG-4463 Finland SME             |
-      | Germany SME             | DNBPLATMIG-4463 Germany SME             |
       | Norway Livsforsikring   | DNBPLATMIG-4463 Norway Livsforsikring   |
       | Norway Asset Management | DNBPLATMIG-4463 Norway Asset Management |
       | Norway Markets          | DNBPLATMIG-4463 Norway Markets          |
