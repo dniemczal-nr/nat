@@ -104,7 +104,6 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
       | odd_dnb | ODD Alerts | WORKFLOW.ODD.ALERT.STATUS.ASSIGNED_USER_ALERT_UNDER_INVESTIGATION.ACTIONS |
 
   @DNBPLATMIG-2426
-    @alamakota1
   Scenario: [DNBPLATMIG-2426] DNB CDD Write Access should not see Cases
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data

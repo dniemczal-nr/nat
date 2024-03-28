@@ -35,3 +35,5 @@ Feature: Screen - prerequirements
       | 7      | SWIFT_transaction_check.txt   |
       # DS_US alert
       | 1      | DNBPLATMIG-4706_DSUS.xml      |
+      # CustId: 333333
+      | 1      | DNBPLATMIG-4684.xml           |
