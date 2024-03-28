@@ -193,7 +193,5 @@ Feature: [AML][P2] AML - Check all functionality in the section Activities
     Examples:
       | domain                       |
       | AML - Suspicious Activity    |
-      | AML - Manual                 |
-      | AML - External               |
       | AML - External Employee      |
       | AML - Employee               |

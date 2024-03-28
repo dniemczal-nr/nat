@@ -7,12 +7,14 @@ Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] AML - AML Investigator and Co
   Background:
     Given I open environment
 
+    # Alert created in prerequirements
+
   @DNBPLATMIG-486
     @DNBPLATMIG-198
   Scenario Outline:  Home Page - AML Investigator and Control AML Home Page
     When I log into application by login: "<userLogin>" and password: "Password1"
     And I select value: "TO_CHAR(CURRENT_DATE, 'MM/dd/yyyy')" from "DUAL" where "1=1"
-    And I create new Alert with alertDescription: "Description", type: "AML - Manual", organizationUnit: "UK SME", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-486"
     And I store value in field: "ALERT_IDENTIFIER"
     And I link Alert to New Customer as Main Subject with customerId: "<custID>"
     And I go to Home Page

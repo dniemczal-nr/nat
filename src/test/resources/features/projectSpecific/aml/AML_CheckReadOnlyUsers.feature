@@ -8,9 +8,11 @@ Feature: [AML][P3] Check Read Only User
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-980
   Scenario: [DNBPLATMIG-980] Read Only Functionalities - Check if Narrative and External Comment fields are disabled for readonly user
-    When I create new Case with narrativeCase: "Read Only Narrative text field", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
+    When I go to Case with alternate identifier: "DNBPLATMIG-980"
     And I store value in field: "CASE_NAME"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
@@ -29,14 +31,14 @@ Feature: [AML][P3] Check Read Only User
     Then Field with name: "DNB_EXTERNAL_COMMENT" is disabled
     And I logout from application
 
+    # Alert created in prerequirements
+
   @DNBPLATMIG-1115
   Scenario: [DNBPLATMIG-1115] User - Read access user able to link employee in Alert
-    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
-    And I logout from application
-    And I log into application by login: "user_readonlyalertcase" and password: "Password1"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    When I log into application by login: "user_readonlyalertcase" and password: "Password1"
+    And I go to Alert with description: "DNBPLATMIG-1115"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Employees"
-    And I do not see icon button with hint: "Link Employee"
+    Then I do not see icon button with hint: "Link Employee"
     And I logout from application
 
   @DNBPLATMIG-3119

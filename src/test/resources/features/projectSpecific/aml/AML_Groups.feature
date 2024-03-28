@@ -84,10 +84,12 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Case Name      | Case List    |
     And I logout from application
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-917
   Scenario: [DNBPLATMIG-917] User - Officer Role
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-917"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
     And I enter value: "Test" to text field: "DNB_EXTERNAL_COMMENT"
@@ -118,7 +120,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     @DNBPLATMIG-2845
   Scenario Outline: [DNBPLATMIG-954][DNBPLATMIG-2845] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
+    And I go to Case with alternate identifier: "DNBPLATMIG-954"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I go to Case with id: "[CASE_NAME]"
@@ -136,11 +138,13 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | custID      |
       | 11701050000 |
 
+    # Alert created in prerequirements
+
   @DNBPLATMIG-1068
   @DNBPLATMIG-2053
   Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating 1st alert
     When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-1068-1"
     And I am getting Alert ID from main content on Alert Details Page
     And I logout from application
 
@@ -178,7 +182,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
   @DNBPLATMIG-2053
   Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating a new alert and linking it
     And I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "testControl2", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-1068-2"
     And I am getting Alert ID from main content on Alert Details Page
     And I link Case to Alert
     And I logout from application

@@ -8,10 +8,12 @@ Feature: [AML][P2][DNBPLATMIG-1694] Investigator Home Page
   Background:
     Given I open environment
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-1694_Prerequirements
   Scenario Outline: [DNBPLATMIG-1694] Creating case with status Pending Approval Altinn
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "BEAST", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-1694"
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I click AML Key Action button with label: "Create Altinn Report"
     And I select first value from dropdown list with name: "MT2_REASON_ID"

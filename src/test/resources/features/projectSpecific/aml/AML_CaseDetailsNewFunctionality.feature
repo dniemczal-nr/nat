@@ -7,11 +7,13 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
   Background:
     Given I open environment
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-1012
   Scenario: [DNBPLATMIG-1012] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
     When I run test for following jira stories: "DNBPLATMIG-802"
     And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-1012"
     And I store value in field: "CASE_NAME"
     And I click AML Key Action button with label: "Assign"
     And I wait here for: "3" seconds
@@ -314,16 +316,15 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-761
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Linking alert to the case
     When I log into application by login: "admin" and password: "password"
-    And I unlock all entities
-    When I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I link to new Case with organization unit: "Norway Eiendom"
     Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
     Examples:
-      | caseName         | custName        |
-      | KOUWENHOVEN, GUS | GUS KOUWENHOVEN |
+      | caseName         | custName        | description    |
+      | KOUWENHOVEN, GUS | GUS KOUWENHOVEN | DNBPLATMIG-389 |
 
   @DNBPLATMIG-389
     @DNBPLATMIG-839
@@ -369,12 +370,14 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
 
   # DNBPLATMIG-763 covered in DNBPLATMIG-3120
 
+  # Case and alert created in prerequirements
+
   @DNBPLATMIG-1051
   Scenario: [DNBPLATMIG-1051] Case details - The main customer is not set as main customer on case (case has only one main customer)
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "TestCase", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-1051"
     And I store value in field: "CURRENT_CASE_IDENTIFIER"
-    And I create new Alert with alertDescription: "testAlert", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-1051"
     And I link Alert to New Customer as Main Subject with customerName: "JULIA ROBERTS"
     And I link to Existing Case with name: "[CURRENT_CASE_IDENTIFIER]" to Alert
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
@@ -388,11 +391,13 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I logout from application
     Then I am on login page
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-1080
     @DNBPLATMIG-2965
   Scenario Outline: [DNBPLATMIG-1080][DNBPLATMIG-2965] Case details -  AML - Manual cases should be reported to regulator by International Investigator
     When I log into application by login: "<user>" and password: "<password>"
-    And I create new Case with narrativeCase: "TestCase", type: "<type>", organizationUnit: "UK LC"
+    And I go to Case with alternate identifier: "DNBPLATMIG-1080"
     And I click AML Key Action button with label: "Report to Regulator"
     And I select value: "Case reported to regulator" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
@@ -402,7 +407,6 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     Then I am on login page
 
     Examples:
-      | user              | password  | type                    |
-      | admin             | password  | AML - External Employee |
-      | dnb_aml_uk_invest | Password1 | AML - Manual            |
-      | dnb_aml_uk_invest | Password1 | AML - External          |
+      | user              | password  |
+      | admin             | password  |
+      | dnb_aml_uk_invest | Password1 |

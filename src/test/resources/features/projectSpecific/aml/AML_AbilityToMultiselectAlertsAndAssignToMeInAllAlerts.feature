@@ -9,12 +9,7 @@ Feature: [AML][P2][DNBPLATMIG-787] Ability to multi-select alerts and "Assign to
   Background:
     Given I open environment
 
-  @DNBPLATMIG-787
-  Scenario: Creating new alerts
-    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    And I create new Alert with alertDescription: "DNBPLATMIG-787", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I create new Alert with alertDescription: "DNBPLATMIG-787", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I logout from application
+    # Alerts created in prerequirements
 
   @DNBPLATMIG-787
   Scenario: Assign to me mass action
