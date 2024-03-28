@@ -11,7 +11,7 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
   
   Background:
     Given I open NetReveal Environment
-
+    
   @BHFS-4111
   Scenario Outline: Check CDD-KYB Alert "New" Workflow with details
     When I log into NetReveal as "<user>"
