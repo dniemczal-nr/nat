@@ -10,7 +10,7 @@
 Feature: Project Specific - 363 - Check outcome for Standard Risk PEPs Alternate Name, DOB and CTRY
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4885
   Scenario Outline: Check outcome for Standard Risk PEPs Alternate Name, DOB and CTRY

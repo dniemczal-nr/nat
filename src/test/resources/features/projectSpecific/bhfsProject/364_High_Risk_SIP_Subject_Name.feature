@@ -10,7 +10,7 @@
 Feature: Project Specific - 364 - Check outcome for High Risk SIPs Subject Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4886
   Scenario Outline: Check outcome for High Risk SIPs Subject Name

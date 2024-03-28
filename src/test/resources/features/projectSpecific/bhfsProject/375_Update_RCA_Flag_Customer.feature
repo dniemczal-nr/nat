@@ -10,7 +10,7 @@
 Feature: Project Specific - 375 - Update RCA flag and verify score
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-5374
   Scenario Outline: Update RCA flag and verify score

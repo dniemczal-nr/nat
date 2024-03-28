@@ -10,7 +10,7 @@
 Feature: Project Specific - 369 - Check outcome for Standard Risk SIPs Alternate Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4891
   Scenario Outline: Check outcome for Standard Risk SIPs Alternate Name

@@ -6,12 +6,11 @@
 @376_Send_KYB_Review_Message_No_CustomerCategoryCode
 @BHFS-5223
 @screenshot
-  @WIP
 
 Feature: Project Specific - 376 - Send KYB Review message through API with no CustomerCategoryCode
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-5335
   Scenario Outline: Send KYB Review message through API with no CustomerCategoryCode
@@ -29,7 +28,7 @@ Feature: Project Specific - 376 - Send KYB Review message through API with no Cu
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "CDD%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    And I see status: "New"
+    Then I see status: "New"
     And I see any text in section: "pairRight fieldspan_CDDBHFS_KYB_KYP_URL"
     And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_5335_KYB.xml" and temporary replace "Address" with "Buemo Basmanti" and store Response Info
     And I am on Main Menu
@@ -42,7 +41,7 @@ Feature: Project Specific - 376 - Send KYB Review message through API with no Cu
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "CDD%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    And I see status: "New"
+    Then I see status: "New"
     And I see any text in section: "pairRight fieldspan_CDDBHFS_KYB_KYP_URL"
 
     Examples:

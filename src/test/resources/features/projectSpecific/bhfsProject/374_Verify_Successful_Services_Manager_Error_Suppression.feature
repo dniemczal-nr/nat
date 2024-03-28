@@ -9,9 +9,8 @@
 
 Feature: Project Specific - 374 - Verify successful Services Manager Error Suppression
 
-
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-5033
   Scenario Outline: Verify successful Services Manager Error Suppression
@@ -26,8 +25,6 @@ Feature: Project Specific - 374 - Verify successful Services Manager Error Suppr
     And I select the first available Customer on Customers Page
     And I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_5033_CUS.xml" and store Response Info
     And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_5033_CUS.xml" and expect failure
-
-
 
     Examples:
       | user    |
