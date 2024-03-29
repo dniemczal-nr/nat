@@ -18,7 +18,7 @@ public class Config {
     private static ResourceBundle bundle;
 
     public static void setCustomPropertiesFileName() {
-        String customPropertiesFilePath = "src/test/resources/config/customEnvironments";
+        String customPropertiesFilePath = "src/test/resources/config/";
         if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
             properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
         }
