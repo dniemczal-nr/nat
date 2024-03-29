@@ -35,6 +35,7 @@ Feature: AML - prerequirements
       | admin                          | password  | DNBPLATMIG-2945   | AML - Manual              | Norway Eiendom |
 
   @aml_CreateCase
+    @alamakota1
   Scenario Outline: Create case
     When I log into application by login: "<user>" and password: "<password>"
     And I create new Case with alternate identifier: "<altID>", type: "<type>", organizationUnit: "<orgUnit>"

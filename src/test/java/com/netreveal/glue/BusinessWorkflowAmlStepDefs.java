@@ -539,7 +539,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
      * @throws Throwable exception
      */
-    @When("^I create new Case with alternate identifier: \"([^\"]*)\", type: \"([^\"]*)\", organizationUnit: \"([^\"]*)\"$")
+    @When("^I create new Case with alternate identifier: \"([^\"]*)\", type: \"([^\"]*)\", "
+            + "organizationUnit: \"([^\"]*)\"$")
     public void iCreateNewCaseWithAlternateIdentifierTypeOrganizationUnit(String alternateIdentifier, String type,
                                                                           String organizationUnit) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create AML Case");
