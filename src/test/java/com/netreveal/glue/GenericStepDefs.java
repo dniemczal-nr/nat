@@ -2205,7 +2205,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("I click on RCA cloud")
     public void iClickOnRCACloud() {
         By elementXpath = By.xpath("//span[contains(@class,"
-                + " 'popup_null__EIMBHFS__CustomerIsRCA_CP__EIM_CustomerRCAUpdate')]/a");
+                + " 'popup_null__EIMBHFS__CustomerIsRCA_CP__EIM_CustomerRCAUpdate')]/a"
+                + "| //span[contains(@class,"
+                + " 'pairRight fieldspan_EIMBHFS__CustomerIsRCA ')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
@@ -2304,6 +2306,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + " //tr/td/span[text()= '" + text + "'] |"
                 + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
                 + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see \"(.*)\" RCA value$")
+    public void iSeeRcaValue(String value) throws Throwable {
+        String xpath = "//table[contains(@class,'data medium dc-chart')]/tbody/tr/td[contains(text(),'" + value + "')]"
+                + "[(preceding-sibling::td[contains(text(),'RCA')])] ";
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 

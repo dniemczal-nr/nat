@@ -10,7 +10,7 @@
 Feature: Project Specific - 360 - Check outcome for High Risk PEPs Alternate Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4882
   Scenario Outline: Check outcome for High Risk PEPs Alternate Name

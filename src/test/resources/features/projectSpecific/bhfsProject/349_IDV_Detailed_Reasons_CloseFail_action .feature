@@ -21,18 +21,14 @@ Feature: Project Specific - 349 - Check if Close Fail has detailed reasons
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
+    And I run action: "Assign To Me"
     And I run action: "Recommend to Fail" with reason: "Fail-customer to resubmit ID&V"
     And I logout
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
-    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
-    And I enter value: "0" to text field with Id: "EIMBHFS_AlertsSearchResults_interactiveListTable_EIMBHFS_AgeInDays_2_filterCell_0"
-    And I enter value: "0" to text field with Id: "EIMBHFS_AlertsSearchResults_interactiveListTable_EIMBHFS_AgeInDays_2_filterCell_1"
-    And I am searching for all alerts on All Alerts Page
+    And I search remembered Alert on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I select key action "Close Fail" on WLM Alert Details Page
     Then I see value: "Fail" in dropdown list with name: "ID_VER_RESULT"
@@ -65,10 +61,9 @@ Feature: Project Specific - 349 - Check if Close Fail has detailed reasons
     And I see value: "Name on document does not match the individuals name held on file" in dropdown list with name: "BANK_ACC_VER_RESUB_REASON"
     And I see value: "Technical issue with document upload which requires resubmission" in dropdown list with name: "BANK_ACC_VER_RESUB_REASON"
     When I enter the comment on Action Comment Section on Alert Details Page
-    And I continue last action by clicking Save only on Alert Details Page
     Then I assert that Alert status is "Closed-IDV Review Failed"
     When I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60_spanicon"
-    Then I see text: "BEAST comment" in: ""
+    Then I see text: "ID Verification Result: Fail, Address Verification Result: Fail, Bank Account Verification Result: Fail, ID Verification Resubmittal Reason: null, Address Verification Resubmittal Reason: null, Bank Account Verification Resubmittal Reason: null." in: " COMMENT_TEXT"
 
     Examples:
      | user                  |

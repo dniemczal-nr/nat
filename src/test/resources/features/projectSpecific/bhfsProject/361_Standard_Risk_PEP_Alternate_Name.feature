@@ -10,7 +10,7 @@
 Feature: Project Specific - 361 - Check outcome for Standard Risk PEPs Alternate Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4883
   Scenario Outline: Check outcome for Standard Risk PEPs Alternate Name

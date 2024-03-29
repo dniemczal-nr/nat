@@ -10,7 +10,7 @@
 Feature: Project Specific - 358 - Check outcome for High Risk PEPs Subject Name DOB and CTRY
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4880
   Scenario Outline: Check outcome for High Risk PEPs Subject Name DOB and CTRY

@@ -122,7 +122,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     }
 
     public void sendXmlRtMessagesViaRestApiFromLinkFileAndUseCustomerAndCustomerFromFiles(String xmlMessagesFileName,
-                                                         String customer1FilePath,String customer2FilePath) {
+                                             String customer1FilePath, String customer2FilePath) {
         BufferedReader reader;
         BufferedReader readerParent;
         BufferedReader readerChild;
@@ -197,7 +197,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
     }
 
-    public void sendTempXML(String filePath,String tag,String content) throws Exception {
+    public void sendTempXML(String filePath, String tag, String content) throws Exception {
         BufferedReader reader;
         reader = new BufferedReader(new FileReader(filePath));
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
@@ -243,7 +243,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     private void updateFile(String filePath, String updatedString) {
         try (FileWriter fileWriter = new FileWriter(filePath);
-                 BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
+                BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
             bufferedWriter.write(updatedString);
 
         } catch (IOException e) {

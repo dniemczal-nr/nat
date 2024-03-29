@@ -10,7 +10,7 @@
 Feature: Project Specific - 366 - Check outcome for High Risk SIPs Subject Name DOB and CTRY
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4888
   Scenario Outline: Check outcome for High Risk SIPs Subject Name DOB and CTRY

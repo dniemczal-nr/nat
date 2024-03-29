@@ -10,7 +10,7 @@
 Feature: Project Specific - 356 - Check outcome for High Risk PEPs Subject Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4878
   Scenario Outline: Check outcome for High Risk PEPs Subject Name

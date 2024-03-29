@@ -10,7 +10,7 @@
 Feature: Project Specific - 365 - Check outcome for Standard Risk SIPs Subject Name
 
   Background:
-    And I open NetReveal Environment
+    Given I open NetReveal Environment
 
   @BHFS-4887
   Scenario Outline: Check outcome for Standard Risk SIPs Subject Name
