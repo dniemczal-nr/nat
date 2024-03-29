@@ -39,6 +39,7 @@ public class RemoteServerOperations {
         try {
             session.connect();
         } catch (JSchException e) {
+            e.printStackTrace();
             throw new RuntimeException(e.getMessage());
         }
     }
