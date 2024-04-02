@@ -5,10 +5,16 @@ import com.netreveal.pages.HomePage;
 import com.netreveal.pages.LoginPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.helperRecords.NrMenuItem;
+import com.netreveal.support.pages.MenuItemHelper;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -18,7 +24,6 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private SimpleSupport simpleSupport;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -34,13 +39,13 @@ public class StepDefs {
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
         homePage = HomePage.initHomePage();
-        assertThat(homePage.isHomeSpanAvailable());
+        assertThat(homePage.isHomeSpanAvailable()).isTrue();
     }
 
     @Step
     @When("^I log into NetReveal as \"(.*)\"$")
     public void iLogIntoNetRevealAs(String userType) {
-        simpleSupport = new SimpleSupport();
+        SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
     }
 
@@ -117,5 +122,29 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @When("I fetch and store all of the menu items available")
+    public void iFetchAndStoreAllOfTheMenuItemsAvailable() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+    }
+
+    @Then("I compare the actual menu items with expected")
+    public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
+
+        HashSet<NrMenuItem> expectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+
+        HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> !Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+
+        MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
+        boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
+        boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
+        assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
     }
 }

@@ -1,13 +1,13 @@
 package com.netreveal.support;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.helperRecords.Role;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.*;
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
@@ -303,5 +303,32 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
         return null;
+    }
+
+    public HashSet<Role> getRolesFromResults(String orgunit) throws SQLException {
+        String query = """
+                select gr.name groupname, rl.name rolename, org.orgunit_code orgname
+                from grp_org_dom_role_relations rela,
+                groups gr,
+                roles rl,
+                organization_units org
+                where gr.id = rela.group_id
+                and rl.id = rela.role_id
+                and org.id = rela.organization_id
+                and gr.deleted = 'N'
+                and rl.deleted = 'N'
+                and org.deleted = 'N'
+                and org.orgunit_code = '%s'
+                """.formatted(orgunit);
+        HashSet<Role> configuredRoles = new HashSet<>();
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            configuredRoles.add(new Role(resultSet.getString(1),
+                    resultSet.getString(2),
+                    resultSet.getString(3)));
+        }
+        return configuredRoles;
     }
 }

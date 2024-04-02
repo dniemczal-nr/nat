@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.administration.authorisation.EditDomainPage
 import com.netreveal.pages.menuItems.administration.authorisation.OrganisationalUnitsPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
+import com.netreveal.support.GroupConfigurationSupport;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.helperRecords.Domain;
 import com.netreveal.support.helperRecords.Role;
@@ -164,5 +165,15 @@ public class AdministrationStepDefs {
         var editDomainpage = EditDomainPage.initEditDomainPage();
         Domain actualDomain = editDomainpage.getDomainInformation();
         assertThat(actualDomain).isEqualTo(expectedDomain);
+    }
+
+    @When("I fetch and store all of the groups, with underlying information")
+    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() {
+    }
+
+    @Then("I compare the groups configured with the following expected set")
+    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) {
+        System.out.println(groupRolesExpectedSet);
+        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, groupRolesExpectedSet.get(0).get(2).trim());
     }
 }
