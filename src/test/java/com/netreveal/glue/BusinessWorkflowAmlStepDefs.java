@@ -1126,7 +1126,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitForProcessingEnd();
     }
 
-    @And("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
+    @When("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
     public void iGoToAlertWithIdWithView(String alertId, String view) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
         iSelectViewWithName(view);
