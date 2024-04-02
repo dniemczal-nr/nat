@@ -3,7 +3,7 @@
 @T3BasePlatform
 @T3_04_04
 
-Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
+Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the admin can access all of the screens
     When I open NetReveal Environment
@@ -22,7 +22,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | True | False |
       | My Work->My Cases->Create Case                                           | True | False |
       | My Work->My Minor Groups                                                 | True | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | True | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True | False |
       | My Work->My Minor Groups->Create Minor Group                             | True | False |
       | My Work->My Delegated Tasks                                              | True | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True | False |
@@ -40,7 +40,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | True | False |
       | Group Work->Alerting Subjects                                            | True | False |
       | Group Work->All Cases                                                    | True | False |
-      | Group Work->All Minor groups                                             | True | False |
+      | Group Work->All Minor Groups                                             | True | False |
       | Group Work->Transaction Worklist                                         | True | False |
       | Group Work->All Screening Batches                                        | True | False |
       | Back Office                                                              | True | True  |
@@ -55,7 +55,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | True | False |
       | Dashboards->Transaction Filtering MIS                                    | True | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | True | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | True | False |
       | Administration                                                           | True | True  |
       | Administration->Authentication                                           | True | True  |
       | Administration->Authentication->Users                                    | True | False |
@@ -81,9 +81,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | True | True  |
       | Administration->Scheduler->Job Schedules                                 | True | False |
       | Administration->Connectivity                                             | True | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | True | False |
+      | Administration->Connectivity->Dynamic DataSources                        | True | False |
       | Administration->Connectivity->DataSource Parameters                      | True | False |
-      | Administration->Connectivity->External Conncetors                        | True | False |
+      | Administration->Connectivity->External Connectors                        | True | False |
       | Administration->Maintenance                                              | True | True  |
       | Administration->Maintenance->Account Statuses                            | True | False |
       | Administration->Maintenance->Product Source Types                        | True | False |
@@ -198,7 +198,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -216,7 +216,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | FALSE | False |
-      | Group Work->All Minor groups                                             | FALSE | False |
+      | Group Work->All Minor Groups                                             | FALSE | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -231,7 +231,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | FALSE | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -257,9 +257,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -374,7 +374,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -392,7 +392,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | FALSE | False |
-      | Group Work->All Minor groups                                             | FALSE | False |
+      | Group Work->All Minor Groups                                             | FALSE | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -407,7 +407,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | FALSE | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -433,9 +433,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -550,7 +550,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -568,7 +568,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | FALSE | False |
-      | Group Work->All Minor groups                                             | FALSE | False |
+      | Group Work->All Minor Groups                                             | FALSE | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -583,7 +583,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | FALSE | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -609,9 +609,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -726,7 +726,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
       | My Work->My Cases->Create Case                                           | TRUE  | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | TRUE  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -744,7 +744,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -759,7 +759,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -785,9 +785,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -902,7 +902,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
       | My Work->My Cases->Create Case                                           | TRUE  | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | TRUE  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -920,7 +920,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -935,7 +935,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -961,9 +961,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -1078,7 +1078,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
       | My Work->My Cases->Create Case                                           | TRUE  | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | TRUE  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -1096,7 +1096,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -1111,7 +1111,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -1137,9 +1137,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -1254,7 +1254,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -1272,7 +1272,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | TRUE  | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | TRUE  | False |
       | Back Office                                                              | TRUE  | True  |
@@ -1287,7 +1287,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -1313,9 +1313,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | TRUE  | True  |
       | Administration->Maintenance->Account Statuses                            | TRUE  | False |
       | Administration->Maintenance->Product Source Types                        | TRUE  | False |
@@ -1430,7 +1430,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -1448,7 +1448,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | TRUE  | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -1463,7 +1463,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -1489,9 +1489,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -1606,7 +1606,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
       | My Work->My Cases->Create Case                                           | TRUE  | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | TRUE  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -1624,7 +1624,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | TRUE  | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | TRUE  | True  |
@@ -1639,7 +1639,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | FALSE | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -1665,9 +1665,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
@@ -1782,7 +1782,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | My Work->My Cases->My Active Cases                                       | FALSE | False |
       | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | FALSE | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | FALSE | False |
+      | My Work->My Minor Groups->My Minor Groups                                | FALSE | False |
       | My Work->My Minor Groups->Create Minor Group                             | FALSE | False |
       | My Work->My Delegated Tasks                                              | FALSE | True  |
       | My Work->My Delegated Tasks->Daily View                                  | FALSE | False |
@@ -1800,7 +1800,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Group Work->All Alerts                                                   | FALSE | False |
       | Group Work->Alerting Subjects                                            | FALSE | False |
       | Group Work->All Cases                                                    | FALSE | False |
-      | Group Work->All Minor groups                                             | FALSE | False |
+      | Group Work->All Minor Groups                                             | FALSE | False |
       | Group Work->Transaction Worklist                                         | FALSE | False |
       | Group Work->All Screening Batches                                        | FALSE | False |
       | Back Office                                                              | FALSE | True  |
@@ -1815,7 +1815,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Dashboards->Detection Dashboard                                          | FALSE | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | FALSE | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | FALSE | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -1841,9 +1841,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanctions and PEP
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
