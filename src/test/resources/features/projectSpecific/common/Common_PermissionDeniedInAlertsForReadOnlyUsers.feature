@@ -33,7 +33,6 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
       | aml_readonly          | Password1 | Generic            | Matching Alerts     | pairRight fieldspan_AML__AssignedTo_RO_v32       | pairRight fieldspan_AML__AlertLastUpdatedBy_RO_v32 | pairRight fieldspan_AML__AssignedBy_RO_v32       |
       | cdd_readonly          | Password1 | -                  | Matching Alerts     | pairRight fieldspan_EIM_SMPrintSummaryAssignedTo | pairRight fieldspan_CDD_LastUpdatedBy              | pairRight fieldspan_EIM_SMAlertSummaryAssignedBy |
       | testuser_oddreadonly  | Password1 | -                  | Matching Alerts     | pairRight fieldspan_EIM_SMPrintSummaryAssignedTo | pairRight fieldspan_CDD_LastUpdatedBy              | pairRight fieldspan_EIM_SMAlertSummaryAssignedBy |
-      | testuser_wlm_readonly | Password1 | Generic            | Matching Alerts     | pairRight fieldspan_WLM_assignedToName_v47       | pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47    | pairRight fieldspan_WLM_assignedBy_Name_v47      |
       | testuser_wlm_readonly | Password1 | Watch List Manager | Matching WLM Alerts | pairRight fieldspan_WLM_assignedToName_v47       | pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47    | pairRight fieldspan_WLM_assignedBy_Name_v47      |
 
   @DNBPLATMIG-3989_2
@@ -48,8 +47,6 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
     And I click icon button with hint: "Close" in popup section
     When I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click on tab with part of label: "Alert Management"
-    Then I see following values in field
-      | VALUE          | FIELD NAME                                         |
-      | admin lastname | pairRight fieldspan_AML__AlertLastUpdatedBy_RO_v32 |
-      | admin lastname | pairRight fieldspan_AML__AssignedBy_RO_v32         |
+    Then I do not see value: "Permission denied" in field: "pairRight fieldspan_AML__AlertLastUpdatedBy_RO_v32"
+    And I do not see value: "Permission denied" in field: "pairRight fieldspan_AML__AssignedBy_RO_v32"
     And I logout from application

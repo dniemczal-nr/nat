@@ -1,5 +1,5 @@
 @all
-@wlm
+@screen
 @P2
 @WLM_ExpiredRelationshipsToEvaluate
 

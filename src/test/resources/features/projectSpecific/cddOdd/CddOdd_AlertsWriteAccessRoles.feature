@@ -176,7 +176,7 @@ Feature: [CDD][P1] CDD ODD - Write Access Alert Permissions CDD and ODD
     Then I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
 #    Customer
     When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "0101070000A" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see following values in table
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME       |

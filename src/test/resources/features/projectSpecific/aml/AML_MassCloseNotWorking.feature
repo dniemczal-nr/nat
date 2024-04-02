@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @AML_MassCloseNotWorking
 
 Feature: [AML][P2][DNBPLATMIG-4442] AML - Mass Close not working for AML Alerts

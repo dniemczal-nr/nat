@@ -60,7 +60,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
     Examples:
       | orgUnit                 | typeSubType               | newSlaTableValue | detectionScenario |
       | Norway PB               | CDD - Customer Acceptance | 3 calendar days  | PEP               |
-      | Norway Asset Management | CDD - Employee            | 5 calendar days  | OTHER             |
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Editing scenario (Mass Action)

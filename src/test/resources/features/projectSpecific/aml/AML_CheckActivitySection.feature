@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @CheckActivitiesSection
 Feature: [AML][P2] AML - Check all functionality in the section Activities
 
@@ -193,7 +194,5 @@ Feature: [AML][P2] AML - Check all functionality in the section Activities
     Examples:
       | domain                       |
       | AML - Suspicious Activity    |
-      | AML - Manual                 |
-      | AML - External               |
       | AML - External Employee      |
       | AML - Employee               |

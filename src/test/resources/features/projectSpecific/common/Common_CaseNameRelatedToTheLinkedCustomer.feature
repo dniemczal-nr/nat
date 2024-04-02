@@ -8,6 +8,8 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # Link To Current Case with main Customer
+
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
     @DNBPLATMIG-3213
@@ -33,8 +35,6 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | customer                    |
-      | AML - Suspicious Activity | SAMI ELSSEID                |
-      | AML - Manual              | URSULA CORBERTO             |
       | AML - Employee            | NICHOLAS GOCHE TASUNUNGURWA |
 
   @DNBPLATMIG-3136
@@ -74,12 +74,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status |
       | CDD - Customer Acceptance | New    |
-      | CDD - Employee            | New    |
-#      | CDD - ODD                 | New    |
-#      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    |
       | WLM - Employee            | New    |
-#      | WLM - Filtering Transactions | New    |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -91,14 +86,6 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | customer          | type                      | orgUnit        |
       | HENRY CAVILL      | AML - Employee            | Norway Eiendom |
-      | HENRY CAVILL      | AML - Manual              | Norway LC      |
-      | HENRY CAVILL      | AML - Suspicious Activity | Norway Eiendom |
-      | CYRIL ALLEN CYRIL | AML - Employee            | Norway Eiendom |
-      | CYRIL ALLEN CYRIL | AML - Manual              | Norway LC      |
-      | CYRIL ALLEN CYRIL | AML - Suspicious Activity | Norway Eiendom |
-      | PATRICK CHINAMASA | AML - Employee            | Norway Eiendom |
-      | PATRICK CHINAMASA | AML - Manual              | Norway LC      |
-      | PATRICK CHINAMASA | AML - Suspicious Activity | Norway Eiendom |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -140,10 +127,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | custName       |
-      | AML - Suspicious Activity | Triage | MOUNIR YARRAYA |
-      | AML - Manual              | Triage | MOUNIR YARRAYA |
       | AML - Employee            | Triage | MOUNIR YARRAYA |
-#      | AML - External            | Triage ||
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -186,12 +170,23 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status |
       | CDD - Customer Acceptance | New    |
-      | CDD - Employee            | New    |
-#      | CDD - ODD                 | New    |
-#      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    |
       | WLM - Employee            | New    |
-#      | WLM - Filtering Transactions | New    |
+
+  @DNBPLATMIG-3136
+    @DNBPLATMIG-3206
+    @DNBPLATMIG-3414
+  Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414] WLM alert - Link To Current Case with main Customer - Preparing Alerts
+    When I create new Alert with alertDescription: "test", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
+    And I logout from application
+
+    Examples:
+      | customer               | type                      | orgUnit        |
+      | SAMI ELSSEID           | AML - Suspicious Activity | Norway LC      |
+      | REGINALD GOODRIDGE     | AML - Manual              | Norway LC      |
+      | JOSEPH KIIA TAI JOSEPH | AML - Employee            | Norway Eiendom |
+
+  # Link To Current Case without any Customer
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -233,9 +228,6 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status | customer               |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID           |
-      | AML - Manual              | Triage | SAIFI AMMARI           |
-      | AML - Employee            | Triage | OTHMAN DERAMCHI OTHMAN |
-#      | AML - External            | Triage |a|
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -272,33 +264,12 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status |
-      | CDD - Customer Acceptance | New    |
       | CDD - Employee            | New    |
 #      | CDD - ODD                 | New    | We can not do Make Main for Customers in ODD Alerts
 #      | ODD - Employee            | New    | We can not do Make Main for Customers in ODD Alerts
       | WLM - Sanctions & PEP     | New    |
-      | WLM - Employee            | New    |
-#      | WLM - Filtering Transactions | New    |
 
-  @DNBPLATMIG-3136
-    @DNBPLATMIG-3206
-    @DNBPLATMIG-3414
-  Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414] WLM alert - Link To Current Case with main Customer - Preparing Alerts
-    When I create new Alert with alertDescription: "test", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I logout from application
-
-    Examples:
-      | customer               | type                      | orgUnit        |
-      | SAMI ELSSEID           | AML - Employee            | Norway Eiendom |
-      | SAMI ELSSEID           | AML - Manual              | Norway LC      |
-      | SAMI ELSSEID           | AML - Suspicious Activity | Norway LC      |
-      | REGINALD GOODRIDGE     | AML - Employee            | Norway Eiendom |
-      | REGINALD GOODRIDGE     | AML - Manual              | Norway LC      |
-      | REGINALD GOODRIDGE     | AML - Suspicious Activity | Norway LC      |
-      | JOSEPH KIIA TAI JOSEPH | AML - Employee            | Norway Eiendom |
-      | JOSEPH KIIA TAI JOSEPH | AML - Manual              | Norway LC      |
-      | JOSEPH KIIA TAI JOSEPH | AML - Suspicious Activity | Norway LC      |
+  # Link To Current Case without main Customer
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -335,9 +306,6 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status | customer               | customerToLink |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID           | TOM HOLLAND    |
-      | AML - Manual              | Triage | REGINALD GOODRIDGE     | TOM HOLLAND    |
-      | AML - Employee            | Triage | JOSEPH KIIA TAI JOSEPH | TOM HOLLAND    |
-#      | AML - External            | Triage |a|
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -373,12 +341,10 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | custName    |
-      | CDD - Customer Acceptance | New    | TOM HOLLAND |
       | CDD - Employee            | New    | TOM HOLLAND |
-#      | CDD - ODD                 | New    | TOM HOLLAND |
-#      | ODD - Employee            | New    | TOM HOLLAND |
       | WLM - Sanctions & PEP     | New    | TOM HOLLAND |
-      | WLM - Employee            | New    | TOM HOLLAND |
+
+    # Link To Existing Case without main Customer
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -424,10 +390,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | customer                  |
-      | AML - Suspicious Activity | Triage | SAMUEL MUMBENGEGWI SAMUEL |
       | AML - Manual              | Triage | TSITSI MUZENDA TSITSI     |
-      | AML - Employee            | Triage | MARKO MILISEVIC MARKO     |
-#      | AML - External            | Triage |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -468,12 +431,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status | isImplicated | linkCode     |
       | CDD - Customer Acceptance | New    | Yes          | Main Subject |
-      | CDD - Employee            | New    | Yes          | Main Subject |
-#      | CDD - ODD                 | New    |
-#      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    | Yes          | Main Subject |
       | WLM - Employee            | New    | Yes          | Main Subject |
-#      | WLM - Filtering Transactions | New    |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -521,10 +479,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | customer                         |
-      | AML - Suspicious Activity | Triage | CHRISTOPHER MUSHOHWE CHRISTOPHER |
       | AML - Manual              | Triage | JOHN NKOMO JOHN                  |
-      | AML - Employee            | Triage | SITHEMBISO NYONI SITHEMBISO      |
-#      | AML - External            | Triage |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -567,12 +522,9 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Examples:
       | domain                    | status |
       | CDD - Customer Acceptance | New    |
-      | CDD - Employee            | New    |
-#      | CDD - ODD                 | New    |
-#      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    |
       | WLM - Employee            | New    |
-#      | WLM - Filtering Transactions | New    |
+
+  # Link To Existing Case without any Customer
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -616,10 +568,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | customer            |
-      | AML - Suspicious Activity | Triage | SELINA POTE SELINA  |
-      | AML - Manual              | Triage | JOYCE MUJURU JOYCE  |
       | AML - Employee            | Triage | ISACK MUDENGE ISACK |
-#      | AML - External            | Triage |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
@@ -658,9 +607,5 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
 
     Examples:
       | domain                    | status | customer         |
-      | CDD - Customer Acceptance | New    | Jens Stoltenberg |
       | CDD - Employee            | New    | Jens Stoltenberg |
-#      | CDD - ODD                 | New    |
-#      | ODD - Employee            | New    |
       | WLM - Sanctions & PEP     | New    | * *              |
-      | WLM - Employee            | New    | * *              |

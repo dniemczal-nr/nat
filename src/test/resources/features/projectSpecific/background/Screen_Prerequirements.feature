@@ -27,14 +27,13 @@ Feature: Screen - prerequirements
       | 1      | DNBPLATMIG-3397_Alert.xml     |
       # SWIFT_ISO data sources
       | 1      | DNBPLATMIG-3983_Denmark.xml   |
-      | 1      | DNBPLATMIG-3983_Finland.xml   |
-      | 1      | DNBPLATMIG-3983_Germany.xml   |
       | 1      | DNBPLATMIG-3983_Norway.xml    |
       | 1      | DNBPLATMIG-3983_Shanghai.xml  |
       | 1      | DNBPLATMIG-3983_Singapore.xml |
-      | 1      | DNBPLATMIG-3983_Sweden.xml    |
       | 1      | DNBPLATMIG-3983_UK.xml        |
       # SWIFT transactions
       | 7      | SWIFT_transaction_check.txt   |
       # DS_US alert
       | 1      | DNBPLATMIG-4706_DSUS.xml      |
+      # CustId: 333333
+      | 1      | DNBPLATMIG-4684.xml           |

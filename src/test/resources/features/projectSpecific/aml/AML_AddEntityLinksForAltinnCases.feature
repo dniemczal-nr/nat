@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @AddEntityLinks
 
 Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing - check: add Entity Links for Altinn Cases
@@ -9,11 +10,13 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-613
   @DNBPLATMIG-1033
   @DNBPLATMIG-3135
   Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating case
-    When I create new Case with narrativeCase: "Test for Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "DNBPLATMIG-613"
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 

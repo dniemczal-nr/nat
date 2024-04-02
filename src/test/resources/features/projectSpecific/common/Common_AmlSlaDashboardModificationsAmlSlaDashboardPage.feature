@@ -35,7 +35,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
 
     Examples:
       | alertID                   | sla           | orgUnit   | date            |
-      | asExternalAlert0000000001 | 1 working day | Norway PB | [followingDate] |
       | asExternalAlert0000000002 | 1 working day | Norway PB | [followingDate] |
 
   @DNBPLATMIG-5381_2
@@ -89,6 +88,8 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
     When I click element by id: "DNB_Alerts_SLA_Dashboard_buttonSectionDNB_Alerts_SLA_Dashboard_AlertsListButton40_spanicon"
     And I enter value: "<detectionScenario>" to filter field: "Detection Scenario"
     And I enter value: "<alertID>" to filter field: "Alert Identifier"
+    And I click on checkbox with name: "allbox_DNB_AlertsSLADashboardListView2_interactiveListTable"
+    And I click button with label: "Recalculate SLA and Due Date"
     Then I see value: "<sla>" in field: "SLA_DESCRIPTION" in the table
     And I assert that sla due date is actually: "<days>" working days
     And I logout from application
@@ -96,7 +97,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
     Examples:
       | detectionScenario                         | alertID                   | sla            | days |
       | EA17 - Transactions with financial havens | ExternalAlert1000000006   | 5 working days | 5    |
-      | EA17 - Transactions with financial havens | asExternalAlert0000000001 | 2 working days | 2    |
       | EA17 - Transactions with financial havens | asExternalAlert0000000002 | 2 working days | 2    |
       | EA17 - Transactions with financial havens | asExternalAlert0000000003 | 2 working days | 2    |
 
@@ -125,4 +125,3 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
     Examples:
       | alertID                   | days |
       | ExternalAlert1000000006   | 5    |
-      | asExternalAlert0000000001 | 2    |

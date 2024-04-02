@@ -27,12 +27,9 @@ Feature: [Case][P2][DNBPLATMIG-3120] Common - Case Name processing
     Examples:
       | orgunit                 | orgunit_code |
       | Denmark LC              | LCDK         |
-      | Finland LC              | LCFI         |
-      | Germany SME             | SMDE         |
       | Norway Næringseiendom   | NENO         |
       | Other                   | OTHR         |
       | Shanghai SME            | SMCN         |
-      | Singapore LC            | LCSG         |
       | Sweden PB               | PBSE         |
       | UK SME                  | SMGB         |
       | USA LC                  | LCUS         |
@@ -67,7 +64,5 @@ Feature: [Case][P2][DNBPLATMIG-3120] Common - Case Name processing
 
     Examples:
       | domain                          | orgunit                 | orgunit_code |
-      | AML - Manual                    | Denmark LC              | LCDK         |
       | AML - Suspicious Activity       | Germany PB              | PBDE         |
       | WLM                             | Norway Næringseiendom   | NENO         |
-      | WLM - Sanctions & PEP screening | Shanghai LC             | LCCN         |

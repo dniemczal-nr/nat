@@ -1,6 +1,7 @@
 @all
 @aml
 @P1
+@amlWithAdmin
 @SubmitToAltinn
 Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
 
@@ -10,6 +11,8 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
 
     #DNBPLATMIG-2783 and DNBPLATMIG-2944 covered by below scenarios
 
+  # Alert created in prerequirements
+
   @DNBPLATMIG-2945
     @DNBPLATMIG-3279
     @DNBPLATMIG-812
@@ -17,7 +20,7 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
     @DNBPLATMIG-1094
     @DNBPLATMIG-1019
   Scenario Outline: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-812][DNBPLATMIG-786][DNBPLATMIG-1094][DNBPLATMIG-1019] Submit to Altinn and Enter Post Submission Data - Linking Alert -> Case -> Customer
-    When I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "DNBPLATMIG-2945"
     And I am getting Alert ID from main content on Alert Details Page
     And I link to new Case with organization unit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "<linkedCust>"

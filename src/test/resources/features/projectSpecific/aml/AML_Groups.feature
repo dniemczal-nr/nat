@@ -8,6 +8,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Given I open environment
 
   @DNBPLATMIG-34
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-34] User - AML Investigator and Control Home Pages
     When I run test for following jira stories: "DNBPLATMIG-747"
     And I log into application by login: "admin" and password: "password"
@@ -41,7 +42,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click element with label: "Roles"
     And I enter value: "DNB Lock Manager" to filter field: "GroupRoleGrant_RoleName_filterCell"
     Then I see value: "DNB Lock Manager" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
-    When I enter value: "DNB Login" to filter field: "GroupRoleGrant_RoleName_filterCell"
+    When I enter value: "DNB Login" to filter field: "Role"
     Then I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     When I click icon button with hint: "[Alt+B] Back"
     And I click button with label: "Filters"
@@ -84,10 +85,13 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Case Name      | Case List    |
     And I logout from application
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-917
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-917] User - Officer Role
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-917"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
     And I enter value: "Test" to text field: "DNB_EXTERNAL_COMMENT"
@@ -116,9 +120,10 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-954
     @DNBPLATMIG-2845
+    @amlWithAdmin
   Scenario Outline: [DNBPLATMIG-954][DNBPLATMIG-2845] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
+    And I go to Case with alternate identifier: "DNBPLATMIG-954"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I go to Case with id: "[CASE_NAME]"
@@ -136,11 +141,13 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | custID      |
       | 11701050000 |
 
+    # Alert created in prerequirements
+
   @DNBPLATMIG-1068
   @DNBPLATMIG-2053
   Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating 1st alert
     When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-1068-1"
     And I am getting Alert ID from main content on Alert Details Page
     And I logout from application
 
@@ -178,7 +185,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
   @DNBPLATMIG-2053
   Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating a new alert and linking it
     And I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "testControl2", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-1068-2"
     And I am getting Alert ID from main content on Alert Details Page
     And I link Case to Alert
     And I logout from application
@@ -197,6 +204,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
 
   @DNBPLATMIG-2269
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-2269] Check default All Alerts view if user was previously in another tab
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "AML Alerts"

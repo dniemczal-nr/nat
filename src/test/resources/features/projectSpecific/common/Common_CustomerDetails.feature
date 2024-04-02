@@ -136,11 +136,12 @@ Feature: [BASE][P1] Common - Customer Details Screen
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<customer>"
     Then I see field with label: "Sanctioned:" in section: "Main KYC/CDD Risk Factors"
-    And I do not see field with label: "Sanctioned?:" in section: "Main KYC/CDD Risk Factors"
+    But I do not see field with label: "Sanctioned?:" in section: "Main KYC/CDD Risk Factors"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | customer    |
+      # personal
       | 0101070000A |
+      # corporate
       | 144010500   |

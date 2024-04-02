@@ -40,7 +40,6 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
       | custID      |
       | 0101075079A |
 
-
   @DNBPLATMIG-5265_2
   Scenario Outline: CDD Alert
     When I go to Alert with id: "CDD*" relating customerId: "<custID>" with view: "Generic"
@@ -69,7 +68,6 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with part of label: "Other (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-
 
     Examples:
       | custID      |

@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @OneWindowForCreateCase
 Feature: [AML][P2] AML - Check that every basic information are include in one window "Create case" landing page
 
@@ -346,6 +347,7 @@ Feature: [AML][P2] AML - Check that every basic information are include in one w
     When I enter value: "09/08/2019" to text field: "DUE_DATE"
     And I run test for following jira stories: "DNBPLATMIG-400,DNBPLATMIG-611,DNBPLATMIG-394,DNBPLATMIG-739,DNBPLATMIG-398"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
+    And I enter value: "DNBPLATMIG-797 and others" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-987"
     Then I see value: "SAJA, SAJA" in field: "pairRight fieldspan_AML__CaseName_Edit_v32"

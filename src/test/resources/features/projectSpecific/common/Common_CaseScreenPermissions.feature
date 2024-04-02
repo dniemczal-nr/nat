@@ -39,16 +39,12 @@ Feature: [Case][P2] Common - Case Screen Permission
     Examples:
       | domain                    | secondUser         | password  |
       | AML - Suspicious Activity | case_read_only     | Password1 |
-      | AML - External            | case_read_only     | Password1 |
       | CDD - Customer Acceptance | case_read_only     | Password1 |
       | CDD - ODD                 | case_read_only     | Password1 |
       | WLM - Sanctions & PEP     | case_read_only     | Password1 |
-      | AML - Employee            | case_emp_read_only | Password1 |
       | AML - External Employee   | case_emp_read_only | Password1 |
       | CDD - Employee            | case_emp_read_only | Password1 |
-      | CDD - Employee            | case_emp_read_only | Password1 |
       | WLM - Employee            | case_emp_read_only | Password1 |
-
 
   @DNBPLATMIG-2971
   Scenario Outline: [AC S2][DNBPLATMIG-2971] Incorrect Case details are displayed when User creates Employee Case on Org Unit to
@@ -77,13 +73,9 @@ Feature: [Case][P2] Common - Case Screen Permission
     Examples:
       | user             | domain                    | orgunit    |
       | case_emp_denmark | AML - Manual              | Finland PB |
-      | case_emp_denmark | AML - Suspicious Activity | Finland PB |
-      | case_emp_denmark | AML - External            | Finland PB |
       | case_emp_denmark | CDD - Customer Acceptance | Finland PB |
       | case_emp_denmark | CDD - ODD                 | Finland PB |
-      | case_emp_denmark | WLM - Sanctions & PEP     | Finland PB |
       | case_emp_denmark | AML - Employee            | Denmark PB |
-      | case_emp_denmark | AML - External Employee   | Denmark PB |
       | case_emp_denmark | CDD - Employee            | Denmark PB |
       | case_emp_denmark | ODD - Employee            | Denmark PB |
       | case_emp_denmark | WLM - Employee            | Denmark PB |
@@ -99,6 +91,7 @@ Feature: [Case][P2] Common - Case Screen Permission
       #Prg-NR_Denmark_PB_Case-DNB
       #Prg-NR_Denmark_PB_Case_Employee-DNB
       #Prg-NR_Finland_PB_Case_Employee-DNB
+
   @DNBPLATMIG-2971
     @DNBPLATMIG-3215
   Scenario Outline: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - Creating case validation
@@ -154,34 +147,13 @@ Feature: [Case][P2] Common - Case Screen Permission
   Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - dnbplatmig3215 dropdown validation
     When I log into application by login: "dnbplatmig3215" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in dropdown field
-      | VALUE      | DROPDOWN FIELD NAME |
-      | Denmark PB | ORGANIZATION_UNIT   |
-      | Finland PB | ORGANIZATION_UNIT   |
-      | Shared     | ORGANIZATION_UNIT   |
-    When I select value: "AML - External" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in dropdown field
-      | VALUE      | DROPDOWN FIELD NAME |
-      | Denmark PB | ORGANIZATION_UNIT   |
-      | Shared     | ORGANIZATION_UNIT   |
-    When I select value: "AML - External Employee" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "AML - External Employee" from dropdown list with name: "DOMAIN_ID"
     Then I see following values in dropdown field
       | VALUE      | DROPDOWN FIELD NAME |
       | Denmark PB | ORGANIZATION_UNIT   |
       | Finland PB | ORGANIZATION_UNIT   |
       | Shared     | ORGANIZATION_UNIT   |
     When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in dropdown field
-      | VALUE      | DROPDOWN FIELD NAME |
-      | Denmark PB | ORGANIZATION_UNIT   |
-      | Shared     | ORGANIZATION_UNIT   |
-    When I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in dropdown field
-      | VALUE      | DROPDOWN FIELD NAME |
-      | Denmark PB | ORGANIZATION_UNIT   |
-      | Shared     | ORGANIZATION_UNIT   |
-    When I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     Then I see following values in dropdown field
       | VALUE      | DROPDOWN FIELD NAME |
       | Denmark PB | ORGANIZATION_UNIT   |

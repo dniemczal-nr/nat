@@ -395,6 +395,47 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
+    @Then("^I select all values from \"([^\"]*)\" where \"([^\"]*)\" and expect empty table$")
+    public void iSelectAllValuesFromWhereAndExpectEmptyTable(String queryName, String condition) throws Throwable {
+        //Create Statement Object
+        String sql = "SELECT * FROM " + queryName + " WHERE " + condition;
+
+        //Create Statement Object
+        String stmCondition = "";
+        if (!condition.isEmpty()) {
+            stmCondition = " WHERE \n" + condition;
+        }
+
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery(sql);
+        // Check if query returns any data
+        assertThat(rs.next()).isFalse();
+    }
+
+    @Then("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\" and expect empty table$")
+    public void iSelecValueFromWhereAndExpectEmptyTable(String value, String queryName, String condition)
+            throws Throwable {
+        //Create Statement Object
+        String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + condition;
+
+        //Create Statement Object
+        String stmCondition = "";
+        if (!condition.isEmpty()) {
+            stmCondition = " WHERE \n" + condition;
+        }
+
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery(sql);
+        // Check if query returns any data
+        assertThat(rs.next()).isFalse();
+    }
+
     /**
      * Update query is case sensitive (in opposite to general sql query, so use capital letters in the feature file
      * i.e. When I run DB update: "UPDATE CUSTOMERS SET DNB_MAIN_ADDR_COUNTRY=null, DNB_CONT_ADDR_COUNTRY=null WHERE

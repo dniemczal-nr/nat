@@ -35,8 +35,6 @@ Feature: WLM - prerequirements
       # msg id: Real test
       | 20     | DNBPLATMIG-5586_Alert1.xml                 |
       | 20     | DNBPLATMIG-5586_Alert2.xml                 |
-      # CustId: 333333
-      | 1      | DNBPLATMIG-4684.xml                        |
       # CustName: Henrik Lundqvist
       | 1      | DNBPLATMIG-4621_Cust.xml                   |
       # CustId: 123456789

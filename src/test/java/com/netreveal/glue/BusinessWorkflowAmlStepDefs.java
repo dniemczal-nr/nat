@@ -532,6 +532,29 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     }
 
     /**
+     * I Create new Case with alternate identifier. Narrative text equals to alternate identifier.
+     *
+     * @param alternateIdentifier e.g. narrativeCase="Case for Automated test"
+     * @param type e.g. type="AML"
+     * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
+     * @throws Throwable exception
+     */
+    @When("^I create new Case with alternate identifier: \"([^\"]*)\", type: \"([^\"]*)\", "
+            + "organizationUnit: \"([^\"]*)\"$")
+    public void iCreateNewCaseWithAlternateIdentifierTypeOrganizationUnit(String alternateIdentifier, String type,
+                                                                          String organizationUnit) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create AML Case");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(alternateIdentifier, "CASE_NARRATIVE");
+        genericStep.iEnterValueToTextField(alternateIdentifier, "ALTERNATE_CASE_ID");
+        genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
+        genericStep.iEnterValueToTextField("Internal", "DNB_REPORTING_EXTERNAL_INST");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
      * I Create new Case [8.0]
      *
      * @param narrativeCase e.g. narrativeCase="Case for Automated test"
@@ -1023,6 +1046,21 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     }
 
     /**
+     * I go to Case with alternate identifier (alternate identifier)
+     *
+     * @throws Throwable exception
+     */
+    @When("^I go to Case with alternate identifier: \"([^\"]*)\"$")
+    public void iGoToCaseWithAlternateIdentifier(String alternateId) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Cases");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(alternateId, "ALTERNATE_CASE_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CASE_NAME", "Matching Cases");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
      * I go to Case with name (CASE_NAME)
      *
      * @throws Throwable exception
@@ -1071,7 +1109,24 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitForProcessingEnd();
     }
 
-    @And("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
+    /**
+     * I go to Alert with description
+     *
+     * @throws Throwable exception
+     */
+    @When("^I go to Alert with description: \"([^\"]*)\"$")
+    public void iGoToAlertWithDescription(String description) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithName("Generic");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField("* ", "ALERT_IDENTIFIER");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iEnterValueToFilterField(description, "Description");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @When("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
     public void iGoToAlertWithIdWithView(String alertId, String view) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
         iSelectViewWithName(view);
@@ -1530,7 +1585,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param value e.g. value="Test1"
      * @throws Throwable exception
      */
-    @And("^I wait and refresh after rescore, check value with name: \"([^\"]*)\"$")
+    @Then("^I wait and refresh after rescore, check value with name: \"([^\"]*)\"$")
     public void iWaitRefreshAfterRescoreCheckValue(String value) throws Throwable {
         String currentValue = "";
         String xpath = ".//td[@class='cell_CDD_Comment']/textarea[1]";
@@ -1544,7 +1599,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
                 break;
             }
         }
-        assertThat(currentValue).matches(value);
+        assertThat(currentValue).isEqualTo(value);
     }
 
     /**

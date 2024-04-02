@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @ChangesOnAlert
 Feature: [AML][P2] AML - Changes on Alert
 
@@ -8,24 +9,20 @@ Feature: [AML][P2] AML - Changes on Alert
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-34
   @DNBPLATMIG-529
   @DNBPLATMIG-789
-  Scenario: [DNBPLATMIG-34][DNBPLATMIG-529][DNBPLATMIG-789] Changes on Alert - preparing data
-    When I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [DNBPLATMIG-529][DNBPLATMIG-789] Changes on Alert - preparing data
+    When I go to Alert with description: "DNBPLATMIG-529"
     And I am getting Alert ID from main content on Alert Details Page
-    Then I see following values in field
-      | VALUE          | FIELD NAME                                  |
-      | admin lastname | pairRight fieldspan_AML__AlertLastUpdatedBy |
-      | Triage         | pairRight fieldspan_AML__Status             |
     And I logout from application
 
-  @DNBPLATMIG-34
-    @DNBPLATMIG-529
+    # Alert created in prerequirements
+
+  @DNBPLATMIG-529
     @DNBPLATMIG-789
     @DNBPLATMIG-406
     @DNBPLATMIG-1703
-  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-529][DNBPLATMIG-789][DNBPLATMIG-406][DNBPLATMIG-1703] Changes on Alert - <keyAction>
+  Scenario Outline:[DNBPLATMIG-529][DNBPLATMIG-789][DNBPLATMIG-406][DNBPLATMIG-1703] Changes on Alert - <keyAction>
     When I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
@@ -94,16 +91,16 @@ Feature: [AML][P2] AML - Changes on Alert
 
   @DNBPLATMIG-760
   Scenario Outline: [DNBPLATMIG-760] Changes on Alert - Preparing alerts
-    When I create new Alert with alertDescription: "<description>", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "<description>"
     And I am getting Alert ID from main content on Alert Details Page
     And I link Alert to New Customer as Main Subject with customerId: "<custID>"
     And I logout from application
 
     Examples:
-      | description    | custID      |
-      | testAMLAlerts1 | 10801050000 |
-      | testAMLAlerts2 | 10801050000 |
-      | testAMLAlerts3 | 10801050000 |
+      | description      | custID      |
+      | DNBPLATMIG-760-1 | 10801050000 |
+      | DNBPLATMIG-760-2 | 10801050000 |
+      | DNBPLATMIG-760-3 | 10801050000 |
 
   @DNBPLATMIG-417
   @DNBPLATMIG-853

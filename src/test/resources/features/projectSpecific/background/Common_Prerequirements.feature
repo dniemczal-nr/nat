@@ -31,7 +31,6 @@ Feature: Common - prerequirements
       # Relevant WLM - Filtering Transaction alerts
       | 20     | DNBPLATMIG-5546.xml       |
       # Alerts with SLA
-      | 1      | DNBPLATMIG-5381_1.xml     |
       | 1      | DNBPLATMIG-5381_2.xml     |
       | 1      | DNBPLATMIG-5381_3.xml     |
       | 1      | DNBPLATMIG-5381_Test3.xml |

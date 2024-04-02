@@ -2704,6 +2704,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I do not see link with field: \"([^\"]*)\" and text: \"([^\"]*)\"$")
+    public void iDoNotSeeLinkWithFieldAndText(String fieldName, String text) throws Throwable {
+        String xpath = String.format("//a[contains(@class, '%s')]", fieldName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        List<String> elementsStr = new ArrayList<>();
+        for (WebElement e: elements) {
+            elementsStr.add(e.getText());
+        }
+        assertThat(elementsStr.contains(text)).isFalse();
+    }
+
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in \"(\\d*)\" row$")
     public void iSeeValueInFieldInRow(String value, String fieldName, int row) throws Throwable {
         String xpath = String.format("(//span[contains(@class, '%s') and contains(text(), '%s')])[%d]", fieldName,
@@ -4501,7 +4514,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
         try {
             utils.waitForElementVisibility(By.xpath(xpath));
-        } catch (NoSuchElementException e) {
+        } catch (NoSuchElementException | TimeoutException e) {
             System.out.println("There is no such label");
         }
         iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);

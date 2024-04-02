@@ -29,12 +29,3 @@ Feature: [CDD][P2][DNBPLATMIG-1563][DNBPLATMIG-2095][DNBPLATMIG-3128] Screen CDD
     Examples:
       | custName        | extendedCustName           |
       | PAMELA ANDERSON | PAMELLA KARUZELLA ANDERSON |
-
-#  @DNBPLATMIG-2452
-#  Scenario: Link type CO is displayed as CO in UI
-#    When I log into application by login: "admin" and password: "password"
-#    Then I go to Customer with id: "223070973"
-#    And I click element with label: "Subjects"
-#    And I enter value: "CO" to filter field: "Related as"
-#    And I see value: "CO" in field: "LINKED_AS" in row: "1" in section: "Customers"
-#    Then I logout from application

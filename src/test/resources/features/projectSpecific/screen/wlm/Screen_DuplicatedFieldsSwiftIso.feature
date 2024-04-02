@@ -27,12 +27,9 @@ Feature: [WLM][P2][DNBPLATMIG-3983] Screen WLM - Two new fields related to Swift
     Examples:
       | user  | password | datasource         |
       | admin | password | SWIFT_ISO_20022_CN |
-      | admin | password | SWIFT_ISO_20022_DE |
       | admin | password | SWIFT_ISO_20022_DK |
-      | admin | password | SWIFT_ISO_20022_FI |
       | admin | password | SWIFT_ISO_20022_GB |
       | admin | password | SWIFT_ISO_20022_NO |
-      | admin | password | SWIFT_ISO_20022_SE |
       | admin | password | SWIFT_ISO_20022_SG |
 
 

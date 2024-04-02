@@ -7,11 +7,12 @@ Feature: [AML][P2] AML - Dashboard
   Background:
     Given I open environment
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-493
   @DNBPLATMIG-866
   Scenario: [DNBPLATMIG-493][DNBPLATMIG-866] New functionality on Cases Dashboard
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    And I create new Case with narrativeCase: "test for dashboard AML - Manual", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I click button with label: "Clear"
     And I enter value: "01/23/2020" to text field: "CREATION_DATE_FROM"
@@ -37,6 +38,7 @@ Feature: [AML][P2] AML - Dashboard
     Then I am on login page
 
   @DNBPLATMIG-1061
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-1061] New functionality on Alerts Dashboard
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen

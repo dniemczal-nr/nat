@@ -225,6 +225,6 @@ Feature: [BASE][P1] CDD ODD - Workflow ODD
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "My Alerts"
     Then I see alert status: "Under Investigation"
     And I logout from application

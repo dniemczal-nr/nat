@@ -85,7 +85,7 @@ Feature: [BASE][P1] CDD ODD - Case Workflow
     And I click Key Action button with label: "Assign"
     And I enter value: "CDD DNB" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
     Then I see following values in dropdown field
       | VALUE                            | DROPDOWN FIELD NAME |
       | Case Officer Absent              | REASON_CODE         |

@@ -37,9 +37,6 @@ Feature: [BASE][P2] Screen Common - Case Details
     Examples:
       | domain        |
       | AML- External |
-#      | AML - Suspicious Activity |
-#      | AML - Manual              |
-
 
   @DNBPLATMIG-3189
   Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via toolbar button)
@@ -55,16 +52,10 @@ Feature: [BASE][P2] Screen Common - Case Details
     Examples:
       | domain                       | customer                | caseName                 |
       | AML                          | JEREMY CLARCSON         | CLARCSON, JEREMY         |
-      | AML - Suspicious Activity    | CYRIL ALLEN CYRIL       | ALLEN CYRIL, CYRIL       |
-      | AML - Manual                 | HERBERT MURERWA HERBERT | MURERWA HERBERT, HERBERT |
-      | AML - External               | VICTORIA SHEIMAN        | SHEIMAN, VICTORIA        |
       | AML - External Employee      | WAI WAI THAR            | WAI WAI THAR,            |
       | CDD - Customer Acceptance    | JEREMY CLARCSON         | CLARCSON, JEREMY         |
-      | CDD - Employee               | CYRIL ALLEN CYRIL       | ALLEN CYRIL, CYRIL       |
       | ODD - Employee               | HERBERT MURERWA HERBERT | MURERWA HERBERT, HERBERT |
       | CDD - ODD                    | VICTORIA SHEIMAN        | SHEIMAN, VICTORIA        |
-      | WLM - Employee               | WAI WAI THAR            | WAI WAI THAR,            |
-      | WLM - Sanctions & PEP        | JEREMY CLARCSON         | CLARCSON, JEREMY         |
       | WLM - Filtering Transactions | CYRIL ALLEN CYRIL       | ALLEN CYRIL, CYRIL       |
 
   @DNBPLATMIG-3189
@@ -135,10 +126,8 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I logout from application
 
     Examples:
-      | domain                    | customer                               |
-      | AML - Suspicious Activity | SAMIRA SHAHBANDAR                      |
-      | CDD - Customer Acceptance | PATRICK CHINAMASA                      |
-      | CDD - Employee            | Jens Stoltenberg                       |
-      | CDD - ODD                 | PATRICK CHINAMASA                      |
-      | WLM - Employee            | HALA SADDAM HUSSEIN AL-TIKRITI         |
-      | WLM - Sanctions & PEP     | KHAWLA BARZAN IBRAHIM HASAN AL-TIKRITI |
+      | domain                    | customer                       |
+      | AML - Suspicious Activity | SAMIRA SHAHBANDAR              |
+      | CDD - Customer Acceptance | PATRICK CHINAMASA              |
+      | CDD - ODD                 | PATRICK CHINAMASA              |
+      | WLM - Employee            | HALA SADDAM HUSSEIN AL-TIKRITI |

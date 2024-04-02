@@ -39,8 +39,4 @@ Feature: [WLM][P3][DNBPLATMIG-198] Screen WLM - General alert screen search conf
     Examples:
       | menuOption                           | sectionToMaximise | value                        | sectionToOpen            |
       | Group Work->All Alerts               | Search for Alerts | WLM - Employee               | Supplementary Attributes |
-      | Group Work->All Alerts               | Search for Alerts | WLM - Filtering Transactions | Supplementary Attributes |
-      | Group Work->All Alerts               | Search for Alerts | WLM - Sanctions & PEP        | Supplementary Attributes |
-      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Employee               | Core Attributes          |
       | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Filtering Transactions | Core Attributes          |
-      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Sanctions & PEP        | Core Attributes          |

@@ -195,3 +195,65 @@ Feature: Not working feature
     And I click button with label: "Search"
     And I see at least: "1" rows in section name: "Matching Users"
     And I logout from application
+
+    # Necessarity to change Risk Level Transition table
+
+  @DNBPLATMIG-1186
+  Scenario: Check if properly data is displayed after action in “Generate Final Rule Popup” section
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
+#    And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
+    And I click button with label: "Submit"
+    And I click popup with hint: "Generate Alert Final Rule", in row: "1" in field "GENERATE_ALERT_FINAL_RULE" in section name: "Matching Rules"
+    And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE" in popup section
+    And I enter value: "Test_1" to text field: "COMMENTS" in popup section
+    And I click button with label: "Save" in popup section
+    And I select value: "No" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
+    And I click button with label: "Submit"
+    When I enter value: "Test_1" to filter field: "Comments"
+    And I see value: "No" in field: "GENERATE_ALERT_FINAL_RULE" in row: "1" in section name: "Matching Rules"
+    And I see value: "Yes" in field: "SUPPRESS_ALERT" in row: "1" in section name: "Matching Rules"
+    And I see value: "Test_1" in field: "COMMENTS" in row: "1" in section name: "Matching Rules"
+    When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_Comments_filterCell_0"
+    And I click button with label: "Submit"
+    And I click popup with hint: "Generate Alert Final Rule", in row: "1" in field "GENERATE_ALERT_FINAL_RULE" in section name: "Matching Rules"
+    And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE" in popup section
+    And I enter value: "Test_2" to text field: "COMMENTS" in popup section
+    And I click button with label: "Save" in popup section
+    And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
+    And I click button with label: "Submit"
+    When I enter value: "Test_2" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_Comments_filterCell_0"
+    And I see value: "Yes" in field: "GENERATE_ALERT_FINAL_RULE" in row: "1" in section name: "Matching Rules"
+    And I see value: "No" in field: "SUPPRESS_ALERT" in row: "1" in section name: "Matching Rules"
+    And I see value: "Test_2" in field: "COMMENTS" in row: "1" in section name: "Matching Rules"
+    And I logout from application
+    Then I am on login page
+
+      # Necessarity to change Risk Level Transition table
+
+  @DNBPLATMIG-1186
+  Scenario: Check if the User gets the warning message during saving new changes for “Generate Alert Final Rule” for the previous Risk Model.
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
+    And I select value: "1000 - Previously in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I click button with label: "Submit"
+    And I select value: "No" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
+    And I click button with label: "Submit"
+    And I click popup with hint: "Generate Alert Final Rule", in row: "1" in field "GENERATE_ALERT_FINAL_RULE" in section name: "Matching Rules"
+    And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE" in popup section
+    And I enter value: "Test_3" to text field: "COMMENTS" in popup section
+    And I click button with label: "Save" in popup section
+    And I see warning containing message: "WRN5594 – You cannot update Generate Alert Final Rule flag for historical Risk Model"
+    And I logout from application
+    Then I am on login page
+
+    # Has to have relation with different Customer
+
+  @DNBPLATMIG-2452
+  Scenario: Link type CO is displayed as CO in UI
+    When I log into application by login: "admin" and password: "password"
+    Then I go to Customer with id: "223070973"
+    And I click element with label: "Subjects"
+    And I enter value: "CO" to filter field: "Related as"
+    And I see value: "CO" in field: "LINKED_AS" in row: "1" in section: "Customers"
+    Then I logout from application
