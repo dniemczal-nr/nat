@@ -11,6 +11,7 @@ Feature: [AML][P2][DNBPLATMIG-1694] Investigator Home Page
     # Case created in prerequirements
 
   @DNBPLATMIG-1694_Prerequirements
+    @amlWithAdmin
   Scenario Outline: [DNBPLATMIG-1694] Creating case with status Pending Approval Altinn
     When I log into application by login: "admin" and password: "password"
     And I go to Case with alternate identifier: "DNBPLATMIG-1694"

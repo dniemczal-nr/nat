@@ -10,6 +10,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     # Case created in prerequirements
 
   @DNBPLATMIG-1012
+    @amlWithAdmin
   Scenario: [DNBPLATMIG-1012] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
     When I run test for following jira stories: "DNBPLATMIG-802"
     And I log into application by login: "admin" and password: "password"
@@ -84,6 +85,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert on a customer
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
@@ -105,6 +107,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-389
     @DNBPLATMIG-475
     @DNBPLATMIG-762
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-529][DNBPLATMIG-389][DNBPLATMIG-475][DNBPLATMIG-762] Case details - Length of case name, containing implicated person - Link To New Case
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -133,6 +136,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-475
     @DNBPLATMIG-762
     @DNBPLATMIG-959
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-529][DNBPLATMIG-389][DNBPLATMIG-475][DNBPLATMIG-762][DNBPLATMIG-959] Case details - Length of case name, containing implicated person - Validating customer's values on Case
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -163,6 +167,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-529
     @DNBPLATMIG-475
     @DNBPLATMIG-762
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-797][DNBPLATMIG-389][DNBPLATMIG-754][DNBPLATMIG-797][DNBPLATMIG-529][DNBPLATMIG-475][DNBPLATMIG-762] Case details - Length of case name, containing implicated person - Creating case on a customer
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
@@ -184,6 +189,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Validating case based on customer
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -208,6 +214,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
   @DNBPLATMIG-839
   @DNBPLATMIG-959
   @DNBPLATMIG-761
+  @amlWithAdmin
   Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Unlinking Customer from Case
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -229,6 +236,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
   @DNBPLATMIG-839
   @DNBPLATMIG-959
   @DNBPLATMIG-761
+  @amlWithAdmin
   Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Make Implicated validation
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -247,6 +255,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Validating Case Name after Make Implicated action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -264,6 +273,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Unlinking customer from a case multiple times
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -314,6 +324,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Linking alert to the case
     When I log into application by login: "admin" and password: "password"
     And I go to Alert with description: "<description>"
@@ -330,6 +341,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
@@ -352,6 +364,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     @DNBPLATMIG-839
     @DNBPLATMIG-959
     @DNBPLATMIG-761
+    @amlWithAdmin
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -373,6 +386,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
   # Case and alert created in prerequirements
 
   @DNBPLATMIG-1051
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-1051] Case details - The main customer is not set as main customer on case (case has only one main customer)
     When I log into application by login: "admin" and password: "password"
     And I go to Case with alternate identifier: "DNBPLATMIG-1051"

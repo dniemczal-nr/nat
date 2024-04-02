@@ -6,13 +6,14 @@ Feature: [AML][P3] Check Read Only User
 
   Background:
     Given I open environment
-    And I log into application by login: "admin" and password: "password"
 
     # Case created in prerequirements
 
   @DNBPLATMIG-980
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-980] Read Only Functionalities - Check if Narrative and External Comment fields are disabled for readonly user
-    When I go to Case with alternate identifier: "DNBPLATMIG-980"
+    When I log into application by login: "admin" and password: "password"
+    And I go to Case with alternate identifier: "DNBPLATMIG-980"
     And I store value in field: "CASE_NAME"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"

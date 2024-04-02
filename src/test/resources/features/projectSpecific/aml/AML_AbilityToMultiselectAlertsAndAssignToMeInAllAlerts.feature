@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @Aml_AbilityToMultiselectAlertsAndAssignToMeAllAlerts
 
 Feature: [AML][P2][DNBPLATMIG-787] Ability to multi-select alerts and "Assign to me" in "All alerts"
@@ -8,13 +9,13 @@ Feature: [AML][P2][DNBPLATMIG-787] Ability to multi-select alerts and "Assign to
   # Assign to me mass action for different domains was checked in different feature files, so here only AML is provided
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
     # Alerts created in prerequirements
 
   @DNBPLATMIG-787
   Scenario: Assign to me mass action
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "19/11/2000" to text field: "CREATION_TIMESTAMP_FROM"
@@ -32,8 +33,7 @@ Feature: [AML][P2][DNBPLATMIG-787] Ability to multi-select alerts and "Assign to
 
   @DNBPLATMIG-787
   Scenario: Validation in My Alerts Page
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
     And I enter value: "DNBPLATMIG-787" to filter field: "Description"
     Then I see: "2" rows in section: "My Alerts"

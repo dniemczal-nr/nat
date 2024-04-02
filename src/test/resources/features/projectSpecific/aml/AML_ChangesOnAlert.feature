@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @ChangesOnAlert
 Feature: [AML][P2] AML - Changes on Alert
 

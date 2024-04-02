@@ -38,6 +38,7 @@ Feature: [AML][P2] AML - Dashboard
     Then I am on login page
 
   @DNBPLATMIG-1061
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-1061] New functionality on Alerts Dashboard
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen

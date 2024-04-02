@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @AlertCommentCopiedToCase
 Feature: [AML][P2] AML - Alert comment copied to Case
 

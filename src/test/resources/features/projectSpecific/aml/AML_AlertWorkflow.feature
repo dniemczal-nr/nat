@@ -9,6 +9,7 @@ Feature: [AML][P1] AML Alert Workflow
     Given I open environment
 
   @DNBPLATMIG-2934
+    @amlWithAdmin
   Scenario Outline: [AC S1][DNBPLATMIG-2934] Check 'AML - External' and 'AML - External Employee' domains while creating a New Minor Group and Linking a Case to a new minor group.
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Minor Groups" to call screen
@@ -97,6 +98,7 @@ Feature: [AML][P1] AML Alert Workflow
       | AML - Suspicious Activity | DNBPLATMIG-2856 |
 
   @DNBPLATMIG-3328
+    @amlWithAdmin
   Scenario: [AC S4][DNBPLATMIG-3328] The closed date on external alerts is missing
     When I log into application by login: "admin" and password: "password"
     And I go to any active alert with type: "AML - External" and status: "New"

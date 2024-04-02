@@ -1,6 +1,7 @@
 @all
 @aml
 @P1
+@amlWithAdmin
 @SubmitToAltinn
 Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
 

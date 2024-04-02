@@ -8,6 +8,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Given I open environment
 
   @DNBPLATMIG-34
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-34] User - AML Investigator and Control Home Pages
     When I run test for following jira stories: "DNBPLATMIG-747"
     And I log into application by login: "admin" and password: "password"
@@ -87,6 +88,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     # Case created in prerequirements
 
   @DNBPLATMIG-917
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-917] User - Officer Role
     When I log into application by login: "admin" and password: "password"
     And I go to Case with alternate identifier: "DNBPLATMIG-917"
@@ -118,6 +120,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-954
     @DNBPLATMIG-2845
+    @amlWithAdmin
   Scenario Outline: [DNBPLATMIG-954][DNBPLATMIG-2845] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
     When I log into application by login: "admin" and password: "password"
     And I go to Case with alternate identifier: "DNBPLATMIG-954"
@@ -201,6 +204,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
 
   @DNBPLATMIG-2269
+  @amlWithAdmin
   Scenario: [DNBPLATMIG-2269] Check default All Alerts view if user was previously in another tab
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "AML Alerts"

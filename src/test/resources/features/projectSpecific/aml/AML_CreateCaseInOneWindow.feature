@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @OneWindowForCreateCase
 Feature: [AML][P2] AML - Check that every basic information are include in one window "Create case" landing page
 

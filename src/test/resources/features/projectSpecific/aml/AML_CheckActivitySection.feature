@@ -1,6 +1,7 @@
 @all
 @aml
 @P2
+@amlWithAdmin
 @CheckActivitiesSection
 Feature: [AML][P2] AML - Check all functionality in the section Activities
 
