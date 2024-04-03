@@ -4,12 +4,13 @@
 @T3_05_01
 
   #TODO update with relevant users, assigning other users etc.
+  #TODO NM L1 Analyst Maker
 Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can assign an Alert
+  Scenario Outline: Checking if user with permissions can assign an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
