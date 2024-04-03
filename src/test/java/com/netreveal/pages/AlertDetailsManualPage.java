@@ -2,7 +2,10 @@ package com.netreveal.pages;
 
 import com.netreveal.support.Utils;
 import com.util.Config;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -16,104 +19,72 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class,'success')]")
-    private WebElement successLabel;
-
-    @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
-    private WebElement alertStatus;
-
-    @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
-    private WebElement keyActionHover;
-
-    @FindBy(xpath = "//span[contains(@id,'SuspiciousSave')]")
-    private WebElement closeAsSuspiciousSavePopupButton;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]")
-    private WebElement outcomeDropdown;
-
-    @FindBy(xpath = "//select[contains(@name,'OUTCOME_DETAILS')]")
-    private WebElement outcomeDetailsOptions;
-
-    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
-    private WebElement auditLogsTabInAlertDetailsScreen;
-
-    @FindBy(xpath = "//p[contains(@id,'notification')]")
-    private WebElement notificationMessage;
-
-    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
-    private WebElement nextPageArrowInAuditLogTab;
-
-    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
-    private WebElement previousPageArrowInAuditLogTab;
-
-    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
-    private WebElement todayHighlightedCalendarDayButton;
-
-    @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
-    private WebElement firstEmailReportTemplate;
-
-    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
-    private WebElement attachedDocumentComment;
-
-    @FindBy(xpath = "(//a[contains(@id,'RelatedAlertAssigned')])[1]")
-    private WebElement assignToMe;
-
-    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
-    private WebElement alertIdentifier;
-
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
-    private WebElement firstAction;
-
-    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
-    private WebElement closeAsNonSuspicious;
-
-    @FindBy(xpath = "//span[contains(@id,'AlertDetailsAssembleViewCaseInformation_Entities')]/img")
-    private WebElement entitiesOverlap;
-
-    @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
-    private WebElement cardEntitiesOverlap;
-
-    @FindBy(xpath = "//textarea[contains(@id,'omment')]")
-    private WebElement commentField;
-
-    @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
-    private WebElement saveButton;
-
-    @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
-    private WebElement saveOutcomeButton;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
-    private WebElement linkCardToNewAlertButton;
-
-    @FindBy(xpath = "//span[contains(@class,'EIM_SMAlertSummaryCASE')]/a")
-    private WebElement linkedCase;
-
-    @FindBy(xpath = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]")
-    private WebElement sortingButton;
-
-    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
-    private WebElement searchCardName;
-
-    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
-    private WebElement searchButton;
-
-    @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
-    private WebElement outcomeButtonInAllMatchesTab;
-
-    @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
-    private WebElement outcomeButtonInIndividualScoreDetailsSection;
-
-    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
-    private WebElement manualAlertDetails;
-
-    @FindBy(xpath = "//div[contains(@class,'warning')]")
-    private WebElement warning;
-
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
-    private WebElement firstCheckboxButton;
-
     private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
             + "Actions100_dd_icon";
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successLabel;
+    @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
+    private WebElement alertStatus;
+    @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
+    private WebElement keyActionHover;
+    @FindBy(xpath = "//span[contains(@id,'SuspiciousSave')]")
+    private WebElement closeAsSuspiciousSavePopupButton;
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]")
+    private WebElement outcomeDropdown;
+    @FindBy(xpath = "//select[contains(@name,'OUTCOME_DETAILS')]")
+    private WebElement outcomeDetailsOptions;
+    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
+    private WebElement auditLogsTabInAlertDetailsScreen;
+    @FindBy(xpath = "//p[contains(@id,'notification')]")
+    private WebElement notificationMessage;
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
+    private WebElement nextPageArrowInAuditLogTab;
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
+    private WebElement previousPageArrowInAuditLogTab;
+    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
+    private WebElement todayHighlightedCalendarDayButton;
+    @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
+    private WebElement firstEmailReportTemplate;
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
+    @FindBy(xpath = "(//a[contains(@id,'RelatedAlertAssigned')])[1]")
+    private WebElement assignToMe;
+    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
+    private WebElement alertIdentifier;
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
+    private WebElement firstAction;
+    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
+    private WebElement closeAsNonSuspicious;
+    @FindBy(xpath = "//span[contains(@id,'AlertDetailsAssembleViewCaseInformation_Entities')]/img")
+    private WebElement entitiesOverlap;
+    @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
+    private WebElement cardEntitiesOverlap;
+    @FindBy(xpath = "//textarea[contains(@id,'omment')]")
+    private WebElement commentField;
+    @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
+    private WebElement saveButton;
+    @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
+    private WebElement saveOutcomeButton;
+    @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
+    private WebElement linkCardToNewAlertButton;
+    @FindBy(xpath = "//span[contains(@class,'EIM_SMAlertSummaryCASE')]/a")
+    private WebElement linkedCase;
+    @FindBy(xpath = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]")
+    private WebElement sortingButton;
+    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
+    private WebElement searchCardName;
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+    @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
+    private WebElement outcomeButtonInAllMatchesTab;
+    @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
+    private WebElement outcomeButtonInIndividualScoreDetailsSection;
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
+    private WebElement manualAlertDetails;
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warning;
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
+    private WebElement firstCheckboxButton;
     @FindBy(id = sKeyActionTabIdString)
     private WebElement keyActionTab;
 
@@ -828,6 +799,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
+
+    @FindBy(xpath = "//span[contains(@class,'assignedToName') and contains(@class,'Right')]")
+    private WebElement assignedToUser;
+
+    @FindBy(xpath = "//span[contains(@class,'assignedBy_Name') and contains(@class,'Right')]")
+    private WebElement assignedByUser;
+
+    @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
+    private WebElement lastUpdatedBy;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2833,5 +2813,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             default:
                 System.out.println("User needed");
         }
+    }
+
+    public String getAssignedToUser() {
+        return assignedToUser.getText();
+    }
+
+    public String getAssignedByUser() {
+        return assignedByUser.getText();
+    }
+
+    public String getLastUpdatedUser() {
+        return lastUpdatedBy.getText();
     }
 }

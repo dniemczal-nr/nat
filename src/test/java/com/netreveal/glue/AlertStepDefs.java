@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
@@ -240,5 +241,31 @@ public class AlertStepDefs {
     public void iAssignAlertToMeUsingHyperlinkOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAssignToMe();
+    }
+
+    @Then("^I assert that Alert is assigned to \"(.*)\"$")
+    public void iAssertThatAlertIsAssignedToUserRememberedUserOnAlertDetailsPage(String expectedAssignee) {
+        String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+        assertThat(assignedToUser.trim()).isEqualTo(expectedAssignee);
+    }
+
+    @Then("^I assert that Alert is assigned by the \"(.*)\"$")
+    public void iAssertThatAlertIsByThe(String expectedAssigner) {
+        String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+        assertThat(assignedByUser.trim()).isEqualTo(expectedAssigner);
+    }
+
+    @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
+    public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
+        String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
+        assertThat(lastUpdatedUser.trim()).isEqualTo(expectedLastUpdated);
+    }
+
+    @When("I fill the comment, reason and hit save on Reason and Comment screen")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen() {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReason("Other")
+                .writeComment()
+                .submitWorkflow();
     }
 }
