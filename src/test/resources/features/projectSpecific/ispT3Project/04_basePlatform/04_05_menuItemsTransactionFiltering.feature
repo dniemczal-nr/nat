@@ -22,7 +22,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -55,7 +55,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -81,7 +81,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -198,7 +198,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -231,7 +231,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -257,7 +257,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -374,7 +374,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -407,7 +407,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -433,7 +433,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -550,7 +550,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -583,7 +583,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -609,7 +609,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -726,7 +726,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -759,7 +759,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -785,7 +785,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -902,7 +902,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -935,7 +935,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -961,7 +961,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1078,7 +1078,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1111,7 +1111,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -1137,7 +1137,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1254,7 +1254,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1287,7 +1287,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -1313,7 +1313,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1430,7 +1430,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1463,7 +1463,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -1489,7 +1489,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1606,7 +1606,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1639,7 +1639,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -1665,7 +1665,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1782,7 +1782,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1815,7 +1815,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -1841,7 +1841,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -1958,7 +1958,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -1991,7 +1991,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2017,7 +2017,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -2134,7 +2134,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -2167,7 +2167,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2193,7 +2193,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -2310,7 +2310,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -2343,7 +2343,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2369,7 +2369,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | True  | True  |
@@ -2486,7 +2486,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | False | False |
       | My Work->My Cases->Create Case                                           | False | False |
       | My Work->My Minor Groups                                                 | False | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | False | False |
+      | My Work->My Minor Groups->My Minor Groups                                | False | False |
       | My Work->My Minor Groups->Create Minor Group                             | False | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -2519,7 +2519,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2545,7 +2545,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -2662,7 +2662,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -2695,7 +2695,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | False | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | False | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2721,7 +2721,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
@@ -2838,7 +2838,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | My Work->My Cases->My Active Cases                                       | True  | False |
       | My Work->My Cases->Create Case                                           | True  | False |
       | My Work->My Minor Groups                                                 | True  | True  |
-      | My Work->My Minor Groups->My Minor Groups                                 | True  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | True  | False |
       | My Work->My Minor Groups->Create Minor Group                             | True  | False |
       | My Work->My Delegated Tasks                                              | True  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | True  | False |
@@ -2871,7 +2871,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Dashboards->Detection Dashboard                                          | False | False |
       | Dashboards->Transaction Filtering MIS                                    | True  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | True  | False |
-      | Dashboards->Sanction & PEP MIS Alerts                                   | False | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | False | False |
       | Administration                                                           | False | True  |
       | Administration->Authentication                                           | False | True  |
       | Administration->Authentication->Users                                    | False | False |
@@ -2897,7 +2897,7 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Administration->Scheduler                                                | False | True  |
       | Administration->Scheduler->Job Schedules                                 | False | False |
       | Administration->Connectivity                                             | False | True  |
-      | Administration->Connectivity->Dynamic DataSources                         | False | False |
+      | Administration->Connectivity->Dynamic DataSources                        | False | False |
       | Administration->Connectivity->DataSource Parameters                      | False | False |
       | Administration->Connectivity->External Connectors                        | False | False |
       | Administration->Maintenance                                              | False | True  |
