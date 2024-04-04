@@ -173,7 +173,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         BufferedReader reader;
         reader = new BufferedReader(new FileReader(filePath));
         String line = reader.readLine();
-
+        line = line.replace("\\", "\\\\");
         if (line.length() > 0) {
             String startString = "<CustomerSourceUniqueId>";
             String endString = "</CustomerSourceUniqueId>";
@@ -188,9 +188,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
                 String updatedNumbers = String.format("%0" + originalNumbers.length() + "d",
                         Integer.parseInt(originalNumbers) + 1);
                 String updatedString = result.replaceAll("(?<=_)\\d*$|(?<=-)\\d*$", updatedNumbers);
-                scenarioDataContainer.putValue("customerId", updatedString);
-                System.out.println(scenarioDataContainer.getValue("customerId"));
                 tempLine = tempLine.replaceAll(Pattern.quote(result), updatedString);
+                scenarioDataContainer.putValue("customerId", findSubstringBetween(tempLine, startString, endString));
+                System.out.println(findSubstringBetween(tempLine, startString, endString));
             }
 
             updateFile(filePath, tempLine);
