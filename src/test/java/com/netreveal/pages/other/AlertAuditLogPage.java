@@ -23,6 +23,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "(//td[contains(@class, 'REASON')])[1]")
     private WebElement lastReason;
 
+    @FindBy(xpath = "//button[contains(text(), 'Done')]")
+    private WebElement doneButton;
+
     public String getLastComment() {
         return lastComment.getText();
     }
@@ -38,5 +41,6 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         waits.waitForElementToBeClickableAndClick(dateFrom);
         dateFrom.clear();
         dateFrom.sendKeys(today + ", 00:00:00");
+        doneButton.click();
     }
 }
