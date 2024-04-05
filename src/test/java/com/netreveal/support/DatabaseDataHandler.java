@@ -397,7 +397,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         SimpleDateFormat dateFormatOutput = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
         String formattedDate = dateFormatOutput.format(date);
         String auditDate = driver.findElement(By.xpath("//td[contains(@class,'ACTION_DATE')]"
-                        + "[(following-sibling::td[contains(text(),'Close - Accept')])]"))
+                        + "[(following-sibling::td[contains(text(),'Close')])]"))
                 .getText();
         if (formattedDate.equals(auditDate)) {
             return true;
