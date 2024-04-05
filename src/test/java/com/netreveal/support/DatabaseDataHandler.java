@@ -217,7 +217,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
 
-    public boolean checkValuesOnAlertTabletest() throws
+    public boolean checkAssignTimestampOnAlertTable() throws
             InterruptedException, ParseException {
         boolean querySuccess = false;
         int timeout = 0;
@@ -263,18 +263,143 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "WHERE\n"
                 + "ah.alert_identifier like '" + scenarioDataContainer.getValue("alertId") + "' \n"
                 + "AND ah.ww_domain_code IN ('CDD_KYB', 'CDD_IDV');");
-        ArrayList<String> latestChangeTs = netRevealDatabase.getSingleColumnValuesFromResultSet(
-                "latest_change_ts");
+        ArrayList<String> firstAssignTs = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "first_assign_ts");
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
 
-        Date date = dateFormat.parse(latestChangeTs.get(0));
+        Date date = dateFormat.parse(firstAssignTs.get(0));
         SimpleDateFormat dateFormatOutput = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
         String formattedDate = dateFormatOutput.format(date);
-        System.out.println("Formatted Date: " + formattedDate);
-        String auditDate = driver.findElement(By.xpath("//td[@class='ACTION_DATE sorting_1']"))
+        String auditDate = driver.findElement(By.xpath("//td[contains(@class,'ACTION_DATE')]"
+                        + "[(following-sibling::td[contains(text(),'Assigned to user System User')])]"))
                 .getText();
-        System.out.println("Formatted Date: " + auditDate);
-        if (formattedDate == auditDate) {
+        if (formattedDate.equals(auditDate)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkCreateTimestampOnAlertTable() throws
+            InterruptedException, ParseException {
+        boolean querySuccess = false;
+        int timeout = 0;
+        netRevealDatabase.loadQueryResultSet("SELECT\n"
+                + "    ah.alert_identifier AS ALERT_IDENTIFIER,\n"
+                + "    ah.ww_domain_code AS DOMAIN_CODE,\n"
+                + "    ah.customer_id AS CUSTOMER_ID,\n"
+                + "    ah.ww_creation_timestamp AS CREATION_TS,\n"
+                + "    wal.logtimestamp AS FIRST_ASSIGN_TS,\n"
+                + "    wal2.logtimestamp AS CLOSURE_TS,\n"
+                + "    GREATEST(ah.ww_creation_timestamp, wal.logtimestamp\n"
+                + "    , wal2.logtimestamp) AS LATEST_CHANGE_TS\n"
+                + "FROM\n"
+                + "    alert_header ah\n"
+                + "LEFT JOIN (\n"
+                + "    SELECT DISTINCT ON (t1.entity_key_num, t1.entity_name)\n"
+                + "        t1.entity_key_num,\n"
+                + "        t1.logtimestamp\n"
+                + "    FROM\n"
+                + "        workflow_action_log t1\n"
+                + "    JOIN workflow_actions t2\n"
+                + "    ON t1.workflow_action_id = t2.id\n"
+                + "    WHERE\n"
+                + "         t2.code IN ('A_BHFSIDV_AL_001','A_BHFSIDV_AL_003'\n"
+                + "         ,'A_BHFSKYB_AL_001','A_BHFSKYB_AL_002','A_EIM_AL_309','A_EIM_AL_363')\n"
+                + "    ORDER BY\n"
+                + "        t1.entity_key_num, t1.entity_name, t1.logtimestamp\n"
+                + ") wal ON ah.alert_key = wal.entity_key_num\n"
+                + "LEFT JOIN (\n"
+                + "    SELECT DISTINCT ON (t3.entity_key_num, t3.entity_name)\n"
+                + "        t3.entity_key_num,\n"
+                + "        t3.logtimestamp\n"
+                + "    FROM\n"
+                + "        workflow_action_log t3\n"
+                + "    JOIN workflow_actions t4\n"
+                + "    ON t3.workflow_action_id = t4.id\n"
+                + "    WHERE\n"
+                + "        t4.code IN ('A_BHFSIDV_AL_012','A_BHFSIDV_AL_013'\n"
+                + "        ,'A_BHFSKYB_AL_008','A_BHFSKYB_AL_009')\n"
+                + "    ORDER BY\n"
+                + "        t3.entity_key_num, t3.entity_name, t3.logtimestamp\n"
+                + ") wal2 ON ah.alert_key = wal2.entity_key_num\n"
+                + "WHERE\n"
+                + "ah.alert_identifier like '" + scenarioDataContainer.getValue("alertId") + "' \n"
+                + "AND ah.ww_domain_code IN ('CDD_KYB', 'CDD_IDV');");
+        ArrayList<String> creationTs = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "creation_ts");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        Date date = dateFormat.parse(creationTs.get(0));
+        SimpleDateFormat dateFormatOutput = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        String formattedDate = dateFormatOutput.format(date);
+        String auditDate = driver.findElement(By.xpath("//td[contains(@class,'ACTION_DATE')]"
+                        + "[(following-sibling::td[contains(text(),'Created Alert')])]"))
+                .getText();
+        if (formattedDate.equals(auditDate)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean checkCloseTimestampOnAlertTable() throws
+            InterruptedException, ParseException {
+        boolean querySuccess = false;
+        int timeout = 0;
+        netRevealDatabase.loadQueryResultSet("SELECT\n"
+                + "    ah.alert_identifier AS ALERT_IDENTIFIER,\n"
+                + "    ah.ww_domain_code AS DOMAIN_CODE,\n"
+                + "    ah.customer_id AS CUSTOMER_ID,\n"
+                + "    ah.ww_creation_timestamp AS CREATION_TS,\n"
+                + "    wal.logtimestamp AS FIRST_ASSIGN_TS,\n"
+                + "    wal2.logtimestamp AS CLOSURE_TS,\n"
+                + "    GREATEST(ah.ww_creation_timestamp, wal.logtimestamp\n"
+                + "    , wal2.logtimestamp) AS LATEST_CHANGE_TS\n"
+                + "FROM\n"
+                + "    alert_header ah\n"
+                + "LEFT JOIN (\n"
+                + "    SELECT DISTINCT ON (t1.entity_key_num, t1.entity_name)\n"
+                + "        t1.entity_key_num,\n"
+                + "        t1.logtimestamp\n"
+                + "    FROM\n"
+                + "        workflow_action_log t1\n"
+                + "    JOIN workflow_actions t2\n"
+                + "    ON t1.workflow_action_id = t2.id\n"
+                + "    WHERE\n"
+                + "         t2.code IN ('A_BHFSIDV_AL_001','A_BHFSIDV_AL_003'\n"
+                + "         ,'A_BHFSKYB_AL_001','A_BHFSKYB_AL_002','A_EIM_AL_309','A_EIM_AL_363')\n"
+                + "    ORDER BY\n"
+                + "        t1.entity_key_num, t1.entity_name, t1.logtimestamp\n"
+                + ") wal ON ah.alert_key = wal.entity_key_num\n"
+                + "LEFT JOIN (\n"
+                + "    SELECT DISTINCT ON (t3.entity_key_num, t3.entity_name)\n"
+                + "        t3.entity_key_num,\n"
+                + "        t3.logtimestamp\n"
+                + "    FROM\n"
+                + "        workflow_action_log t3\n"
+                + "    JOIN workflow_actions t4\n"
+                + "    ON t3.workflow_action_id = t4.id\n"
+                + "    WHERE\n"
+                + "        t4.code IN ('A_BHFSIDV_AL_012','A_BHFSIDV_AL_013'\n"
+                + "        ,'A_BHFSKYB_AL_008','A_BHFSKYB_AL_009')\n"
+                + "    ORDER BY\n"
+                + "        t3.entity_key_num, t3.entity_name, t3.logtimestamp\n"
+                + ") wal2 ON ah.alert_key = wal2.entity_key_num\n"
+                + "WHERE\n"
+                + "ah.alert_identifier like '" + scenarioDataContainer.getValue("alertId") + "' \n"
+                + "AND ah.ww_domain_code IN ('CDD_KYB', 'CDD_IDV');");
+        ArrayList<String> closureTs = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "closure_ts");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
+
+        Date date = dateFormat.parse(closureTs.get(0));
+        SimpleDateFormat dateFormatOutput = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        String formattedDate = dateFormatOutput.format(date);
+        String auditDate = driver.findElement(By.xpath("//td[contains(@class,'ACTION_DATE')]"
+                        + "[(following-sibling::td[contains(text(),'Close - Accept')])]"))
+                .getText();
+        if (formattedDate.equals(auditDate)) {
             return true;
         } else {
             return false;

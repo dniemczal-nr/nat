@@ -1,11 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@355_Generate_Batch_Prescreening_Alerts_Check_Prescreen_Flag"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@All
-@NetRevealGenericPermissionsCdd
+#@NetRevealGenericPermissions
+#@All
+#@NetRevealGenericPermissionsCdd
 @355_Generate_Batch_Prescreening_Alerts_Check_Prescreen_Flag.feature
 @BHFS-4759
-@screenshot
+#@screenshot
 
 Feature: Project Specific - 355 - Check prescreen flag is matching to BankAccountOwnerID status
 
