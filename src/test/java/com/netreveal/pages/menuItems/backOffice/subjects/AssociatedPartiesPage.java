@@ -146,7 +146,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     public void selectTheFirstAvailableAssociatedParty() {
         driver.navigate().refresh();
         waits.waitForElementVisibility(firstAssociatedParty);
-        waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
+        firstAssociatedParty.click();
     }
 
     public void clickCreateNewAssociatedPartyArrow() {
