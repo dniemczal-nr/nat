@@ -71,6 +71,27 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.checkValuesOnAlertTable(customerCategoryCode,flag)).isTrue();
     }
 
+    @When("I see alert on DB and check first assign timestamp for remembered customer$")
+    public void iSeeAlertOnDBAndCheckFirstAssignTimestampFforRememberedCustomer()
+            throws InterruptedException, ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkAssignTimestampOnAlertTable()).isTrue();
+    }
+
+    @When("I see alert on DB and check create timestamp for remembered customer$")
+    public void iSeeAlertOnDBAndCheckCreateTimestampFforRememberedCustomer()
+            throws InterruptedException, ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkCreateTimestampOnAlertTable()).isTrue();
+    }
+
+    @When("I see alert on DB and check close timestamp for remembered customer$")
+    public void iSeeAlertOnDBAndCheckCloseFforRememberedCustomer()
+            throws InterruptedException, ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkCloseTimestampOnAlertTable()).isTrue();
+    }
+
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
             + " from CUSTOMERS file {string}")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {

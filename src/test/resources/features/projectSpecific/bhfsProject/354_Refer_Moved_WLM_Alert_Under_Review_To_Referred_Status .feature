@@ -29,14 +29,15 @@ Feature: Project Specific - 354 - Check if Refer action was moved to Under Revie
     And I click element by id: "WLM_MultipleOutcomeActionSimplyWLM_SaveMassActionOutcomeSimply10"
     And I run action: "Refer"
     And I enter the comment on Action Comment Section on Alert Details Page
-    Then I see text: "System User" in: " PERFORMED_BY"
-    And I see status: "Referred"
+    And I click element by id: "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_AuditLog60_spanicon"
+    Then I see status: "Referred"
+    And I see text: "System User" in: " PERFORMED_BY"
     
     Examples:
       | user                  |
       | test-wlminvestigator  |
 
-  @BHFS-3071
+  @BHFS-3072
   Scenario Outline: Check if Refer action was moved to Under Review
     When I log into NetReveal as "<user>"
     And I am on Main Menu
