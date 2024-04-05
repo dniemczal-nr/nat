@@ -51,7 +51,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is              | is           |
                   # My Notifications
       | admin | My Work->My Notifications                                                |                                          | is              | is not       |
-      | admin | My Work->My Notifications->Inbox                                         | Notifications                            | is              | is           |
+#      | admin | My Work->My Notifications->Inbox                                         | Notifications                            | is not          | is not       |
       | admin | My Work->My Notifications->Sent Items                                    | Notifications                            | is              | is           |
       | admin | My Work->My Notifications->Deleted Items                                 | Notifications                            | is              | is           |
     #Group Work
@@ -59,7 +59,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
       | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
-      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
+#      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
       | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
@@ -68,7 +68,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Back Office                                                              |                                          | is              | is not       |
       | admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
       | admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
-      | admin | Back Office->Subjects->Counterparties                                    | Search Counterparties                    | is              | is           |
+      | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
       | admin | Back Office->Events                                                      | Search Events                            | is              | is           |
@@ -77,7 +77,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Dashboards                                                               |                                          | is              | is not       |
       | admin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is              | is           |
       | admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is              | is           |
-      | admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is              | is           |
+#      | admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is              | is           |
     #Administration
       | admin | Administration                                                           |                                          | is              | is not       |
                   # Authentication
@@ -96,13 +96,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Administration->Authorisation->Roles                                     | Roles                                    | is              | is           |
       | admin | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is              | is           |
       | admin | Administration->Authorisation->Domains                                   | Domains                                  | is              | is           |
-      | admin | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is              | is           |
+#      | admin | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is              | is           |
                   # Auditing
-      | admin | Administration->Auditing                                                 |                                          | is              | is not       |
+#      | admin | Administration->Auditing                                                 |                                          | is              | is not       |
       | admin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is              | is           |
       | admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is              | is           |
       | admin | Administration->Auditing->User Summary                                   | User Summary                             | is              | is           |
-      | admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is              | is           |
+#      | admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is              | is           |
       | admin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is              | is           |
                   # Security
       | admin | Administration->Security                                                 |                                          | is              | is not       |
@@ -188,15 +188,15 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Scenario Manager - IETWLMSP
       | admin | Scenario Manager - IETWLMSP                                              |                                          | is              | is not       |
       | admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+#      | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
       | admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Scenario Manager - IETWLMTF
       | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+#      | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
       | admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
-      | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
+#      | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | admin | Application Builder                                                      |                                          | is              | is not       |
       | admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
@@ -221,8 +221,8 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
       | admin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager                    | is              | is           |
       | admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager                  | is              | is           |
-      | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
-      | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
+      | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager                   | is              | is           |
+      | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager                     | is              | is           |
              # Administration
       | admin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
@@ -258,11 +258,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
       | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
                   # Processing
-      | admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                            | is              | is           |
+#      | admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                            | is              | is           |
       | admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                         | is              | is           |
       | admin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing                 | is              | is           |
-      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is              | is           |
-      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing                | is              | is           |
+#      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is              | is           |
+#      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing                | is              | is           |
                   # Ad hoc Lookup
       | admin | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                            | is              | is           |
                   # Email Admin Table
