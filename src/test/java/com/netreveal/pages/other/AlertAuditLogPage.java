@@ -26,6 +26,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
 
+    @FindBy(xpath = "//button[contains(text(), 'Now')]")
+    private WebElement nowButton;
+
     public String getLastComment() {
         return lastComment.getText();
     }
@@ -39,8 +42,13 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
         sdf.format(today);
         waits.waitForElementToBeClickableAndClick(dateFrom);
-        dateFrom.clear();
-        dateFrom.sendKeys(today + ", 00:00:00");
-        doneButton.click();
+        try {
+            dateFrom.clear();
+            dateFrom.sendKeys(today + ", 00:00:00");
+            doneButton.click();
+        }
+        catch (Exception ex) {
+            nowButton.click();
+        }
     }
 }
