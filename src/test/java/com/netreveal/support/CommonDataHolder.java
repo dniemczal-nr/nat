@@ -14,6 +14,8 @@ public class CommonDataHolder {
     private String cusAccLink;
     private int numberOfSignals;
     private int numberOfMatchingReasons;
+    private String secondAlertId;
+    private String firstAlertId;
 
     private CommonDataHolder() {
         customerId = "";
@@ -100,5 +102,25 @@ public class CommonDataHolder {
                 Number of reasons related to this customer for specified check found: %d
                 """.formatted(numberOfMatchingReasons));
         this.numberOfMatchingReasons = numberOfMatchingReasons;
+    }
+
+    public void setSecondAlertId(String secondAlertId) {
+        logger.info("Setting second alert id to: %s".formatted(secondAlertId));
+        this.secondAlertId = secondAlertId;
+    }
+
+    public void setFirstAlertId(String firstAlertId) {
+        logger.info("Setting first alert id to: %s".formatted(firstAlertId));
+        this.firstAlertId = firstAlertId;
+    }
+
+    public String getSecondAlertId() {
+        logger.info("Fetching second alert id as: %s".formatted(secondAlertId));
+        return secondAlertId;
+    }
+
+    public String getFirstAlertId() {
+        logger.info("Fetching first alert id as: %s".formatted(firstAlertId));
+        return firstAlertId;
     }
 }

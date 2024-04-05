@@ -1,11 +1,13 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -146,7 +148,7 @@ public class AlertStepDefs {
     }
 
     @Then("^I assert that Alert is assigned to \"(.*)\" in Open AML Alerts Tab$")
-    public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+    public void iAssertThatAlertIsAssignedToInOpenAMLAlertsTab(String assignment) {
         assertThat(alertDetailsManualPage.isAppropriateAssignmentPresentInOpenAMLAlertsTab(assignment)).isTrue();
     }
 
@@ -236,9 +238,67 @@ public class AlertStepDefs {
         allAlertsPage.assignAlertUsingMassActionAssign(username);
     }
 
+    @When("I click on assign alerts button on All Alerts Page")
+    public void iClickOnAssignAlertsButtonOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickMassActionAssignButton();
+    }
+
     @When("I assign Alert to me \\(using hyperlink) on Alert Details Page")
     public void iAssignAlertToMeUsingHyperlinkOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAssignToMe();
+    }
+
+    @Then("^I assert that Alert is assigned to \"(.*)\"$")
+    public void iAssertThatAlertIsAssignedToUserRememberedUserOnAlertDetailsPage(String expectedAssignee) {
+        String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+        assertThat(assignedToUser.trim()).isEqualTo(expectedAssignee);
+    }
+
+    @Then("^I assert that Alert is assigned by the \"(.*)\"$")
+    public void iAssertThatAlertIsByThe(String expectedAssigner) {
+        String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+        assertThat(assignedByUser.trim()).isEqualTo(expectedAssigner);
+    }
+
+    @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
+    public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
+        String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
+        assertThat(lastUpdatedUser.trim()).isEqualTo(expectedLastUpdated);
+    }
+
+    @When("I fill the comment, reason and hit save on Reason and Comment screen")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen() {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReason("Other")
+                .writeComment()
+                .submitWorkflow();
+    }
+
+    @When("I search for the first remembered alert on All alerts screen and open it")
+    public void iSearchForTheFirstRememberedAlertOnAllAlertsScreenAndOpenIt() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAlertIdField(CommonDataHolder.getInstance().getFirstAlertId());
+        allAlertsPage.clickSearch();
+        try {
+            allAlertsPage.waits.waitForSeconds(5);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        allAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @When("I search for the second remembered alert on All alerts screen and open it")
+    public void iSearchForTheSecondRememberedAlertOnAllAlertsScreenAndOpenIt() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAlertIdField(CommonDataHolder.getInstance().getSecondAlertId());
+        allAlertsPage.clickSearch();
+        try {
+            allAlertsPage.waits.waitForSeconds(5);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        allAlertsPage.selectFirstAvailableAlert();
     }
 }

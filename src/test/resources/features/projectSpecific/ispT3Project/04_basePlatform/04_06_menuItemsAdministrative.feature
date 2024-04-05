@@ -22,7 +22,7 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
       | My Work->My Cases->Create Case                                           | TRUE  | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
-      | My Work->My Minor Groups->My Minor Group                                 | TRUE  | False |
+      | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
       | My Work->My Delegated Tasks                                              | TRUE  | True  |
       | My Work->My Delegated Tasks->Daily View                                  | TRUE  | False |
@@ -40,7 +40,7 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Group Work->All Alerts                                                   | TRUE  | False |
       | Group Work->Alerting Subjects                                            | TRUE  | False |
       | Group Work->All Cases                                                    | TRUE  | False |
-      | Group Work->All Minor groups                                             | TRUE  | False |
+      | Group Work->All Minor Groups                                             | TRUE  | False |
       | Group Work->Transaction Worklist                                         | TRUE  | False |
       | Group Work->All Screening Batches                                        | TRUE  | False |
       | Back Office                                                              | TRUE  | True  |
@@ -55,7 +55,7 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Dashboards->Detection Dashboard                                          | TRUE  | False |
       | Dashboards->Transaction Filtering MIS                                    | TRUE  | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | TRUE  | False |
-      | Dashboards->Sanctions & PEP MIS Alerts                                   | TRUE  | False |
+      | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
       | Administration                                                           | FALSE | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
@@ -81,9 +81,9 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Administration->Scheduler                                                | FALSE | True  |
       | Administration->Scheduler->Job Schedules                                 | FALSE | False |
       | Administration->Connectivity                                             | FALSE | True  |
-      | Administration->Connectivity->Dynamic DataSource                         | FALSE | False |
+      | Administration->Connectivity->Dynamic DataSources                        | FALSE | False |
       | Administration->Connectivity->DataSource Parameters                      | FALSE | False |
-      | Administration->Connectivity->External Conncetors                        | FALSE | False |
+      | Administration->Connectivity->External Connectors                        | FALSE | False |
       | Administration->Maintenance                                              | FALSE | True  |
       | Administration->Maintenance->Account Statuses                            | FALSE | False |
       | Administration->Maintenance->Product Source Types                        | FALSE | False |
