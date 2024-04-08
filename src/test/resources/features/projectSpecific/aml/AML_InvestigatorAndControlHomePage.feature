@@ -21,10 +21,10 @@ Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] AML - AML Investigator and Co
     And I click on tab with label: "AML Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see following values in table
-      | VALUE       | FIELD NAME    | ROW NUMBER | SECTION NAME |
-      | <custName>  | CUSTOMER_NAME | 1          | AML Alerts   |
-      | Description | DESCRIPTION   | 1          | AML Alerts   |
-      | Medium      | PRIORITY      | 1          | AML Alerts   |
+      | VALUE          | FIELD NAME    | ROW NUMBER | SECTION NAME |
+      | <custName>     | CUSTOMER_NAME | 1          | AML Alerts   |
+      | DNBPLATMIG-486 | DESCRIPTION   | 1          | AML Alerts   |
+      | Medium         | PRIORITY      | 1          | AML Alerts   |
     When I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "UK LC"
     And I go to Home Page
     And I click on tab with label: "AML Alerts"

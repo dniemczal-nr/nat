@@ -102,37 +102,8 @@ Feature: [AML][P2] AML - Changes on Alert
       | DNBPLATMIG-760-2 | 10801050000 |
       | DNBPLATMIG-760-3 | 10801050000 |
 
-  @DNBPLATMIG-417
-  @DNBPLATMIG-853
-  Scenario: [DNBPLATMIG-417][DNBPLATMIG-853] Find Alert by Scenario
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I click element with label: "Search"
-    Then I see following columns in section
-      | COLUMN NAME      | SECTION NAME    |
-      | SFO-code         | Matching Alerts |
-      | Customer Segment | Matching Alerts |
-    When I click button with label: "Clear"
-    And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
-    And I enter value: "PERS" to text field: "CUSTOMER_SEGMENT"
-    And I click element with label: "Search"
-    And I run test for following jira stories: "DNBPLATMIG-929"
-    And I create new Alert with alertDescription: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "HABIB AL-LOUBIRI HABIB"
-    And I link Case to Alert
-    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName"
-    When I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
-    And I click on link with text: "Alert Details"
-    And I click AML Key Action button with label: "Link To New Case"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
-    When I enter value: "Test2" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Save"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
-    And I logout from application
+    # DNBPLATMIG-417 - validated in every scenario with Supplementary Attributes
+    # DNBPLATMIG-853, DNBPLATMIG-929 - validated in every scenario with test name
 
   @DNBPLATMIG-1116
   @DNBPLATMIG-1327

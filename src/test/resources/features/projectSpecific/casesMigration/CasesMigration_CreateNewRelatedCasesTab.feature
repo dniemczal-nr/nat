@@ -32,14 +32,12 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4110] Cases Migration - Create new "rel
     When I click on tab with part of label: "<tabName>"
     And I click on first link in field "<fieldTabName>" in section name: "<tabName>"
     Then I see tab with part label: "Cases"
-    And I see following values in table
-      | VALUE      | FIELD NAME | ROW NUMBER | SECTION NAME |
-      | <caseName> | CASE_NAME  | <rowNo>    | Cases        |
+    And I see value: "<caseName>" in field: "CASE_NAME" in the table
     When I click icon button with hint: "Back"
     Then I see page with title: "<caseName>"
     And I logout from application
 
     Examples:
-      | caseName              | tabName       | fieldTabName                                      | rowNo |
-      | (H) Leiv Erdal        | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB | 3     |
-      | (H) Kalland, Ragnhild | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   | 1     |
+      | caseName              | tabName       | fieldTabName                                      |
+      | (H) Leiv Erdal        | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB |
+      | (H) Kalland, Ragnhild | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   |

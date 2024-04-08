@@ -7,11 +7,10 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
   Background:
     Given I open environment
 
-  @DNBPLATMIG-34
+  @DNBPLATMIG-747
   @amlWithAdmin
   Scenario: [DNBPLATMIG-34] User - AML Investigator and Control Home Pages
-    When I run test for following jira stories: "DNBPLATMIG-747"
-    And I log into application by login: "admin" and password: "password"
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Auditing->Audit Log Search" to call screen
     Then I see page with title: "Audit Log Search"
     When I select current date and time range
@@ -34,13 +33,13 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I enter value: "Prg-NR_Login-DNB" to filter field: "Group Name"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
-    And I enter value: "DNB Login" to filter field: "GroupRoleGrant_RoleName_filterCell"
+    And I enter value: "DNB Login" to filter field: "Role"
     Then I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     When I click icon button with hint: "[Alt+B] Back"
     And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "DNB_base_GroupName_filterCell"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
-    And I enter value: "DNB Lock Manager" to filter field: "GroupRoleGrant_RoleName_filterCell"
+    And I enter value: "DNB Lock Manager" to filter field: "Role"
     Then I see value: "DNB Lock Manager" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     When I enter value: "DNB Login" to filter field: "Role"
     Then I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"

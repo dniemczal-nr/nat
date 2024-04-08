@@ -318,12 +318,12 @@ Feature: [AML][P2] AML - Check that every basic information are include in one w
     And I logout from application
 
   @DNBPLATMIG-761
-  @DNBPLATMIG-477
-  @DNBPLATMIG-797
-  Scenario:  Create Case in one window - Transactions
+    @DNBPLATMIG-477
+    @DNBPLATMIG-797
+  Scenario Outline: Create Case in one window - Transactions
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Back Office->Transactions" to call screen
-    And I enter value: "TXN-NUM-10-20090105" to text field: "SOURCE_TXN_NUM"
+    And I enter value: "<transaction>" to text field: "SOURCE_TXN_NUM"
     And I enter value: "07/01/2020" to text field: "TRANSACTION_DATE_TO"
     And I click button with label: "Search"
     Then I see following columns in section
@@ -336,7 +336,7 @@ Feature: [AML][P2] AML - Check that every basic information are include in one w
     When I click on link in row: "1" in field "SOURCE_TXN_NUM" in section name: "List View"
     And I click element with label: "Cases"
     And I click icon button with hint: "Create a new Case on this transaction"
-    Then I see value: "SAJA, SAJA" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit"
     When I run test for following jira stories: "DNBPLATMIG-529, DNBPLATMIG-392"
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I run test for following jira stories: "DNBPLATMIG-740"
@@ -347,18 +347,22 @@ Feature: [AML][P2] AML - Check that every basic information are include in one w
     When I enter value: "09/08/2019" to text field: "DUE_DATE"
     And I run test for following jira stories: "DNBPLATMIG-400,DNBPLATMIG-611,DNBPLATMIG-394,DNBPLATMIG-739,DNBPLATMIG-398"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
-    And I enter value: "DNBPLATMIG-797 and others" to text field: "CASE_NARRATIVE"
+    And I enter value: "<caseNarrative>" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-987"
-    Then I see value: "SAJA, SAJA" in field: "pairRight fieldspan_AML__CaseName_Edit_v32"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName_Edit_v32"
     When I run test for following jira stories: "DNBPLATMIG-392, DNBPLATMIG-740, DNBPLATMIG-780"
     Then I see value: "Default" in dropdown list with name: "CASE_RISK"
     When I select value: "Low" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
     And I run test for following jira stories: "DNBPLATMIG-387,DNBPLATMIG-390"
-    Then I see value: "Test test" in text field: "CASE_NARRATIVE"
+    Then I see value: "<caseNarrative>" in text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-394"
-    Then I see value: "Insttution" in field: "pairRight fieldspan_DNB_AML_Case_ReportingExternalInst"
+    Then I see value: "Institution" in field: "pairRight fieldspan_DNB_AML_Case_ReportingExternalInst"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_AML__CaseReasonResourceKey_RO_v32"
     And I logout from application
+
+    Examples:
+      | transaction         | caseName   | caseNarrative             |
+      | TXN-NUM-10-20090105 | SAJA, SAJA | DNBPLATMIG-797 and others |
