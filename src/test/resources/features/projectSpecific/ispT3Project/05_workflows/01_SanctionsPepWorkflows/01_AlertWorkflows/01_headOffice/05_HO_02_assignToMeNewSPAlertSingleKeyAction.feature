@@ -1,16 +1,17 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_02 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_05_01
+@T3_HO_Workflows
+@T3_05_HO_02
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
-Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
+Feature: 05 Workflows - 02 - Assign to me a new S&P alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can assign an Alert (key action)
+  Scenario Outline: Checking if user with permissions can 'Assign to me' an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,9 +24,7 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
-    And I select key action type: "Assign"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen
+    And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"

@@ -270,8 +270,13 @@ public class AlertStepDefs {
 
     @When("I fill the comment, reason and hit save on Reason and Comment screen")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen() {
+        iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen("Other");
+    }
+
+    @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason("Other")
+        reasonAndCommentPage.selectReason(reason)
                 .writeComment()
                 .submitWorkflow();
     }

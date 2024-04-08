@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@T3_05_03 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_05_03
+@T3_HO_Workflows
+@T3_05_HO_03
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
