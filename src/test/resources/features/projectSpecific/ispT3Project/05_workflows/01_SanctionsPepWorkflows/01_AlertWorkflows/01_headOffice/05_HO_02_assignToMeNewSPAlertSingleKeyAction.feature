@@ -22,9 +22,9 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-        #      | Customer Name   | <customerName>  |
-#    To select single/multiple match
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"

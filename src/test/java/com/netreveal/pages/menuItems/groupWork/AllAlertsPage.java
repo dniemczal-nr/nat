@@ -201,6 +201,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement searchEimUserInput;
     @FindBy(xpath = "//input[contains(@id,'EIM_SearchAlertsMainCustomerName')]")
     private WebElement mainCustomerNameInput;
+    @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
+    private WebElement descriptionFilterField;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -275,6 +277,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(mainCustomerNameInput);
                         mainCustomerNameInput.clear();
                         mainCustomerNameInput.sendKeys(allAlerts.getCustomerName());
+                        break;
                     case "Customer Source Ref Id":
                         waits.waitForElementVisibility(customerSourceRefId);
                         customerSourceRefId.clear();
@@ -1053,5 +1056,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void clickMassActionAssignButton() {
         massAssignButton.click();
+    }
+
+    public void filterByDescription(String keys) {
+        descriptionFilterField.clear();
+        descriptionFilterField.sendKeys(keys);
+        descriptionFilterField.submit();
+        logger.info("Filtering by given keys: {%s}".formatted(keys));
     }
 }

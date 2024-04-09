@@ -24,9 +24,9 @@ Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
-    #      | Customer Name   | <customerName>  |
-#    To select single/multiple match
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Propose true hit"
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen

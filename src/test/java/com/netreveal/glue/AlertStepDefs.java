@@ -281,6 +281,15 @@ public class AlertStepDefs {
                 .submitWorkflow();
     }
 
+    @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen, staying on the alert$")
+    public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
+        AlertDetailsManualPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReason(reason)
+                .writeComment()
+                .submitWorkflow();
+    }
+
     @When("I search for the first remembered alert on All alerts screen and open it")
     public void iSearchForTheFirstRememberedAlertOnAllAlertsScreenAndOpenIt() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

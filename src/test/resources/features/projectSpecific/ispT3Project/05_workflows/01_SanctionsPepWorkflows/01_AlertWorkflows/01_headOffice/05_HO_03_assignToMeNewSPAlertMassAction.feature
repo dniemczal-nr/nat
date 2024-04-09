@@ -22,9 +22,9 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    #      | Customer Name   | <customerName>  |
-#    To select single/multiple match
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"

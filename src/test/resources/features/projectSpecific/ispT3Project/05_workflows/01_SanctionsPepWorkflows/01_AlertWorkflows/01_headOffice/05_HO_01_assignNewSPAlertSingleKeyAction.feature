@@ -22,9 +22,9 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-#      | Customer Name   | <customerName>  |
-#    To select single/multiple match
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen

@@ -16,7 +16,7 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
     And I select value: "WLM Processing Group" from dropdown list with name: "PG_ID"
     And I click button with label: "Change"
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
-    And I enter value: "Abu Zaid DORDA" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+    And I enter value: "ANJEM CHOUDARY" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
     And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
@@ -88,3 +88,16 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
     And I wait here for: "2" seconds
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click button with label: "Perform"

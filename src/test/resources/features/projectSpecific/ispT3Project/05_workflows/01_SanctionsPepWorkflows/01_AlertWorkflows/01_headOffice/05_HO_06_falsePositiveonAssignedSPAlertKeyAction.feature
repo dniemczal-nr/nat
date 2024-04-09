@@ -24,9 +24,9 @@ Feature: 05 Workflows - 06 - False positive on an assigned S&P alert (key action
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
-  #    |Customer Name    | %BIN%           |
-  #    This is to specify whether it's a single or multiple matches
     And I wait here for: "5" seconds
+  #    This is to specify whether it's a single or multiple matches
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "False Positive"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen

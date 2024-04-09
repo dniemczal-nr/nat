@@ -2826,4 +2826,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public String getLastUpdatedUser() {
         return lastUpdatedBy.getText();
     }
+
+    public void clickOnStayOnThisAlert() {
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+    }
 }

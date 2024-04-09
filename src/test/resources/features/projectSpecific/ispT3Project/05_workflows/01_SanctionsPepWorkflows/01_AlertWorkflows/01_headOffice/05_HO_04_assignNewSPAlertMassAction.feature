@@ -22,9 +22,9 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    #      | Customer Name   | <customerName>  |
-#    To select single/multiple match
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
