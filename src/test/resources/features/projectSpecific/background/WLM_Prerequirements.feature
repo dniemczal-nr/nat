@@ -49,3 +49,15 @@ Feature: WLM - prerequirements
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml      |
       # CustId: DNBPLATMIG43252
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml    |
+
+  @wlm_CreateCase
+  Scenario Outline: Create case
+    When I log into application by login: "<user>" and password: "<password>"
+    And I create new Case with alternate identifier: "<altID>", type: "<type>", organizationUnit: "<orgUnit>"
+    And I logout from application
+
+    Examples:
+      | user  | password | altID             | type                  | orgUnit        |
+      | admin | password | DNBPLATMIG-3264   | WLM - Sanctions & PEP | Norway Eiendom |
+      | admin | password | DNBPLATMIG-2835-1 | WLM - Sanctions & PEP | Norway LC      |
+      | admin | password | DNBPLATMIG-2835-2 | WLM - Sanctions & PEP | Norway LC      |
