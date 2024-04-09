@@ -40,7 +40,7 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] BAU - Case Processing Customer Acc
     And I click icon button with hint: "Link an account to the Case"
     And I enter value: "[CUSTOMER_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I select first Account checkbox on Accounts Page
     And I get first Account Id on Search Accounts Page and store it as variable: "accountId"
     # Button with label Save. Standard method throws NotInterceptedException, because there are unvisible elements
     # under the same xpath

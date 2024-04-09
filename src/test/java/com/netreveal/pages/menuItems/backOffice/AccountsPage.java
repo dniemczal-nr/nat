@@ -16,7 +16,8 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableAccount;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchAccount')]//input[@type='checkbox']"
+            + "[not(@disabled)][not(@name='allbox')])[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'CreateAlert')]/img")
@@ -58,7 +59,8 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
-    @FindBy(xpath = "(//td[contains(@class,'SearchAccountResult_SelectAccount')])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'cell_DNB_IsLinkedCustomerAccoutToCase')][contains(text(), 'Y')]"
+            + "//preceding-sibling::td[contains(@class,'SearchAccountResult_SelectAccount')])[1]")
     private WebElement accountIdWithSelect;
 
     public static AccountsPage initAccountsPage() {
