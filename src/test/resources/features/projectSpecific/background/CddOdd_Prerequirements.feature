@@ -9,7 +9,25 @@ Feature: CDD ODD - prerequirements
 
   Background:
     Given I open environment
-    And I log into application by login: "admin" and password: "password"
+
+  @cddOdd_CreateCase
+  Scenario Outline: Create case
+    When I log into application by login: "<user>" and password: "<password>"
+    And I create new Case with alternate identifier: "<altID>", type: "<type>", organizationUnit: "<orgUnit>"
+    And I logout from application
+
+    Examples:
+      | user                    | password  | altID               | type                      | orgUnit        |
+      | testuesercddwriteaccess | Password1 | DNBPLATMIG-2402     | CDD - Customer Acceptance | Norway Eiendom |
+      | admin                   | password  | DNBPLATMIG-2368-1   | CDD - ODD                 | Norway LC      |
+      | admin                   | password  | DNBPLATMIG-2368-2   | CDD - ODD                 | Norway Eiendom |
+      | test_nor_oddcase        | Password1 | DNBPLATMIG-2400-1   | CDD - ODD                 | Norway Eiendom |
+      | test_non_nor_oddcase    | Password1 | DNBPLATMIG-2400-2   | CDD - ODD                 | Germany PB     |
+      | admin                   | password  | DNBPLATMIG-2367 CDD | CDD - Customer Acceptance | Norway Eiendom |
+      | admin                   | password  | DNBPLATMIG-2367 ODD | CDD - ODD                 | Norway Eiendom |
+      | admin                   | password  | DNBPLATMIG-3264-1   | CDD - Employee            | Norway Eiendom |
+      | admin                   | password  | DNBPLATMIG-3264-2   | ODD - Employee            | Norway Eiendom |
+      | admin                   | password  | DNBPLATMIG-3264-3   | CDD - ODD                 | Norway Eiendom |
 
   @cddOdd_dbUpdate
   Scenario Outline: Running db update
@@ -35,7 +53,8 @@ Feature: CDD ODD - prerequirements
 
   @DNBPLATMIG-5590_Prerequirements
   Scenario Outline: Validation if list added properly - GUI - <list>
-    When I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Scenario Manager - CDD->Shared List Management" to call screen
     And I click on tab with label: "Production"
     And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section name: "Production"
     # + btn to develop list with lists
@@ -70,14 +89,14 @@ Feature: CDD ODD - prerequirements
 
   @DNBPLATMIG-5517_Prerequirements
   Scenario Outline: Inserting queries into DB - DNB_CRR_CONTRIBUTION_WEIGHTS
-    When I run DB update: "INSERT INTO DNB_CRR_CONTRIBUTION_WEIGHTS (CHECK_CODE,CHECK_NAME,ORGUNIT_CODE,CUSTOMER_TYPE_CODE,RISK_WEIGHT) VALUES ('<CHECK_CODE>','<CHECK_NAME>','<ORGUNIT_CODE>','<CUSTOMER_TYPE_CODE>',<RISK_WEIGHT>)"
+    When I run DB update: "INSERT INTO DNB_CRR_CONTRIBUTION_WEIGHTS (CHECK_CODE,CHECK_NAME,ORGUNIT_CODE,CUSTOMER_TYPE_CODE,RISK_WEIGHT, CUSTOMER_PROSPECT) VALUES ('<CHECK_CODE>','<CHECK_NAME>','<ORGUNIT_CODE>','<CUSTOMER_TYPE_CODE>',<RISK_WEIGHT>,'<CUSTOMER_PROSPECT>')"
 
     Examples:
-      | CHECK_CODE | CHECK_NAME                        | ORGUNIT_CODE | CUSTOMER_TYPE_CODE | RISK_WEIGHT |
-      | SC030      | SC030 Sbanken SAR                 | SHA          | C                  | 1           |
-      | SC030      | SC030 Sbanken SAR                 | SHA          | P                  | 1           |
-      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | C                  | 1           |
-      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | P                  | 1           |
+      | CHECK_CODE | CHECK_NAME                        | ORGUNIT_CODE | CUSTOMER_TYPE_CODE | RISK_WEIGHT | CUSTOMER_PROSPECT |
+      | SC030      | SC030 Sbanken SAR                 | SHA          | C                  | 1           | C                 |
+      | SC030      | SC030 Sbanken SAR                 | SHA          | P                  | 1           | P                 |
+      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | C                  | 1           | C                 |
+      | SC031      | SC031 Connected Party Sbanken SAR | SHA          | P                  | 1           | P                 |
 
   @DNBPLATMIG-5517_Prerequirements
   Scenario Outline: Inserting queries into DB - DNB_CRR_SBANKEN_SAR_HIT_LIST
@@ -100,7 +119,8 @@ Feature: CDD ODD - prerequirements
 
   @cddOdd_sendMessage
   Scenario Outline: Sending messages
-    When I send "<number>" number of messages with name: "<fileName>"
+    When I log into application by login: "admin" and password: "password"
+    And I send "<number>" number of messages with name: "<fileName>"
     And I logout from application
 
     Examples:

@@ -111,20 +111,20 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     And I logout from application
 
   @DNBPLATMIG-2367
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD Case - Add Note, export to csv, Audit log
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "CDD - Customer Acceptance", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-    And I logout from application
-    And I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    And I go to Case with id: "[CASE_NAME]"
+    @DNBPLATMIG-2011
+  Scenario Outline: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD Case - Add Note, export to csv, Audit log
+    When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
+    And I go to Case with alternate identifier: "<altID>"
     And I select tab: "Add Note" in Assemble and View Case Information menu
     And I click button with label: "Cancel" in popup section
     And I click icon button with hint: "Export to CSV"
     And I select tab: "Audit" in Assemble and View Case Information menu
     Then I see section with name: "Audit Log"
     And I logout from application
+
+    Examples:
+      | altID               |
+      | DNBPLATMIG-2367 CDD |
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011

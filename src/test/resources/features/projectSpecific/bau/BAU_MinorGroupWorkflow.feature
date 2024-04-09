@@ -9,11 +9,11 @@ Feature: [BAU][P2][DNBES-259] BAU - Minor Group Workflow
     Given I open environment
 
   @DNBES-259
-  Scenario: Key Actions in Minor Group
+  Scenario Outline: Key Actions in Minor Group
     When I log into application by login: "admin" and password: "password"
-    And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
-    And I enter value: "TestMinorGroup" to text field: "NAME"
-    And I click button with label: "Save"
+    And I select menu option: "Group Work->All Minor Groups" to call screen
+    And I enter value: "<minorGroupName>" to text field: "NAME"
+    And I click button with label: "Search"
     Then I see value: "admin lastname" in field: "pairRight fieldspan_EIM_CreateMinorGroupDetails_AssignedTo"
     And I see Minor Group status: "New"
     When I click button with label: "Assign (Single Action)"
@@ -23,4 +23,8 @@ Feature: [BAU][P2][DNBES-259] BAU - Minor Group Workflow
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     And I see value: "userek test" in field: "pairRight fieldspan_EIM_CreateMinorGroupDetails_AssignedTo"
+
+    Examples:
+      | minorGroupName |
+      | DNBES-259      |
 

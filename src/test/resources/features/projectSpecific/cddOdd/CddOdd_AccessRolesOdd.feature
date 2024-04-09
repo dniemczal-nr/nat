@@ -31,21 +31,14 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     And I logout from application
 
   @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
-  @DNBPLATMIG-1012
-  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011][DNBPLATMIG-1012] Assign ODD Write Access
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "CDD - ODD", organizationUnit: "Norway LC"
-    And I create new Case with narrativeCase: "test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
-    And I create new Case with narrativeCase: "test", type: "CDD - ODD", organizationUnit: "Norway PB"
-    And I logout from application
+    @DNBPLATMIG-2011
+    @DNBPLATMIG-1012
+  Scenario Outline: [DNBPLATMIG-2368][DNBPLATMIG-2011][DNBPLATMIG-1012] Assign ODD Write Access
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "CDD - ODD" from dropdown list: "DOMAIN_ID"
-    And I select value: "Under Investigation" from dropdown list: "STATUS_ID"
+    And I enter value: "<altID>" to text field: "ALTERNATE_CASE_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
     And I click icon button with hint: "Assign"
@@ -53,9 +46,13 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
     And I see value: "ODD Case_Alert" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Cases"
     And I logout from application
+
+    Examples:
+      | altID             |
+      | DNBPLATMIG-2368-1 |
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
@@ -66,12 +63,12 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     And I logout from application
 
   @DNBPLATMIG-2368
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Send email, notification, add note
+    @DNBPLATMIG-2011
+  Scenario Outline: [DNBPLATMIG-2368][DNBPLATMIG-2011] Send email, notification, add note
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
-    And I enter value: "C*" to text field: "NAME"
+    And I enter value: "<altID>" to text field: "NAME"
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
@@ -105,3 +102,7 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
 #    And I click icon button with hint: "Delete Attachment"
 #    And I see success containing message: "Workflow action completed."
     And I logout from application
+
+    Examples:
+      | altID             |
+      | DNBPLATMIG-2368-2 |
