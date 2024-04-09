@@ -22,6 +22,8 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
+#      | Customer Name   | <customerName>  |
+#    To select single/multiple match
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
@@ -34,3 +36,7 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
+      | admin | System User | System User  |
+#      | user  | assignedBy  | assignToUser | customerName     |
+#      | admin | System User | System User  | multipleMatching |
+#      | admin | System User | System User  | singleMatching   |

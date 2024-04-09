@@ -22,6 +22,8 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
+    #      | Customer Name   | <customerName>  |
+#    To select single/multiple match
     And I wait here for: "5" seconds
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
@@ -47,3 +49,6 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
+#      | user  | assignedBy  | assignToUser | customerName     |
+#      | admin | System User | System User  | multipleMatching |
+#      | admin | System User | System User  | singleMatching   |

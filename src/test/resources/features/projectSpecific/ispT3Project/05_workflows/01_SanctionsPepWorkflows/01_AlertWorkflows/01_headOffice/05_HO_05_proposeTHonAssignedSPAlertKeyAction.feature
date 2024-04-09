@@ -24,6 +24,8 @@ Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
+    #      | Customer Name   | <customerName>  |
+#    To select single/multiple match
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I select key action type: "Propose true hit"
@@ -36,5 +38,9 @@ Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
     Examples:
       | user  | assignedBy  | assignToUser | lastBy      |
       | admin | System User | System User  | System User |
+#      Target data
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 |
-#      target
+#     target structure
+#      | user  | assignedBy  | assignToUser | lastBy | customerName     |
+#      | admin | System User | System User  | System User | multipleMatching |
+#      | admin | System User | System User  | System User | singleMatching   |

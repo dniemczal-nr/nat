@@ -22,6 +22,8 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
+    #      | Customer Name   | <customerName>  |
+#    To select single/multiple match
     And I wait here for: "5" seconds
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
@@ -32,3 +34,6 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
+    #      | user  | assignedBy  | assignToUser | customerName     |
+#      | admin | System User | System User  | multipleMatching |
+#      | admin | System User | System User  | singleMatching   |
