@@ -199,6 +199,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement assignToMeLink;
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
+    @FindBy(xpath = "//input[contains(@id,'EIM_SearchAlertsMainCustomerName')]")
+    private WebElement mainCustomerNameInput;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -269,6 +271,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
                         break;
+                    case "Customer Name":
+                        waits.waitForElementVisibility(mainCustomerNameInput);
+                        mainCustomerNameInput.clear();
+                        mainCustomerNameInput.sendKeys(allAlerts.getCustomerName());
                     case "Customer Source Ref Id":
                         waits.waitForElementVisibility(customerSourceRefId);
                         customerSourceRefId.clear();

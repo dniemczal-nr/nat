@@ -6,12 +6,12 @@
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
-Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
+Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'assign to me' an Alert as mass action
+  Scenario Outline: Checking if user with permissions can 'propose true hit' for an Alert as key action
     # Log in as NM L1 Analyst Maker2 (just to be sure that the first user is different than current)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
