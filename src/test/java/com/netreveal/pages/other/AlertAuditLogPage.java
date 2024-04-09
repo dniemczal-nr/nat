@@ -46,8 +46,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
             dateFrom.clear();
             dateFrom.sendKeys(today + ", 00:00:00");
             doneButton.click();
-        }
-        catch (Exception ex) {
+        } catch (Exception ex) {
             nowButton.click();
         }
     }
