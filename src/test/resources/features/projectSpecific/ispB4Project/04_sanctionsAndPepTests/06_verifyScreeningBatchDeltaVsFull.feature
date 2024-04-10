@@ -171,50 +171,50 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_4_1_8_P02_CIB    | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
       | NAT_6_4_1_8_P02_RO     | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
       | NAT_6_4_1_8_P02_SLO    | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
-      | NAT_6_5_1_2_P01_BIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P01_CIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P01_ISPRO  | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P01_ISPSLO | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P02_BIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P02_CIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P02_ISPRO  | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P02_ISPSLO | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P03_BIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P03_CIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P03_ISPRO  | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_P03_ISPSLO | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_5_P01_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P01_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P01_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P01_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P02_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P02_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P02_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P02_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P03_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P03_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P03_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_P03_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_6_P01_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P01_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P01_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P01_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P02_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P02_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P02_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P02_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P03_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P03_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P03_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P03_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P04_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P04_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P04_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P04_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P05_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P05_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P05_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_P05_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
+      | NAT_6_5_1_2_P01_BIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P01_CIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P01_ISPRO  | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P01_ISPSLO | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P02_BIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P02_CIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P02_ISPRO  | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P02_ISPSLO | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P03_BIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P03_CIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P03_ISPRO  | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_P03_ISPSLO | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_5_P01_BIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P01_CIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P01_ISPRO  | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P01_ISPSLO | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P02_BIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P02_CIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P02_ISPRO  | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P02_ISPSLO | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P03_BIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P03_CIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P03_ISPRO  | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_P03_ISPSLO | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_6_P01_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P01_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P01_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P01_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P02_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P02_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P02_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P02_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P03_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P03_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P03_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P03_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P04_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P04_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P04_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P04_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P05_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P05_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P05_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_P05_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
       | NAT_6_5_10_1_P01_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
       | NAT_6_5_10_1_P02_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
       | NAT_6_5_10_2_P02_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
@@ -227,7 +227,7 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_15_3_1_P01_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P02_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
       | NAT_6_5_15_3_1_P03_CIB | Delta subject Tax or VAT number detection against CIB Bad Guys                                     |
-      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat customer_id                                                        |
+      | NAT_6_5_16_1_P01_ISPRO | Delta ISPRO Clienti Risc Ridicat customer_id                                                       |
       | NAT_6_5_17_1_P01_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_17_2_P02_BIB   | Delta subject address against Full BIB Shell Addresses                                             |
       | NAT_6_5_2_1_P01_BIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
@@ -394,26 +394,26 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_4_1_8_N02_CIB    | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
       | NAT_6_4_1_8_N02_RO     | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
       | NAT_6_4_1_8_N02_SLO    | Delta Subject Name and DOBS against WC PEP Non Resident                                            |
-      | NAT_6_5_1_2_N01_BIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_N01_CIB    | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_N01_ISPRO  | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_2_N01_ISPSLO | Delta Entity Subject Name against ISP Bad Guys Custom                                              |
-      | NAT_6_5_1_5_N01_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_N01_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_N01_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_5_N01_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom without DOB                              |
-      | NAT_6_5_1_6_N01_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N01_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N01_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N01_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N02_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N02_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N02_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N02_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N03_BIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N03_CIB    | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N03_ISPRO  | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
-      | NAT_6_5_1_6_N03_ISPSLO | Delta Individual Subject Name against ISP Bad Guys Custom with DOB                                 |
+      | NAT_6_5_1_2_N01_BIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_N01_CIB    | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_N01_ISPRO  | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_2_N01_ISPSLO | Delta Entity Subject Name against Internal List CFT                                                |
+      | NAT_6_5_1_5_N01_BIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_N01_CIB    | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_N01_ISPRO  | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_5_N01_ISPSLO | Delta Individual Subject name against Internal List CFT without DOB                                |
+      | NAT_6_5_1_6_N01_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N01_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N01_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N01_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N02_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N02_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N02_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N02_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N03_BIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N03_CIB    | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N03_ISPRO  | Delta Individual Subject name against Internal List CFT with DOB                                   |
+      | NAT_6_5_1_6_N03_ISPSLO | Delta Individual Subject name against Internal List CFT with DOB                                   |
       | NAT_6_5_10_1_N01_ISPRO | Delta subject name against Full ISPRO Grey List                                                    |
       | NAT_6_5_11_1_N01_ISPRO | Delta subject name against Full ISPRO Internal list Informatii Negative                            |
       | NAT_6_5_12_1_N01_ISPRO | Delta subject name against Full ISPRO Watch list                                                   |
