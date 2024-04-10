@@ -32,6 +32,12 @@ Feature: Testing WLM PEP Type risk scenario
       | 80007   | KAFKA-REQUEST | 55000 | P    | International |
       | 80007   | KAFKA-REQUEST | 0     | C    | Domestic      |
       | 80007   | KAFKA-REQUEST | 55000 | P    | Domestic      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | International |
+      | 80031   | KAFKA-REQUEST | 0     | C    | Domestic      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | Domestic      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | International |
+      | 00038   | KAFKA-REQUEST | 0     | C    | Domestic      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | Domestic      |
 
   Scenario Outline: I send an OB message and verify On other watchlist scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -58,3 +64,9 @@ Feature: Testing WLM PEP Type risk scenario
       | 80007   | KAFKA-REQUEST | 55000 | P    | International |
       | 80007   | KAFKA-REQUEST | 0     | C    | Domestic      |
       | 80007   | KAFKA-REQUEST | 55000 | P    | Domestic      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | International |
+      | 80031   | KAFKA-REQUEST | 0     | C    | Domestic      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | Domestic      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | International |
+      | 00038   | KAFKA-REQUEST | 0     | C    | Domestic      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | Domestic      |

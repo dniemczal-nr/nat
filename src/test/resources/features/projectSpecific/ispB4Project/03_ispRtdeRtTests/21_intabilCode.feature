@@ -25,6 +25,14 @@ Feature: Testing Intabil code risk scenario
       | 80007   | 28          | KAFKA-REQUEST | 0     | P    |
       | 80007   | 31          | KAFKA-REQUEST | 55000 | P    |
       | 80007   | 31          | KAFKA-REQUEST | 55000 | C    |
+      | 80031   | 28          | KAFKA-REQUEST | 0     | C    |
+      | 80031   | 28          | KAFKA-REQUEST | 0     | P    |
+      | 80031   | 31          | KAFKA-REQUEST | 55000 | P    |
+      | 80031   | 31          | KAFKA-REQUEST | 55000 | C    |
+      | 00038   | 28          | KAFKA-REQUEST | 0     | C    |
+      | 00038   | 28          | KAFKA-REQUEST | 0     | P    |
+      | 00038   | 31          | KAFKA-REQUEST | 55000 | P    |
+      | 00038   | 31          | KAFKA-REQUEST | 55000 | C    |
 
 
 

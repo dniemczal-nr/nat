@@ -31,6 +31,12 @@ Feature: Testing WLM PEP Status risk scenario
       | 80007   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80007   | KAFKA-REQUEST | 0     | C    | Yes     |
       | 80007   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80031   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 80031   | KAFKA-REQUEST | 0     | P    | No      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 00038   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 00038   | KAFKA-REQUEST | 0     | P    | No      |
 
   Scenario Outline: I send an OB message and verify On other watchlist scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -57,3 +63,9 @@ Feature: Testing WLM PEP Status risk scenario
       | 80007   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 80007   | KAFKA-REQUEST | 0     | C    | Yes     |
       | 80007   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80031   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80031   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 80031   | KAFKA-REQUEST | 0     | P    | No      |
+      | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 00038   | KAFKA-REQUEST | 0     | C    | Yes     |
+      | 00038   | KAFKA-REQUEST | 0     | P    | No      |
