@@ -281,6 +281,11 @@ public class AlertStepDefs {
                 .submitWorkflow();
     }
 
+    @When("I click on stay on this alert checkbox")
+    public void iClickOnStayOnThisAlertCheckbox() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickOnStayOnThisAlert();
+    }
+
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen, staying on the alert$")
     public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
         AlertDetailsManualPage.initAlertDetailsManualPage();

@@ -2319,4 +2319,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.assignUserMassActionCDD(user);
     }
+
+    @When("I click on Open for QA \\(S&P) mass action")
+    public void iClickOnOpenForQASPMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.hoverOverOpenForQaAndSelectSP();
+    }
 }

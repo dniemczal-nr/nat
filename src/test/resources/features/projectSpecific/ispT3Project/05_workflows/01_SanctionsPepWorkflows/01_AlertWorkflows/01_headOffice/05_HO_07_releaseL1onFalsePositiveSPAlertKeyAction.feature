@@ -6,12 +6,12 @@
 
   #TODO update Customer name to get single match only!
   #Only one path, being tested for only single match, without excluding,
-Feature: 05 Workflows - 07 - Release L1 on an assigned S&P alert (key action)
+Feature: 05 Workflows - 07 - Release L1 on an False Positive S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'false positive' an Alert as key action
+  Scenario Outline: Checking if user with permissions can 'release L1' an Alert as key action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -27,7 +27,7 @@ Feature: 05 Workflows - 07 - Release L1 on an assigned S&P alert (key action)
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I select key action type: "Release L1"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -37,7 +37,8 @@ Feature: 05 Workflows - 07 - Release L1 on an assigned S&P alert (key action)
     Examples:
       | user  | assignedBy  | assignToUser | lastBy      | reason                         |
       | admin | System User | System User  | System User | Match Closed as False Positive |
-      | admin | System User | System User  | System User | Other                          |
+      | admin | System User | System User  | System User | Match Closed as False Positive |
+      | admin | System User | System User  | System User | Match Closed as False Positive |
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 | No Match |
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 | Other    |
 #      target

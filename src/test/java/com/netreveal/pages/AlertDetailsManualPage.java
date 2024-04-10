@@ -51,6 +51,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement assignToMe;
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
+    @FindBy(xpath = "//span[contains(@class,'Alert_Identifier') and contains(@class,'Right')]/span")
+    private WebElement alertManagementAlertId;
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement firstAction;
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
@@ -2829,5 +2831,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickOnStayOnThisAlert() {
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+    }
+
+    public String getAlertIdFromAlertManagement() {
+        return alertManagementAlertId.getText();
     }
 }

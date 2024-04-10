@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.groupWork;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.FunctionalInterfacesNAT;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.*;
@@ -10,10 +11,12 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -203,6 +206,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement mainCustomerNameInput;
     @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
     private WebElement descriptionFilterField;
+    @FindBy(xpath = "//a[contains(@id,'QAReviewAlertButton')][1]")
+    private List<WebElement> openForQa;
+
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -794,8 +800,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.sendKeys(value);
     }
 
-
-
     public void clickSendNotificationIcon() {
         waits.waitForElementToBeClickableAndClick(sendNotificationIcon);
     }
@@ -1063,5 +1067,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         descriptionFilterField.sendKeys(keys);
         descriptionFilterField.submit();
         logger.info("Filtering by given keys: {%s}".formatted(keys));
+    }
+
+    /****
+     * Filters the buttons fetched by the driver as
+     * List<WebElement> openForQa;
+     * And transfers it into a map, to
+     * */
+    public void hoverOverOpenForQaAndSelectSP() {
+        Map<String, WebElement> buttons = openForQa.stream()
+                .filter(FunctionalInterfacesNAT::filterMainAndSpQaButtonsAllAlerts)
+                .collect(Collectors.toMap(
+                        element -> element.getAttribute("title").toLowerCase(),
+                        element -> element
+                ));
+        Actions actions = new Actions(driver);
+        actions.moveToElement(buttons.get("open for qa"))
+                .pause(Duration.ofSeconds(1))
+                .moveToElement(buttons.get("wlm s&p qa"))
+                .click(buttons.get("wlm s&p qa"))
+                .build().
+                perform();
     }
 }
