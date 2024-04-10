@@ -16,7 +16,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     private WebElement searchButton;
 
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')][not(preceding-sibling::td"
-            + "[contains(@class,'ROW_LOCK')]/img)])[1]")
+            + "[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
     private WebElement firstAssociatedParty;
 
     @FindBy(xpath = "//span[contains(@class, 'right iconButtonDropdown')]")
