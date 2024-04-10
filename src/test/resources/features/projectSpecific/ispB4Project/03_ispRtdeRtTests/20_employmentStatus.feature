@@ -25,6 +25,14 @@ Feature: Testing Employment status risk scenario
       | 80007   | 005       | KAFKA-REQUEST | 1500  | P    |
       | 80007   | 107       | KAFKA-REQUEST | 2     | P    |
       | 80007   | 107       | KAFKA-REQUEST | 2     | C    |
+      | 80031   | 005       | KAFKA-REQUEST | 0     | C    |
+      | 80031   | 005       | KAFKA-REQUEST | 0     | P    |
+      | 80031   | 107       | KAFKA-REQUEST | 1     | P    |
+      | 80031   | 107       | KAFKA-REQUEST | 1     | C    |
+      | 00038   | 005       | KAFKA-REQUEST | 1     | C    |
+      | 00038   | 005       | KAFKA-REQUEST | 1     | P    |
+      | 00038   | 107       | KAFKA-REQUEST | 2     | P    |
+      | 00038   | 107       | KAFKA-REQUEST | 2     | C    |
 
 
 

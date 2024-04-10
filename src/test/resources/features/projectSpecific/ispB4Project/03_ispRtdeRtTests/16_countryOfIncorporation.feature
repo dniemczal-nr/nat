@@ -19,10 +19,16 @@ Feature: Testing Country of incorporation risk scenario
       | orgUnit | incCode | expected      | value | Type |
       | 80026   | FR      | KAFKA-REQUEST | 0     | P    |
       | 80026   | AF      | KAFKA-REQUEST | 0     | P    |
-      | 80026   | AF      | KAFKA-REQUEST | 150   | C    |
+      | 80026   | AF      | KAFKA-REQUEST | 1500  | C    |
       | 80007   | FR      | KAFKA-REQUEST | 0     | P    |
-      | 80007   | AG      | KAFKA-REQUEST | 0     | P    |
-      | 80007   | AG      | KAFKA-REQUEST | 1500  | C    |
+      | 80007   | AF      | KAFKA-REQUEST | 0     | P    |
+      | 80007   | AF      | KAFKA-REQUEST | 1500  | C    |
+      | 80031   | FR      | KAFKA-REQUEST | 0     | P    |
+      | 80031   | AF      | KAFKA-REQUEST | 0     | P    |
+      | 80031   | AF      | KAFKA-REQUEST | 1500  | C    |
+      | 00038   | FR      | KAFKA-REQUEST | 0     | P    |
+      | 00038   | AF      | KAFKA-REQUEST | 0     | P    |
+      | 00038   | AF      | KAFKA-REQUEST | 1500  | C    |
 
 
 
