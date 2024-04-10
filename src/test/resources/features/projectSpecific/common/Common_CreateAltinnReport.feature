@@ -16,7 +16,7 @@ Feature: [Common][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATM
   Reason-codes fields and check this data in Reporting Institution
     When I log into application by login: "admin" and password: "password"
     And I unlock all entities
-    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
     #    Edit Branch NO
     And I run test for following jira stories: "DNBPLATMIG-968,DNBPLATMIG-1039"
     And I click button with label: "Change Reported By"
@@ -73,7 +73,7 @@ Feature: [Common][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATM
     And I logout from application
 
     Examples:
-      | domain                       | customer        |
-      | AML                          | HENRY CAVILL    |
-      | CDD - ODD                    | FREYA ALLAN     |
-      | WLM                          | VALENTIN CORIC  |
+      | altID            | customer       |
+      | DNBPLATMIG-576-1 | HENRY CAVILL   |
+      | DNBPLATMIG-576-2 | FREYA ALLAN    |
+      | DNBPLATMIG-576-3 | VALENTIN CORIC |

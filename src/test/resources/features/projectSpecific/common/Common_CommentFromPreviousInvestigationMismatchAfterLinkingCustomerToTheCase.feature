@@ -10,7 +10,7 @@ Feature: [BASE][P1][DNBPLATMIG-3002] Common - Case Name - mismatch inside custom
   @DNBPLATMIG-3002
   Scenario Outline: [AC S1] Case Name - mismatch inside customer details tab "comment from previous investigations" after linking customer to the case
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
@@ -24,5 +24,5 @@ Feature: [BASE][P1][DNBPLATMIG-3002] Common - Case Name - mismatch inside custom
     And I logout from application
 
     Examples:
-      | custID      |
-      | 10201050000 |
+      | custID      | altID           |
+      | 10201050000 | DNBPLATMIG-3002 |

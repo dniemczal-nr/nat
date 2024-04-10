@@ -12,7 +12,7 @@ Feature: [AML][P1] Common - Case workflow
   Scenario Outline: [DNBPLATMIG-1651] WLM - Case workflows
     When I log into application by login: "<user>" and password: "Password1"
     And I change user: "<user>" settings if there is force change password screen
-    And I create new Case with narrativeCase: "WLM Case", type: "WLM - Sanctions & PEP", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
     Then I see that active workflow item has following status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     When I click Key Action button with label: "Close"
@@ -44,13 +44,13 @@ Feature: [AML][P1] Common - Case workflow
     And I logout from application
 
     Examples:
-      | user     |
-      | wlm_case |
+      | user     | altID             |
+      | wlm_case | DNBPLATMIG-1651-1 |
 
   @DNBPLATMIG-1651
   Scenario Outline: [DNBPLATMIG-1651] ODD - Case workflows
     When I log into application by login: "<user>" and password: "Password1"
-    And I create new Case with narrativeCase: "ODD Case", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
     Then I see that active workflow item has following status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     When I click Key Action button with label: "Close"
@@ -75,8 +75,8 @@ Feature: [AML][P1] Common - Case workflow
     And I logout from application
 
     Examples:
-      | user     |
-      | wlm_case |
+      | user     | altID             |
+      | wlm_case | DNBPLATMIG-1651-2 |
 
   @DNBPLATMIG-1651
   Scenario: [DNBPLATMIG-1651] Alerts - Case workflows

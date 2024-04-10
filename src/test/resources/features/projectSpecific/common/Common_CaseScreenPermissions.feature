@@ -11,7 +11,7 @@ Feature: [Case][P2] Common - Case Screen Permission
   Scenario Outline: [AC S1][DNBPLATMIG-3197] Save button is missing in Narrative section
     When I log into application by login: "<user>" and password: "Password1"
     And I change user: "<user>" settings if there is force change password screen
-    And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway LC"
+    And I go to Case with alternate identifier: "<altID>"
     And I enter value: "Test123" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save" in section name: "Narrative"
     And I select tab: "Narrative" in Assemble and View Case Information menu
@@ -23,28 +23,26 @@ Feature: [Case][P2] Common - Case Screen Permission
     And I logout from application
 
     Examples:
-      | user              |
-      | user_case_all_dom |
+      | user              | altID           |
+      | user_case_all_dom | DNBPLATMIG-3197 |
 
   @DNBPLATMIG-3006
   Scenario Outline: [AC S2][DNBPLATMIG-3006] AML Controller Users with access to %ReadOnly_Case% groups are able to view Altinn Information section in a Case
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-    When I log into application by login: "<secondUser>" and password: "<password>"
-    And I go to Case with id: "[CASE_NAME]"
+    When I log into application by login: "<user>" and password: "Password1"
+    And I go to Case with alternate identifier: "<altID>"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     Then I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
 
     Examples:
-      | domain                    | secondUser         | password  |
-      | AML - Suspicious Activity | case_read_only     | Password1 |
-      | CDD - Customer Acceptance | case_read_only     | Password1 |
-      | CDD - ODD                 | case_read_only     | Password1 |
-      | WLM - Sanctions & PEP     | case_read_only     | Password1 |
-      | AML - External Employee   | case_emp_read_only | Password1 |
-      | CDD - Employee            | case_emp_read_only | Password1 |
-      | WLM - Employee            | case_emp_read_only | Password1 |
+      | altID             | user               |
+      | DNBPLATMIG-3006-1 | case_read_only     |
+      | DNBPLATMIG-3006-2 | case_read_only     |
+      | DNBPLATMIG-3006-3 | case_read_only     |
+      | DNBPLATMIG-3006-4 | case_read_only     |
+      | DNBPLATMIG-3006-5 | case_emp_read_only |
+      | DNBPLATMIG-3006-6 | case_emp_read_only |
+      | DNBPLATMIG-3006-7 | case_emp_read_only |
 
   @DNBPLATMIG-2971
   Scenario Outline: [AC S2][DNBPLATMIG-2971] Incorrect Case details are displayed when User creates Employee Case on Org Unit to
@@ -206,8 +204,8 @@ Feature: [Case][P2] Common - Case Screen Permission
     And I logout from application
 
     Examples:
-      | homePage                 |
-      | DNB_GenericHomePage      |
+      | homePage            |
+      | DNB_GenericHomePage |
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-1990
