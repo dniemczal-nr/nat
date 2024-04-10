@@ -23,6 +23,12 @@ Feature: Testing Country of legal address risk scenario
       | 80007   | FR       | KAFKA-REQUEST | 0     | P    |
       | 80007   | AG       | KAFKA-REQUEST | 0     | P    |
       | 80007   | AG       | KAFKA-REQUEST | 55000 | C    |
+      | 80031   | FR       | KAFKA-REQUEST | 0     | P    |
+      | 80031   | AF       | KAFKA-REQUEST | 0     | P    |
+      | 80031   | AF       | KAFKA-REQUEST | 55000 | C    |
+      | 00038   | FR       | KAFKA-REQUEST | 0     | P    |
+      | 00038   | AF       | KAFKA-REQUEST | 0     | P    |
+      | 00038   | AF       | KAFKA-REQUEST | 55000 | C    |
 
 
 

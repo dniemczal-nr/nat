@@ -1,41 +1,31 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.AlertDetailsManualPage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
-import com.netreveal.support.*;
+import com.netreveal.support.RemoteServerConnection;
+import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
-import java.io.IOException;
-
 public class SshStepDefs {
 
-    private AllAlertsPage allAlertsPage;
-    private AlertDetailsManualPage alertDetailsManualPage;
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private Utils utils = new Utils();
-    private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private final Utils utils = new Utils();
+    private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
-    private String username = Config.getBatchServerUserName();
-    private String host = Config.getBatchServerHost();
-    private String smbdHost = Config.getSmbdServerHost();
-    private int port = Integer.parseInt(Config.getBatchServerPort());
-    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private final String username = Config.getBatchServerUserName();
+    private final String host = Config.getBatchServerHost();
+    private final int port = Integer.parseInt(Config.getBatchServerPort());
+    private final String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
     private String response;
 
     /**
      * It sends ssh command to certain host
      *
      * @param command e.g. testdata >> test.txt
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\"$")
-    public void iSendSshCommand(String command) throws Throwable, IOException {
+    public void iSendSshCommand(String command) {
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
@@ -43,11 +33,9 @@ public class SshStepDefs {
      * It sends ssh command to certain host and stores response as
      *
      * @param command e.g. /opt/mqm/samp/bin/amqsget  DNB_QA_UI.RESPONSEQUEUEKVH DNB_QA_QMGR|grep '^message <'|wc -l"
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
-    public void iSendSshCommandAndStoreResponseAs(String command, String responseName) throws Throwable, IOException {
+    public void iSendSshCommandAndStoreResponseAs(String command, String responseName) {
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(responseName, response);
     }
@@ -56,11 +44,9 @@ public class SshStepDefs {
      * It checks MQ messages queue, saves messages amount under queue name and clears queue.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and store messages amount as queue name")
-    public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) throws Throwable, IOException {
+    public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
@@ -72,12 +58,9 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and check if messages amount equal: \"([^\"]*)\"")
-    public void iCheckMqQueueAndCheckIfMessagesAmountEqual(String queueName, String messagesAmount)
-            throws Throwable, IOException {
+    public void iCheckMqQueueAndCheckIfMessagesAmountEqual(String queueName, String messagesAmount) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
@@ -89,11 +72,9 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
     @Given("^I clear MQ queue: \"([^\"]*)\"")
-    public void iClearMqQueue(String queueName) throws Throwable, IOException {
+    public void iClearMqQueue(String queueName) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
@@ -142,7 +123,7 @@ public class SshStepDefs {
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_transaction_tagging.sh -orgUnit %s -processing_date %s
-                
+                                
                 """.formatted(orgunit, day);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
@@ -150,22 +131,27 @@ public class SshStepDefs {
 
     @When("^I run detection for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunDetectionForSmModelOrgunitAndDay(String smModel, String orgunit, String day) {
+        String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
+
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_detection.sh -beginDate %s -endDate %s -modelID %s -domain "SUSPICIOUS_ACTIVITY" -orgUnit %s
-                
-                """.formatted(day, day, smModel, orgunit);
+                                
+                """.formatted(day, day, model, orgunit);
+        System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
     @When("^I run profiling for \"([^\"]*)\" SM model, \"([^\"]*)\" orgunit and \"([^\"]*)\" day$")
     public void iRunProfilingForSmModelOrgunitAndDay(String smModel, String orgunit, String day) {
+        String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
         String command = """
                 cd /opt/netreveal_smbd/amldet/bin_local/
                 ./run_profiling.sh -processing_date %s -output_mode parquet -profile_period all -domain "SUSPICIOUS_ACTIVITY" -keepSetterProfilesValues -data_source Transaction -modelID %s -orgUnit %s
-                
-                """.formatted(day, smModel, orgunit);
+                                
+                """.formatted(day, model, orgunit);
+        System.out.println(command);
         remoteServerConnection.sendSshCommand(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }

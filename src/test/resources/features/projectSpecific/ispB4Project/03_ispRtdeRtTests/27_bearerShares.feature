@@ -23,6 +23,12 @@ Feature: Testing Companies issuing bearer shares risk scenario
       | 80007   | Y       | KAFKA-REQUEST | 55000 | C    |
       | 80007   | N       | KAFKA-REQUEST | 0     | C    |
       | 80007   | Y       | KAFKA-REQUEST | 0     | P    |
+      | 80031   | Y       | KAFKA-REQUEST | 55000 | C    |
+      | 80031   | N       | KAFKA-REQUEST | 0     | C    |
+      | 80031   | Y       | KAFKA-REQUEST | 0     | P    |
+      | 00038   | Y       | KAFKA-REQUEST | 55000 | C    |
+      | 00038   | N       | KAFKA-REQUEST | 0     | C    |
+      | 00038   | Y       | KAFKA-REQUEST | 0     | P    |
 
 
 

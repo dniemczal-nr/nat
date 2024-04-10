@@ -25,4 +25,12 @@ Feature: Testing Bad news Risk scenario
       | 80007   | Y    | N     | KAFKA-REQUEST | 55000 |
       | 80007   | N    | Y     | KAFKA-REQUEST | 5000  |
       | 80007   | N    | N     | KAFKA-REQUEST | 0     |
+      | 80031   | Y    | Y     | KAFKA-REQUEST | 55000 |
+      | 80031   | Y    | N     | KAFKA-REQUEST | 55000 |
+      | 80031   | N    | Y     | KAFKA-REQUEST | 5000  |
+      | 80031   | N    | N     | KAFKA-REQUEST | 0     |
+      | 00038   | Y    | Y     | KAFKA-REQUEST | 55000 |
+      | 00038   | Y    | N     | KAFKA-REQUEST | 55000 |
+      | 00038   | N    | Y     | KAFKA-REQUEST | 5000  |
+      | 00038   | N    | N     | KAFKA-REQUEST | 0     |
 

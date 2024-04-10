@@ -19,8 +19,8 @@ Feature: 01 Processing CAT data for SMBD
 
 
     Examples:
-      | filename                           | filepath                         | orgunit |
-      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/isp/aml/BATCH/80026/ | 80026   |
-      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/BATCH/80026/ | 80026   |
-      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/BATCH/80026/ | 80026   |
-      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/BATCH/80026/ | 80026   |
+      | filename                           | filepath                               | orgunit |
+      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/isp/aml/BATCH/80026sanity/ | 80026   |
+      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/BATCH/80026sanity/ | 80026   |
+      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/BATCH/80026sanity/ | 80026   |
+      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/BATCH/80026sanity/ | 80026   |

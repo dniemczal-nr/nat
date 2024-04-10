@@ -18,8 +18,14 @@ Feature: Testing Nominee shareholder risk scenario
     Examples:
       | orgUnit | nomShareholder | expected      | value | Type |
       | 80026   | Y              | KAFKA-REQUEST | 0     | P    |
-      | 80026   | Y              | KAFKA-REQUEST | 1     | C    |
+      | 80026   | Y              | KAFKA-REQUEST | 0     | C    |
       | 80026   | N              | KAFKA-REQUEST | 0     | C    |
       | 80007   | Y              | KAFKA-REQUEST | 0     | P    |
-      | 80007   | Y              | KAFKA-REQUEST | 1     | C    |
+      | 80007   | Y              | KAFKA-REQUEST | 0     | C    |
       | 80007   | N              | KAFKA-REQUEST | 0     | C    |
+      | 00038   | Y              | KAFKA-REQUEST | 0     | P    |
+      | 00038   | Y              | KAFKA-REQUEST | 0     | C    |
+      | 00038   | N              | KAFKA-REQUEST | 0     | C    |
+      | 80031   | Y              | KAFKA-REQUEST | 0     | P    |
+      | 80031   | Y              | KAFKA-REQUEST | 1     | C    |
+      | 80031   | N              | KAFKA-REQUEST | 0     | C    |
