@@ -8,7 +8,10 @@ Feature: [Common][P2][DNBPLATMIG-3434] Screen Common - Previously selected value
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "BEAST Test", type: "AML - Manual", organizationUnit: "Norway PB"
+
+  @DNBPLATMIG-3434_1
+  Scenario Outline: [AC S12] SC3434_01 Change Altinn Case Reason
+    When I go to Case with alternate identifier: "<altID>"
     And I create Altinn Report with multiple dropdowns
       | FIRST VALUE                | SECOND VALUE        | DROPDOWN NAME                |
       | Annet                      | Dokumentasjon       | MT2_REASON_ID                |
@@ -16,10 +19,7 @@ Feature: [Common][P2][DNBPLATMIG-3434] Screen Common - Previously selected value
       | Muldyr                     | Kredittmaksimering  | INTERNAL_CASE_REASON_MODUS   |
       | Digitalvaluta Kryptovaluta | DNB Boligkreditt    | INTERNAL_CASE_REASON_PRODUKT |
       | Sendt avvikling            | Sendt anbefaling FO | INTERNAL_CASE_REASON_TILTAK  |
-
-  @DNBPLATMIG-3434_1
-  Scenario: [AC S12] SC3434_01 Change Altinn Case Reason
-    When I hove over Key Actions
+    And I hove over Key Actions
     And I click button with label: "Change Altinn Case Reason"
     Then I see following selected values in dropdown
       | DROPDOWN NAME                | FIRST VALUE         | SECOND VALUE               |
@@ -47,9 +47,21 @@ Feature: [Common][P2][DNBPLATMIG-3434] Screen Common - Previously selected value
       | INTERNAL_CASE_REASON_TILTAK  | Kontaktet annet finansforetak | Sendt orientering FO and Videre analyse     |
     And I logout from application
 
+    Examples:
+      | altID             |
+      | DNBPLATMIG-3434-1 |
+
   @DNBPLATMIG-3434_2
-  Scenario: [AC S12] SC3434_02 Return for Update
-    When I perform Return for Update key action
+  Scenario Outline: [AC S12] SC3434_02 Return for Update
+    When I go to Case with alternate identifier: "<altID>"
+    And I create Altinn Report with multiple dropdowns
+      | FIRST VALUE                | SECOND VALUE        | DROPDOWN NAME                |
+      | Annet                      | Dokumentasjon       | MT2_REASON_ID                |
+      | Korrupsjon                 | Narkotika           | INTERNAL_CASE_REASON_STRAFF  |
+      | Muldyr                     | Kredittmaksimering  | INTERNAL_CASE_REASON_MODUS   |
+      | Digitalvaluta Kryptovaluta | DNB Boligkreditt    | INTERNAL_CASE_REASON_PRODUKT |
+      | Sendt avvikling            | Sendt anbefaling FO | INTERNAL_CASE_REASON_TILTAK  |
+    And I perform Return for Update key action
     And I hove over Key Actions
     And I click button with label: "Create Altinn Report"
     Then I see following selected values in dropdown
@@ -78,6 +90,10 @@ Feature: [Common][P2][DNBPLATMIG-3434] Screen Common - Previously selected value
       | INTERNAL_CASE_REASON_PRODUKT | Mediemonitorering             | Prepay card Utenlandske betalingsformidlere |
       | INTERNAL_CASE_REASON_TILTAK  | Kontaktet annet finansforetak | Sendt orientering FO and Videre analyse     |
     And I logout from application
+
+    Examples:
+      | altID             |
+      | DNBPLATMIG-3434-2 |
 
 
 
