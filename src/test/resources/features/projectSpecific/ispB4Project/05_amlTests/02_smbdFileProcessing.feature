@@ -16,5 +16,51 @@ Feature: 02 SMBD files processing
 
     Examples:
       | filename                         | filepath                                     | orgunit |
+      | CUSTOMERS_RISK_DATA_20200229.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200229.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200331.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200331.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200430.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200430.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200524.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200524.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200525.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200525.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
       | CUSTOMERS_RISK_DATA_20200531.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
       | TRANSACTIONS_20200531.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200606.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200606.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200607.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200607.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200608.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200608.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200614.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200614.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200621.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200621.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200628.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200628.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200630.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200630.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200705.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200705.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200712.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200712.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200719.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200719.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200726.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200726.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200731.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200731.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200802.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200802.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200809.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200809.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200816.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200816.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200823.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200823.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200830.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200830.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | CUSTOMERS_RISK_DATA_20200831.txt | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |
+      | TRANSACTIONS_20200831.txt        | ./testFiles/isp/aml/TRANSACTIONS/DS01/80026/ | 80026   |

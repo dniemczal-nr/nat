@@ -18,3 +18,4 @@ Feature: 01 Processing batch files for AML regression set
       | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/DS01/80026/ | 80026   |
       | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/DS01/80026/ | 80026   |
       | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/DS01/80026/ | 80026   |
+      | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/isp/aml/DS01/80026/ | 80026   |
