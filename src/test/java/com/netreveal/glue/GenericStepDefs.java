@@ -213,6 +213,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         textbox.sendKeys(Keys.ENTER);
     }
 
+    @When("^I make sure that value is set to descending$")
+    public void iMakeSureThatIdIsSetTodescendingOnAlertDetailsPage() {
+        utils.valueIsDescending();
+    }
+
     @When("^I wait for end of the processing$")
     public void iWaitForProcessingEnd() throws Throwable {
         iWaitHereForSeconds("2");
@@ -239,6 +244,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"(.*)\" to text field with title: \"(.*)\"$")
+    public void iEnterValueToTextFieldWithTitle(String value, String title) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='" + title + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
     }
 
