@@ -59,7 +59,11 @@ public class MqHandler {
     }
 
     public String getResponseContaining(String outputQueue, String customerId) {
-
+        try {
+            Thread.sleep(2500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
 
 
@@ -88,7 +92,6 @@ public class MqHandler {
                         Message message = (Message) enumeration.nextElement();
                         if (message instanceof TextMessage) {
                             String payload = ((TextMessage) message).getText();
-                            System.out.println(payload);
                             if (payload.contains(customerId) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                                 latestMessageContaining = payload;
                             }

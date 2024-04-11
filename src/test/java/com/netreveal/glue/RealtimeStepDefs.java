@@ -62,8 +62,7 @@ public class RealtimeStepDefs {
     }
 
     @Then("I save the response for saved customer")
-    public void iSaveTheResponseForSavedCustomer() throws InterruptedException {
-        Thread.sleep(3500);
+    public void iSaveTheResponseForSavedCustomer() {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
         response = mqHandler.getResponseContaining(outputQueue, customerId);
     }
