@@ -41,14 +41,17 @@ public class CommonDataHolder {
     }
 
     public String getOrgUnit() {
+        logger.info("Loading orugnit : " + orgUnit);
         return orgUnit;
     }
 
     public void setOrgUnit(String orgUnit) {
+        logger.info("Setting orugnit : " + orgUnit);
         this.orgUnit = orgUnit;
     }
 
     public String getFirstLevelResponseOutputQueueOne() {
+        logger.info("Fetching queue for orugnit : " + orgUnit);
         return switch (orgUnit) {
             case "80007" -> Config.getCusRomOneQueueName();
             case "80031" -> Config.getCusCibOneQueueName();

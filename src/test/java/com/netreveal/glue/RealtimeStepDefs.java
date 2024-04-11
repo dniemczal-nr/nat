@@ -63,13 +63,13 @@ public class RealtimeStepDefs {
 
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
-        Thread.sleep(2500);
+        Thread.sleep(3500);
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
         Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
         response = mqHandler.getMsgContaining(enumeration, customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
-            Thread.sleep(2500);
+            Thread.sleep(7500);
             enumeration = mqHandler.getMessages(outputQueue);
             response = mqHandler.getMsgContaining(enumeration, customerId);
         }
