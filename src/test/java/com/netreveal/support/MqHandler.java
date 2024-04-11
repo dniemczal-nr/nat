@@ -32,11 +32,7 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        try (
-                Connection connection = connectionFactory.createConnection(userId, userPwd);
-                Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-                MessageProducer mProducer = session.createProducer(session.createQueue(queueName))
-        ) {
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd); Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE); MessageProducer mProducer = session.createProducer(session.createQueue(queueName))) {
             TextMessage textMessage = session.createTextMessage(message);
             mProducer.send(textMessage);
         }
@@ -51,6 +47,7 @@ public class MqHandler {
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
         Enumeration<?> toReturn;
         try (Connection connection = connectionFactory.createConnection(userId, userPwd)) {
+            connection.start();
             try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
                 Queue queue = session.createQueue(queueNm);
                 try (QueueBrowser browser = session.createBrowser(queue)) {
@@ -61,12 +58,57 @@ public class MqHandler {
         return toReturn;
     }
 
+    public String getResponseContaining(String outputQueue, String customerId) {
+
+        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+
+
+        try {
+            connectionFactory.setHostName(hostname);
+            connectionFactory.setPort(port);
+            connectionFactory.setChannel(channel);
+            connectionFactory.setQueueManager(queueManager);
+            connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd)) {
+
+            connection.start();
+            try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
+
+                Queue queue = session.createQueue(outputQueue);
+                try (QueueBrowser browser = session.createBrowser(queue)) {
+
+                    Enumeration<?> enumeration = browser.getEnumeration();
+                    String latestMessageContaining = "";
+                    while (enumeration.hasMoreElements()) {
+                        Message message = (Message) enumeration.nextElement();
+                        if (message instanceof TextMessage) {
+                            String payload = ((TextMessage) message).getText();
+                            System.out.println(payload);
+                            if (payload.contains(customerId) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                                latestMessageContaining = payload;
+                            }
+                        }
+                    }
+                    return latestMessageContaining;
+                }
+            }
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
         String latestMessageContaining = "";
         while (enumeration.hasMoreElements()) {
             Message message = (Message) enumeration.nextElement();
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
+                System.out.println(payload);
                 if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                     latestMessageContaining = payload;
                 }
