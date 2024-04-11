@@ -811,6 +811,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
     private WebElement lastUpdatedBy;
 
+    @FindBy(xpath = "//a[contains(@id,'QAReview')]")
+    private List<WebElement> qaReviewKeyActions;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2835,5 +2838,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public String getAlertIdFromAlertManagement() {
         return alertManagementAlertId.getText();
+    }
+
+    public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
+        if (keyAction.equals("QA Review")) {
+            return qaReviewKeyActions.isEmpty();
+        }
+        throw new IllegalArgumentException("Code: %s unsupported.".formatted(keyAction));
     }
 }

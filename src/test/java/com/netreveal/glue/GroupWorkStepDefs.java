@@ -2325,4 +2325,12 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.hoverOverOpenForQaAndSelectSP();
     }
+
+    @Then("^I assert that \"(.*)\" action is absent or not clickable$")
+    public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
+        ).isTrue();
+    }
 }
