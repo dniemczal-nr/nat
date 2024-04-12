@@ -214,7 +214,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I make sure that value is set to descending$")
-    public void iMakeSureThatIdIsSetTodescendingOnAlertDetailsPage() {
+    public void iMakeSureThatValueIsSetToDescending() {
         utils.valueIsDescending();
     }
 
