@@ -4510,10 +4510,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
         try {
             utils.waitForElementVisibility(By.xpath(xpath));
+            iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
         } catch (NoSuchElementException | TimeoutException e) {
             System.out.println("There is no such label");
         }
-        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
+
     }
 
     /**

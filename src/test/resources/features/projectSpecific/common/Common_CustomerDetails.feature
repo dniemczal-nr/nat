@@ -23,6 +23,7 @@ Feature: [BASE][P1] Common - Customer Details Screen
   Scenario: [AC S3][DNBPLATMIG-2157][DNBPLATMIG-3200][DNBPLATMIG-2361][DNBPLATMIG-3344] Contributions Pop Up does not have data when Risk is changed
     When I click on tab with label: "CDD Alerts"
     And I enter value: "High" to filter field: "CDD Risk"
+    And I enter value: "Person" to filter field: "Customer Type"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -32,7 +33,6 @@ Feature: [BASE][P1] Common - Customer Details Screen
     #CDD Risk History on CDD Alert
     And I click on tab with label: "CDD Risk"
     And I click button with label: "Change Risk"
-    And I run test for following jira stories: "DNBPLATMIG-5715"
     And I select value: "Increased" from dropdown list with name: "NEW_ASSIGNED_RISK_LEVEL_ID" in popup section
     And I enter value: "Test risk change" to text field: "COMMENTS" in popup section
     And I click button with label: "Save" in popup section
