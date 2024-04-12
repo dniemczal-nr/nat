@@ -22,7 +22,7 @@ Feature: AML - 013 - Alert - Link an Alert to new Case
       | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
-    And I select key action "Link to New Case" on Alert Details Page
+    And I select key action "Link to New Case" on AML Alert Details Page
     And I continue linking to new Case action with action on save "Go to case details" on Alert Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I search remembered Alert ID using subsearcher on Case Details Page
