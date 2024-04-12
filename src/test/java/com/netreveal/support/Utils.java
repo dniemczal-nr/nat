@@ -659,6 +659,13 @@ public class Utils extends BasePage<Utils> {
         return String.format("Locator with name %1$s was not found", locatorName);
     }
 
+    public void valueIsDescending() {
+        String path = "//span[contains(@class,'ui-icon-triangle-1-n')]";
+        if (isElementPresent(By.xpath(path))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+        }
+    }
+
     public String getConfiguration(String configParameterName) {
         if (configurationProperties.getProperty(configParameterName) != null) {
             return configurationProperties.getProperty(configParameterName);
