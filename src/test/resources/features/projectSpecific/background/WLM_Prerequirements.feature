@@ -31,24 +31,24 @@ Feature: WLM - prerequirements
        # CustId: 4297MatchOnlySP
       | 1      | DNBPLATMIG-4297_Match_OnlySELFPEP.xml      |
       # Alert with datasource: SWIFT_DE
-#      | 1      | DNBPLATMIG-4549_SWIFT_DE.xml               |
-#      # msg id: Real test
-#      | 20     | DNBPLATMIG-5586_Alert1.xml                 |
-#      | 20     | DNBPLATMIG-5586_Alert2.xml                 |
-#      # CustName: Henrik Lundqvist
-#      | 1      | DNBPLATMIG-4621_Cust.xml                   |
-#      # CustId: 123456789
-#      | 1      | DNBPLATMIG-5440.xml                        |
-#      # CustId: 4779OnlyPEPForWlmBatch
-#      | 1      | DNBPLATMIG-4779_OnlyPEPForWlmBatch.xml     |
-#      # CustId: 02096044844_TEST_999
-#      | 1      | DNBPLATMIG-4786_Customer.xml               |
-#      # CustId: 123456777LF
-#      | 1      | DNBPLATMIG-5541_SanctionPEPSLFPEP.xml      |
-#      # CustId: DNBPLATMIG43251
-#      | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml      |
-#      # CustId: DNBPLATMIG43252
-#      | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml    |
+      | 1      | DNBPLATMIG-4549_SWIFT_DE.xml               |
+      # msg id: Real test
+      | 20     | DNBPLATMIG-5586_Alert1.xml                 |
+      | 20     | DNBPLATMIG-5586_Alert2.xml                 |
+      # CustName: Henrik Lundqvist
+      | 1      | DNBPLATMIG-4621_Cust.xml                   |
+      # CustId: 123456789
+      | 1      | DNBPLATMIG-5440.xml                        |
+      # CustId: 4779OnlyPEPForWlmBatch
+      | 1      | DNBPLATMIG-4779_OnlyPEPForWlmBatch.xml     |
+      # CustId: 02096044844_TEST_999
+      | 1      | DNBPLATMIG-4786_Customer.xml               |
+      # CustId: 123456777LF
+      | 1      | DNBPLATMIG-5541_SanctionPEPSLFPEP.xml      |
+      # CustId: DNBPLATMIG43251
+      | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml      |
+      # CustId: DNBPLATMIG43252
+      | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml    |
 
   @wlm_CreateCase
   Scenario Outline: Create case

@@ -2,7 +2,6 @@
 @wlm
 @P2
 @WLM_ChangeRiskScoreAutomaticallyUpdatedOnCust
-  @alamakota1
 
 Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirmed PEP should be automatically updated on the customer score.
 
