@@ -33,5 +33,5 @@ Feature: 05 Workflows - 15 - Assign to L1 supervisor on pending alerts (key acti
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user  | lastBy      | reason                       | assignToUser  | assignedBy  |
-      | admin | System User | To be reviewed by supervisor | L1 Supervisor | System User |
+      | user  | reason                       | assignToUser  | assignedBy  |
+      | admin | To be reviewed by supervisor | L1 Supervisor | System User |
