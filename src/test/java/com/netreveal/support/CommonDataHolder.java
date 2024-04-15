@@ -16,6 +16,8 @@ public class CommonDataHolder {
     private int numberOfMatchingReasons;
     private String secondAlertId;
     private String firstAlertId;
+    private String assignedToUser;
+    private String assignedByUser;
 
     private CommonDataHolder() {
         customerId = "";
@@ -122,5 +124,21 @@ public class CommonDataHolder {
     public String getFirstAlertId() {
         logger.info("Fetching first alert id as: %s".formatted(firstAlertId));
         return firstAlertId;
+    }
+
+    public void setAssignedToUser(String assignedToUser) {
+        this.assignedToUser = assignedToUser;
+    }
+
+    public void setAssignedByUser(String assignedByUser) {
+        this.assignedByUser = assignedByUser;
+    }
+
+    public String getAssignedToUser() {
+        return assignedToUser;
+    }
+
+    public String getAssignedByUser() {
+        return assignedByUser;
     }
 }

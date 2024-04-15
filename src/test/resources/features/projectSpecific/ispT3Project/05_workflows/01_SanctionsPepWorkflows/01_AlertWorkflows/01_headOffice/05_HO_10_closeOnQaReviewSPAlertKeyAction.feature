@@ -22,6 +22,7 @@ Feature: 05 Workflows - 10 - Close on QA Review S&P alerts (key action)
       | Type/Sub-Type   | Sanctions & PEP    |
     And I filter results by "Description" column with "HOUDARY" value
     And I wait here for: "5" seconds
+    And I select the first available alert on All Alerts Page
     And I select key action type: "Close"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"

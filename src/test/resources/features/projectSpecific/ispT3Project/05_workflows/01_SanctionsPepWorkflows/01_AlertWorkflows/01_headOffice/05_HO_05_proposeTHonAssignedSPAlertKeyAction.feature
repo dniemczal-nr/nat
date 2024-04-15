@@ -32,12 +32,12 @@ Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
     And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
+    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      |
-      | admin | System User | System User  | System User |
+      | user  | assignToUser | lastBy      |
+      | admin | System User  | System User |
 #      Target data
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 |
 #     target structure

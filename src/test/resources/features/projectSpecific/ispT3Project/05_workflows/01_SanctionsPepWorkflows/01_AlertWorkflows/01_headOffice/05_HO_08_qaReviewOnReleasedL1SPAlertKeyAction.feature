@@ -23,6 +23,7 @@ Feature: 05 Workflows - 08 - QA Review on an Released L1 S&P alert (key action)
     # In order to get single-match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I wait here for: "5" seconds
+    And I select the first available alert on All Alerts Page
     And I select key action type: "QA Review"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "QA Review (WLM SP)"
