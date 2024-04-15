@@ -172,28 +172,34 @@ Feature: [BASE][P2] Common - Check Audit Log after workflow action
     And I store value in field: "ACTION_DATE_ALERT_TO"
     And I select value: "Assign" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "1" rows in section: "Audit Log"
+    # Audit Log
+    Then I see "1" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Assign" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I see value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section name: "Audit Log"
     When I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "1" rows in section: "EIM_AlertAuditLogResults"
+    # Audit Log
+    Then I see "1" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     When I select value: "Link To New Case" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "5" rows in section: "EIM_AlertAuditLogResults"
+    # Audit Log
+    Then I see "5" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Link To New Case" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     When I select value: "Exclude" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "2" rows in section: "EIM_AlertAuditLogResults"
+    # Audit Log
+    Then I see "2" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Exclude" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     When I select value: "Disprove" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "3" rows in section: "EIM_AlertAuditLogResults"
+    # Audit Log
+    Then I see "3" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Disprove" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     When I select value: "Match" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    Then I see: "3" rows in section: "EIM_AlertAuditLogResults"
+    # Audit Log
+    Then I see "3" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Match" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
 

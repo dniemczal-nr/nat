@@ -72,3 +72,15 @@ Feature: [AML][P3] Check Read Only User
     And I click button with label: "Search"
     Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
     And I logout from application
+
+  @DNBPLATMIG-2847
+  Scenario Outline: [DNBPLATMIG-2847] Check if Case permission only is able to see the Comments from previous Investigation tab
+    When I log into application by login: "user_case_all_dom" and password: "Password1"
+    And I go to Case with alternate identifier: "<altID>"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see tab with label: "Comments from previous investigations"
+    And I logout from application
+
+    Examples:
+      | altID           |
+      | DNBPLATMIG-2847 |

@@ -47,23 +47,27 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I logout from application
 
   @DNBPLATMIG-2400
-  @DNBPLATMIG-2228
-  @DNBPLATMIG-2150
-  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Norwegian groups: ODD Case Write Access
+    @DNBPLATMIG-2228
+    @DNBPLATMIG-2150
+  Scenario Outline: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Norwegian groups: ODD Case Write Access
     When I log into application by login: "test_nor_oddcase" and password: "Password1"
-    And I create new Case with narrativeCase: "Test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
 #  I do not see button with label: "Report to Regulator"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I create Altinn Report with caseReasons: "Annet"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     And I logout from application
 
+    Examples:
+      | altID             |
+      | DNBPLATMIG-2400-1 |
+
   @DNBPLATMIG-2400
-  @DNBPLATMIG-2228
-  @DNBPLATMIG-2150
-  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Non Norwegian groups: ODD Case Write Access (Report to Regulator)
+    @DNBPLATMIG-2228
+    @DNBPLATMIG-2150
+  Scenario Outline: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Non Norwegian groups: ODD Case Write Access (Report to Regulator)
     When I log into application by login: "test_non_nor_oddcase" and password: "Password1"
-    And I create new Case with narrativeCase: "Test", type: "CDD - ODD", organizationUnit: "Germany PB"
+    And I go to Case with alternate identifier: "<altID>"
 #  I see button with label: "Report to Regulator"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NON_NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     When I click Key Action button with label: "Report to Regulator"
@@ -82,6 +86,10 @@ Feature: [CDD][P1] CDD ODD - Altinn Permissions CDD and ODD
     And I click button with label: "Save"
     Then I see case status: "Reported and Closed"
     And I logout from application
+
+    Examples:
+      | altID             |
+      | DNBPLATMIG-2400-2 |
 
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228

@@ -15,7 +15,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     @DNBPLATMIG-3213
   Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3213] Link to New Case
     When I unlock all entities
-    And I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
+    And I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I click AML Key Action button with label: "Link To New Case"
     And I store value in field: "CASE_NAME"
@@ -34,8 +34,8 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I logout from application
 
     Examples:
-      | domain                    | customer                    |
-      | AML - Employee            | NICHOLAS GOCHE TASUNUNGURWA |
+      | description       | customer                    |
+      | DNBPLATMIG-3136-1 | NICHOLAS GOCHE TASUNUNGURWA |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
@@ -79,18 +79,18 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current Case with main Customer
-    When I create new Alert with alertDescription: "test", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
+    When I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
 
     Examples:
-      | customer          | type                      | orgUnit        |
-      | HENRY CAVILL      | AML - Employee            | Norway Eiendom |
+      | customer     | description       |
+      | HENRY CAVILL | DNBPLATMIG-3136-2 |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current Case with main Customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
@@ -126,13 +126,13 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I logout from application
 
     Examples:
-      | domain                    | status | custName       |
-      | AML - Employee            | Triage | MOUNIR YARRAYA |
+      | altID             | status | custName       | domain         |
+      | DNBPLATMIG-3136-1 | Triage | MOUNIR YARRAYA | AML - Employee |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current CDD/ODD and WLM Case with main Customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "MOUNIR YARRAYA"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
@@ -168,34 +168,34 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status |
-      | CDD - Customer Acceptance | New    |
-      | WLM - Employee            | New    |
+      | altID             | status | domain                    |
+      | DNBPLATMIG-3136-2 | New    | CDD - Customer Acceptance |
+      | DNBPLATMIG-3136-3 | New    | WLM - Employee            |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
     @DNBPLATMIG-3414
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414] WLM alert - Link To Current Case with main Customer - Preparing Alerts
-    When I create new Alert with alertDescription: "test", type: "<type>", organizationUnit: "<orgUnit>", score: "99"
+    When I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
 
     Examples:
-      | customer               | type                      | orgUnit        |
-      | SAMI ELSSEID           | AML - Suspicious Activity | Norway LC      |
-      | REGINALD GOODRIDGE     | AML - Manual              | Norway LC      |
-      | JOSEPH KIIA TAI JOSEPH | AML - Employee            | Norway Eiendom |
+      | customer               | description       |
+      | SAMI ELSSEID           | DNBPLATMIG-3136-3 |
+      | REGINALD GOODRIDGE     | DNBPLATMIG-3136-4 |
+      | JOSEPH KIIA TAI JOSEPH | DNBPLATMIG-3136-5 |
 
   # Link To Current Case without any Customer
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current Case without any Customer
-    When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "DNBPLATMIG-3136-6"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-7"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-8"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -226,14 +226,14 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer               |
-      | AML - Suspicious Activity | Triage | SAMI ELSSEID           |
+      | domain                    | status | customer     |
+      | AML - Suspicious Activity | Triage | SAMI ELSSEID |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current CDD/ODD and WLM Case without any Customer
     When I unlock all entities
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "<altID>"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -263,11 +263,11 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status |
-      | CDD - Employee            | New    |
+      | altID             | status | domain                |
+      | DNBPLATMIG-3136-4 | New    | CDD - Employee        |
 #      | CDD - ODD                 | New    | We can not do Make Main for Customers in ODD Alerts
 #      | ODD - Employee            | New    | We can not do Make Main for Customers in ODD Alerts
-      | WLM - Sanctions & PEP     | New    |
+      | DNBPLATMIG-3136-5 | New    | WLM - Sanctions & PEP |
 
   # Link To Current Case without main Customer
 
@@ -276,7 +276,7 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     @DNBPLATMIG-3414
     @DNBPLATMIG-3417
   Scenario Outline: [AC S1][AC S7][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414][DNBPLATMIG-3417] WLM alert - Link To Current Case without main Customer - Validating Linking Customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<description>"
     And I link Case to New Customer as Main Subject with customerName: "<customerToLink>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -304,14 +304,14 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer               | customerToLink |
-      | AML - Suspicious Activity | Triage | SAMI ELSSEID           | TOM HOLLAND    |
+      | description       | status | customer     | customerToLink | domain                    |
+      | DNBPLATMIG-3136-6 | Triage | SAMI ELSSEID | TOM HOLLAND    | AML - Suspicious Activity |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
     @DNBPLATMIG-3414
   Scenario Outline: [AC S1][AC S7][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414] WLM alert - Link To Current CDD/ODD and WLM Case without main Customer - Preparing Case
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -340,9 +340,9 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | custName    |
-      | CDD - Employee            | New    | TOM HOLLAND |
-      | WLM - Sanctions & PEP     | New    | TOM HOLLAND |
+      | altID             | status | custName    | domain                |
+      | DNBPLATMIG-3136-7 | New    | TOM HOLLAND | CDD - Employee        |
+      | DNBPLATMIG-3136-8 | New    | TOM HOLLAND | WLM - Sanctions & PEP |
 
     # Link To Existing Case without main Customer
 
@@ -351,11 +351,11 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     @DNBPLATMIG-3206
     @DNBPLATMIG-3414
   Scenario Outline: [AC S1][AC S7][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414][DNBPLATMIG-3165] Link To Existing Case without main customer
-    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "DNBPLATMIG-3136-9"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-10"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-11"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -389,15 +389,15 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer                  |
-      | AML - Manual              | Triage | TSITSI MUZENDA TSITSI     |
+      | domain       | status | customer              |
+      | AML - Manual | Triage | TSITSI MUZENDA TSITSI |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
     @DNBPLATMIG-3206
     @DNBPLATMIG-3414
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414][DNBPLATMIG-3165] Link To Existing CDD/WLM Case without main customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "RACHID AMINE DEL BELGIO"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -429,19 +429,19 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | isImplicated | linkCode     |
-      | CDD - Customer Acceptance | New    | Yes          | Main Subject |
-      | WLM - Employee            | New    | Yes          | Main Subject |
+      | altID              | status | isImplicated | linkCode     | domain                    |
+      | DNBPLATMIG-3136-9  | New    | Yes          | Main Subject | CDD - Customer Acceptance |
+      | DNBPLATMIG-3136-10 | New    | Yes          | Main Subject | WLM - Employee            |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3165] WLM alert - Link To Existing Case with main customer
-    When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "DNBPLATMIG-3136-12"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-13"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-3136-11"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "TUN TUN NAING"
@@ -478,14 +478,14 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer                         |
-      | AML - Manual              | Triage | JOHN NKOMO JOHN                  |
+      | domain       | status | customer        |
+      | AML - Manual | Triage | JOHN NKOMO JOHN |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3165] WLM alert - Link To Existing CDD/ODD and WLM Case with main customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "TUN TUN NAING"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -520,9 +520,9 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I logout from application
 
     Examples:
-      | domain                    | status |
-      | CDD - Customer Acceptance | New    |
-      | WLM - Employee            | New    |
+      | altID              | status | domain                    |
+      | DNBPLATMIG-3136-12 | New    | CDD - Customer Acceptance |
+      | DNBPLATMIG-3136-13 | New    | WLM - Employee            |
 
   # Link To Existing Case without any Customer
 
@@ -530,13 +530,13 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     @DNBPLATMIG-3165
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3165] Link To Existing Case without any customer
-    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "DNBPLATMIG-3136-14"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-15"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway LC", score: "99"
+    And I go to Alert with description: "DNBPLATMIG-3136-16"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I go to Case with alternate identifier: "DNBPLATMIG-3136-14"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -567,14 +567,14 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer            |
-      | AML - Employee            | Triage | ISACK MUDENGE ISACK |
+      | domain         | status | customer            |
+      | AML - Employee | Triage | ISACK MUDENGE ISACK |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3165] Link To Existing CDD/ODD and WLM Case without any customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -606,6 +606,6 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     Then I logout from application
 
     Examples:
-      | domain                    | status | customer         |
-      | CDD - Employee            | New    | Jens Stoltenberg |
-      | WLM - Sanctions & PEP     | New    | * *              |
+      | domain                | status | customer         | altID              |
+      | CDD - Employee        | New    | Jens Stoltenberg | DNBPLATMIG-3136-15 |
+      | WLM - Sanctions & PEP | New    | * *              | DNBPLATMIG-3136-16 |

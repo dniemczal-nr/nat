@@ -12,7 +12,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-3264][DNBPLATMIG-1012] CDD, ODD and WLM Cases a
   @DNBPLATMIG-3264
     @DNBPLATMIG-1012
   Scenario Outline: Creating AltInn Report and Submitting to AltInn
-    When I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
@@ -45,8 +45,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-3264][DNBPLATMIG-1012] CDD, ODD and WLM Cases a
     And I logout from application
 
     Examples:
-      | domain                       |
-      | CDD - Employee               |
-      | CDD - Customer Acceptance    |
-      | ODD - Employee               |
-      | CDD - ODD                    |
+      | altID             |
+      | DNBPLATMIG-3264-1 |
+      | DNBPLATMIG-3264-2 |
+      | DNBPLATMIG-3264-3 |

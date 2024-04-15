@@ -286,7 +286,7 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I click element with label: "Case Details"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
-    And I link Case to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
+    And I link Case to New Customer as Main Subject with customerName: "ABD ABD AL HAFIZ"
     And I click element with label: "Case Details"
     Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
@@ -304,11 +304,11 @@ Feature: [AML][P2] AML - Check new functionality in Case: counter, Subject-tree,
     And I enter value: "AGNES TAYLOR" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
-    And I enter value: "AMOS MIDZI BERNARD" to filter field: "Name"
+    And I enter value: "ABD ABD AL HAFIZ" to filter field: "Name"
     And I click on link with text: "Make Implicated"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName"
+    Then I see value: "ABD AL HAFIZ, ABD" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"

@@ -13,18 +13,16 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
   Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard - Cases Dashboard Page
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
-    And I select value: "OTHR Other" from tokenized list with name: "CasesDashboardOrgunitId"
+    And I select value: "<value>" from tokenized list with name: "CasesDashboardOrgunitId"
     And I click button with label: "Search"
     And I click element with label: "List View"
-    Then I see following values in table in section with following name
-      | VALUE      | FIELD NAME                  | ROW NUMBER | SECTION NAME |
-      | Internal   | DNB_REPORTING_EXTERNAL_INST | 1          | List View    |
-      | <branchID> | DNB_REPORTING_BRANCH_ID     | 1          | List View    |
+    Then I see value: "Internal" in field: " DNB_REPORTING_EXTERNAL_INST" in the table
+    And I see value: "000018" in field: " DNB_REPORTING_BRANCH_ID" in the table
     And I logout from application
 
     Examples:
-      | branchID |
-      | 000018   |
+      | value               |
+      | EINO Norway Eiendom |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard

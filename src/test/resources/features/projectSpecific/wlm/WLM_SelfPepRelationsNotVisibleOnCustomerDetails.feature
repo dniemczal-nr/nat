@@ -162,10 +162,8 @@ Feature: [WLM][P2][DNBPLATMIG-4325] WLM - SELFPEP Relations not visible on Custo
     And I click on link with text: "<custID>"
     Then I see page with title: "Relationships Evaluation for <custName>"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following fields are editable
-      | FIELD NAME | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
-      | Comment    | Y           | 1          | Active Relationships Evaluation |
-      | Comment    | N           | 2          | Active Relationships Evaluation |
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "1" is enabled and expect "true" on Pep Risk Evaluation Page
+    And I verify if checkbox Re-Evaluation Completed in rowNo: "2" is enabled and expect "false" on Pep Risk Evaluation Page
     And I logout from application
 
     Examples:

@@ -15,17 +15,18 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     Then I see section with name: "Case List"
     And I logout from application
 
+    # Case created in prerequirements
+
   @DNBPLATMIG-2402
-  @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Key Actions for CDD Cases
+    @DNBPLATMIG-2011
+  Scenario Outline: [DNBPLATMIG-2402][DNBPLATMIG-2011] Key Actions for CDD Cases
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    And I create new Case with narrativeCase: "test", type: "CDD - Customer Acceptance", organizationUnit: "Norway Eiendom"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list: "DOMAIN_ID"
-    And I select value: "Under Investigation" from dropdown list: "STATUS_ID"
+    And I enter value: "<altID>" to text field: "ALTERNATE_CASE_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I see Key Action button with label: "Close"
@@ -34,6 +35,10 @@ Feature: [BASE][P1] CDD ODD - Access Roles CDD
     And I see Key Action button with label: "Link to a New Minor Group"
     And I see Key Action button with label: "Request For Information"
     And I logout from application
+
+    Examples:
+      | altID           |
+      | DNBPLATMIG-2402 |
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011

@@ -13,7 +13,7 @@ Feature: [WLM][P2][DNBPLATMIG-3264][DNBPLATMIG-1012] CDD, ODD and WLM Cases are 
     @DNBPLATMIG-1012
   Scenario Outline: [AC S2][DNBPLATMIG-3007][DNBPLATMIG-1012] Accounts-WLM Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
   to a Case in 'Altinn Review' status
-    When I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
@@ -45,5 +45,5 @@ Feature: [WLM][P2][DNBPLATMIG-3264][DNBPLATMIG-1012] CDD, ODD and WLM Cases are 
     And I logout from application
 
     Examples:
-      | domain                       |
-      | WLM - Sanctions & PEP        |
+      | altID           |
+      | DNBPLATMIG-3264 |

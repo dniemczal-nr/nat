@@ -51,6 +51,7 @@ Feature: AML - prerequirements
       | admin             | password  | DNBPLATMIG-917  | AML - Manual              | Norway Eiendom |
       | admin             | password  | DNBPLATMIG-954  | AML - Suspicious Activity | Norway LC      |
       | admin             | password  | DNBPLATMIG-1694 | AML - Suspicious Activity | Norway Eiendom |
+      | user_case_all_dom | Password1 | DNBPLATMIG-2847 | AML - Manual              | Norway Eiendom |
 
   @aml_CreateMinorGroup
   Scenario Outline: Create Minor Group

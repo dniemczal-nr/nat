@@ -397,9 +397,9 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I logout from application
 
   @DNBPLATMIG-1331
-    @DNBPLATMIG-2469
-    @DNBPLATMIG-1832
-    @DNBPLATMIG-2998
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Unlocking entities for wlm_batch
     When I log into application by login: "admin" and password: "password"
     And I unlock all entities
@@ -458,17 +458,13 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I logout from application
 
   @DNBPLATMIG-2835
-  Scenario: [DNBPLATMIG-2835] WLM Case: Related case tab, user is directed to the case detail screen
+  Scenario Outline: [DNBPLATMIG-2835] WLM Case: Related case tab, user is directed to the case detail screen
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "WLM - Sanctions & PEP", organizationUnit: "Norway LC"
+    And I go to Case with alternate identifier: "<firstAltID>"
     And I store value in field: "CASE_NAME" under variable with name: "firstCaseName"
-    And I create new Case with narrativeCase: "test2", type: "WLM - Sanctions & PEP", organizationUnit: "Norway LC"
-    And I store value in field: "CASE_NAME" under variable with name: "secondCaseName"
-    And I select menu option: "Group Work->All Cases" to call screen
-    And I go to Case with id: "[firstCaseName]"
     And I click on tab with part of label: "Related Cases"
     And I click icon button with hint: "Link another case to this case"
-    And I enter value: "[secondCaseName]" to text field: "CASE_IDENTIFIER"
+    And I enter value: "<secondAltID>" to text field: "ALTERNATE_CASE_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
@@ -477,6 +473,10 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     When I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
     Then I see value: "[firstCaseName]" in field: "pairRight fieldspan_AML__CaseName_Edit"
     And I logout from application
+
+    Examples:
+      | firstAltID        | secondAltID       |
+      | DNBPLATMIG-2835-1 | DNBPLATMIG-2835-2 |
 
   @DNBPLATMIG-1847
   @DNBPLATMIG-1202

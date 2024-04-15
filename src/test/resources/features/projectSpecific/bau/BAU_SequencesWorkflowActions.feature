@@ -8,11 +8,11 @@ Feature: [BAU][P2][DNBES-178] BAU - Sequences And Workflow Actions - Defect ISO3
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
 
   @DNBES-178
   Scenario Outline: Corporate Customer
-    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    When I go to Case with alternate identifier: "DNBES-178-1"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I hove over element with title: "Create Customer"
     And I click element with label: "Corporate"
     And I enter value: "<value>" to text field: "COMPANY_NAME" in popup section
@@ -30,6 +30,7 @@ Feature: [BAU][P2][DNBES-178] BAU - Sequences And Workflow Actions - Defect ISO3
 
   @DNBES-178
   Scenario: Personal Customer
+    When I go to Case with alternate identifier: "DNBES-178-1"
     When I link Case to New Customer as Main Subject with customerId: "10801050000"
     And I create Altinn Report with caseReasons: "Annet"
     And I Submit to Altinn

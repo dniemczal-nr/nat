@@ -2427,16 +2427,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      */
-    @And("^I see: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
+    @Then("^I see: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
     public void iSeeRowsInSection(String rowNumber, String sectionName) {
-        String xpath = ".//table//div[@id='" + sectionName
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table[@id='"
-                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] "
-                + "| .//table[@id='" + sectionName
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[text()='"
-                + sectionName + "']/ancestor::div";
-        utils.waitForElementVisibility(By.xpath(xpath));
-        assertThat(driver.findElements(By.xpath(xpath)).size()).isEqualTo(Integer.parseInt(rowNumber));
+        WebElement section = utils.getSectionByName(sectionName);
+        String rowsXpath = "//tr[contains(@role, 'row')][contains(@class, 'even') or contains(@class, 'odd')]";
+        utils.waitForElementVisibility(By.xpath(rowsXpath));
+        assertThat(section.findElements(By.xpath(rowsXpath)).size()).isEqualTo(Integer.parseInt(rowNumber));
     }
 
     /**
@@ -4514,10 +4510,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
         try {
             utils.waitForElementVisibility(By.xpath(xpath));
+            iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
         } catch (NoSuchElementException | TimeoutException e) {
             System.out.println("There is no such label");
         }
-        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
+
     }
 
     /**

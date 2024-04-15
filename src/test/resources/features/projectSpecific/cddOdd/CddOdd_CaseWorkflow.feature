@@ -125,16 +125,6 @@ Feature: [BASE][P1] CDD ODD - Case Workflow
     And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
     And I logout from application
 
-  @DNBPLATMIG-2847
-  Scenario: [DNBPLATMIG-2847] Check if Case permission only is able to see the Comments from previous Investigation tab
-    When I log into application by login: "user_case_all_dom" and password: "Password1"
-    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-    And I go to Case with id: "[CASE_NAME]"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    Then I do not see tab with label: "Comments from previous investigations"
-    And I logout from application
-
   @DNBPLATMIG-3057
   Scenario Outline: [AC S1][DNBPLATMIG-3057] Check Case UI when open case from CDD/ODD Alert by click on Case name on Alert Management tab
     When I log into application by login: "admin" and password: "password"

@@ -12,13 +12,13 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed after Create Altinn Report -  preparing Alerts
-    When I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
 
     Examples:
-      | domain                    | customer     |
-      | AML - Employee            | SAMI ELSSEID |
+      | description       | customer     |
+      | DNBPLATMIG-3174-1 | SAMI ELSSEID |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed after Create Altinn Report - Linking <type> Alert to <customer>
@@ -82,8 +82,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status | customer     | customer2          | poSelectedNumberA_B               |
-      | AML - Employee            | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
+      | domain         | status | customer     | customer2       | poSelectedNumberA_B             |
+      | AML - Employee | Triage | SAMI ELSSEID | HASSAN STAREJJI | 13001050000 - , HASSAN STAREJJI |
 
   @DNBPLATMIG-3174
   Scenario Outline: CDD Case - removed after Create Altinn Report
@@ -127,8 +127,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status              | customer         | customer2          | poSelectedNumberA_B               |
-      | CDD - Customer Acceptance | Under Investigation | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
+      | domain                    | status              | customer       | customer2  | poSelectedNumberA_B       |
+      | CDD - Customer Acceptance | Under Investigation | CHARLES TAYLOR | IRIS SHORT | 16001050000 - SHORT, IRIS |
 
   @DNBPLATMIG-3174
   Scenario Outline: WLM Case - removed after Create Altinn Report
@@ -166,21 +166,21 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                | status | customer         |
-      | WLM - Employee        | New    | Jens Stoltenberg |
+      | domain         | status | customer         |
+      | WLM - Employee | New    | Jens Stoltenberg |
 
     # before
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report -  preparing Alerts
-    When I create new Alert with alertDescription: "test", type: "<domain>", organizationUnit: "Norway Eiendom", score: "99"
+    When I go to Alert with description: "<description>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I logout from application
 
     Examples:
-      | domain                    | customer     |
-      | AML - Suspicious Activity | SAMI ELSSEID |
-      | AML - Manual              | SAMI ELSSEID |
+      | description       | customer     |
+      | DNBPLATMIG-3174-2 | SAMI ELSSEID |
+      | DNBPLATMIG-3174-3 | SAMI ELSSEID |
 
   @DNBPLATMIG-3174
   Scenario Outline: AML Case - removed before Create Altinn Report - <domain>
@@ -267,8 +267,8 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                    | status              | customer         |
-      | CDD - Employee            | New                 | Jens Stoltenberg |
+      | domain         | status | customer         |
+      | CDD - Employee | New    | Jens Stoltenberg |
 
   @DNBPLATMIG-3174
   Scenario Outline: WLM Case - removed before Create Altinn Report
@@ -305,5 +305,5 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Common - Case Entity Links - Customer remov
     And I logout from application
 
     Examples:
-      | domain                | customer         |
-      | WLM - Sanctions & PEP | HENRY CAVILL     |
+      | domain                | customer     |
+      | WLM - Sanctions & PEP | HENRY CAVILL |

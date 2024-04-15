@@ -86,10 +86,9 @@ Feature: [Common][P1] Common - Alerts workflow
     And I logout from application
 
   @DNBPLATMIG-1762
-  Scenario: [DNBPLATMIG-1762] Alert automatically assigned to the last user (Norwegian Controller) - AML Alert
+  Scenario Outline: [DNBPLATMIG-1762] Alert automatically assigned to the last user (Norwegian Controller) - AML Alert
     When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I go to Alert with description: "<description>"
     And I click Key Action button with label: "Close"
     And I select value: "Suspicious activity. Sent to AMLU for further investigation." from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
@@ -97,18 +96,15 @@ Feature: [Common][P1] Common - Alerts workflow
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     When I logout from application
     And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-    And I select current date to
-    And I click button with label: "Search"
-    And I wait for end of the processing
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I go to Alert with description: "<description>"
     And I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see value: "aml controller" in field: "pairRight fieldspan_AML__AssignedTo"
     And I logout from application
+
+    Examples:
+      | description     |
+      | DNBPLATMIG-1762 |
 
   @DNBPLATMIG-3073
     @DNBPLATMIG-3147
@@ -164,5 +160,5 @@ Feature: [Common][P1] Common - Alerts workflow
     And I logout from application
 
     Examples:
-      | domain                |
-      | WLM - Employee        |
+      | domain         |
+      | WLM - Employee |

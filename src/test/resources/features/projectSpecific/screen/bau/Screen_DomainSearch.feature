@@ -10,12 +10,6 @@ Feature: [BAU][P2] Screen BAU - Domains Search Details
   @DNBES-13
   Scenario: [DNBES-13] AML - Employee in My Minor Group
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom"
-    And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
-    And I enter value: "Test Minor Group" to text field: "NAME"
-    And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Norway Eiendom" from dropdown list with name: "ORGUNIT"
-    And I click button with label: "Save"
     And I select menu option: "Group Work->All Minor Groups" to call screen
     And I click button with label: "Clear"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"

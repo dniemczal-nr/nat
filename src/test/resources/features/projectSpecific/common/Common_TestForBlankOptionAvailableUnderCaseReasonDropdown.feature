@@ -9,16 +9,6 @@ Feature: [BASE][P1][DNBPLATMIG-2819] Test for blank option available under Case 
     Given I open environment
 
   @DNBPLATMIG-2819
-  Scenario Outline: Creating AML Case
-    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    And I create new Case with narrativeCase: "DNBPLATMIG-2819", type: "<type>", organizationUnit: "Norway Eiendom"
-    And I logout from application
-
-    Examples:
-      | type                      |
-      | AML - Suspicious Activity |
-
-  @DNBPLATMIG-2819
   Scenario Outline: Validation of empty dropdown
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen

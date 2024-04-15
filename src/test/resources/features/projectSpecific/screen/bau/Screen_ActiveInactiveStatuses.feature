@@ -8,9 +8,9 @@ Feature: [BAU][P2][DNBES-16] Screen BAU - Active Inactive statuses
     Given I open environment
 
   @DNBES-16
-  Scenario: The Change Case Type and Change Reported By buttons must be active, but inactive when status is Altinn Accepted and Closed
+  Scenario Outline: The Change Case Type and Change Reported By buttons must be active, but inactive when status is Altinn Accepted and Closed
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Denmark LC"
+    And I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "* "
     Then I see case status: "Under Investigation"
     When I select tab: "Case Details" in Assemble and View Case Information menu
@@ -62,3 +62,7 @@ Feature: [BAU][P2][DNBES-16] Screen BAU - Active Inactive statuses
     And I see html attribute: disabledButton in button with label: "Change Reported By"
     And I see html attribute: disabledButton in button with label: "Update Case Details"
     And I logout from application
+
+    Examples:
+      | altID    |
+      | DNBES-16 |

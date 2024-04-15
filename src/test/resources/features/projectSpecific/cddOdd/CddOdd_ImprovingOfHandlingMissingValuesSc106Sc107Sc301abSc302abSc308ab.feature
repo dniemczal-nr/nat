@@ -30,6 +30,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
   @DNBPLATMIG-5590
   Scenario Outline: Validation if needed scenarios are present in the customer CDD Risk tab
+    # Requirements changed, SC301a and SC301b are disabled see DNBPLATMIG-5799
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click element by id: "<id>"
@@ -41,8 +42,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       # Geography
       | 760105000 | DNB_CRR_PillarGeoDetailstab | SC308a Incorporation in AML risk country (Customer)      |
       | 760105000 | DNB_CRR_PillarGeoDetailstab | SC308b Incorporation in Tax Haven country (Customer)     |
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | SC301a Business Location in AML risk country (Customer)  |
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | SC301b Business Location in Tax Haven country (Customer) |
       # Customer
       | 760105000 | DNB_CRR_PillarCusDetailstab | SC106 Entity type                                        |
       | 760105000 | DNB_CRR_PillarCusDetailstab | SC107 Industry                                           |
@@ -115,6 +114,7 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
   @DNBPLATMIG-5590_2
   Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Geography Pillar
+     # Requirements changed, SC301a and SC301b are disabled see DNBPLATMIG-5799
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Geography Pillar
@@ -125,8 +125,6 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
     Examples:
       | custID    | value                                                                         |
-      #  SC301a and SC301b
-      | 760105000 | Customer Business Location (main address): AA not defined in the Shared List. |
       #  SC308a and SC309b
       | 760105000 | Customer Country of Incorporation: YY not defined in the Shared List.         |
 

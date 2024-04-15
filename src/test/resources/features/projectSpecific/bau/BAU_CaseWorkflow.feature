@@ -12,7 +12,7 @@ Feature: [BAU][P2] BAU - Case Workflow
   @DNBES-24
     @DNBPLATMIG-2989
   Scenario Outline: [AC S1][DNBES-24][DNBPLATMIG-2989] Altinn review status case can be closed and reopened in key actions
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I go to Case with alternate identifier: "<altID>"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
     And I create Altinn Report with caseReasons: "Annet"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.CASE.STATUS.ALTINN_REVIEW.ACTIONS"
@@ -30,11 +30,11 @@ Feature: [BAU][P2] BAU - Case Workflow
     And I logout from application
 
     Examples:
-      | domain                    |
-      | AML - External Employee   |
-      | CDD - Customer Acceptance |
-      | ODD - Employee            |
-      | WLM - Sanctions & PEP     |
+      | altID        |
+      | DNBES-24 AML |
+      | DNBES-24 CDD |
+      | DNBES-24 ODD |
+      | DNBES-24 WLM |
 
   @DNBES-23
   Scenario: [DNBES-23] Altinn accepted timestamp should be present

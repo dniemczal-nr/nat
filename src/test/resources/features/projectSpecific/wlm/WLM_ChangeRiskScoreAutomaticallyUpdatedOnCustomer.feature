@@ -155,7 +155,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
     Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
-    And I see: "<numberOfRowsCDD>" rows in section: "CDD_CDDScoreHistory_listTable"
+    And I see "<numberOfRowsCDD>" rows in table with ID: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME |
@@ -163,7 +163,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | Automated Rescore after Exclude in a WLM alert | CommentText | 1          | Audit Log    |
       | admin lastname                                 | performedBy | 1          | Audit Log    |
       | Match Excluded                                 | Reason      | 1          | Audit Log    |
-    And I see: "<numberOfRowsAuditLog>" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
+    And I see "<numberOfRowsAuditLog>" rows in table with ID: "EIM_CustHistoryAuditLogMatchingList_listTable"
     And I logout from application
 
     Examples:
@@ -191,7 +191,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
     Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
-    And I see: "<numberOfRowsCDD>" rows in section: "CDD_CDDScoreHistory_listTable"
+    And I see "<numberOfRowsCDD>" rows in table with ID: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME |
@@ -199,7 +199,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | Automated Rescore after Exclude in a WLM alert | CommentText | 1          | Audit Log    |
       | admin lastname                                 | performedBy | 1          | Audit Log    |
       | Match Excluded                                 | Reason      | 1          | Audit Log    |
-    And I see: "<numberOfRowsAuditLog>" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
+    And I see "<numberOfRowsAuditLog>" rows in table with ID: "EIM_CustHistoryAuditLogMatchingList_listTable"
     And I logout from application
 
     Examples:
@@ -216,7 +216,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
     Then I wait and refresh after rescore, check value with name: "Automated Rescore after Exclude in a WLM alert"
-    And I see: "3" rows in section: "CDD_CDDScoreHistory_listTable"
+    And I see "3" rows in table with ID: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME |
@@ -224,7 +224,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
       | Automated Rescore after Exclude in a WLM alert | CommentText | 1          | Audit Log    |
       | admin lastname                                 | performedBy | 1          | Audit Log    |
       | Match Excluded                                 | Reason      | 1          | Audit Log    |
-    And I see: "2" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
+    And I see "2" rows in table with ID: "EIM_CustHistoryAuditLogMatchingList_listTable"
     And I logout from application
 
     Examples:
@@ -270,7 +270,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on tab with part of label: "PEP Risk Relationship Evaluation"
     And I click button with label: "Update"
     And I click on tab with part of label: "Audit Logs"
-    Then I see: "8" rows in section: "WLM_AuditLogs_New_EimInt_v47_listTable"
+    Then I see: "8" rows in section: "Audit Logs"
     When I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see in dropdown with name: "ROLE_PEP_TYPE" selected values: "<PEPrisk>", "-"
@@ -278,14 +278,14 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     Then I see page with title: "Risk Evaluated Relationships"
     When I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Submit"
-    Then I see: "1" rows in section: "DNB_SearchResultRiskEvaluatedRelationship_interactiveListTable"
+    Then I see "1" rows in table with ID: "DNB_SearchResultRiskEvaluatedRelationship_interactiveListTable"
     When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
     And I wait and refresh after rescore
     And I wait and refresh after rescore
-    Then I see: "4" rows in section: "CDD_CDDScoreHistory_listTable"
+    Then I see "4" rows in table with ID: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
-    Then I see: "4" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
+    Then I see "4" rows in table with ID: "EIM_CustHistoryAuditLogMatchingList_listTable"
     And I logout from application
 
     Examples:

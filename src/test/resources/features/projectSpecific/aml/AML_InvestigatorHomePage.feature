@@ -27,7 +27,7 @@ Feature: [AML][P2][DNBPLATMIG-1694] Investigator Home Page
 
     Examples:
       | custID      |
-      | 92010500000 |
+      | 91010500000 |
 
   @DNBPLATMIG-1694
   Scenario Outline: [DNBPLATMIG-1694] I check HomePage for Investigators - status: <status>

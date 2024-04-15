@@ -10,17 +10,21 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] BAU - Case Processing Customer Acc
     And I log into application by login: "admin" and password: "password"
 
   @DNBES-88_1
-  @DNBPLATMIG-1268_1
-  Scenario: Validating warning message
-    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+    @DNBPLATMIG-1268_1
+  Scenario Outline: Validating warning message
+    When I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I go to Case with alternate identifier: "<altID>"
     And I am getting Case ID from main content on Case Details Page
-    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Case"
     And I enter value: "[CUSTOMER_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see warning containing message: "The customer with this Customer ID is not linked to the case."
     And I logout from application
+
+    Examples:
+      | altID    |
+      | DNBES-88 |
 
   @DNBES-88_2
   @DNBPLATMIG-1268_2
@@ -36,7 +40,7 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] BAU - Case Processing Customer Acc
     And I click icon button with hint: "Link an account to the Case"
     And I enter value: "[CUSTOMER_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I select first Account checkbox on Accounts Page
     And I get first Account Id on Search Accounts Page and store it as variable: "accountId"
     # Button with label Save. Standard method throws NotInterceptedException, because there are unvisible elements
     # under the same xpath
