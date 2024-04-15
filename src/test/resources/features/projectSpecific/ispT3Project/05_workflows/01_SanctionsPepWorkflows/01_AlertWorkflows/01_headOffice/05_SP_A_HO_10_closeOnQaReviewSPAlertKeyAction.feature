@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_10 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_10 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_HO_Workflows
-@T3_05_HO_10
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_10
 
 Feature: 05 Workflows - 10 - Close on QA Review S&P alerts (key action)
 

@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_08 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_08 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_HO_Workflows
-@T3_05_HO_08
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_08
 
 Feature: 05 Workflows - 08 - QA Review on an Released L1 S&P alert (key action)
 

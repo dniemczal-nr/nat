@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_07 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_07 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_HO_Workflows
-@T3_05_HO_07
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_07
 
   #TODO update Customer name to get single match only!
   #Only one path, being tested for only single match, without excluding,

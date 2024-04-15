@@ -1,17 +1,17 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_03 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_02 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_HO_Workflows
-@T3_05_HO_03
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_02
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
-Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
+Feature: 05 Workflows - 02 - Assign to me a new S&P alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'assign to me' an Alert as mass action
+  Scenario Outline: Checking if user with permissions can 'Assign to me' an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -25,7 +25,8 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
     And I wait here for: "5" seconds
 #    To select single/multiple match
     And I filter results by "Description" column with "HOUDARY" value
-    And I click on Assign To Me link on the All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
@@ -34,6 +35,6 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
-    #      | user  | assignedBy  | assignToUser | customerName     |
+#      | user  | assignedBy  | assignToUser | customerName     |
 #      | admin | System User | System User  | multipleMatching |
 #      | admin | System User | System User  | singleMatching   |

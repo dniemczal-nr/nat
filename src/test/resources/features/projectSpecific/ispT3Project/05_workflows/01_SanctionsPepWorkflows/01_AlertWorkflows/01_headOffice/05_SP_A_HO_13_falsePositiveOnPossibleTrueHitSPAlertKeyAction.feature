@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_12 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_13 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_HO_Workflows
-@T3_05_HO_12
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_13
 
-Feature: 05 Workflows - 12 - Reopen on QA Review S&P alerts (key action)
+Feature: 05 Workflows - 13 - False positive on Possible True Hit S&P alerts (key action)
 
   Background:
     Given I open NetReveal Environment
