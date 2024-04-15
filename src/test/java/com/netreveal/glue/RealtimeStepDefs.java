@@ -62,26 +62,10 @@ public class RealtimeStepDefs {
     }
 
     @Then("I save the response for saved customer")
-    public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
-        Thread.sleep(2500);
+    public void iSaveTheResponseForSavedCustomer() {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
-        response = mqHandler.getMsgContaining(enumeration, customerId);
-        for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
-            System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
-            Thread.sleep(2500);
-            enumeration = mqHandler.getMessages(outputQueue);
-            response = mqHandler.getMsgContaining(enumeration, customerId);
-        }
+        response = mqHandler.getResponseContaining(outputQueue, customerId);
     }
-
-    @Then("I save the latest response for saved customer")
-    public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
-        outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
-        response = mqHandler.getMsgContaining(enumeration, customerId);
-    }
-
 
     @Then("^I assert that \"([^\"]*)\" is contributing for saved customer with \"([^\"]*)\"$")
     public void iAssertThatIsContributingForSavedCustomerWith(String tagName, String tagContent) throws ParserConfigurationException, IOException, SAXException {

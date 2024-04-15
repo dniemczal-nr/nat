@@ -1,11 +1,10 @@
 package com.netreveal.support;
 
-import com.ibm.mq.jms.*;
-import com.ibm.msg.client.wmq.*;
+import com.ibm.mq.jms.MQConnectionFactory;
+import com.ibm.msg.client.wmq.WMQConstants;
 
 import javax.jms.*;
-import java.util.*;
-import javax.jms.Queue;
+import java.util.Enumeration;
 
 public class MqHandler {
     private final int port;
@@ -33,14 +32,10 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        MessageProducer mProducer = session.createProducer(session.createQueue(queueName));
-        TextMessage textMessage = session.createTextMessage(message);
-        mProducer.send(textMessage);
-        mProducer.close();
-        session.close();
-        connection.close();
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd); Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE); MessageProducer mProducer = session.createProducer(session.createQueue(queueName))) {
+            TextMessage textMessage = session.createTextMessage(message);
+            mProducer.send(textMessage);
+        }
     }
 
     public Enumeration<?> getMessages(String queueNm) throws JMSException {
@@ -50,12 +45,64 @@ public class MqHandler {
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        Connection connection = connectionFactory.createConnection(userId, userPwd);
-        connection.start();
-        Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-        Queue queue = session.createQueue(queueNm);
-        QueueBrowser browser = session.createBrowser(queue);
-        return browser.getEnumeration();
+        Enumeration<?> toReturn;
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd)) {
+            connection.start();
+            try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
+                Queue queue = session.createQueue(queueNm);
+                try (QueueBrowser browser = session.createBrowser(queue)) {
+                    toReturn = browser.getEnumeration();
+                }
+            }
+        }
+        return toReturn;
+    }
+
+    public String getResponseContaining(String outputQueue, String customerId) {
+        try {
+            Thread.sleep(2500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+
+
+        try {
+            connectionFactory.setHostName(hostname);
+            connectionFactory.setPort(port);
+            connectionFactory.setChannel(channel);
+            connectionFactory.setQueueManager(queueManager);
+            connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        try (Connection connection = connectionFactory.createConnection(userId, userPwd)) {
+
+            connection.start();
+            try (Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
+
+                Queue queue = session.createQueue(outputQueue);
+                try (QueueBrowser browser = session.createBrowser(queue)) {
+
+                    Enumeration<?> enumeration = browser.getEnumeration();
+                    String latestMessageContaining = "";
+                    while (enumeration.hasMoreElements()) {
+                        Message message = (Message) enumeration.nextElement();
+                        if (message instanceof TextMessage) {
+                            String payload = ((TextMessage) message).getText();
+                            if (payload.contains(customerId) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                                latestMessageContaining = payload;
+                            }
+                        }
+                    }
+                    return latestMessageContaining;
+                }
+            }
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
@@ -64,6 +111,7 @@ public class MqHandler {
             Message message = (Message) enumeration.nextElement();
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
+                System.out.println(payload);
                 if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                     latestMessageContaining = payload;
                 }

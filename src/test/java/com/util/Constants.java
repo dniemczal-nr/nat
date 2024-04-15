@@ -21,10 +21,8 @@ public class Constants {
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiEnvironment = "qa3";
-    public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
-    public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
+    public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
+    public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
@@ -56,8 +54,7 @@ public class Constants {
     public static final String sSmbdServerUserName = "smbdServerUserName";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition80026";
     public static final String sSmbdTransactionDirectory = "/opt/netreveal_smbd/amldet/data/SUSPICIOUS_ACTIVITY/transactions/transactions_80026";
-    public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
-            + "/waiting";
+    public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
@@ -75,6 +72,8 @@ public class Constants {
     public static final String sCustomerTemplateBatch = "20200531000000|80026_PROSPECT_IRR_IRR_KD_002|80026|80026_PROSPECT_IRR_IRR_KD_002||||||80026_PROSPECT_IRR_IRR_KD_002||||||||||||||||CZ|CZ|CZ||||||||||||P|ACTIVE|||||||||||||||||||||||||||||||||||||||||RETAIL|||||||||||||||||||||||||||||FI||||||||||||||0||||||||||||||||Y\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
+    public static final String sCusBibOneQueueName = "cusBibOneQueueName";
+    public static final String sCusCibOneQueueName = "cusCibOneQueueName";
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sMqPort = "mqPort";
