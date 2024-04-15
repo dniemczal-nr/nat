@@ -27,6 +27,7 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
+    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
