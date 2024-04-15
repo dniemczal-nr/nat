@@ -9,33 +9,26 @@ Feature: 05 Workflows - 13 - False positive on Possible True Hit S&P alerts (key
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'Close' QAed Alerts as mass action
+  Scenario Outline: Checking if user with permissions can 'False Positive' 'Possible true hit' Alerts as key action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value              |
-      | Alert ID        | WS%                |
-      | Active/Inactive | Active             |
-      | Status          | QA Review (WLM SP) |
-      | Type/Sub-Type   | Sanctions & PEP    |
+      | field           | value             |
+      | Alert ID        | WS%               |
+      | Active/Inactive | Active            |
+      | Status          | Possible True Hit |
+      | Type/Sub-Type   | Sanctions & PEP   |
     And I filter results by "Description" column with "HOUDARY" value
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Reopen"
+    And I select key action type: "False Positive"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Pending"
-#    As anticipated by the ISP, the alert should go back to the original status L1/L2
-#    Pending is temporary, but reflects current specification state
-#    Then I assert that Alert status is "Possible True Hit"
-    And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the alert is assigned to a "<assignToUser>" if it was unassigned
-    And I assert that the assigner did not change if the alert was assigned already
-    And I assert that the alert is assigned by a "<assignedBy>" if it was unassigned
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      | reason          |
-      | admin | System User | System User  | System User | Suspected Match |
+      | user  | lastBy      | reason                         |
+      | admin | System User | Further investigation required |
