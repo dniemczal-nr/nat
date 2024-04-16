@@ -28,9 +28,8 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD - Unlinking permission denied
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD - Unlinking permission denied - preparing data for test_user_case_cddreadonly
     When I log into application by login: "admin" and password: "password"
-######    Preparing Test Data
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -64,7 +63,7 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
-    And I store value in field: "CASE_NAME"
+    And I am getting Case ID from main content on Case Details Page
 #    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
 #    And I click icon button with hint: "Attach File"
 #    And I enter value: "Test document" to text field: "DOCUMENT_NAME"
@@ -75,11 +74,17 @@ Feature: [BASE][P1] CDD ODD - Case Access Roles Read Only CDD
     And I click Key Action button with label: "Link to a New Minor Group"
     And I enter value: "Test_Minor_Group_CDD" to text field: "NAME"
     And I click button with label: "Save"
-    ## Test
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
+
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD - Unlinking permission denied
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    And I go to Customer with id: "[SUBJECT_SRC_REF_ID]"
-    And I enter value: "[CASE_NAME]" to filter field: "Name"
-    And I click on link in row: "1" in field " CASE_NAME" in section name: "Cases"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I do not see icon button with hint: "Send notification"
     And I do not see icon button with hint: "Link an Alert to the Case"
 #    And I click element with label: "Current Alerts"

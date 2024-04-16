@@ -146,3 +146,7 @@ Feature: CDD ODD - prerequirements
       | 1      | DNBPLATMIG-5517_Customer.xml                |
       # CustId: TESTMAINXX with connected parties
       | 1      | DNBPLATMIG-5668_customerWithConnParties.xml |
+      # CustId: DNBPLATMIG5799
+      | 1      | DNBPLATMIG-5799_Customer.xml                |
+      # CustId: DNNODNBPLATMIG5825
+      | 1      | DNBPLATMIG-5825_Customer.xml                |

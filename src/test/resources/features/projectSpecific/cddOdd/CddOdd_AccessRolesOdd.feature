@@ -68,7 +68,7 @@ Feature: [BASE][P1] CDD ODD - Access Roles ODD
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
-    And I enter value: "<altID>" to text field: "NAME"
+    And I enter value: "<altID>" to text field: "ALTERNATE_CASE_ID"
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
