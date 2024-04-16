@@ -3,9 +3,8 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_06
+#  2.3.3.8
 
-  #TODO update with relevant users, assigning other users etc.
-  #TODO NM L1 Analyst Maker
 Feature: 05 Workflows - 06 - False positive on an assigned S&P alert (key action)
 
   Background:

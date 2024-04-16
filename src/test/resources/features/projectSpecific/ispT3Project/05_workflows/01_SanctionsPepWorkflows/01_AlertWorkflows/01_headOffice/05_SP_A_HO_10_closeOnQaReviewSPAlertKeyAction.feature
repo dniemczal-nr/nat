@@ -3,6 +3,7 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_10
+  #  2.3.3.15
 
 Feature: 05 Workflows - 10 - Close on QA Review S&P alerts (key action)
 

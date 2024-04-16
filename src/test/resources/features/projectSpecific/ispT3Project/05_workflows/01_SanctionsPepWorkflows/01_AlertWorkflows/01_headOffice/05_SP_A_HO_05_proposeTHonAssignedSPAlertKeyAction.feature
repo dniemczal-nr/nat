@@ -3,9 +3,8 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_05
+#  2.3.3.7
 
-  #TODO update with relevant users, assigning other users etc.
-  #TODO NM L1 Analyst Maker
 Feature: 05 Workflows - 05 - Propose true hit on assigned S&P alert (key action)
 
   Background:

@@ -3,9 +3,8 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_04
+#  2.3.3.4
 
-  #TODO update with relevant users, assigning other users etc.
-  #TODO NM L1 Analyst Maker
 Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
 
   Background:

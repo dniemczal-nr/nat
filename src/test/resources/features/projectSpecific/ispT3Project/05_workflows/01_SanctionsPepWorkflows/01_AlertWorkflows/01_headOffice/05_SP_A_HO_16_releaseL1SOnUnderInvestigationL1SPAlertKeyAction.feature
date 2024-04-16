@@ -3,6 +3,7 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_16
+#  2.3.3.20
 
 Feature: 05 Workflows - 16 - Release L1 on Under Investigation L1 alerts (key action)
 

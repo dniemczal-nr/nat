@@ -3,9 +3,8 @@
 @T3Workflows
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_07
+#  2.3.3.11
 
-  #TODO update Customer name to get single match only!
-  #Only one path, being tested for only single match, without excluding,
 Feature: 05 Workflows - 07 - Release L1 on an False Positive S&P alert (key action)
 
   Background:
