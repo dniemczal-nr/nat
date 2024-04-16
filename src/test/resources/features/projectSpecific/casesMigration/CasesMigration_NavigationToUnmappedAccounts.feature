@@ -16,11 +16,11 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Cases Migration - User should not
     And I logout from application
 
     Examples:
-      | query                                                                                    | selectedValues                        | fromValues                                                            | caseName       | caseName2     | accountNo | accountNo2           |
+      | query                                                                                    | selectedValues                        | fromValues                                                            |
       # AltInn
-      | update H_MT2_ACCOUNTS set account_id_77=null where ACT_NO='CC2222'                       | hc.case_identifier, hc.case_name,ha.* | H_MT2_ACCOUNTS ha inner join h_cases hc on ha.case_key=hc.case_key    | (H) Leiv Erdal | (H) RANA RANA | CC2222    | REFACCTEST7620090105 |
+      | update H_MT2_ACCOUNTS set account_id_77=null where ACT_NO='CC2222'                       | hc.case_identifier, hc.case_name,ha.* | H_MT2_ACCOUNTS ha inner join h_cases hc on ha.case_key=hc.case_key    |
        # Non-AltInn
-      | update H_LINKED_ACCOUNTS set account_id_77=null where case_key=44058 and account_id='10' | hc.case_identifier,hc.case_name, ha.* | H_LINKED_ACCOUNTS ha inner join h_cases hc on ha.case_key=hc.case_key | (H) Leiv Erdal | (H) RANA RANA | CC2222    | REFACCTEST7620090105 |
+      | update H_LINKED_ACCOUNTS set account_id_77=null where case_key=44058 and account_id='10' | hc.case_identifier,hc.case_name, ha.* | H_LINKED_ACCOUNTS ha inner join h_cases hc on ha.case_key=hc.case_key |
 
 
   @DNBPLATMIG-4296_2
@@ -45,11 +45,11 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Cases Migration - User should not
     And I logout from application
 
     Examples:
-      | accountNo             | pageTitle                                   |
+      | accountNo             | pageTitle                                          |
       # AltInn
-      | REFACCTEST7620090105  | EIM: Account: RANA                          |
+      | REFACCTEST7620090105  | EIM: Account: Emilie Haavi                         |
       # Non-AltInn
-      | REFACCTEST19220090105 | EIM: Account: MOHAMED AOUADI AL-AOUADI(192) |
+      | REFACCTEST10620090105 | EIM: Account: MARKO MILISEVIC MILISEVIC MARKO(106) |
 
 
 
