@@ -221,8 +221,8 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
       | admin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager                    | is              | is           |
       | admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager                  | is              | is           |
-      | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
-      | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
+      | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager                   | is              | is           |
+      | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager                     | is              | is           |
              # Administration
       | admin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
@@ -258,7 +258,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
       | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
                   # Processing
-      | admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                            | is              | is           |
+      | admin | Watchlist Manager->Processing->Ad hoc Lookup                             | Ad hoc Lookup                            | is              | is           |
       | admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                         | is              | is           |
       | admin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing                 | is              | is           |
       | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is              | is           |

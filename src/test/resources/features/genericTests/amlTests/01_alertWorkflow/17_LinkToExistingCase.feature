@@ -19,7 +19,7 @@ Feature: AML - 017 - Alert - Link an Alert to existing Case on Alert Details Pag
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Link to Existing Case" on Alert Details Page

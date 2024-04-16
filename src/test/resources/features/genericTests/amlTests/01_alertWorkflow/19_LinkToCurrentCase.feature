@@ -42,4 +42,4 @@ Feature: AML - 019 - Alert - Link an Alert to current Case
 
     Examples:
       | user  | status |
-      | admin | New    |
+      | admin | Triage |

@@ -19,7 +19,7 @@ Feature: AML - 011 - Alert - Close an Alert as suspicious using Key Action on Al
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Close as Suspicious" on Alert Details Page
