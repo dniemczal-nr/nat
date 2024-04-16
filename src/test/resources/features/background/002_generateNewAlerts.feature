@@ -16,6 +16,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I select value: "GenericTransaction" from dropdown list with name: "DS_ID"
     And I click button with label: "Change"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_name_mvf_0"
+    And I enter value: "<accountType>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_type_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
     And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
@@ -23,81 +24,82 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Then I see value: "Message Details" in field: "WLM_AlertDetailsMessageDetails_EimInt_v46tab"
 
     Examples:
-      | users | values         |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Kaitlyn Heaphy |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
-      | admin | Jan Kowalski   |
+      | users | values         | accountType |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Kaitlyn Heaphy | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
+      | admin | Adam Kowalski  | P           |
 
   @GenerateSanPepAlerts
   Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
