@@ -5,7 +5,7 @@
 @T3_05_SP_A_HO_18
 #2.3.3.21
 
-Feature: 05 Workflows - 18 - Release L1 on Under Investigation L1 alerts (key action)
+Feature: 05 Workflows - 18 - Link to New Case on Under Investigation L2 alerts (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -19,20 +19,29 @@ Feature: 05 Workflows - 18 - Release L1 on Under Investigation L1 alerts (key ac
       | field           | value                  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investigation L1 |
+      | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Release L1 (S)"
-    And I click on stay on this alert checkbox
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    Then I assert that Alert status is "Released L1 (S)"
+    And I select key action type: "Link to New Case"
+    #Create case
+    And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | WLM                |
+      | Organization Unit | Group              |
+    Then I assert that Workflow completion success message is visible on Confirmation page
+    #Navigate back to alert
+    And I am going back to current Alert
+    And I assert that Alert status is "Linked"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | reason                       | lastBy        |
-      | admin | To be reviewed by supervisor | L1 Supervisor |
+      | user  | lastBy        |
+      | admin | L1 Supervisor |
