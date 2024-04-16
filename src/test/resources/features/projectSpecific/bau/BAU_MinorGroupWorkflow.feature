@@ -12,7 +12,7 @@ Feature: [BAU][P2][DNBES-259] BAU - Minor Group Workflow
   Scenario Outline: Key Actions in Minor Group
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Minor Groups" to call screen
-    And I enter value: "<minorGroupName>" to text field: "NAME"
+    And I enter value: "<minorGroupName>" to text field: "MINORGROUP_NAME"
     And I click button with label: "Search"
     Then I see value: "admin lastname" in field: "pairRight fieldspan_EIM_CreateMinorGroupDetails_AssignedTo"
     And I see Minor Group status: "New"

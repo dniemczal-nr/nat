@@ -36,7 +36,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I enter value: "DNB Login" to filter field: "Role"
     Then I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     When I click icon button with hint: "[Alt+B] Back"
-    And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "DNB_base_GroupName_filterCell"
+    And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "Group Name"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
     And I enter value: "DNB Lock Manager" to filter field: "Role"
