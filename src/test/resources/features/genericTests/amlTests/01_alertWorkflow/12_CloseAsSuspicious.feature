@@ -19,7 +19,7 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious in Open AML Alerts tab
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I select first alert checkbox in Open AML Alerts on Alert Details Page

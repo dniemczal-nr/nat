@@ -19,7 +19,7 @@ Feature: AML - 013 - Alert - Link an Alert to new Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Link to New Case" on Alert Details Page

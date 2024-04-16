@@ -19,7 +19,7 @@ Feature: AML - 016 - Alert - Link an Alert to existing Case on All Alerts Page (
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to Existing Case Mass Action
     And I continue linking to existing Case Mass action on Alert Details Page

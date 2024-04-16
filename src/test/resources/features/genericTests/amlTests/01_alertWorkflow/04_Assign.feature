@@ -19,7 +19,7 @@ Feature: AML - 004 - Alert - Assign an Alert using Related Cases pop-up hyperlin
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first Main Customer link of alert on All Alerts Page
     And I navigate to "Cases" tab on Customer Details Page

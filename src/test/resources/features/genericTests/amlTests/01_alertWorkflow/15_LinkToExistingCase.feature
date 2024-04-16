@@ -20,7 +20,7 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first Main Customer link of alert on All Alerts Page
     And I navigate to "Cases" tab on Customer Details Page

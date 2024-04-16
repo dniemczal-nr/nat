@@ -19,7 +19,7 @@ Feature: AML - 007 - Alert - Assign an Alert using 'Assign to me' hyperlink on O
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | Status          | Triage                    |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I assign Alert to me (using hyperlink) on Alert Details Page
