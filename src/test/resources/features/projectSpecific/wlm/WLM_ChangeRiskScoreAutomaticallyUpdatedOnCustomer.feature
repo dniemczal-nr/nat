@@ -80,6 +80,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I hove over Key Actions
     And I click button with label: "Disprove"
     And I click button with label: "Save"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
     And I click on tab with part of label: "Audit Logs"
     Then I see following values in table
       | VALUE    | FIELD NAME        | ROW NUMBER | SECTION NAME |
