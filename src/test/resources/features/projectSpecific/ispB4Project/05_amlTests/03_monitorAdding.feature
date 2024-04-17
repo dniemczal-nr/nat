@@ -19,11 +19,11 @@ Feature: 03 Testing scenario DS01 - UI actions
 
   Scenario Outline: I insert account monitors to the monitoring list
     When I insert the monitor for the following account
-      | <accountId> | <toTimestamp> | <fromTimestamp> | <orgunit> |
+      | <accountId> | <toTimestamp> | <fromTimestamp> | <orgunit> | <accountRefId> |
 
     Examples:
-      | accountId                | toTimestamp    | fromTimestamp  | orgunit |
-      | AUTO_DS02HO_P01_ACC | 20200531000000 | 20200428000000 | 80026   |
-      | AUTO_DS02HO_P02_ACC | 20200531000000 | 20200428000000 | 80026   |
-      | AUTO_DS02HO_N01_ACC | 20200531000000 | 20200428000000 | 80026   |
-      | AUTO_DS02HO_N02_ACC | 20200428000000 | 20200229000000 | 80026   |
+      | accountId           | toTimestamp    | fromTimestamp  | orgunit | accountRefId         |
+      | AUTO_DS02HO_P01_ACC | 20200531000000 | 20200428000000 | 80026   | AUTO_DS02HO_P01_AREF |
+      | AUTO_DS02HO_P02_ACC | 20200531000000 | 20200428000000 | 80026   | AUTO_DS02HO_P02_AREF |
+      | AUTO_DS02HO_N01_ACC | 20200531000000 | 20200428000000 | 80026   | AUTO_DS02HO_N01_AREF |
+      | AUTO_DS02HO_N02_ACC | 20200428000000 | 20200229000000 | 80026   | AUTO_DS02HO_N02_AREF |

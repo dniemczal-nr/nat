@@ -34,15 +34,16 @@ public class AmlDatabaseStepDefs {
         List<String> myMonitorDefinition = monitorDefinition.get(0);
         String query = """
                 insert into account_monitoring_list
-                (account_id, list_id, expiry_date, creation_timestamp, organisational_unit)
+                (account_id, list_id, expiry_date, creation_timestamp, organisational_unit, account_source_ref_id)
                 values ('%s',
                 (select shared_list_id from shared_list where name = 'AccountMonitoringList'
                 and application_domain_id = (select ID from domains where name = 'AML - Suspicious Activity')),
                 to_date ('%s', 'YYYY-MM-DD HH24:MI:SS'), to_timestamp ('%s',
-                'YYYY-MM-DD HH24:MI:SS.FF'), '%s')""".formatted(myMonitorDefinition.get(0),
+                'YYYY-MM-DD HH24:MI:SS.FF'), '%s', '%s')""".formatted(myMonitorDefinition.get(0),
                 myMonitorDefinition.get(1),
                 myMonitorDefinition.get(2),
-                myMonitorDefinition.get(3));
+                myMonitorDefinition.get(3),
+                myMonitorDefinition.get(4));
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeInsertStatementAndCommit(query);
     }
