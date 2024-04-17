@@ -26,8 +26,8 @@ Feature: Project Specific - 377 - Check alert in DB after creation and Assign to
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
     And I enter value: "CDD%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    When I run action: "Assign To Me" with reason: ""
-    Then I click element by text: "Assign"
+#    When I run action: "Assign To Me" with reason: ""
+    And I click element by text: "Assign"
     And I enter value: "test cddinvestigator" to text field: "USER_NAME"
     And I click element by id: "Search"
     And I click on link with text: "test cddinvestigator"
