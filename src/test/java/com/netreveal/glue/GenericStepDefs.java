@@ -2368,4 +2368,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//span[text()='" + label + "']");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+
+    @Then("I assert that I can see any element with text {string}")
+    public void iAssertThatICanSeeAnyElementWithText(String text) {
+        By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
 }
