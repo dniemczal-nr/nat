@@ -45,17 +45,17 @@ Feature: [CRR2024] Transaction contributions scaling method change
     And I go to Customer with id: "DNNODNBPLATMIG5825"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
-    When I click on tab with label: "Transactions "
-    Then I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "1"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "2"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "3"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "4"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "5"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "6"
+    When I click on tab with label: "Transactions (X)"
+    Then I see line of information with text: "<value>" under scenario with name: "SC509 Sum of cash transaction amount in" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC510 Sum of cash transaction amount out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC516 Sum of crypto transactions out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC514 Sum of remittance services transactions out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC515 Sum of crypto transactions in" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC513 Sum of remittance services transactions in" on CDD Risk Page
 
     Examples:
-      | user  | password | comment         | value                    | first_value                                     |
-      | admin | password | DNBPLATMIG-5825 | Scaled risk value: 19.42 | Aggregated over last 12 MONTHS on PartyID level |
+      | user  | password | comment         | value                    |
+      | admin | password | DNBPLATMIG-5825 | Scaled risk value: 19.42 |
 
   @DNBPLATMIG-5825
   Scenario: Perform inserts into database
@@ -69,14 +69,14 @@ Feature: [CRR2024] Transaction contributions scaling method change
     And I go to Customer with id: "DNNODNBPLATMIG5825"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
-    When I click on tab with label: "Transactions "
-    Then I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "1"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "2"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "3"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "4"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "5"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<first_value>" and rowNo: "6"
+    When I click on tab with label: "Transactions (X)"
+    Then I see line of information with text: "<value>" under scenario with name: "SC509 Sum of cash transaction amount in" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC510 Sum of cash transaction amount out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC516 Sum of crypto transactions out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC514 Sum of remittance services transactions out" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC515 Sum of crypto transactions in" on CDD Risk Page
+    And I see line of information with text: "<value>" under scenario with name: "SC513 Sum of remittance services transactions in" on CDD Risk Page
 
     Examples:
-      | user  | password | comment           | value                   | first_value                                     |
-      | admin | password | DNBPLATMIG-5825_2 | Scaled risk value: 6.66 | Aggregated over last 12 MONTHS on PartyID level |
+      | user  | password | comment           | value                   |
+      | admin | password | DNBPLATMIG-5825_2 | Scaled risk value: 6.66 |

@@ -23,11 +23,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on tab with label: "Geography (X)"
-    Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "Contact Person / Disponent main address & contact address:" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
+    Then I see line of information with text: "Contact Person / Disponent main address & contact address:" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." under scenario with name: "<scenario>" on CDD Risk Page
     And I logout from application
 
     Examples:
@@ -62,11 +61,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on tab with label: "Geography (X)"
-    Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "Contact Person / Disponent main address & contact address:" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
+    Then I see line of information with text: "Contact Person / Disponent main address & contact address:" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." under scenario with name: "<scenario>" on CDD Risk Page
     And I logout from application
 
     Examples:
@@ -102,11 +100,10 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on tab with label: "Geography (X)"
-    Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "Contact Person / Disponent main address & contact address:" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
-    And I see value: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Contact Person / Disponent main address & contact address:" and rowNo: "<rowNo>"
+    Then I see line of information with text: "Contact Person / Disponent main address & contact address:" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "<role> Id: <connPartyId>, <role> Name: <connPartyName>, Role Name(s): <roleName>" under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Main Address: <mainAddress>. Risk Level: <riskLevelMainAddress>." under scenario with name: "<scenario>" on CDD Risk Page
+    And I see line of information with text: "Contact Address: <contactAddress>. Risk Level: <riskLevelContactAddress>." under scenario with name: "<scenario>" on CDD Risk Page
     And I logout from application
 
     Examples:
@@ -119,17 +116,26 @@ Feature: [CDDODD][P2][DNBPLATMIG-5668] Improve handling of missing values SC304a
     # Validation of customer without connected parties
 
   @DNBPLATMIG-5668_4
+  Scenario Outline: Running rescore on the customer without connected parties
+    When I go to Customer with id: "<custID>"
+    And I run rescore on current customer with specified comment: "<comment>"
+    Then I wait and refresh after rescore, check value with name: "<comment>"
+    And I logout from application
+
+    Examples:
+      | custID      | comment                          |
+      | 0101070004B | DNBPLATMIG-5668 not conn parties |
+
+  @DNBPLATMIG-5668_4
   Scenario Outline: Validation of customer without connected parties
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Geography tab
     And I click element by id: "DNB_CRR_PillarGeoDetailstab"
-    Then I see value: "SC304a Address in a AML Country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
-    And I see value: "SC304b Address in Tax Haven country Contact Person Disponent" in field: "cell_CDD_ContributionCheckName_1" in the table
-    And I see value: "Missing data field input." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Missing data field input." and rowNo: "1"
-    And I see value: "Missing data field input." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Missing data field input." and rowNo: "2"
+    Then I see line of information with text: "<value>" under scenario with name: "<scenario>" on CDD Risk Page
     And I logout from application
 
     Examples:
-      | custID      |
-      | 0101070004B |
+      | custID      | scenario                                                     | value                     |
+      | 0101070004B | SC304a Address in a AML Country Contact Person Disponent     | Missing data field input. |
+      | 0101070004B | SC304b Address in Tax Haven country Contact Person Disponent | Missing data field input. |

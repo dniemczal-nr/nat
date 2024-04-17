@@ -538,9 +538,11 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     @When("^I refresh materialized view with name: \"([^\"]*)\"$")
     public void iRefreshMaterializedViewWithName(String name) {
-        String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
+        String procedure = "{call DBMS_SNAPSHOT.REFRESH('DNB_UPGRADE_LOT3_AT." + name + "', 'C')}";
+        //String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
         try {
-            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
+            //PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
+            PreparedStatement stm = DatabaseConnection.connection.prepareCall(procedure);
             stm.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
