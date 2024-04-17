@@ -54,7 +54,7 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
             try {
                 double initialScoreInt = Double.parseDouble(initialScore);
                 double weightInt = Double.parseDouble(weight);
-                weightedScoreFromOp = (initialScoreInt * weightInt) / 100;
+                weightedScoreFromOp = Math.round(initialScoreInt * weightInt) / 100.0;
             } catch (NumberFormatException e) {
                 weightedScoreFromOp = 0;
             }

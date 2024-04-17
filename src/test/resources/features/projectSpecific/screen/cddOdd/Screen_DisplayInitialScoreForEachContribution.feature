@@ -12,6 +12,7 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen CDD ODD - Display unweighted risk sco
 
   @DNBPLATMIG-5056_1
     @DNBPLATMIG-1993
+    @alamakota1
   Scenario Outline: CDD Risk tab
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
