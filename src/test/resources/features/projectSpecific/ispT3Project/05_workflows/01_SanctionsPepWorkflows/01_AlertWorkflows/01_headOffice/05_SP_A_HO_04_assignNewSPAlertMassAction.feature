@@ -10,7 +10,7 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'assign to me' an Alert as mass action
+  Scenario Outline: Checking if user with permissions can 'assign' an Alert as mass action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
