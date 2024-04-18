@@ -43,11 +43,12 @@ Feature: 05 Workflows - 19 - Link to Existing Case on Under Investigation L2 ale
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
+    And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy        | reason        |
-      | admin | L1 Supervisor | Doubt Present |
+      | user  | lastBy          | reason        |
+      | admin | L2 Investigator | Doubt Present |
