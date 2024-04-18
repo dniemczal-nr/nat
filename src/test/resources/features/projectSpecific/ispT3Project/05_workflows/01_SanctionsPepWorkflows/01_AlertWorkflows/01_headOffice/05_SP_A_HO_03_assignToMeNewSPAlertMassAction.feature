@@ -7,7 +7,7 @@
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
-Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
+Feature: 05 Workflows - 03 - Assign to me a new S&P alert (mass action)
 
   Background:
     Given I open NetReveal Environment
