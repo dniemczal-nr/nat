@@ -59,9 +59,9 @@ Feature: [CDD_ODD][P2][DNBPLATMIG-1841] Screen CDD ODD - Incorrect field naming 
     And I logout from application
 
     Examples:
-      | custID | side  |
-      | 999999 | Left  |
-      | 999999 | Right |
+      | custID      | side  |
+      | 1111075178A | Left  |
+      | 1111075178A | Right |
 
   @DNBPLATMIG-1841
   Scenario Outline: Validating visibility of CDD Risk Pillar Score field on CDD Risk tab
