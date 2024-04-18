@@ -17,7 +17,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
-    @MenuItems_Admin
+    @MenuItems_Adminq
     @OOTB_Permissions
     Examples:
       | user  | page                                                                     | title                                    | isItemAvailable | isStepActive |
@@ -58,8 +58,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Group Work                                                               |                                          | is              | is not       |
       | admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
+
       | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
-      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
+
+@WIP
+      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | is no              | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
       | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
