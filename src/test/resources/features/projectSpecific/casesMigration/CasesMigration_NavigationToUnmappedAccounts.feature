@@ -47,7 +47,7 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Cases Migration - User should not
     Examples:
       | accountNo             | pageTitle                                          |
       # AltInn
-      | REFACCTEST7620090105  | EIM: Account: Emilie Haavi                         |
+      | REFACCTEST7620090105  | EIM: Account: Emilie	Haavi                      |
       # Non-AltInn
       | REFACCTEST10620090105 | EIM: Account: MARKO MILISEVIC MILISEVIC MARKO(106) |
 
