@@ -148,7 +148,7 @@ public class WatchlistManagerStepDefs {
         if (!listFile.exists()) {
             throw new WebDriverException("->>>>>> File not found: " + listFile);
         }
-        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath().replace("\\", "/"));
+        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath().replace("./", ""));
         listsPage.chooseListLoadMethod(loadMethod);
     }
 }
