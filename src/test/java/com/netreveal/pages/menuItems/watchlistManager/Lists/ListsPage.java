@@ -18,6 +18,7 @@ public class ListsPage extends CommonNetRevealPage<ListsPage> {
     private WebElement loadMethodDropdown;
 
     public void passListFileUsingChooseFileButton(String filePath) {
+        System.out.println("pathhhhh:  " + filePath);
         chooseFileInput.sendKeys(filePath);
     }
 
