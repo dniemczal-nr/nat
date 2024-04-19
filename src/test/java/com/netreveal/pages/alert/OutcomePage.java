@@ -30,14 +30,6 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
         return new OutcomePage().get();
     }
 
-    public OutcomePage selectAddToExclusions() {
-        String value = hiddenInputExcluded.getAttribute("value");
-        if (value.equals("N")) {
-            waits.waitForElementToBeClickableAndClick(addToExclusionListLabel);
-        }
-        return this;
-    }
-
     public OutcomePage deselectAddToExclusion() {
         String value = hiddenInputExcluded.getAttribute("value");
         if (value.equals("Y")) {

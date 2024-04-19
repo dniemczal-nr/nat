@@ -29,7 +29,6 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
-    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -206,7 +205,7 @@ public class GroupWorkStepDefs {
 
     @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
     public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
-        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", 7);
     }
 
@@ -852,7 +851,7 @@ public class GroupWorkStepDefs {
 
     @When("^I store first available Case Name on All Cases Page$")
     public void iStoreFirstAvailableCaseNameOnAllDetailsPage() {
-        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.getAvailableCaseName("1");
     }
 
@@ -969,13 +968,13 @@ public class GroupWorkStepDefs {
 
     @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
     public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
-        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.unlinkAllCasesFromMinorGroup();
     }
 
     @When("I link another Case to this Minor Group on Minor Group Details Page")
     public void iLinkAnotherCaseToThisMinorGroupOnMinorGroupDetailsPage() {
-        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
         minorGroupDetailsPage.fillSearchCaseIdField("*0*");
         minorGroupDetailsPage.clickSearch();
@@ -1638,7 +1637,7 @@ public class GroupWorkStepDefs {
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
     public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("C");
+        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked();
     }
 
     @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")
@@ -1872,22 +1871,20 @@ public class GroupWorkStepDefs {
     @When("I continue reopening action selecting {string} to remove from Exclusion List on Alert Details Page")
     public void iContinueReopeningActionSelectingToRemoveFromExclusionListOnAlertDetailsPage(String removeOption) {
         switch (removeOption.toLowerCase()) {
-            case "all":
+            case "all" -> {
                 alertDetailsManualPage.chooseCheckbox("All");
                 alertDetailsManualPage.clickSave();
-                break;
-            case "none":
+            }
+            case "none" -> {
                 alertDetailsManualPage.chooseCheckbox("None");
                 alertDetailsManualPage.clickSave();
-                break;
-            case "select":
+            }
+            case "select" -> {
                 alertDetailsManualPage.chooseCheckbox("Select");
                 alertDetailsManualPage.clickSave();
                 alertDetailsManualPage.selectFirstCheckbox();
                 alertDetailsManualPage.clickSave();
-                break;
-            default:
-                break;
+            }
         }
     }
 
@@ -2277,7 +2274,7 @@ public class GroupWorkStepDefs {
 
     @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
     public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
-        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
                 .clickOnSearch()
                 .chooseUser();
