@@ -144,7 +144,7 @@ public class WatchlistManagerStepDefs {
     public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) throws IOException {
         listsPage = ListsPage.initListsPage();
         File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
-        listsPage.passListFileUsingChooseFileButton(listFile.getPath());
+        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath().replace("\\", "/"));
         listsPage.chooseListLoadMethod(loadMethod);
     }
 }
