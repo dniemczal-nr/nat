@@ -1,14 +1,14 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.alert.OutcomePage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -384,6 +384,13 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
+    @Then("I assert that Alert status did not change")
+    public void iAssertThatAlertStatusDidNotChange() {
+        String status = CommonDataHolder.getInstance().getAlertStatus();
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
     @When("I select key action {string} on CDD Alert Details Page")
     public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -730,8 +737,8 @@ public class GroupWorkStepDefs {
 
     @When("I click save in Outcome Window on Alert Details Page")
     public void iClickSaveInOutcomeWindowOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickSaveOutcome();
+        OutcomePage.initOutcomePage()
+                .clickSaveButton();
     }
 
     @When("^I perform an Outcome action in Individual Score Details Section "
@@ -746,8 +753,9 @@ public class GroupWorkStepDefs {
 
     @When("I select {string} as Outcome in Outcome Window on Alert Details Page")
     public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
+        OutcomePage
+                .initOutcomePage()
+                .selectOutcomeByText(outcome);
     }
 
     @When("I select {string} as Outcome Details in Outcome Window on Alert Details Page")
@@ -2124,11 +2132,20 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
+    /**
+     * Deselect add to exclusion by default to not have an issue with multi-match excluding,
+     * also stay on this alert, to not have to navigate back to the alert
+     */
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
-        AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
         utils = new Utils();
-        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillComment(comment)
+                .deselectAddToExclusion()
+                .selectStayOnThisAlertRadio();
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")

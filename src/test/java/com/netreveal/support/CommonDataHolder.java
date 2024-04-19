@@ -18,6 +18,7 @@ public class CommonDataHolder {
     private String firstAlertId;
     private String assignedToUser;
     private String assignedByUser;
+    private String alertStatus;
 
     private CommonDataHolder() {
         customerId = "";
@@ -140,5 +141,13 @@ public class CommonDataHolder {
 
     public String getAssignedByUser() {
         return assignedByUser;
+    }
+
+    public void setAlertStatus(String alertStatus) {
+        this.alertStatus = alertStatus;
+    }
+
+    public String getAlertStatus() {
+        return alertStatus;
     }
 }

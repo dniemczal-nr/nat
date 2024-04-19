@@ -2684,7 +2684,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillAndRememberCommentField(String comment) {
         commentField.sendKeys(comment);
-        scenarioDataContainer.putValue("Comment", comment);
     }
 
     public void selectMassKeyAction(String keyAction) {
@@ -2845,5 +2844,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             return qaReviewKeyActions.isEmpty();
         }
         throw new IllegalArgumentException("Code: %s unsupported.".formatted(keyAction));
+    }
+
+    public String getAlertStatus() {
+        return alertStatus.getText();
     }
 }

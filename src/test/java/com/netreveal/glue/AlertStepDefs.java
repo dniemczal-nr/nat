@@ -363,4 +363,11 @@ public class AlertStepDefs {
         commonDataHolder.setAssignedToUser(page.getAssignedToUser());
         commonDataHolder.setAssignedByUser(page.getAssignedByUser());
     }
+
+    @When("I remember alert status")
+    public void iRememberAlertStatus() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        commonDataHolder.setAlertStatus(page.getAlertStatus());
+    }
 }
