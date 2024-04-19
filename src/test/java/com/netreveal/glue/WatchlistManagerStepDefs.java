@@ -146,7 +146,7 @@ public class WatchlistManagerStepDefs {
         listsPage = ListsPage.initListsPage();
         File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
         if (!listFile.exists()) {
-            throw new WebDriverException("File not found: " + listFile);
+            throw new WebDriverException("->>>>>> File not found: " + listFile);
         }
         listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath().replace("\\", "/"));
         listsPage.chooseListLoadMethod(loadMethod);
