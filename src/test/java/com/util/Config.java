@@ -127,6 +127,10 @@ public class Config {
         return sTestDataFolderPath;
     }
 
+    public static String getStandardListsFolderPath() {
+        return sStandardListsFolderPath;
+    }
+
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
     }

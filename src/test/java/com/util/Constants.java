@@ -67,6 +67,7 @@ public class Constants {
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sStandardListsFolderPath = "./testFiles/watchlist/standardLists";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sAccountTestFilesPath = sTestDataAcquisitionFolderPath + "/ACCOUNTS";

@@ -2,12 +2,15 @@ package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
+import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -16,6 +19,8 @@ public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
+
+    private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
 
@@ -132,5 +137,13 @@ public class WatchlistManagerStepDefs {
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnModelRepositoryPage() {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         assertThat(modelRepositoryPage.isActionCompletedMessageVisible()).isTrue();
+    }
+
+    @When("I upload Standard List with name {string} and choose load method {string} on Lists Page")
+    public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) {
+        listsPage = ListsPage.initListsPage();
+        File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
+        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath());
+        listsPage.chooseListLoadMethod(loadMethod);
     }
 }
