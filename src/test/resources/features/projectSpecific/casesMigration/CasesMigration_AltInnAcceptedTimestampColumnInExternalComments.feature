@@ -48,7 +48,6 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4615] Cases Migration - Want a new colu
       | <externalComment> | cell_DNB_ExternalComment | 1          | Comments from previous investigations |
     And I logout from application
 
-
     Examples:
       | custID      | caseName              | externalComment |
-      | 92010500000 | (H) Kalland, Ragnhild | Test            |
+      | 11104804278 | (H) Kalland, Ragnhild | Test            |

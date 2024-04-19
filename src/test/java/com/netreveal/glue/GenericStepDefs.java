@@ -4514,7 +4514,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } catch (NoSuchElementException | TimeoutException e) {
             System.out.println("There is no such label");
         }
-
     }
 
     /**

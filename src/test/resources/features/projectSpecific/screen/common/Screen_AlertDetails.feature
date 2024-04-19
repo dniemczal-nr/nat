@@ -25,7 +25,11 @@ Feature: Screen Common - Alert Details
   Scenario Outline: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By
   and Assigned By in Alert Management (ODD)
     When I log into application by login: "<user>" and password: "Password1"
-    And I go to Alert with description: "<altID>"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I enter value: "* " to text field: "ALERT_IDENTIFIER"
+    And I click button with label: "Search"
+    And I enter value: "<description>" to filter field: "Description"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click on tab with label: "Alert Management"
     Then I see value: "Permission denied" in field: "fieldspan_EIM_SMPrintSummaryAssignedTo"
     And I see value: "Permission denied" in field: "fieldspan_CDD_LastUpdatedBy"
@@ -33,7 +37,7 @@ Feature: Screen Common - Alert Details
     And I logout from application
 
     Examples:
-      | altID               | user                 |
+      | description         | user                 |
       | DNBPLATMIG-3341 ODD | testuser_oddreadonly |
 
   @DNBPLATMIG-3341

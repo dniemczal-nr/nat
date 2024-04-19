@@ -19,7 +19,7 @@ Feature: Screen - prerequirements
     Examples:
       | number | fileName                      |
       # CustId: DNNO5015016
-      | 1      | DNBPLATMIG_5056_Customer.xml  |
+      | 1      | DNBPLATMIG-5056_Customer.xml  |
       # CustId: 3383tst01
       | 1      | DNBPLATMIG-4715_testData1.xml |
       # CustId: 02096044844_TEST_92 with alert

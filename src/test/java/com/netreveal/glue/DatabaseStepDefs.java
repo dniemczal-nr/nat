@@ -538,10 +538,28 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     @When("^I refresh materialized view with name: \"([^\"]*)\"$")
     public void iRefreshMaterializedViewWithName(String name) {
-        String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
+        String procedure = "{call DBMS_SNAPSHOT.REFRESH('DNB_UPGRADE_LOT3_AT." + name + "', 'C')}";
+        try {
+            PreparedStatement stm = DatabaseConnection.connection.prepareCall(procedure);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * This method is used when there is an error while standard method for refreshing materialized view.
+     * First it drops MV_DNB_EXT_AGG_TRX materialized view, and then creates it from scratch.
+     */
+    @When("^I refresh materialized view MV_DNB_EXT_AGG_TRX using workaround$")
+    public void iRefreshMaterializedViewMvDnbExtAggTrxUsingWorkaround() throws IOException {
+        String query = "drop materialized view \"DNB_UPGRADE_LOT3_AT\".\"MV_DNB_EXT_AGG_TRX\"";
         try {
             PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
             stm.executeUpdate();
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_1.sql");
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_2.sql");
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_3.sql");
         } catch (SQLException e) {
             e.printStackTrace();
         }

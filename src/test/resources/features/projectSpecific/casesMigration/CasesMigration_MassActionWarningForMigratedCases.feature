@@ -16,9 +16,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
 
     Examples:
       | custID      |
-      | 10801050000 |
-      | 10801050000 |
-      | 10801050000 |
+      | 65000000001 |
+      | 65000000001 |
+      | 65000000001 |
 
   @DNBPLATMIG-4327_1_AddNoteMixed
   Scenario Outline: [AC S12] All Cases Page - Add Note - Mixed
@@ -32,9 +32,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1              | message                                                                                        |
+      | case1             | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Sletner, Anita | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_1_AddNote77
   Scenario Outline: [AC S12] All Cases Page - Add Note - Only 7.7 cases
@@ -64,12 +64,12 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1              | icon                                | message                                                                                        |
+      | case1             | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Sletner, Anita | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_1_LinkingCase77
   Scenario Outline:  [AC S12] All Cases Page - Link to Current Case for 7.7 Cases
@@ -129,11 +129,11 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      | message                                |
+      | baseCaseName    | message                                |
       # Mixed - 7.7 and 6.5
       #| 1st case: (H) Kalland, Ragnhild     | 2nd case: MIDZI BERNARD (MUGENVA) A | baseCase: MIDZI BERNARD (MUGENVA) AMOS, AMOS | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | ABD AL HAFIZ, ABD | CFG-20009 - Workflow action completed. |
+      | Sagosen, Sander | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_2_RestMixed
   Scenario Outline: [AC S12] Case Details->Related Cases - Clicking rest of icons for mixed cases
@@ -149,12 +149,12 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1          | baseCaseName      | icon                                | message                                                                                        |
+      | case1             | baseCaseName    | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Send Notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Send Notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_2_LinkingCases77
   Scenario Outline: [AC S12] Case Details->Related Cases - Linking Cases for 7.7 Cases
@@ -170,9 +170,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      | icon                                | message                                |
+      | baseCaseName    | icon                                | message                                |
       #7.7
-      | ABD AL HAFIZ, ABD | Link selected cases to current case | CFG-20009 - Workflow action completed. |
+      | Sagosen, Sander | Link selected cases to current case | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_2_SendNotification77
   Scenario Outline: [AC S12] Case Details->Related Cases - Send Notification only 7.7
@@ -185,8 +185,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
   @DNBPLATMIG-4327_2_SendEmail77
   Scenario Outline: [AC S12] Case Details->Related Cases - Send Email only 7.7
@@ -199,8 +199,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
   @DNBPLATMIG-4327_2_CreateNewTask77
   Scenario Outline: [AC S12] Case Details->Related Cases - Create New Task only 7.7
@@ -213,8 +213,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
  # False failed. Shows One of the selected Cases is a Migrated Case. Manually works fine
   @DNBPLATMIG-4327_3_AddNote77
@@ -231,10 +231,10 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      | message                                                                                        |
+      | baseCaseName    | message                                                                                        |
             # Only 7.7
       # Manually - CFG-20009 - Workflow action completed.
-      | ABD AL HAFIZ, ABD | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | Sagosen, Sander | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_3_AddNoteMixed
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Add Note for mixed cases
@@ -250,9 +250,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1          | baseCaseName      | message                                                                                        |
+      | case1             | baseCaseName    | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_3_RestMixed
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Clicking rest of icons for mixed cases
@@ -269,12 +269,12 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1          | baseCaseName      | icon                                | message                                                                                        |
+      | case1             | baseCaseName    | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Send Notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | ABD AL HAFIZ, ABD | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Send Notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | Sagosen, Sander | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_3_LinkingCase77
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Linking Case for 7.7 Cases
@@ -291,9 +291,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      | icon                                | message                                |
+      | baseCaseName    | icon                                | message                                |
       # Only 7.7
-      | ABD AL HAFIZ, ABD | Link selected cases to current case | CFG-20009 - Workflow action completed. |
+      | Sagosen, Sander | Link selected cases to current case | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_3_SendNotification77
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Send Notification only 7.7
@@ -307,8 +307,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
   @DNBPLATMIG-4327_3_SendEmail77
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Send Email only 7.7
@@ -322,8 +322,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
   @DNBPLATMIG-4327_3_CreateNewTask77
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Create New Task only 7.7
@@ -337,8 +337,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | baseCaseName      |
-      | ABD AL HAFIZ, ABD |
+      | baseCaseName    |
+      | Sagosen, Sander |
 
   @DNBPLATMIG-4327_4_AddNote77
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Add Note for 7.7 Cases
@@ -357,7 +357,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     Examples:
       | custID      | message                                |
       # Only 7.7
-      | 10801050000 | CFG-20009 - Workflow action completed. |
+      | 65000000001 | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_4_AddNoteMixed
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Add Note for mixed Cases
@@ -374,9 +374,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1          | custID      | message                                                                                        |
+      | case1             | custID      | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Leiv Erdal | 10801050000 | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | 65000000001 | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_4_RestMixed
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Clicking rest of icons for mixed cases
@@ -392,12 +392,12 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     And I logout from application
 
     Examples:
-      | case1          | custID      | icon                                | message                                                                                        |
+      | case1             | custID      | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Leiv Erdal | 10801050000 | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | 10801050000 | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | 10801050000 | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Leiv Erdal | 10801050000 | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | 65000000001 | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | 65000000001 | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | 65000000001 | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Haavi, Emilie | 65000000001 | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_4_LinkingCase77
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Linking Case for 7.7 Cases
@@ -415,7 +415,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
     Examples:
       | custID      | icon                                | message                                |
       # Only 7.7
-      | 10801050000 | Link selected cases to current case | CFG-20009 - Workflow action completed. |
+      | 65000000001 | Link selected cases to current case | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_4_SendNotification77
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Send Notification only 7.7
@@ -430,7 +430,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
 
     Examples:
       | custID      |
-      | 10801050000 |
+      | 65000000001 |
 
   @DNBPLATMIG-4327_4_SendEmail77
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Send Email only 7.7
@@ -445,7 +445,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
 
     Examples:
       | custID      |
-      | 10801050000 |
+      | 65000000001 |
 
   @DNBPLATMIG-4327_4_CreateNewTask77
   Scenario Outline: [AC S12] Alert->Entities->Related Cases - Create New Task only 7.7
@@ -460,4 +460,4 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Cases Migration - Mass Actions sh
 
     Examples:
       | custID      |
-      | 10801050000 |
+      | 65000000001 |

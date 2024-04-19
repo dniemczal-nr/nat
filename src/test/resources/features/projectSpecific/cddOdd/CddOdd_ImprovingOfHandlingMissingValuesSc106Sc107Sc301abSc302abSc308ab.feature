@@ -5,46 +5,11 @@
 
 Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 SC107 SC301a SC301b SC302a SC302b SC308a SC308b
 
-  Background:
-    Given I open environment
-    And I log into application by login: "admin" and password: "password"
-
     # Prerequirements
     # Procedure adding entry added in the build
     # List refreshments added in prerequirements
 
     # Test
-
-  @DNBPLATMIG-5590
-  Scenario Outline: Initial rescoring
-    # When first entering customer, rescoring in not performed, so scenarios are not visible.
-    # That's why initial rescoring is needed.
-    When I go to Customer with id: "<custID>"
-    And I run rescore on current customer with specified comment: "<comment>"
-    Then I wait and refresh after rescore, check value with name: "<comment>"
-    And I logout from application
-
-    Examples:
-      | custID    | comment                           |
-      | 760105000 | DNBPLATMIG-5590 initial rescoring |
-
-  @DNBPLATMIG-5590
-  Scenario Outline: Validation if needed scenarios are present in the customer CDD Risk tab
-    # Requirements changed, SC301a and SC301b are disabled see DNBPLATMIG-5799
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    And I click element by id: "<id>"
-    Then I see value: "<scenario>" in field: "cell_CDD_ContributionCheckName" in the table
-    And I logout from application
-
-    Examples:
-      | custID    | id                          | scenario                                                 |
-      # Geography
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | SC308a Incorporation in AML risk country (Customer)      |
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | SC308b Incorporation in Tax Haven country (Customer)     |
-      # Customer
-      | 760105000 | DNB_CRR_PillarCusDetailstab | SC106 Entity type                                        |
-      | 760105000 | DNB_CRR_PillarCusDetailstab | SC107 Industry                                           |
 
     # Corporate customer null
 
@@ -61,7 +26,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
   @DNBPLATMIG-5590_1
   Scenario Outline: Rescoring corporate customer after update to null
-    When I go to Customer with id: "<custID>"
+    When I open environment
+    And I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
@@ -72,20 +39,22 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
   @DNBPLATMIG-5590_1
   Scenario Outline: Validation after changing values to null
-    When I go to Customer with id: "<custID>"
+    When I open environment
+    And I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click element by id: "<id>"
-    Then I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "<firstRow>"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "<secondRow>"
+    Then I see line of information with text: "<value>" under scenario with name: "<scenarioName>" on CDD Risk Page
     And I logout from application
 
     Examples:
-      | custID    | id                          | value                     | firstRow | secondRow |
+      | custID    | id                          | value                     | scenarioName                                         |
       # Geography
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | 1        | 2         |
-      | 760105000 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | 3        | 4         |
+      | 760105000 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | SC308a Incorporation in AML risk country (Customer)  |
+      | 760105000 | DNB_CRR_PillarGeoDetailstab | Missing data field input. | SC308b Incorporation in Tax Haven country (Customer) |
       # Customer
-      | 760105000 | DNB_CRR_PillarCusDetailstab | Missing data field input. | 1        | 2         |
+      | 760105000 | DNB_CRR_PillarCusDetailstab | Missing data field input. | SC106 Entity type                                    |
+      | 760105000 | DNB_CRR_PillarCusDetailstab | Missing data field input. | SC107 Industry                                       |
 
     # Corporate customer AA / XX / YY
 
@@ -103,7 +72,9 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
 
   @DNBPLATMIG-5590_2
   Scenario Outline: Rescoring corporate customer after update to AB / XX / YY
-    When I go to Customer with id: "<custID>"
+    When I open environment
+    And I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<comment>"
     Then I wait and refresh after rescore, check value with name: "<comment>"
     And I logout from application
@@ -115,33 +86,23 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
   @DNBPLATMIG-5590_2
   Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Geography Pillar
      # Requirements changed, SC301a and SC301b are disabled see DNBPLATMIG-5799
-    When I go to Customer with id: "<custID>"
+    When I open environment
+    And I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     # Geography Pillar
-    And I click element by id: "DNB_CRR_PillarGeoDetailstab"
-    Then I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "1"
-    And I see value: "<value>" in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "<value>" and rowNo: "2"
+    And I click element by id: "DNB_CRR_Pillar<pillarID>Detailstab"
+    Then I see line of information with text: "<value>" under scenario with name: "<scenarioName>" on CDD Risk Page
     And I logout from application
 
     Examples:
-      | custID    | value                                                                         |
-      #  SC308a and SC309b
-      | 760105000 | Customer Country of Incorporation: YY not defined in the Shared List.         |
+      | custID    | pillarID | value                                                                 | scenarioName                                         |
+      # Geography Pillar
+      | 760105000 | Geo      | Customer Country of Incorporation: YY not defined in the Shared List. | SC308a Incorporation in AML risk country (Customer)  |
+      | 760105000 | Geo      | Customer Country of Incorporation: YY not defined in the Shared List. | SC308b Incorporation in Tax Haven country (Customer) |
+      # Customer Pillar
+      | 760105000 | Cus      | Legal Entity Code: XX not defined in the Shared List.                 | SC107 Industry                                       |
+      | 760105000 | Cus      | Nace CODE: XX not defined in the Shared List.                         | SC106 Entity type                                    |
 
-
-  @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Customer Pillar
-    When I go to Customer with id: "<custID>"
-    And I click on tab with label: "CDD Risk"
-    # Customer Pillar
-    And I click element by id: "DNB_CRR_PillarCusDetailstab"
-    Then I see value: "Legal Entity Code: XX not defined in the Shared List." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Legal Entity Code: XX not defined in the Shared List." and rowNo: "1"
-    And I see value: "Nace CODE: XX not defined in the Shared List." in field: "cell_CDD_ContributionInfo_1" with multiple lines in the table with given first value: "Nace CODE: XX not defined in the Shared List." and rowNo: "1"
-    And I logout from application
-
-    Examples:
-      | custID    |
-      # Customer SC106 and SC107
-      | 760105000 |
 
     # TODO SC302a and SC302b. For that it's necessary to create several methods for configuration management.

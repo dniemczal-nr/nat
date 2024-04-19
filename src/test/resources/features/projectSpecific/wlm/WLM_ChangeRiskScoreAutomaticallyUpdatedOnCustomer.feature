@@ -80,6 +80,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I hove over Key Actions
     And I click button with label: "Disprove"
     And I click button with label: "Save"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
     And I click on tab with part of label: "Audit Logs"
     Then I see following values in table
       | VALUE    | FIELD NAME        | ROW NUMBER | SECTION NAME |
@@ -270,7 +271,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] WLM - Change risk score assessed on confirme
     And I click on tab with part of label: "PEP Risk Relationship Evaluation"
     And I click button with label: "Update"
     And I click on tab with part of label: "Audit Logs"
-    Then I see: "8" rows in section: "Audit Logs"
+    Then I see "8" rows in table with ID: "WLM_AuditLogs_New_EimInt_v47_listTable"
     When I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "PEP Risk Evaluation"
     Then I see in dropdown with name: "ROLE_PEP_TYPE" selected values: "<PEPrisk>", "-"

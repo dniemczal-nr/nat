@@ -7,6 +7,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -52,7 +54,7 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
             try {
                 double initialScoreInt = Double.parseDouble(initialScore);
                 double weightInt = Double.parseDouble(weight);
-                weightedScoreFromOp = (initialScoreInt * weightInt) / 100;
+                weightedScoreFromOp = Math.round(initialScoreInt * weightInt) / 100.0;
             } catch (NumberFormatException e) {
                 weightedScoreFromOp = 0;
             }
@@ -66,4 +68,16 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
         assertThat(viewXmlReportPage.getXmlValue(field).equals(value)).isTrue();
     }
 
+    /** Method which validates elements after <br> tag in the source page. Is very similar to
+     * iSeeValueInFieldWithMultipleLinesInTheTableWithGivenFirstValueAndRowNo() but here we use Scenario name
+     * to localize the element. */
+    @Then("^I see line of information with text: \"([^\"]*)\" under scenario with name: \"([^\"]*)\" on CDD Risk Page$")
+    public void iSeeLineOfInformationWithTextUnderScenarioWithNameOnCddRiskPage(String text, String scenarioName) {
+        String xpathTdClass = String.format("//td[contains(@class, 'cell_CDD_ContributionCheckName_1')]"
+                        + "[contains(text(), '%s')]//following-sibling::td[contains(@class, "
+                        + "'cell_CDD_ContributionInfo_1')]", scenarioName);
+        String[] texts = driver.findElement(By.xpath(xpathTdClass)).getText().split("\n");
+        List<String> textStr = new ArrayList<String>(Arrays.asList(texts));
+        assertThat(textStr.contains(text)).isTrue();
+    }
 }

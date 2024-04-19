@@ -62,8 +62,8 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I logout from application
 
     Examples:
-      | whereCondition                                                                                                                             |
-      | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND ROWNUM = 1 |
+      | whereCondition                                                                                                                                                           |
+      | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND A.CUSTOMER_ID IS NOT NULL AND ROWNUM = 1 |
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-2469

@@ -46,6 +46,7 @@ Feature: AML - prerequirements
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
     And I enter value: "<value>" to text field: "NAME"
     And I click button with label: "Save"
+    Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout from application
 
     Examples:

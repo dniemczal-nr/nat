@@ -248,7 +248,7 @@ Feature: [BAU][P2] BAU - Groups and Roles Details
     @DNBPLATMIG-3300
   Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - <newName>
     When I enter value: "<newName>" to filter field: "Group Name"
-    Then I see: "1" rows in section: "DNB_base_GroupList_interactiveListTable"
+    Then I see "1" rows in table with ID: "DNB_base_GroupList_interactiveListTable"
     When I click on link in row: "1" in field "NAME" in section name: "Groups"
     And I click element with label: "Roles"
     And I enter value: "<role>" to filter field: "Role"

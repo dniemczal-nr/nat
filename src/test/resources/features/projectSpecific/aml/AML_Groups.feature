@@ -9,7 +9,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-747
   @amlWithAdmin
-  Scenario: [DNBPLATMIG-34] User - AML Investigator and Control Home Pages
+  Scenario: [DNBPLATMIG-747] User - AML Investigator and Control Home Pages
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Auditing->Audit Log Search" to call screen
     Then I see page with title: "Audit Log Search"
@@ -36,7 +36,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I enter value: "DNB Login" to filter field: "Role"
     Then I see value: "DNB Login" in field: "ROLE_NAME" in row: "1" in section name: "Roles"
     When I click icon button with hint: "[Alt+B] Back"
-    And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "DNB_base_GroupName_filterCell"
+    And I enter value: "Prg-NR_Lock_Manager-DNB" to filter field: "Group Name"
     And I click on link in row: "1" in field "NAME" in section id: "DNB_base_GroupList"
     And I click element with label: "Roles"
     And I enter value: "DNB Lock Manager" to filter field: "Role"
@@ -65,7 +65,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     #  LOG IN AS ADMIN
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
-    And I type a value: "[LOGIN]" to filter field with id: "Users_Login"
+    And I enter value: "[LOGIN]" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section id: "DNB_base_userSearchResults"
     And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"

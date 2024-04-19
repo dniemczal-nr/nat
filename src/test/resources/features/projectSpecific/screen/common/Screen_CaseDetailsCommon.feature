@@ -96,6 +96,7 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I assign to me the current Alert if it is not already assigned to me
     And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I logout from application
 
