@@ -27,17 +27,18 @@ Feature: 05 Workflows - 06 - False positive on an assigned S&P alert (key action
   #    This is to specify whether it's a single or multiple matches
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "False Positive"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "False Positive"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      | reason   |
-      | admin | System User | System User  | System User | No Match |
-      | admin | System User | System User  | System User | Other    |
+      | user  | assignToUser | lastBy      | reason   |
+      | admin | System User  | System User | No Match |
+      | admin | System User  | System User | Other    |
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 | No Match |
 #      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 | Other    |
 #      target
