@@ -51,7 +51,6 @@ Feature: [CDD_ODD][P2][DNBPLATMIG-1841] Screen CDD ODD - Incorrect field naming 
     And I click on tab with label: "CDD Risk"
     And I click on link with text: "Risk Score Analysis"
     # First sorting to reset triggering scenario
-    And I am validating filtering for column with fieldname: "<string>" and value: "<string>"
     And I click on column header with label: "Check Name" in section with id: "DNB_CRR_PillarOvrAnalysisDetails<side>_listTable" to sort
     And I store value in field: "cell_CDD_ContributionCheckName_1" in row: "1" in section id: "DNB_CRR_PillarOvrAnalysisDetails<side>_listTable"
     And I click on column header with label: "Check Name" in section with id: "DNB_CRR_PillarOvrAnalysisDetails<side>_listTable" to sort

@@ -43,7 +43,6 @@ Feature: CDD ODD - prerequirements
   @DNBPLATMIG-5590_Prerequirements
   Scenario Outline: Validation if list added properly - Database
     When I select all values from "<tableName>" where "<condition>"
-    And I refresh materialized view with name: "<string>"
 
     Examples:
       | tableName                        | condition                     |

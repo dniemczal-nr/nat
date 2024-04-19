@@ -553,11 +553,13 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      */
     @When("^I refresh materialized view MV_DNB_EXT_AGG_TRX using workaround$")
     public void iRefreshMaterializedViewMvDnbExtAggTrxUsingWorkaround() throws IOException {
-        String procedure = "{call DBMS_SNAPSHOT.DROP_SNAPSHOT_LOG('DNB_UPGRADE_LOT3_AT'.'MV_DNB_EXT_AGG_TRX', FALSE)}";
+        String query = "drop materialized view \"DNB_UPGRADE_LOT3_AT\".\"MV_DNB_EXT_AGG_TRX\"";
         try {
-            PreparedStatement stm = DatabaseConnection.connection.prepareCall(procedure);
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
             stm.executeUpdate();
-            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX.sql");
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_1.sql");
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_2.sql");
+            iRunDbUpdateFromFile("CreatingMaterializedViewMV_DNB_EXT_AGG_TRX_3.sql");
         } catch (SQLException e) {
             e.printStackTrace();
         }
