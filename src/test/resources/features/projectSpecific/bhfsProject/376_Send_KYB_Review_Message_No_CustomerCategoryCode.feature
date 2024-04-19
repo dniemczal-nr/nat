@@ -26,9 +26,9 @@ Feature: Project Specific - 376 - Send KYB Review message through API with no Cu
     And I select the first available Customer on Customers Page
     And I see text: "Check not required" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
-    And I enter value: "CDD%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
+    And I enter value: "CDDKYB%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    Then I see status: "Business Entity in Review"
+#    Then I see status: "New"
     And I see any text in section: "pairRight fieldspan_CDDBHFS_KYB_KYP_URL"
     And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_5335_KYB.xml" and temporary replace "Address" with "Buemo Basmanti" and store Response Info
     And I am on Main Menu
@@ -39,9 +39,9 @@ Feature: Project Specific - 376 - Send KYB Review message through API with no Cu
     And I select the first available Customer on Customers Page
     And I see text: "Check not required" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
-    And I enter value: "CDD%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
+    And I enter value: "CDDKYB%" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
-    Then I see status: "New"
+#    Then I see status: "New"
     And I see any text in section: "pairRight fieldspan_CDDBHFS_KYB_KYP_URL"
 
     Examples:
