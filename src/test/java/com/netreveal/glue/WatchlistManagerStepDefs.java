@@ -142,8 +142,8 @@ public class WatchlistManagerStepDefs {
     @When("I upload Standard List with name {string} and choose load method {string} on Lists Page")
     public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) {
         listsPage = ListsPage.initListsPage();
-        File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
-        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath());
+        String listFileLocalPath = Config.getStandardListsFolderPath() + File.separator + standardListName;
+        listsPage.passListFileUsingChooseFileButton(listFileLocalPath);
         listsPage.chooseListLoadMethod(loadMethod);
     }
 }
