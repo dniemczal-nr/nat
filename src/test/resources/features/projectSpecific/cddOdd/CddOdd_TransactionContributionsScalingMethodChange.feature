@@ -30,7 +30,8 @@ Feature: [CRR2024] Transaction contributions scaling method change
 
   @DNBPLATMIG-5825
   Scenario Outline: Refresh materialized view
-    When I refresh materialized view with name: "<view_name>"
+    When I refresh materialized view MV_DNB_EXT_AGG_TRX using workaround
+    #When I refresh materialized view with name: "<view_name>"
     Examples:
       | view_name          |
       | MV_DNB_EXT_AGG_TRX |
