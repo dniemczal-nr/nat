@@ -11,6 +11,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -140,10 +141,10 @@ public class WatchlistManagerStepDefs {
     }
 
     @When("I upload Standard List with name {string} and choose load method {string} on Lists Page")
-    public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) {
+    public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) throws IOException {
         listsPage = ListsPage.initListsPage();
         File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
-        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath());
+        listsPage.passListFileUsingChooseFileButton(listFile.getPath());
         listsPage.chooseListLoadMethod(loadMethod);
     }
 }
