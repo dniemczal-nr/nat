@@ -9,10 +9,8 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.WebDriverException;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -142,13 +140,10 @@ public class WatchlistManagerStepDefs {
     }
 
     @When("I upload Standard List with name {string} and choose load method {string} on Lists Page")
-    public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) throws IOException {
+    public void iImportStandardListWithNameOnListPage(String standardListName, String loadMethod) {
         listsPage = ListsPage.initListsPage();
-        File listFile = new File(Config.getStandardListsFolderPath() + File.separator + standardListName);
-        if (!listFile.exists()) {
-            throw new WebDriverException("->>>>>> File not found: " + listFile);
-        }
-        listsPage.passListFileUsingChooseFileButton(listFile.getAbsolutePath());
+        String listFileLocalPath = Config.getStandardListsFolderPath() + File.separator + standardListName;
+        listsPage.passListFileUsingChooseFileButton(listFileLocalPath);
         listsPage.chooseListLoadMethod(loadMethod);
     }
 }
