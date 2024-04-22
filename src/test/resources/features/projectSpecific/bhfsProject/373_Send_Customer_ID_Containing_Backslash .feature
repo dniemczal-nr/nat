@@ -24,7 +24,6 @@ Feature: Project Specific - 373 - Check if customer containing backslash was cre
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
 
-
     Examples:
       | user    |
       | admin   |
