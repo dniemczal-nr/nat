@@ -17,7 +17,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     When I open menu item: "<page>" - step "<isStepActive>" active
     Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
-    @MenuItems_Adminq
+    @MenuItems_Admin
     @OOTB_Permissions
     Examples:
       | user  | page                                                                     | title                                    | isItemAvailable | isStepActive |
@@ -58,10 +58,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Group Work                                                               |                                          | is              | is not       |
       | admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
-
       | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
-
-@WIP
       | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | is no              | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
@@ -71,7 +68,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Back Office                                                              |                                          | is              | is not       |
       | admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
       | admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
-      | admin | Back Office->Subjects->Counterparties                                    | Search Counterparties                    | is              | is           |
+      | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
       | admin | Back Office->Events                                                      | Search Events                            | is              | is           |
