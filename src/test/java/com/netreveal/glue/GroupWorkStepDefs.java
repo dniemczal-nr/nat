@@ -750,7 +750,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSaveOutcome();
     }
 
-    @When("I select {string} as Outcome in Outcome Window on Alert Details Page")
+    @When("^I select \"(.*)\" as Outcome in Outcome Window on Alert Details Page$")
     public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
         OutcomePage
                 .initOutcomePage()

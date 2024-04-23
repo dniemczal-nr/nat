@@ -4,6 +4,8 @@
 @T3_SP_A_HO_Workflows
 @T3_05_SP_A_HO_12
   #  2.3.3.16
+    # TODO QA FLAG on Alert Details screen
+
 
 Feature: 05 Workflows - 12 - Reopen on QA Review S&P alerts (key action)
 
