@@ -8,7 +8,7 @@
 Feature: NetReveal login permission procedure tests per user
 
   Background:
-    Given I open NetReveal Environment
+    Given I set connection with 1 BATCH serve
 
   Scenario Outline: NetReveal login and logout test for user: "<user>"
     When I log into NetReveal as "<user>"
