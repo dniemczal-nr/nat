@@ -414,6 +414,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
     private List<WebElement> accountFields;
 
+    @FindBy(xpath = "//label[contains(text(), 'Internal')]//preceding-sibling::input")
+    private WebElement documentClassificationInternal;
+
     private final String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public boolean verifyCaseCreatedSuccessfully() {
@@ -671,6 +674,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(documentNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
+        documentClassificationInternal.click();
         scenarioDataContainer.putValue("documentName", uniqueText);
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
