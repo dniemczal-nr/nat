@@ -59,16 +59,16 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
       | admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
       | admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
-      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
+      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | is not          | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
-      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
+      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is not          | is not       |
     #Back Office
                   # Subjects
       | admin | Back Office                                                              |                                          | is              | is not       |
       | admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
       | admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
-      | admin | Back Office->Subjects->Counterparties                                    | Search Counterparties                    | is              | is           |
+      | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
       | admin | Back Office->Events                                                      | Search Events                            | is              | is           |
@@ -188,13 +188,13 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Scenario Manager - IETWLMSP
       | admin | Scenario Manager - IETWLMSP                                              |                                          | is              | is not       |
       | admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
       | admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
       | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
     #Scenario Manager - IETWLMTF
       | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
       | admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
       | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder

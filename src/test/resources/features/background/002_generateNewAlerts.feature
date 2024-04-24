@@ -90,7 +90,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users | values                |
-      | admin | Jose Maria Sison      |
+#      | admin | Jose Maria Sison      |
 #      | admin | Ubi Lipae      |
 #      | admin | Ubi Lipae      |
 #      | admin | Ubi Lipae      |

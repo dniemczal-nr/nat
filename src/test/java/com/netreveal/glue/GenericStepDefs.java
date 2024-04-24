@@ -562,6 +562,76 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I check and add example entity")
+    public void iCheckAndAddExampleEntity() throws Throwable {
+        if (driver.findElements(By.xpath("//span[contains(text(),'Han Jolo')]")).isEmpty()) {
+            String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
+            iWaitHereForSeconds("3");
+            driver.findElement(By.xpath(addRow)).click();
+            driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
+            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY ID')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(entityId)).sendKeys("1001");
+            String lastName = "//span/input[ancestor::div/span/label[contains(text(),'LASTNAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(lastName)).sendKeys("Solo");
+            String firstName = "//span/input[ancestor::div/span/label[contains(text(),'FIRSTNAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(firstName)).sendKeys("Han");
+            String wholeName = "//span/input[ancestor::div/span/label[contains(text(),'WHOLENAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(wholeName)).sendKeys("Han Solo");
+            String title = "//span/input[ancestor::div/span/label[contains(text(),'TITLE')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(title)).sendKeys("Capt.");
+            String addrCity = "//span/input[ancestor::div/span/label[contains(text(),'ADDR CITY')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(addrCity)).sendKeys("Rebel");
+            String addrCtry = "//span/input[ancestor::div/span/label[contains(text(),'ADDR CTRY')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(addrCtry)).sendKeys("Poland");
+            String birthCity = "//span/input[ancestor::div/span/label[contains(text(),'BIRTH CITY')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(birthCity)).sendKeys("Poland");
+            String gender = "//span/input[ancestor::div/span/label[contains(text(),'GENDER')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(gender)).sendKeys("Male");
+            String language = "//span/input[ancestor::div/span/label[contains(text(),'LANGUAGE')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(language)).sendKeys("Polish");
+            driver.findElement(By.xpath("//input[contains(@id,'submit')]")).click();
+            driver.switchTo().parentFrame();
+        }
+
+        if (driver.findElements(By.xpath("//span[contains(text(),'Leia Organa')]")).isEmpty()) {
+            String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
+            iWaitHereForSeconds("3");
+            driver.findElement(By.xpath(addRow)).click();
+            driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
+            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY ID')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(entityId)).sendKeys("1002");
+            String lastName = "//span/input[ancestor::div/span/label[contains(text(),'LASTNAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(lastName)).sendKeys("Organa");
+            String firstName = "//span/input[ancestor::div/span/label[contains(text(),'FIRSTNAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(firstName)).sendKeys("Leia");
+            String wholeName = "//span/input[ancestor::div/span/label[contains(text(),'WHOLENAME')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(wholeName)).sendKeys("Leia Organa");
+            String title = "//span/input[ancestor::div/span/label[contains(text(),'TITLE')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(title)).sendKeys("Princess");
+            String gender = "//span/input[ancestor::div/span/label[contains(text(),'GENDER')]]"
+                    + "[not(contains(@class,'textbutton'))]";
+            driver.findElement(By.xpath(gender)).sendKeys("Female");
+            driver.findElement(By.xpath("//input[contains(@id,'submit')]")).click();
+            driver.switchTo().parentFrame();
+        }
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
