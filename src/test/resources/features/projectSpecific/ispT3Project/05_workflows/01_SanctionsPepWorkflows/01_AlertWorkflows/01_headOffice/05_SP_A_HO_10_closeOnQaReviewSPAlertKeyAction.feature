@@ -24,14 +24,15 @@ Feature: 05 Workflows - 10 - Close on QA Review S&P alerts (key action)
     And I filter results by "Description" column with "HOUDARY" value
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Close"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I save the alert ID in the file "qaReview.txt"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      | reason                         |
-      | admin | System User | System User  | System User | Match Confirmed Release |
+      | user  | lastBy      | reason                  |
+      | admin | System User | Match Confirmed Release |

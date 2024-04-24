@@ -18,8 +18,8 @@ Feature: 05 Workflows - 11 - QA review mass action on Released L1 S&P alert func
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
-      | Status          | New             |
+      | Active/Inactive | Inactive        |
+      | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
       | Assigned To     | <assignToUser>  |
     And I wait here for: "5" seconds

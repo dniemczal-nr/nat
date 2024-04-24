@@ -18,7 +18,7 @@ Feature: 05 Workflows - 10 - QA Review a Released L1 S&P alert functionality
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
+      | Active/Inactive | Inactive          |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
 #    To select single match alert
