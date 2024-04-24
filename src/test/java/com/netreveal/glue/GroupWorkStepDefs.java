@@ -571,7 +571,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I am searching for all alerts with status \"(.*)\" on All Alerts Page$")
-    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String status) {
+    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String ignoredStatus) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.openAdditionalAttributesSection();

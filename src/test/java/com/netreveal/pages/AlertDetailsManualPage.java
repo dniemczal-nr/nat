@@ -19,8 +19,6 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
-    private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
-            + "Actions100_dd_icon";
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
@@ -29,8 +27,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement keyActionHover;
     @FindBy(xpath = "//span[contains(@id,'SuspiciousSave')]")
     private WebElement closeAsSuspiciousSavePopupButton;
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]")
-    private WebElement outcomeDropdown;
     @FindBy(xpath = "//select[contains(@name,'OUTCOME_DETAILS')]")
     private WebElement outcomeDetailsOptions;
     @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
@@ -1215,7 +1211,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectTaskLinked() {
         int i = 2;
-        boolean found = false;
+        boolean found;
         while (true) {
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
@@ -1915,8 +1911,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (randomNumMonth.length() == 1) {
             randomNumMonth = "0" + randomNumMonth;
         }
-        String randomDate = randomNumDay + "/" + randomNumMonth + "/" + randomNumYear;
-        return randomDate;
+        return randomNumDay + "/" + randomNumMonth + "/" + randomNumYear;
     }
 
     public void makeSureThatAlertDetailsAreDisplayed() {
@@ -1960,142 +1955,43 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void selectKeyActionAml(String action) {
-        switch (action) {
-            case "Assign":
-                keyAction(assignKeyActionButton);
-                break;
-            case "Reopen":
-                keyAction(reopenKeyActionButton);
-                break;
-            case "Unlink":
-                keyAction(unlinkKeyActionButton);
-                break;
-            case "Link to Current Case":
-                keyAction(linkToCurrentCaseKeyActionButton);
-                break;
-            case "Link to Existing Case":
-                keyAction(linkToExistingCaseKeyActionButton);
-                break;
-            case "Link to New Case":
-                keyAction(linkToNewCaseKeyActionButton);
-                break;
-            case "Close as Suspicious":
-                keyAction(closeAsSuspiciousKeyActionButton);
-                break;
-            case "Close as Non Suspicious":
-                keyAction(closeAsNonSuspiciousKeyActionButton);
-                break;
-            case "Match":
-                keyAction(matchKeyActionButton);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
-        }
-    }
-
     public void selectAlertKeyActionWlm(String action) {
         waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {
-            case "Assign":
-                keyAction(assignKeyActionButton);
-                break;
-            case "Disprove":
-                keyAction(disproveKeyActionButton);
-                break;
-            case "Match":
-                keyAction(matchKeyActionButton);
-                break;
-            case "Refer":
-                keyAction(referKeyActionButton);
-                break;
-            case "Request Info":
-                keyAction(requestInfoKeyActionButton);
-                break;
-            case "Info Received":
-                keyAction(infoReceivedKeyActionButton);
-                break;
-            case "Confirm":
-                keyAction(confirmKeyActionButton);
-                break;
-            case "Unlink":
-                keyAction(unlinkKeyActionButton);
-                break;
-            case "Link to Current Case":
-                keyAction(linkToCurrentCaseKeyActionButton);
-                break;
-            case "Link to Existing Case":
-                keyAction(linkToExistingCaseKeyActionButton);
-                break;
-            case "Link to New Case":
-                keyAction(linkToNewCaseKeyActionButton);
-                break;
-            case "Close as Suspicious":
-                keyAction(closeAsSuspiciousKeyActionButton);
-                break;
-            case "Close as Non Suspicious":
-                keyAction(closeAsNonSuspiciousKeyActionButton);
-                break;
-            case "Release":
-                keyAction(releaseKeyActionButton);
-                break;
-            case "Request Block":
-                keyAction(requestBlockKeyAction);
-                break;
-            case "Block":
-                keyAction(blockButtonKeyAction);
-                break;
-            case "Request Review":
-                keyAction(requestReviewKeyAction);
-                break;
-            case "Review Complete":
-                keyAction(reviewCompleteKeyAction);
-                break;
-            case "Confirm Release":
-                keyAction(confirmReleaseKeyAction);
-                break;
-            case "Confirm Block":
-                keyAction(confirmBlockKeyAction);
-                break;
-            case "Request Transaction Information":
-                keyAction(requestTxnInfoKeyAction);
-                break;
-            case "Confirm not to report":
-                keyAction(confirmNotToReportKeyAction);
-                break;
-            case "Close":
-                keyAction(closeKeyActionButton);
-                break;
-            case "Reopen":
-                keyAction(reopenKeyActionButton);
-                break;
-            case "False":
-                keyAction(falseKeyActionButton);
-                break;
-            case "Passed":
-                keyAction(passedKeyActionButton);
-                break;
-            case "ReWork":
-                keyAction(reopenKeyActionButton);
-                break;
-            case "Recommend to Accept":
-                keyAction(recommendToAccept);
-                break;
-            case "Recommend to Reject":
-                keyAction(recommendToReject);
-                break;
-            case "Close Accept":
-                keyAction(closeAcceptButton);
-                break;
-            case "Close Reject":
-                keyAction(closeRejectButton);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+            case "Assign" -> keyAction(assignKeyActionButton);
+            case "Disprove" -> keyAction(disproveKeyActionButton);
+            case "Match" -> keyAction(matchKeyActionButton);
+            case "Refer" -> keyAction(referKeyActionButton);
+            case "Request Info" -> keyAction(requestInfoKeyActionButton);
+            case "Info Received" -> keyAction(infoReceivedKeyActionButton);
+            case "Confirm" -> keyAction(confirmKeyActionButton);
+            case "Unlink" -> keyAction(unlinkKeyActionButton);
+            case "Link to Current Case" -> keyAction(linkToCurrentCaseKeyActionButton);
+            case "Link to Existing Case" -> keyAction(linkToExistingCaseKeyActionButton);
+            case "Link to New Case" -> keyAction(linkToNewCaseKeyActionButton);
+            case "Close as Suspicious" -> keyAction(closeAsSuspiciousKeyActionButton);
+            case "Close as Non Suspicious" -> keyAction(closeAsNonSuspiciousKeyActionButton);
+            case "Release" -> keyAction(releaseKeyActionButton);
+            case "Request Block" -> keyAction(requestBlockKeyAction);
+            case "Block" -> keyAction(blockButtonKeyAction);
+            case "Request Review" -> keyAction(requestReviewKeyAction);
+            case "Review Complete" -> keyAction(reviewCompleteKeyAction);
+            case "Confirm Release" -> keyAction(confirmReleaseKeyAction);
+            case "Confirm Block" -> keyAction(confirmBlockKeyAction);
+            case "Request Transaction Information" -> keyAction(requestTxnInfoKeyAction);
+            case "Confirm not to report" -> keyAction(confirmNotToReportKeyAction);
+            case "Close" -> keyAction(closeKeyActionButton);
+            case "Reopen" -> keyAction(reopenKeyActionButton);
+            case "False" -> keyAction(falseKeyActionButton);
+            case "Passed" -> keyAction(passedKeyActionButton);
+            case "ReWork" -> keyAction(reopenKeyActionButton);
+            case "Recommend to Accept" -> keyAction(recommendToAccept);
+            case "Recommend to Reject" -> keyAction(recommendToReject);
+            case "Close Accept" -> keyAction(closeAcceptButton);
+            case "Close Reject" -> keyAction(closeRejectButton);
+            default -> System.out.println("Action not found");
         }
     }
 
@@ -2103,54 +1999,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyCddKeyActionsButton).perform();
         switch (action) {
-            case "Assign":
-                keyAction(assignCddActionButton);
-                break;
-            case "Assign to Me":
-                keyAction(assignCddToMeAction);
-                break;
-            case "Recommend to Reject":
-                keyAction(recommendToRejectCddActionButton);
-                break;
-            case "Recommend to Accept":
-                keyAction(recommendToAcceptCddActionButton);
-                break;
-            case "Close Reject":
-                keyAction(closeRejectCddKeyActionButton);
-                break;
-            case "Close Accept":
-                keyAction(closeAcceptCddKeyActionButton);
-                break;
-            case "Reopen":
-                keyAction(reopenKeyActionButton);
-                break;
-            case "Unlink":
-                keyAction(unlinkKeyActionButton);
-                break;
-            case "Link to Current Case":
-                keyAction(linkToCurrentCaseKeyActionButton);
-                break;
-            case "Link to Existing Case":
-                keyAction(linkToExistingCaseKeyActionButton);
-                break;
-            case "Link to New Case":
-                keyAction(linkToNewCaseKeyActionButton);
-                break;
-            case "Close as Suspicious":
-                keyAction(closeAsSuspiciousKeyActionButton);
-                break;
-            case "Close as Non Suspicious":
-                keyAction(closeAsNonSuspiciousKeyActionButton);
-                break;
-            case "Match":
-                keyAction(matchKeyActionButton);
-                break;
-            case "Rework":
-                keyAction(reworkCddKeyActionButton);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+            case "Assign" -> keyAction(assignCddActionButton);
+            case "Assign to Me" -> keyAction(assignCddToMeAction);
+            case "Recommend to Reject" -> keyAction(recommendToRejectCddActionButton);
+            case "Recommend to Accept" -> keyAction(recommendToAcceptCddActionButton);
+            case "Close Reject" -> keyAction(closeRejectCddKeyActionButton);
+            case "Close Accept" -> keyAction(closeAcceptCddKeyActionButton);
+            case "Reopen" -> keyAction(reopenKeyActionButton);
+            case "Unlink" -> keyAction(unlinkKeyActionButton);
+            case "Link to Current Case" -> keyAction(linkToCurrentCaseKeyActionButton);
+            case "Link to Existing Case" -> keyAction(linkToExistingCaseKeyActionButton);
+            case "Link to New Case" -> keyAction(linkToNewCaseKeyActionButton);
+            case "Close as Suspicious" -> keyAction(closeAsSuspiciousKeyActionButton);
+            case "Close as Non Suspicious" -> keyAction(closeAsNonSuspiciousKeyActionButton);
+            case "Match" -> keyAction(matchKeyActionButton);
+            case "Rework" -> keyAction(reworkCddKeyActionButton);
+            default -> System.out.println("Action not found");
         }
     }
 
@@ -2168,18 +2032,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void chooseActionOnSave(String actionOnSave) {
         switch (actionOnSave.toLowerCase()) {
-            case "get next alert":
-                waits.waitForElementToBeClickableAndClick(getNextAlertCheckbox);
-                break;
-            case "stay on this alert":
-                waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
-                break;
-            case "go to case details":
-                waits.waitForElementToBeClickableAndClick(goToCaseDetailsCheckbox);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+            case "get next alert" -> waits.waitForElementToBeClickableAndClick(getNextAlertCheckbox);
+            case "stay on this alert" -> waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+            case "go to case details" -> waits.waitForElementToBeClickableAndClick(goToCaseDetailsCheckbox);
+            default -> System.out.println("Action not found");
         }
     }
 
@@ -2222,15 +2078,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
     }
 
-    private String getCaseName(int i) {
+    private void getCaseName(int i) {
         String caseName = driver.findElement(By.xpath("//table/tbody/tr["
                 + i + "]/td[contains(@class,'CASE')]/a")).getText();
-        if (caseName.substring(0, 7).equals("Select:")) {
+        if (caseName.startsWith("Select:")) {
             caseName = caseName.substring(7);
         }
         Thread currentThread = Thread.currentThread();
         scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
-        return caseName;
     }
 
     public void fillCaseNameField() {
@@ -2269,42 +2124,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean userIsAssignedCorrectly() {
         waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
         String value = assignToNameField.getAttribute("value");
-        if (value.equals("System User")) {
-            return true;
-        } else {
-            return false;
-        }
+        return value.equals("System User");
     }
 
     public void sendGenericEmailReportManuallyOrUsingTemplate(String mode) {
         switch (mode) {
-            case "Manually":
+            case "Manually" -> {
                 waits.waitForElementToBeClickableAndClick(emailTo);
                 emailTo.sendKeys("test@netreveal.ai");
                 waits.waitForElementToBeClickableAndClick(emailBody);
                 emailBody.sendKeys("Test message");
                 waits.waitForElementToBeClickableAndClick(universalSaveButton);
-                break;
-            case "Using template":
+            }
+            case "Using template" -> {
                 waits.waitForElementToBeClickableAndClick(firstEmailReportTemplate);
                 waits.waitForElementToBeClickableAndClick(universalSaveButton);
-                break;
-            default:
-                logger.error("ERROR  {}", "No such mode");
-                break;
+            }
+            default -> logger.error("ERROR  {}", "No such mode");
         }
     }
 
     public void caseStatusSearch(String field) {
-        switch (field) {
-            case "Under investigation":
-                waits.waitForElementToBeClickableAndClick(caseStatusField);
-                waits.waitForElementToBeClickableAndClick(underInvestigationCaseStatus);
-                waits.waitForElementToBeClickableAndClick(searchButton);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+        if (field.equals("Under investigation")) {
+            waits.waitForElementToBeClickableAndClick(caseStatusField);
+            waits.waitForElementToBeClickableAndClick(underInvestigationCaseStatus);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+        } else {
+            System.out.println("Action not found");
         }
     }
 
@@ -2385,12 +2231,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickTabOnAlertDetailsScreen(String tab) {
-        switch (tab) {
-            case "Audit Logs":
-                waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
-                break;
-            default:
-                break;
+        if (tab.equals("Audit Logs")) {
+            waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
         }
     }
 
@@ -2430,26 +2272,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         sortingButton.click();
     }
 
-    public void selectOutcomeInOutcomeWindow(String outcome) {
-        utils.chooseValueFromSelectDropdown(outcomeDropdown, outcome);
-    }
-
     public void selectOutcomeDetailsInOutcomeWindow(String outcomeDetails) {
         utils.chooseValueFromSelectDropdown(outcomeDetailsOptions, outcomeDetails);
     }
 
-    public boolean isOutcomeDetialsOptionPresented(String option) {
-        return utils.isValueAvailableOnSelectDropdown(outcomeDetailsOptions, option);
+    public void isOutcomeDetialsOptionPresented(String option) {
+        utils.isValueAvailableOnSelectDropdown(outcomeDetailsOptions, option);
     }
 
     public void areAllOptionsFromOutcomeDetailsListAvailable(List<String> list) {
         for (String value : list) {
             isOutcomeDetialsOptionPresented(value);
         }
-    }
-
-    public void fillAndRememberCommentField(String comment) {
-        commentField.sendKeys(comment);
     }
 
     public void selectMassKeyAction(String keyAction) {
@@ -2489,32 +2323,31 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchForUserToAssignTo(String user) {
         switch (user) {
-            case "cdd investigator":
+            case "cdd investigator" -> {
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
                 waits.waitForElementToBeClickableAndClick(searchEimUserButton);
                 waits.waitForElementVisibility(cddInvestigatorFromList);
                 cddInvestigatorFromList.click();
-                break;
-            case "wlm investigator":
+            }
+            case "wlm investigator" -> {
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
                 waits.waitForElementToBeClickableAndClick(searchEimUserButton);
                 waits.waitForElementVisibility(wlmInvestigatorFromList);
                 wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
+            }
+            case "Cdd Supervisor*" -> {
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
                 waits.waitForElementToBeClickableAndClick(searchEimUserButton);
                 waits.waitForElementVisibility(cddSupervisorFromList);
                 cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
+            }
+            default -> System.out.println("User needed");
         }
     }
 
@@ -2558,30 +2391,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void assignUserMassActionCDD(String user) {
-        String universalComment = "Test Auto Comment";
 
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
         waits.waitForElementToBeClickableAndClick(massAssignButton);
         switch (user) {
-            case "wlm investigator":
+            case "wlm investigator" -> {
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
                 waits.waitForElementToBeClickableAndClick(searchEimUserButton);
                 waits.waitForElementVisibility(wlmInvestigatorFromList);
                 wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
+            }
+            case "Cdd Supervisor*" -> {
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
                 searchEimUserInput.sendKeys(user);
                 waits.waitForElementToBeClickableAndClick(searchEimUserButton);
                 waits.waitForElementVisibility(cddSupervisorFromList);
                 cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
+            }
+            default -> System.out.println("User needed");
         }
     }
 
