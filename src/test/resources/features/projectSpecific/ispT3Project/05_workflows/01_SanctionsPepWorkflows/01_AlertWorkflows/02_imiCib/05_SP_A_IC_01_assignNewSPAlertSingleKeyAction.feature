@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_05_01
-
-  #TODO update with relevant users, assigning other users etc.
-  #TODO NM L1 Analyst Maker
+@T3_SP_A_IC_Workflows
+@T3_05_SP_A_IC_01
+  #  DEL-07 Chapter: 2.5.3.2
+  # Can be done by NM L1 Analyst Maker
 Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
 
   Background:
@@ -22,10 +22,12 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
+#    To select single match alert
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
@@ -34,3 +36,7 @@ Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
+      | admin | System User | System User  |
+#      | user  | assignedBy  | assignToUser | customerName     |
+#      | admin | System User | System User  | multipleMatching |
+#      | admin | System User | System User  | singleMatching   |

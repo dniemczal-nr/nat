@@ -20,9 +20,13 @@ public class AllAlerts {
     private String statusFilter;
     private String createdBetweenFrom;
     private String customerRefId;
+    private String customerName;
 
     public void setValues(String field, String value) {
         switch (field) {
+            case "Customer Name":
+                customerName = value;
+                break;
             case "Assigned to":
                 assignedTo = value;
                 break;
@@ -159,5 +163,9 @@ public class AllAlerts {
 
     public String getCustomerRefId() {
         return customerRefId;
+    }
+
+    public String getCustomerName() {
+        return customerName;
     }
 }

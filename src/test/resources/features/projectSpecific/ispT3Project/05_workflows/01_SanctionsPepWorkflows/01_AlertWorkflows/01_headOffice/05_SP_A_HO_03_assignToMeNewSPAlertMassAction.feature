@@ -1,11 +1,13 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_03 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_03 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_05_03
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_03
+  #  2.3.3.4
 
   #TODO update with relevant users, assigning other users etc.
   #TODO NM L1 Analyst Maker
-Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
+Feature: 05 Workflows - 03 - Assign to me a new S&P alert (mass action)
 
   Background:
     Given I open NetReveal Environment
@@ -22,6 +24,8 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
+#    To select single/multiple match
+    And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -31,3 +35,6 @@ Feature: 05 Workflows - 02 - Assign to me a new S&P alert (mass action)
     Examples:
       | user  | assignedBy  | assignToUser |
       | admin | System User | System User  |
+    #      | user  | assignedBy  | assignToUser | customerName     |
+#      | admin | System User | System User  | multipleMatching |
+#      | admin | System User | System User  | singleMatching   |

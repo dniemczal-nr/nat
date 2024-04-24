@@ -39,8 +39,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement notificationMessage;
     @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
     private WebElement nextPageArrowInAuditLogTab;
-    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
-    private WebElement previousPageArrowInAuditLogTab;
     @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
     private WebElement todayHighlightedCalendarDayButton;
     @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
@@ -51,10 +49,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement assignToMe;
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
-    private WebElement firstAction;
-    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
-    private WebElement closeAsNonSuspicious;
+    @FindBy(xpath = "//span[contains(@class,'Alert_Identifier') and contains(@class,'Right')]/span")
+    private WebElement alertManagementAlertId;
     @FindBy(xpath = "//span[contains(@id,'AlertDetailsAssembleViewCaseInformation_Entities')]/img")
     private WebElement entitiesOverlap;
     @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
@@ -85,8 +81,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement warning;
     @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstCheckboxButton;
-    @FindBy(id = sKeyActionTabIdString)
-    private WebElement keyActionTab;
 
     @FindBy(xpath = "//a[contains(@id,'AMLOpen')]")
     private WebElement openAmlAlertsTab;
@@ -130,17 +124,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(@class,'next')]/a[contains(text(),'Next')]")
     private WebElement nextResultPage;
 
-    @FindBy(xpath = "//div[contains(@id,'EIM_AlertTasks')]/div[contains(@class,'sectionContent')]")
-    private WebElement taskTableArea;
-
     @FindBy(xpath = "(//tr[contains(@id,'EIM_AlertTasksrow')])[1]")
     private WebElement firstTaskResultRow;
-
-    @FindBy(xpath = "(//tr[contains(@id,'CaseTaskrow')])[1]")
-    private WebElement firstCaseTaskResultRow;
-
-    @FindBy(xpath = "//td[contains(@class,'nextLast')]/a[contains(text(),'1')]")
-    private WebElement firstResultPage;
 
     @FindBy(xpath = "(//td[contains(@class,'AlertTasks_Description')]/a)[1]")
     private WebElement firstTaskDescription;
@@ -175,14 +160,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Save')]//parent::a[contains(@title,'Add')]")
     private WebElement addNoteSaveButton;
 
-    @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Save')]")
-    private WebElement universalWlmBatchSaveButton;
-
     @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Next')]")
     private WebElement universalNextButton;
-
-    @FindBy(xpath = "//span[contains(text(),'Cancel')]")
-    private WebElement universalCancelButton;
 
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
@@ -204,9 +183,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(text(),'Submit')]")
     private WebElement submitButton;
-
-    @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
-    private WebElement associatedPartyTypeColumn;
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_ALERT')]/a)[1]")
     private WebElement firstAlertToSelect;
@@ -360,21 +336,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             + " | (//img[contains(@title,'Delete')])[1] | (//img[contains(@title,'delete')])[1]")
     private WebElement firstDeleteTrashIcon;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
-    private WebElement firstWlmSlDeleteTrashIcon;
-
-    @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
-    private WebElement attachFileButton;
-
-    @FindBy(xpath = "//label[contains(@name,'Attach')]/input")
-    private WebElement uploadFileButton;
-
-    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
-    private WebElement documentNameField;
-
-    @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
-    private WebElement chooseFileButton;
-
     @FindBy(xpath = "//span[contains(@id,'LinkToCurrentCase')]/img")
     private WebElement linkEmployeeToCurrentCaseIcon;
 
@@ -489,9 +450,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
     private WebElement passedKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'ReWork')]")
-    private WebElement reworkKeyActionButton;
-
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(@id,'Rework')]")
     private WebElement reworkCddKeyActionButton;
 
@@ -529,12 +487,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close as Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Fail')]")
-    private WebElement failActionButton;
-
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
-    private WebElement passedActionButton;
-
     @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
     private WebElement getNextAlertCheckbox;
 
@@ -568,51 +520,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
     private WebElement outcomeButton;
 
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_089')]")
-    private WebElement outcomeFMDueToExternalSource;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_085')]")
-    private WebElement outcomeFMEntityNotIndividual;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_091')]")
-    private WebElement outcomeFMEvaluatedByIntelligentEventTriage;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_086')]")
-    private WebElement outcomeFMIndividualNotEntity;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_090')]")
-    private WebElement outcomeFMNameMatchAlgoritmDiscrepancy;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_087')]")
-    private WebElement outcomeFMSecondaryIdentifiersNotMatch;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_EIM_AI_001')]")
-    private WebElement outcomeOther;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_062')]")
-    private WebElement outcomeTMAkaOfSdk;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_063')]")
-    private WebElement outcomeTMCustomeListEntry;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_082')]")
-    private WebElement outcomeTMDueToExternalSource;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_080')]")
-    private WebElement outcomeTMMatchingPep;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_081')]")
-    private WebElement outcomeTMMatchingRca;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_060')]")
-    private WebElement outcomeTMRegulatoryListEntry;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_084')]")
-    private WebElement outcomeTmSecondaryIdentifiersMatching;
-
-    @FindBy(xpath = "//input[contains(@name, 'COUNT_WLM_Batch')]")
-    private WebElement totalMatchListCount;
-
     @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
     private WebElement firstMatchingAlertCheckbox;
 
@@ -628,47 +535,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'WLM_SaveOutcomeAction')]")
     private WebElement submitOutcomeButton;
 
-    @FindBy(xpath = "//textarea[contains(@id, 'WLM_CommentKey')]")
-    private WebElement eimReasonAndComment;
-
-    @FindBy(xpath = "//h1[contains(text(), 'Reason and Comment')]")
-    private WebElement reasonAndCommentPage;
-
-    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]")
-    private WebElement matchingElementCount;
-
-    @FindBy(xpath = "//select[contains(@name, 'REASON_OUTCOME')]")
-    private WebElement reasonOutcomeSelect;
-
     @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '11')]")
     private WebElement actionReasonDoubt;
-
-    @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '12')]")
-    private WebElement actionReasonRegrouping;
 
     @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'DOMESTIC')]")
     private WebElement pepTypeDomestic;
 
-    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'FOREIGN')]")
-    private WebElement pepTypeForeign;
-
-    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'INTERNATIONAL')]\n")
-    private WebElement pepTypeInternational;
-
-    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'UNKNOWN')]")
-    private WebElement pepTypeUnknown;
-
     @FindBy(xpath = "//span[contains(@class, 'WLM__Sanctioned')]/input[contains(@type, 'checkbox')]")
     private WebElement sanctionListCheckbox;
-
-    @FindBy(xpath = "//select[contains(@id, 'GROUP_ID')]")
-    private WebElement userGroupDropdown;
-
-    @FindBy(xpath = "//option[contains(text(), 'WLM Investigation')]")
-    private WebElement wlmInvestigationGroup;
-
-    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
-    private WebElement firstUserFromList;
 
     @FindBy(xpath = "//span[contains(text(), 'System User')]")
     private WebElement systemUser;
@@ -682,9 +556,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
     private WebElement assignToNameField;
-
-    @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_AlertDetails_AssignedTo')]/input")
-    private WebElement assignToUser;
 
     @FindBy(xpath = "//span[contains(@id, 'RTAlertRelease')]")
     private WebElement releaseKeyActionButton;
@@ -730,15 +601,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@class, 'WLM_AlertDetails_CaseID')]/a")
     private WebElement caseIdOnAlertDetailsPage;
-
-    @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
-    private WebElement closeCaseButton;
-
-    @FindBy(xpath = "//span[contains(@id, 'Reopen')]")
-    private WebElement reopenCaseButton;
-
-    @FindBy(xpath = "//span[contains(@id, 'False')]")
-    private WebElement falseCaseButton;
 
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
@@ -809,6 +671,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
     private WebElement lastUpdatedBy;
 
+    @FindBy(xpath = "//a[contains(@id,'QAReview')]")
+    private List<WebElement> qaReviewKeyActions;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -847,13 +712,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .click(action)
                 .build()
                 .perform();
-    }
-
-    private void keyOutcomeAction(String action) {
-        new Actions(driver)
-                .pause(2000);
-        Select outcomeReason = new Select(driver.findElement(By.xpath("//select[contains(@name, 'REASON_OUTCOME')]")));
-        outcomeReason.selectByValue(action);
     }
 
     public void getIntoCardsTab() {
@@ -1004,29 +862,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(warning);
     }
 
-    private void selectOverlapFromKeyActionTab(WebElement action) {
-        waits.waitForElementToBeClickable(keyActionTab);
-        new Actions(driver)
-                .moveToElement(driver.findElement(By.id(sKeyActionTabIdString)))
-                .click(action)
-                .build().perform();
-    }
-
     public void clickOpenAmlAlertsTab() {
         waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
-    }
-
-    public boolean isCorrectStatusForCronePresent(String status) {
-        String path = "//a[contains(text(),'" + status + "')]";
-        long startTime = System.currentTimeMillis();
-        while ((System.currentTimeMillis() - startTime) < 360000) {
-            driver.navigate().refresh();
-            waits.waitForElementVisibility(getHeader());
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {
@@ -1045,10 +882,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
-    public void selectFirstAvailableAlert() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
-    }
-
     public void makeSureThatPeopleAndDatesSectionIsOpen() {
         waits.waitForElementVisibility(getHeader());
         if (!utils.isElementPresent(assignedToText)) {
@@ -1057,21 +890,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isAppropriateAssignmentPresent(String assignment) {
-        String user;
-        switch (assignment.toLowerCase()) {
-            case "aml_officer":
-                user = "ISP AML Officer";
-                break;
-            case "aml_analyst":
-                user = "ISP AML Analyst";
-                break;
-            case "admin lastname":
-                user = "admin lastname";
-                break;
-            default:
-                user = "error";
-                break;
-        }
+        String user = switch (assignment.toLowerCase()) {
+            case "aml_officer" -> "ISP AML Officer";
+            case "aml_analyst" -> "ISP AML Analyst";
+            case "admin lastname" -> "admin lastname";
+            default -> "error";
+        };
         String path = "//td[@class='sectionDetailRow  row-9 col-1  ']/span[contains(text(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1212,7 +1036,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (utils.isElementPresent(noRowsFoundLabel)) {
             return false;
         }
-        while (!found) {
+        while (true) {
             waits.waitForElementVisibility(firstTaskResultRow);
             for (int row = 0; row < 5; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
@@ -1229,7 +1053,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 return found;
             }
         }
-        return found;
     }
 
     public boolean isCorrectCaseTaskPresent() {
@@ -1263,10 +1086,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(getHeader());
         String taskDescription = firstTaskDescription.getText();
         scenarioDataContainer.putValue("taskDescription", taskDescription);
-    }
-
-    public void selectFirstAvailableTask() {
-        waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 
     public void selectFirstAvailableAndSortTask() {
@@ -1312,10 +1131,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(addNoteSaveButton);
     }
 
-    public void clickUniversalTfSaveButton() {
-        waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
-    }
-
     public void clickUniversalNextButton() {
         waits.waitForElementToBeClickableAndClick(universalNextButton);
     }
@@ -1336,11 +1151,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
-        String path = "//a[contains(@id,'Alert')][contains(text(),'" + tabName + "')]";
-        waits.waitForElementToBeClickableAndClick(By.xpath(path));
-    }
-
-    public void navigateToSpecifiedTabInCaseSubjectsTab(String tabName) {
         String path = "//a[contains(@id,'Alert')][contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -1405,8 +1215,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectTaskLinked() {
         int i = 2;
-        Boolean found = false;
-        while (!found) {
+        boolean found = false;
+        while (true) {
             String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
@@ -1428,18 +1238,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectFirstAvailableTaskAssignToUser(String user) {
         switch (user) {
-            case "aml_officer":
-                user = "ISP AML Officer";
-                break;
-            case "aml_analyst":
-                user = "ISP AML Analyst";
-                break;
-            case "admin":
-                user = "admin lastname";
-                break;
-            default:
-                user = "error";
-                break;
+            case "aml_officer" -> user = "ISP AML Officer";
+            case "aml_analyst" -> user = "ISP AML Analyst";
+            case "admin" -> user = "admin lastname";
+            default -> user = "error";
         }
         boolean found = false;
         int row = 0;
@@ -1478,23 +1280,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
-            case "admin":
-                user = "admin";
-                break;
-            case "relationship_manager":
-                user = "ISP Relationship Manager";
-                break;
-            case "aml_governance":
-                user = "Governance Audit";
-                break;
-            case "aml_governance2":
-                user = "Governance2";
-                break;
-            case "group_delegate":
-                user = "delegate2";
-                break;
-            default:
-                break;
+            case "admin" -> user = "admin";
+            case "relationship_manager" -> user = "ISP Relationship Manager";
+            case "aml_governance" -> user = "Governance Audit";
+            case "aml_governance2" -> user = "Governance2";
+            case "group_delegate" -> user = "delegate2";
+            default -> {
+            }
         }
         waits.waitForElementVisibility(groupNameField);
         groupNameField.clear();
@@ -1774,10 +1566,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
     }
 
-    public void selectFirstSearchedAssociatedParty() {
-        waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
-    }
-
     public boolean isRememberedAssociatedPartyPresent() {
         waits.waitForElementVisibility(otherAssociatePartySection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
@@ -1877,13 +1665,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public boolean isCustomerHasMakeMainCustomerLabel() {
-        waits.waitForElementVisibility(firstAlertEntitiesRow);
-        String path = "//table[contains(@id,'AlertCustomers_interactiveListTable')]/tbody/tr["
-                + scenarioDataContainer.getValue("row") + "]/td[14]/a[contains(text(),'Make Main')]";
-        return utils.isElementPresent(By.xpath(path));
-    }
-
     public boolean isEntityHasMakeMainCustomerLabel(String entity) {
         waits.waitForElementVisibility(firstAlertEntitiesRow);
         String path = "//table[contains(@id,'Alert" + entity + "s_interactiveListTable')]/tbody/tr["
@@ -1914,14 +1695,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 + "')] | //td[contains(@class,'AttachedFiles_Comment') and contains(text(),'"
                 + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
-    }
-
-    public void clickAttachFileButton() {
-        waits.waitForElementToBeClickableAndClick(attachFileButton);
-    }
-
-    public void clickUploadFileButton() {
-        waits.waitForElementToBeClickableAndClick(uploadFileButton);
     }
 
     public void fillRequiredToAttachFileFields() {
@@ -1973,7 +1746,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
+    public void linkCustomerIfThereIsLessThanTwoCustomerLinked() {
         String secondTableRowPath = "//form/div/table/tbody/tr[2]";
         if (!utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementVisibility(firstAlertEntitiesRow);
@@ -2091,46 +1864,44 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isDataEnteredDuringEditionPresent(String fieldName) {
         boolean result = false;
         switch (fieldName.toLowerCase()) {
-            case "description":
+            case "description" -> {
                 String alertDescription = scenarioDataContainer.getValue("alertDescription");
                 String descriptionPath = "//textarea[contains(@name,'ALERT_TEXT')][contains(text(),'"
                         + alertDescription + "')]";
                 result = utils.isElementPresent(By.xpath(descriptionPath));
-                break;
-            case "due date":
+            }
+            case "due date" -> {
                 String dueDate = scenarioDataContainer.getValue("alertDueDate");
                 String dueDatePath = "//input[contains(@name,'DUE_DATE')][contains(@value,'" + dueDate + "')]";
                 result = utils.isElementPresent(By.xpath(dueDatePath));
-                break;
-            default:
-                System.out.println("Error. None of the values matched the switch loop.");
-                break;
+            }
+            default -> System.out.println("Error. None of the values matched the switch loop.");
         }
         return result;
     }
 
     public void editAlertField(String fieldName) {
         switch (fieldName.toLowerCase()) {
-            case "description":
+            case "description" -> {
                 String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
                 descriptionField.clear();
                 descriptionField.sendKeys(uniqueText);
                 scenarioDataContainer.putValue("alertDescription", uniqueText);
-                break;
-            case "due date":
+            }
+            case "due date" -> {
                 String dueDate = getRandomDate();
                 dueDateField.clear();
                 dueDateField.sendKeys(dueDate);
                 scenarioDataContainer.putValue("alertDueDate", dueDate);
-                break;
-            case "cdd alert due date":
+            }
+            case "cdd alert due date" -> {
                 String cddDueDate = getRandomDate();
                 cddDueDateField.clear();
                 cddDueDateField.sendKeys(cddDueDate);
                 scenarioDataContainer.putValue("cddAlertDueDate", cddDueDate);
-                break;
-            default:
-                break;
+            }
+            default -> {
+            }
         }
     }
 
@@ -2679,7 +2450,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillAndRememberCommentField(String comment) {
         commentField.sendKeys(comment);
-        scenarioDataContainer.putValue("Comment", comment);
     }
 
     public void selectMassKeyAction(String keyAction) {
@@ -2825,5 +2595,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public String getLastUpdatedUser() {
         return lastUpdatedBy.getText();
+    }
+
+    public void clickOnStayOnThisAlert() {
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+    }
+
+    public String getAlertIdFromAlertManagement() {
+        return alertManagementAlertId.getText();
+    }
+
+    public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
+        if (keyAction.equals("QA Review")) {
+            return qaReviewKeyActions.isEmpty();
+        }
+        throw new IllegalArgumentException("Code: %s unsupported.".formatted(keyAction));
+    }
+
+    public String getAlertStatus() {
+        return alertStatus.getText();
     }
 }

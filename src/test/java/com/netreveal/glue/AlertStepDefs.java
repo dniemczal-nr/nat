@@ -19,13 +19,12 @@ public class AlertStepDefs {
     private AllAlertsPage allAlertsPage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
-    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
-    private Utils utils = new Utils();
+    private final Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
-        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        var searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.chooseUserGroup(group);
         searchEimUserToAssignAlertPage.chooseUser();
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
@@ -268,10 +267,65 @@ public class AlertStepDefs {
         assertThat(lastUpdatedUser.trim()).isEqualTo(expectedLastUpdated);
     }
 
+    @Then("I assert that the assignee did not change if the alert was assigned already")
+    public void iAssertThatTheAssigneeDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
+        if (!expectedAssignee.isBlank()) {
+            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+    }
+
+    @Then("^I assert that the alert is assigned to a \"(.*)\" if it was unassigned$")
+    public void iAssertThatTheAlertIsAssignedToAIfItWasUnassigned(String currentUser) {
+        String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
+        if (expectedAssignee.isBlank()) {
+            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(currentUser);
+        }
+    }
+
+    @Then("I assert that the assigner did not change if the alert was assigned already")
+    public void iAssertThatTheAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
+        if (!expectedAssigner.isBlank()) {
+            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssigner);
+        }
+    }
+
+    @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
+    public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
+        if (expectedAssigner.isBlank()) {
+            String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+            assertThat(assignedByUser).isEqualTo(currentUser);
+        }
+    }
+
     @When("I fill the comment, reason and hit save on Reason and Comment screen")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen() {
+        iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen("Other");
+    }
+
+    @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason("Other")
+        reasonAndCommentPage.selectReason(reason)
+                .writeComment()
+                .submitWorkflow();
+    }
+
+    @When("I click on stay on this alert checkbox")
+    public void iClickOnStayOnThisAlertCheckbox() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickOnStayOnThisAlert();
+    }
+
+    @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen, staying on the alert$")
+    public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
+        AlertDetailsManualPage.initAlertDetailsManualPage();
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReason(reason)
                 .writeComment()
                 .submitWorkflow();
     }
@@ -300,5 +354,20 @@ public class AlertStepDefs {
             throw new RuntimeException(e);
         }
         allAlertsPage.selectFirstAvailableAlert();
+    }
+
+    @When("I remember assignedBy, assignedTo and lastBy fields")
+    public void iRememberAssignedByAssignedToAndLastByFields() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        commonDataHolder.setAssignedToUser(page.getAssignedToUser());
+        commonDataHolder.setAssignedByUser(page.getAssignedByUser());
+    }
+
+    @When("I remember alert status")
+    public void iRememberAlertStatus() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        commonDataHolder.setAlertStatus(page.getAlertStatus());
     }
 }

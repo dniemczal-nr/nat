@@ -372,4 +372,17 @@ public class TestFilesStepDefs {
     public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
         remoteServerConnection.putFileInRemoteDirectory(inputFile, outputPath);
     }
+
+    @Then("^I save the alert ID in the file \"([^\"]*)\"$")
+    public void iSaveTheAlertIDInTheFile(String filename) {
+        String content;
+        content = AlertDetailsManualPage.initAlertDetailsManualPage().getAlertIdFromAlertManagement();
+        testDataHandler.createNewFile(".", filename, content);
+    }
+
+    @Then("^I read the alert ID from the file \"([^\"]*)\"$")
+    public void iReadTheAlertIDFromTheFile(String filename) {
+        String alert = testDataHandler.readLocalFile("." + filename);
+        CommonDataHolder.getInstance().setFirstAlertId(alert);
+    }
 }

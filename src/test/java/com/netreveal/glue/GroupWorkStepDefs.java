@@ -1,14 +1,14 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.alert.OutcomePage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -29,7 +29,6 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
-    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -206,7 +205,7 @@ public class GroupWorkStepDefs {
 
     @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
     public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
-        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", 7);
     }
 
@@ -380,6 +379,13 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that Alert status is \"(.*)\"$")
     public void iAssertThatAlertStatusIs(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("I assert that Alert status did not change")
+    public void iAssertThatAlertStatusDidNotChange() {
+        String status = CommonDataHolder.getInstance().getAlertStatus();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
@@ -730,8 +736,8 @@ public class GroupWorkStepDefs {
 
     @When("I click save in Outcome Window on Alert Details Page")
     public void iClickSaveInOutcomeWindowOnAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickSaveOutcome();
+        OutcomePage.initOutcomePage()
+                .clickSaveButton();
     }
 
     @When("^I perform an Outcome action in Individual Score Details Section "
@@ -744,10 +750,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSaveOutcome();
     }
 
-    @When("I select {string} as Outcome in Outcome Window on Alert Details Page")
+    @When("^I select \"(.*)\" as Outcome in Outcome Window on Alert Details Page$")
     public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
+        OutcomePage
+                .initOutcomePage()
+                .selectOutcomeByText(outcome);
     }
 
     @When("I select {string} as Outcome Details in Outcome Window on Alert Details Page")
@@ -844,7 +851,7 @@ public class GroupWorkStepDefs {
 
     @When("^I store first available Case Name on All Cases Page$")
     public void iStoreFirstAvailableCaseNameOnAllDetailsPage() {
-        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.getAvailableCaseName("1");
     }
 
@@ -961,13 +968,13 @@ public class GroupWorkStepDefs {
 
     @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
     public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
-        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.unlinkAllCasesFromMinorGroup();
     }
 
     @When("I link another Case to this Minor Group on Minor Group Details Page")
     public void iLinkAnotherCaseToThisMinorGroupOnMinorGroupDetailsPage() {
-        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
         minorGroupDetailsPage.fillSearchCaseIdField("*0*");
         minorGroupDetailsPage.clickSearch();
@@ -1630,7 +1637,7 @@ public class GroupWorkStepDefs {
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
     public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("C");
+        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked();
     }
 
     @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")
@@ -1864,22 +1871,20 @@ public class GroupWorkStepDefs {
     @When("I continue reopening action selecting {string} to remove from Exclusion List on Alert Details Page")
     public void iContinueReopeningActionSelectingToRemoveFromExclusionListOnAlertDetailsPage(String removeOption) {
         switch (removeOption.toLowerCase()) {
-            case "all":
+            case "all" -> {
                 alertDetailsManualPage.chooseCheckbox("All");
                 alertDetailsManualPage.clickSave();
-                break;
-            case "none":
+            }
+            case "none" -> {
                 alertDetailsManualPage.chooseCheckbox("None");
                 alertDetailsManualPage.clickSave();
-                break;
-            case "select":
+            }
+            case "select" -> {
                 alertDetailsManualPage.chooseCheckbox("Select");
                 alertDetailsManualPage.clickSave();
                 alertDetailsManualPage.selectFirstCheckbox();
                 alertDetailsManualPage.clickSave();
-                break;
-            default:
-                break;
+            }
         }
     }
 
@@ -2124,11 +2129,20 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
+    /**
+     * Deselect add to exclusion by default to not have an issue with multi-match excluding,
+     * also stay on this alert, to not have to navigate back to the alert
+     */
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
-        AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
         utils = new Utils();
-        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillComment(comment)
+                .deselectAddToExclusion()
+                .selectStayOnThisAlertRadio();
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")
@@ -2260,7 +2274,7 @@ public class GroupWorkStepDefs {
 
     @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
     public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
-        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
                 .clickOnSearch()
                 .chooseUser();
@@ -2318,5 +2332,19 @@ public class GroupWorkStepDefs {
     public void iAssignAlertToUsingMassActionAssignOnTheCDDAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.assignUserMassActionCDD(user);
+    }
+
+    @When("I click on Open for QA \\(S&P) mass action")
+    public void iClickOnOpenForQASPMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.hoverOverOpenForQaAndSelectSP();
+    }
+
+    @Then("^I assert that \"(.*)\" action is absent or not clickable$")
+    public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
+        ).isTrue();
     }
 }
