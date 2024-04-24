@@ -506,6 +506,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[1]")
     private WebElement anyCddAlertKeyActionButton;
 
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'AML')])[1]")
+    private WebElement anyAmlAlertKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
 
@@ -2262,6 +2265,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectKeyActionAml(String action) {
+        waits.waitForProcessingToFinish(processingTable);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyAmlAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);

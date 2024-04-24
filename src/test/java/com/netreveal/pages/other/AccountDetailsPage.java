@@ -222,14 +222,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
                 + "/span/following-sibling::a";
         boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
-        if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-        } else {
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-        }
         while (nextPagePresent && !found) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
@@ -238,11 +230,18 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
-
             }
             goToNextPage.click();
             Thread.sleep(3000);
             nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        }
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
         }
         return found;
     }

@@ -1866,6 +1866,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
     }
 
+    @When("I select key action {string} on AML Alert Details Page")
+    public void iSelectKeyActionOnAmlAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyActionAml(keyAction);
+    }
+
     @When("I select key action {string} on Case Details Page")
     public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

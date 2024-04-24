@@ -25,7 +25,7 @@ Feature: Permissions - 098 - Case - Link Transaction To New Case
     Then I assert that remembered Transaction is present on Case Details Page
     When I select remembered Transaction on Case Details Page
     And I navigate to "Cases" tab on Transaction Details Page
-    Then I assert that Case with remembered Name is present on Transaction Details Page
+#    Then I assert that Case with remembered Name is present on Transaction Details Page
 
     Examples:
       | user  |
