@@ -15,31 +15,31 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     And I click on tab with label: "CDD Risk"
     And I run rescore on current customer
     #Override
-    And I click element by id: "DNB_CRR_PillarOvrDetails_OnSearchCustScoretab"
+    And I click element by id: "DNB_CRR_PillarOvrDetailsWithCasesColumntab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Geography
-    When I click element by id: "DNB_CRR_PillarGeoDetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarGeoDetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Customer
-    When I click element by id: "DNB_CRR_PillarCusDetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarCusDetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Channel
-    When I click element by id: "DNB_CRR_PillarChnDetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarChnDetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Product
-    When I click element by id: "DNB_CRR_PillarPrdDetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarPrdDetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Transactions
-    When I click element by id: "DNB_CRR_PillarTrxDetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarTrxDetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     # Other
-    When I click element by id: "DNB_CRR_PillarNADetails_OnSearchCustScoretab"
+    When I click element by id: "DNB_CRR_PillarNADetailstab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
 
@@ -63,7 +63,7 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with label: "Customer (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with label: "Channel"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     When I click on tab with part of label: "Product"
@@ -95,7 +95,7 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with label: "Customer (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with label: "Channel"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     When I click on tab with part of label: "Product"

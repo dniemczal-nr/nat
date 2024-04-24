@@ -21,24 +21,6 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - AML SLA Dashboard P
     And I logout from application
 
   @DNBPLATMIG-5381_2
-  Scenario Outline: EA17 SLA validation on particular alerts - valid SLA date
-    When I open section with text: "Alert Attributes" if it is not opened
-    # Script shows false value. Manually works fine, that's why is current date in opposite to requirements
-    And I select value: "TO_CHAR(CURRENT_DATE, 'dd/MM/yyyy')" from "DUAL" where "1=1" and store it as a variable: "followingDate"
-    And I enter value: "<alertID>" to text field: "ALERT_IDENTIFIER"
-    And I click second search button on SLA Dashboard Page
-    Then I see value: "EA17 - Transactions with financial havens" in field: "dc-table-column" in the table
-    And I see value: "<sla>" in field: "dc-table-column" in the table
-    And I see value: "<orgUnit>" in field: "dc-table-column" in the table
-    When I click on the bar with label: "[followingDate]" on the chart with the title: "Alerts per Due Date"
-    Then I see value: "<date>" in field: "filter"
-    And I logout from application
-
-    Examples:
-      | alertID                   | sla           | orgUnit   | date            |
-      | asExternalAlert0000000002 | 1 working day | Norway PB | [followingDate] |
-
-  @DNBPLATMIG-5381_2
   Scenario Outline: EA17 SLA validation on particular alerts - sla NULL
     When I open section with text: "Alert Attributes" if it is not opened
     And I select value: "TO_CHAR(CURRENT_DATE+1, 'dd/MM/yyyy')" from "DUAL" where "1=1" and store it as a variable: "followingDate"

@@ -21,6 +21,7 @@ Feature: [Common][P2][DNBPLATMIG-1766][DNBPLATMIG-3118][DNBPLATMIG-3117][DNBPLAT
     @DNBPLATMIG-2816
   Scenario Outline: [AC S1][AC S3] Adding Associated Information
     When I log into application by login: "admin" and password: "password"
+    And I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"

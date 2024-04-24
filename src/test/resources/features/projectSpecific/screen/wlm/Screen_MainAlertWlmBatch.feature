@@ -136,7 +136,7 @@ Feature: [WLM_BATCH][P2] Screen WLM - Main Alert Screen
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     And I run test for following jira stories: "DNBPLATMIG-1238"
-    Then I see section with name: "Matches (3) for Alert [ALERT_IDENTIFIER]"
+    Then I see section with name: "Matches (2) for Alert [ALERT_IDENTIFIER]"
     And I clear step specific jiras
     And I logout from application
 

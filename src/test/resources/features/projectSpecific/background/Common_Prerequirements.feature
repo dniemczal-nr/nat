@@ -76,6 +76,7 @@ Feature: Common - prerequirements
       | admin             | password  | DNBPLATMIG-576-3   | WLM                       | Norway Eiendom |
       | admin             | password  | DNBPLATMIG-4332    | AML - Manual              | Bank           |
       | admin             | password  | DNBPLATMIG-5826    | AML                       | Bank           |
+      | admin             | password  | DNBPLATMIG-1645    | CDD - Customer Acceptance | Norway Eiendom |
 
   @common_CreateAlert
   Scenario Outline: Create alert

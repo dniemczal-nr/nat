@@ -532,26 +532,13 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3165] Link To Existing Case without any customer
     When I go to Alert with description: "DNBPLATMIG-3136-14"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
-    And I go to Alert with description: "DNBPLATMIG-3136-15"
+    And I go to Alert with description: "<amlEmployeeAlertDesc>"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I go to Alert with description: "DNBPLATMIG-3136-16"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I go to Case with alternate identifier: "DNBPLATMIG-3136-14"
     And I store value in field: "CASE_NAME"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "* " to text field: "CUSTOMER_NAME"
-    And I wait here for several seconds
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status>" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I click button with label: "Search"
-    And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I go to Alert with description: "<amlEmployeeAlertDesc>"
     And I click AML Key Action button with label: "Link To Existing Case"
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
@@ -559,16 +546,16 @@ Feature: [BASE][P2] Common - Case Name related to the Linked Customer - Created 
     And I click button with label: "Save"
     Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
+    And I enter value: "<customer>" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
     Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
     When I clear step specific jiras
-    Then I logout from application
+    And I logout from application
 
     Examples:
-      | domain         | status | customer            |
-      | AML - Employee | Triage | ISACK MUDENGE ISACK |
+      | amlEmployeeAlertDesc | customer            |
+      | DNBPLATMIG-3136-15   | ISACK MUDENGE ISACK |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3165

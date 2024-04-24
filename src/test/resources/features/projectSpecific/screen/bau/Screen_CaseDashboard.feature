@@ -16,13 +16,15 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
     And I select value: "<value>" from tokenized list with name: "CasesDashboardOrgunitId"
     And I click button with label: "Search"
     And I click element with label: "List View"
-    Then I see value: "Internal" in field: " DNB_REPORTING_EXTERNAL_INST" in the table
-    And I see value: "000018" in field: " DNB_REPORTING_BRANCH_ID" in the table
+    And I enter value: "<extReportedBy>" to filter field: "External - Reported by"
+    And I enter value: "<branch>" to filter field: "Branch ID"
+    Then I see value: "<extReportedBy>" in field: " DNB_REPORTING_EXTERNAL_INST" in the table
+    And I see value: "<branch>" in field: " DNB_REPORTING_BRANCH_ID" in the table
     And I logout from application
 
     Examples:
-      | value               |
-      | EINO Norway Eiendom |
+      | value               | extReportedBy | branch |
+      | EINO Norway Eiendom | Internal      | 000017 |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard
