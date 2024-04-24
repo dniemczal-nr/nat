@@ -2041,7 +2041,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCaseWithRememberedNamePresent() {
         Thread currentThread = Thread.currentThread();
-        String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+        String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getName());
         if (caseName.length() > 25) {
             caseName = caseName.substring(0, 25);
         }
@@ -2085,7 +2085,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             caseName = caseName.substring(7);
         }
         Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
+        scenarioDataContainer.putValue("caseName" + currentThread.getName(), caseName);
     }
 
     public void fillCaseNameField() {
@@ -2094,7 +2094,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         caseNameField.sendKeys(uniqueText);
         Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), uniqueText);
+        scenarioDataContainer.putValue("caseName" + currentThread.getName(), uniqueText);
     }
 
     public void clickContinue() {
