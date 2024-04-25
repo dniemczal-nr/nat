@@ -63,10 +63,10 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with label: "Customer (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "Channel"
+    When I click on tab with label: "Channel "
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with part of label: "Product"
+    When I click on tab with part of label: "Product "
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     When I click on tab with label: "Transactions "
@@ -95,10 +95,10 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with label: "Customer (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "Channel"
+    When I click on tab with label: "Channel "
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with part of label: "Product"
+    When I click on tab with part of label: "Product "
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     When I click on tab with part of label: "Transactions "
