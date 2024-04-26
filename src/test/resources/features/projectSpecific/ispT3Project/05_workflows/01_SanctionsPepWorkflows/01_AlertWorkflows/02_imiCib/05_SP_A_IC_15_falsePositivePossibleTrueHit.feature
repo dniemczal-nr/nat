@@ -16,11 +16,11 @@ Feature: 05 Workflows - 15 - False positive on a possible true hit S&P alert fun
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
-      | Status          | False Positive  |
-      | Type/Sub-Type   | Sanctions & PEP |
+      | field           | value             |
+      | Alert ID        | WS%               |
+      | Active/Inactive | Active            |
+      | Status          | Possible True Hit |
+      | Type/Sub-Type   | Sanctions & PEP   |
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
