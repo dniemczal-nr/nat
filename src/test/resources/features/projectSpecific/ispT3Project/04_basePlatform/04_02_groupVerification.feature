@@ -18,6 +18,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 03069 NM L1 Local Analyst Checker Local Group | WLM       | 03069 | WLM Global Watchlist Access Role |
       | 03069 NM L1 Supervisor Group                  | WLM S & P | 03069 | NM L1 Supervisor                 |
       | 03069 NM L1 Supervisor Group                  | WLM       | 03069 | WLM Global Watchlist Access Role |
+      | 03069 NM L1 Local Supervisor Group            | WLM S & P | 03069 | NM L1 Supervisor                 |
+      | 03069 NM L1 Local Supervisor Group            | WLM       | 03069 | WLM Global Watchlist Access Role |
       | 03069 AML Compliance Audit Group              | WLM S & P | 03069 | AML Compliance Audit             |
       | 03069 AML Compliance Audit Group              | WLM       | 03069 | WLM Global Watchlist Access Role |
       | 03069 NM QA Team Group                        | WLM S & P | 03069 | NM QA Team                       |
@@ -55,6 +57,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 03296 NM L1 Local Analyst Checker Local Group | WLM       | 03296 | WLM Global Watchlist Access Role |
       | 03296 NM L1 Supervisor Group                  | WLM S & P | 03296 | NM L1 Supervisor                 |
       | 03296 NM L1 Supervisor Group                  | WLM       | 03296 | WLM Global Watchlist Access Role |
+      | 03296 NM L1 Local Supervisor Group            | WLM S & P | 03296 | NM L1 Supervisor                 |
+      | 03296 NM L1 Local Supervisor Group            | WLM       | 03296 | WLM Global Watchlist Access Role |
       | 03296 AML Compliance Audit Group              | WLM S & P | 03296 | AML Compliance Audit             |
       | 03296 AML Compliance Audit Group              | WLM       | 03296 | WLM Global Watchlist Access Role |
       | 03296 NM QA Team Group                        | WLM S & P | 03296 | NM QA Team                       |
@@ -92,6 +96,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 03239 NM L1 Local Analyst Checker Local Group | WLM       | 03239 | WLM Global Watchlist Access Role |
       | 03239 NM L1 Supervisor Group                  | WLM S & P | 03239 | NM L1 Supervisor                 |
       | 03239 NM L1 Supervisor Group                  | WLM       | 03239 | WLM Global Watchlist Access Role |
+      | 03239 NM L1 Local Supervisor Group            | WLM S & P | 03239 | NM L1 Supervisor                 |
+      | 03239 NM L1 Local Supervisor Group            | WLM       | 03239 | WLM Global Watchlist Access Role |
       | 03239 AML Compliance Audit Group              | WLM S & P | 03239 | AML Compliance Audit             |
       | 03239 AML Compliance Audit Group              | WLM       | 03239 | WLM Global Watchlist Access Role |
       | 03239 NM QA Team Group                        | WLM S & P | 03239 | NM QA Team                       |
@@ -129,6 +135,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 03385 NM L1 Local Analyst Checker Local Group | WLM       | 03385 | WLM Global Watchlist Access Role |
       | 03385 NM L1 Supervisor Group                  | WLM S & P | 03385 | NM L1 Supervisor                 |
       | 03385 NM L1 Supervisor Group                  | WLM       | 03385 | WLM Global Watchlist Access Role |
+      | 03385 NM L1 Local Supervisor Group            | WLM S & P | 03385 | NM L1 Supervisor                 |
+      | 03385 NM L1 Local Supervisor Group            | WLM       | 03385 | WLM Global Watchlist Access Role |
       | 03385 AML Compliance Audit Group              | WLM S & P | 03385 | AML Compliance Audit             |
       | 03385 AML Compliance Audit Group              | WLM       | 03385 | WLM Global Watchlist Access Role |
       | 03385 NM QA Team Group                        | WLM S & P | 03385 | NM QA Team                       |
@@ -166,6 +174,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 32334 NM L1 Local Analyst Checker Local Group | WLM       | 32334 | WLM Global Watchlist Access Role |
       | 32334 NM L1 Supervisor Group                  | WLM S & P | 32334 | NM L1 Supervisor                 |
       | 32334 NM L1 Supervisor Group                  | WLM       | 32334 | WLM Global Watchlist Access Role |
+      | 32334 NM L1 Local Supervisor Group            | WLM S & P | 32334 | NM L1 Supervisor                 |
+      | 32334 NM L1 Local Supervisor Group            | WLM       | 32334 | WLM Global Watchlist Access Role |
       | 32334 AML Compliance Audit Group              | WLM S & P | 32334 | AML Compliance Audit             |
       | 32334 AML Compliance Audit Group              | WLM       | 32334 | WLM Global Watchlist Access Role |
       | 32334 NM QA Team Group                        | WLM S & P | 32334 | NM QA Team                       |
@@ -188,6 +198,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 70020 NM L1 Local Analyst Checker Local Group | WLM       | 70020 | WLM Global Watchlist Access Role |
       | 70020 NM L1 Supervisor Group                  | WLM S & P | 70020 | NM L1 Supervisor                 |
       | 70020 NM L1 Supervisor Group                  | WLM       | 70020 | WLM Global Watchlist Access Role |
+      | 70020 NM L1 Local Supervisor Group            | WLM S & P | 70020 | NM L1 Supervisor                 |
+      | 70020 NM L1 Local Supervisor Group            | WLM       | 70020 | WLM Global Watchlist Access Role |
       | 70020 AML Compliance Audit Group              | WLM S & P | 70020 | AML Compliance Audit             |
       | 70020 AML Compliance Audit Group              | WLM       | 70020 | WLM Global Watchlist Access Role |
       | 70020 NM QA Team Group                        | WLM S & P | 70020 | NM QA Team                       |
@@ -210,6 +222,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 08685 NM L1 Local Analyst Checker Local Group | WLM       | 08685 | WLM Global Watchlist Access Role |
       | 08685 NM L1 Supervisor Group                  | WLM S & P | 08685 | NM L1 Supervisor                 |
       | 08685 NM L1 Supervisor Group                  | WLM       | 08685 | WLM Global Watchlist Access Role |
+      | 08685 NM L1 Local Supervisor Group            | WLM S & P | 08685 | NM L1 Supervisor                 |
+      | 08685 NM L1 Local Supervisor Group            | WLM       | 08685 | WLM Global Watchlist Access Role |
       | 08685 AML Compliance Audit Group              | WLM S & P | 08685 | AML Compliance Audit             |
       | 08685 AML Compliance Audit Group              | WLM       | 08685 | WLM Global Watchlist Access Role |
       | 08685 NM QA Team Group                        | WLM S & P | 08685 | NM QA Team                       |
@@ -255,6 +269,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 09034 NM L1 Local Analyst Checker Local Group | WLM       | 09034 | WLM Global Watchlist Access Role |
       | 09034 NM L1 Supervisor Group                  | WLM S & P | 09034 | NM L1 Supervisor                 |
       | 09034 NM L1 Supervisor Group                  | WLM       | 09034 | WLM Global Watchlist Access Role |
+      | 09034 NM L1 Local Supervisor Group            | WLM S & P | 09034 | NM L1 Supervisor                 |
+      | 09034 NM L1 Local Supervisor Group            | WLM       | 09034 | WLM Global Watchlist Access Role |
       | 09034 AML Compliance Audit Group              | WLM S & P | 09034 | AML Compliance Audit             |
       | 09034 AML Compliance Audit Group              | WLM       | 09034 | WLM Global Watchlist Access Role |
       | 09034 NM QA Team Group                        | WLM S & P | 09034 | NM QA Team                       |
@@ -300,6 +316,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 00791 NM L1 Local Analyst Checker Local Group | WLM       | 00791 | WLM Global Watchlist Access Role |
       | 00791 NM L1 Supervisor Group                  | WLM S & P | 00791 | NM L1 Supervisor                 |
       | 00791 NM L1 Supervisor Group                  | WLM       | 00791 | WLM Global Watchlist Access Role |
+      | 00791 NM L1 Local Supervisor Group            | WLM S & P | 00791 | NM L1 Supervisor                 |
+      | 00791 NM L1 Local Supervisor Group            | WLM       | 00791 | WLM Global Watchlist Access Role |
       | 00791 AML Compliance Audit Group              | WLM S & P | 00791 | AML Compliance Audit             |
       | 00791 AML Compliance Audit Group              | WLM       | 00791 | WLM Global Watchlist Access Role |
       | 00791 NM QA Team Group                        | WLM S & P | 00791 | NM QA Team                       |
@@ -345,6 +363,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 00871 NM L1 Local Analyst Checker Local Group | WLM       | 00871 | WLM Global Watchlist Access Role |
       | 00871 NM L1 Supervisor Group                  | WLM S & P | 00871 | NM L1 Supervisor                 |
       | 00871 NM L1 Supervisor Group                  | WLM       | 00871 | WLM Global Watchlist Access Role |
+      | 00871 NM L1 Local Supervisor Group            | WLM S & P | 00871 | NM L1 Supervisor                 |
+      | 00871 NM L1 Local Supervisor Group            | WLM       | 00871 | WLM Global Watchlist Access Role |
       | 00871 AML Compliance Audit Group              | WLM S & P | 00871 | AML Compliance Audit             |
       | 00871 AML Compliance Audit Group              | WLM       | 00871 | WLM Global Watchlist Access Role |
       | 00871 NM QA Team Group                        | WLM S & P | 00871 | NM QA Team                       |
@@ -390,6 +410,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 00797 NM L1 Local Analyst Checker Local Group | WLM       | 00797 | WLM Global Watchlist Access Role  |
       | 00797 NM L1 Supervisor Group                  | WLM S & P | 00797 | NM L1 Supervisor                  |
       | 00797 NM L1 Supervisor Group                  | WLM       | 00797 | WLM Global Watchlist Access Role  |
+      | 00797 NM L1 Local Supervisor Group            | WLM S & P | 00797 | NM L1 Supervisor                 |
+      | 00797 NM L1 Local Supervisor Group            | WLM       | 00797 | WLM Global Watchlist Access Role |
       | 00797 AML Compliance Audit Group              | WLM S & P | 00797 | AML Compliance Audit              |
       | 00797 AML Compliance Audit Group              | WLM       | 00797 | WLM Global Watchlist Access Role  |
       | 00797 NM QA Team Group                        | WLM S & P | 00797 | NM QA Team                        |
@@ -437,6 +459,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 00788 NM L1 Local Analyst Checker Local Group | WLM       | 00788 | WLM Global Watchlist Access Role  |
       | 00788 NM L1 Supervisor Group                  | WLM S & P | 00788 | NM L1 Supervisor                  |
       | 00788 NM L1 Supervisor Group                  | WLM       | 00788 | WLM Global Watchlist Access Role  |
+      | 00788 NM L1 Local Supervisor Group            | WLM S & P | 00788 | NM L1 Supervisor                 |
+      | 00788 NM L1 Local Supervisor Group            | WLM       | 00788 | WLM Global Watchlist Access Role |
       | 00788 AML Compliance Audit Group              | WLM S & P | 00788 | AML Compliance Audit              |
       | 00788 AML Compliance Audit Group              | WLM       | 00788 | WLM Global Watchlist Access Role  |
       | 00788 NM QA Team Group                        | WLM S & P | 00788 | NM QA Team                        |
@@ -484,6 +508,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 03706 NM L1 Local Analyst Checker Local Group | WLM       | 03706 | WLM Global Watchlist Access Role |
       | 03706 NM L1 Supervisor Group                  | WLM S & P | 03706 | NM L1 Supervisor                 |
       | 03706 NM L1 Supervisor Group                  | WLM       | 03706 | WLM Global Watchlist Access Role |
+      | 03706 NM L1 Local Supervisor Group            | WLM S & P | 03706 | NM L1 Supervisor                 |
+      | 03706 NM L1 Local Supervisor Group            | WLM       | 03706 | WLM Global Watchlist Access Role |
       | 03706 AML Compliance Audit Group              | WLM S & P | 03706 | AML Compliance Audit             |
       | 03706 AML Compliance Audit Group              | WLM       | 03706 | WLM Global Watchlist Access Role |
       | 03706 NM QA Team Group                        | WLM S & P | 03706 | NM QA Team                       |
@@ -529,6 +555,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 80013 NM L1 Local Analyst Checker Local Group | WLM       | 80013 | WLM Global Watchlist Access Role |
       | 80013 NM L1 Supervisor Group                  | WLM S & P | 80013 | NM L1 Supervisor                 |
       | 80013 NM L1 Supervisor Group                  | WLM       | 80013 | WLM Global Watchlist Access Role |
+      | 80013 NM L1 Local Supervisor Group            | WLM S & P | 80013 | NM L1 Supervisor                 |
+      | 80013 NM L1 Local Supervisor Group            | WLM       | 80013 | WLM Global Watchlist Access Role |
       | 80013 AML Compliance Audit Group              | WLM S & P | 80013 | AML Compliance Audit             |
       | 80013 AML Compliance Audit Group              | WLM       | 80013 | WLM Global Watchlist Access Role |
       | 80013 NM QA Team Group                        | WLM S & P | 80013 | NM QA Team                       |
@@ -574,6 +602,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 14336 NM L1 Local Analyst Checker Local Group | WLM       | 14336 | WLM Global Watchlist Access Role |
       | 14336 NM L1 Supervisor Group                  | WLM S & P | 14336 | NM L1 Supervisor                 |
       | 14336 NM L1 Supervisor Group                  | WLM       | 14336 | WLM Global Watchlist Access Role |
+      | 14336 NM L1 Local Supervisor Group            | WLM S & P | 14336 | NM L1 Supervisor                 |
+      | 14336 NM L1 Local Supervisor Group            | WLM       | 14336 | WLM Global Watchlist Access Role |
       | 14336 AML Compliance Audit Group              | WLM S & P | 14336 | AML Compliance Audit             |
       | 14336 AML Compliance Audit Group              | WLM       | 14336 | WLM Global Watchlist Access Role |
       | 14336 NM QA Team Group                        | WLM S & P | 14336 | NM QA Team                       |
@@ -619,6 +649,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 09035 NM L1 Local Analyst Checker Local Group | WLM       | 09035 | WLM Global Watchlist Access Role |
       | 09035 NM L1 Supervisor Group                  | WLM S & P | 09035 | NM L1 Supervisor                 |
       | 09035 NM L1 Supervisor Group                  | WLM       | 09035 | WLM Global Watchlist Access Role |
+      | 09035 NM L1 Local Supervisor Group            | WLM S & P | 09035 | NM L1 Supervisor                 |
+      | 09035 NM L1 Local Supervisor Group            | WLM       | 09035 | WLM Global Watchlist Access Role |
       | 09035 AML Compliance Audit Group              | WLM S & P | 09035 | AML Compliance Audit             |
       | 09035 AML Compliance Audit Group              | WLM       | 09035 | WLM Global Watchlist Access Role |
       | 09035 NM QA Team Group                        | WLM S & P | 09035 | NM QA Team                       |
@@ -664,6 +696,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 14334 NM L1 Local Analyst Checker Local Group | WLM       | 14334 | WLM Global Watchlist Access Role |
       | 14334 NM L1 Supervisor Group                  | WLM S & P | 14334 | NM L1 Supervisor                 |
       | 14334 NM L1 Supervisor Group                  | WLM       | 14334 | WLM Global Watchlist Access Role |
+      | 14334 NM L1 Local Supervisor Group            | WLM S & P | 14334 | NM L1 Supervisor                 |
+      | 14334 NM L1 Local Supervisor Group            | WLM       | 14334 | WLM Global Watchlist Access Role |
       | 14334 AML Compliance Audit Group              | WLM S & P | 14334 | AML Compliance Audit             |
       | 14334 AML Compliance Audit Group              | WLM       | 14334 | WLM Global Watchlist Access Role |
       | 14334 NM QA Team Group                        | WLM S & P | 14334 | NM QA Team                       |
@@ -709,6 +743,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 05913 NM L1 Local Analyst Checker Local Group | WLM       | 05913 | WLM Global Watchlist Access Role  |
       | 05913 NM L1 Supervisor Group                  | WLM S & P | 05913 | NM L1 Supervisor                  |
       | 05913 NM L1 Supervisor Group                  | WLM       | 05913 | WLM Global Watchlist Access Role  |
+      | 05913 NM L1 Local Supervisor Group            | WLM S & P | 05913 | NM L1 Supervisor                 |
+      | 05913 NM L1 Local Supervisor Group            | WLM       | 05913 | WLM Global Watchlist Access Role |
       | 05913 AML Compliance Audit Group              | WLM S & P | 05913 | AML Compliance Audit              |
       | 05913 AML Compliance Audit Group              | WLM       | 05913 | WLM Global Watchlist Access Role  |
       | 05913 NM QA Team Group                        | WLM S & P | 05913 | NM QA Team                        |
@@ -756,6 +792,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 08684 NM L1 Local Analyst Checker Local Group | WLM       | 08684 | WLM Global Watchlist Access Role  |
       | 08684 NM L1 Supervisor Group                  | WLM S & P | 08684 | NM L1 Supervisor                  |
       | 08684 NM L1 Supervisor Group                  | WLM       | 08684 | WLM Global Watchlist Access Role  |
+      | 08684 NM L1 Local Supervisor Group            | WLM S & P | 08684 | NM L1 Supervisor                 |
+      | 08684 NM L1 Local Supervisor Group            | WLM       | 08684 | WLM Global Watchlist Access Role |
       | 08684 AML Compliance Audit Group              | WLM S & P | 08684 | AML Compliance Audit              |
       | 08684 AML Compliance Audit Group              | WLM       | 08684 | WLM Global Watchlist Access Role  |
       | 08684 NM QA Team Group                        | WLM S & P | 08684 | NM QA Team                        |
@@ -803,6 +841,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 08681 NM L1 Local Analyst Checker Local Group | WLM       | 08681 | WLM Global Watchlist Access Role  |
       | 08681 NM L1 Supervisor Group                  | WLM S & P | 08681 | NM L1 Supervisor                  |
       | 08681 NM L1 Supervisor Group                  | WLM       | 08681 | WLM Global Watchlist Access Role  |
+      | 08681 NM L1 Local Supervisor Group            | WLM S & P | 08681 | NM L1 Supervisor                 |
+      | 08681 NM L1 Local Supervisor Group            | WLM       | 08681 | WLM Global Watchlist Access Role |
       | 08681 AML Compliance Audit Group              | WLM S & P | 08681 | AML Compliance Audit              |
       | 08681 AML Compliance Audit Group              | WLM       | 08681 | WLM Global Watchlist Access Role  |
       | 08681 NM QA Team Group                        | WLM S & P | 08681 | NM QA Team                        |
@@ -850,6 +890,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 21644 NM L1 Local Analyst Checker Local Group | WLM       | 21644 | WLM Global Watchlist Access Role  |
       | 21644 NM L1 Supervisor Group                  | WLM S & P | 21644 | NM L1 Supervisor                  |
       | 21644 NM L1 Supervisor Group                  | WLM       | 21644 | WLM Global Watchlist Access Role  |
+      | 21644 NM L1 Local Supervisor Group            | WLM S & P | 21644 | NM L1 Supervisor                 |
+      | 21644 NM L1 Local Supervisor Group            | WLM       | 21644 | WLM Global Watchlist Access Role |
       | 21644 AML Compliance Audit Group              | WLM S & P | 21644 | AML Compliance Audit              |
       | 21644 AML Compliance Audit Group              | WLM       | 21644 | WLM Global Watchlist Access Role  |
       | 21644 NM QA Team Group                        | WLM S & P | 21644 | NM QA Team                        |
@@ -897,6 +939,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 08683 NM L1 Local Analyst Checker Local Group | WLM       | 08683 | WLM Global Watchlist Access Role  |
       | 08683 NM L1 Supervisor Group                  | WLM S & P | 08683 | NM L1 Supervisor                  |
       | 08683 NM L1 Supervisor Group                  | WLM       | 08683 | WLM Global Watchlist Access Role  |
+      | 08683 NM L1 Local Supervisor Group            | WLM S & P | 08683 | NM L1 Supervisor                 |
+      | 08683 NM L1 Local Supervisor Group            | WLM       | 08683 | WLM Global Watchlist Access Role |
       | 08683 AML Compliance Audit Group              | WLM S & P | 08683 | AML Compliance Audit              |
       | 08683 AML Compliance Audit Group              | WLM       | 08683 | WLM Global Watchlist Access Role  |
       | 08683 NM QA Team Group                        | WLM S & P | 08683 | NM QA Team                        |
@@ -944,6 +988,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 36865 NM L1 Local Analyst Checker Local Group | WLM       | 36865 | WLM Global Watchlist Access Role |
       | 36865 NM L1 Supervisor Group                  | WLM S & P | 36865 | NM L1 Supervisor                 |
       | 36865 NM L1 Supervisor Group                  | WLM       | 36865 | WLM Global Watchlist Access Role |
+      | 36865 NM L1 Local Supervisor Group            | WLM S & P | 36865 | NM L1 Supervisor                 |
+      | 36865 NM L1 Local Supervisor Group            | WLM       | 36865 | WLM Global Watchlist Access Role |
       | 36865 AML Compliance Audit Group              | WLM S & P | 36865 | AML Compliance Audit             |
       | 36865 AML Compliance Audit Group              | WLM       | 36865 | WLM Global Watchlist Access Role |
       | 36865 NM QA Team Group                        | WLM S & P | 36865 | NM QA Team                       |
@@ -989,6 +1035,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 80094 NM L1 Local Analyst Checker Local Group | WLM       | 80094 | WLM Global Watchlist Access Role |
       | 80094 NM L1 Supervisor Group                  | WLM S & P | 80094 | NM L1 Supervisor                 |
       | 80094 NM L1 Supervisor Group                  | WLM       | 80094 | WLM Global Watchlist Access Role |
+      | 80094 NM L1 Local Supervisor Group            | WLM S & P | 80094 | NM L1 Supervisor                 |
+      | 80094 NM L1 Local Supervisor Group            | WLM       | 80094 | WLM Global Watchlist Access Role |
       | 80094 AML Compliance Audit Group              | WLM S & P | 80094 | AML Compliance Audit             |
       | 80094 AML Compliance Audit Group              | WLM       | 80094 | WLM Global Watchlist Access Role |
       | 80094 NM QA Team Group                        | WLM S & P | 80094 | NM QA Team                       |
