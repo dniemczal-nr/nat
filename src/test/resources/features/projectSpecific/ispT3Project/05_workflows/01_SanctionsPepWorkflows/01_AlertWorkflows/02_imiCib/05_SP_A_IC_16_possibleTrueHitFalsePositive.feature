@@ -19,7 +19,7 @@ Feature: 05 Workflows - 01 - Possible True hit on a False Positive S&P alert fun
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | False Positive             |
+      | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
