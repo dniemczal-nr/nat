@@ -170,7 +170,8 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
-    And I click AML Key Action button with label: "Enter Post Submission Data"
+    Then I wait for status Altinn Accepted
+    When I click AML Key Action button with label: "Enter Post Submission Data"
     And I enter value: "Test" to text field: "PS_CASE_NO_OKO"
     And I select value: "MT-report used for analysis" from dropdown list with name: "PS_DECISION_OKO"
     And I click button with label: "Save"
