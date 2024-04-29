@@ -1,9 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.TerminalCommandExecutor;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.IOException;
@@ -24,17 +24,14 @@ public class SshStepDefs {
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
 
     /**
-     * It sends ssh command to certain host
+     * It sends ssh command to certain host. It executes commands on Putty.
      *
-     * @param command e.g. testdata >> test.txt
-     * @throws Throwable exception
-     * @throws IOException exception
+     * @param command e.g. ls -l,
+     * running scripts: sh /path/to/script/Script.sh e.g. sh /opt/netreveal/dnb_qa_ui_1/PF_Scripts/LoadCAT.sh
      */
-    @Given("^I send ssh command: \"([^\"]*)\"$")
-    public void iSendSshCommand(String command) throws Throwable, IOException {
-        TerminalCommandExecutor terminalCommandExecutor = new TerminalCommandExecutor();
-        terminalCommandExecutor.runCommand();
-        //sendSshCommand(username, host, port, privateKeyPath, command);
+    @When("^I send ssh command: \"([^\"]*)\"$")
+    public void iSendSshCommand(String command) {
+        sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     /**
