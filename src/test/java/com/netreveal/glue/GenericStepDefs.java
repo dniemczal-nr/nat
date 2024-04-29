@@ -187,16 +187,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iChangeUserSettingsIfThereIsForceChangePasswordScreen(String login) throws Throwable {
         try {
             iSeePageWithTitle("Force Change Password");
-            iClickButtonWithLabel("Cancel");
-            iLogIntoApplicationByLoginAndPassword("admin", "password");
-            iSelectMenuOptionToCallScreen("Administration->Authentication->Users");
-            iEnterValueToFilterField(login, "Login");
-            iClickOnLinkInRowInFieldInSectionName("1", "LOGIN", "Users");
-            iEnterValueToTextField("999", "PWD_EXPIRY_PERIOD");
-            iClickOnCheckBoxWithName("NEVER_DISABLED");
+            iEnterValueToTextField("Password1", "oldPassword");
+            iEnterValueToTextField("Password2", "newPassword");
+            iEnterValueToTextField("Password2", "confirmNewPassword");
             iClickButtonWithLabel("Save");
-            iLogoutFromApplication();
-            iLogIntoApplicationByLoginAndPassword(login, "Password1");
+            iLogIntoApplicationByLoginAndPassword(login, "Password2");
         } catch (TimeoutException e) {
             System.out.println("User successfully logged");
         }

@@ -1,10 +1,12 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.menuItems.scenarioManager.ScenarioManagerPage;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
+import static com.google.common.truth.Truth.assertThat;
 
 import java.util.List;
 import java.util.Map;
@@ -12,6 +14,7 @@ import java.util.Map;
 public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
     private final GenericStepDefs genericStep;
     public Utils utils;
+    public ScenarioManagerPage scenarioManagerPage;
 
     public ScenarioManagerStepDefs(Utils utils) {
         this.utils = utils;
@@ -51,6 +54,16 @@ public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
         for (Map<String, String> valueRow : valueList) {
             iSeeOrgUnitOnTheList(valueRow.get("ORGUNIT"));
         }
+    }
+
+    /**
+     * Method for validation if particular scenario is not visible on Detection tab on configuration in production
+     * page.
+     */
+    @Then("^I do not see scenario: \"([^\"]*)\" on the list on configuration in production page$")
+    public void iDoNotSeeScenarioOnTheListOnConfigationInProductionPage(String scenarioName) {
+        scenarioManagerPage = ScenarioManagerPage.initScenarioManagerPage();
+        assertThat(scenarioManagerPage.getScenarioList().contains(scenarioName)).isFalse();
     }
 }
 

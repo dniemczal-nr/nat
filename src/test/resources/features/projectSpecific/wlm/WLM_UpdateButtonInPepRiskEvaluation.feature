@@ -22,9 +22,9 @@ Feature: [WLM][P2][DNBPLATMIG-3979] WLM - Error is showing first click on Update
     And I logout from application
 
     Examples:
-      | user  | password | whereCondition                                                                                                                                                                                 | checkReason | label            | exclusionList                    | category          |
+      | user  | password | whereCondition                                                                                                                                                                                 | label            | exclusionList                    | category          |
       # SELFPEP
-      | admin | password | A.CHECK_NAME LIKE '%Self_Declared_PEP_Bank%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND A.ALERT_TEXT LIKE '%Self PEP%' AND A.SOURCE_SYSTEM = 'WLM BATCH' AND W.STATUS_ID='1011' AND ROWNUM = 1 | SELFPEP     | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP |
+      | admin | password | A.CHECK_NAME LIKE '%Self_Declared_PEP_Bank%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND A.ALERT_TEXT LIKE '%Self PEP%' AND A.SOURCE_SYSTEM = 'WLM BATCH' AND W.STATUS_ID='1011' AND ROWNUM = 1 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP |
       # PEP
-      | admin | password | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND ROWNUM = 1                                                     | PEP         | PEP Matches      | Confirmed PEP list               | International PEP |
+      | admin | password | A.FIRST_REASON = 'PEP' AND A.ALERT_TEXT NOT LIKE '%Self PEP%' AND A.ALERT_TEXT NOT LIKE '%SANCTION%' AND W.STATUS_ID='1011' AND A.CUSTOMER_ID IS NOT NULL AND ROWNUM = 1                       | PEP Matches      | Confirmed PEP list               | International PEP |
 

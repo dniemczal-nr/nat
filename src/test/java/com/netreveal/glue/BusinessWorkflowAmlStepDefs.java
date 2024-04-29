@@ -326,6 +326,25 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickOnLinkWithText("Add Entity Link");
     }
 
+    @Then("^I wait for status Altinn Accepted$")
+    public void iWaitForStatusAltinnAccepted() throws Throwable {
+        String expectedStatus = "Altinn Accepted";
+        String text = "Altinn Accepted: Key Actions";
+        String xpath = String.format("//h3//a[contains(text(), '%s')]", expectedStatus);
+
+        for (int i = 0; i <= 5; i++) {
+            genericStep.iWaitHereForSeconds("60");
+            genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
+            WebElement element = genericStep.utils.waitForElementVisibility(By.xpath(xpath));
+            expectedStatus = element.getText();
+
+            if (expectedStatus.equals(text)) {
+                break;
+            }
+        }
+        assertThat(expectedStatus).isEqualTo(text);
+    }
+
     /**
      * I go to Altinn Form
      *

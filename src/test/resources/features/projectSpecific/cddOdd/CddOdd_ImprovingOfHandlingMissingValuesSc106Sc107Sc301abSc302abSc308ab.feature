@@ -84,13 +84,12 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | 760105000 | DNBPLATMIG-5590 AA XX YY corporate customer |
 
   @DNBPLATMIG-5590_2
-  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - Geography Pillar
+  Scenario Outline: Validation of triggering scenarios after update (AA / XX / YY) and rescoring - <pillarID>
      # Requirements changed, SC301a and SC301b are disabled see DNBPLATMIG-5799
     When I open environment
     And I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    # Geography Pillar
     And I click element by id: "DNB_CRR_Pillar<pillarID>Detailstab"
     Then I see line of information with text: "<value>" under scenario with name: "<scenarioName>" on CDD Risk Page
     And I logout from application
@@ -101,8 +100,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5590] Improve handling of missing values SC106 
       | 760105000 | Geo      | Customer Country of Incorporation: YY not defined in the Shared List. | SC308a Incorporation in AML risk country (Customer)  |
       | 760105000 | Geo      | Customer Country of Incorporation: YY not defined in the Shared List. | SC308b Incorporation in Tax Haven country (Customer) |
       # Customer Pillar
-      | 760105000 | Cus      | Legal Entity Code: XX not defined in the Shared List.                 | SC107 Industry                                       |
-      | 760105000 | Cus      | Nace CODE: XX not defined in the Shared List.                         | SC106 Entity type                                    |
+      | 760105000 | Cus      | Nace CODE: XX not defined in the Shared List.                         | SC107 Industry                                       |
+      | 760105000 | Cus      | Legal Entity Code: XX not defined in the Shared List.                 | SC106 Entity type                                    |
 
 
     # TODO SC302a and SC302b. For that it's necessary to create several methods for configuration management.

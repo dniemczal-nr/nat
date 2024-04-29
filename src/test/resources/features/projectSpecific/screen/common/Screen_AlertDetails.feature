@@ -26,7 +26,9 @@ Feature: Screen Common - Alert Details
   and Assigned By in Alert Management (ODD)
     When I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
+    And I select current date to
     And I click button with label: "Search"
     And I enter value: "<description>" to filter field: "Description"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"

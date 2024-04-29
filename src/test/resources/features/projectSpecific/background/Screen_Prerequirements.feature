@@ -85,4 +85,4 @@ Feature: Screen - prerequirements
     Examples:
       | user                         | password  | description         | type         | orgUnit        |
       | dnb_norwegian_aml_controller | Password1 | DNBPLATMIG-3341 AML | AML - Manual | Norway Markets |
-      | dnb_norwegian_aml_controller | Password1 | DNBPLATMIG-3341 ODD | CDD - ODD    | Norway Markets |
+      | admin                        | password  | DNBPLATMIG-3341 ODD | CDD - ODD    | Norway Markets |

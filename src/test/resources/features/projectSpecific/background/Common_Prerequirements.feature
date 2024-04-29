@@ -42,39 +42,41 @@ Feature: Common - prerequirements
     And I logout from application
 
     Examples:
-      | user                           | password  | altID              | type                      | orgUnit        |
-      | dnb_aml_analyst                | Password1 | DNBPLATMIG-5622    | AML - Suspicious Activity | Norway PB      |
-      | admin                          | password  | DNBPLATMIG-3136-1  | AML - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-2  | CDD - Customer Acceptance | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-3  | WLM - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-4  | CDD - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-5  | WLM - Sanctions & PEP     | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-6  | AML - Suspicious Activity | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-7  | CDD - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-8  | WLM - Sanctions & PEP     | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-9  | CDD - Customer Acceptance | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-10 | WLM - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-11 | AML - Manual              | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-12 | CDD - Customer Acceptance | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-13 | WLM - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-14 | AML - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-15 | CDD - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3136-16 | WLM - Sanctions & PEP     | Norway Eiendom |
-      | user_case_all_dom              | Password1 | DNBPLATMIG-3197    | AML - Manual              | Norway LC      |
-      | admin                          | password  | DNBPLATMIG-3006-1  | AML - Suspicious Activity | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-2  | CDD - Customer Acceptance | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-3  | CDD - ODD                 | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-4  | WLM - Sanctions & PEP     | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-5  | AML - External Employee   | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-6  | CDD - Employee            | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3006-7  | WLM - Employee            | Norway Eiendom |
-      | wlm_case                       | Password1 | DNBPLATMIG-1651-1  | WLM - Sanctions & PEP     | Norway Eiendom |
-      | wlm_case                       | Password1 | DNBPLATMIG-1651-2  | CDD - ODD                 | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-3002    | AML - Manual              | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-576-1   | AML                       | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-576-2   | CDD - ODD                 | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-576-3   | WLM                       | Norway Eiendom |
-      | admin                          | password  | DNBPLATMIG-4332    | AML - Manual              | Bank           |
+      | user              | password  | altID              | type                      | orgUnit        |
+      | dnb_aml_analyst   | Password1 | DNBPLATMIG-5622    | AML - Suspicious Activity | Norway PB      |
+      | admin             | password  | DNBPLATMIG-3136-1  | AML - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-2  | CDD - Customer Acceptance | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-3  | WLM - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-4  | CDD - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-5  | WLM - Sanctions & PEP     | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-6  | AML - Suspicious Activity | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-7  | CDD - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-8  | WLM - Sanctions & PEP     | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-9  | CDD - Customer Acceptance | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-10 | WLM - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-11 | AML - Manual              | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-12 | CDD - Customer Acceptance | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-13 | WLM - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-14 | AML - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-15 | CDD - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3136-16 | WLM - Sanctions & PEP     | Norway Eiendom |
+      | user_case_all_dom | Password1 | DNBPLATMIG-3197    | AML - Manual              | Norway LC      |
+      | admin             | password  | DNBPLATMIG-3006-1  | AML - Suspicious Activity | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-2  | CDD - Customer Acceptance | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-3  | CDD - ODD                 | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-4  | WLM - Sanctions & PEP     | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-5  | AML - External Employee   | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-6  | CDD - Employee            | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3006-7  | WLM - Employee            | Norway Eiendom |
+      | wlm_case          | Password1 | DNBPLATMIG-1651-1  | WLM - Sanctions & PEP     | Norway Eiendom |
+      | wlm_case          | Password1 | DNBPLATMIG-1651-2  | CDD - ODD                 | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-3002    | AML - Manual              | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-576-1   | AML                       | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-576-2   | CDD - ODD                 | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-576-3   | WLM                       | Norway Eiendom |
+      | admin             | password  | DNBPLATMIG-4332    | AML - Manual              | Bank           |
+      | admin             | password  | DNBPLATMIG-5826    | AML                       | Bank           |
+      | admin             | password  | DNBPLATMIG-1645    | CDD - Customer Acceptance | Shared         |
 
   @common_CreateAlert
   Scenario Outline: Create alert

@@ -94,6 +94,7 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I assign to me the current Alert if it is not already assigned to me

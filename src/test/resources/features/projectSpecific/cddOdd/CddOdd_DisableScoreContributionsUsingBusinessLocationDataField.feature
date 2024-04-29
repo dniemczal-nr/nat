@@ -3,18 +3,10 @@
 @P2
 @CddOdd_DisableScoreContributions
 
-Feature: [CRR2024] Transaction contributions scaling method change
+Feature: [DNBPLATMIG-5799][CRR2024] Transaction contributions scaling method change
 
-  @DNBPLATMIG-5799
-  Scenario Outline: Open current Scenario Manager configuration
-    When I log into application by login: "<user>" and password: "<password>"
-    And I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
-    And I click on first configuration in production
-    #ToDo
-    #Status validation of some scenarios On/Off
-    Examples:
-      | user  | password |
-      | admin | password |
+  #ToDo
+#    Status validation of some scenarios On/Off
 
   @DNBPLATMIG-5799
   Scenario Outline: Rescore and check scenario visibility

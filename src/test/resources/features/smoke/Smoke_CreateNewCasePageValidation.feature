@@ -19,7 +19,11 @@ Feature: Smoke - Create New Case validation
     And I select value: "Norway PB" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Norway PM" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "ØKOKRIM" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I click on tab with label: "Cancel"
+    And I enter value: "DNBES-16" to text field: "ALTERNATE_CASE_ID"
+    And I enter value: "DNBES-16" to text field: "CASE_NARRATIVE"
+    And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"
+    And I select value: "Elnaz Åge-WillyLystad, AB Number: BA86761" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
+    And I click on tab with label: "Save"
     And I logout from application
 
   @DNBPLATMIG-529

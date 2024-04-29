@@ -40,7 +40,9 @@ Feature: [Common][P2][DNBPLATMIG-3989] Common - Users with Read Only access to A
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
-    And I enter value: "* " to text field: "ALERT_IDENTIFIER"
+    And I enter value: "A* " to text field: "ALERT_IDENTIFIER"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "AML - External" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click icon button with hint: "Other Details"
     Then I see value: "admin lastname" in field: "pairRight fieldspan_EIM_AlertListOtherDetails_LastUpdatedBy" in popup section
