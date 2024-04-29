@@ -294,6 +294,15 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert that the second alert's assignee did not change if the alert was assigned already")
+    public void iAssertThatTheSecondAlertsAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssignee = CommonDataHolder.getInstance().getSecondAlertAssignee();
+        if (!expectedAssignee.isBlank()) {
+            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+    }
+
     @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
     public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();

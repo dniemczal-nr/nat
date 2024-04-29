@@ -19,6 +19,7 @@ public class CommonDataHolder {
     private String assignedToUser;
     private String assignedByUser;
     private String alertStatus;
+    private String secondAlertAssignee;
 
     private CommonDataHolder() {
         customerId = "";
@@ -136,18 +137,32 @@ public class CommonDataHolder {
     }
 
     public String getAssignedToUser() {
+        logger.info("Fetching alert assignee to: %s".formatted(firstAlertId));
         return assignedToUser;
     }
 
     public String getAssignedByUser() {
+        logger.info("Setting alert assigner to: %s".formatted(firstAlertId));
         return assignedByUser;
     }
 
     public void setAlertStatus(String alertStatus) {
+        logger.info("Setting alert status to: %s".formatted(firstAlertId));
         this.alertStatus = alertStatus;
     }
 
     public String getAlertStatus() {
+        logger.info("Fetching alert status: %s".formatted(alertStatus));
         return alertStatus;
+    }
+
+    public void setSecondAlertAssignee(String text) {
+        logger.info("Setting second alert assignee to: %s".formatted(firstAlertId));
+        this.secondAlertAssignee = text;
+    }
+
+    public String getSecondAlertAssignee() {
+        logger.info("Fetching second alert assignee to: %s".formatted(firstAlertId));
+        return secondAlertAssignee;
     }
 }

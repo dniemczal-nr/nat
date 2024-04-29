@@ -148,6 +148,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement firstAvailableNotLockedAlertId;
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement secondAvailableNotLockedAlertId;
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'ASSIGNED')]/a")
+    private WebElement firstAvailableNotLockedAlertAssignedTo;
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'ASSIGNED')]/a")
+    private WebElement secondAvailableNotLockedAlertAssignedTo;
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]")
@@ -166,7 +170,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement assignIcon;
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
-    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td" + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
@@ -498,7 +502,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int row = 1;
         while (!found) {
             while (row <= 20 && !found) {
-                String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::" + "td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[" + row + "]";
+                String path = "(//tr/td[contains(text(),'%s')]/preceding-sibling::td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[%d]".formatted(status, row);
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
                 if (utils.isElementPresent(warning) && warning.isDisplayed()) {
                     new Actions(driver).pause(2000).moveToElement(backButton).click().build().perform();
@@ -686,29 +690,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isCorrectIconPresent(String iconType) {
         switch (iconType.toLowerCase()) {
-            case "link to new case":
+            case "link to new case" -> {
                 if (utils.isElementPresent(linkAlertToNewCaseButton)) {
                     return true;
                 }
-                break;
-            case "link to existing case":
+            }
+            case "link to existing case" -> {
                 if (utils.isElementPresent(linkAlertToExistingCaseButton)) {
                     return true;
                 }
-                break;
-            case "link to current case":
+            }
+            case "link to current case" -> {
                 if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
                     return true;
                 }
-                break;
-            case "assign":
+            }
+            case "assign" -> {
                 if (utils.isElementPresent(assignIcon)) {
                     return true;
                 }
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+            }
+            default -> System.out.println("Action not found");
         }
         return false;
     }
@@ -730,7 +732,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isAppropriateAlertIdPresent() {
-        String path = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
+        String path =
+                "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
         long startTime = System.currentTimeMillis();
         while ((System.currentTimeMillis() - startTime) < 360000) {
             driver.navigate().refresh();
@@ -862,7 +865,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isEmailPresent() throws InterruptedException {
         waits.waitForElementVisibility(emailsSection);
-        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer.getValue("messageBody") + "')]";
+        String path =
+                "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer.getValue(
+                        "messageBody") + "')]";
         boolean nextPage = utils.isElementPresent(By.xpath("//a[@title='Go To Next Page ']"));
         while (nextPage) {
             if (utils.isElementPresent(By.xpath(path))) {
@@ -884,10 +889,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         boolean found = false;
         while (!found) {
             for (int i = 1; i < 21; i++) {
-                String firstNotLockedAlertIcon = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
-                String firstNotLockedAssignToMeHyperlink = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]//a[contains(text(),'Assign to me')]";
+                String firstNotLockedAlertIcon =
+                        "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class," + "'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAssignToMeHyperlink =
+                        "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]//a[contains(text(),'Assign "
+                                + "to me')]";
                 waits.waitForElementToBeClickable(firstAlert);
-                boolean isNotLockedAndReadyToAssign = (utils.isElementPresent(By.xpath(firstNotLockedAlertIcon)) && utils.isElementPresent(By.xpath(firstNotLockedAssignToMeHyperlink)));
+                boolean isNotLockedAndReadyToAssign =
+                        (utils.isElementPresent(By.xpath(firstNotLockedAlertIcon)) && utils.isElementPresent(By.xpath(firstNotLockedAssignToMeHyperlink)));
                 if (!isNotLockedAndReadyToAssign && i == 20) {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
                 } else if (isNotLockedAndReadyToAssign) {
@@ -902,7 +911,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private String getAlertId(int i) {
         Thread currentThread = Thread.currentThread();
-        String alertId = driver.findElement(By.xpath("//table/tbody/tr[" + i + "]//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+        String alertId = driver.findElement(By.xpath("//table/tbody/tr[%d]//td[contains(@class,'ALERT_IDENTIFIER')]/a".formatted(i))).getText();
         scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
         return alertId;
     }
@@ -948,6 +957,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectFirstNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setFirstAlertId(firstAvailableNotLockedAlertId.getText());
+        CommonDataHolder.getInstance().setAssignedToUser(firstAvailableNotLockedAlertAssignedTo.getText());
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
     }
@@ -955,6 +965,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectSecondNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("secondAvailableNotLockedAlertId", secondAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setSecondAlertId(firstAvailableNotLockedAlertId.getText());
+        CommonDataHolder.getInstance().setSecondAlertAssignee(secondAvailableNotLockedAlertAssignedTo.getText());
         waits.waitForElementVisibility(secondAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(secondAvailableNotLockedAlertCheckbox);
     }
@@ -970,7 +981,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public ArrayList<String> getMatchingUsersNamesList() {
-        By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]" + "/tbody/tr[contains(@id,'atchingUse')]");
+        By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]/tbody/tr[contains(@id,'atchingUse')]");
         List<WebElement> matchingUsersRows = driver.findElements(matchingUsersRowsXpath);
         ArrayList<String> matchingUsersNamesList = new ArrayList<>();
 
@@ -1070,23 +1081,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     /****
-     * Filters the buttons fetched by the driver as
-     * List<WebElement> openForQa;
-     * And transfers it into a map, to
+     * List[WebElement] openForQa;
+     * And transfers it into a map, too
      * */
     public void hoverOverOpenForQaAndSelectSP() {
-        Map<String, WebElement> buttons = openForQa.stream()
-                .filter(FunctionalInterfacesNAT::filterMainAndSpQaButtonsAllAlerts)
-                .collect(Collectors.toMap(
-                        element -> element.getAttribute("title").toLowerCase(),
-                        element -> element
-                ));
+        Map<String, WebElement> buttons =
+                openForQa.stream()
+                        .filter(FunctionalInterfacesNAT::filterMainAndSpQaButtonsAllAlerts)
+                        .collect(Collectors.toMap(element -> element.getAttribute("title")
+                                .toLowerCase(), element -> element));
         Actions actions = new Actions(driver);
         actions.moveToElement(buttons.get("open for qa"))
                 .pause(Duration.ofSeconds(1))
                 .moveToElement(buttons.get("wlm s&p qa"))
                 .click(buttons.get("wlm s&p qa"))
-                .build().
-                perform();
+                .build()
+                .perform();
     }
 }

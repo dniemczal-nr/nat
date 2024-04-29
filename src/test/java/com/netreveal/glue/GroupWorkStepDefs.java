@@ -1885,6 +1885,7 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.selectFirstCheckbox();
                 alertDetailsManualPage.clickSave();
             }
+            default -> throw new IllegalStateException("Unexpected value: " + removeOption.toLowerCase());
         }
     }
 
