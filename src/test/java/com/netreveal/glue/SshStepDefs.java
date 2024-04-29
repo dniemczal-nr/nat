@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.support.TerminalCommandExecutor;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
@@ -31,7 +32,9 @@ public class SshStepDefs {
      */
     @Given("^I send ssh command: \"([^\"]*)\"$")
     public void iSendSshCommand(String command) throws Throwable, IOException {
-        sendSshCommand(username, host, port, privateKeyPath, command);
+        TerminalCommandExecutor terminalCommandExecutor = new TerminalCommandExecutor();
+        terminalCommandExecutor.runCommand();
+        //sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     /**
