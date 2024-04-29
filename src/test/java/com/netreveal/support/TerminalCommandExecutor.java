@@ -18,17 +18,13 @@ public class TerminalCommandExecutor extends CommonNetRevealPage<TerminalCommand
 
         try {
             ProcessBuilder pb = new ProcessBuilder("bash", scriptPath);
-
             Process process = pb.start();
-
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
             String line;
             while ((line = reader.readLine()) != null) {
                 System.out.println(line);
             }
-
             process.waitFor();
-
         } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }
