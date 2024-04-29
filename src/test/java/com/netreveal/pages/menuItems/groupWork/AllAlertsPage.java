@@ -9,7 +9,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -52,16 +51,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement alertsSearchResultsTable;
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
-    @FindBy(xpath = "(//td[contains(@class,'RELATED_CASE')]//img)[1]")
-    private WebElement firstRelatedCase;
-    @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Assign')]//img)[1]")
-    private WebElement firstRelatedCaseAssignButton;
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
     @FindBy(xpath = "//input[contains(@id,'searchEIMUser_userName')]")
     private WebElement searchEimUsername;
-    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
-    private WebElement alertSearchResultsTableProcessing;
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
@@ -72,12 +65,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement numberOfMatchesFromFilter;
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'To')]")
     private WebElement numberOfMatchesToFilter;
-    @FindBy(xpath = "//select[contains(@id,'RISK')]")
-    private WebElement riskDropDown;
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
-    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
-    private WebElement organizationUnitDropDown;
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
     @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
@@ -98,8 +87,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement processingField;
     @FindBy(xpath = "//div[contains(@class,'warning')]")
     private WebElement warning;
-    @FindBy(xpath = "//div[contains(text(),'Description')]")
-    private WebElement description;
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
     @FindBy(xpath = "(//a[contains(text(),'Assign to me')])[1]")
@@ -160,8 +147,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement searchCaseId;
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableCase;
-    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
-    private WebElement alertDetailsHeader;
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
     @FindBy(xpath = "//span[contains(@id,'clear')]")
@@ -194,8 +179,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement addresseeField;
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
-    @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
-    private WebElement outcomeButton;
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert0')]")
     private WebElement allAlertPageViewButton;
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
@@ -204,12 +187,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement createdBetweenFromInput;
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
-    @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
-    private WebElement searchEimUserInput;
     @FindBy(xpath = "//input[contains(@id,'EIM_SearchAlertsMainCustomerName')]")
     private WebElement mainCustomerNameInput;
-    @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
-    private WebElement descriptionFilterField;
     @FindBy(xpath = "//a[contains(@id,'QAReviewAlertButton')][1]")
     private List<WebElement> openForQa;
 
@@ -231,9 +210,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return driver.findElements(By.xpath(listXpath));
     }
 
-    /**
-     * @param mapList
-     */
     public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
         for (Map<String, String> aList : mapList) {
@@ -241,60 +217,60 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
-                    case "Type/Sub-Type":
+                    case "Type/Sub-Type" -> {
                         waits.waitForElementVisibility(typeSubTypeDropDown);
                         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, allAlerts.getTypeSubType());
-                        break;
-                    case "Alert Source":
+                    }
+                    case "Alert Source" -> {
                         waits.waitForElementVisibility(alertSourceDropDown);
                         utils.chooseValueFromSelectDropdown(alertSourceDropDown, allAlerts.getAlertSource());
-                        break;
-                    case "Alert ID":
+                    }
+                    case "Alert ID" -> {
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(allAlerts.getSearchAlertId());
-                        break;
-                    case "Date From":
+                    }
+                    case "Date From" -> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
-                        break;
-                    case "Created Between/From":
+                    }
+                    case "Created Between/From" -> {
                         waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
                         createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
                         createdBetweenFromInput.sendKeys(Keys.TAB);
-                        break;
-                    case "Active/Inactive":
+                    }
+                    case "Active/Inactive" -> {
                         waits.waitForElementVisibility(activeFlag);
                         utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
-                        break;
-                    case "Status":
+                    }
+                    case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
-                        break;
-                    case "Assigned to":
+                    }
+                    case "Assigned to" -> {
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
-                        break;
-                    case "Main Customer Id":
+                    }
+                    case "Main Customer Id" -> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
-                        break;
-                    case "Customer Name":
+                    }
+                    case "Customer Name" -> {
                         waits.waitForElementVisibility(mainCustomerNameInput);
                         mainCustomerNameInput.clear();
                         mainCustomerNameInput.sendKeys(allAlerts.getCustomerName());
-                        break;
-                    case "Customer Source Ref Id":
+                    }
+                    case "Customer Source Ref Id" -> {
                         waits.waitForElementVisibility(customerSourceRefId);
                         customerSourceRefId.clear();
                         customerSourceRefId.sendKeys(allAlerts.getCustomerRefId());
-                        break;
-                    default:
-                        break;
+                    }
+                    default -> {
+                    }
                 }
             }
         }
@@ -307,29 +283,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
-                    case "Alert ID":
+                    case "Alert ID" -> {
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
                         searchAlertId.sendKeys(allAlerts.getSearchAlertId());
-                        break;
-                    case "Date From":
+                    }
+                    case "Date From" -> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
-                        break;
-                    case "Active/Inactive":
+                    }
+                    case "Active/Inactive" -> {
                         waits.waitForElementVisibility(activeFlag);
                         utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
-                        break;
-                    case "Status":
+                    }
+                    case "Status" -> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
-                        break;
-                    case "Assignment Status":
-                        System.out.println("NOT IMPLEMENTED - do it if needed");
-                        break;
-                    default:
-                        break;
+                    }
+                    case "Assignment Status" -> System.out.println("NOT IMPLEMENTED - do it if needed");
+                    default -> {
+                    }
                 }
             }
         }
@@ -343,29 +317,27 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
             if (value != null) {
                 switch (field) {
-                    case "TypeSubType Filter":
+                    case "TypeSubType Filter" -> {
                         waits.waitForProcessingToFinish(processingTable);
                         typeSubTypeFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    case "Status Filter":
+                    }
+                    case "Status Filter" -> {
                         waits.waitForProcessingToFinish(processingTable);
                         statusFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    case "NumberOfMatchesTo Filter":
+                    }
+                    case "NumberOfMatchesTo Filter" -> {
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesToFilter.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    case "NumberOfMatchesFrom Filter":
+                    }
+                    case "NumberOfMatchesFrom Filter" -> {
                         waits.waitForProcessingToFinish(processingTable);
                         numberOfMatchesFromFilter.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
+                    }
+                    default -> logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
                 }
             }
         }
@@ -400,11 +372,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchSubjectIdField(String id) {
         linkedSubjectRefIdInput.clear();
         linkedSubjectRefIdInput.sendKeys(id);
-    }
-
-    public void fillActiveInactiveField(String activeInactive) {
-        waits.waitForElementVisibility(activeFlag);
-        utils.chooseValueFromSelectDropdown(activeFlag, activeInactive);
     }
 
     public void fillSubTypeField(String type) {
@@ -477,15 +444,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectActiveIncative(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),'" + status + "')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.chooseValueFromSelectDropdown(activeFlag, status);
-    }
-
-    public void selectAlertInStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),'" + status + "')]";
-        waits.waitForElementToBeClickable(alertStatus);
-        utils.chooseValueFromSelectDropdown(alertStatus, status);
     }
 
     public void openAdditionalAttributesSection() {
@@ -494,9 +454,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    /**
-     * @param status
-     */
     public void openAlertInStatus(String status) {
         boolean found = false;
         int row = 1;
@@ -515,23 +472,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 nextResultPage.click();
                 row = 1;
             }
-        }
-    }
-
-    public boolean isOrgUnitOptionPresent(String option) {
-        try {
-            new Select(organizationUnitDropDown).selectByVisibleText(option);
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    private void waitForProcessingToFinish() {
-        try {
-            waits.waitForElementVisibility(processingField);
-            waits.waitForElementInvisibility(processingField);
-        } catch (Exception ignored) {
         }
     }
 
@@ -566,44 +506,44 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
             if (value != null) {
                 switch (field) {
-                    case "Customer Risk Rate":
+                    case "Customer Risk Rate" -> {
                         waits.waitForElementVisibility(customerRiskRateFilterCell);
                         customerRiskRateFilterCell.clear();
                         customerRiskRateFilterCell.sendKeys(allAlerts.getCustomerRiskRate());
-                        break;
-                    case "Branch":
+                    }
+                    case "Branch" -> {
                         waits.waitForElementVisibility(branchFilterCell);
                         branchFilterCell.clear();
                         branchFilterCell.sendKeys(allAlerts.getBranch());
-                        break;
-                    case "Relationship Manager":
+                    }
+                    case "Relationship Manager" -> {
                         waits.waitForElementVisibility(relationshipManagerFilterCell);
                         relationshipManagerFilterCell.clear();
                         relationshipManagerFilterCell.sendKeys(allAlerts.getRelationshipManager());
-                        break;
-                    case "Case Status":
+                    }
+                    case "Case Status" -> {
                         waits.waitForElementVisibility(caseStatusFilterCell);
                         caseStatusFilterCell.clear();
                         caseStatusFilterCell.sendKeys(allAlerts.getCaseStatus());
                         waits.waitForElementToBeClickableAndClick(caseStatusFilterArrowToDropdown);
-                        break;
-                    case "Case Reason":
+                    }
+                    case "Case Reason" -> {
                         waits.waitForElementVisibility(caseReasonFilterCell);
                         caseReasonFilterCell.clear();
                         caseReasonFilterCell.sendKeys(allAlerts.getCaseReason());
-                        break;
-                    case "PEP":
+                    }
+                    case "PEP" -> {
                         waits.waitForElementVisibility(pepFilterCell);
                         pepFilterCell.clear();
                         pepFilterCell.sendKeys(allAlerts.getPep());
-                        break;
-                    case "RCA":
+                    }
+                    case "RCA" -> {
                         waits.waitForElementVisibility(rcaFilterCell);
                         rcaFilterCell.clear();
                         rcaFilterCell.sendKeys(allAlerts.getRca());
-                        break;
-                    default:
-                        break;
+                    }
+                    default -> {
+                    }
                 }
             }
         }
@@ -719,16 +659,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
     }
 
-    public boolean isAlertDetailsPresent() {
-        return utils.isElementPresent(alertDetailsHeader);
-    }
-
     public boolean isInGroupDropdownPresent() {
         return utils.isElementPresent(inGroupDropdown);
-    }
-
-    public boolean isAlertIdentifierHyperlinkPresent() {
-        return utils.isElementPresent(firstAvailableAlert);
     }
 
     public boolean isAppropriateAlertIdPresent() {
@@ -1009,11 +941,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return result;
     }
 
-    public void assignAlertUsingFirstRelatedCasesHyperlink() {
-        waits.waitForElementToBeClickableAndClick(firstRelatedCase);
-        waits.waitForElementToBeClickableAndClick(firstRelatedCaseAssignButton);
-    }
-
     public void assignAlertUsingMassActionAssign(String username) {
         waits.waitForElementToBeClickableAndClick(massAssignButton);
         searchEimUsername.sendKeys(username);
@@ -1057,8 +984,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
         WebElement firstRowStatus = driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
         String firstStatus = firstRowStatus.getText();
-        String expectedStatus = status;
-        return firstStatus.equals(expectedStatus);
+        return firstStatus.equals(status);
     }
 
     public void selectTheFirstCddCheckbox() {
@@ -1071,13 +997,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void clickMassActionAssignButton() {
         massAssignButton.click();
-    }
-
-    public void filterByDescription(String keys) {
-        descriptionFilterField.clear();
-        descriptionFilterField.sendKeys(keys);
-        descriptionFilterField.submit();
-        logger.info("Filtering by given keys: {%s}".formatted(keys));
     }
 
     /****

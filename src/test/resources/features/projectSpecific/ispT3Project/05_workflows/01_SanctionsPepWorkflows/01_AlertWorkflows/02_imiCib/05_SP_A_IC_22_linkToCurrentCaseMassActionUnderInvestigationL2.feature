@@ -46,6 +46,7 @@ Feature: 05 Workflows - 22 - Link to current case mass action on an Under Invest
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
+    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -53,6 +54,7 @@ Feature: 05 Workflows - 22 - Link to current case mass action on an Under Invest
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
     And I assert that the second alert's assignee did not change if the alert was assigned already
+    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
 
 
