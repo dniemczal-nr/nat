@@ -199,7 +199,6 @@ public class TestFilesStepDefs {
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
-        String randomCustomerId = testDataHandler.generateRandomCustomerId();
         testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
         );
         testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(

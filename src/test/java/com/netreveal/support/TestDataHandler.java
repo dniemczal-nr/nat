@@ -231,6 +231,7 @@ public class TestDataHandler {
         }
     }
 
+    @SuppressWarnings("MismatchedQueryAndUpdateOfStringBuilder")
     public String getElementTextFromXmlByXpath(String xmlData, String xpath) {
         try {
             DocumentBuilderFactory factory =
@@ -508,7 +509,7 @@ public class TestDataHandler {
                 result = phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData()) && result;
                 result = phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem()) && result;
 
-                finalMessage.append("========= For alert [").append(counter++).append("] for subject Id: ").append(alertFromDb.getSubjectId()).append(" =========");
+                finalMessage.append("========= For alert [").append(counter).append("] for subject Id: ").append(alertFromDb.getSubjectId()).append(" =========");
                 if (!phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName())) {
                     finalMessage.append("\n<<< subject_name in DB is: \"").append(alertFromDb.getSubjectName()).append("\"\n BUT should be:\n \"").append(phantomAlertToCompare.getSubjectName()).append("\" >>>");
                 }
@@ -561,6 +562,7 @@ public class TestDataHandler {
         return null; // TODO
     }
 
+    @SuppressWarnings("unused")
     public String getColumnValueFromTestFileRow(String newTestFileName) {
         return null; // TODO
     }
