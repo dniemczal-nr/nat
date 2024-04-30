@@ -5,12 +5,20 @@ import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+
 public class ChromeOptionsImpl extends ChromeImpl {
 
     @Override
     public ChromeOptions getCapabilities() {
+        Map<String, Object> prefs = new HashMap<String, Object>();
+        prefs.put("download.default_directory",  System.getProperty("user.dir") + File.separator + "envFiles"
+                + File.separator + "browser"  + File.separator + "tmp" + File.separator + "downloads");
         ChromeOptions chromeOptions = super.getCapabilities();
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
+        chromeOptions.setExperimentalOption("prefs", prefs);
         chromeOptions.addArguments("--disable-infobars");
         chromeOptions.addArguments("--no-sandbox");
         chromeOptions.addArguments("--disable-dev-shm-usage");

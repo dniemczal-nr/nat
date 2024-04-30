@@ -22,7 +22,7 @@ Feature: Smoke - Create New Case validation
     And I enter value: "DNBES-16" to text field: "ALTERNATE_CASE_ID"
     And I enter value: "DNBES-16" to text field: "CASE_NARRATIVE"
     And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"
-    And I select value: "Elnaz Åge-WillyLystad, AB Number: BA86761" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
+    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
     And I click on tab with label: "Save"
     And I logout from application
 

@@ -1,8 +1,9 @@
 @all
-@screen
+@wlm
 @P1
 @WLMRiskEvaluatedRelationships
-Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] Screen WLM - Risk Evaluated Relationships
+
+Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM - Risk Evaluated Relationships
 
   Background:
     Given I open environment

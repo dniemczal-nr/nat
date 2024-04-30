@@ -3146,8 +3146,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param sectionName
      * @throws Throwable
      */
-
-    @And("^I assert that all values in column: \"([^\"]*)\" with FieldName: \"([^\"]*)\" have expected value: "
+    @Then("^I assert that all values in column: \"([^\"]*)\" with FieldName: \"([^\"]*)\" have expected value: "
             + "\"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iAssertThatAllValuesInColumnWithFieldNameHaveExpectedValueInSectionName(String columnName,
                                                                                         String columnFieldName,
@@ -3167,7 +3166,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String xpath = "(" + rowXpath + "//td[contains(@class,'" + columnFieldName + "')])[" + i + "]";
             element = section.findElement(By.xpath(xpath));
             value = element.getText();
-            assertThat(value).contains(utils.getOrConvertValue(expectedValue));
+            assertThat(value).isEqualTo(utils.getOrConvertValue(expectedValue));
         }
     }
 

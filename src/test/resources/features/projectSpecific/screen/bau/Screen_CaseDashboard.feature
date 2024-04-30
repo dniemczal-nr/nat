@@ -24,7 +24,7 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
 
     Examples:
       | value               | extReportedBy | branch |
-      | EINO Norway Eiendom | Internal      | 000017 |
+      | EINO Norway Eiendom | Internal      | 000018 |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard

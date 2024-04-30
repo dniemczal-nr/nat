@@ -30,7 +30,6 @@ Feature: Screen Common - Alert Details
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click button with label: "Search"
-    And I enter value: "<description>" to filter field: "Description"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click on tab with label: "Alert Management"
     Then I see value: "Permission denied" in field: "fieldspan_EIM_SMPrintSummaryAssignedTo"
@@ -39,8 +38,8 @@ Feature: Screen Common - Alert Details
     And I logout from application
 
     Examples:
-      | description         | user                 |
-      | DNBPLATMIG-3341 ODD | testuser_oddreadonly |
+      | user                 |
+      | testuser_oddreadonly |
 
   @DNBPLATMIG-3341
   Scenario: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and
