@@ -564,7 +564,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I check and add example entity")
     public void iCheckAndAddExampleEntity() throws Throwable {
-        if (driver.findElements(By.xpath("//span[contains(text(),'Han Jolo')]")).isEmpty()) {
+        if (driver.findElements(By.xpath("//span[contains(text(),'Han Solo')]")).isEmpty()) {
             String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
             iWaitHereForSeconds("3");
             driver.findElement(By.xpath(addRow)).click();
