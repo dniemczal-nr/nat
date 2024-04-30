@@ -9,8 +9,12 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 
 import java.io.File;
+import java.sql.DriverManager;
+import java.util.Arrays;
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -68,16 +72,16 @@ public class TestFilesStepDefs {
 
     @When("I put new created EntityType {} test file into a waiting folder")
     public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) {
-        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                utils.getVariable("newTestFileName")).getPath();
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType, utils.getVariable(
+                "newTestFileName")).getPath();
         remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
     @When("I copy file {string} and name it using orgUnit {string} and stored endofday date and remember it")
     public void iCopyFileAndNameItUsingOrgunitAndStoredEndofdayDateAndRememberIt(String fileName, String orgUnitCode) {
-        String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
-                utils.getVariable("endofday"));
+        String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD", utils.getVariable("endofday"
+        ));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         utils.putVariable("newTestFileName", newFileName);
     }
@@ -101,21 +105,18 @@ public class TestFilesStepDefs {
     }
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
-    public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath,
-                                                                    String orgunit) {
+    public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath, String orgunit) {
         String outputPath = filepath + filename;
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
-        remoteServerConnection.putFileInRemoteDirectory(outputPath,
-                Config.getSmbdTransactionDirectory().replace("80026", orgunit));
+        remoteServerConnection.putFileInRemoteDirectory(outputPath, Config.getSmbdTransactionDirectory().replace(
+                "80026", orgunit));
     }
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
-        if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(
-                Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
-                Config.getAcquisitionDoneFolderOnBatchServerPath())) {
-            String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                    utils.getVariable("newTestFileName")).getPath();
+        if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"), Config.getAcquisitionDoneFolderOnBatchServerPath())) {
+            String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType, utils.getVariable(
+                    "newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
         }
@@ -123,8 +124,8 @@ public class TestFilesStepDefs {
 
     @When("I put remembered test file with {} Entity Type into waiting folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolder(EntityType entityType) {
-        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                utils.getVariable("newTestFileName")).getPath();
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType, utils.getVariable(
+                "newTestFileName")).getPath();
         remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
@@ -133,9 +134,7 @@ public class TestFilesStepDefs {
     public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsInDoneFolder() throws Exception {
         boolean isInDone = false;
         for (int i = 0; i < 3; i++) {
-            if (remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
-                    Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
-                    Config.getAcquisitionDoneFolderOnBatchServerPath())) {
+            if (remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"), Config.getAcquisitionDoneFolderOnBatchServerPath())) {
                 isInDone = true;
                 break;
             }
@@ -150,9 +149,8 @@ public class TestFilesStepDefs {
 
     @Then("I assert that remembered test file with CUSTOMER Entity Type is not in bad folder")
     public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsNotInBadFolder() throws Exception {
-        boolean isInBad = remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
-                Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
-                Config.getAcquisitionBadFolderOnBatchServerPath());
+        boolean isInBad =
+                remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"), Config.getAcquisitionBadFolderOnBatchServerPath());
 
         if (isInBad) {
             throw new Exception("The file is in bad after acquisition");
@@ -193,15 +191,15 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName, String fileName,
                                                                           int rowNo, EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, fileName,
-                columnName, rowNo));
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, fileName, columnName,
+                rowNo));
     }
 
     @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, int rowNo,
                                                                             EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType,
-                utils.getVariable("newTestFileName"), columnName, rowNo));
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, utils.getVariable(
+                "newTestFileName"), columnName, rowNo));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
@@ -209,28 +207,18 @@ public class TestFilesStepDefs {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
         String randomCustomerId = testDataHandler.generateRandomCustomerId();
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
-                entityType,
-                entityType.getDefaultTestFileName(),
-                outputFileName,
-                "CustomerSourceRefId",
-                randomCustomerId,
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
+                entityType.getDefaultTestFileName(), outputFileName, "CustomerSourceRefId", randomCustomerId,
                 "CUSTEST-000000");
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
-                entityType,
-                outputFileName,
-                outputFileName,
-                EntityType.CUSTOMER.getDefaultIdNameOfTestFile(),
-                randomCustomerId,
-                "CUSTEST-000000");
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName, outputFileName,
+                EntityType.CUSTOMER.getDefaultIdNameOfTestFile(), randomCustomerId, "CUSTEST-000000");
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
         String rememberedName = utils.getVariable("newTestFileName");
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                rememberedName, "RunTimestamp", utils.getVariable("endofday")
-                        + "111111");
+                rememberedName, "RunTimestamp", utils.getVariable("endofday") + "111111");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -238,14 +226,10 @@ public class TestFilesStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.expandAllSearchFilters();
         String value = utils.getVariable(storedValue);
-        switch (storedValue) {
-            case "CustomerSourceRefId" -> {
-                allAlertsPage.fillDateFromField("01/05/2009");
-                allAlertsPage.fillSearchSubjectIdField(value);
-                allAlertsPage.fillSubTypeField("Sanctions & PEP");
-            }
-            default -> {
-            }
+        if (storedValue.equals("CustomerSourceRefId")) {
+            allAlertsPage.fillDateFromField("01/05/2009");
+            allAlertsPage.fillSearchSubjectIdField(value);
+            allAlertsPage.fillSubTypeField("Sanctions & PEP");
         }
         for (int count = 0; count <= attempts; count++) {
             try {
@@ -315,10 +299,9 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 
-    @Then("I assert that selected data for generated Batch alert"
-            + " in the DB is the same as that in the XML CUSTOMER file {string}")
-    public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(
-            String customerFileName) {
+    @Then("I assert that selected data for generated Batch alert" + " in the DB is the same as that in the XML " +
+            "CUSTOMER file {string}")
+    public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(String customerFileName) {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
@@ -344,10 +327,11 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
-    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
-        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(
-                Config.getCustomersTemplateBatch());
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
+            + "it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
+                                                                              String edit) {
+        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
         batchGenerator.pseudoRandomiseIdAndName(prefix);
         batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
@@ -363,8 +347,7 @@ public class TestFilesStepDefs {
 
     @When("^I create an account with \"([^\"]*)\" from template, edit it with \"([^\"]*)\"$")
     public void iCreateAnAccountWithFromTemplateEditItWith(String suffix, String edit) {
-        AccountsBatchGenerator batchGenerator = new AccountsBatchGenerator(
-                Config.getAccountsTemplateBatch());
+        AccountsBatchGenerator batchGenerator = new AccountsBatchGenerator(Config.getAccountsTemplateBatch());
         batchGenerator.createAccountForHeldCustomer(edit, suffix);
     }
 
@@ -380,9 +363,32 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, content);
     }
 
+    @Then("^I save the alert ID and status in the file \"([^\"]*)\"$")
+    public void iSaveTheAlertIDAndStatusInTheFile(String filename) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        var content = page.getAlertIdFromAlertManagement() + "\n" + page.getAlertStatus();
+        testDataHandler.createNewFile(filename, content);
+    }
+
     @Then("^I read the alert ID from the file \"([^\"]*)\"$")
     public void iReadTheAlertIDFromTheFile(String filename) {
         String alert = testDataHandler.readLocalFile("." + filename);
         CommonDataHolder.getInstance().setFirstAlertId(alert);
+    }
+
+    @Then("^I read the alert ID and status from the file \"([^\"]*)\"$")
+    public void iReadTheAlertIDandStatusFromTheFile(String filename) {
+        String[] alertAttributes = testDataHandler.readLocalFile("." + filename).split("\n");
+        var holder = CommonDataHolder.getInstance();
+        try {
+            holder.setFirstAlertId(alertAttributes[0]);
+            holder.setAlertStatus(alertAttributes[1]);
+        } catch (IndexOutOfBoundsException e) {
+            LogManager.getLogger().error("""
+        The file: '%s'  does not contain enough information
+        Expected two rows at minimum, containing alert id and status,
+        received: %s
+        """.formatted(filename, Arrays.toString(alertAttributes)));
+        }
     }
 }

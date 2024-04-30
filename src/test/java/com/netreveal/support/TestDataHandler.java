@@ -305,6 +305,10 @@ public class TestDataHandler {
         }
     }
 
+    public void createNewFile(String outputFileName, String content) {
+        createNewFile(".", outputFileName, content);
+    }
+
     public void createNewFile(String outputFilePath, String outputFileName, String content) {
         String fullPath = outputFilePath + "/" + outputFileName;
         try {
@@ -671,14 +675,14 @@ public class TestDataHandler {
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;
         try {
-            String result = "";
-            inputStream = new FileInputStream(new File(localFilePath));
+            StringBuilder result = new StringBuilder();
+            inputStream = new FileInputStream(localFilePath);
             Scanner s = new Scanner(inputStream);
             while (s.hasNextLine()) {
-                result = result + s.nextLine() + "\n";
+                result.append(s.nextLine()).append("\n");
             }
             inputStream.close();
-            return result.equals("") ? "" : result;
+            return result.toString().equals("") ? "" : result.toString();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

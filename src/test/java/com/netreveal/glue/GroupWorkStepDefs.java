@@ -383,11 +383,16 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("I assert that Alert status did not change")
+    @Then("I assert that Alert status did not change( or returned to previous one)")
     public void iAssertThatAlertStatusDidNotChange() {
         String status = CommonDataHolder.getInstance().getAlertStatus();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("I assert that Alert status returned to previous value")
+    public void iAssertThatAlertStatusReturnedToPreviousValue() {
+        iAssertThatAlertStatusDidNotChange();
     }
 
     @When("I select key action {string} on CDD Alert Details Page")
@@ -2275,7 +2280,8 @@ public class GroupWorkStepDefs {
 
     @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
     public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
-        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage =
+                SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
                 .clickOnSearch()
                 .chooseUser();
