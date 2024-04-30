@@ -12,9 +12,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 
 import java.io.File;
-import java.sql.DriverManager;
 import java.util.Arrays;
-import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -25,10 +23,7 @@ public class TestFilesStepDefs {
     private final Waits waits = new Waits();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private AllAlertsPage allAlertsPage;
-    private AlertDetailsManualPage alertDetailsManualPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
-    private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataHandler databaseDataHandler;
 
 
     @Given("I set connection with BATCH server")
@@ -190,15 +185,14 @@ public class TestFilesStepDefs {
 
     @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName, String fileName,
-                                                                          int rowNo, EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, fileName, columnName,
+                                                                          int rowNo) {
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(fileName, columnName,
                 rowNo));
     }
 
     @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
-    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, int rowNo,
-                                                                            EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, utils.getVariable(
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, int rowNo) {
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(utils.getVariable(
                 "newTestFileName"), columnName, rowNo));
     }
 
@@ -254,7 +248,7 @@ public class TestFilesStepDefs {
 
     @Then("I assert that the alert has {string} status")
     public void iAssertThatAlertHasStatus(String status) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.isCorrectStatusPresent(status);
     }
 
@@ -303,8 +297,8 @@ public class TestFilesStepDefs {
             "CUSTOMER file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(String customerFileName) {
         testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
-                "2023-04-05")).isTrue();
+        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName
+        )).isTrue();
     }
 
     @When("^I create customers file \"([^\"]*)\" and save it$")

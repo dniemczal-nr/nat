@@ -58,13 +58,13 @@ public class DatabaseStepDefs {
 
     @When("I get from DB and store list of alerts that have been generated on date of last QA build"
             + " from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(), dateOfLastQaBuild);
     }
 
     @When("I get and store the date of the last QA build from the DB")
