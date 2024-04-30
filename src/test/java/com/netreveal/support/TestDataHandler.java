@@ -27,7 +27,6 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     private static TestDataHandler instance;
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private final Utils utils = new Utils();
 
     public static TestDataHandler getInstance() {
         if (instance == null) {
@@ -166,10 +165,6 @@ public class TestDataHandler {
             }
         }
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
-    }
-
-    public String replaceSubstringOfValue(String value, int beginIndex, int endIndex, String newValue) {
-        return value.substring(0, beginIndex) + newValue + value.substring(endIndex);
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
@@ -421,15 +416,6 @@ public class TestDataHandler {
         }
     }
 
-    public String translateCountryCodeToCountryName(String countryCode) {
-        DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        LinkedHashMap<String, String> countryCodesAndNamesMap
-                = databaseDataHandler.getMapOfCountryCodesAndNamesFromDb();
-        String result = countryCodesAndNamesMap.get(countryCode);
-        return result != null ? result : "Country for country code '" + countryCode + "' not found. The code does not "
-                + "exist in country table in DB or there is query syntax error. Check Console Output log.";
-    }
-
     public List<String> extractWatchlistFieldNamesFromSubjectId(String subjectId) {
         String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
         List<String> codesTranslated = new ArrayList<>();
@@ -493,32 +479,6 @@ public class TestDataHandler {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public String translateWatchlistFieldNameToCustomerColumnName(String watchlistFieldName) {
-        return switch (watchlistFieldName) {
-            case "subject_name" -> "CustomerName";
-            case "subject_dob" -> "DateOfBirth";
-            case "subject_nationality" -> "NationalityCode";
-            case "subject_country_of_origin" -> "CountryOfOrigin";
-            case "subject_country_of_residence" -> "CountryOfResidence";
-            case "subject_national_id" -> "NationalId";
-            case "subject_passport_id" -> "PassportId";
-            case "subject_tax_number" -> "TaxNumber";
-            default -> null;
-        };
-    }
-
-    public String compareStringsAndGetDifferenceAsSubtractionResult(String s1, String s2) {
-        String subtractionResult = "-1";
-        if (s1.contains(s2)) {
-            subtractionResult = s1.substring(0, s1.indexOf(s2))
-                    + s1.substring(s1.indexOf(s2) + s2.length(), s1.indexOf(s2) + s1.length());
-        } else if (s2.contains(s1)) {
-            subtractionResult = s2.substring(0, s2.indexOf(s1))
-                    + s2.substring(s2.indexOf(s1) + s1.length(), s2.indexOf(s1) + s2.length());
-        }
-        return subtractionResult;
     }
 
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
@@ -601,7 +561,7 @@ public class TestDataHandler {
         return null; // TODO
     }
 
-    public String getColumnValueFromTestFileRow(String fileName, String columnName, int rowNo) {
+    public String getColumnValueFromTestFileRow(String newTestFileName) {
         return null; // TODO
     }
 
@@ -609,11 +569,11 @@ public class TestDataHandler {
         return null; // TODO
     }
 
-    public void copyTestFileRowChangingColumnValueInSpecifiedRow(EntityType entityType, String defaultTestFileName, String outputFileName, String customerSourceRefId, String randomCustomerId, String s) {
+    public void copyTestFileRowChangingColumnValueInSpecifiedRow() {
 
     }
 
-    public void getAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+    public void getAndStoreExpectedRtMessagesResultsFromFile() {
 
     }
 }

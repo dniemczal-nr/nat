@@ -184,16 +184,15 @@ public class TestFilesStepDefs {
     }
 
     @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
-    public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName, String fileName,
-                                                                          int rowNo) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(fileName, columnName,
-                rowNo));
+    public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName) {
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(
+                utils.getVariable("newTestFileName")));
     }
 
     @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
-    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, int rowNo) {
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName) {
         utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(utils.getVariable(
-                "newTestFileName"), columnName, rowNo));
+                "newTestFileName")));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
@@ -201,11 +200,10 @@ public class TestFilesStepDefs {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
         String randomCustomerId = testDataHandler.generateRandomCustomerId();
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
-                entityType.getDefaultTestFileName(), outputFileName, "CustomerSourceRefId", randomCustomerId,
-                "CUSTEST-000000");
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName, outputFileName,
-                EntityType.CUSTOMER.getDefaultIdNameOfTestFile(), randomCustomerId, "CUSTEST-000000");
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
+        );
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
+        );
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
@@ -282,9 +280,9 @@ public class TestFilesStepDefs {
     }
 
     @When("I get and store expected RT messages results from file {string}")
-    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+    public void iGetAndStoreExpectedRtMessagesResultsFromFile() {
         TestDataHandler testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
+        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile();
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
