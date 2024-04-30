@@ -190,7 +190,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
       | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
       | admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Scenario Manager - IETWLMTF
       | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
@@ -258,11 +258,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
       | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
                   # Processing
-      | admin | Watchlist Manager->Processing->Ad hoc Lookup                             | Ad hoc Lookup                            | is              | is           |
+      | admin | Watchlist Manager->Processing->Ad hoc Lookup                             | Ad hoc Lookup                            | is not          | is not       |
       | admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                         | is              | is           |
       | admin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing                 | is              | is           |
-      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is              | is           |
-      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing                | is              | is           |
+      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing                | is not          | is not       |
+      | admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing                | is not          | is not       |
                   # Ad hoc Lookup
       | admin | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                            | is              | is           |
                   # Email Admin Table
