@@ -567,10 +567,6 @@ public class TestDataHandler {
         return null; // TODO
     }
 
-    public String generateRandomCustomerId() {
-        return null; // TODO
-    }
-
     public void copyTestFileRowChangingColumnValueInSpecifiedRow() {
 
     }
