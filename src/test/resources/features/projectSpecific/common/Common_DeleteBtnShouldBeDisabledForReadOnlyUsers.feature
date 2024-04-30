@@ -13,7 +13,7 @@ Feature: [Case][P2] [DNBPLATMIG-1645] Delete button should be disabled for read-
     When I log into application by login: "admin" and password: "password"
     When I go to Case with alternate identifier: "<altID>"
     And I select tab: "Attached files" in Assemble and View Case Information menu
-    And I attach document on Case Details Page
+    And I attach document with internal selection on Case Details Page
 
     Examples:
       | altID           |

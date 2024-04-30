@@ -1139,6 +1139,16 @@ public class GroupWorkStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    // Here document type is not selected by default, but is selected radio button internal instead.
+    @When("^I attach document with internal selection on Case Details Page$")
+    public void iAttachDocumentWithInternalSelectionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAttachFileButton();
+        caseDetailsPage.fillRequiredToAttachFileFields();
+        caseDetailsPage.clickInternalRadioButton();
+        caseDetailsPage.clickSave();
+    }
+
     @Then("^I assert that remembered document is present on Case Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
