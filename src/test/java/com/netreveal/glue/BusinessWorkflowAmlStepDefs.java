@@ -332,7 +332,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         String text = "Altinn Accepted: Key Actions";
         String xpath = String.format("//h3//a[contains(text(), '%s')]", expectedStatus);
 
-        for (int i = 0; i <= 5; i++) {
+        for (int i = 0; i <= 7; i++) {
             genericStep.iWaitHereForSeconds("60");
             genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
             WebElement element = genericStep.utils.waitForElementVisibility(By.xpath(xpath));

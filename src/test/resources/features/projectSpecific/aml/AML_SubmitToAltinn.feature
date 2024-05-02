@@ -155,6 +155,7 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
+    And I wait for status Altinn Accepted
     Then I see value: "Submitted successfully" in field: "pairRight fieldspan_DNB_ALT_SubmissionStatus"
     And I logout from application
 
