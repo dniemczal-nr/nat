@@ -10,6 +10,7 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
 
   @DNBES-16
     @DNBES-224
+    # Dedicated case is created during smoke tests
   Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard - Cases Dashboard Page
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
