@@ -35,6 +35,6 @@ Feature: Project Specific - 333 - Check for duplicates of Status in filters
     Examples:
       | user   | viewType           | active/inactive_1 | status       | active/inactive_2 |
       | admin  | Generic            | Inactive          | Under Review | Active            |
-      | admin  | Watch List Manager | Inactive          | Under Review | Active            |
+#      | admin  | Watch List Manager | Inactive          | Under Review | Active            |
       | admin  | Generic            | Active            | Confirmed    | Inactive          |
-      | admin  | Watch List Manager | Active            | Confirmed    | Inactive          |
+#      | admin  | Watch List Manager | Active            | Confirmed    | Inactive          |

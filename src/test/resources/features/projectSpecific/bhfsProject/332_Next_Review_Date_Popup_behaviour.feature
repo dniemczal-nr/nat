@@ -27,7 +27,7 @@ Feature: Project Specific - 332 - Verifying Next Review Date changes
     And I select the first available Customer on Customers Page
     And I click on link in section "pairRight fieldspan_EIMBHFS_BioSummary_NextReviewDate"
     And I enter value: "test" to text field with Id: "CDD_NextReviewDatePopUp__CDD_AuditComment"
-    And I enter value: "14/12/2024" to text field with Id: "CDD_NextReviewDatePopUp__CDD_NextReviewDate"
+    And I enter value: "14/12/2025" to text field with Id: "CDD_NextReviewDatePopUp__CDD_NextReviewDate"
     And I click button with label: "Today"
     And I click element by id: "CDD_NextReviewDatePopUpCDD_NextReviewDateSubmit20"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"

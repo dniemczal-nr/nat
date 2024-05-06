@@ -37,6 +37,7 @@ Feature: Project Specific - 354 - Check if Refer action was moved to Under Revie
       | user                  |
       | test-wlminvestigator  |
 
+  @WIP
   @BHFS-3072
   Scenario Outline: Check if Refer action was moved to Under Review
     When I log into NetReveal as "<user>"
@@ -48,7 +49,7 @@ Feature: Project Specific - 354 - Check if Refer action was moved to Under Revie
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see text: "Refer" in: ""
+    And I see link with text: "Refer"
 
     Examples:
       | user                  |

@@ -7,7 +7,7 @@
 @BHFS-4380
 @screenshot
 
-Feature: Project Specific - 336 - Check if alerts are displaying and available
+Feature: Project Specific - 337 - Check if alerts are displaying and available
 
   Background:
     Given I open NetReveal Environment

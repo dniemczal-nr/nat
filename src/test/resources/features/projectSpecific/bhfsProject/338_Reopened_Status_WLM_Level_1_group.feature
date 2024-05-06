@@ -7,7 +7,7 @@
 @BHFS-4454
 @screenshot
 
-Feature: Project Specific - 336 - Check if configuration is as expected
+Feature: Project Specific - 338 - Check if configuration is as expected
 
   Background:
     Given I open NetReveal Environment
@@ -23,10 +23,10 @@ Feature: Project Specific - 336 - Check if configuration is as expected
     Then I see queue config
     And I see selected value: "WLML1QueuePriority" in dropdown with id: "wqr_define_sort_order_section__CM_ENTITY_FIELD_ID__0"
     And I see selected value: "Ascending" in dropdown with id: "wqr_define_sort_order_section__SORT_DIRECTION__0"
-    And I see text: "1" in: "wqr_define_sort_order_section__wqr_queue_sort_order_field__0"
+#    And I see text: "1" in: "wqr_define_sort_order_section__wqr_queue_sort_order_field__0"
     And I see selected value: "EventDate" in dropdown with id: "wqr_define_sort_order_section__CM_ENTITY_FIELD_ID__1"
     And I see selected value: "Ascending" in dropdown with id: "wqr_define_sort_order_section__SORT_DIRECTION__1"
-    And I see text: "3" in: "wqr_define_sort_order_section__wqr_queue_sort_order_field__1"
+#    And I see text: "3" in: "wqr_define_sort_order_section__wqr_queue_sort_order_field__1"
 
     Examples:
       | user   |

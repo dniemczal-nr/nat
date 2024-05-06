@@ -42,7 +42,6 @@ Feature: Project Specific - 377 - Check alert in DB after creation and Assign to
       | admin   |
 
   @BHFS-4934
-    @WIP
   Scenario Outline: Check alert in DB after creation and close alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
