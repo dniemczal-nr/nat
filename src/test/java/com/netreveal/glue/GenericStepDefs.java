@@ -2691,8 +2691,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I see group in subscribed to the following queues with text: \"(.*)\"$")
     public void iSeeGroupInSubscribedQuesuesWithText(String title) {
-        By elementXpath = By.xpath("//table[@class='mainScreenTable']/tbody/tr[3]/td[1]//a[contains(@title,'"
-                + title + "')]");
+        By elementXpath = By.xpath("//span[contains(text(), \"" + title + "\" )]");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath);
     }
