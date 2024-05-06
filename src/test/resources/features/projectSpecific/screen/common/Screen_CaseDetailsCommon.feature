@@ -86,8 +86,8 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I do not see warning containing message: "CFG-10011"
     And I logout from application
 
-  @DNBPLATMIG-3361_prerequirement
-  Scenario Outline: Linking customer to the <domain> alert
+  @DNBPLATMIG-3361
+  Scenario Outline: Linking customer to the <domain> alert and validating fields
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -98,7 +98,14 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I assign to me the current Alert if it is not already assigned to me
-    And I link Alert to New Customer as Main Subject with customerName: "<custName>"
+    And I link Alert to New Customer with customerName: "<custName>"
+    And I select Content tab in Assemble and View Alert Information menu and go to: "Alert Details"
+    Then I see field with label: "SUBJECT_PEP_DESC" in section: "Subject Details"
+    And I see field with label: "SUBJECT_PEP_TYPE_DESC" in section: "Subject Details"
+    And I see field with label: "SUBJECT_SELF_PEP_DESC" in section: "Subject Details"
+    And I see field with label: "SUBJECT_SELFPEP_TYPE_DESC" in section: "Subject Details"
+    And I see field with label: "SUBJECT_SANCTIONED_DESC" in section: "Subject Details"
+    And I see field with label: "SUBJECT_CDD_RISK" in section: "Subject Details"
     And I logout from application
 
     Examples:
@@ -131,5 +138,4 @@ Feature: [BASE][P2] Screen Common - Case Details
       | domain                    | customer                       |
       | AML - Suspicious Activity | SAMIRA SHAHBANDAR              |
       | CDD - Customer Acceptance | PATRICK CHINAMASA              |
-      | CDD - ODD                 | PATRICK CHINAMASA              |
       | WLM - Employee            | HALA SADDAM HUSSEIN AL-TIKRITI |

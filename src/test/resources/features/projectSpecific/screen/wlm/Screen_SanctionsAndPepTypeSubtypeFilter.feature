@@ -2,6 +2,7 @@
 @screen
 @P1
 @WLM_SanctionsAndPepTypeSubtypeFilter
+
 Feature: [WLM][P1] Screen WLM - Sanctions & PEP type/subtype filter is not working
 
   Background:

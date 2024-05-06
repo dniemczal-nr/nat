@@ -413,6 +413,8 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
+    # Otherwise it will look for alert from current date and it doesn't show the selected one from db
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"

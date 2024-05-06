@@ -65,3 +65,4 @@ src/test/resources/features/aml/processing/AML_Test.feature
 *testResults.txt
 *test_results.json
 src/test/resources/groovyFiles/Draft.grovy
+tmp/downloads

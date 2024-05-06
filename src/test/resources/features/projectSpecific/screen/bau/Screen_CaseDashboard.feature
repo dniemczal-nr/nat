@@ -10,6 +10,7 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
 
   @DNBES-16
     @DNBES-224
+    # Dedicated case is created during smoke tests
   Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard - Cases Dashboard Page
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
@@ -24,7 +25,7 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
 
     Examples:
       | value               | extReportedBy | branch |
-      | EINO Norway Eiendom | Internal      | 000017 |
+      | EINO Norway Eiendom | Internal      | 000018 |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard

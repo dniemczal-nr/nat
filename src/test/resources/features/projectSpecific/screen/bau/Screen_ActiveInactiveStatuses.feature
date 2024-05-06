@@ -64,5 +64,5 @@ Feature: [BAU][P2][DNBES-16] Screen BAU - Active Inactive statuses
     And I logout from application
 
     Examples:
-      | altID    |
-      | DNBES-16 |
+      | altID      |
+      | DNBES-16-1 |

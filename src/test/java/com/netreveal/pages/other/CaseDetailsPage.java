@@ -414,6 +414,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
     private List<WebElement> accountFields;
 
+    @FindBy(xpath = "//label[contains(text(), 'Internal')]//following-sibling::input")
+    private WebElement internalRadioButton;
+
     private final String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public boolean verifyCaseCreatedSuccessfully() {
@@ -1350,6 +1353,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer
                 .getValue("messageBody") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickInternalRadioButton() {
+        internalRadioButton.click();
     }
 
     public void clickSendEmailIcon() {

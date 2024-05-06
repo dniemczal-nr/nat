@@ -2,6 +2,7 @@
 @cdd_odd
 @P3
 @CddOdd_PerformedByInfoFromXmlMessage
+
 Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores from the past to be updated based on stored XML messages
 
   Background:

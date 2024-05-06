@@ -46,7 +46,7 @@ Feature: Screen - prerequirements
 
     Examples:
       | user                           | password  | altID             | type                      | orgUnit        |
-      | admin                          | password  | DNBES-16          | AML - Suspicious Activity | Denmark LC     |
+      | admin                          | password  | DNBES-16-1        | AML - Suspicious Activity | Denmark LC     |
       | dnb_norwegian_aml_investigator | Password1 | DNBES-19-1        | AML - Suspicious Activity | Norway Eiendom |
       | dnb_norwegian_aml_investigator | Password1 | DNBES-19-2        | AML - Suspicious Activity | Norway Eiendom |
       | admin                          | password  | DNBES-15          | AML - Suspicious Activity | Norway Eiendom |
@@ -85,4 +85,3 @@ Feature: Screen - prerequirements
     Examples:
       | user                         | password  | description         | type         | orgUnit        |
       | dnb_norwegian_aml_controller | Password1 | DNBPLATMIG-3341 AML | AML - Manual | Norway Markets |
-      | admin                        | password  | DNBPLATMIG-3341 ODD | CDD - ODD    | Norway Markets |

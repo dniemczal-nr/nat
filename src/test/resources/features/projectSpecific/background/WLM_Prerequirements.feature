@@ -49,6 +49,8 @@ Feature: WLM - prerequirements
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP.xml      |
       # CustId: DNBPLATMIG43252
       | 1      | DNBPLATMIG-4325_bothPEPandSELFPEP_2.xml    |
+      # CustId: DNBPLATMIG2161 Customer with PEP Alert
+      | 1      | DNBPLATMIG-2161_CustAndPEPAlert.xml        |
 
   @wlm_CreateCase
   Scenario Outline: Create case

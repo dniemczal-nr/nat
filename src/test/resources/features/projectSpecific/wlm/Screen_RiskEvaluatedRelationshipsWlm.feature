@@ -1,12 +1,27 @@
 @all
-@screen
+@wlm
 @P1
 @WLMRiskEvaluatedRelationships
-Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] Screen WLM - Risk Evaluated Relationships
+
+Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM - Risk Evaluated Relationships
 
   Background:
     Given I open environment
     And I log into application by login: "dnb_aml_analyst" and password: "Password1"
+    
+    # Preparing data - PEP Exclusion to make records visible under New Relationships To Evaluate
+  @DNBPLATMIG-2161
+    @DNBPLATMIG-2722
+  Scenario Outline: PEP Exclusion
+    When I go to Alert with id: "WCR%" relating customerId: "<custID>" with view: "Generic"
+    And I assign to me the current Alert if it is not already assigned to me
+    And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed PEP list", Category: "International PEP" and Comment
+    And I logout from application
+
+    Examples:
+      | custID         |
+      | DNBPLATMIG2161 |
+
 
   @DNBPLATMIG-2161
   @DNBPLATMIG-2722
