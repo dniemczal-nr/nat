@@ -39,6 +39,3 @@ Feature: 05 Workflows - 01 - Send back to L2 a Blocked Investigation L3 S&P aler
       | admin | System User | System User  | Additional Information Received From Business     |
       | admin | System User | System User  | Additional Alert                                  |
       | admin | System User | System User  | Other                                             |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
