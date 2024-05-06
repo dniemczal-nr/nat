@@ -10,7 +10,7 @@ Feature: 05 Workflows - 31 - Assign to L3 investigator a Block Proposed L2 S&P a
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can assign an Alert to L3 (key action)
+  Scenario Outline: Checking if user with permissions can assign an Alert to L3 Investigator (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
