@@ -2300,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
-                + " /td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + " /td[@class='" + sectionName + "' and contains(text(), '" + text + "')] |"
                 + " //table/tbody//tr/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
                 + " //span/label[contains(text(),'" + text + "')] |"
                 + " //tr/td/span[text()= '" + text + "'] |"

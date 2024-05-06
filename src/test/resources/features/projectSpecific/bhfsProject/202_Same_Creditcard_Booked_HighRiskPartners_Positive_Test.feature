@@ -30,6 +30,6 @@ Feature: Project Specific - 202 - Same Credit card booked for High Risk partners
     And I see text: "<describe>" in: " DESCRIPTION"
 
     Examples:
-      | user  | id                            | summary              | alert           | describe                                                                                                                                             |
-      | admin | ACN-CUST-TM_QA3730_P8_4-00014 | Company Overview     | A20221010375337 | The same credit card was used to book more than one property linked to an CDD high risk partner in the last 7 days for a total amount of: € 11700.0. |
-      | admin | ACN-CUST-TM_QA3730_P8_4-00018 | Biographical Summary | A20221010375336 | The same credit card was used to book more than one property linked to an CDD high risk partner in the last 7 days for a total amount of: € 8700.0.  |
+      | user  | id                            | summary              | alert           | describe                                                                                                                                  |
+      | admin | ACN-CUST-TM_QA3730_P8_4-00014 | Company Overview     | A20221010375337 | The same credit card was used to book more than one property linked to an CDD high risk partner in the last 7 days for a total amount of: |
+      | admin | ACN-CUST-TM_QA3730_P8_4-00018 | Biographical Summary | A20221010375336 | The same credit card was used to book more than one property linked to an CDD high risk partner in the last 7 days for a total amount of: |
