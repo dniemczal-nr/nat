@@ -71,14 +71,14 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.checkValuesOnAlertTable(customerCategoryCode,flag)).isTrue();
     }
 
-    @When("I see alert on DB and check first assign timestamp for remembered customer$")
+    @Then("I see alert on DB and check first assign timestamp for remembered customer$")
     public void iSeeAlertOnDBAndCheckFirstAssignTimestampFforRememberedCustomer()
             throws InterruptedException, ParseException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         assertThat(databaseDataHandler.checkAssignTimestampOnAlertTable()).isTrue();
     }
 
-    @When("I see alert on DB and check create timestamp for remembered customer$")
+    @Then("I see alert on DB and check create timestamp for remembered customer$")
     public void iSeeAlertOnDBAndCheckCreateTimestampFforRememberedCustomer()
             throws InterruptedException, ParseException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
