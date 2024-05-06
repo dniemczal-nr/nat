@@ -4,7 +4,7 @@
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_35
   #  DEL-07 Chapter: 2.5.3.37
-  # Can be done by NM L1 Analyst Maker
+  # Can be done by NM L3 AML Officer
 Feature: 05 Workflows - 35 - Assign to L3 a to be escalated to l3 S&P alert functionality
 
   Background:
@@ -24,7 +24,7 @@ Feature: 05 Workflows - 35 - Assign to L3 a to be escalated to l3 S&P alert func
     And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
