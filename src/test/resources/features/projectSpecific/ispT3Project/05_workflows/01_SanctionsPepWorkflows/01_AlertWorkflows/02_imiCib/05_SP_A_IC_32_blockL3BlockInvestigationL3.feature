@@ -22,7 +22,6 @@ Feature: 05 Workflows - 32 - Block L3 an S&P alert functionality
       | Status          | Block Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
