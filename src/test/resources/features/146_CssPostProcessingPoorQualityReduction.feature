@@ -7,7 +7,7 @@
 @Sanity
 @Sanity146
 @EBE000320-7060
-@EbBE00320-7069
+@EBE00320-7069
 
 Feature: 146 - CSS - Post processing to reduce poor quality alerts for individuals
 

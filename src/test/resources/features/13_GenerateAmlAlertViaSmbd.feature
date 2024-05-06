@@ -25,7 +25,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | 535_UQ_CUST_CB01d_01      | 535_UQ_ACCT_CB01d_01     |
     Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
       | CHECK_NAME                                                   | VIEW_ID              | CHECK_TIME_PERIOD | VALID |
-      | CB01d Transactions to or from countries known for corruption | 535_UQ_ACCT_CB01d_01 | Weekly            | 1     |
+      | CB01d Transactions to or from countries known for corruption | 535_UQ_CUST_CB01d_01 | Weekly            | 1     |
     And I assert that Customer with ID "535_UQ_CUST_CB01d_01" have following alert:
       | Source system | Alert Reason                                                 |
       | SM            | CB01d Transactions to or from countries known for corruption |
@@ -63,7 +63,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | 535_UQ_CUST_CB04_01       | 535_UQ_ACCT_CB04_01      |
     Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
       | CHECK_NAME                                                                       | VIEW_ID             | CHECK_TIME_PERIOD | VALID |
-      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_ACCT_CB04_01 | ForEachRecord     | 1     |
+      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_CUST_CB04_01 | ForEachRecord     | 1     |
     And I assert that Customer with ID "535_UQ_CUST_CB04_01" have following alert:
       | Source system | Alert Reason                                                                     |
       | SM            | CB04 Large cross border transaction to or from a new country compared to history |
