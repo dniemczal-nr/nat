@@ -15,11 +15,11 @@ Feature: AML - 007 - Alert - Assign an Alert using 'Assign to me' hyperlink on O
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | field           | value           |
+      | Date From       | 01/01/2000      |
+      | Active/Inactive | Active          |
+      | Type/Sub-Type   | AML - Insurance |
+      | Status          | New             |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I assign Alert to me (using hyperlink) on Alert Details Page

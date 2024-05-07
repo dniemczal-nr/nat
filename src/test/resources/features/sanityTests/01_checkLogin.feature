@@ -3,7 +3,6 @@
 @NetReveal
 @NetRevealSanity
 @NetRevealLogin
-@OOTB_Sanity
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -16,9 +15,15 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
+    @OOTB_Sanity
+    Examples:
+      | user  |
+      | admin |
+
+    @NetRevealLogin
     Examples:
       | user                         |
-      | admin                        |
       | test_admin                   |
       | test_master_ins_investigator |
       | test_master_ins_supervisor   |
+

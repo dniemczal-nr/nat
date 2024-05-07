@@ -16,11 +16,11 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+      | field           | value           |
+      | Date From       | 01/01/2000      |
+      | Active/Inactive | Active          |
+      | Type/Sub-Type   | AML - Insurance |
+      | Status          | New             |
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first Main Customer link of alert on All Alerts Page
     And I navigate to "Cases" tab on Customer Details Page
