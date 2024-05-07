@@ -1256,8 +1256,8 @@ public class BackOfficeStepDefs {
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartiesPageMassAction() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.clickLinkAssociatedPartyToExistingCaseIcon();
-        associatedPartiesPage.findCaseById("%A%");
-        associatedPartiesPage.getFirstCaseName();
+        associatedPartiesPage.findCaseById("%C%");
+        //associatedPartiesPage.getFirstCaseName();
         associatedPartiesPage.selectFirstCase();
     }
 
