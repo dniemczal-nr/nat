@@ -402,11 +402,4 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
     }
-
-
-    @Then("I test")
-    public void iTest() {
-        testDataHandler.replaceText();
-    }
-
 }

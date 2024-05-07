@@ -361,13 +361,6 @@ public class TestDataHandler {
         return null;
     }
 
-    public void replaceText() {
-        String content = readLocalFile("./testFiles/config.xml");
-        System.out.println(replaceElementTextInXmlByXpath(content,
-                "//hudson.model.ChoiceParameterDefinition[name[text()='QA_ENVIRONMENT']]//string",
-                "HEJJJO"));
-    }
-
     public String replaceElementTextInXmlByXpath(String xmlData, String xpath, String newTextValue) {
         try {
             DocumentBuilderFactory factory =
