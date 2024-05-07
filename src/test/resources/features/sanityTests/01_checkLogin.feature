@@ -17,5 +17,8 @@ Feature: NetReveal login permission procedure tests per user
     Then I assert that I am on the NetReveal LoginPage
 
     Examples:
-      | user  |
-      | admin |
+      | user                         |
+      | admin                        |
+      | test_admin                   |
+      | test_master_ins_investigator |
+      | test_master_ins_supervisor   |
