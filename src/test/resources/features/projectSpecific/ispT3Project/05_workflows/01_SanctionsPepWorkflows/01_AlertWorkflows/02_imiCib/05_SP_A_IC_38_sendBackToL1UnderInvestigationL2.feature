@@ -27,7 +27,7 @@ Feature: 05 Workflows - 37 - Send back to L1 an Under Investigation L2 S&P alert
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L1"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    Then I assert that Alert status is "Assigned"
+    Then I assert that Alert status is "Under Investigation L1"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
