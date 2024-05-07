@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
@@ -22,6 +23,11 @@ import java.util.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
@@ -353,6 +359,45 @@ public class TestDataHandler {
             e.printStackTrace();
         }
         return null;
+    }
+
+    public String replaceElementTextInXmlByXpath(String xmlData, String xpath, String newTextValue) {
+        try {
+            DocumentBuilderFactory factory =
+                    DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+
+            ByteArrayInputStream input = new ByteArrayInputStream(
+                    xmlData.getBytes("UTF-8"));
+
+            Document doc = builder.parse(input);
+            XPath xPath = XPathFactory.newInstance().newXPath();
+            Node node = (Node) xPath.compile(xpath).evaluate(doc, XPathConstants.NODE);
+            if (node != null) {
+                node.setTextContent(newTextValue);
+            } else {
+                throw new Exception("Node of element indicated by xpath: '" + xpath + "' is null");
+            }
+            return xmlDocumentToString(doc);
+        } catch (ParserConfigurationException | IOException | SAXException | XPathExpressionException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
+
+    public String xmlDocumentToString(Document document) {
+        try {
+            TransformerFactory tf = TransformerFactory.newInstance();
+            Transformer transformer = tf.newTransformer();
+            StringWriter writer = new StringWriter();
+            transformer.transform(new DOMSource(document), new StreamResult(writer));
+            return writer.getBuffer().toString();
+        } catch (TransformerException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public Map<String, Map<String, String>> getAndStoreRtMessagesDataFromFile(String fileName) {

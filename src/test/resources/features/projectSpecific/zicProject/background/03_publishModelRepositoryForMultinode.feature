@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@ImportTestUsers" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ZurichBackground
-@PublishModelRepositoryForMultinode
+@ZIC_PublishModelRepositoryForMultinode
 
 Feature: Publish model to Processing group
 
