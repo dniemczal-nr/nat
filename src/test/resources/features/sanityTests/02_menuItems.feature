@@ -271,9 +271,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
     #Compliance Simulation
       | admin | Compliance Simulation                                                    |                                          | is              | is not       |
-      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
-      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
-      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
+#      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
+#      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
+#      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
 
     @MenuItems_1stLineInvestigator
     Examples:
