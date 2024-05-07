@@ -48,6 +48,8 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on link in row: "1" in field "cell_DNB_XML_Report" in section name: "Customer CDD Risk History"
+    And I click refresh button
+    And I wait here for several seconds
     Then I assert that value under field: "Case Handler:" is "<value>" on View XML Report Page
     And I logout from application
 
