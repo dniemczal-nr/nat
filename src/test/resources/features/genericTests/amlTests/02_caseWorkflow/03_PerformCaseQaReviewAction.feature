@@ -15,11 +15,11 @@ Feature: AML - Permissions - 03 - Case - Perform case Qa Review action
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
-      | field             | value                     |
-      | Name              | Test Case QA Test        |
-      | Description       | Test Case QA Test        |
-      | Type/Sub-Type     | AML - Suspicious Activity |
-      | Organization Unit | Group                     |
+      | field             | value             |
+      | Name              | Test Case QA Test |
+      | Description       | Test Case QA Test |
+      | Type/Sub-Type     | AML - Insurance   |
+      | Organization Unit | Group             |
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page

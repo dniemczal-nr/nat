@@ -15,11 +15,11 @@ Feature: AML - 003 - Alert - Assign an Alert using 'Assign to me' hyperlink on A
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          | New                       |
-      | Type/Sub-Type   | AML - Suspicious Activity |
+      | field           | value           |
+      | Date From       | 01/01/2000      |
+      | Active/Inactive | Active          |
+      | Status          | New             |
+      | Type/Sub-Type   | AML - Insurance |
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
