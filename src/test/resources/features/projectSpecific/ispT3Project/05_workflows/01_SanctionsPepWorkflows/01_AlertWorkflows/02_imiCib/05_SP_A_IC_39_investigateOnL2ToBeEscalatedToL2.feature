@@ -34,9 +34,6 @@ Feature: 05 Workflows - 39 - Assign to L2 investigator a to be escalated to L2 S
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy  | assignToUser |
+      | user  | lastBy      | assignToUser |
       | admin | System User | System User  |
       | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
