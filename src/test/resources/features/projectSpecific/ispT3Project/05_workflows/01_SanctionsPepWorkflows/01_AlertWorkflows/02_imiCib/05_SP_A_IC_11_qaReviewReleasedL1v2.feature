@@ -36,7 +36,6 @@ Feature: 05 Workflows - 11 - QA review mass action on Released L1 S&P alert func
     And I assert that Alert status is "QA Review (WLM SP)"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -45,13 +44,9 @@ Feature: 05 Workflows - 11 - QA review mass action on Released L1 S&P alert func
     Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
       | user  | assignedBy  | assignToUser | lastBy      |
       | admin | System User | System User  | System User |
       | admin | System User | System User  | System User |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
