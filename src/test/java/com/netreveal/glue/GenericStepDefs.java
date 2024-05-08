@@ -632,6 +632,45 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I check and add RBI groups")
+    public void iCheckAndAddRbiGroups() throws Throwable {
+        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
+                + "/option[contains(text(),'RBI AMM User Group')]")).isEmpty() ) {
+            driver.findElement(By.xpath("//select[contains(@id,'')]"
+                    + "/option[contains(text(),'RBI AMM User Group')]")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+
+        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
+                + "/option[contains(text(),'RBI FiSa Compliance')]")).isEmpty() ) {
+            driver.findElement(By.xpath("//select[contains(@id,'')]"
+                    + "/option[contains(text(),'RBI FiSa Compliance')]")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+
+        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
+                + "/option[contains(text(),'RBI FiSa Transaction')]")).isEmpty() ) {
+            driver.findElement(By.xpath("//select[contains(@id,'')]"
+                    + "/option[contains(text(),'RBI FiSa Transaction')]")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+
+        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
+                + "/option[contains(text(),'RBI Match Exclusion')]")).isEmpty() ) {
+            driver.findElement(By.xpath("//select[contains(@id,'')]"
+                    + "/option[contains(text(),'RBI Match Exclusion')]")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+
+        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
+                + "/option[contains(text(),'RBI Roboticsn')]")).isEmpty() ) {
+            driver.findElement(By.xpath("//select[contains(@id,'')]"
+                    + "/option[contains(text(),'RBI Robotics')]")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        }
+
+    }
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
