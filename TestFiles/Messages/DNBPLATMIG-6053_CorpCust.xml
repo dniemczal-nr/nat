@@ -19,7 +19,7 @@
    <boSatReply>Y</boSatReply>
    <boSatReplyInfo>BenificialOwnersComment</boSatReplyInfo>
    <busLocation>NO</busLocation>
-   <busRegNr>00DNBPLATMIG6093C</busRegNr>
+   <busRegNr>00DNBPLATMIG6053C</busRegNr>
    <busType>1210</busType>
    <busWithCountry>N</busWithCountry>
    <businessArea>BM</businessArea>
@@ -37,7 +37,7 @@
    <createdBy>0</createdBy>
    <creationTimestamp>202402140000</creationTimestamp>
    <custVerification>Y</custVerification>
-   <customerId>DNNO00DNBPLATMIG6093C</customerId>
+   <customerId>DNNO00DNBPLATMIG6053C</customerId>
    <customerIdType>RE</customerIdType>
    <customerProspect>P</customerProspect>
    <customerType>C</customerType>
@@ -72,7 +72,7 @@
    <maxIntTrxSize>B</maxIntTrxSize>
    <meansofintroduction>-1</meansofintroduction>
    <nationalityCode>ZZ</nationalityCode>
-   <nationalId>00DNBPLATMIG6093C</nationalId>
+   <nationalId>00DNBPLATMIG6053C</nationalId>
    <negativemedia>N</negativemedia>
    <neringssegmentkode>403</neringssegmentkode>
    <nrIntTrx>A</nrIntTrx>

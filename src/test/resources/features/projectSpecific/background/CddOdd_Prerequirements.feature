@@ -151,7 +151,7 @@ Feature: CDD ODD - prerequirements
       | 1      | DNBPLATMIG-5825_Customer.xml                |
       # CustId: PMNODNBPLATMIG5995CP
       | 1      | DNBPLATMIG-5995_Customer.xml                |
-       # CustId: DNBPLATMIG6093R
-      | 1      | DNBPLATMIG-6093_RetailCust.xml              |
-       # CustId: 00DNBPLATMIG6093C
-      | 1      | DNBPLATMIG-6093_CorpCust.xml                |
+       # CustId: DNBPLATMIG6053R
+      | 1      | DNBPLATMIG-6053_RetailCust.xml              |
+       # CustId: 00DNBPLATMIG6053C
+      | 1      | DNBPLATMIG-6053_CorpCust.xml                |

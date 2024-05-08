@@ -26,7 +26,7 @@
    <contName>BAGRAO PRASAD DNYANE</contName>
    <createdBy>0</createdBy>
    <creationTimestamp>202312040000</creationTimestamp>
-   <customerId>DNNODNBPLATMIG6093R</customerId>
+   <customerId>DNNODNBPLATMIG6053R</customerId>
    <customerIdType>RE</customerIdType>
    <customerProspect>P</customerProspect>
    <customerType>R</customerType>
@@ -53,7 +53,7 @@
    <maxIntTrxSize>B</maxIntTrxSize>
    <meansofintroduction>-1</meansofintroduction>
    <nationalityCode>NO</nationalityCode>
-   <nationalId>DNBPLATMIG6093R</nationalId>
+   <nationalId>DNBPLATMIG6053R</nationalId>
    <negativemedia>N</negativemedia>
    <nrIntTrx>A</nrIntTrx>
    <nrTrxNaCountries>A</nrTrxNaCountries>
@@ -88,9 +88,9 @@
          <firstName>Osama Bin</firstName>
          <gender>K</gender>
          <lastName>Laden</lastName>
-         <nationalId>DNBPLATMIG6093R</nationalId>
+         <nationalId>DNBPLATMIG6053R</nationalId>
          <nationalityCode>NO</nationalityCode>
-         <PersonNationalId>DNBPLATMIG6093R</PersonNationalId>
+         <PersonNationalId>DNBPLATMIG6053R</PersonNationalId>
          <PersonPartyId>DN231204510009795A</PersonPartyId>
          <personType>OWNR</personType>
          <SelfPEPAssessmentStatus>T</SelfPEPAssessmentStatus>
@@ -147,7 +147,7 @@
          <PEPlastName>Laden</PEPlastName>
          <PEPPosition>MOPS</PEPPosition>
          <PEPSource>CU</PEPSource>
-         <PersonNationalId>DNBPLATMIG6093R</PersonNationalId>
+         <PersonNationalId>DNBPLATMIG6053R</PersonNationalId>
          <PersonPartyId>DN231204510009795A</PersonPartyId>
          <customercategory>CU</customercategory>
          <customerStatus77>P</customerStatus77>
@@ -174,12 +174,12 @@
          <firstName>Osama Bin</firstName>
          <gender>K</gender>
          <lastName>Laden</lastName>
-         <nationalId>DNBPLATMIG6093R</nationalId>
+         <nationalId>DNBPLATMIG6053R</nationalId>
          <nationalityCode>NO</nationalityCode>
          <organizationUnit77>
             <code>PMNO</code>
          </organizationUnit77>
-         <PersonNationalId>DNBPLATMIG6093R</PersonNationalId>
+         <PersonNationalId>DNBPLATMIG6053R</PersonNationalId>
          <PersonPartyId>DN231204510009795A</PersonPartyId>
          <publicidtype>OP</publicidtype>
          <SelfPEPAssessmentStatus>T</SelfPEPAssessmentStatus>
