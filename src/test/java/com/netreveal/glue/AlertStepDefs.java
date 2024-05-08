@@ -5,22 +5,26 @@ import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.alert.WlmManagementDatasourceAlertDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriverException;
+
+import java.time.LocalDate;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
+    private final Utils utils = new Utils();
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private AlertAuditLogPage alertAuditLogPage;
-    private final Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -82,8 +86,8 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab "
-            + "on Alert Details Page$")
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab " + "on Alert " +
+            "Details Page$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.chooseFirstCheckbox();
@@ -320,9 +324,7 @@ public class AlertStepDefs {
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason)
-                .writeComment()
-                .submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
     @When("I click on stay on this alert checkbox")
@@ -334,9 +336,7 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
         AlertDetailsManualPage.initAlertDetailsManualPage();
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason)
-                .writeComment()
-                .submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
     @When("I search for the first remembered alert on All alerts screen and open it")
@@ -378,5 +378,16 @@ public class AlertStepDefs {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         commonDataHolder.setAlertStatus(page.getAlertStatus());
+    }
+
+    @When("^I update due date with a date \"(.*)\" days from now$")
+    public void iUpdateDueDateWithADateDaysFromNow(String daysFromNow) {
+        var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
+        var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
+        try {
+            page.changeDueDate(targetDate).clickUpdate();
+        } catch (WebDriverException e) {
+            page.openManagamentTab().changeDueDate(targetDate).clickUpdate();
+        }
     }
 }

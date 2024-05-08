@@ -199,10 +199,8 @@ public class TestFilesStepDefs {
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
-        );
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
-        );
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow();
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow();
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
@@ -290,12 +288,10 @@ public class TestFilesStepDefs {
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 
-    @Then("I assert that selected data for generated Batch alert" + " in the DB is the same as that in the XML " +
-            "CUSTOMER file {string}")
+    @Then("I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(String customerFileName) {
         testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName
-        )).isTrue();
+        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName)).isTrue();
     }
 
     @When("^I create customers file \"([^\"]*)\" and save it$")
@@ -376,10 +372,10 @@ public class TestFilesStepDefs {
             holder.setAlertStatus(alertAttributes[1]);
         } catch (IndexOutOfBoundsException e) {
             LogManager.getLogger().error("""
-        The file: '%s'  does not contain enough information
-        Expected two rows at minimum, containing alert id and status,
-        received: %s
-        """.formatted(filename, Arrays.toString(alertAttributes)));
+                    The file: '%s'  does not contain enough information
+                    Expected two rows at minimum, containing alert id and status,
+                    received: %s
+                    """.formatted(filename, Arrays.toString(alertAttributes)));
         }
     }
 }
