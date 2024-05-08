@@ -32,6 +32,7 @@ Feature: 05 Workflows - 13 - Close a QA review S&P alert functionality
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I save the alert ID in the file "qaReview.txt"
+
     Examples:
       | user  | lastBy      | reason                  |
       | admin | System User | Match Confirmed Release |

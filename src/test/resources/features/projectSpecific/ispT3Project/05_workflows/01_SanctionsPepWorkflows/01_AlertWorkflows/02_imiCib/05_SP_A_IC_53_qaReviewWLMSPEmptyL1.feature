@@ -40,6 +40,6 @@ Feature: 05 Workflows - 53 - Qa review a released L1 (S) S&P alert functionality
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      |
-      | admin | System User |
-      | admin | System User |
+      | user  | lastBy      | reason |
+      | admin | System User | All    |
+      | admin | System User | All    |
