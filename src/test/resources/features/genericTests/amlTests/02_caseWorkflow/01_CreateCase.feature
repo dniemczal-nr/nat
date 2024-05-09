@@ -15,11 +15,11 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
-      | field             | value            |
-      | Name              | Create Case Test |
-      | Description       | Test Create Case |
-      | Type/Sub-Type     | AML - Insurance  |
-      | Organization Unit | Group            |
+      | field             | value                     |
+      | Name              | Create Case Test          |
+      | Description       | Test Create Case          |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that Case Reason value is: "Further Investigation on Case"

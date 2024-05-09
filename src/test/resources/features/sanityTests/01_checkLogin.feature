@@ -19,11 +19,3 @@ Feature: NetReveal login permission procedure tests per user
     Examples:
       | user  |
       | admin |
-
-    @NetRevealLogin
-    Examples:
-      | user                         |
-      | test_admin                   |
-      | test_master_ins_investigator |
-      | test_master_ins_supervisor   |
-

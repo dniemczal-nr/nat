@@ -13,18 +13,18 @@ Feature: AML - Permissions - 06 - Case - Close case from Under Investigation sta
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
-      | field             | value                 |
-      | Name              | Test Case Name        |
-      | Description       | Test Case Description |
-      | Type/Sub-Type     | AML - Insurance       |
-      | Organization Unit | Group                 |
+      | field             | value                     |
+      | Name              | Test Case Name            |
+      | Description       | Test Case Description     |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
     Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform close case from Under Investigation status action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" and type "AML - Insurance" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation" and type "AML - Suspicious Activity" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Close" on Case Details Page
     Then I see following values in dropdown field

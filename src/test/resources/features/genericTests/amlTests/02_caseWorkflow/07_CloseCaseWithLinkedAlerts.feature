@@ -13,18 +13,18 @@ Feature: AML - Permissions - 07 - Case - Close case with linked alerts
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
-      | field             | value                 |
-      | Name              | Test Case Name        |
-      | Description       | Test Case Description |
-      | Type/Sub-Type     | AML - Insurance       |
-      | Organization Unit | Group                 |
+      | field             | value                     |
+      | Name              | Test Case Name            |
+      | Description       | Test Case Description     |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
     Then I am logging out
 
   Scenario Outline: Checking if alert linked to case changes status after closing case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" and type "AML - Insurance" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation" and type "AML - Suspicious Activity" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I link Alert to current Case in Current Alerts tab on Case Details Page

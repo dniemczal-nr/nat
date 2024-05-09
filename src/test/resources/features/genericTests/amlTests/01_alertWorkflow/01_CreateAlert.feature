@@ -15,13 +15,13 @@ Feature: AML - 001 - Alert - Create an Alert
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I am providing and submitting a search criteria on Create Alert:
-      | field             | value           |
-      | Assignment        | <user>          |
-      | Type/Sub-Type     | AML - Insurance |
-      | Description       | BEST            |
-      | Organization Unit | Europe          |
-      | Score             | 55              |
-      | Due Date          | default         |
+      | field             | value                     |
+      | Assignment        | <user>                    |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Description       | BEST                      |
+      | Organization Unit | Europe                    |
+      | Score             | 55                        |
+      | Due Date          | default                   |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Triage" on Alert Details Page
 
