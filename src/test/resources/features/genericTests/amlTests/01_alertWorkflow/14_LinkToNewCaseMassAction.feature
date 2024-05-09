@@ -15,10 +15,10 @@ Feature: AML - 014 - Alert - Link an Alert to new Case (Mass Action)
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Date From       | 01/01/2000      |
-      | Active/Inactive | Active          |
-      | Type/Sub-Type   | AML - Insurance |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                    |
+      | Type/Sub-Type   | AML - Suspicious Activity |
     And I filter results by "Status" column with "Triage" value
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to new Case Mass Action

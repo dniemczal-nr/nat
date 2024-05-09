@@ -13,11 +13,11 @@ Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
-      | field             | value                 |
-      | Name              | Test Case Name        |
-      | Description       | Test Case Description |
-      | Type/Sub-Type     | AML - Insurance       |
-      | Organization Unit | Group                 |
+      | field             | value                     |
+      | Name              | Test Case Name            |
+      | Description       | Test Case Description     |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page
@@ -32,7 +32,7 @@ Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Case QA" and type "AML - Insurance" on All Cases Page
+    And I am searching for all Cases in status "Case QA" and type "AML - Suspicious Activity" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Re-Open" on Case Details Page
     Then I see following values in dropdown field
