@@ -9,7 +9,7 @@
 @GEN_153_UnlinkCase
 @ignore
 
-Feature: Permissions - 153 - Case - Unink Case
+Feature: Permissions - 153 - Case - Unlink Case
 
   Background:
     Given I open NetReveal Environment
@@ -25,7 +25,6 @@ Feature: Permissions - 153 - Case - Unink Case
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I link another Case to current Case in Related Cases tab on Case Details Page
-    And I search remembered Case using filter cell on Case Details Page
     And I get first Case Name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Case is not present on Case Details Page
