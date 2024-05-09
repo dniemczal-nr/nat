@@ -36,3 +36,19 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     Examples:
       | user  |
       | admin |
+
+  Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Block Requested"
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Users"
+    And I wait here for: "1" seconds
+    And I enter value: "Admin" to text field with title: "Login"
+    And I click link with title: "Login: admin"
+    And I click element by id: "base_UserDetailGroupstab"
+    And I check and add RBI groups
+
+    Examples:
+      | user  |
+      | admin |
+
+
