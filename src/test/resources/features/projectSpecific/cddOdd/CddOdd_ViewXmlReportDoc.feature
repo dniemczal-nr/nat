@@ -12,14 +12,23 @@ Feature: [CRR 2024][DNBPLATMIG-6053] View XML Report Documentation
     And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on link in row: "1" in field "cell_DNB_XML_Report" in section name: "Customer CDD Risk History"
-    # Validation on View XML Report Page on hold until missing Agnieszka's changes on QA will be fixed
+    Then I see value: "<incomeName> (Classification Instance)" in field: "pairLeft2"
+    And I see value: "<incomeName>:" in field: "pairLeft"
+    And I see value: "<firstIncomeValue>" in field: "pairRight"
+    And I see value: "<secondIncomeValue>" in field: "pairRight"
+    And I see value: "From Timestamp:" in field: "pairLeft"
+    And I see value: "202402221544" in field: "pairRight"
+    And I see value: "To Timestamp:" in field: "pairLeft"
+    And I see value: "999912312359" in field: "pairRight"
+    And I see value: "Deleted:" in field: "pairLeft"
+    And I see value: "N" in field: "pairRight"
 
     Examples:
-      | custID            |
+      | custID            | incomeName            | firstIncomeValue | secondIncomeValue |
       # Retail cust
-      | DNBPLATMIG6053R   |
+      | DNBPLATMIG6053R   | Income Declared       | A                | B                 |
       # Corporate cust
-      | 00DNBPLATMIG6053C |
+      | 00DNBPLATMIG6053C | Primary Source Income | IF               | RI                |
 
   @DNBPLATMIG-6053
   Scenario Outline: Validation of values in XML files
