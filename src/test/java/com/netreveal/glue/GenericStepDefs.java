@@ -3172,7 +3172,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iSeeColumnNamed(columnName, sectionName);
 
         for (int i = 1; i < numberOfRows; i++) {
-            String xpath = "(" + rowXpath + "//td[contains(@class,'" + columnFieldName + "')])[" + i + "]";
+            String xpath = String.format("(//td[contains(@class,'%s')])[%d]", columnFieldName, i);
             element = driver.findElement(By.xpath(xpath));
             value = element.getText();
             assertThat(value).isEqualTo(utils.getOrConvertValue(expectedValue));

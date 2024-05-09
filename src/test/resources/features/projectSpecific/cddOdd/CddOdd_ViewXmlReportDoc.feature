@@ -22,7 +22,7 @@ Feature: [CRR 2024][DNBPLATMIG-6053] View XML Report Documentation
       | 00DNBPLATMIG6053C |
 
   @DNBPLATMIG-6053
-  Scenario Outline: Validation of values in XML files - without Income
+  Scenario Outline: Validation of values in XML files
     Then I assert that there is a value: "<value>" under tag: "<tag>" at index: "<index>" in XML file with name: "<fileName>" with starting tag: "CicGeneral"
 
     Examples:
