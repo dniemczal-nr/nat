@@ -19,8 +19,10 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
-    And I link another "Personal" Customer if there is no customer linked on Customer Details Page
-    And I get first available Customer ID on Customer Details Page
+#    And I link another "Personal" Customer if there is no customer linked on Customer Details Page
+    And I link another "Personal" Customer on Customer Details Page
+    And I filter linked Customers with remembered Customer ID on Customer Details Page
+#    And I get first available Customer ID on Customer Details Page
     And I unlink first available record on Customer Details Page
     Then I assert that selected Customer is unlinked on Customer Details Page
 

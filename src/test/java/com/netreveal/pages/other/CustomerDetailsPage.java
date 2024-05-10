@@ -237,6 +237,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
     private WebElement disabledNextPageButton;
 
+    @FindBy(xpath = "//input[contains(@title,'ID')]")
+    private WebElement filterCustomerId;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -439,6 +442,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(firstCustomerId);
         String customerId = firstCustomerId.getText();
         scenarioDataContainer.putValue("customerId", customerId);
+    }
+
+    public void filterForRememberedLinkedCustomerId() {
+        waits.waitForElementVisibility(filterCustomerId);
+        filterCustomerId.sendKeys(scenarioDataContainer.getValue("customerId"));
     }
 
     public boolean isSelectedCustomerLinked() {

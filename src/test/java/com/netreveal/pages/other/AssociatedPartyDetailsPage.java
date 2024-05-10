@@ -76,6 +76,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//a[contains(@id,'AddDocument2')]")
+    private WebElement saveAttachmentButton;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement scoreField;
 
@@ -546,6 +549,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    public void clickSaveAttachment() {
+        waits.waitForElementToBeClickableAndClick(saveAttachmentButton);
+    }
+
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
         boolean found = false;
@@ -682,7 +689,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            waits.waitForElementToBeClickableAndClick(saveAttachmentButton);
         }
     }
 
