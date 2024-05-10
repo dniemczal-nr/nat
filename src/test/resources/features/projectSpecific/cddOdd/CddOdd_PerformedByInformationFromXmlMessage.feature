@@ -18,7 +18,7 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
 
     Examples:
       | tableName                  | fieldName             | expectedValue | condition                                   |
-      | CDD_CUSTOMER_SCORE_HISTORY | DNB_CASE_HANDLER_NAME | null          | CUSTOMER_ID IN ('Newonce001','PBNO4716KVH') |
+      | CDD_CUSTOMER_SCORE_HISTORY | DNB_CASE_HANDLER_NAME | null          | CUSTOMER_ID IN ('Newonce100','PBNO4716KVH') |
 
   @DNBPLATMIG-4716_1
   Scenario Outline: Validation of DNB Scoring Source System - <dnbScoringSourceSystem>
@@ -31,7 +31,7 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
 
     Examples:
       | custID      | dnbScoringSourceSystem | caseHandler       |
-      | 0101070000A | FELIX                  | TESTBRUKER 2 ASAP |
+      | 0101075021A | FELIX                  | TESTBRUKER 2 ASAP |
       | 4716KVH     | KVH                    | OSAMA BIN LADEN   |
 
   @DNBPLATMIG-4716_1
@@ -48,12 +48,14 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
     And I click on link in row: "1" in field "cell_DNB_XML_Report" in section name: "Customer CDD Risk History"
+    And I click refresh button
+    And I wait here for several seconds
     Then I assert that value under field: "Case Handler:" is "<value>" on View XML Report Page
     And I logout from application
 
     Examples:
       | custID      | value             |
-      | 0101070000A | TESTBRUKER 2 ASAP |
+      | 0101075021A | TESTBRUKER 2 ASAP |
       | 4716KVH     | OSAMA BIN LADEN   |
 
   @DNBPLATMIG-4716_1
@@ -67,5 +69,5 @@ Feature: [CDD][P3][DNBPLATMIG-4716] "Performed By" information for CDD scores fr
 
     Examples:
       | custID      | dnbScoringSourceSystem | caseHandler       |
-      | 0101070000A | FELIX                  | TESTBRUKER 2 ASAP |
+      | 0101075021A | FELIX                  | TESTBRUKER 2 ASAP |
       | 4716KVH     | KVH                    | OSAMA BIN LADEN   |

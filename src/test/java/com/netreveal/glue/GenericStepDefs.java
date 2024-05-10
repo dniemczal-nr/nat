@@ -20,10 +20,19 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.IOException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -3163,7 +3172,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iSeeColumnNamed(columnName, sectionName);
 
         for (int i = 1; i < numberOfRows; i++) {
-            String xpath = "(" + rowXpath + "//td[contains(@class,'" + columnFieldName + "')])[" + i + "]";
+            String xpath = String.format("(//td[contains(@class,'%s')])[%d]", columnFieldName, i);
             element = driver.findElement(By.xpath(xpath));
             value = element.getText();
             assertThat(value).isEqualTo(utils.getOrConvertValue(expectedValue));
@@ -5263,6 +5272,50 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iReadMessageWithIdFromFileAndSendItToQueue(String messageId, String fileName, String queueName)
             throws Throwable {
         utils.putMsgToQueue(queueName, utils.findMessage(fileName, messageId, "id"));
+    }
+
+    /**
+     * It checks xml file if a specified tag has a proper value.
+     * Important - if you want to validate RT Message, you need to remove envelope (leave only values under <cicGeneral>
+     * </cicGeneral>, because the content is not read as tags, but as data under <Data></Data> tags.
+     *
+     * @param value - here you write expected value eg. <CustomerId1>PMNODN231204510009795A</CustomerId1>, so value
+     *              equals PMNODN231204510009795A
+     * @param tag  - tag under desired value is hidden. For above example it would be CustomerId1
+     * @param index - sometimes there is more than one desired tag, so we need to appoint the index, where our value is
+     *              located starting from 0. Example:
+     *              <LinkType>OWNER</LinkType> - index: 0
+     *          ...
+     *          <LinkType>SLFPEP</LinkType> - index: 1
+     * @param fileName - default location for downloaded files is tmp/downloads/. If tests doesn't require download
+     *                 file, put the file in this location manually. After that you provide fileName with extension
+     *                 eg. DNBPLATMIG-6053_RetailCustUnenveloped.xml
+     * @param beginTag - first tag in the file. For RT Messages it will be CicGeneral.
+     *
+     * @throws ParserConfigurationException exception
+     * @throws IOException exception
+     * @throws SAXException exception
+     */
+    @Then("^I assert that there is a value: \"([^\"]*)\" under tag: \"([^\"]*)\" at index: \"(\\d*)\" in XML file with "
+            + "name: \"([^\"]*)\" with starting tag: \"([^\"]*)\"$")
+    public void iAssertThatThereIsAValueUnderTagAtIndexInXmlFileWithNameWithStartingTag(String value, String tag,
+                                                                                        int index, String fileName,
+                                                                                        String beginTag)
+            throws ParserConfigurationException, IOException, SAXException {
+        File xmlFile = new File("tmp/downloads/" + fileName);
+        DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+        Document doc = dBuilder.parse(xmlFile);
+        doc.getDocumentElement().normalize();
+        NodeList nodeList = doc.getElementsByTagName(beginTag);
+        for (int itr = 0; itr < nodeList.getLength(); itr++) {
+            Node node = nodeList.item(itr);
+            if (node.getNodeType() == Node.ELEMENT_NODE) {
+                Element element = (Element) node;
+                System.out.println(element.getElementsByTagName(tag).item(index).getTextContent());
+                assertThat(element.getElementsByTagName(tag).item(index).getTextContent()).isEqualTo(value);
+            }
+        }
     }
 
     // ----------- RADIO BUTTON METHODS -----------

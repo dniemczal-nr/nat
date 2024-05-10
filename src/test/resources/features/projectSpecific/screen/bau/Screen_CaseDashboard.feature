@@ -24,8 +24,8 @@ Feature: [BAU][P2] Screen BAU - Case Dashboard
     And I logout from application
 
     Examples:
-      | value               | extReportedBy | branch |
-      | EINO Norway Eiendom | Internal      | 000018 |
+      | value          | extReportedBy | branch |
+      | PMNO Norway PM | Internal      | 000018 |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard
