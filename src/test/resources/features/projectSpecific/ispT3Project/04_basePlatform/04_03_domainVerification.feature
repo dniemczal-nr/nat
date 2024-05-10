@@ -17,7 +17,12 @@ Feature: 04 Base platform - 03 - Domains configuration
       | <ParentDomain> | <Domain> |
 
     Examples:
-      | Domain                    | ParentDomain |
-      | CDD - ODD                 | CDD          |
-      | CDD - Customer Acceptance | CDD          |
-      | Sanctions & PEP           | WLM          |
+      | Domain                 | ParentDomain          |
+      | Top Level              | -                     |
+      | WLM                    | Top Level             |
+      | Sanctions & PEP        | WLM                   |
+      | Transaction Filtering  | WLM                   |
+      | TF Sanctions           | Transaction Filtering |
+      | Armament               | Transaction Filtering |
+      | Western Union          | Transaction Filtering |
+      | Money Transfer and IOR | Transaction Filtering |

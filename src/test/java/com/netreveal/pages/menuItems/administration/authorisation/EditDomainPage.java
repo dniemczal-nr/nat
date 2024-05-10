@@ -18,7 +18,7 @@ public class EditDomainPage extends CommonNetRevealPage<EditDomainPage> {
     }
 
     private String getSelectedDomainParent() {
-        return parentDomainOption.getText();
+        return parentDomainOption.getAttribute("innerText");
     }
 
     private String getSelectedDomainName() {

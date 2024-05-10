@@ -66,8 +66,8 @@ public class AdministrationStepDefs {
     @Then("I check if groups from file {string} exist and are enabled on Groups Page")
     public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
-        List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
-                Config.getGroupsTestFilesFolderPath() + "/" + groupNamesFile);
+        List<String> groupNamesList =
+                testDataHandler.readLocalFileAndGetNotEmptyRows(Config.getGroupsTestFilesFolderPath() + "/" + groupNamesFile);
         boolean isThereAnyProblem = false;
         StringBuilder finalMessage = new StringBuilder();
         for (String groupName : groupNamesList) {
@@ -164,7 +164,12 @@ public class AdministrationStepDefs {
         Domain expectedDomain = new Domain(domainsDefinition.get(0));
         var editDomainpage = EditDomainPage.initEditDomainPage();
         Domain actualDomain = editDomainpage.getDomainInformation();
-        assertThat(actualDomain).isEqualTo(expectedDomain);
+        if (expectedDomain.parentDomain().equals("-")) {
+            assertThat(actualDomain.parentDomain()).isEmpty();
+            assertThat(actualDomain.domainName()).isEqualTo(expectedDomain.domainName());
+        } else {
+            assertThat(actualDomain).isEqualTo(expectedDomain);
+        }
     }
 
     @When("I fetch and store all of the groups, with underlying information")
