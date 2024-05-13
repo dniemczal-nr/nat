@@ -42,43 +42,41 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0306900000 NM Exclusion Approver Group             | WLM S & P | 0306900000 | NM Exclusion Approver            |
 
 
-  Scenario: I check the groups configuration for 03296 specification
+  Scenario: I check the groups configuration for 0329600000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 03296 NM L1 Analyst Maker Group               | WLM S & P | 03296 | NM L1 Analyst Maker              |
-      | 03296 NM L1 Analyst Maker Group               | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM L1 Analyst Checker Group             | WLM S & P | 03296 | NM L1 Analyst Checker            |
-      | 03296 NM L1 Analyst Checker Group             | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM L1 Local Analyst Maker Local Group   | WLM S & P | 03296 | NM L1 Local Analyst Maker        |
-      | 03296 NM L1 Local Analyst Maker Local Group   | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM L1 Local Analyst Checker Local Group | WLM S & P | 03296 | NM L1 Local Analyst Checker      |
-      | 03296 NM L1 Local Analyst Checker Local Group | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM L1 Supervisor Group                  | WLM S & P | 03296 | NM L1 Supervisor                 |
-      | 03296 NM L1 Supervisor Group                  | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM L1 Local Supervisor Group            | WLM S & P | 03296 | NM L1 Supervisor                 |
-      | 03296 NM L1 Local Supervisor Group            | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 AML Compliance Audit Group              | WLM S & P | 03296 | AML Compliance Audit             |
-      | 03296 AML Compliance Audit Group              | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM QA Team Group                        | WLM S & P | 03296 | NM QA Team                       |
-      | 03296 NM QA Team Group                        | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 NM Exclusion Approver Group             | WLM S & P | 03296 | NM Exclusion Approver            |
-      | 03296 TF L1 Analyst Maker Group               | WLM TF    | 03296 | TF L1 Analyst Maker              |
-      | 03296 TF L1 Analyst Maker Group               | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF L1 Analyst Checker Group             | WLM TF    | 03296 | TF L1 Analyst Checker            |
-      | 03296 TF L1 Analyst Checker Group             | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF L1 Supervisor Group                  | WLM TF    | 03296 | TF L1 Supervisor                 |
-      | 03296 TF L1 Supervisor Group                  | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF Compliance Audit Group               | WLM TF    | 03296 | TF Compliance Audit              |
-      | 03296 TF Compliance Audit Group               | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF QA Team                              | WLM TF    | 03296 | TF QA Team                       |
-      | 03296 TF QA Team                              | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF Competence Center Manager            | WLM TF    | 03296 | TF Competence Center Manager     |
-      | 03296 NM L2 FIUAC HO Group                    | WLM S & P | 03296 | NM L2 FIUAC HO                   |
-      | 03296 NM L2 FIUAC HO Group                    | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF L2 FIUAC HO Maker Group              | WLM TF    | 03296 | TF L2 FIUAC HO Maker             |
-      | 03296 TF L2 FIUAC HO Maker Group              | WLM       | 03296 | WLM Global Watchlist Access Role |
-      | 03296 TF L2 FIUAC HO Checker Group            | WLM TF    | 03296 | TF L2 FIUAC HO Checker           |
-      | 03296 TF L2 FIUAC HO Checker Group            | WLM       | 03296 | WLM Global Watchlist Access Role |
+      | 0329600000 TF L1 Analyst Maker Group               | WLM TF    | 0329600000 | TF L1 Analyst Maker              |
+      | 0329600000 TF L1 Analyst Maker Group               | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF L1 Analyst Checker Group             | WLM TF    | 0329600000 | TF L1 Analyst Checker            |
+      | 0329600000 TF L1 Analyst Checker Group             | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF L1 Supervisor Group                  | WLM TF    | 0329600000 | TF L1 Supervisor                 |
+      | 0329600000 TF L1 Supervisor Group                  | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF L2 FIUAC HO Maker Group              | WLM TF    | 0329600000 | TF L2 FIUAC HO Maker             |
+      | 0329600000 TF L2 FIUAC HO Maker Group              | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF L2 FIUAC HO Checker Group            | WLM TF    | 0329600000 | TF L2 FIUAC HO Checker           |
+      | 0329600000 TF L2 FIUAC HO Checker Group            | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF Compliance Audit Group               | WLM TF    | 0329600000 | TF Compliance Audit              |
+      | 0329600000 TF Compliance Audit Group               | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF QA Team                              | WLM TF    | 0329600000 | TF QA Team                       |
+      | 0329600000 TF QA Team                              | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 TF Competence Center Manager            | WLM TF    | 0329600000 | TF Competence Center Manager     |
+      | 0329600000 NM L1 Analyst Maker Group               | WLM S & P | 0329600000 | NM L1 Analyst Maker              |
+      | 0329600000 NM L1 Analyst Maker Group               | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM L1 Analyst Checker Group             | WLM S & P | 0329600000 | NM L1 Analyst Checker            |
+      | 0329600000 NM L1 Analyst Checker Group             | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM L1 Local Analyst Maker Local Group   | WLM S & P | 0329600000 | NM L1 Local Analyst Maker        |
+      | 0329600000 NM L1 Local Analyst Maker Local Group   | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM L1 Local Analyst Checker Local Group | WLM S & P | 0329600000 | NM L1 Local Analyst Checker      |
+      | 0329600000 NM L1 Local Analyst Checker Local Group | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM L1 Supervisor Group                  | WLM S & P | 0329600000 | NM L1 Supervisor                 |
+      | 0329600000 NM L1 Supervisor Group                  | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM L2 FIUAC HO Group                    | WLM S & P | 0329600000 | NM L2 FIUAC HO                   |
+      | 0329600000 NM L2 FIUAC HO Group                    | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 AML Compliance Audit Group              | WLM S & P | 0329600000 | AML Compliance Audit             |
+      | 0329600000 AML Compliance Audit Group              | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM QA Team Group                        | WLM S & P | 0329600000 | NM QA Team                       |
+      | 0329600000 NM QA Team Group                        | WLM       | 0329600000 | WLM Global Watchlist Access Role |
+      | 0329600000 NM Exclusion Approver Group             | WLM S & P | 0329600000 | NM Exclusion Approver            |
 
 
   Scenario: I check the groups configuration for 03239 specification
