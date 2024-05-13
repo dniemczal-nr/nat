@@ -426,53 +426,53 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0306900797 NM Exclusion Approver Group             | WLM S & P | 0306900797 | NM Exclusion Approver             |
 
 
-  Scenario: I check the groups configuration for 00788 specification
+  Scenario: I check the groups configuration for 0306900788 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 00788 NM L1 Analyst Maker Group               | WLM S & P | 00788 | NM L1 Analyst Maker               |
-      | 00788 NM L1 Analyst Maker Group               | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L1 Analyst Checker Group             | WLM S & P | 00788 | NM L1 Analyst Checker             |
-      | 00788 NM L1 Analyst Checker Group             | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L1 Local Analyst Maker Local Group   | WLM S & P | 00788 | NM L1 Local Analyst Maker         |
-      | 00788 NM L1 Local Analyst Maker Local Group   | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L1 Local Analyst Checker Local Group | WLM S & P | 00788 | NM L1 Local Analyst Checker       |
-      | 00788 NM L1 Local Analyst Checker Local Group | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L1 Supervisor Group                  | WLM S & P | 00788 | NM L1 Supervisor                  |
-      | 00788 NM L1 Supervisor Group                  | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L1 Local Supervisor Group            | WLM S & P | 00788 | NM L1 Supervisor                 |
-      | 00788 NM L1 Local Supervisor Group            | WLM       | 00788 | WLM Global Watchlist Access Role |
-      | 00788 AML Compliance Audit Group              | WLM S & P | 00788 | AML Compliance Audit              |
-      | 00788 AML Compliance Audit Group              | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM QA Team Group                        | WLM S & P | 00788 | NM QA Team                        |
-      | 00788 NM QA Team Group                        | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM Exclusion Approver Group             | WLM S & P | 00788 | NM Exclusion Approver             |
-      | 00788 TF L1 Analyst Maker Group               | WLM TF    | 00788 | TF L1 Analyst Maker               |
-      | 00788 TF L1 Analyst Maker Group               | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L1 Analyst Checker Group             | WLM TF    | 00788 | TF L1 Analyst Checker             |
-      | 00788 TF L1 Analyst Checker Group             | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L1 Supervisor Group                  | WLM TF    | 00788 | TF L1 Supervisor                  |
-      | 00788 TF L1 Supervisor Group                  | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF Compliance Audit Group               | WLM TF    | 00788 | TF Compliance Audit               |
-      | 00788 TF Compliance Audit Group               | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF QA Team                              | WLM TF    | 00788 | TF QA Team                        |
-      | 00788 TF QA Team                              | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF Competence Center Manager            | WLM TF    | 00788 | TF Competence Center Manager      |
-      | 00788 NM L2 FIUAC HO Group                    | WLM S & P | 00788 | NM L2 FIUAC HO                    |
-      | 00788 NM L2 FIUAC HO Group                    | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L2 AML Officer Group                 | WLM S & P | 00788 | NM L2 AML Officer                 |
-      | 00788 NM L2 AML Officer Group                 | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 NM L3 AML Officer Group                 | WLM S & P | 00788 | NM L3 AML Officer                 |
-      | 00788 NM L3 AML Officer Group                 | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L1 Local Analyst Maker Group         | WLM TF    | 00788 | TF L1 Local Analyst Maker         |
-      | 00788 TF L1 Local Analyst Maker Group         | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L1 Local Analyst Checker Group       | WLM TF    | 00788 | TF L1 Local Analyst Checker       |
-      | 00788 TF L1 Local Analyst Checker Group       | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L1 Local Supervisor Group            | WLM TF    | 00788 | TF L1 Local Supervisor            |
-      | 00788 TF L1 Local Supervisor Group            | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L2 Local Analyst (Maker) Group       | WLM TF    | 00788 | TF L2 Local Analyst (Maker)       |
-      | 00788 TF L2 Local Analyst (Maker) Group       | WLM       | 00788 | WLM Global Watchlist Access Role  |
-      | 00788 TF L2 Local AML Officer (Checker) Group | WLM TF    | 00788 | TF L2 Local AML Officer (Checker) |
-      | 00788 TF L2 Local AML Officer (Checker) Group | WLM       | 00788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Analyst Maker Group               | WLM TF    | 0306900788 | TF L1 Analyst Maker               |
+      | 0306900788 TF L1 Analyst Maker Group               | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Analyst Checker Group             | WLM TF    | 0306900788 | TF L1 Analyst Checker             |
+      | 0306900788 TF L1 Analyst Checker Group             | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Supervisor Group                  | WLM TF    | 0306900788 | TF L1 Supervisor                  |
+      | 0306900788 TF L1 Supervisor Group                  | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Local Analyst Maker Group         | WLM TF    | 0306900788 | TF L1 Local Analyst Maker         |
+      | 0306900788 TF L1 Local Analyst Maker Group         | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Local Analyst Checker Group       | WLM TF    | 0306900788 | TF L1 Local Analyst Checker       |
+      | 0306900788 TF L1 Local Analyst Checker Group       | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L1 Local Supervisor Group            | WLM TF    | 0306900788 | TF L1 Local Supervisor            |
+      | 0306900788 TF L1 Local Supervisor Group            | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L2 Local Analyst (Maker) Group       | WLM TF    | 0306900788 | TF L2 Local Analyst (Maker)       |
+      | 0306900788 TF L2 Local Analyst (Maker) Group       | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF L2 Local AML Officer (Checker) Group | WLM TF    | 0306900788 | TF L2 Local AML Officer (Checker) |
+      | 0306900788 TF L2 Local AML Officer (Checker) Group | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF Compliance Audit Group               | WLM TF    | 0306900788 | TF Compliance Audit               |
+      | 0306900788 TF Compliance Audit Group               | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF QA Team                              | WLM TF    | 0306900788 | TF QA Team                        |
+      | 0306900788 TF QA Team                              | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 TF Competence Center Manager            | WLM TF    | 0306900788 | TF Competence Center Manager      |
+      | 0306900788 NM L1 Analyst Maker Group               | WLM S & P | 0306900788 | NM L1 Analyst Maker               |
+      | 0306900788 NM L1 Analyst Maker Group               | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L1 Analyst Checker Group             | WLM S & P | 0306900788 | NM L1 Analyst Checker             |
+      | 0306900788 NM L1 Analyst Checker Group             | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L1 Local Analyst Maker Local Group   | WLM S & P | 0306900788 | NM L1 Local Analyst Maker         |
+      | 0306900788 NM L1 Local Analyst Maker Local Group   | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L1 Local Analyst Checker Local Group | WLM S & P | 0306900788 | NM L1 Local Analyst Checker       |
+      | 0306900788 NM L1 Local Analyst Checker Local Group | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L1 Supervisor Group                  | WLM S & P | 0306900788 | NM L1 Supervisor                  |
+      | 0306900788 NM L1 Supervisor Group                  | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L1 Local Supervisor Group            | WLM S & P | 0306900788 | NM L1 Supervisor                  |
+      | 0306900788 NM L1 Local Supervisor Group            | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L2 FIUAC HO Group                    | WLM S & P | 0306900788 | NM L2 FIUAC HO                    |
+      | 0306900788 NM L2 FIUAC HO Group                    | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L2 AML Officer Group                 | WLM S & P | 0306900788 | NM L2 AML Officer                 |
+      | 0306900788 NM L2 AML Officer Group                 | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM L3 AML Officer Group                 | WLM S & P | 0306900788 | NM L3 AML Officer                 |
+      | 0306900788 NM L3 AML Officer Group                 | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 AML Compliance Audit Group              | WLM S & P | 0306900788 | AML Compliance Audit              |
+      | 0306900788 AML Compliance Audit Group              | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM QA Team Group                        | WLM S & P | 0306900788 | NM QA Team                        |
+      | 0306900788 NM QA Team Group                        | WLM       | 0306900788 | WLM Global Watchlist Access Role  |
+      | 0306900788 NM Exclusion Approver Group             | WLM S & P | 0306900788 | NM Exclusion Approver             |
 
 
   Scenario: I check the groups configuration for 03706 specification
