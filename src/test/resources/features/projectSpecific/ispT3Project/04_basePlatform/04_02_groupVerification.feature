@@ -545,51 +545,39 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 8001300000 NM Exclusion Approver Group             | WLM S & P | 8001300000 | NM Exclusion Approver            |
 
 
-  Scenario: I check the groups configuration for 14336 specification
+  Scenario: I check the groups configuration for 0306914336 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 14336 NM L1 Analyst Maker Group               | WLM S & P | 14336 | NM L1 Analyst Maker              |
-      | 14336 NM L1 Analyst Maker Group               | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L1 Analyst Checker Group             | WLM S & P | 14336 | NM L1 Analyst Checker            |
-      | 14336 NM L1 Analyst Checker Group             | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L1 Local Analyst Maker Local Group   | WLM S & P | 14336 | NM L1 Local Analyst Maker        |
-      | 14336 NM L1 Local Analyst Maker Local Group   | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L1 Local Analyst Checker Local Group | WLM S & P | 14336 | NM L1 Local Analyst Checker      |
-      | 14336 NM L1 Local Analyst Checker Local Group | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L1 Supervisor Group                  | WLM S & P | 14336 | NM L1 Supervisor                 |
-      | 14336 NM L1 Supervisor Group                  | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L1 Local Supervisor Group            | WLM S & P | 14336 | NM L1 Supervisor                 |
-      | 14336 NM L1 Local Supervisor Group            | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 AML Compliance Audit Group              | WLM S & P | 14336 | AML Compliance Audit             |
-      | 14336 AML Compliance Audit Group              | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM QA Team Group                        | WLM S & P | 14336 | NM QA Team                       |
-      | 14336 NM QA Team Group                        | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM Exclusion Approver Group             | WLM S & P | 14336 | NM Exclusion Approver            |
-      | 14336 TF L1 Analyst Maker Group               | WLM TF    | 14336 | TF L1 Analyst Maker              |
-      | 14336 TF L1 Analyst Maker Group               | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L1 Analyst Checker Group             | WLM TF    | 14336 | TF L1 Analyst Checker            |
-      | 14336 TF L1 Analyst Checker Group             | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L1 Supervisor Group                  | WLM TF    | 14336 | TF L1 Supervisor                 |
-      | 14336 TF L1 Supervisor Group                  | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF Compliance Audit Group               | WLM TF    | 14336 | TF Compliance Audit              |
-      | 14336 TF Compliance Audit Group               | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF QA Team                              | WLM TF    | 14336 | TF QA Team                       |
-      | 14336 TF QA Team                              | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF Competence Center Manager            | WLM TF    | 14336 | TF Competence Center Manager     |
-      | 14336 NM L2 FIUAC HO Group                    | WLM S & P | 14336 | NM L2 FIUAC HO                   |
-      | 14336 NM L2 FIUAC HO Group                    | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 NM L3 AML Officer Group                 | WLM S & P | 14336 | NM L3 AML Officer                |
-      | 14336 NM L3 AML Officer Group                 | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L2 FIUAC HO Maker Group              | WLM TF    | 14336 | TF L2 FIUAC HO Maker             |
-      | 14336 TF L2 FIUAC HO Maker Group              | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L2 FIUAC HO Checker Group            | WLM TF    | 14336 | TF L2 FIUAC HO Checker           |
-      | 14336 TF L2 FIUAC HO Checker Group            | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L1 Local AML Officer Maker Group     | WLM TF    | 14336 | TF L1 Local AML Officer Maker    |
-      | 14336 TF L1 Local AML Officer Maker Group     | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L1 Local AML Officer Checker Group   | WLM TF    | 14336 | TF L1 Local AML Officer Checker  |
-      | 14336 TF L1 Local AML Officer Checker Group   | WLM       | 14336 | WLM Global Watchlist Access Role |
-      | 14336 TF L3 AML Function Group                | WLM TF    | 14336 | TF L3 AML Function               |
-      | 14336 TF L3 AML Function Group                | WLM       | 14336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF L1 Analyst Maker Group               | WLM TF    | 0306914336 | TF L1 Analyst Maker              |
+      | 0306914336 TF L1 Analyst Maker Group               | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF L1 Analyst Checker Group             | WLM TF    | 0306914336 | TF L1 Analyst Checker            |
+      | 0306914336 TF L1 Analyst Checker Group             | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF L1 Supervisor Group                  | WLM TF    | 0306914336 | TF L1 Supervisor                 |
+      | 0306914336 TF L1 Supervisor Group                  | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF Compliance Audit Group               | WLM TF    | 0306914336 | TF Compliance Audit              |
+      | 0306914336 TF Compliance Audit Group               | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF QA Team                              | WLM TF    | 0306914336 | TF QA Team                       |
+      | 0306914336 TF QA Team                              | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 TF Competence Center Manager            | WLM TF    | 0306914336 | TF Competence Center Manager     |
+      | 0306914336 NM L1 Analyst Maker Group               | WLM S & P | 0306914336 | NM L1 Analyst Maker              |
+      | 0306914336 NM L1 Analyst Maker Group               | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L1 Analyst Checker Group             | WLM S & P | 0306914336 | NM L1 Analyst Checker            |
+      | 0306914336 NM L1 Analyst Checker Group             | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L1 Local Analyst Maker Local Group   | WLM S & P | 0306914336 | NM L1 Local Analyst Maker        |
+      | 0306914336 NM L1 Local Analyst Maker Local Group   | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L1 Local Analyst Checker Local Group | WLM S & P | 0306914336 | NM L1 Local Analyst Checker      |
+      | 0306914336 NM L1 Local Analyst Checker Local Group | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L1 Supervisor Group                  | WLM S & P | 0306914336 | NM L1 Supervisor                 |
+      | 0306914336 NM L1 Supervisor Group                  | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L2 FIUAC HO Group                    | WLM S & P | 0306914336 | NM L2 FIUAC HO                   |
+      | 0306914336 NM L2 FIUAC HO Group                    | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM L3 AML Officer Group                 | WLM S & P | 0306914336 | NM L3 AML Officer                |
+      | 0306914336 NM L3 AML Officer Group                 | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 AML Compliance Audit Group              | WLM S & P | 0306914336 | AML Compliance Audit             |
+      | 0306914336 AML Compliance Audit Group              | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM QA Team Group                        | WLM S & P | 0306914336 | NM QA Team                       |
+      | 0306914336 NM QA Team Group                        | WLM       | 0306914336 | WLM Global Watchlist Access Role |
+      | 0306914336 NM Exclusion Approver Group             | WLM S & P | 0306914336 | NM Exclusion Approver            |
 
 
   Scenario: I check the groups configuration for 09035 specification
