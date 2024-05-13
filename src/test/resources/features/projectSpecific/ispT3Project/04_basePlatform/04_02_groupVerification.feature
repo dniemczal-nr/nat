@@ -5,43 +5,41 @@
 
 Feature: 04 Base platform - 02 - Groups configuration
 
-  Scenario: I check the groups configuration for 03069 specification
+  Scenario: I check the groups configuration for 0306900000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 03069 NM L1 Analyst Maker Group               | WLM S & P | 03069 | NM L1 Analyst Maker              |
-      | 03069 NM L1 Analyst Maker Group               | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM L1 Analyst Checker Group             | WLM S & P | 03069 | NM L1 Analyst Checker            |
-      | 03069 NM L1 Analyst Checker Group             | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM L1 Local Analyst Maker Local Group   | WLM S & P | 03069 | NM L1 Local Analyst Maker        |
-      | 03069 NM L1 Local Analyst Maker Local Group   | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM L1 Local Analyst Checker Local Group | WLM S & P | 03069 | NM L1 Local Analyst Checker      |
-      | 03069 NM L1 Local Analyst Checker Local Group | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM L1 Supervisor Group                  | WLM S & P | 03069 | NM L1 Supervisor                 |
-      | 03069 NM L1 Supervisor Group                  | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM L1 Local Supervisor Group            | WLM S & P | 03069 | NM L1 Supervisor                 |
-      | 03069 NM L1 Local Supervisor Group            | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 AML Compliance Audit Group              | WLM S & P | 03069 | AML Compliance Audit             |
-      | 03069 AML Compliance Audit Group              | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM QA Team Group                        | WLM S & P | 03069 | NM QA Team                       |
-      | 03069 NM QA Team Group                        | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 NM Exclusion Approver Group             | WLM S & P | 03069 | NM Exclusion Approver            |
-      | 03069 TF L1 Analyst Maker Group               | WLM TF    | 03069 | TF L1 Analyst Maker              |
-      | 03069 TF L1 Analyst Maker Group               | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF L1 Analyst Checker Group             | WLM TF    | 03069 | TF L1 Analyst Checker            |
-      | 03069 TF L1 Analyst Checker Group             | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF L1 Supervisor Group                  | WLM TF    | 03069 | TF L1 Supervisor                 |
-      | 03069 TF L1 Supervisor Group                  | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF Compliance Audit Group               | WLM TF    | 03069 | TF Compliance Audit              |
-      | 03069 TF Compliance Audit Group               | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF QA Team                              | WLM TF    | 03069 | TF QA Team                       |
-      | 03069 TF QA Team                              | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF Competence Center Manager            | WLM TF    | 03069 | TF Competence Center Manager     |
-      | 03069 NM L2 FIUAC HO Group                    | WLM S & P | 03069 | NM L2 FIUAC HO                   |
-      | 03069 NM L2 FIUAC HO Group                    | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF L2 FIUAC HO Maker Group              | WLM TF    | 03069 | TF L2 FIUAC HO Maker             |
-      | 03069 TF L2 FIUAC HO Maker Group              | WLM       | 03069 | WLM Global Watchlist Access Role |
-      | 03069 TF L2 FIUAC HO Checker Group            | WLM TF    | 03069 | TF L2 FIUAC HO Checker           |
-      | 03069 TF L2 FIUAC HO Checker Group            | WLM       | 03069 | WLM Global Watchlist Access Role |
+      | 0306900000 TF L1 Analyst Maker Group               | WLM TF    | 0306900000 | TF L1 Analyst Maker              |
+      | 0306900000 TF L1 Analyst Maker Group               | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF L1 Analyst Checker Group             | WLM TF    | 0306900000 | TF L1 Analyst Checker            |
+      | 0306900000 TF L1 Analyst Checker Group             | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF L1 Supervisor Group                  | WLM TF    | 0306900000 | TF L1 Supervisor                 |
+      | 0306900000 TF L1 Supervisor Group                  | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF L2 FIUAC HO Maker Group              | WLM TF    | 0306900000 | TF L2 FIUAC HO Maker             |
+      | 0306900000 TF L2 FIUAC HO Maker Group              | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF L2 FIUAC HO Checker Group            | WLM TF    | 0306900000 | TF L2 FIUAC HO Checker           |
+      | 0306900000 TF L2 FIUAC HO Checker Group            | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF Compliance Audit Group               | WLM TF    | 0306900000 | TF Compliance Audit              |
+      | 0306900000 TF Compliance Audit Group               | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF QA Team                              | WLM TF    | 0306900000 | TF QA Team                       |
+      | 0306900000 TF QA Team                              | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 TF Competence Center Manager            | WLM TF    | 0306900000 | TF Competence Center Manager     |
+      | 0306900000 NM L1 Analyst Maker Group               | WLM S & P | 0306900000 | NM L1 Analyst Maker              |
+      | 0306900000 NM L1 Analyst Maker Group               | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM L1 Analyst Checker Group             | WLM S & P | 0306900000 | NM L1 Analyst Checker            |
+      | 0306900000 NM L1 Analyst Checker Group             | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM L1 Local Analyst Maker Local Group   | WLM S & P | 0306900000 | NM L1 Local Analyst Maker        |
+      | 0306900000 NM L1 Local Analyst Maker Local Group   | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM L1 Local Analyst Checker Local Group | WLM S & P | 0306900000 | NM L1 Local Analyst Checker      |
+      | 0306900000 NM L1 Local Analyst Checker Local Group | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM L1 Supervisor Group                  | WLM S & P | 0306900000 | NM L1 Supervisor                 |
+      | 0306900000 NM L1 Supervisor Group                  | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM L2 FIUAC HO Group                    | WLM S & P | 0306900000 | NM L2 FIUAC HO                   |
+      | 0306900000 NM L2 FIUAC HO Group                    | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 AML Compliance Audit Group              | WLM S & P | 0306900000 | AML Compliance Audit             |
+      | 0306900000 AML Compliance Audit Group              | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM QA Team Group                        | WLM S & P | 0306900000 | NM QA Team                       |
+      | 0306900000 NM QA Team Group                        | WLM       | 0306900000 | WLM Global Watchlist Access Role |
+      | 0306900000 NM Exclusion Approver Group             | WLM S & P | 0306900000 | NM Exclusion Approver            |
 
 
   Scenario: I check the groups configuration for 03296 specification
