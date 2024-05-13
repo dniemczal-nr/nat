@@ -985,264 +985,264 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0306980094 NM Exclusion Approver Group             | WLM S & P | 0306980094 | NM Exclusion Approver            |
 
 
-  Scenario: I check the groups configuration for 00038 specification
+  Scenario: I check the groups configuration for 0003800000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 00038 TF L1 Analyst Maker Group             | WLM TF | 00038 | TF L1 Analyst Maker              |
-      | 00038 TF L1 Analyst Maker Group             | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L1 Analyst Checker Group           | WLM TF | 00038 | TF L1 Analyst Checker            |
-      | 00038 TF L1 Analyst Checker Group           | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L1 Supervisor Group                | WLM TF | 00038 | TF L1 Supervisor                 |
-      | 00038 TF L1 Supervisor Group                | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF Compliance Audit Group             | WLM TF | 00038 | TF Compliance Audit              |
-      | 00038 TF Compliance Audit Group             | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF QA Team                            | WLM TF | 00038 | TF QA Team                       |
-      | 00038 TF QA Team                            | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF Competence Center Manager          | WLM TF | 00038 | TF Competence Center Manager     |
-      | 00038 TF L2 FIUAC HO Maker Group            | WLM TF | 00038 | TF L2 FIUAC HO Maker             |
-      | 00038 TF L2 FIUAC HO Maker Group            | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L2 FIUAC HO Checker Group          | WLM TF | 00038 | TF L2 FIUAC HO Checker           |
-      | 00038 TF L2 FIUAC HO Checker Group          | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L1 Local AML Officer Maker Group   | WLM TF | 00038 | TF L1 Local AML Officer Maker    |
-      | 00038 TF L1 Local AML Officer Maker Group   | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L1 Local AML Officer Checker Group | WLM TF | 00038 | TF L1 Local AML Officer Checker  |
-      | 00038 TF L1 Local AML Officer Checker Group | WLM    | 00038 | WLM Global Watchlist Access Role |
-      | 00038 TF L3 AML Function Group              | WLM TF | 00038 | TF L3 AML Function               |
-      | 00038 TF L3 AML Function Group              | WLM    | 00038 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L1 Analyst Maker Group             | WLM TF | 0003800000 | TF L1 Analyst Maker              |
+      | 0003800000 TF L1 Analyst Maker Group             | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L1 Analyst Checker Group           | WLM TF | 0003800000 | TF L1 Analyst Checker            |
+      | 0003800000 TF L1 Analyst Checker Group           | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L1 Supervisor Group                | WLM TF | 0003800000 | TF L1 Supervisor                 |
+      | 0003800000 TF L1 Supervisor Group                | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L2 FIUAC HO Maker Group            | WLM TF | 0003800000 | TF L2 FIUAC HO Maker             |
+      | 0003800000 TF L2 FIUAC HO Maker Group            | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L2 FIUAC HO Checker Group          | WLM TF | 0003800000 | TF L2 FIUAC HO Checker           |
+      | 0003800000 TF L2 FIUAC HO Checker Group          | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L1 Local AML Officer Maker Group   | WLM TF | 0003800000 | TF L1 Local AML Officer Maker    |
+      | 0003800000 TF L1 Local AML Officer Maker Group   | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L1 Local AML Officer Checker Group | WLM TF | 0003800000 | TF L1 Local AML Officer Checker  |
+      | 0003800000 TF L1 Local AML Officer Checker Group | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF L3 AML Function Group              | WLM TF | 0003800000 | TF L3 AML Function               |
+      | 0003800000 TF L3 AML Function Group              | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF Compliance Audit Group             | WLM TF | 0003800000 | TF Compliance Audit              |
+      | 0003800000 TF Compliance Audit Group             | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF QA Team                            | WLM TF | 0003800000 | TF QA Team                       |
+      | 0003800000 TF QA Team                            | WLM    | 0003800000 | WLM Global Watchlist Access Role |
+      | 0003800000 TF Competence Center Manager          | WLM TF | 0003800000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80030 specification
+  Scenario: I check the groups configuration for 8003000000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80030 TF L1 Analyst Maker Group             | WLM TF | 80030 | TF L1 Analyst Maker              |
-      | 80030 TF L1 Analyst Maker Group             | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L1 Analyst Checker Group           | WLM TF | 80030 | TF L1 Analyst Checker            |
-      | 80030 TF L1 Analyst Checker Group           | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L1 Supervisor Group                | WLM TF | 80030 | TF L1 Supervisor                 |
-      | 80030 TF L1 Supervisor Group                | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF Compliance Audit Group             | WLM TF | 80030 | TF Compliance Audit              |
-      | 80030 TF Compliance Audit Group             | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF QA Team                            | WLM TF | 80030 | TF QA Team                       |
-      | 80030 TF QA Team                            | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF Competence Center Manager          | WLM TF | 80030 | TF Competence Center Manager     |
-      | 80030 TF L2 FIUAC HO Maker Group            | WLM TF | 80030 | TF L2 FIUAC HO Maker             |
-      | 80030 TF L2 FIUAC HO Maker Group            | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L2 FIUAC HO Checker Group          | WLM TF | 80030 | TF L2 FIUAC HO Checker           |
-      | 80030 TF L2 FIUAC HO Checker Group          | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L1 Local AML Officer Maker Group   | WLM TF | 80030 | TF L1 Local AML Officer Maker    |
-      | 80030 TF L1 Local AML Officer Maker Group   | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L1 Local AML Officer Checker Group | WLM TF | 80030 | TF L1 Local AML Officer Checker  |
-      | 80030 TF L1 Local AML Officer Checker Group | WLM    | 80030 | WLM Global Watchlist Access Role |
-      | 80030 TF L3 AML Function Group              | WLM TF | 80030 | TF L3 AML Function               |
-      | 80030 TF L3 AML Function Group              | WLM    | 80030 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L1 Analyst Maker Group             | WLM TF | 8003000000 | TF L1 Analyst Maker              |
+      | 8003000000 TF L1 Analyst Maker Group             | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L1 Analyst Checker Group           | WLM TF | 8003000000 | TF L1 Analyst Checker            |
+      | 8003000000 TF L1 Analyst Checker Group           | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L1 Supervisor Group                | WLM TF | 8003000000 | TF L1 Supervisor                 |
+      | 8003000000 TF L1 Supervisor Group                | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L2 FIUAC HO Maker Group            | WLM TF | 8003000000 | TF L2 FIUAC HO Maker             |
+      | 8003000000 TF L2 FIUAC HO Maker Group            | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L2 FIUAC HO Checker Group          | WLM TF | 8003000000 | TF L2 FIUAC HO Checker           |
+      | 8003000000 TF L2 FIUAC HO Checker Group          | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L1 Local AML Officer Maker Group   | WLM TF | 8003000000 | TF L1 Local AML Officer Maker    |
+      | 8003000000 TF L1 Local AML Officer Maker Group   | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L1 Local AML Officer Checker Group | WLM TF | 8003000000 | TF L1 Local AML Officer Checker  |
+      | 8003000000 TF L1 Local AML Officer Checker Group | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF L3 AML Function Group              | WLM TF | 8003000000 | TF L3 AML Function               |
+      | 8003000000 TF L3 AML Function Group              | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF Compliance Audit Group             | WLM TF | 8003000000 | TF Compliance Audit              |
+      | 8003000000 TF Compliance Audit Group             | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF QA Team                            | WLM TF | 8003000000 | TF QA Team                       |
+      | 8003000000 TF QA Team                            | WLM    | 8003000000 | WLM Global Watchlist Access Role |
+      | 8003000000 TF Competence Center Manager          | WLM TF | 8003000000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80031 specification
+  Scenario: I check the groups configuration for 8003100000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80031 TF L1 Analyst Maker Group             | WLM TF | 80031 | TF L1 Analyst Maker              |
-      | 80031 TF L1 Analyst Maker Group             | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L1 Analyst Checker Group           | WLM TF | 80031 | TF L1 Analyst Checker            |
-      | 80031 TF L1 Analyst Checker Group           | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L1 Supervisor Group                | WLM TF | 80031 | TF L1 Supervisor                 |
-      | 80031 TF L1 Supervisor Group                | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF Compliance Audit Group             | WLM TF | 80031 | TF Compliance Audit              |
-      | 80031 TF Compliance Audit Group             | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF QA Team                            | WLM TF | 80031 | TF QA Team                       |
-      | 80031 TF QA Team                            | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF Competence Center Manager          | WLM TF | 80031 | TF Competence Center Manager     |
-      | 80031 TF L2 FIUAC HO Maker Group            | WLM TF | 80031 | TF L2 FIUAC HO Maker             |
-      | 80031 TF L2 FIUAC HO Maker Group            | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L2 FIUAC HO Checker Group          | WLM TF | 80031 | TF L2 FIUAC HO Checker           |
-      | 80031 TF L2 FIUAC HO Checker Group          | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L1 Local AML Officer Maker Group   | WLM TF | 80031 | TF L1 Local AML Officer Maker    |
-      | 80031 TF L1 Local AML Officer Maker Group   | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L1 Local AML Officer Checker Group | WLM TF | 80031 | TF L1 Local AML Officer Checker  |
-      | 80031 TF L1 Local AML Officer Checker Group | WLM    | 80031 | WLM Global Watchlist Access Role |
-      | 80031 TF L3 AML Function Group              | WLM TF | 80031 | TF L3 AML Function               |
-      | 80031 TF L3 AML Function Group              | WLM    | 80031 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L1 Analyst Maker Group             | WLM TF | 8003100000 | TF L1 Analyst Maker              |
+      | 8003100000 TF L1 Analyst Maker Group             | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L1 Analyst Checker Group           | WLM TF | 8003100000 | TF L1 Analyst Checker            |
+      | 8003100000 TF L1 Analyst Checker Group           | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L1 Supervisor Group                | WLM TF | 8003100000 | TF L1 Supervisor                 |
+      | 8003100000 TF L1 Supervisor Group                | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L2 FIUAC HO Maker Group            | WLM TF | 8003100000 | TF L2 FIUAC HO Maker             |
+      | 8003100000 TF L2 FIUAC HO Maker Group            | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L2 FIUAC HO Checker Group          | WLM TF | 8003100000 | TF L2 FIUAC HO Checker           |
+      | 8003100000 TF L2 FIUAC HO Checker Group          | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L1 Local AML Officer Maker Group   | WLM TF | 8003100000 | TF L1 Local AML Officer Maker    |
+      | 8003100000 TF L1 Local AML Officer Maker Group   | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L1 Local AML Officer Checker Group | WLM TF | 8003100000 | TF L1 Local AML Officer Checker  |
+      | 8003100000 TF L1 Local AML Officer Checker Group | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF L3 AML Function Group              | WLM TF | 8003100000 | TF L3 AML Function               |
+      | 8003100000 TF L3 AML Function Group              | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF Compliance Audit Group             | WLM TF | 8003100000 | TF Compliance Audit              |
+      | 8003100000 TF Compliance Audit Group             | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF QA Team                            | WLM TF | 8003100000 | TF QA Team                       |
+      | 8003100000 TF QA Team                            | WLM    | 8003100000 | WLM Global Watchlist Access Role |
+      | 8003100000 TF Competence Center Manager          | WLM TF | 8003100000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80023 specification
+  Scenario: I check the groups configuration for 8002300000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80023 TF L1 Analyst Maker Group             | WLM TF | 80023 | TF L1 Analyst Maker              |
-      | 80023 TF L1 Analyst Maker Group             | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L1 Analyst Checker Group           | WLM TF | 80023 | TF L1 Analyst Checker            |
-      | 80023 TF L1 Analyst Checker Group           | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L1 Supervisor Group                | WLM TF | 80023 | TF L1 Supervisor                 |
-      | 80023 TF L1 Supervisor Group                | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF Compliance Audit Group             | WLM TF | 80023 | TF Compliance Audit              |
-      | 80023 TF Compliance Audit Group             | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF QA Team                            | WLM TF | 80023 | TF QA Team                       |
-      | 80023 TF QA Team                            | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF Competence Center Manager          | WLM TF | 80023 | TF Competence Center Manager     |
-      | 80023 TF L2 FIUAC HO Maker Group            | WLM TF | 80023 | TF L2 FIUAC HO Maker             |
-      | 80023 TF L2 FIUAC HO Maker Group            | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L2 FIUAC HO Checker Group          | WLM TF | 80023 | TF L2 FIUAC HO Checker           |
-      | 80023 TF L2 FIUAC HO Checker Group          | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L1 Local AML Officer Maker Group   | WLM TF | 80023 | TF L1 Local AML Officer Maker    |
-      | 80023 TF L1 Local AML Officer Maker Group   | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L1 Local AML Officer Checker Group | WLM TF | 80023 | TF L1 Local AML Officer Checker  |
-      | 80023 TF L1 Local AML Officer Checker Group | WLM    | 80023 | WLM Global Watchlist Access Role |
-      | 80023 TF L3 AML Function Group              | WLM TF | 80023 | TF L3 AML Function               |
-      | 80023 TF L3 AML Function Group              | WLM    | 80023 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L1 Analyst Maker Group             | WLM TF | 8002300000 | TF L1 Analyst Maker              |
+      | 8002300000 TF L1 Analyst Maker Group             | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L1 Analyst Checker Group           | WLM TF | 8002300000 | TF L1 Analyst Checker            |
+      | 8002300000 TF L1 Analyst Checker Group           | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L1 Supervisor Group                | WLM TF | 8002300000 | TF L1 Supervisor                 |
+      | 8002300000 TF L1 Supervisor Group                | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L2 FIUAC HO Maker Group            | WLM TF | 8002300000 | TF L2 FIUAC HO Maker             |
+      | 8002300000 TF L2 FIUAC HO Maker Group            | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L2 FIUAC HO Checker Group          | WLM TF | 8002300000 | TF L2 FIUAC HO Checker           |
+      | 8002300000 TF L2 FIUAC HO Checker Group          | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L1 Local AML Officer Maker Group   | WLM TF | 8002300000 | TF L1 Local AML Officer Maker    |
+      | 8002300000 TF L1 Local AML Officer Maker Group   | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L1 Local AML Officer Checker Group | WLM TF | 8002300000 | TF L1 Local AML Officer Checker  |
+      | 8002300000 TF L1 Local AML Officer Checker Group | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF L3 AML Function Group              | WLM TF | 8002300000 | TF L3 AML Function               |
+      | 8002300000 TF L3 AML Function Group              | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF Compliance Audit Group             | WLM TF | 8002300000 | TF Compliance Audit              |
+      | 8002300000 TF Compliance Audit Group             | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF QA Team                            | WLM TF | 8002300000 | TF QA Team                       |
+      | 8002300000 TF QA Team                            | WLM    | 8002300000 | WLM Global Watchlist Access Role |
+      | 8002300000 TF Competence Center Manager          | WLM TF | 8002300000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80007 specification
+  Scenario: I check the groups configuration for 8000700000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80007 TF L1 Analyst Maker Group             | WLM TF | 80007 | TF L1 Analyst Maker              |
-      | 80007 TF L1 Analyst Maker Group             | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L1 Analyst Checker Group           | WLM TF | 80007 | TF L1 Analyst Checker            |
-      | 80007 TF L1 Analyst Checker Group           | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L1 Supervisor Group                | WLM TF | 80007 | TF L1 Supervisor                 |
-      | 80007 TF L1 Supervisor Group                | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF Compliance Audit Group             | WLM TF | 80007 | TF Compliance Audit              |
-      | 80007 TF Compliance Audit Group             | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF QA Team                            | WLM TF | 80007 | TF QA Team                       |
-      | 80007 TF QA Team                            | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF Competence Center Manager          | WLM TF | 80007 | TF Competence Center Manager     |
-      | 80007 TF L2 FIUAC HO Maker Group            | WLM TF | 80007 | TF L2 FIUAC HO Maker             |
-      | 80007 TF L2 FIUAC HO Maker Group            | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L2 FIUAC HO Checker Group          | WLM TF | 80007 | TF L2 FIUAC HO Checker           |
-      | 80007 TF L2 FIUAC HO Checker Group          | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L1 Local AML Officer Maker Group   | WLM TF | 80007 | TF L1 Local AML Officer Maker    |
-      | 80007 TF L1 Local AML Officer Maker Group   | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L1 Local AML Officer Checker Group | WLM TF | 80007 | TF L1 Local AML Officer Checker  |
-      | 80007 TF L1 Local AML Officer Checker Group | WLM    | 80007 | WLM Global Watchlist Access Role |
-      | 80007 TF L3 AML Function Group              | WLM TF | 80007 | TF L3 AML Function               |
-      | 80007 TF L3 AML Function Group              | WLM    | 80007 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L1 Analyst Maker Group             | WLM TF | 8000700000 | TF L1 Analyst Maker              |
+      | 8000700000 TF L1 Analyst Maker Group             | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L1 Analyst Checker Group           | WLM TF | 8000700000 | TF L1 Analyst Checker            |
+      | 8000700000 TF L1 Analyst Checker Group           | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L1 Supervisor Group                | WLM TF | 8000700000 | TF L1 Supervisor                 |
+      | 8000700000 TF L1 Supervisor Group                | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L2 FIUAC HO Maker Group            | WLM TF | 8000700000 | TF L2 FIUAC HO Maker             |
+      | 8000700000 TF L2 FIUAC HO Maker Group            | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L2 FIUAC HO Checker Group          | WLM TF | 8000700000 | TF L2 FIUAC HO Checker           |
+      | 8000700000 TF L2 FIUAC HO Checker Group          | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L1 Local AML Officer Maker Group   | WLM TF | 8000700000 | TF L1 Local AML Officer Maker    |
+      | 8000700000 TF L1 Local AML Officer Maker Group   | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L1 Local AML Officer Checker Group | WLM TF | 8000700000 | TF L1 Local AML Officer Checker  |
+      | 8000700000 TF L1 Local AML Officer Checker Group | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF L3 AML Function Group              | WLM TF | 8000700000 | TF L3 AML Function               |
+      | 8000700000 TF L3 AML Function Group              | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF Compliance Audit Group             | WLM TF | 8000700000 | TF Compliance Audit              |
+      | 8000700000 TF Compliance Audit Group             | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF QA Team                            | WLM TF | 8000700000 | TF QA Team                       |
+      | 8000700000 TF QA Team                            | WLM    | 8000700000 | WLM Global Watchlist Access Role |
+      | 8000700000 TF Competence Center Manager          | WLM TF | 8000700000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80026 specification
+  Scenario: I check the groups configuration for 8002600000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80026 TF L1 Analyst Maker Group             | WLM TF | 80026 | TF L1 Analyst Maker              |
-      | 80026 TF L1 Analyst Maker Group             | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L1 Analyst Checker Group           | WLM TF | 80026 | TF L1 Analyst Checker            |
-      | 80026 TF L1 Analyst Checker Group           | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L1 Supervisor Group                | WLM TF | 80026 | TF L1 Supervisor                 |
-      | 80026 TF L1 Supervisor Group                | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF Compliance Audit Group             | WLM TF | 80026 | TF Compliance Audit              |
-      | 80026 TF Compliance Audit Group             | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF QA Team                            | WLM TF | 80026 | TF QA Team                       |
-      | 80026 TF QA Team                            | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF Competence Center Manager          | WLM TF | 80026 | TF Competence Center Manager     |
-      | 80026 TF L2 FIUAC HO Maker Group            | WLM TF | 80026 | TF L2 FIUAC HO Maker             |
-      | 80026 TF L2 FIUAC HO Maker Group            | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L2 FIUAC HO Checker Group          | WLM TF | 80026 | TF L2 FIUAC HO Checker           |
-      | 80026 TF L2 FIUAC HO Checker Group          | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L1 Local AML Officer Maker Group   | WLM TF | 80026 | TF L1 Local AML Officer Maker    |
-      | 80026 TF L1 Local AML Officer Maker Group   | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L1 Local AML Officer Checker Group | WLM TF | 80026 | TF L1 Local AML Officer Checker  |
-      | 80026 TF L1 Local AML Officer Checker Group | WLM    | 80026 | WLM Global Watchlist Access Role |
-      | 80026 TF L3 AML Function Group              | WLM TF | 80026 | TF L3 AML Function               |
-      | 80026 TF L3 AML Function Group              | WLM    | 80026 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L1 Analyst Maker Group             | WLM TF | 8002600000 | TF L1 Analyst Maker              |
+      | 8002600000 TF L1 Analyst Maker Group             | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L1 Analyst Checker Group           | WLM TF | 8002600000 | TF L1 Analyst Checker            |
+      | 8002600000 TF L1 Analyst Checker Group           | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L1 Supervisor Group                | WLM TF | 8002600000 | TF L1 Supervisor                 |
+      | 8002600000 TF L1 Supervisor Group                | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L2 FIUAC HO Maker Group            | WLM TF | 8002600000 | TF L2 FIUAC HO Maker             |
+      | 8002600000 TF L2 FIUAC HO Maker Group            | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L2 FIUAC HO Checker Group          | WLM TF | 8002600000 | TF L2 FIUAC HO Checker           |
+      | 8002600000 TF L2 FIUAC HO Checker Group          | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L1 Local AML Officer Maker Group   | WLM TF | 8002600000 | TF L1 Local AML Officer Maker    |
+      | 8002600000 TF L1 Local AML Officer Maker Group   | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L1 Local AML Officer Checker Group | WLM TF | 8002600000 | TF L1 Local AML Officer Checker  |
+      | 8002600000 TF L1 Local AML Officer Checker Group | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF L3 AML Function Group              | WLM TF | 8002600000 | TF L3 AML Function               |
+      | 8002600000 TF L3 AML Function Group              | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF Compliance Audit Group             | WLM TF | 8002600000 | TF Compliance Audit              |
+      | 8002600000 TF Compliance Audit Group             | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF QA Team                            | WLM TF | 8002600000 | TF QA Team                       |
+      | 8002600000 TF QA Team                            | WLM    | 8002600000 | WLM Global Watchlist Access Role |
+      | 8002600000 TF Competence Center Manager          | WLM TF | 8002600000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 00037 specification
+  Scenario: I check the groups configuration for 0003700000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 00037 TF L1 Analyst Maker Group             | WLM TF | 00037 | TF L1 Analyst Maker              |
-      | 00037 TF L1 Analyst Maker Group             | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L1 Analyst Checker Group           | WLM TF | 00037 | TF L1 Analyst Checker            |
-      | 00037 TF L1 Analyst Checker Group           | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L1 Supervisor Group                | WLM TF | 00037 | TF L1 Supervisor                 |
-      | 00037 TF L1 Supervisor Group                | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF Compliance Audit Group             | WLM TF | 00037 | TF Compliance Audit              |
-      | 00037 TF Compliance Audit Group             | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF QA Team                            | WLM TF | 00037 | TF QA Team                       |
-      | 00037 TF QA Team                            | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF Competence Center Manager          | WLM TF | 00037 | TF Competence Center Manager     |
-      | 00037 TF L2 FIUAC HO Maker Group            | WLM TF | 00037 | TF L2 FIUAC HO Maker             |
-      | 00037 TF L2 FIUAC HO Maker Group            | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L2 FIUAC HO Checker Group          | WLM TF | 00037 | TF L2 FIUAC HO Checker           |
-      | 00037 TF L2 FIUAC HO Checker Group          | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L1 Local AML Officer Maker Group   | WLM TF | 00037 | TF L1 Local AML Officer Maker    |
-      | 00037 TF L1 Local AML Officer Maker Group   | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L1 Local AML Officer Checker Group | WLM TF | 00037 | TF L1 Local AML Officer Checker  |
-      | 00037 TF L1 Local AML Officer Checker Group | WLM    | 00037 | WLM Global Watchlist Access Role |
-      | 00037 TF L3 AML Function Group              | WLM TF | 00037 | TF L3 AML Function               |
-      | 00037 TF L3 AML Function Group              | WLM    | 00037 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L1 Analyst Maker Group             | WLM TF | 0003700000 | TF L1 Analyst Maker              |
+      | 0003700000 TF L1 Analyst Maker Group             | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L1 Analyst Checker Group           | WLM TF | 0003700000 | TF L1 Analyst Checker            |
+      | 0003700000 TF L1 Analyst Checker Group           | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L1 Supervisor Group                | WLM TF | 0003700000 | TF L1 Supervisor                 |
+      | 0003700000 TF L1 Supervisor Group                | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L2 FIUAC HO Maker Group            | WLM TF | 0003700000 | TF L2 FIUAC HO Maker             |
+      | 0003700000 TF L2 FIUAC HO Maker Group            | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L2 FIUAC HO Checker Group          | WLM TF | 0003700000 | TF L2 FIUAC HO Checker           |
+      | 0003700000 TF L2 FIUAC HO Checker Group          | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L1 Local AML Officer Maker Group   | WLM TF | 0003700000 | TF L1 Local AML Officer Maker    |
+      | 0003700000 TF L1 Local AML Officer Maker Group   | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L1 Local AML Officer Checker Group | WLM TF | 0003700000 | TF L1 Local AML Officer Checker  |
+      | 0003700000 TF L1 Local AML Officer Checker Group | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF L3 AML Function Group              | WLM TF | 0003700000 | TF L3 AML Function               |
+      | 0003700000 TF L3 AML Function Group              | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF Compliance Audit Group             | WLM TF | 0003700000 | TF Compliance Audit              |
+      | 0003700000 TF Compliance Audit Group             | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF QA Team                            | WLM TF | 0003700000 | TF QA Team                       |
+      | 0003700000 TF QA Team                            | WLM    | 0003700000 | WLM Global Watchlist Access Role |
+      | 0003700000 TF Competence Center Manager          | WLM TF | 0003700000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80032 specification
+  Scenario: I check the groups configuration for 8003200000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80032 TF L1 Analyst Maker Group             | WLM TF | 80032 | TF L1 Analyst Maker              |
-      | 80032 TF L1 Analyst Maker Group             | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L1 Analyst Checker Group           | WLM TF | 80032 | TF L1 Analyst Checker            |
-      | 80032 TF L1 Analyst Checker Group           | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L1 Supervisor Group                | WLM TF | 80032 | TF L1 Supervisor                 |
-      | 80032 TF L1 Supervisor Group                | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF Compliance Audit Group             | WLM TF | 80032 | TF Compliance Audit              |
-      | 80032 TF Compliance Audit Group             | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF QA Team                            | WLM TF | 80032 | TF QA Team                       |
-      | 80032 TF QA Team                            | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF Competence Center Manager          | WLM TF | 80032 | TF Competence Center Manager     |
-      | 80032 TF L2 FIUAC HO Maker Group            | WLM TF | 80032 | TF L2 FIUAC HO Maker             |
-      | 80032 TF L2 FIUAC HO Maker Group            | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L2 FIUAC HO Checker Group          | WLM TF | 80032 | TF L2 FIUAC HO Checker           |
-      | 80032 TF L2 FIUAC HO Checker Group          | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L1 Local AML Officer Maker Group   | WLM TF | 80032 | TF L1 Local AML Officer Maker    |
-      | 80032 TF L1 Local AML Officer Maker Group   | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L1 Local AML Officer Checker Group | WLM TF | 80032 | TF L1 Local AML Officer Checker  |
-      | 80032 TF L1 Local AML Officer Checker Group | WLM    | 80032 | WLM Global Watchlist Access Role |
-      | 80032 TF L3 AML Function Group              | WLM TF | 80032 | TF L3 AML Function               |
-      | 80032 TF L3 AML Function Group              | WLM    | 80032 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L1 Analyst Maker Group             | WLM TF | 8003200000 | TF L1 Analyst Maker              |
+      | 8003200000 TF L1 Analyst Maker Group             | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L1 Analyst Checker Group           | WLM TF | 8003200000 | TF L1 Analyst Checker            |
+      | 8003200000 TF L1 Analyst Checker Group           | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L1 Supervisor Group                | WLM TF | 8003200000 | TF L1 Supervisor                 |
+      | 8003200000 TF L1 Supervisor Group                | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L2 FIUAC HO Maker Group            | WLM TF | 8003200000 | TF L2 FIUAC HO Maker             |
+      | 8003200000 TF L2 FIUAC HO Maker Group            | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L2 FIUAC HO Checker Group          | WLM TF | 8003200000 | TF L2 FIUAC HO Checker           |
+      | 8003200000 TF L2 FIUAC HO Checker Group          | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L1 Local AML Officer Maker Group   | WLM TF | 8003200000 | TF L1 Local AML Officer Maker    |
+      | 8003200000 TF L1 Local AML Officer Maker Group   | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L1 Local AML Officer Checker Group | WLM TF | 8003200000 | TF L1 Local AML Officer Checker  |
+      | 8003200000 TF L1 Local AML Officer Checker Group | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF L3 AML Function Group              | WLM TF | 8003200000 | TF L3 AML Function               |
+      | 8003200000 TF L3 AML Function Group              | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF Compliance Audit Group             | WLM TF | 8003200000 | TF Compliance Audit              |
+      | 8003200000 TF Compliance Audit Group             | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF QA Team                            | WLM TF | 8003200000 | TF QA Team                       |
+      | 8003200000 TF QA Team                            | WLM    | 8003200000 | WLM Global Watchlist Access Role |
+      | 8003200000 TF Competence Center Manager          | WLM TF | 8003200000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 00035 specification
+  Scenario: I check the groups configuration for 0003500000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 00035 TF L1 Analyst Maker Group             | WLM TF | 00035 | TF L1 Analyst Maker              |
-      | 00035 TF L1 Analyst Maker Group             | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L1 Analyst Checker Group           | WLM TF | 00035 | TF L1 Analyst Checker            |
-      | 00035 TF L1 Analyst Checker Group           | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L1 Supervisor Group                | WLM TF | 00035 | TF L1 Supervisor                 |
-      | 00035 TF L1 Supervisor Group                | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF Compliance Audit Group             | WLM TF | 00035 | TF Compliance Audit              |
-      | 00035 TF Compliance Audit Group             | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF QA Team                            | WLM TF | 00035 | TF QA Team                       |
-      | 00035 TF QA Team                            | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF Competence Center Manager          | WLM TF | 00035 | TF Competence Center Manager     |
-      | 00035 TF L2 FIUAC HO Maker Group            | WLM TF | 00035 | TF L2 FIUAC HO Maker             |
-      | 00035 TF L2 FIUAC HO Maker Group            | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L2 FIUAC HO Checker Group          | WLM TF | 00035 | TF L2 FIUAC HO Checker           |
-      | 00035 TF L2 FIUAC HO Checker Group          | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L1 Local AML Officer Maker Group   | WLM TF | 00035 | TF L1 Local AML Officer Maker    |
-      | 00035 TF L1 Local AML Officer Maker Group   | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L1 Local AML Officer Checker Group | WLM TF | 00035 | TF L1 Local AML Officer Checker  |
-      | 00035 TF L1 Local AML Officer Checker Group | WLM    | 00035 | WLM Global Watchlist Access Role |
-      | 00035 TF L3 AML Function Group              | WLM TF | 00035 | TF L3 AML Function               |
-      | 00035 TF L3 AML Function Group              | WLM    | 00035 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L1 Analyst Maker Group             | WLM TF | 0003500000 | TF L1 Analyst Maker              |
+      | 0003500000 TF L1 Analyst Maker Group             | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L1 Analyst Checker Group           | WLM TF | 0003500000 | TF L1 Analyst Checker            |
+      | 0003500000 TF L1 Analyst Checker Group           | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L1 Supervisor Group                | WLM TF | 0003500000 | TF L1 Supervisor                 |
+      | 0003500000 TF L1 Supervisor Group                | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L2 FIUAC HO Maker Group            | WLM TF | 0003500000 | TF L2 FIUAC HO Maker             |
+      | 0003500000 TF L2 FIUAC HO Maker Group            | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L2 FIUAC HO Checker Group          | WLM TF | 0003500000 | TF L2 FIUAC HO Checker           |
+      | 0003500000 TF L2 FIUAC HO Checker Group          | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L1 Local AML Officer Maker Group   | WLM TF | 0003500000 | TF L1 Local AML Officer Maker    |
+      | 0003500000 TF L1 Local AML Officer Maker Group   | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L1 Local AML Officer Checker Group | WLM TF | 0003500000 | TF L1 Local AML Officer Checker  |
+      | 0003500000 TF L1 Local AML Officer Checker Group | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF L3 AML Function Group              | WLM TF | 0003500000 | TF L3 AML Function               |
+      | 0003500000 TF L3 AML Function Group              | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF Compliance Audit Group             | WLM TF | 0003500000 | TF Compliance Audit              |
+      | 0003500000 TF Compliance Audit Group             | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF QA Team                            | WLM TF | 0003500000 | TF QA Team                       |
+      | 0003500000 TF QA Team                            | WLM    | 0003500000 | WLM Global Watchlist Access Role |
+      | 0003500000 TF Competence Center Manager          | WLM TF | 0003500000 | TF Competence Center Manager     |
 
 
-  Scenario: I check the groups configuration for 80061 specification
+  Scenario: I check the groups configuration for 8006100000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80061 TF L1 Analyst Maker Group             | WLM TF | 80061 | TF L1 Analyst Maker              |
-      | 80061 TF L1 Analyst Maker Group             | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L1 Analyst Checker Group           | WLM TF | 80061 | TF L1 Analyst Checker            |
-      | 80061 TF L1 Analyst Checker Group           | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L1 Supervisor Group                | WLM TF | 80061 | TF L1 Supervisor                 |
-      | 80061 TF L1 Supervisor Group                | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF Compliance Audit Group             | WLM TF | 80061 | TF Compliance Audit              |
-      | 80061 TF Compliance Audit Group             | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF QA Team                            | WLM TF | 80061 | TF QA Team                       |
-      | 80061 TF QA Team                            | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF Competence Center Manager          | WLM TF | 80061 | TF Competence Center Manager     |
-      | 80061 TF L2 FIUAC HO Maker Group            | WLM TF | 80061 | TF L2 FIUAC HO Maker             |
-      | 80061 TF L2 FIUAC HO Maker Group            | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L2 FIUAC HO Checker Group          | WLM TF | 80061 | TF L2 FIUAC HO Checker           |
-      | 80061 TF L2 FIUAC HO Checker Group          | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L1 Local AML Officer Maker Group   | WLM TF | 80061 | TF L1 Local AML Officer Maker    |
-      | 80061 TF L1 Local AML Officer Maker Group   | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L1 Local AML Officer Checker Group | WLM TF | 80061 | TF L1 Local AML Officer Checker  |
-      | 80061 TF L1 Local AML Officer Checker Group | WLM    | 80061 | WLM Global Watchlist Access Role |
-      | 80061 TF L3 AML Function Group              | WLM TF | 80061 | TF L3 AML Function               |
-      | 80061 TF L3 AML Function Group              | WLM    | 80061 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L1 Analyst Maker Group             | WLM TF | 8006100000 | TF L1 Analyst Maker              |
+      | 8006100000 TF L1 Analyst Maker Group             | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L1 Analyst Checker Group           | WLM TF | 8006100000 | TF L1 Analyst Checker            |
+      | 8006100000 TF L1 Analyst Checker Group           | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L1 Supervisor Group                | WLM TF | 8006100000 | TF L1 Supervisor                 |
+      | 8006100000 TF L1 Supervisor Group                | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L2 FIUAC HO Maker Group            | WLM TF | 8006100000 | TF L2 FIUAC HO Maker             |
+      | 8006100000 TF L2 FIUAC HO Maker Group            | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L2 FIUAC HO Checker Group          | WLM TF | 8006100000 | TF L2 FIUAC HO Checker           |
+      | 8006100000 TF L2 FIUAC HO Checker Group          | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L1 Local AML Officer Maker Group   | WLM TF | 8006100000 | TF L1 Local AML Officer Maker    |
+      | 8006100000 TF L1 Local AML Officer Maker Group   | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L1 Local AML Officer Checker Group | WLM TF | 8006100000 | TF L1 Local AML Officer Checker  |
+      | 8006100000 TF L1 Local AML Officer Checker Group | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF L3 AML Function Group              | WLM TF | 8006100000 | TF L3 AML Function               |
+      | 8006100000 TF L3 AML Function Group              | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF Compliance Audit Group             | WLM TF | 8006100000 | TF Compliance Audit              |
+      | 8006100000 TF Compliance Audit Group             | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF QA Team                            | WLM TF | 8006100000 | TF QA Team                       |
+      | 8006100000 TF QA Team                            | WLM    | 8006100000 | WLM Global Watchlist Access Role |
+      | 8006100000 TF Competence Center Manager          | WLM TF | 8006100000 | TF Competence Center Manager     |
 
 
   Scenario: I check the groups configuration for Group specification
