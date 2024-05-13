@@ -158,7 +158,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | True | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | True | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | True | False |
-      | Watchlist Manager->Synonyms                                              | True | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True | False |
       | Watchlist Manager->Email Admin Table                                     | True | False |
       | Watchlist Manager->Test Message                                          | True | False |
@@ -173,7 +172,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | True | False |
       | Services Manager->Operations->Monitoring                                 | True | False |
       | Services Manager->Acquisition Progress                                   | True | False |
-      | Services Manager->Acquisition Results                                    | True | False |
       | Command And Control                                                      | True | True  |
       | Command And Control->Configuration                                       | True | False |
       | Command And Control->Export Configuration                                | True | False |
@@ -334,7 +332,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -349,7 +346,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -510,7 +506,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -525,7 +520,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -686,7 +680,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -701,7 +694,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -862,7 +854,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -877,7 +868,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -1038,7 +1028,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1053,7 +1042,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -1214,7 +1202,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1229,7 +1216,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -1390,7 +1376,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1405,7 +1390,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -1566,7 +1550,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE  | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE  | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE  | False |
-      | Watchlist Manager->Synonyms                                              | TRUE  | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | TRUE  | False |
       | Watchlist Manager->Test Message                                          | TRUE  | False |
@@ -1581,7 +1564,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | TRUE  | False |
       | Services Manager->Operations->Monitoring                                 | TRUE  | False |
       | Services Manager->Acquisition Progress                                   | TRUE  | False |
-      | Services Manager->Acquisition Results                                    | TRUE  | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | TRUE  | False |
       | Command And Control->Export Configuration                                | TRUE  | False |
@@ -1742,7 +1724,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1757,7 +1738,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -1918,7 +1898,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1933,7 +1912,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |
@@ -2094,7 +2072,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
-      | Watchlist Manager->Synonyms                                              | FALSE | False |
       | Watchlist Manager->Ad hoc Lookup                                         | FALSE | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -2109,7 +2086,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | FALSE | True  |
       | Command And Control->Configuration                                       | FALSE | False |
       | Command And Control->Export Configuration                                | FALSE | False |

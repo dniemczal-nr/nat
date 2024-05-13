@@ -158,7 +158,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -173,7 +172,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -334,7 +332,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -349,7 +346,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -510,7 +506,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -525,7 +520,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -686,7 +680,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -701,7 +694,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -862,7 +854,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -877,7 +868,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1038,7 +1028,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1053,7 +1042,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1214,7 +1202,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1229,7 +1216,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1390,7 +1376,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1405,7 +1390,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1566,7 +1550,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1581,7 +1564,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1742,7 +1724,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1757,7 +1738,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -1918,7 +1898,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -1933,7 +1912,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -2094,7 +2072,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -2109,7 +2086,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -2270,7 +2246,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -2285,7 +2260,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -2446,7 +2420,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | True  | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | True  | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | True  | False |
-      | Watchlist Manager->Synonyms                                              | True  | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | True  | False |
       | Watchlist Manager->Test Message                                          | True  | False |
@@ -2461,7 +2434,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | True  | False |
       | Services Manager->Operations->Monitoring                                 | True  | False |
       | Services Manager->Acquisition Progress                                   | True  | False |
-      | Services Manager->Acquisition Results                                    | True  | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | True  | False |
       | Command And Control->Export Configuration                                | True  | False |
@@ -2622,7 +2594,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -2637,7 +2608,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -2798,7 +2768,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -2813,7 +2782,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
@@ -2974,7 +2942,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | False | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | False | False |
-      | Watchlist Manager->Synonyms                                              | False | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True  | False |
       | Watchlist Manager->Email Admin Table                                     | False | False |
       | Watchlist Manager->Test Message                                          | False | False |
@@ -2989,7 +2956,6 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Services Manager->Operations->Monitoring Configuration                   | False | False |
       | Services Manager->Operations->Monitoring                                 | False | False |
       | Services Manager->Acquisition Progress                                   | False | False |
-      | Services Manager->Acquisition Results                                    | False | False |
       | Command And Control                                                      | True  | True  |
       | Command And Control->Configuration                                       | False | False |
       | Command And Control->Export Configuration                                | False | False |
