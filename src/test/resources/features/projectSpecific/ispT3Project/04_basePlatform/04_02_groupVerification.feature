@@ -175,28 +175,26 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 3233400000 NM Exclusion Approver Group             | WLM S & P | 3233400000 | NM Exclusion Approver            |
 
 
-  Scenario: I check the groups configuration for 70020 specification
+  Scenario: I check the groups configuration for 7002000000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 70020 NM L1 Analyst Maker Group               | WLM S & P | 70020 | NM L1 Analyst Maker              |
-      | 70020 NM L1 Analyst Maker Group               | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM L1 Analyst Checker Group             | WLM S & P | 70020 | NM L1 Analyst Checker            |
-      | 70020 NM L1 Analyst Checker Group             | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM L1 Local Analyst Maker Local Group   | WLM S & P | 70020 | NM L1 Local Analyst Maker        |
-      | 70020 NM L1 Local Analyst Maker Local Group   | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM L1 Local Analyst Checker Local Group | WLM S & P | 70020 | NM L1 Local Analyst Checker      |
-      | 70020 NM L1 Local Analyst Checker Local Group | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM L1 Supervisor Group                  | WLM S & P | 70020 | NM L1 Supervisor                 |
-      | 70020 NM L1 Supervisor Group                  | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM L1 Local Supervisor Group            | WLM S & P | 70020 | NM L1 Supervisor                 |
-      | 70020 NM L1 Local Supervisor Group            | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 AML Compliance Audit Group              | WLM S & P | 70020 | AML Compliance Audit             |
-      | 70020 AML Compliance Audit Group              | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM QA Team Group                        | WLM S & P | 70020 | NM QA Team                       |
-      | 70020 NM QA Team Group                        | WLM       | 70020 | WLM Global Watchlist Access Role |
-      | 70020 NM Exclusion Approver Group             | WLM S & P | 70020 | NM Exclusion Approver            |
-      | 70020 NM L2 FIUAC HO Group                    | WLM S & P | 70020 | NM L2 FIUAC HO                   |
-      | 70020 NM L2 FIUAC HO Group                    | WLM       | 70020 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L1 Analyst Maker Group               | WLM S & P | 7002000000 | NM L1 Analyst Maker              |
+      | 7002000000 NM L1 Analyst Maker Group               | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L1 Analyst Checker Group             | WLM S & P | 7002000000 | NM L1 Analyst Checker            |
+      | 7002000000 NM L1 Analyst Checker Group             | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L1 Local Analyst Maker Local Group   | WLM S & P | 7002000000 | NM L1 Local Analyst Maker        |
+      | 7002000000 NM L1 Local Analyst Maker Local Group   | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L1 Local Analyst Checker Local Group | WLM S & P | 7002000000 | NM L1 Local Analyst Checker      |
+      | 7002000000 NM L1 Local Analyst Checker Local Group | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L1 Supervisor Group                  | WLM S & P | 7002000000 | NM L1 Supervisor                 |
+      | 7002000000 NM L1 Supervisor Group                  | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM L2 FIUAC HO Group                    | WLM S & P | 7002000000 | NM L2 FIUAC HO                   |
+      | 7002000000 NM L2 FIUAC HO Group                    | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 AML Compliance Audit Group              | WLM S & P | 7002000000 | AML Compliance Audit             |
+      | 7002000000 AML Compliance Audit Group              | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM QA Team Group                        | WLM S & P | 7002000000 | NM QA Team                       |
+      | 7002000000 NM QA Team Group                        | WLM       | 7002000000 | WLM Global Watchlist Access Role |
+      | 7002000000 NM Exclusion Approver Group             | WLM S & P | 7002000000 | NM Exclusion Approver            |
 
 
   Scenario: I check the groups configuration for 08685 specification
