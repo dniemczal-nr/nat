@@ -510,51 +510,39 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0306903706 NM Exclusion Approver Group             | WLM S & P | 0306903706 | NM Exclusion Approver            |
 
 
-  Scenario: I check the groups configuration for 80013 specification
+  Scenario: I check the groups configuration for 8001300000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | 80013 NM L1 Analyst Maker Group               | WLM S & P | 80013 | NM L1 Analyst Maker              |
-      | 80013 NM L1 Analyst Maker Group               | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L1 Analyst Checker Group             | WLM S & P | 80013 | NM L1 Analyst Checker            |
-      | 80013 NM L1 Analyst Checker Group             | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L1 Local Analyst Maker Local Group   | WLM S & P | 80013 | NM L1 Local Analyst Maker        |
-      | 80013 NM L1 Local Analyst Maker Local Group   | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L1 Local Analyst Checker Local Group | WLM S & P | 80013 | NM L1 Local Analyst Checker      |
-      | 80013 NM L1 Local Analyst Checker Local Group | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L1 Supervisor Group                  | WLM S & P | 80013 | NM L1 Supervisor                 |
-      | 80013 NM L1 Supervisor Group                  | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L1 Local Supervisor Group            | WLM S & P | 80013 | NM L1 Supervisor                 |
-      | 80013 NM L1 Local Supervisor Group            | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 AML Compliance Audit Group              | WLM S & P | 80013 | AML Compliance Audit             |
-      | 80013 AML Compliance Audit Group              | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM QA Team Group                        | WLM S & P | 80013 | NM QA Team                       |
-      | 80013 NM QA Team Group                        | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM Exclusion Approver Group             | WLM S & P | 80013 | NM Exclusion Approver            |
-      | 80013 TF L1 Analyst Maker Group               | WLM TF    | 80013 | TF L1 Analyst Maker              |
-      | 80013 TF L1 Analyst Maker Group               | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L1 Analyst Checker Group             | WLM TF    | 80013 | TF L1 Analyst Checker            |
-      | 80013 TF L1 Analyst Checker Group             | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L1 Supervisor Group                  | WLM TF    | 80013 | TF L1 Supervisor                 |
-      | 80013 TF L1 Supervisor Group                  | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF Compliance Audit Group               | WLM TF    | 80013 | TF Compliance Audit              |
-      | 80013 TF Compliance Audit Group               | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF QA Team                              | WLM TF    | 80013 | TF QA Team                       |
-      | 80013 TF QA Team                              | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF Competence Center Manager            | WLM TF    | 80013 | TF Competence Center Manager     |
-      | 80013 NM L2 FIUAC HO Group                    | WLM S & P | 80013 | NM L2 FIUAC HO                   |
-      | 80013 NM L2 FIUAC HO Group                    | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 NM L3 AML Officer Group                 | WLM S & P | 80013 | NM L3 AML Officer                |
-      | 80013 NM L3 AML Officer Group                 | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L2 FIUAC HO Maker Group              | WLM TF    | 80013 | TF L2 FIUAC HO Maker             |
-      | 80013 TF L2 FIUAC HO Maker Group              | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L2 FIUAC HO Checker Group            | WLM TF    | 80013 | TF L2 FIUAC HO Checker           |
-      | 80013 TF L2 FIUAC HO Checker Group            | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L1 Local AML Officer Maker Group     | WLM TF    | 80013 | TF L1 Local AML Officer Maker    |
-      | 80013 TF L1 Local AML Officer Maker Group     | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L1 Local AML Officer Checker Group   | WLM TF    | 80013 | TF L1 Local AML Officer Checker  |
-      | 80013 TF L1 Local AML Officer Checker Group   | WLM       | 80013 | WLM Global Watchlist Access Role |
-      | 80013 TF L3 AML Function Group                | WLM TF    | 80013 | TF L3 AML Function               |
-      | 80013 TF L3 AML Function Group                | WLM       | 80013 | WLM Global Watchlist Access Role |
+      | 8001300000 TF L1 Analyst Maker Group               | WLM TF    | 8001300000 | TF L1 Analyst Maker              |
+      | 8001300000 TF L1 Analyst Maker Group               | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 TF L1 Analyst Checker Group             | WLM TF    | 8001300000 | TF L1 Analyst Checker            |
+      | 8001300000 TF L1 Analyst Checker Group             | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 TF L1 Supervisor Group                  | WLM TF    | 8001300000 | TF L1 Supervisor                 |
+      | 8001300000 TF L1 Supervisor Group                  | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 TF Compliance Audit Group               | WLM TF    | 8001300000 | TF Compliance Audit              |
+      | 8001300000 TF Compliance Audit Group               | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 TF QA Team                              | WLM TF    | 8001300000 | TF QA Team                       |
+      | 8001300000 TF QA Team                              | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 TF Competence Center Manager            | WLM TF    | 8001300000 | TF Competence Center Manager     |
+      | 8001300000 NM L1 Analyst Maker Group               | WLM S & P | 8001300000 | NM L1 Analyst Maker              |
+      | 8001300000 NM L1 Analyst Maker Group               | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L1 Analyst Checker Group             | WLM S & P | 8001300000 | NM L1 Analyst Checker            |
+      | 8001300000 NM L1 Analyst Checker Group             | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L1 Local Analyst Maker Local Group   | WLM S & P | 8001300000 | NM L1 Local Analyst Maker        |
+      | 8001300000 NM L1 Local Analyst Maker Local Group   | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L1 Local Analyst Checker Local Group | WLM S & P | 8001300000 | NM L1 Local Analyst Checker      |
+      | 8001300000 NM L1 Local Analyst Checker Local Group | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L1 Supervisor Group                  | WLM S & P | 8001300000 | NM L1 Supervisor                 |
+      | 8001300000 NM L1 Supervisor Group                  | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L2 FIUAC HO Group                    | WLM S & P | 8001300000 | NM L2 FIUAC HO                   |
+      | 8001300000 NM L2 FIUAC HO Group                    | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM L3 AML Officer Group                 | WLM S & P | 8001300000 | NM L3 AML Officer                |
+      | 8001300000 NM L3 AML Officer Group                 | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 AML Compliance Audit Group              | WLM S & P | 8001300000 | AML Compliance Audit             |
+      | 8001300000 AML Compliance Audit Group              | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM QA Team Group                        | WLM S & P | 8001300000 | NM QA Team                       |
+      | 8001300000 NM QA Team Group                        | WLM       | 8001300000 | WLM Global Watchlist Access Role |
+      | 8001300000 NM Exclusion Approver Group             | WLM S & P | 8001300000 | NM Exclusion Approver            |
 
 
   Scenario: I check the groups configuration for 14336 specification
