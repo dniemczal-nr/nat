@@ -14,19 +14,18 @@ Feature: 00 Sanity - 05 - Assign an S&P alert functionality
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field                  | value     |
-      | Alert ID               | C%        |
-      | Active/Inactive        | Active    |
-      | Status                 | New       |
-      | Type/Sub-Type          | CDD - ODD |
-      | Customer Source Ref Id | WRKFLW%   |
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | New             |
+      | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "<status>"
 
     Examples:
-      | user  | status              |
-      | admin | Under investigation |
+      | user  | status   |
+      | admin | Assigned |
 
 

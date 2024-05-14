@@ -2,6 +2,7 @@
 
 @T3Sanity
 @T3_00_03
+  #Not ready yet - dependent on acquisition structure
 
 Feature: 00 Sanity - 03 - Batch customer acquisition
 

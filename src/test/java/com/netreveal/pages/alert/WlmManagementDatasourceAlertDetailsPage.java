@@ -23,8 +23,7 @@ public class WlmManagementDatasourceAlertDetailsPage extends CommonNetRevealPage
     }
 
     public WlmManagementDatasourceAlertDetailsPage changeDueDate(LocalDate dueDate) {
-        String dateFormatted = String.format("%02d/%02d/%04d", dueDate.getDayOfMonth(), dueDate.getMonth().getValue()
-                , dueDate.getYear());
+        String dateFormatted = String.format("%02d/%02d/%04d", dueDate.getDayOfMonth(), dueDate.getMonth().getValue() , dueDate.getYear());
         var dueDateFieldElement = mainSectionManagement.findElement(dueDateField);
         dueDateFieldElement.clear();
         dueDateFieldElement.sendKeys(dateFormatted);

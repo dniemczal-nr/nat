@@ -43,6 +43,8 @@ public class AlertStepDefs {
     public void iFillDescriptionAndScore(String description, String score) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.selectType("WLM");
+        createAlertStepOnePage.selectOrgUnit("New York");
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);
@@ -86,8 +88,7 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab " + "on Alert " +
-            "Details Page$")
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab on Alert Details Page$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.chooseFirstCheckbox();
