@@ -156,6 +156,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             +   "[not(td/img[@alt='Row locked'])])/td/a/img[contains(@alt,'Unlink')]")
     private WebElement unlinkFirstEntityButton;
 
+    @FindBy(xpath = "//img[contains(@id,'AssociatedCustomersrow0')]")
+    private WebElement unlinkFirstCustomerButton;
+
+    @FindBy(xpath = "//img[contains(@id,'SubjectsAssociatedPartiesrow0')]")
+    private WebElement unlinkFirstAssociatedPartyButton;
+
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
     private WebElement customersSection;
 
@@ -165,8 +171,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OtherAssociatedParties')]")
     private WebElement otherAssociatePartySectionForCaseEntity;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
-            + "[not(td/img[@alt='Row locked'])])/td/a/img[@alt='Related As']")
+    @FindBy(xpath = "//a[contains(@id,'AssociatedCustomersrow0__EIM_AssociatedPartyCustomer_LinkType')]")
     private WebElement firstRelatedAsButton;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'Business Associate')]")
@@ -247,7 +252,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             + "[contains(text(),'Unknown')]")
     private WebElement pepTypeDropdownSelectedOptionUnknown;
 
-    @FindBy(xpath = "//select[contains(@name,'ASSOC_PARTY_PEP_TYPE')]/option[contains(text(),'Unknown')]")
+    @FindBy(xpath = "//select[contains(@name,'ASSOC_PARTY_PEP_TYPE')]/option[contains(text(),'unknown')]")
     private WebElement pepDropdownOptionUnknown;
 
     @FindBy(xpath = "//select[contains(@name,'ASSOC_PARTY_PEP_TYPE')]/option[contains(text(),'International')]")
@@ -752,7 +757,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void removeFirstLinkLinkInSubjectsTab() {
-        waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+        waits.waitForElementToBeClickableAndClick(unlinkFirstCustomerButton);
     }
 
     public void clickOnFirstRelatedAsIconInSubjectCustomersTab(String tab) {
@@ -1036,7 +1041,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void makeSureThereAreNoLinkedCustomers() {
         while (!utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementVisibility(customersSection);
-            waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForElementToBeClickableAndClick(unlinkFirstCustomerButton);
         }
     }
 
@@ -1044,7 +1049,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(otherAssociatePartySection);
         while (!utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementVisibility(firstEntitiesRow);
-            waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForElementToBeClickableAndClick(unlinkFirstAssociatedPartyButton);
         }
     }
 
