@@ -8,15 +8,34 @@ Feature: 04 SMBD jobs processing
   Background:
     Given I set connection with SMBD server
 
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20191130'
+    When I run profiling for "given" SM model, "80026" orgunit and "20191130" day
+    And I run detection for "given" SM model, "80026" orgunit and "2019-11-30" day
+    And I run transaction tagging for "80026" orgunit and "20191130" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20191231'
+    When I run profiling for "given" SM model, "80026" orgunit and "20191231" day
+    And I run detection for "given" SM model, "80026" orgunit and "2019-12-31" day
+    And I run transaction tagging for "80026" orgunit and "20191231" day
+
+
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200229'
     When I run profiling for "given" SM model, "80026" orgunit and "20200229" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-02-29" day
     And I run transaction tagging for "80026" orgunit and "20200229" day
 
+
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200331'
     When I run profiling for "given" SM model, "80026" orgunit and "20200331" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-03-31" day
     And I run transaction tagging for "80026" orgunit and "20200331" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200428'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200428" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-04-28" day
+    And I run transaction tagging for "80026" orgunit and "20200428" day
 
 
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200430'
@@ -49,6 +68,30 @@ Feature: 04 SMBD jobs processing
     When I run transaction tagging for "80026" orgunit and "20200531" day
 
 
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200601'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200601" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-06-01" day
+    And I run transaction tagging for "80026" orgunit and "20200601" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200602'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200602" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-06-02" day
+    And I run transaction tagging for "80026" orgunit and "20200602" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200603'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200603" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-06-03" day
+    And I run transaction tagging for "80026" orgunit and "20200603" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200604'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200604" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-06-04" day
+    And I run transaction tagging for "80026" orgunit and "20200604" day
+
+
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200606'
     When I run profiling for "given" SM model, "80026" orgunit and "20200606" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-06-06" day
@@ -79,6 +122,12 @@ Feature: 04 SMBD jobs processing
     And I run transaction tagging for "80026" orgunit and "20200621" day
 
 
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200625'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200625" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-06-25" day
+    And I run transaction tagging for "80026" orgunit and "20200625" day
+
+
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200628'
     When I run profiling for "given" SM model, "80026" orgunit and "20200628" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-06-28" day
@@ -89,6 +138,18 @@ Feature: 04 SMBD jobs processing
     When I run profiling for "given" SM model, "80026" orgunit and "20200630" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-06-30" day
     And I run transaction tagging for "80026" orgunit and "20200630" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200701'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200701" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-07-01" day
+    And I run transaction tagging for "80026" orgunit and "20200701" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200702'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200702" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-07-02" day
+    And I run transaction tagging for "80026" orgunit and "20200702" day
 
 
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200705'
@@ -113,6 +174,12 @@ Feature: 04 SMBD jobs processing
     When I run profiling for "given" SM model, "80026" orgunit and "20200726" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-07-26" day
     And I run transaction tagging for "80026" orgunit and "20200726" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200730'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200730" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-07-30" day
+    And I run transaction tagging for "80026" orgunit and "20200730" day
 
 
   Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200731'
@@ -155,3 +222,21 @@ Feature: 04 SMBD jobs processing
     When I run profiling for "given" SM model, "80026" orgunit and "20200831" day
     And I run detection for "given" SM model, "80026" orgunit and "2020-08-31" day
     And I run transaction tagging for "80026" orgunit and "20200831" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200831'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200831" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-08-31" day
+    And I run transaction tagging for "80026" orgunit and "20200831" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20200930'
+    When I run profiling for "given" SM model, "80026" orgunit and "20200930" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-09-30" day
+    And I run transaction tagging for "80026" orgunit and "20200930" day
+
+
+  Scenario: I send the commands to run profiling, detection and tagging jobs for 80026 - '20201131'
+    When I run profiling for "given" SM model, "80026" orgunit and "20201131" day
+    And I run detection for "given" SM model, "80026" orgunit and "2020-11-31" day
+    And I run transaction tagging for "80026" orgunit and "20201131" day
