@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_08
   #  DEL-07 Chapter: 2.5.3.9
   # Can be done by NM L1 Analyst Checker
-Feature: 05 Workflows - 08 - Release (L1) a false positive S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

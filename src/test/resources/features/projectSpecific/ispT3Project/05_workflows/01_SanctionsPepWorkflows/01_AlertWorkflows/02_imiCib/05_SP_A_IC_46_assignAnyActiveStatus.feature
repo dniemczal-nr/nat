@@ -8,7 +8,7 @@
   # TODO check for other users, check for inactive statuses (negative), on new status (negative)
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 AML Officer, NM QA Team
 
-Feature: 05 Workflows - 46 - Assign on Any active status S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 46 - Assign on Any active status S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

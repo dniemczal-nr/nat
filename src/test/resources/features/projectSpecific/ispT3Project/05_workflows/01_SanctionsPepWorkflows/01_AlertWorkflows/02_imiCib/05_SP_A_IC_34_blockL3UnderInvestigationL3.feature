@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_34
   #  DEL-07 Chapter: 2.5.3.35
   # Can be done by NM L3 AML Officer todo second level response
-Feature: 05 Workflows - 34 - Block L3 an Under Investigation L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

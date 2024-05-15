@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_05
   #  DEL-07 Chapter: 2.5.3.6
   # Can be done by NM L1 Analyst Maker
-Feature: 05 Workflows - 05 - Propose True hit on an assigned S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

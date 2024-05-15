@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_38
   #  DEL-07 Chapter: 2.5.3.39
   # Can be done by NM L2 FIUAC HO
-Feature: 05 Workflows - 38 - Send back to L2 an Under Investigation L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

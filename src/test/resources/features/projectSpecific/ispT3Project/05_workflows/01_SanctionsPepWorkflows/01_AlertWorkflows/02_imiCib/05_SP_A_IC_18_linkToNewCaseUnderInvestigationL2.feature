@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_18
   #  DEL-07 Chapter: 2.5.3.19
   # Can be done by NM L2 FIUAC HO
-Feature: 05 Workflows - 18 - Link to New Case an Under Investigation L2 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

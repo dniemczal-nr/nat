@@ -6,7 +6,7 @@
   # DEL-07 Chapter: 2.5.3.8 - Only a partial test, to be tested manually
   # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO, L3 AML Officer
   # Only for assigned -> the rest of the statuses needs to be verified by TODO
-Feature: 05 Workflows - 07 - Outcome on any S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

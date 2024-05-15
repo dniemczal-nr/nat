@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_24
   #  DEL-07 Chapter: 2.5.3.25
   # Can be done by NM L2 FIUAC HO2
-Feature: 05 Workflows - 24 - Unlink a Linked S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 24 - Unlink a Linked S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

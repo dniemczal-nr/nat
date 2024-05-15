@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_15
   #  DEL-07 Chapter: 2.5.3.16
   # Can be done by NM L1 Analyst Checker
-Feature: 05 Workflows - 15 - Possible True hit on a False Positive S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

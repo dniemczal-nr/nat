@@ -3,7 +3,7 @@
 @T3Background
 @T3_01_01
 
-Feature: 05 Workflows - 01 - Assign a new S&P alert functionality
+Feature: 01 Background - 01 - Create Alerts
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_43
   # DEL-07 Chapter: 2.5.3.44
   # Can be done by NM L3 AML Officer
-Feature: 05 Workflows - 43 - Assign to L3 Investigator a To be escalated from l1 to l3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escalated from l1 to l3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

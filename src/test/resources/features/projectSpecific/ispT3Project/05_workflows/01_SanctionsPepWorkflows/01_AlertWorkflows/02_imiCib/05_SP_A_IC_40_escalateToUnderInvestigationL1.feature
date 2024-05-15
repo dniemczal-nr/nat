@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_40
   #  DEL-07 Chapter: 2.5.3.41
   # Can be done by NM L1 Supervisor
-Feature: 05 Workflows - 40 - Escalate to L3 an Under Investigation L1 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L1 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

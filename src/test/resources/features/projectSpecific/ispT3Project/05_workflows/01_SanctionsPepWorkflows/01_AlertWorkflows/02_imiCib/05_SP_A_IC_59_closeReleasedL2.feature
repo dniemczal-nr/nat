@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_59
   #  DEL-07 Chapter: 2.5.3.63
   # Can be done by NM QA Team
-Feature: 05 Workflows - 59 - Close a QA Review L2 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

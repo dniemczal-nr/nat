@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_29
   #  DEL-07 Chapter: 2.5.3.30
   # Can be done by NM L2 FIUAC HO
-Feature: 05 Workflows - 29 - Escalate to L3 on an Under Investigation L2 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 29 - Escalate to L3 on an Under Investigation L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

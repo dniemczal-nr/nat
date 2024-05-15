@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_25
   #  DEL-07 Chapter: 2.5.3.26
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 Aml Officer
-Feature: 05 Workflows - 25 - Request info on an S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

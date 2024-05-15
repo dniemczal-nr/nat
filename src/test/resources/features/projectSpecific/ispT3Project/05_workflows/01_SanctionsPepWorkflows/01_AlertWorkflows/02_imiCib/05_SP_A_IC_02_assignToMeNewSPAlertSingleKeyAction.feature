@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.3
   # Can be done by NM L1 Analyst Maker
 
-Feature: 05 Workflows - 02 - Assign to me a new S&P alert
+Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
 
   Background:
     Given I open NetReveal Environment

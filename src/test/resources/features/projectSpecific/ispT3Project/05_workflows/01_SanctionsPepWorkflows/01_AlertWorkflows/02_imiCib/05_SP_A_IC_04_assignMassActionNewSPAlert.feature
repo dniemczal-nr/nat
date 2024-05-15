@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_04
   # DEL-07 Chapter: 2.5.3.4
   # Can be done by NM L1 Analyst Maker
-Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
+Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_42
   #  DEL-07 Chapter: 2.5.3.43
   # Can be done by NM L1 Analyst Checker
-Feature: 05 Workflows - 42 - True Hit escalate to L3 a Possible true hit S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 42 - True Hit escalate to L3 a Possible true hit S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_45
   #  DEL-07 Chapter: 2.5.3.46
   # Can be done by NM L2 FIUAC HO
-Feature: 05 Workflows - 45 - Assign to L2 Investigator a to be escalated to L2 (S) S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 45 - Assign to L2 Investigator a to be escalated to L2 (S) S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

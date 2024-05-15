@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_32
   #  DEL-07 Chapter: 2.5.3.33
   # Can be done by NM L3 AML Officer
-Feature: 05 Workflows - 32 - Send back to L2 a Blocked Investigation L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

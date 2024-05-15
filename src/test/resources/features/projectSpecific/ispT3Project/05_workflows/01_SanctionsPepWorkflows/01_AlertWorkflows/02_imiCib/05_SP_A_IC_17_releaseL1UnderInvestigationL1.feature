@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_17
   #  DEL-07 Chapter: 2.5.3.18
   # Can be done by NM L1 Supervisor
-Feature: 05 Workflows - 17 - Release L1 (S) on a Under Investigation L1 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 17 - Release L1 (S) on a Under Investigation L1 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

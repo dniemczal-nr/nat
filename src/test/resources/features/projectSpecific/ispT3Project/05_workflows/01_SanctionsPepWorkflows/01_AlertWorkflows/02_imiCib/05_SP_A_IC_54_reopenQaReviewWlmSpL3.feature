@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_54
   #  DEL-07 Chapter: 2.5.3.57
   # Can be done by NM QA Team
-Feature: 05 Workflows - 54 - Reopen a QA review L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 54 - Reopen a QA review L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_16
   #  DEL-07 Chapter: 2.5.3.17
   # Can be done by NM L1 Supervisor
-Feature: 05 Workflows - 16 - Assign to L1 Supervisor on a Pending S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

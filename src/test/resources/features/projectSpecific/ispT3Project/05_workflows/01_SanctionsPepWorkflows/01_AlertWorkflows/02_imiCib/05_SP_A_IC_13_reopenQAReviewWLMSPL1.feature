@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.14
   # Can be done by NM QA Team
   # Use QA team 2, because we need not to update asignee etc.
-Feature: 05 Workflows - 13 - Reopen a QA review S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 13 - Reopen a QA review S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

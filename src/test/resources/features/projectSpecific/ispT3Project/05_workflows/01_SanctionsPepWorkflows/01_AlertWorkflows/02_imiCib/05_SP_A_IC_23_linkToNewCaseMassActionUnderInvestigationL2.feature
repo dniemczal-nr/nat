@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_23
   #  DEL-07 Chapter: 2.5.3.24
   # Can be done by NM L2 FIUAC HO2
-Feature: 05 Workflows - 23 - Link to new case an Under Insestigation L2 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
