@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can propose block retrieval for a case
+  Scenario Outline: Checking if the user with permissions can propose block for a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -20,10 +20,10 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Information Received"
+    And I select key action type: "Propose Block L2"
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Under Investigation L2" on Case Details Page
+    And I assert that Case status is "Block Proposed L2" on Case Details Page
 
     Examples:
       | user         |
