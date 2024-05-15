@@ -41,6 +41,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
     }
 
+    @Then("^I assert that Case is Assigned by \"(.*)\" on Case Details Page")
+    public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String assigner) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getAssignedByValue().equals(assigner)).isTrue();
+    }
+
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

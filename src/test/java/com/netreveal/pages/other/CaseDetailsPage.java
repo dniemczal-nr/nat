@@ -17,525 +17,359 @@ import java.util.List;
 import java.util.Map;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
+
+    @FindBy(css = ".fieldspan_EIM_CaseSummary_AssignedBy > input")
+    private WebElement assignedBy;
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successLabel;
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
+    private WebElement reopenKeyActionButton;
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
+    private WebElement closeKeyActionButton;
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
+    private WebElement anyKeyActionButton;
+    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
+    private WebElement caseNameFilterInputInRelatedCasesView;
+    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Identifier')]")
+    private WebElement alertIdFilterInputInRelatedAlertsView;
+    @FindBy(xpath = "//td[contains(@class,'filter') ]//input[contains(@title,'Status')]")
+    private WebElement alertStatusFilterInputInRelatedAlertsView;
+    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
+    private WebElement resetResultViewButton;
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+    @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
+    private WebElement statusLabel;
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
+    private WebElement refreshButton;
+    @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
+    private WebElement firstCurrentAlertStatus;
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFoundLabel;
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+    @FindBy(xpath = "//a[contains(@id,'CaseManagemen')]")
+    private WebElement caseManagementLabel;
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
+    private WebElement assignedTo;
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
+    private WebElement addAssociatedPartyHover;
+    @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
+    private WebElement caseIdentifier;
+    @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
+    private WebElement alternativeCaseIdentifier;
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    private WebElement saveButton;
+    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'AddNotes')]")
+    private WebElement saveNoteButton;
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+    @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
+    private WebElement updateCaseDetailsButton;
+    @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
+    private WebElement currentAlertButton;
+    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
+    private WebElement linkAlertToCurrentCaseButton;
+    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img")
+    private WebElement linkAlertToTheCaseButton;
+    @FindBy(xpath = "//img[@alt='MainActionButton']")
+    private WebElement mainActionHover;
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/span")
+    private WebElement contentSwitchHover;
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
+    private WebElement previousNextButton;
+    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
+    private WebElement userNameButton;
+    @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
+    private WebElement attachFileButton;
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_URL')]")
+    private WebElement chooseFileButton;
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+    @FindBy(xpath = "//span[contains(text(),'Submit')]")
+    private WebElement submitButton;
+    @FindBy(xpath = "//span[contains(@id,'LinkEmployeeToCase')]/img")
+    private WebElement linkEmployeeToCaseButton;
+    @FindBy(xpath = "//span[contains(@id,'ChangeCaseType')]")
+    private WebElement changeCaseTypeButton;
+    @FindBy(xpath = "//span[contains(@id,'AssociatedParties')]/img[contains(@alt,'Link another Associated Party')]")
+    private WebElement linkAssociatedPartyButton;
+    @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
+    private WebElement mainActionButton;
+    @FindBy(xpath = "(//img[contains(@alt,'Unlink')])[1]")
+    private WebElement firstUnlinkButton;
+    @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
+    private WebElement mainActionButtonLinkToCurrentCase;
+    @FindBy(xpath = "(//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')])[1]")
+    private WebElement addNoteButton;
+    @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
+    private WebElement firstUserNameButton;
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+    @FindBy(xpath = "//span[contains(@id,'CaseTask_NewCaseTask')]")
+    private WebElement newTaskButton;
+    @FindBy(xpath = "//span[contains(@id,'LinkAnotherCaseToTask')]/img")
+    private WebElement linkAnotherCaseToTaskButton;
+    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
+    private WebElement searchAlertId;
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_ALERT')]/a)[1]")
+    private WebElement firstAvailableToSelectAlert;
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]//a)[1]")
+    private WebElement firstAlert;
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/input")
+    private WebElement statusSubsearcher;
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/button")
+    private WebElement statusSubsearcherArrow;
+    @FindBy(xpath = "//img[contains(@alt,'Link another case to this case')]")
+    private WebElement linkCaseToCaseArrow;
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/CreateItem.png']]" + "/following-sibling::ul//a[@title" +
+            "='Create Personal Associated Party']/span")
+    private WebElement plusIconArrow;
+    @FindBy(xpath = "//img[@alt='Create Associated Party']")
+    private WebElement plusIconHover;
+    @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
+    private WebElement subjectsHover;
+    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]" + "/following-sibling::ul//a" +
+            "[@title='Create Personal Associated Party']")
+    private WebElement addAssoParty;
+    @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
+    private WebElement linkCustomerToCaseArrow;
+    @FindBy(xpath = "//span[contains(@id,'Accounts_LinkToCase')]/img")
+    private WebElement linkAccountToCaseArrow;
+    @FindBy(xpath = "//span/img[contains(@alt,'Link a card to the case')]")
+    private WebElement linkCardToCaseArrow;
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionToCase')]/img")
+    private WebElement linkTransactionToCaseArrow;
+    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
+    private WebElement selectTransactionViewArrow;
+    @FindBy(xpath = "(//td[@class=' check']/label)[1]")
+    private WebElement firstCheckbox;
+    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
+    private WebElement assignment;
+    @FindBy(xpath = "(//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(@target,'new')])[1]")
+    private WebElement firstAttachedDocumentName;
+    @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
+    private WebElement firstAttachedFilesRow;
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
+    private WebElement firstDeleteTrashIcon;
+    @FindBy(xpath = "(//span[contains(@class,'TypeSubType')])[2]")
+    private WebElement caseTypeSubType;
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropdown;
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]" + "[contains(text" +
+            "(),'Correspondent Banking')]")
+    private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
+    @FindBy(xpath = "//span[contains(@id, 'Correspondence')]/img")
+    private WebElement generateCorrespondenceButton;
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]" + "[contains(text" +
+            "(),'Suspicious Activity')]")
+    private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[text()='AML']")
+    private WebElement typeSubTypeDropdownOptionToSelectAml;
+    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(text(),'Suspicious Activity')]")
+    private WebElement typeSubTypeDropdownOptionToSelectAmlSa;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
+    private WebElement firstAvailableToSelectCustomerName;
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')])[1]")
+    private WebElement firstAvailableToSelectCustomerId;
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntitiesRow;
+    @FindBy(xpath = "//span[contains(@id,'_LinkCustomerButton')]/img")
+    private WebElement personIconLinkCustomer;
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement descriptionField;
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
+    private WebElement commentField;
+    @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
+    private WebElement minorGroupNameField;
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement userNameField;
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
+    private WebElement documentNameField;
+    @FindBy(xpath = "//input[contains(@name,'LASTNAME')]")
+    private WebElement associatedPartyLastNameField;
+    @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
+    private WebElement customerIdField;
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+    @FindBy(xpath = "//input[contains(@name,'ACCOUNT_NAME')]")
+    private WebElement accountNameField;
+    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
+    private WebElement cardNameField;
+    @FindBy(xpath = "//input[contains(@id,'EmployeeSearch_EmployeeId')]")
+    private WebElement employeeIdField;
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement createCaseNameField;
+    @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
+    private WebElement associatedPartyNameField;
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+    @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
+    private WebElement commentNoteField;
+    @FindBy(xpath = "//input[contains(@name,'SOURCE_TXN_NUM')]")
+    private WebElement transactionIdField;
+    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
+    private WebElement notificationMessageField;
+    @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
+    private WebElement firstAvailableToSelectAccount;
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransaction;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
+    private WebElement firstCardNumberAvailableToSelect;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
+    private WebElement firstEmployee;
+    @FindBy(xpath = "//span[contains(@id,'LinkEmployeeButton')]/img")
+    private WebElement personIconLinkEmployee;
+    @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkEmployee')]/img")
+    private WebElement linkEmployeeToNewCaseIcon;
+    @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
+    private WebElement firstEmployeeName;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    private WebElement firstAssociatedParty;
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOCIATED_PARTY')]/a)[1]")
+    private WebElement selectFirstAssociatedParty;
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerName;
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstTransactionId;
+    @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
+    private WebElement firstCardNumber;
+    @FindBy(xpath = "(//tr[contains(@id,'SummaryNotes')])[1]")
+    private WebElement firstNote;
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
+    private WebElement linkEmployeeToExistingCaseIcon;
+    @FindBy(xpath = "//span[contains(@id,'LinkExistingAssocPartyButton')]/img")
+    private WebElement personIconLinkAssoParty;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Account')]")
+    private WebElement accountsSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
+    private WebElement customersSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Transaction')]")
+    private WebElement transactionsSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cards')]")
+    private WebElement cardsSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Employees')]")
+    private WebElement employeesSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AssociatedParties')]")
+    private WebElement associatedPartySection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cases')]")
+    private WebElement casesSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
+    private WebElement tasksSection;
+    @FindBy(xpath = "(//tr[contains(@id,'EIM_WorkCaseTask')]//label)[1]")
+    private WebElement firstDeleteCheckbox;
+    @FindBy(xpath = "//div[@id='EIM_AssociatedCustomers_interactiveListTable_processing']")
+    private WebElement processing;
+    @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
+    private WebElement standardTransactionOption;
+    @FindBy(xpath = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(text(),'Entities')]")
+    private WebElement entitiesTab;
+    @FindBy(xpath = "//a[contains(@id,'Case')][contains(text(),'Transactions')]")
+    private WebElement transactionsTab;
+    @FindBy(xpath = "//a[contains(@id,'Case')][contains(text(),'Cards')]")
+    private WebElement cardsTab;
+    @FindBy(xpath = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(text(),'Subjects')]")
+    private WebElement subjectsTab;
+    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Other Associated Parties')]")
+    private WebElement otherAssociatedPartiesTab;
+    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Related Alerts')]")
+    private WebElement relatedAlertsTab;
+    @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
+    private WebElement currentAlertsTab;
+    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
+    private WebElement caseNameFilterCell;
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
+    private WebElement firstAvailableCase;
+    @FindBy(xpath = "(//td[contains(@class,'LINK_CODE')])[1]")
+    private WebElement firstLinkedType;
+    @FindBy(xpath = "//td[contains(@class,'CODE')]/a[contains(@id,'LinkedAs')]")
+    private WebElement firstLinkedTypeIcon;
+    @FindBy(xpath = "(//a[contains(@id,'Link')]/img[contains(@alt,'Linked As')])[1]")
+    private WebElement firstLinkedTypeCloud;
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]")
+    private WebElement linkedTypeDropdown;
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Suspect')]")
+    private WebElement linkedTypeSuspect;
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Unknown')]")
+    private WebElement linkedTypeUnknown;
+    @FindBy(xpath = "//span[contains(@id,'Update')][contains(text(),'Save')]")
+    private WebElement updateRelationshipType;
+    @FindBy(xpath = "//span[contains(@id,'Notification')]/img")
+    private WebElement sendNotificationIcon;
+    @FindBy(xpath = "(//tr[contains(@id,'ContentCommentaryrow')])[1]")
+    private WebElement firstNotificationRow;
+    @FindBy(xpath = "//input[contains(@name,'DUEDATE')]")
+    private WebElement taskDueDateTime;
+    @FindBy(xpath = "(//td[contains(@class,'Description')]/a)[1]")
+    private WebElement firstTaskDescription;
+    @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
+    private WebElement trashIcon;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AttachedFile')]")
+    private WebElement attachedFileSection;
+    @FindBy(xpath = "//img[contains(@alt,'Send email')]")
+    private WebElement sendEmailIcon;
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+    @FindBy(xpath = "//h3/a[contains(@id, 'CaseKeyActiontab')]")
+    private WebElement keyActionText;
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdFilterCell;
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
+    private WebElement associatedPartyNameFilterCell;
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntityRow;
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertRow;
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextResultPage;
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
+    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]" + "/following-sibling::span/span[contains(@class," +
+            "'text-field')]")
+    private WebElement caseReason;
+    @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnitDropdown;
+    @FindBy(xpath = "//select[contains(@name,'DOM_REP_REASON_CODE_PARENT')]")
+    private WebElement categoryDropdown;
+    @FindBy(xpath = "//span[contains(@class,'SubCategory')]//select[contains(@name,'DOM_REP_REASON_CODE')]")
+    private WebElement subCategoryDropdown;
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
+    @FindBy(xpath = "//input[contains(@name,'ALTERNATE_CASE_ID')]")
+    private WebElement alternativeIdentifier;
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement caseDueDate;
+    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
+    private WebElement auditButton;
+    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]" + "/following-sibling::span/span[contains(@class," +
+            "'text-field')]")
+    private WebElement casePriority;
+    @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
+    private WebElement editCaseActionRecord;
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
+    @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
+    private WebElement idFilterOfCustomersView;
+
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
     }
-
-    @FindBy(xpath = "//div[contains(@class,'success')]")
-    private WebElement successLabel;
-
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
-    private WebElement reopenKeyActionButton;
-
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
-    private WebElement closeKeyActionButton;
-
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
-    private WebElement anyKeyActionButton;
-
-    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
-    private WebElement caseNameFilterInputInRelatedCasesView;
-
-    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Identifier')]")
-    private WebElement alertIdFilterInputInRelatedAlertsView;
-
-    @FindBy(xpath = "//td[contains(@class,'filter') ]//input[contains(@title,'Status')]")
-    private WebElement alertStatusFilterInputInRelatedAlertsView;
-
-    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
-    private WebElement changeOrResetViewDropdown;
-
-    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
-    private WebElement resetResultViewButton;
-
-    @FindBy(xpath = "//a[contains(@id,'back')]")
-    private WebElement backButton;
-
-    @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
-    private WebElement statusLabel;
-
-    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
-    private WebElement attachedDocumentComment;
-
-    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
-    private WebElement refreshButton;
-
-    @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
-    private WebElement firstCurrentAlertStatus;
-
-    @FindBy(xpath = "//td[contains(text(),'No records found')]")
-    private WebElement noRecordsFoundLabel;
-
-    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
-    private WebElement noRowsFoundLabel;
-
-    @FindBy(xpath = "//a[contains(@id,'CaseManagemen')]")
-    private WebElement caseManagementLabel;
-
-    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
-    private WebElement assignedTo;
-
-    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
-    private WebElement unlinkIcon;
-
-    @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
-    private WebElement addAssociatedPartyHover;
-
-    @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
-    private WebElement caseIdentifier;
-
-    @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
-    private WebElement alternativeCaseIdentifier;
-
-    @FindBy(xpath = "//span[contains(text(),'Save')]")
-    private WebElement saveButton;
-
-    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'AddNotes')]")
-    private WebElement saveNoteButton;
-
-    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
-    private WebElement searchButton;
-
-    @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
-    private WebElement updateCaseDetailsButton;
-
-    @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
-    private WebElement currentAlertButton;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
-    private WebElement linkAlertToCurrentCaseButton;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img")
-    private WebElement linkAlertToTheCaseButton;
-
-    @FindBy(xpath = "//img[@alt='MainActionButton']")
-    private WebElement mainActionHover;
-
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/span")
-    private WebElement contentSwitchHover;
-
-    @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
-    private WebElement previousNextButton;
-
-    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement userNameButton;
-
-    @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
-    private WebElement attachFileButton;
-
-    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_URL')]")
-    private WebElement chooseFileButton;
-
-    @FindBy(xpath = "//span[contains(@id,'Continue')]")
-    private WebElement continueButton;
-
-    @FindBy(xpath = "//span[contains(text(),'Submit')]")
-    private WebElement submitButton;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkEmployeeToCase')]/img")
-    private WebElement linkEmployeeToCaseButton;
-
-    @FindBy(xpath = "//span[contains(@id,'ChangeCaseType')]")
-    private WebElement changeCaseTypeButton;
-
-    @FindBy(xpath = "//span[contains(@id,'AssociatedParties')]/img[contains(@alt,'Link another Associated Party')]")
-    private WebElement linkAssociatedPartyButton;
-
-    @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
-    private WebElement mainActionButton;
-
-    @FindBy(xpath = "(//img[contains(@alt,'Unlink')])[1]")
-    private WebElement firstUnlinkButton;
-
-    @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
-    private WebElement mainActionButtonLinkToCurrentCase;
-
-    @FindBy(xpath = "(//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')])[1]")
-    private WebElement addNoteButton;
-
-    @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
-    private WebElement firstUserNameButton;
-
-    @FindBy(xpath = "//span[contains(@id,'Send')]")
-    private WebElement sendButton;
-
-    @FindBy(xpath = "//span[contains(@id,'CaseTask_NewCaseTask')]")
-    private WebElement newTaskButton;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkAnotherCaseToTask')]/img")
-    private WebElement linkAnotherCaseToTaskButton;
-
-    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
-    private WebElement searchAlertId;
-
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'SELECT_ALERT')]/a)[1]")
-    private WebElement firstAvailableToSelectAlert;
-
-    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')]//a)[1]")
-    private WebElement firstAlert;
-
-    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/input")
-    private WebElement statusSubsearcher;
-
-    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/button")
-    private WebElement statusSubsearcherArrow;
-
-    @FindBy(xpath = "//img[contains(@alt,'Link another case to this case')]")
-    private WebElement linkCaseToCaseArrow;
-
-    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/CreateItem.png']]"
-            + "/following-sibling::ul//a[@title='Create Personal Associated Party']/span")
-    private WebElement plusIconArrow;
-
-    @FindBy(xpath = "//img[@alt='Create Associated Party']")
-    private WebElement plusIconHover;
-
-    @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
-    private WebElement subjectsHover;
-
-    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]"
-            + "/following-sibling::ul//a[@title='Create Personal Associated Party']")
-    private WebElement addAssoParty;
-
-    @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
-    private WebElement linkCustomerToCaseArrow;
-
-    @FindBy(xpath = "//span[contains(@id,'Accounts_LinkToCase')]/img")
-    private WebElement linkAccountToCaseArrow;
-
-    @FindBy(xpath = "//span/img[contains(@alt,'Link a card to the case')]")
-    private WebElement linkCardToCaseArrow;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkTransactionToCase')]/img")
-    private WebElement linkTransactionToCaseArrow;
-
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
-    private WebElement selectTransactionViewArrow;
-
-    @FindBy(xpath = "(//td[@class=' check']/label)[1]")
-    private WebElement firstCheckbox;
-
-    @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
-    private WebElement assignment;
-
-    @FindBy(xpath = "(//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(@target,'new')])[1]")
-    private WebElement firstAttachedDocumentName;
-
-    @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
-    private WebElement firstAttachedFilesRow;
-
-    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
-    private WebElement firstDeleteTrashIcon;
-
-    @FindBy(xpath = "(//span[contains(@class,'TypeSubType')])[2]")
-    private WebElement caseTypeSubType;
-
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]")
-    private WebElement typeSubTypeDropdown;
-
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
-            + "[contains(text(),'Correspondent Banking')]")
-    private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
-
-    @FindBy(xpath = "//span[contains(@id, 'Correspondence')]/img")
-    private WebElement generateCorrespondenceButton;
-
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
-            + "[contains(text(),'Suspicious Activity')]")
-    private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
-
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[text()='AML']")
-    private WebElement typeSubTypeDropdownOptionToSelectAml;
-
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(text(),'Suspicious Activity')]")
-    private WebElement typeSubTypeDropdownOptionToSelectAmlSa;
-
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
-    private WebElement firstAvailableToSelectCustomerName;
-
-    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')])[1]")
-    private WebElement firstAvailableToSelectCustomerId;
-
-    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
-    private WebElement firstEntitiesRow;
-
-    @FindBy(xpath = "//span[contains(@id,'_LinkCustomerButton')]/img")
-    private WebElement personIconLinkCustomer;
-
-    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
-    private WebElement descriptionField;
-
-    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
-    private WebElement commentField;
-
-    @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
-    private WebElement minorGroupNameField;
-
-    @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement userNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
-    private WebElement documentNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'LASTNAME')]")
-    private WebElement associatedPartyLastNameField;
-
-    @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
-    private WebElement customerIdField;
-
-    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
-    private WebElement caseNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'ACCOUNT_NAME')]")
-    private WebElement accountNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
-    private WebElement cardNameField;
-
-    @FindBy(xpath = "//input[contains(@id,'EmployeeSearch_EmployeeId')]")
-    private WebElement employeeIdField;
-
-    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
-    private WebElement caseDescriptionField;
-
-    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
-    private WebElement createCaseNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
-    private WebElement associatedPartyNameField;
-
-    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
-    private WebElement caseIdField;
-
-    @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
-    private WebElement commentNoteField;
-
-    @FindBy(xpath = "//input[contains(@name,'SOURCE_TXN_NUM')]")
-    private WebElement transactionIdField;
-
-    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
-    private WebElement notificationMessageField;
-
-    @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
-    private WebElement firstAvailableToSelectAccount;
-
-    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
-    private WebElement firstAvailableTransaction;
-
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
-    private WebElement firstCardNumberAvailableToSelect;
-
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
-    private WebElement firstEmployee;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkEmployeeButton')]/img")
-    private WebElement personIconLinkEmployee;
-
-    @FindBy(xpath = "//span[contains(@id,'CreateNewCaseLinkEmployee')]/img")
-    private WebElement linkEmployeeToNewCaseIcon;
-
-    @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
-    private WebElement firstEmployeeName;
-
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
-    private WebElement firstCaseName;
-
-    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
-    private WebElement firstAssociatedParty;
-
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_ASSOCIATED_PARTY')]/a)[1]")
-    private WebElement selectFirstAssociatedParty;
-
-    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
-    private WebElement firstCustomerName;
-
-    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
-    private WebElement firstTransactionId;
-
-    @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
-    private WebElement firstCardNumber;
-
-    @FindBy(xpath = "(//tr[contains(@id,'SummaryNotes')])[1]")
-    private WebElement firstNote;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
-    private WebElement linkEmployeeToExistingCaseIcon;
-
-    @FindBy(xpath = "//span[contains(@id,'LinkExistingAssocPartyButton')]/img")
-    private WebElement personIconLinkAssoParty;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Account')]")
-    private WebElement accountsSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
-    private WebElement customersSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Transaction')]")
-    private WebElement transactionsSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cards')]")
-    private WebElement cardsSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Employees')]")
-    private WebElement employeesSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AssociatedParties')]")
-    private WebElement associatedPartySection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cases')]")
-    private WebElement casesSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
-    private WebElement tasksSection;
-
-    @FindBy(xpath = "(//tr[contains(@id,'EIM_WorkCaseTask')]//label)[1]")
-    private WebElement firstDeleteCheckbox;
-
-    @FindBy(xpath = "//div[@id='EIM_AssociatedCustomers_interactiveListTable_processing']")
-    private WebElement processing;
-
-    @FindBy(xpath = "//a[contains(@title,'Select Transactions')]/span")
-    private WebElement standardTransactionOption;
-
-    @FindBy(xpath = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(text(),'Entities')]")
-    private WebElement entitiesTab;
-
-    @FindBy(xpath = "//a[contains(@id,'Case')][contains(text(),'Transactions')]")
-    private WebElement transactionsTab;
-
-    @FindBy(xpath = "//a[contains(@id,'Case')][contains(text(),'Cards')]")
-    private WebElement cardsTab;
-
-    @FindBy(xpath = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(text(),'Subjects')]")
-    private WebElement subjectsTab;
-
-    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Other Associated Parties')]")
-    private WebElement otherAssociatedPartiesTab;
-
-    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Related Alerts')]")
-    private WebElement relatedAlertsTab;
-
-    @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
-    private WebElement currentAlertsTab;
-
-    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
-    private WebElement caseNameFilterCell;
-
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
-    private WebElement firstAvailableCase;
-
-    @FindBy(xpath = "(//td[contains(@class,'LINK_CODE')])[1]")
-    private WebElement firstLinkedType;
-
-    @FindBy(xpath = "//td[contains(@class,'CODE')]/a[contains(@id,'LinkedAs')]")
-    private WebElement firstLinkedTypeIcon;
-
-    @FindBy(xpath = "(//a[contains(@id,'Link')]/img[contains(@alt,'Linked As')])[1]")
-    private WebElement firstLinkedTypeCloud;
-
-    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]")
-    private WebElement linkedTypeDropdown;
-
-    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Suspect')]")
-    private WebElement linkedTypeSuspect;
-
-    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Unknown')]")
-    private WebElement linkedTypeUnknown;
-
-    @FindBy(xpath = "//span[contains(@id,'Update')][contains(text(),'Save')]")
-    private WebElement updateRelationshipType;
-
-    @FindBy(xpath = "//span[contains(@id,'Notification')]/img")
-    private WebElement sendNotificationIcon;
-
-    @FindBy(xpath = "(//tr[contains(@id,'ContentCommentaryrow')])[1]")
-    private WebElement firstNotificationRow;
-
-    @FindBy(xpath = "//input[contains(@name,'DUEDATE')]")
-    private WebElement taskDueDateTime;
-
-    @FindBy(xpath = "(//td[contains(@class,'Description')]/a)[1]")
-    private WebElement firstTaskDescription;
-
-    @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
-    private WebElement trashIcon;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
-    private WebElement emailsSection;
-
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AttachedFile')]")
-    private WebElement attachedFileSection;
-
-    @FindBy(xpath = "//img[contains(@alt,'Send email')]")
-    private WebElement sendEmailIcon;
-
-    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
-    private WebElement addresseeField;
-
-    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
-    private WebElement messageBodyField;
-
-    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
-    private WebElement nextPageButton;
-
-    @FindBy(xpath = "//h3/a[contains(@id, 'CaseKeyActiontab')]")
-    private WebElement keyActionText;
-
-    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
-    private WebElement alertIdFilterCell;
-
-    @FindBy(xpath = "//input[contains(@title,'Name')]")
-    private WebElement associatedPartyNameFilterCell;
-
-    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
-    private WebElement firstEntityRow;
-
-    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
-    private WebElement firstAlertRow;
-
-    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
-    private WebElement nextResultPage;
-
-    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
-    private WebElement reasonDropdown;
-
-    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]"
-            + "/following-sibling::span/span[contains(@class,'text-field')]")
-    private WebElement caseReason;
-
-    @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
-    private WebElement orgUnitDropdown;
-
-    @FindBy(xpath = "//select[contains(@name,'DOM_REP_REASON_CODE_PARENT')]")
-    private WebElement categoryDropdown;
-
-    @FindBy(xpath = "//span[contains(@class,'SubCategory')]//select[contains(@name,'DOM_REP_REASON_CODE')]")
-    private WebElement subCategoryDropdown;
-
-    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
-    private WebElement riskDropdown;
-
-    @FindBy(xpath = "//input[contains(@name,'ALTERNATE_CASE_ID')]")
-    private WebElement alternativeIdentifier;
-
-    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
-    private WebElement caseDueDate;
-
-    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
-    private WebElement auditButton;
-
-    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]"
-            + "/following-sibling::span/span[contains(@class,'text-field')]")
-    private WebElement casePriority;
-
-    @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
-    private WebElement editCaseActionRecord;
-
-    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
-    private WebElement disabledNextPageButton;
-
-    @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
-    private WebElement idFilterOfCustomersView;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -591,9 +425,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isAppropriateLinkedAlertStatusPresent(String status) {
         int row = 1;
         while (row <= 20) {
-            String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('"
-                    + " ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
+            String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('" + " " +
+                    "',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
             waits.waitForElementVisibility(By.xpath(path));
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
@@ -613,8 +446,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
-        String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + scenarioDataContainer.getValue(
+                "sampleText") + "')]";
         return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
     }
 
@@ -721,12 +554,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     private void keyAction(WebElement action) {
         waits.waitForElementToBeClickable(action);
-        new Actions(driver)
-                .moveToElement(action)
-                .pause(3000)
-                .click(action)
-                .build()
-                .perform();
+        new Actions(driver).moveToElement(action).pause(3000).click(action).build().perform();
     }
 
     public void selectCaseKeyAction(String action) {
@@ -757,8 +585,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("cardNumber") + "')]";
+            String path =
+                    "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                            "cardNumber") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -784,8 +613,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (user.equals("admin")) {
             user = "admin lastname";
         }
-        String path = "//span[label[contains(text(),'Assigned To')]]"
-                + "/following-sibling::span/span[contains(text(),'" + user + "')]";
+        String path = "//span[label[contains(text(),'Assigned To')]]" + "/following-sibling::span/span[contains(text" +
+                "(),'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -805,8 +634,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedDocumentPresentOnCasePage() {
-        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')"
-                + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
+        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')" + "and " +
+                "contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -821,8 +650,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToChangeCaseTypeFields() {
         waits.waitForElementToBeClickableAndClick(typeSubTypeDropdown);
-        if (utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlCb)
-                || utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlSa)) {
+        if (utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlCb) || utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlSa)) {
             waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAml);
             scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAml.getText());
         } else {
@@ -856,8 +684,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedTypeSubTypePresent() {
-        String path = "//span[contains(@class,'TypeSubType')]/span[contains(text(),'"
-                + scenarioDataContainer.getValue("typeSubType") + "')]";
+        String path =
+                "//span[contains(@class,'TypeSubType')]/span[contains(text(),'" + scenarioDataContainer.getValue(
+                        "typeSubType") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -872,9 +701,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementInvisibility(processing);
         }
         Actions action = new Actions(driver);
-        action.moveToElement(subjectsHover)
-                .build()
-                .perform();
+        action.moveToElement(subjectsHover).build().perform();
         String path = "//a[contains(@id,'EIM_ViewAssemble')]/span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -883,9 +710,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForProcessingToFinish(processingTable);
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
-        action.moveToElement(plusIconHover)
-                .build()
-                .perform();
+        action.moveToElement(plusIconHover).build().perform();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -907,8 +732,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isAssociatedPartyPresentOnPage(String associatedPartyName) {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + associatedPartyName + "')]";
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + associatedPartyName +
+                "')]";
         boolean isPresent = utils.isElementPresent(By.xpath(path));
         while (!isPresent && goToNextPageIfExists()) {
             waits.waitForElementVisibility(getHeader());
@@ -927,9 +752,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickPersonIconToAddAssociatedParty(String option) {
         Actions action = new Actions(driver);
-        action.moveToElement(addAssociatedPartyHover)
-                .build()
-                .perform();
+        action.moveToElement(addAssociatedPartyHover).build().perform();
         waits.waitForElementToBeClickableAndClick(addAssoParty);
     }
 
@@ -971,8 +794,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+            String path =
+                    "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                            "customerName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -983,16 +807,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID') and contains(text(),'"
-                    + scenarioDataContainer.getValue("customerId") + "')]";
+            String path =
+                    "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID') and contains(text(),'" + scenarioDataContainer.getValue("customerId") + "')]";
             waits.waitForProcessingToFinish(processingTable);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedCustomer() {
-        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
+        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                "customerName") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -1015,16 +839,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("accountId") + "')]";
+            String path =
+                    "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'" + scenarioDataContainer.getValue("accountId") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedAccount() {
-        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("accountId") + "')]";
+        String path =
+                "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'" + scenarioDataContainer.getValue("accountId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1071,16 +895,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("transactionId") + "')]";
+            String path =
+                    "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                            "transactionId") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedTransaction() {
-        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("transactionId") + "')]";
+        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                "transactionId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1106,8 +931,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedCard() {
-        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("cardNumber") + "')]";
+        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                "cardNumber") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1137,8 +962,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("employeeName") + "')]";
+            String path =
+                    "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                            "employeeName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1198,8 +1024,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectAnotherCaseThanRememberedOneAndSaveItsName() {
         waits.waitForProcessingToFinish(processingTable);
-        By caseNameToAvoidXpath = By.xpath("(//td[contains(@class,'SELECT_CASE')]/a[not(contains(@title,'"
-                + scenarioDataContainer.getValue("caseName") + "'))])[1]");
+        By caseNameToAvoidXpath =
+                By.xpath("(//td[contains(@class,'SELECT_CASE')]/a[not(contains(@title,'" + scenarioDataContainer.getValue("caseName") + "'))])[1]");
         String newCaseName = driver.findElement(caseNameToAvoidXpath).getText();
         scenarioDataContainer.putValue("caseName", newCaseName);
         waits.waitForElementToBeClickableAndClick(caseNameToAvoidXpath);
@@ -1231,9 +1057,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -1249,8 +1073,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedAssociatedParty() {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        String path =
+                "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + scenarioDataContainer.getValue("associatedPartyName") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1266,8 +1090,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void generateCorrespondence(String template) {
         waits.waitForElementToBeClickableAndClick(generateCorrespondenceButton);
-        By radioButtonPath = By.xpath("//input[@type='radio']/following-sibling::label[contains(text(), '"
-                + template + "')]");
+        By radioButtonPath =
+                By.xpath("//input[@type='radio']/following-sibling::label[contains(text(), '" + template + "')]");
         waits.waitForElementToBeClickableAndClick(radioButtonPath);
         waits.waitForElementToBeClickableAndClick(continueButton);
     }
@@ -1316,9 +1140,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
             Actions actions = new Actions(driver);
-            actions.moveToElement(contentSwitchHover)
-                    .build()
-                    .perform();
+            actions.moveToElement(contentSwitchHover).build().perform();
             waits.waitForElementToBeClickableAndClick(standardTransactionOption);
             waits.waitForElementVisibility(transactionIdField);
             transactionIdField.clear();
@@ -1326,9 +1148,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             searchButton.click();
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(firstTransactionId);
-            actions.moveToElement(mainActionHover)
-                    .build()
-                    .perform();
+            actions.moveToElement(mainActionHover).build().perform();
             waits.waitForElementToBeClickableAndClick(mainActionButtonLinkToCurrentCase);
             waits.waitForElementToBeClickableAndClick(entitiesTab);
             waits.waitForElementToBeClickableAndClick(transactionsTab);
@@ -1391,8 +1211,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectNotePresent() {
-        String path = "//td[contains(@class,'Note')]/textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Note')]/textarea[contains(text(),'" + scenarioDataContainer.getValue(
+                "sampleText") + "')]";
         waits.waitForElementVisibility(firstNote);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1534,8 +1354,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedRelationshipTypePresent() {
-        String path = "//tr[1]/td[contains(@class,'LINK_CODE')][contains(text(),'"
-                + scenarioDataContainer.getValue("linkedType") + "')]";
+        String path = "//tr[1]/td[contains(@class,'LINK_CODE')][contains(text(),'" + scenarioDataContainer.getValue(
+                "linkedType") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1549,14 +1369,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         boolean isCurrentRelationshipDifferentThanPreviousOne = !firstLinkedTypeText.equals(previousLinkedTypeText);
         boolean isCurrentRelationshipAsExpected = firstLinkedTypeText.equals(expectedLinkedTypeText);
         if (!isCurrentRelationshipDifferentThanPreviousOne) {
-            logger.error("Current relationship type is not different that the previous one. "
-                    + "Previous relationship type: '" + previousLinkedTypeText + "' Current relationship type: '"
-                    + firstLinkedTypeText + "'");
+            logger.error("Current relationship type is not different that the previous one. " + "Previous " +
+                    "relationship type: '" + previousLinkedTypeText + "' Current relationship type: '" + firstLinkedTypeText + "'");
         }
         if (!isCurrentRelationshipAsExpected) {
-            logger.error("Current relationship type is not as expected. "
-                    + "Expected relationship type: '" + expectedLinkedTypeText + "' Current relationship type: '"
-                    + firstLinkedTypeText + "'");
+            logger.error("Current relationship type is not as expected. " + "Expected relationship type: '" + expectedLinkedTypeText + "' Current relationship type: '" + firstLinkedTypeText + "'");
         }
         return isCurrentRelationshipDifferentThanPreviousOne && isCurrentRelationshipAsExpected;
     }
@@ -1604,8 +1421,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'CommentaryNote')]/textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path =
+                "//td[contains(@class,'CommentaryNote')]/textarea[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNotificationRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1624,8 +1441,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isTaskPresent() {
-        String path = "//td[contains(@class,'CaseTask_Description')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("taskDescription") + "')]";
+        String path =
+                "//td[contains(@class,'CaseTask_Description')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                        "taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1661,8 +1479,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
-            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                    + caseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1699,8 +1516,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isEmailPresent() {
         waits.waitForElementVisibility(emailsSection);
-        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
-                + scenarioDataContainer.getValue("messageBody") + "')]";
+        String path =
+                "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer.getValue(
+                        "messageBody") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1736,8 +1554,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectRememberedAlert() {
         waits.waitForProcessingToFinish(processingTable);
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+        String path =
+                "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                        "alertId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1751,8 +1570,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedAlertIdPresent() {
         Thread currentThread = Thread.currentThread();
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+        String path =
+                "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue(
+                        "alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1765,15 +1585,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         boolean found = false;
         while (!found) {
             for (int i = 1; i < 21; i++) {
-                String firstNotLockedRecordPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
-                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
-                String firstNotLockedAlertIdPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i
-                        + "]/td[contains(@class,'SELECT_ALERT')]/a";
+                String firstNotLockedRecordPath =
+                        "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class," +
+                                "'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAlertIdPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i +
+                        "]/td[contains(@class,'SELECT_ALERT')]/a";
                 waits.waitForElementToBeClickable(firstAvailableToSelectAlert);
                 if (!utils.isElementPresent(By.xpath(firstNotLockedRecordPath)) && i == 20) {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
-                } else if (utils.isElementPresent(By.xpath(firstNotLockedRecordPath))
-                        && utils.isElementPresent(By.xpath(firstNotLockedAlertIdPath))) {
+                } else if (utils.isElementPresent(By.xpath(firstNotLockedRecordPath)) && utils.isElementPresent(By.xpath(firstNotLockedAlertIdPath))) {
                     getAlertId(i);
                     waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAlertIdPath));
                     found = true;
@@ -1784,8 +1604,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     private String getAlertId(int i) {
-        String alertId = driver.findElement(By.xpath("//table/tbody/tr["
-                + i + "]//td[contains(@class,'ALERT')]/a")).getText();
+        String alertId =
+                driver.findElement(By.xpath("//table/tbody/tr[" + i + "]//td[contains(@class,'ALERT')]/a")).getText();
         if (alertId.startsWith("Select:")) {
             alertId = alertId.substring(7);
         }
@@ -1960,8 +1780,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (value != null) {
                 switch (field) {
                     case "Name":
-                        value = value.equals("rememberedName")
-                                ? scenarioDataContainer.getValue("caseName") : value;
+                        value = value.equals("rememberedName") ? scenarioDataContainer.getValue("caseName") : value;
                         caseNameFilterInputInRelatedCasesView.sendKeys(value);
                         caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
                         break;
@@ -1983,8 +1802,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (value != null) {
                 switch (field) {
                     case "Alert ID":
-                        value = value.equals("remembered")
-                                ? scenarioDataContainer.getValue("alertId") : value;
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         alertIdFilterInputInRelatedAlertsView.sendKeys(value);
                         alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
                         break;
@@ -2010,8 +1828,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (value != null) {
                 switch (field) {
                     case "Alert ID":
-                        value = value.equals("remembered")
-                                ? scenarioDataContainer.getValue("alertId") : value;
+                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
                         alertIdFilterInputInRelatedAlertsView.sendKeys(value);
                         alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
                         break;
@@ -2036,8 +1853,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (value != null) {
                 switch (field) {
                     case "customerId":
-                        value = value.equals("rememberedCustomerId")
-                                ? scenarioDataContainer.getValue("customerId") : value;
+                        value = value.equals("rememberedCustomerId") ? scenarioDataContainer.getValue("customerId") :
+                                value;
                         waits.waitForProcessingToFinish(processingTable);
                         idFilterOfCustomersView.sendKeys(value);
                         idFilterOfCustomersView.sendKeys(Keys.ENTER);
@@ -2048,6 +1865,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 }
             }
         }
+    }
+
+    public String getAssignedByValue() {
+        return assignedBy.getAttribute("value");
     }
 }
 

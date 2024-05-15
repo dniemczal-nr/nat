@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 01 - Create a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Checking if the user with permissions can create a case
-    When I log into NetReveal as "admin"
+  Scenario Outline: Checking if the user with permissions can create a case
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
@@ -23,3 +23,7 @@ Feature: 05 SP Case IC Workflows - 01 - Create a S&P Case functionality
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
+
+    Examples:
+      | user  |
+      | admin |
