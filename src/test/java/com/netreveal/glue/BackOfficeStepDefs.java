@@ -331,6 +331,12 @@ public class BackOfficeStepDefs {
         customerDetailsPage.selectFirstAvailableCustomer();
     }
 
+    @When("^I filter linked Customers with remembered Customer ID on Customer Details Page$")
+    public void iFilterLinkedCustomersWithRememberedCustomerIdOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.filterForRememberedLinkedCustomerId();
+    }
+
     @Then("^I assert that selected Customer is linked to Customer on Customer Details Page$")
     public void iAssertThatSelectedCustomerIsLinkedToCustomerOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -1328,7 +1334,7 @@ public class BackOfficeStepDefs {
     public void iAttachDocumentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.fillRequiredToAttachFileFields();
-        associatedPartyDetailsPage.clickSave();
+        associatedPartyDetailsPage.clickSaveAttachment();
     }
 
     @Then("^I assert that remembered document is present on Associated Party Details Page$")
