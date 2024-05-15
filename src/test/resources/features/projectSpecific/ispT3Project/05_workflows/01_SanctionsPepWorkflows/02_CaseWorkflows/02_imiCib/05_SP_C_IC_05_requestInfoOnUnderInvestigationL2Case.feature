@@ -15,10 +15,10 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value           |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Status        | <status>        |
-      | Date From     | 01/05/2009      |
+      | field         | value                  |
+      | Type/Sub-Type | Sanctions & PEP        |
+      | Status        | Under Investigation L2 |
+      | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Request Info"
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
@@ -26,14 +26,9 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I assert that Case status is "Pending RFI" on Case Details Page
 
     Examples:
-      | user         | status                 |
-      | nmL2FiuacHo1 | Under Investigation L2 |
-      | nmL2FiuacHo1 | Pending RFI            |
-      | nmL2FiuacHo1 | Block Proposed L2      |
-      | nmL2FiuacHo1 | Block Investigation L3 |
-      | nmL2FiuacHo1 | Case QA                |
-      | nmL2FiuacHo1 | To Be Escalated To L3  |
-      | nmL2FiuacHo1 | Under Investigation L3 |
+      | user            |
+      | nmL2FiuacHo1    |
+      | nmL3amlOfficer1 |
 
 
 
