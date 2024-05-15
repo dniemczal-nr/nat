@@ -1,0 +1,30 @@
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_C_IC_07 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@T3Workflows
+@T3_SP_C_IC_Workflows
+@T3_05_SP_C_IC_07
+  #  DEL-07 Chapter: 2.6.3.7
+  # Can be done by NM L2 FIUAC HO
+Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case functionality
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if the user with permissions can propose block retrieval for a case
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                  |
+      | Type/Sub-Type | Sanctions & PEP        |
+      | Status        | Under Investigation L2 |
+      | Date From     | 01/05/2009             |
+    Then I click on first Case Name to see Case Details on all Cases Page
+    And I select key action type: "Information Received"
+    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+    And I assert that Workflow completion success message is visible on Case Details Page
+    And I assert that Case status is "Under Investigation L2" on Case Details Page
+
+    Examples:
+      | user         |
+      | nmL2FiuacHo1 |
