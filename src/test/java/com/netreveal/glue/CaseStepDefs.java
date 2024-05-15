@@ -24,9 +24,9 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {

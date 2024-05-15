@@ -30,16 +30,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement anyKeyActionButton;
     @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
     private WebElement caseNameFilterInputInRelatedCasesView;
-    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Identifier')]")
-    private WebElement alertIdFilterInputInRelatedAlertsView;
-    @FindBy(xpath = "//td[contains(@class,'filter') ]//input[contains(@title,'Status')]")
-    private WebElement alertStatusFilterInputInRelatedAlertsView;
     @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
     private WebElement changeOrResetViewDropdown;
     @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
     private WebElement resetResultViewButton;
-    @FindBy(xpath = "//a[contains(@id,'back')]")
-    private WebElement backButton;
     @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
     private WebElement statusLabel;
     @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
@@ -88,8 +82,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement userNameButton;
     @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
     private WebElement attachFileButton;
-    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_URL')]")
-    private WebElement chooseFileButton;
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
     @FindBy(xpath = "//span[contains(text(),'Submit')]")
@@ -128,9 +120,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement statusSubsearcherArrow;
     @FindBy(xpath = "//img[contains(@alt,'Link another case to this case')]")
     private WebElement linkCaseToCaseArrow;
-    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/CreateItem.png']]" + "/following-sibling::ul//a[@title" +
-            "='Create Personal Associated Party']/span")
-    private WebElement plusIconArrow;
     @FindBy(xpath = "//img[@alt='Create Associated Party']")
     private WebElement plusIconHover;
     @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
@@ -146,8 +135,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement linkCardToCaseArrow;
     @FindBy(xpath = "//span[contains(@id,'LinkTransactionToCase')]/img")
     private WebElement linkTransactionToCaseArrow;
-    @FindBy(xpath = "//a[contains(@title,'Select View')]/img")
-    private WebElement selectTransactionViewArrow;
     @FindBy(xpath = "(//td[@class=' check']/label)[1]")
     private WebElement firstCheckbox;
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]")
@@ -190,8 +177,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement minorGroupNameField;
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement userNameField;
-    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
-    private WebElement documentNameField;
     @FindBy(xpath = "//input[contains(@name,'LASTNAME')]")
     private WebElement associatedPartyLastNameField;
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
@@ -220,8 +205,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement notificationMessageField;
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableToSelectAccount;
-    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
-    private WebElement firstAvailableTransaction;
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
     private WebElement firstCardNumberAvailableToSelect;
     @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
@@ -260,8 +243,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement cardsSection;
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Employees')]")
     private WebElement employeesSection;
-    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AssociatedParties')]")
-    private WebElement associatedPartySection;
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cases')]")
     private WebElement casesSection;
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
@@ -522,12 +503,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToCurrentCaseButton);
     }
 
-    public void getFirstAlertId() {
-        waits.waitForElementVisibility(previousNextButton);
-        String alertId = firstAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
-    }
-
     public void clickOnCurrentAlertsTab() {
         waits.waitForElementToBeClickableAndClick(currentAlertsTab);
     }
@@ -561,15 +536,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {
-            case "Close":
-                keyAction(closeKeyActionButton);
-                break;
-            case "Re-Open":
-                keyAction(reopenKeyActionButton);
-                break;
-            default:
-                System.out.println("Action not found");
-                break;
+            case "Close" -> keyAction(closeKeyActionButton);
+            case "Re-Open" -> keyAction(reopenKeyActionButton);
+            default -> System.out.println("Action not found");
         }
     }
 
@@ -663,10 +632,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         utils.clickElementUntilIsPresented(unlinkIcon, initCommonNetRevealPage().getErrorOrWarningMessageWebElement());
     }
 
-    public void clickAttachFileButton() {
-        waits.waitForElementToBeClickableAndClick(attachFileButton);
-    }
-
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
         String fileName = "Test.jpg";
@@ -750,7 +715,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return disabledNextPageButtonNotExists;
     }
 
-    public void clickPersonIconToAddAssociatedParty(String option) {
+    public void clickPersonIconToAddAssociatedParty() {
         Actions action = new Actions(driver);
         action.moveToElement(addAssociatedPartyHover).build().perform();
         waits.waitForElementToBeClickableAndClick(addAssoParty);
@@ -867,13 +832,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         searchButton.click();
     }
 
-    public void findTransactionById(String id) {
-        waits.waitForElementVisibility(transactionIdField);
-        accountNameField.clear();
-        accountNameField.sendKeys(id);
-        searchButton.click();
-    }
-
     public void getFirstAvailableAccountName() {
         String firstAccountName = firstAvailableToSelectAccount.getText();
         String accountName = firstAccountName.substring(7);
@@ -883,11 +841,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectFirstAvailableAccount() {
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
-    }
-
-    public void selectFirstAvailableTransaction() {
-        waits.waitForElementVisibility(firstEntitiesRow);
-        waits.waitForElementToBeClickableAndClick(firstAvailableTransaction);
     }
 
     public boolean isRememberedTransactionPresent() {
@@ -1222,7 +1175,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
-        int i = 2;
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
@@ -1263,8 +1215,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCaseNamePresent() {
-        int i = 2;
-        Boolean found = false;
         waits.waitForElementVisibility(casesSection);
         waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
@@ -1384,23 +1334,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectUserToWhomNotificationWillBeSent(String user) {
         switch (user) {
-            case "admin":
-                user = "admin lastname";
-                break;
-            case "relationship_manager":
-                user = "ISP Relationship Manager";
-                break;
-            case "aml_governance":
-                user = "Governance Audit";
-                break;
-            case "aml_governance2":
-                user = "Governance2";
-                break;
-            case "group_delegate":
-                user = "delegate2";
-                break;
-            default:
-                break;
+            case "admin" -> user = "admin lastname";
+            case "relationship_manager" -> user = "ISP Relationship Manager";
+            case "aml_governance" -> user = "Governance Audit";
+            case "aml_governance2" -> user = "Governance2";
+            case "group_delegate" -> user = "delegate2";
+            default -> {
+            }
         }
         waits.waitForElementVisibility(userNameField);
         userNameField.clear();
@@ -1569,7 +1509,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAlertIdPresent() {
-        Thread currentThread = Thread.currentThread();
         String path =
                 "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue(
                         "alertId") + "')]";
@@ -1778,67 +1717,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             String value = aList.get("value");
 
             if (value != null) {
-                switch (field) {
-                    case "Name":
-                        value = value.equals("rememberedName") ? scenarioDataContainer.getValue("caseName") : value;
-                        caseNameFilterInputInRelatedCasesView.sendKeys(value);
-                        caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
-                }
-            }
-        }
-    }
-
-    public void applyFiltersToRelatedAlertsView(List<Map<String, String>> mapList) {
-        resetResultView();
-        waits.waitForProcessingToFinish(processingTable);
-        for (Map<String, String> aList : mapList) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-
-            if (value != null) {
-                switch (field) {
-                    case "Alert ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
-                        alertIdFilterInputInRelatedAlertsView.sendKeys(value);
-                        alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
-                        break;
-                    case "Status":
-                        alertStatusFilterInputInRelatedAlertsView.sendKeys(value);
-                        alertStatusFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
-                }
-            }
-        }
-    }
-
-    public void applyFiltersToCurrentAlertsView(List<Map<String, String>> mapList) {
-        resetResultView();
-        waits.waitForProcessingToFinish(processingTable);
-        for (Map<String, String> aList : mapList) {
-            String field = aList.get("field");
-            String value = aList.get("value");
-
-            if (value != null) {
-                switch (field) {
-                    case "Alert ID":
-                        value = value.equals("remembered") ? scenarioDataContainer.getValue("alertId") : value;
-                        alertIdFilterInputInRelatedAlertsView.sendKeys(value);
-                        alertIdFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
-                        break;
-                    case "Status":
-                        alertStatusFilterInputInRelatedAlertsView.sendKeys(value);
-                        alertStatusFilterInputInRelatedAlertsView.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
+                if (field.equals("Name")) {
+                    value = value.equals("rememberedName") ? scenarioDataContainer.getValue("caseName") : value;
+                    caseNameFilterInputInRelatedCasesView.sendKeys(value);
+                    caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
+                } else {
+                    logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
                 }
             }
         }
@@ -1851,17 +1735,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             String value = aList.get("value");
 
             if (value != null) {
-                switch (field) {
-                    case "customerId":
-                        value = value.equals("rememberedCustomerId") ? scenarioDataContainer.getValue("customerId") :
-                                value;
-                        waits.waitForProcessingToFinish(processingTable);
-                        idFilterOfCustomersView.sendKeys(value);
-                        idFilterOfCustomersView.sendKeys(Keys.ENTER);
-                        break;
-                    default:
-                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
-                        break;
+                if (field.equals("customerId")) {
+                    value = value.equals("rememberedCustomerId") ? scenarioDataContainer.getValue("customerId") :
+                            value;
+                    waits.waitForProcessingToFinish(processingTable);
+                    idFilterOfCustomersView.sendKeys(value);
+                    idFilterOfCustomersView.sendKeys(Keys.ENTER);
+                } else {
+                    logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
                 }
             }
         }

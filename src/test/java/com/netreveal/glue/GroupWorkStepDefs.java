@@ -1586,7 +1586,7 @@ public class GroupWorkStepDefs {
     @When("^I add personal Associated Party by clicking person icon in Subjects tab on Case Details Page$")
     public void iAddPersonalAssociatedPartyByClickingPersonIconInSubjectsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickPersonIconToAddAssociatedParty("Personal");
+        caseDetailsPage.clickPersonIconToAddAssociatedParty();
         caseDetailsPage.fillRequiredToAddPersonalAssociatedPartyField();
         caseDetailsPage.clickSubmit();
     }
