@@ -11,7 +11,6 @@ Feature: 01 Processing batch files for AML regression set
     When I increment endofday by one for orgUnit code: "<orgunit>"
     And I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     And I insert file "<filename>" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
-    And I wait here for: "180" seconds
 
     Examples:
       | filename                           | filepath                        | orgunit |
