@@ -21,12 +21,11 @@ import static org.hamcrest.core.IsCollectionContaining.hasItem;
 import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class CaseStepDefs {
+    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
-
-    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
