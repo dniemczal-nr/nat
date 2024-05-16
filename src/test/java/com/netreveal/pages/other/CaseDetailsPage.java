@@ -392,10 +392,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void getCaseIdFromMainContent() {
+    public String getCaseIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         String caseId = caseIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("caseId", caseId);
+        return caseId;
     }
 
     public void getAlternativeCaseIdFromMainContent() {

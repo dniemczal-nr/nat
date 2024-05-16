@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.batchgen.AccountsBatchGenerator;
 import com.netreveal.support.batchgen.CustomerBatchGenerator;
@@ -347,6 +348,12 @@ public class TestFilesStepDefs {
     public void iSaveTheAlertIDInTheFile(String filename) {
         String content;
         content = AlertDetailsManualPage.initAlertDetailsManualPage().getAlertIdFromAlertManagement();
+        testDataHandler.createNewFile(".", filename, content);
+    }
+
+    @Then("^I save the case ID in the file \"([^\"]*)\"$")
+    public void iSaveTheCaseIdInTheFile(String filename) {
+        String content = CaseDetailsPage.initCaseDetailsPage().getCaseIdFromMainContent();
         testDataHandler.createNewFile(".", filename, content);
     }
 
