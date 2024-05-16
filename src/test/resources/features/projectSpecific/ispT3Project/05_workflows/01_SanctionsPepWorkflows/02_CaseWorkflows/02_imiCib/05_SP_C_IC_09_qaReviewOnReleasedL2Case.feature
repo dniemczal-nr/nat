@@ -24,8 +24,7 @@ Feature: 05 SP Case IC Workflows - 09 - QA Review for a S&P Case functionality
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Case QA" on Case Details Page
-    And I save the case ID in the file "<caseId>"
 
     Examples:
-      | user         | reason | caseId       |
-      | nmL2FiuacHo1 | All    | caseId1.test |
+      | user      | reason |
+      | nmQaTeam1 | All    |
