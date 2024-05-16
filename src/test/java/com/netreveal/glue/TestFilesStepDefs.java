@@ -89,6 +89,7 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
     public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
                                                                        String orgunit) {
