@@ -24,11 +24,11 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "<status>" on Case Details Page
+    And I assert that Case status is "Block Investigation L3" on Case Details Page
     And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
     Examples:
-      | user            | status                 | assignToUser    | reason          | currentUser     |
-      | nmL3AmlOfficer1 | Under Investigation L2 | nmL3AmlOfficer2 | Suspected Match | nmL3AmlOfficer1 |
+      | user            | assignToUser    | reason          | currentUser     |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer2 | Suspected Match | nmL3AmlOfficer1 |
