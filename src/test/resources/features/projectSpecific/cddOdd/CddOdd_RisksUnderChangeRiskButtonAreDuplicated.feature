@@ -1,5 +1,4 @@
 @all
-@cdd_odd
 @P2
 @CddOdd_RisksUnderChangeRiskBtnAreDuplicated
 
@@ -9,6 +8,8 @@ Feature: [CDDODD][P2][DNBPLATMIG-5701] CDDODD - Risks under Change Risk button a
     Given I open environment
 
     # DNBPLATMIG-1308 covered by scenario below
+
+  # Scenario is not valid anymore due to DNBPLATMIG-5994 and DNBPLATMIG-6096
 
   @DNBPLATMIG-5701
   Scenario Outline: Validation of risk duplication

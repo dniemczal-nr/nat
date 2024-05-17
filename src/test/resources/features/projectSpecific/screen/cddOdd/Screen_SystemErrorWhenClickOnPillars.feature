@@ -95,7 +95,8 @@ Feature: [CDDODD][P1][DNBPLATMIG-5265] Screen CDD ODD - CBP-10200 - System Error
     When I click on tab with label: "Customer (X)"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "Channel "
+    # Channel tab
+    When I click element by id: "DNB_CRR_PillarChnDetails_OnSearchCustScoretab"
     Then I am validating Weighted Score column
     And I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
     When I click on tab with part of label: "Product "
