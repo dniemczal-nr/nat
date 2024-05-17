@@ -2,7 +2,6 @@
 @cdd_odd
 @P1
 @cddOdd_Sc032TransactionInvolvingTerrorFinancingCountries
-@alamakota1
 
 Feature: [DNBPLATMIG-5897][CRR2024][NEW] SC032 Transactions involving terror-financing countries
 
