@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@06_Assign
+@06_Insurance_Assign
 
 Feature: AML - 006 - Alert - Assign an Alert using Assign option in Open AML Alerts Tab on Alert Details Page
 

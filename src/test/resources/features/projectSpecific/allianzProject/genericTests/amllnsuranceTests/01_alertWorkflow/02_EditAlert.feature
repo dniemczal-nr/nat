@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@02_EditAlert
+@02_Insurance_EditAlert
 
 Feature: AML - 002 - Alert - Edit an Alert
 

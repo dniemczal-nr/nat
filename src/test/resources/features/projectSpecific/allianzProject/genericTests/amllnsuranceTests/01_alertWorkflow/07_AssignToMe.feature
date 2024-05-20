@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@07_AssignToMe
+@07_Insurance_AssignToMe
 
 Feature: AML - 007 - Alert - Assign an Alert using 'Assign to me' hyperlink on Open AML Alerts Tab
 

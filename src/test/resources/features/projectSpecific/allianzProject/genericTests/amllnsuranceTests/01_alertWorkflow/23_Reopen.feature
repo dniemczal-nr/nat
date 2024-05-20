@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@23_Reopen
+@23_Insurance_Reopen
 
 Feature: AML - 023 - Alert - Reopen an Alert
 

@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@14_LinkToNewCase
+@14_Insurance_LinkToNewCase
 
 Feature: AML - 014 - Alert - Link an Alert to new Case (Mass Action)
 

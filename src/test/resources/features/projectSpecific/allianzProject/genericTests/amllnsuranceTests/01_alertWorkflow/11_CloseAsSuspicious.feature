@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@11_CloseAsSuspicious
+@11_Insurance_CloseAsSuspicious
 
 Feature: AML - 011 - Alert - Close an Alert as suspicious using Key Action on Alert Details Page
 

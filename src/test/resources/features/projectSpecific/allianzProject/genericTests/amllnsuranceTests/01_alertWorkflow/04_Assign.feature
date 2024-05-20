@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@04_Assign
+@04_Insurance_Assign
 
 Feature: AML - 004 - Alert - Assign an Alert using Related Cases pop-up hyperlink on All Alerts Page
 

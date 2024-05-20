@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@09_CloseAsNonSuspicious
+@09_Insurance_CloseAsNonSuspicious
 
 Feature: AML - 009 - Alert - Close an Alert as non suspicious using Key Action on Alert Details Page
 

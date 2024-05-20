@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@22_Unlink
+@22_Insurance_Unlink
 
 Feature: AML - 022 - Alert - Unlink an Alert
 

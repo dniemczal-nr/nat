@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@08_Assign
+@08_Insurance_Assign
 
 Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details Page
 

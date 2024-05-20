@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@13_LinkToNewCase
+@13_Insurance_LinkToNewCase
 
 Feature: AML - 013 - Alert - Link an Alert to new Case
 
