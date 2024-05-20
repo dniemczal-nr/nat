@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@05_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@05_Insurance_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@05_Assign
+@05_Insurance_Assign
 
 Feature: AML - 005 - Alert - Assign an Alert using Mass Action Assign on All Alerts Page
 
