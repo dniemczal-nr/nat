@@ -2646,7 +2646,48 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return nextPageArrowInAuditLogExists;
     }
 
-    public void storeAlertAuditLogEntries() {
+    public void storeWlmAlertAuditLogEntries() {
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+
+        do {
+            waits.waitForProcessingToFinish(processingTable);
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
+                    + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
+            List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+
+            for (int i = 1; i <= auditLogRows.size(); i++) {
+                Map<String, String> map = new HashMap<>();
+
+                map.put("Action", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
+
+                String comment = driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText();
+                int idx = comment.toLowerCase().indexOf("comment:") + 8;
+                comment = comment.toLowerCase()
+                        .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
+                System.out.println(comment);
+
+                map.put("Comment", comment);
+
+                map.put("Performed By", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
+
+                map.put("Reason", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
+
+                map.put("Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
+
+                listOfMaps.add(map);
+            }
+        }
+        while (goToNextPageInAuditLogTabIfExists());
+
+        scenarioDataContainer.putListOfMaps(listOfMaps);
+    }
+
+    public void storeAmlAlertAuditLogEntries() {
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
         do {

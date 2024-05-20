@@ -2255,10 +2255,16 @@ public class GroupWorkStepDefs {
         assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
     }
 
-    @When("I store all entries from Audit Logs tab on Alert Details Page")
-    public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
+    @When("I store all entries from Audit Logs tab on WLM Alert Details Page")
+    public void iStoreAllEntriesFromAuditLogsTabOnWlmAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.storeAlertAuditLogEntries();
+        alertDetailsManualPage.storeWlmAlertAuditLogEntries();
+    }
+
+    @When("I store all entries from Audit Logs tab on AML Alert Details Page")
+    public void iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.storeAmlAlertAuditLogEntries();
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")

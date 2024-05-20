@@ -40,11 +40,10 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     public void fillDateFromFieldWithTodayDate() {
         Date today = Calendar.getInstance().getTime();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-        sdf.format(today);
         waits.waitForElementToBeClickableAndClick(dateFrom);
         try {
             dateFrom.clear();
-            dateFrom.sendKeys(today + ", 00:00:00");
+            dateFrom.sendKeys(sdf.format(today) + ", 00:00:00");
             doneButton.click();
         } catch (Exception ex) {
             nowButton.click();
