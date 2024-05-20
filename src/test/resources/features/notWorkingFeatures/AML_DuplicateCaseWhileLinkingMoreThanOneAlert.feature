@@ -1,29 +1,16 @@
-@ignore
+@all
 @P1
-@UNDONE
+@aml
 @AML_DuplicateCaseWhileLinkingMoreThanOneAlert
 
-Feature: [AML][P1][DNBPLATMIG-4622] AML - While using shortcut and linking more than one alert to a new case, an empty duplicate case is created too
+Feature: [DNBPLATMIG-4622] While using shortcut and linking more than one alert to a new case, an empty duplicate case is created too
 
   Background:
     Given I open environment
 
-  @DNBPLATMIG-4622_Prerequisites
-  Scenario Outline: [AC S14] Creating alerts
-    When I log into application by login: "<user>" and password: "<password>"
-    And I create new Alert with alertDescription: "DNBPLATMIG-4622", type: "AML - Suspicious Activity", organizationUnit: "<orgUnit>", score: "<score>"
-    And I logout from application
+    # Creating alerts in prerequirements
 
-    Examples:
-      | user                           | password  | orgUnit   | score |
-      | admin                          | password  | Group     | 55    |
-      | admin                          | password  | Markets   | 100   |
-      | admin                          | password  | Shared    | 101   |
-      | dnb_norwegian_aml_investigator | Password1 | Other     | 101   |
-      | dnb_norwegian_aml_investigator | Password1 | Norway LC | 50    |
-      | dnb_norwegian_aml_investigator | Password1 | Norway PB | 100   |
-
-  @DNBPLATMIG-4622_1
+  @DNBPLATMIG-4622
   Scenario Outline: [AC S14] Linking alert to the case
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
