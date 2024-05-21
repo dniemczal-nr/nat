@@ -20,16 +20,23 @@ Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details P
       | Type/Sub-Type   | AML - Insurance |
       | Status          | New             |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I select key action "Assign" on AML Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     And I select user from user result list on the User Search page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
+    And I store all entries from Audit Logs tab on AML Alert Details Page
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value                     |
+      | Comment      | REMEMBERED                |
+      | From Status  | New                       |
+      | To Status    | Triage                    |
+      | Action       | Assign                    |
+      | Performed By | System User               |
+      | Reason       | Alert Ready For Treatment |
+
 
     Examples:
       | user  | assignedToUser |

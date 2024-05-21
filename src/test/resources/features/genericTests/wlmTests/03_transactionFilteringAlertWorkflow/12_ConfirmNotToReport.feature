@@ -24,7 +24,7 @@ Feature: WLM - TF - 012 - Alert - Confirm not to report the blocked alert
       | Status          | Blocked               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Confirm not to report" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Blocked - Not Reported"
 

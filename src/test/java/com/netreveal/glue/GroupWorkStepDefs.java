@@ -456,10 +456,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.manualAlertDetailsClick();
     }
 
-    @When("^I enter the comment on Action Comment Section on Alert Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage() {
+    @When("I enter and remember comment on Action Comment Section on Alert Details Page")
+    public void iEnterAndRememberCommentOnActionCommentSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillCommentField();
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("AutoTest");
+        alertDetailsManualPage.fillCommentField(comment);
+        scenarioDataContainer.putValue("Comment", comment);
         alertDetailsManualPage.clickSave();
     }
 
