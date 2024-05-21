@@ -21,11 +21,11 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L2"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that the assigner did not change if the alert was assigned already
@@ -33,8 +33,8 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | reason                                            |
-      | admin | System User | Additional Information Received From Other Source |
-      | admin | System User | Additional Information Received From Business     |
-      | admin | System User | Additional Alert                                  |
-      | admin | System User | Other                                             |
+      | user         | lastBy       | reason                                            |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Other Source |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Business     |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Alert                                  |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Other                                             |
