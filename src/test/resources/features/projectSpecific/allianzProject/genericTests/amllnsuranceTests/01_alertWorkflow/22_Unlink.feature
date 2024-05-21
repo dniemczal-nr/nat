@@ -21,17 +21,16 @@ Feature: AML - 022 - Alert - Unlink an Alert
       | Type/Sub-Type   | AML - Insurance |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Unlink" on AML Alert Details Page
-    And I continue unlinking action on Alert Details Page
+    And I continue unlinking action remembering a comment on AML Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
-    When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
+    When I click on Audit button on Alert Details Page
     And I store all entries from Audit Logs tab on AML Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
-      | field        | value            |
-      | Status       | False            |
-      | Comment      | REMEMBERED       |
-      | Action       | Outcome          |
-      | Performed By | <userSystemName> |
-      | Reason       | False Match      |
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value       |
+      | Comment      | REMEMBERED  |
+      | From Status  | Linked      |
+      | Action       | Unlink      |
+      | Performed By | System User |
 
     Examples:
       | user  |

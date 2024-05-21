@@ -241,6 +241,20 @@ public class Utils extends BasePage<Utils> {
                 .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
+    public boolean doesMapContainKeysAndValuesFromAnotherMap(Map<String, String> mapToSearchIn,
+                                                      Map<String, String> mapWithValuesToFind) {
+        boolean result = true;
+        if (mapToSearchIn.size() < mapWithValuesToFind.size()) {
+            throw new RuntimeException("mapToSearchIn cannot be smaller than mapWithValuesToFind");
+        }
+        for (String key : mapWithValuesToFind.keySet()) {
+            if (!mapToSearchIn.get(key).equalsIgnoreCase(mapWithValuesToFind.get(key))) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);

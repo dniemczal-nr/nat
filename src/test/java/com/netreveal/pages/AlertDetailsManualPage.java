@@ -49,14 +49,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'OUTCOME_DETAILS')]")
     private WebElement outcomeDetailsOptions;
 
-    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
+    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'Audit')]")
     private WebElement auditLogsTabInAlertDetailsScreen;
 
     @FindBy(xpath = "//p[contains(@id,'notification')]")
     private WebElement notificationMessage;
 
-    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
-    private WebElement nextPageArrowInAuditLogTab;
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
 
     @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
     private WebElement previousPageArrowInAuditLogTab;
@@ -914,7 +917,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillCommentField() {
-        commentField.sendKeys("Test comment");
+        commentField.sendKeys("AutoTest comment");
+    }
+
+    public void fillCommentField(String comment) {
+        commentField.sendKeys(comment);
     }
 
     public void clickLinkACardToTheAlertButton() {
@@ -2638,12 +2645,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
-    public boolean goToNextPageInAuditLogTabIfExists() {
-        boolean nextPageArrowInAuditLogExists = utils.isElementPresent(nextPageArrowInAuditLogTab);
-        if (nextPageArrowInAuditLogExists) {
-            nextPageArrowInAuditLogTab.click();
+    public boolean goToNextPageIfExists() {
+        boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disableNextPageButtonNotExists) {
+            nextPageButton.click();
         }
-        return nextPageArrowInAuditLogExists;
+        return disableNextPageButtonNotExists;
     }
 
     public void storeWlmAlertAuditLogEntries() {
@@ -2651,8 +2658,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         do {
             waits.waitForProcessingToFinish(processingTable);
-            By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
-                    + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'Audit')]//tbody//tr");
             List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
 
             for (int i = 1; i <= auditLogRows.size(); i++) {
@@ -2682,7 +2688,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 listOfMaps.add(map);
             }
         }
-        while (goToNextPageInAuditLogTabIfExists());
+        while (goToNextPageIfExists());
 
         scenarioDataContainer.putListOfMaps(listOfMaps);
     }
@@ -2692,18 +2698,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         do {
             waits.waitForProcessingToFinish(processingTable);
-            By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
-                    + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'Audit')]//tbody//tr");
             List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
 
             for (int i = 1; i <= auditLogRows.size(); i++) {
                 Map<String, String> map = new HashMap<>();
 
                 map.put("Action", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'ACTION_RESOURCE')])[" + i + "]")).getText());
 
                 String comment = driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText();
+                        "(//td[contains(@class, 'COMMENT')])[" + i + "]")).getText();
                 int idx = comment.toLowerCase().indexOf("comment:") + 8;
                 comment = comment.toLowerCase()
                         .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
@@ -2712,18 +2717,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 map.put("Comment", comment);
 
                 map.put("Performed By", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'PERFORMED')])[" + i + "]")).getText());
 
                 map.put("Reason", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
+                        "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
 
-                map.put("Status", driver.findElement(By.xpath(
-                        "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
+                map.put("From Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
+
+                map.put("To Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
 
                 listOfMaps.add(map);
             }
         }
-        while (goToNextPageInAuditLogTabIfExists());
+        while (goToNextPageIfExists());
 
         scenarioDataContainer.putListOfMaps(listOfMaps);
     }
@@ -2742,7 +2750,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public boolean doesAuditLogsTabContainSuchEntry(List<Map<String, String>> auditLogRowToFind) {
+    public boolean doesAuditLogsTabContainThisExactEntry(List<Map<String, String>> auditLogRowToFind) {
         Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(auditLogRowToFind);
 
         mapConvertedFromListOfMaps.forEach((key, value) -> {
@@ -2758,6 +2766,29 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         boolean result = false;
         for (Map<String, String> auditLogEntry : auditLogEntries) {
             if (utils.areMapsEqual(auditLogEntry, mapConvertedFromListOfMaps)) {
+                result = true;
+            }
+        }
+        return result;
+    }
+
+    public boolean doesAuditLogsContainEntryWithSuchColumnsValues(
+            List<Map<String, String>> expectedAuditLogColumnsValues) {
+        Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(expectedAuditLogColumnsValues);
+
+        mapConvertedFromListOfMaps.forEach((key, value) -> {
+            if (key.equals("Comment") && value.equals("REMEMBERED")) {
+                mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
+                        scenarioDataContainer.getValue("Comment").toLowerCase());
+            }
+        });
+
+        mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
+
+        List<Map<String, String>> storedAuditLogEntries = getStoredAlertAuditLogEntries();
+        boolean result = false;
+        for (Map<String, String> auditLogEntry : storedAuditLogEntries) {
+            if (utils.doesMapContainKeysAndValuesFromAnotherMap(auditLogEntry, mapConvertedFromListOfMaps)) {
                 result = true;
             }
         }

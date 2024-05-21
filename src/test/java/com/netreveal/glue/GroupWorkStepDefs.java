@@ -1891,6 +1891,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue unlinking action remembering a comment on AML Alert Details Page")
+    public void iContinueUnlinkingActionOnAMLAlertDetailsPage() {
+        alertDetailsManualPage.selectReason("Irrelevant Regroupment");
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("AutoTest");
+        alertDetailsManualPage.fillCommentField(comment);
+        scenarioDataContainer.putValue("Comment", comment);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I continue last action by clicking Save only on Alert Details Page")
     public void iContinueLastActionByClickingSaveOnlyOnAlertDetailsPage() {
         alertDetailsManualPage.clickSave();
@@ -2267,11 +2277,20 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.storeAmlAlertAuditLogEntries();
     }
 
-    @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
-    public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
+    @Then("^I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:$")
+    public void iAssertThatThereIsARowInAuditLogsTabWithExactColumnsValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
-        assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
+        assertThat(alertDetailsManualPage.doesAuditLogsTabContainThisExactEntry(auditLogRowToFind)).isTrue();
+    }
+
+    @Then("I assert that there is a row in Audit Logs entry that contains following columns values "
+            + "on Alert Details Page:")
+    public void iAssertThatThereIsARowInAuditLogsThatContainsFollowingColumnValuesOnAlertDetailsPage(
+            DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
     }
 
     @When("I select specific user: {string} from user result list on the User Search page")
