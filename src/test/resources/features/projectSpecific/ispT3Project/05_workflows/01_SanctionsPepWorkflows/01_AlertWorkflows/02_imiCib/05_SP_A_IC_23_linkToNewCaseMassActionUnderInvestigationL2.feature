@@ -22,7 +22,6 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to New Case" on Alert Details Page
@@ -45,6 +44,6 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | reason        | lastBy      |
-      | admin | Doubt Present | System User |
-      | admin | Doubt Present | System User |
+      | user          | reason        | lastBy                 |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present          |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Alert Must be Reported |

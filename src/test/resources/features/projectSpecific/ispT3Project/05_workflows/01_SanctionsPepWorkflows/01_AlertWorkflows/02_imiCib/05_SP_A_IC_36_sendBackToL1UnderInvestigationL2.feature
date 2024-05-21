@@ -26,6 +26,7 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L1"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that the assigner did not change if the alert was assigned already
@@ -33,8 +34,8 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | reason                                            |
-      | admin | System User | Additional Information Received From Other Source |
-      | admin | System User | Additional Information Received From Business     |
-      | admin | System User | Additional Alert                                  |
-      | admin | System User | Other                                             |
+      | user          | lastBy        | reason                                            |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Information Received From Other Source |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Information Received From Business     |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Alert                                  |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Other                                             |

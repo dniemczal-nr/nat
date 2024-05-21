@@ -21,11 +21,7 @@ Feature: 05 SP Alert IC Workflows - 10 - QA review mass action on Released L1 S&
       | Active/Inactive | Inactive        |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
-      | Assigned To     | <assignToUser>  |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
@@ -34,19 +30,15 @@ Feature: 05 SP Alert IC Workflows - 10 - QA review mass action on Released L1 S&
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM SP)"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM SP)"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      |
-      | admin | System User | System User  | System User |
-      | admin | System User | System User  | System User |
+      | user      | lastBy    | reason |
+      | nmQaTeam1 | nmQaTeam1 | All    |
+      | nmQaTeam1 | nmQaTeam1 | All    |

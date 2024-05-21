@@ -33,12 +33,11 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
     And I choose "Stay on this alert" checkbox on Alert Details Page
-    And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
+    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "<On RCA List>" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -60,6 +59,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
 
 
     Examples:
-      | user  | lastBy      |
-      | admin | System User |
-      | admin | System User |
+      | user          | lastBy        | reason               |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present        |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Regrouping of Alerts |

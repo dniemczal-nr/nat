@@ -21,12 +21,11 @@ Feature: 05 SP Alert IC Workflows - 48 - Send back an Under Investigation L1 S&P
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
-    And I select key action type: "Send Back"
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select key action type: "Send Back"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "Additional Alert" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that the assigner did not change if the alert was assigned already
@@ -34,5 +33,5 @@ Feature: 05 SP Alert IC Workflows - 48 - Send back an Under Investigation L1 S&P
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      |
-      | admin | System User |
+      | user            | lastBy          |
+      | nmL1Supervisor1 | nmL1Supervisor1 |

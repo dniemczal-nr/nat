@@ -21,18 +21,20 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Propose Block"
     And I click on stay on this alert checkbox
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    #TODO adjust flags, at least one will need to be set to true
+    And I fill the comment, reason, flag "<flag>" and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Block Proposed L2"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user        | lastBy      | reason                |
-      | NML2FiuacHo | NML2FiuacHo | Client Not Identified |
+      | user        | lastBy      | reason                | flag               |
+      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | RCA                |
+      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | SANCTIONED         |
+      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | ON OTHER WATCHLIST |
+      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | PEP                |

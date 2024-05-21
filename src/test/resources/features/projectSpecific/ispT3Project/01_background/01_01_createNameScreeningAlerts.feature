@@ -8,6 +8,20 @@ Feature: 01 Background - 01 - Create Alerts
   Background:
     Given I open NetReveal Environment
 
+  Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
+    Given I increment endofday by one for orgUnit code: "0306900871"
+    And I open NetReveal Environment
+    And I set connection with BATCH server
+    And I set SFTP Channel connection with BATCH server
+    And I check the number of full screening signals today and store it
+    When I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
+    And I insert file "<filename>" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
+
+    Examples:
+      | filename               | filepath                                        | orgunit    |
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/projectSpecific/ispT3/02Background/ | 0306900871 |
+
+
   Scenario: Generate Single Lookup San & PEP Alerts for QA environment
     When I log into NetReveal as "admin"
     And I am on Main Menu

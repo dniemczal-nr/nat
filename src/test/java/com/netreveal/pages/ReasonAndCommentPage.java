@@ -15,6 +15,19 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(id = "Save")
     private WebElement saveButton;
 
+    @FindBy(id = "checkbox_WLM__ReasonCommentFlags__WLM__Sanctioned")
+    private WebElement sanctionedFlag;
+
+    @FindBy(id = "checkbox_WLM__ReasonCommentFlags__WLM__PEP")
+    private WebElement pepFlag;
+
+    @FindBy(id = "checkbox_WLM__ReasonCommentFlags__WLM__RCA")
+    private WebElement rcaFlag;
+
+    @FindBy(id = "checkbox_WLM__ReasonCommentFlags__WLM__OnOtherWatchList")
+    private WebElement otherFlag;
+
+
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
         return new ReasonAndCommentPage().get();
     }
@@ -35,5 +48,14 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
 
     public void submitWorkflow() {
         saveButton.click();
+    }
+
+    public void selectFlag(String flag) {
+        switch(flag.toUpperCase()) {
+            case "ON OTHER WATCHLIST" -> otherFlag.click();
+            case "RCA" -> rcaFlag.click();
+            case "PEP" -> pepFlag.click();
+            case "SANCTIONED" -> sanctionedFlag.click();
+        }
     }
 }

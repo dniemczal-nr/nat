@@ -22,8 +22,6 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
@@ -32,9 +30,5 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser |
-      | admin | System User | System User  |
-      | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user              | assignedBy        | assignToUser      |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 |

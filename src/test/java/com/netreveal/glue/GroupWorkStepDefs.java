@@ -370,6 +370,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I enter the comment and reason \"(.*)\" on Action Comment Section and choosing checkbox \"(.*)\" on Alert Details Page$")
+    public void iEnterTheCommentAndReasonOnActionCommentSectionAndChoosingCheckboxOnAlertDetailsPage(String reason, String checkbox) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseCheckbox(checkbox);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("^I am getting Card ID from related Card$")
     public void iAmGettingCardIdFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

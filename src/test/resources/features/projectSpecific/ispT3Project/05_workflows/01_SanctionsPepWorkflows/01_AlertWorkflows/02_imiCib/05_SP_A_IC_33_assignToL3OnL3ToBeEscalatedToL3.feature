@@ -16,27 +16,23 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
-      | Status          | Under Investigation L3 |
-      | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
+      | field           | value                 |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | To Be Escalated To L3 |
+      | Type/Sub-Type   | Sanctions & PEP       |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
-    Then I assert that Alert status is "Under Investigation L2"
-    And I assert that the assigner did not change if the alert was assigned already
-    And I assert that the assignee did not change if the alert was assigned already
+    Then I assert that Alert status is "Under Investigation L3"
+    And I assert that Alert is assigned by the "<lastBy>"
+    And I assert that Alert is assigned to "<assignToUser>"
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | assignToUser |
-      | admin | System User | System User  |
-      | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user           | lastBy         | assignToUser   |
+      | nmL3AmlOfficer | nmL3AmlOfficer | nmL3AmlOfficer |

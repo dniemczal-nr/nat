@@ -22,12 +22,12 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Link to New Case"
     #Create case
-    And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
+    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "<On RCA List>" on Alert Details Page
     And I create a new WLM case with following data and save
       | field             | value              |
       | Name              | NewCaseName        |
@@ -43,5 +43,6 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy        |
-      | admin | L1 Supervisor |
+      | user          | lastBy        | reason                 |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present          |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Alert Must be Reported |

@@ -33,7 +33,6 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
@@ -46,5 +45,5 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy          | reason        |
-      | admin | L2 Investigator | Doubt Present |
+      | user          | lastBy        | reason        |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present |

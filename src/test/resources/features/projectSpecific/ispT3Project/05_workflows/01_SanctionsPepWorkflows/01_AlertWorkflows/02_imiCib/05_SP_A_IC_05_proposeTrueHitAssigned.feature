@@ -23,12 +23,11 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Propose true hit"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
     And I assert that the assigner did not change if the alert was assigned already
@@ -36,8 +35,6 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignToUser | lastBy      | reason          |
-      | admin | System User  | System User | Suspected Match |
-      | admin | System User  | System User | Other           |
-#      | user  | assignedBy  | assignToUser | reason          |
-#      | NM_L1_Analyst_Maker_2 | NM_L1_Analyst_Maker_1 | NM_L1_Analyst_Maker_1  | NM_L1_Analyst_Maker_2 | Suspected Match |
+      | user              | assignToUser      | lastBy            | reason          |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker2 | nmL1AnalystMaker2 | Suspected Match |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Other           |

@@ -22,11 +22,11 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -34,9 +34,5 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser |
-      | admin | System User | System User  |
-      | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user              | assignedBy        | assignToUser      |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL2AnalystMaker2 |

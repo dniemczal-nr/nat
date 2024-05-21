@@ -21,21 +21,29 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Release L3"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "To be investigated" and Comment screen
+    And I click on stay on this alert checkbox
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L3"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | assignToUser             |
-      | admin | System User | Recipient Not identified |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user            | lastBy          | reason                              |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Recipient Not identified            |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Client Not Identified               |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Origin of Funds Not Identified      |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Destination of Funds Not Identified |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | No Economic Justification           |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Schema Not Identified               |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Recipient Identified                |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Client Identified                   |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Origin of Funds Identified          |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Destination of Funds Identified     |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Economic Justification              |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Schema Identified                   |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Other                               |

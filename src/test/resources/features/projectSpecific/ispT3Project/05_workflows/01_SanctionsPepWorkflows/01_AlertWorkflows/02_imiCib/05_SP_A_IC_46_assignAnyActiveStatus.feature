@@ -28,29 +28,32 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign on Any active status S&P alert f
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
+    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I click on stay on this alert checkbox
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "<status>"
-    And I assert that Alert is assigned to "<assignedBy>"
+    And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user  | assignedBy  | status                            |
-      | admin | System User | Assigned                          |
-      | admin | System User | Pending RFI                       |
-      | admin | System User | Possible True Hit                 |
-      | admin | System User | False Positive                    |
-      | admin | System User | Pending                           |
-      | admin | System User | Under Investigation L1            |
-      | admin | System User | Linked                            |
-      | admin | System User | QA Review (WLM SP)                |
-      | admin | System User | QA Review (WLM SP) (L2)           |
-      | admin | System User | QA Review (WLM SP) (L3)           |
-      | admin | System User | To Be Escalated To L2             |
-      | admin | System User | To Be Escalated To L2 (S)         |
-      | admin | System User | Under Investigation L2            |
-      | admin | System User | Block Proposed L2                 |
-      | admin | System User | Block Investigation L3            |
-      | admin | System User | To Be Escalated To L3             |
-      | admin | System User | Under Investigation L3            |
-      | admin | System User | To Be Escalated From L1 To L3     |
-      | admin | System User | To Be Escalated From L1 To L3 (S) |
+      | user                | assignedBy          | status                            | assignToUser        |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Assigned                          | nmL1AnalystMaker2   |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Pending RFI                       | nmL1AnalystChecker2 |
+      | nmL1Supervisor1     | nmL1Supervisor1     | Possible True Hit                 | nmL1Supervisor2     |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | False Positive                    | nmL2FiuacHo2        |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Pending                           | nmL3AmlOfficer2     |
+      | nmQaTeam1           | nmQaTeam1           | Under Investigation L1            | nmQaTeam2           |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Linked                            | nmL1AnalystMaker2   |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | QA Review (WLM SP)                | nmL1AnalystChecker2 |
+      | nmL1Supervisor1     | nmL1Supervisor1     | QA Review (WLM SP) (L2)           | nmL1Supervisor2     |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | QA Review (WLM SP) (L3)           | nmL2FiuacHo2        |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | To Be Escalated To L2             | nmL3AmlOfficer2     |
+      | nmQaTeam1           | nmQaTeam1           | To Be Escalated To L2 (S)         | nmQaTeam2           |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Under Investigation L2            | nmL1AnalystMaker2   |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Block Proposed L2                 | nmL1AnalystChecker2 |
+      | nmL1Supervisor1     | nmL1Supervisor1     | Block Investigation L3            | nmL1Supervisor2     |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | To Be Escalated To L3             | nmL2FiuacHo2        |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Under Investigation L3            | nmL3AmlOfficer2     |
+      | nmQaTeam1           | nmQaTeam1           | To Be Escalated From L1 To L3     | nmQaTeam2           |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | To Be Escalated From L1 To L3 (S) | nmL1AnalystMaker2   |

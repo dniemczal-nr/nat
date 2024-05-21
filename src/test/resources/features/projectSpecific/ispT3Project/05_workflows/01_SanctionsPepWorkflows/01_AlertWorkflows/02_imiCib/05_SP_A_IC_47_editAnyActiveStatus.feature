@@ -22,7 +22,6 @@ Feature: 05 SP Alert IC Workflows - 47 - Edit any active S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
@@ -34,23 +33,23 @@ Feature: 05 SP Alert IC Workflows - 47 - Edit any active S&P alert functionality
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | status                            |
-      | admin | System User | Assigned                          |
-      | admin | System User | Pending RFI                       |
-      | admin | System User | Possible True Hit                 |
-      | admin | System User | False Positive                    |
-      | admin | System User | Pending                           |
-      | admin | System User | Under Investigation L1            |
-      | admin | System User | Linked                            |
-      | admin | System User | QA Review (WLM SP)                |
-      | admin | System User | QA Review (WLM SP) (L2)           |
-      | admin | System User | QA Review (WLM SP) (L3)           |
-      | admin | System User | To Be Escalated To L2             |
-      | admin | System User | To Be Escalated To L2 (S)         |
-      | admin | System User | Under Investigation L2            |
-      | admin | System User | Block Proposed L2                 |
-      | admin | System User | Block Investigation L3            |
-      | admin | System User | To Be Escalated To L3             |
-      | admin | System User | Under Investigation L3            |
-      | admin | System User | To Be Escalated From L1 To L3     |
-      | admin | System User | To Be Escalated From L1 To L3 (S) |
+      | user                | lastBy              | status                            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Assigned                          |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Pending RFI                       |
+      | nmL1Supervisor1     | nmL1Supervisor1     | Possible True Hit                 |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | False Positive                    |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Pending                           |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Under Investigation L1            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Linked                            |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | QA Review (WLM SP)                |
+      | nmL1Supervisor1     | nmL1Supervisor1     | QA Review (WLM SP) (L2)           |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | QA Review (WLM SP) (L3)           |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | To Be Escalated To L2             |
+      | nmL1Supervisor1     | nmL1Supervisor1     | To Be Escalated To L2 (S)         |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Under Investigation L2            |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Block Proposed L2                 |
+      | nmL1Supervisor1     | nmL1Supervisor1     | Block Investigation L3            |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | To Be Escalated To L3             |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Under Investigation L3            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | To Be Escalated From L1 To L3     |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | To Be Escalated From L1 To L3 (S) |

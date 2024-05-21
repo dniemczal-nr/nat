@@ -328,6 +328,13 @@ public class AlertStepDefs {
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
+    @When("^I fill the comment, reason, flag \"(.*)\" and hit save on \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonFlagAndHitSaveOnReasonAndCommentScreen(String flag, String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectFlag(flag);
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
     @When("I click on stay on this alert checkbox")
     public void iClickOnStayOnThisAlertCheckbox() {
         AlertDetailsManualPage.initAlertDetailsManualPage().clickOnStayOnThisAlert();

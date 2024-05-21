@@ -36,7 +36,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
@@ -49,7 +48,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -57,12 +55,11 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
     And I assert that the second alert's assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
 
 
 
     Examples:
-      | user  | lastBy      | reason        |
-      | admin | System User | Doubt Present |
-      | admin | System User | Doubt Present |
+      | user          | lastBy        | reason               |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Regrouping of Alerts |
+      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present        |

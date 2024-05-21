@@ -22,5 +22,5 @@ Feature: 05 SP Alert IC Workflows - 12 - QA Review (negative) S&P alerts (key ac
     And I assert that "QA Review" action is absent or not clickable
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | nmQaTeam2 |

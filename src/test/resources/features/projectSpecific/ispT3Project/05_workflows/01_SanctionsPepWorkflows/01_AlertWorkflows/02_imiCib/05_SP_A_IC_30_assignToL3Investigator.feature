@@ -21,12 +21,12 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | Active/Inactive | Active            |
       | Status          | Block Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    And I click on stay on this alert checkbox
+    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Block Investigation L3"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
@@ -34,8 +34,5 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
 
     Examples:
       | user  | assignedBy  | assignToUser |
-      | admin | System User | System User  |
-      | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22  |
+      | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22  |

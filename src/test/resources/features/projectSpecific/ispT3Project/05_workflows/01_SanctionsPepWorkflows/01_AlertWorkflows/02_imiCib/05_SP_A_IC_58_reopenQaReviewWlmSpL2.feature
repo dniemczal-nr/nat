@@ -22,18 +22,18 @@ Feature: 05 SP Alert IC Workflows - 58 - Reopen a QA review L2 S&P alert functio
       | Status          | QA Review (WLM SP) (L2) |
       | Type/Sub-Type   | Sanctions & PEP         |
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Reopen"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the alert is assigned to a "<assignToUser>" if it was unassigned
+    And I assert that the alert is assigned to a "<lastBy>" if it was unassigned
     And I assert that the assigner did not change if the alert was assigned already
-    And I assert that the alert is assigned by a "<assignedBy>" if it was unassigned
+    And I assert that the alert is assigned by a "<lastBy>" if it was unassigned
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | lastBy      |
-      | admin | System User | System User  | System User |
+      | user      | lastBy    |
+      | nmQaTeam1 | nmQaTeam1 |

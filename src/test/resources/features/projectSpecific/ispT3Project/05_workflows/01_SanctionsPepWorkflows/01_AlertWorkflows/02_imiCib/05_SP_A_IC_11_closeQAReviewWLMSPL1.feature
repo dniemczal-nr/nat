@@ -21,11 +21,11 @@ Feature: 05 SP Alert IC Workflows - 11 - Close a QA review S&P alert functionali
       | Active/Inactive | Active             |
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Close"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"
     And I assert that the assignee did not change if the alert was assigned already
@@ -34,8 +34,5 @@ Feature: 05 SP Alert IC Workflows - 11 - Close a QA review S&P alert functionali
     And I save the alert ID in the file "qaReview.txt"
 
     Examples:
-      | user  | lastBy      | reason                  |
-      | admin | System User | Match Confirmed Release |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user      | lastBy    | reason                  |
+      | nmQaTeam2 | nmQaTeam2 | Match Confirmed Release |

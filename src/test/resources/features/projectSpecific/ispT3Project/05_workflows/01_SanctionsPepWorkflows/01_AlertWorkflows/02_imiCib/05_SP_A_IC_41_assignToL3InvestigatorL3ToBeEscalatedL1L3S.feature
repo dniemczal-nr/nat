@@ -21,12 +21,11 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
       | Active/Inactive | Active                            |
       | Status          | To Be Escalated From L1 to L3 (S) |
       | Type/Sub-Type   | Sanctions & PEP                   |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L3"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -34,6 +33,6 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | assignToUser |
-      | admin | System User | System User  |
-      | admin | System User | System User  |
+      | user            | lastBy          | assignToUser    |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | nmL3AmlOfficer2 |
+      | nmL3AmlOfficer1 | nmL3AmlOfficer1 | nmL3AmlOfficer2 |

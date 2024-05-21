@@ -21,7 +21,7 @@ Feature: 05 SP Alert IC Workflows - 29 - Escalate to L3 on an Under Investigatio
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Escalate to L3"
@@ -33,5 +33,5 @@ Feature: 05 SP Alert IC Workflows - 29 - Escalate to L3 on an Under Investigatio
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user        | lastBy      |
-      | NML2FiuacHo | NML2FiuacHo |
+      | user          | lastBy        |
+      | NML2FiuacHo21 | NML2FiuacHo21 |

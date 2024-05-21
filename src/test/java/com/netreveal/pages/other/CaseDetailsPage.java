@@ -124,8 +124,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement plusIconHover;
     @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
     private WebElement subjectsHover;
-    @FindBy(xpath = "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]" + "/following-sibling::ul//a" +
-            "[@title='Create Personal Associated Party']")
+    @FindBy(xpath =
+            "//span[a/span/img[@src='/netreveal/imgs/AssociatedPartyAdd.png']]/following-sibling::ul//a[@title='Create Personal Associated Party']")
     private WebElement addAssoParty;
     @FindBy(xpath = "//a[contains(@title,'Link Customer To Case')]/span/img")
     private WebElement linkCustomerToCaseArrow;
@@ -149,13 +149,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement caseTypeSubType;
     @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropdown;
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]" + "[contains(text" +
-            "(),'Correspondent Banking')]")
+    @FindBy(xpath =
+            "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')][contains(text(),'Correspondent Banking')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
     @FindBy(xpath = "//span[contains(@id, 'Correspondence')]/img")
     private WebElement generateCorrespondenceButton;
-    @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]" + "[contains(text" +
-            "(),'Suspicious Activity')]")
+    @FindBy(xpath =
+            "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')][contains(text(),'Suspicious Activity')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
     @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[text()='AML']")
     private WebElement typeSubTypeDropdownOptionToSelectAml;
@@ -321,8 +321,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement nextResultPage;
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdown;
-    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]" + "/following-sibling::span/span[contains(@class," +
-            "'text-field')]")
+    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]/following-sibling::span/span[contains(@class,'text-field')]")
     private WebElement caseReason;
     @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
     private WebElement orgUnitDropdown;
@@ -338,8 +337,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement caseDueDate;
     @FindBy(xpath = "//img[contains(@alt,'Audit')]")
     private WebElement auditButton;
-    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]" + "/following-sibling::span/span[contains(@class," +
-            "'text-field')]")
+    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]/following-sibling::span/span[contains(@class,'text-field')]")
     private WebElement casePriority;
     @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
     private WebElement editCaseActionRecord;
@@ -407,8 +405,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isAppropriateLinkedAlertStatusPresent(String status) {
         int row = 1;
         while (row <= 20) {
-            String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('" + " " +
-                    "',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
+            String path =
+                    "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('" + " " + "',"
+                            + "normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
             waits.waitForElementVisibility(By.xpath(path));
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
@@ -583,8 +582,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (user.equals("admin")) {
             user = "admin lastname";
         }
-        String path = "//span[label[contains(text(),'Assigned To')]]" + "/following-sibling::span/span[contains(text" +
-                "(),'" + user + "')]";
+        String path =
+                "//span[label[contains(text(),'Assigned To')]]" + "/following-sibling::span/span[contains(text" + "()"
+                        + ",'" + user + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -604,8 +604,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedDocumentPresentOnCasePage() {
-        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')" + "and " +
-                "contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
+        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')and contains(text(),'%s')]".formatted(scenarioDataContainer.getValue("documentComment"));
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -698,8 +697,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isAssociatedPartyPresentOnPage(String associatedPartyName) {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + associatedPartyName +
-                "')]";
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'%s')]".formatted(associatedPartyName);
         boolean isPresent = utils.isElementPresent(By.xpath(path));
         while (!isPresent && goToNextPageIfExists()) {
             waits.waitForElementVisibility(getHeader());
@@ -1320,8 +1318,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         boolean isCurrentRelationshipDifferentThanPreviousOne = !firstLinkedTypeText.equals(previousLinkedTypeText);
         boolean isCurrentRelationshipAsExpected = firstLinkedTypeText.equals(expectedLinkedTypeText);
         if (!isCurrentRelationshipDifferentThanPreviousOne) {
-            logger.error("Current relationship type is not different that the previous one. " + "Previous " +
-                    "relationship type: '" + previousLinkedTypeText + "' Current relationship type: '" + firstLinkedTypeText + "'");
+            logger.error("Current relationship type is not different that the previous one. " + "Previous relationship type: '" + previousLinkedTypeText + "' Current relationship type: '" + firstLinkedTypeText + "'");
         }
         if (!isCurrentRelationshipAsExpected) {
             logger.error("Current relationship type is not as expected. " + "Expected relationship type: '" + expectedLinkedTypeText + "' Current relationship type: '" + firstLinkedTypeText + "'");
@@ -1526,10 +1523,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         while (!found) {
             for (int i = 1; i < 21; i++) {
                 String firstNotLockedRecordPath =
-                        "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class," +
-                                "'ROW_LOCK')][not(.//img)]";
-                String firstNotLockedAlertIdPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i +
-                        "]/td[contains(@class,'SELECT_ALERT')]/a";
+                        "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]" + "/td[contains(@class," + "'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAlertIdPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[%d]/td[contains(@class,'SELECT_ALERT')]/a".formatted(i);
                 waits.waitForElementToBeClickable(firstAvailableToSelectAlert);
                 if (!utils.isElementPresent(By.xpath(firstNotLockedRecordPath)) && i == 20) {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
@@ -1737,8 +1732,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
             if (value != null) {
                 if (field.equals("customerId")) {
-                    value = value.equals("rememberedCustomerId") ? scenarioDataContainer.getValue("customerId") :
-                            value;
+                    value = value.equals("rememberedCustomerId") ? scenarioDataContainer.getValue("customerId") : value;
                     waits.waitForProcessingToFinish(processingTable);
                     idFilterOfCustomersView.sendKeys(value);
                     idFilterOfCustomersView.sendKeys(Keys.ENTER);

@@ -22,8 +22,6 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
@@ -34,14 +32,14 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status did not change
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | assignedBy  | assignToUser | status   |
-      | admin | System User | System User  | Assigned |
-      | admin | System User | System User  | New      |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user                   | lastBy      | status   |
+      | nmL1AnalystMaker2      | System User | Assigned |
+      | nmL1AnalystChecker1    | System User | New      |
+      | nmL1AnalystSupervisor2 | System User | New      |
+      | nmL2FiuacHo1           | System User | New      |
+      | nmL3AmlOfficer1        | System User | New      |

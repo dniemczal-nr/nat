@@ -23,12 +23,11 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "False Positive"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "False Positive"
     And I assert that the assignee did not change if the alert was assigned already
@@ -36,9 +35,6 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | assignToUser | reason   |
-      | admin | System User | System User  | No Match |
-      | admin | System User | System User  | Other    |
-#      | user  | assignedBy  | assignToUser | reason      |
-#      | admin | System User | System User  | No Match    |
-#      | admin | System User | System User  | No Match    |
+      | user              | lastBy            | assignToUser      | reason   |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker2 | nmL1AnalystMaker2 | No Match |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker2 | nmL1AnalystMaker1 | Other    |

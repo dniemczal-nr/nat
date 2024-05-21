@@ -21,9 +21,10 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Request info"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
     And I assert that the assigner did not change if the alert was assigned already
@@ -32,9 +33,23 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     And I save the alert ID in the file "<filename>"
 
     Examples:
-      | user               | lastBy             | filename        | status |
-      | nmL1AnalystMaker   | nmL1AnalystMaker   | makerNew        | New    |
-      | nmL1AnalystChecker | nmL1AnalystChecker | checkerAssigned | New    |
-      | nmL1Supervisor     | nmL1Supervisor     | superFalPos     | New    |
-      | nmL2FiuacHo        | nmL2FiuacHo        | fiuacPosTruHit  | New    |
-      | nmL3AmlOfficer     | nmL3AmlOfficer     | amlLinked       | New    |
+      | user                | lastBy              | filename        | status                            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerNew        | New                               |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerAssigned | Assigned                          |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superFalPos     | False Positive                    |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacPosTruHit  | Possible True Hit                 |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amlLinked       | Linked                            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerPending    | Pending                           |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerUInvL1   | Under Investigation L1            |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL1       | QA Review (WLM SP)                |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL2       | QA Review (WLM SP) (L2)           |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL3       | QA Review (WLM SP) (L3)           |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuactoBeEscL2  | To Be Escalated To L2             |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL2S   | To Be Escalated To L2 (S)         |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL2     | Under Investigation L2            |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacBlPropL2   | Block Proposed L2                 |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBlInvL3    | Block Investigation L3            |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL3    | To Be Escalated To L3             |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL3     | Under Investigation L3            |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacescFrL1L3  | To Be Escalated From L1 To L3     |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoescFrL1L3S | To Be Escalated From L1 To L3 (S) |

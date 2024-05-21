@@ -18,15 +18,14 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Inactive          |
+      | Active/Inactive | Inactive        |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
-    And I wait here for: "5" seconds
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "QA Review"
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "All" and Comment screen
     Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the assignee did not change if the alert was assigned already
@@ -34,9 +33,9 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      |
-      | admin | System User |
-      | admin | System User |
+      | user      | lastBy    |
+      | nmQaTeam1 | nmQaTeam1 |
+      | nmQaTeam1 | nmQaTeam1 |
 #      | user  | assignedBy  | assignToUser | customerName     |
 #      | admin | System User | System User  | multipleMatching |
 #      | admin | System User | System User  | singleMatching   |

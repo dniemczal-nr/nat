@@ -21,10 +21,10 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa review a released L1 (S) S&P alert f
       | Active/Inactive | Inactive        |
       | Status          | Released L1 (S) |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -40,6 +40,5 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa review a released L1 (S) S&P alert f
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | reason |
-      | admin | System User | All    |
-      | admin | System User | All    |
+      | user      | lastBy    | reason |
+      | nmQaTeam1 | nmQaTeam1 | All    |

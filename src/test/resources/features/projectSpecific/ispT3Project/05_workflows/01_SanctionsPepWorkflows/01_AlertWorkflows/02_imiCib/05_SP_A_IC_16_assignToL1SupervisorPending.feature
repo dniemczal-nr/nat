@@ -21,11 +21,12 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | Active/Inactive | Active          |
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
+    And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "To be reviewed by supervisor"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -33,6 +34,5 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
     And I assert that the last updated by field is filled with "<currentUser>"
 
     Examples:
-    # Use different assignToUser than currentUser for the test to cover the action
-      | user  | currentUser | assignToUser |
-      | admin | System User | System User  |
+      | user            | currentUser     | assignToUser    |
+      | nmL1Supervisor1 | nmL1Supervisor1 | nmL1Supervisor2 |
