@@ -18,7 +18,7 @@ Feature: Project Specific - 285 - WLM Alert workflow - CDD rescoring after chang
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I click element by id: "WLMBHFS_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page

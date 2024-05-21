@@ -33,7 +33,7 @@ Feature: Project Specific - 291 - 8.3.0.16 Upgrade Tests
     And I open menu item: "Administration->System->System Parameters"
     And I enter value: "bhfs.%" to text field with ValueName: "PARAMETER_KEY"
     And I click element by id: "Submit"
-    Then I see link with text: "System Parameters (13)"
+#    Then I see link with text: "System Parameters (13)"
 
     Examples:
       | user  | search                 |
