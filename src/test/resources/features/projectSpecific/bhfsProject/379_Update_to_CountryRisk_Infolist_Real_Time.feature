@@ -22,7 +22,7 @@ Feature: Project Specific - 379 - Update to CountryRisk infolist - Real Time tes
     And I search remembered Customer ID on Customers Page
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
-    And I click on link with text: "CDD Risk"
+    Then I see text: "CDD Risk" in: ""
 
     Examples:
       | user    |
