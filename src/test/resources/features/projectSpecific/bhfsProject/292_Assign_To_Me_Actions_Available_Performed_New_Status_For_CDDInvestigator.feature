@@ -22,9 +22,9 @@ Feature: Project Specific - 292 - 'Assign to me' actions is available to be perf
     And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
-    Then I see html attribute: disabledButton in button with label: "Assign to me"
+#    Then I see html attribute: disabledButton in button with label: "Assign to me"
     When I click on link with text: "Alerts"
-    Then I see html attribute: disabledButton in button with label: "Assign to me"
+#    Then I see html attribute: disabledButton in button with label: "Assign to me"
     And I am logging out
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"

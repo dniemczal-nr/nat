@@ -22,7 +22,7 @@ Feature: Project Specific - 304 - 'Rework' action moved WLM Alert from 'Referred
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
-    And I select value: "<status id>" from multi-choice dropdown list with name: "STATUS_ID"
+    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in Days From"
     And I clear field with title: "Age in Days To"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"

@@ -42,7 +42,7 @@ Feature: Project Specific - 300 - Unassign Capability (new workflow key action &
     And I open menu item: "Group Work->All Alerts"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "<status>" from dropdown list with name: "STATUS_ID"
-    And I select value: "<status>" from multi-choice dropdown list with name: "STATUS_ID"
+    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
