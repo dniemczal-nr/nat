@@ -1,11 +1,11 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_52 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_45 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_52
-  #  DEL-07 Chapter: 2.5.3.54
+@T3_05_SP_A_IC_45
+  #  DEL-07 Chapter: 2.5.3.51
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 52 - Qa review a released L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 50 - Qa review a released L1 (S) S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -19,7 +19,7 @@ Feature: 05 SP Alert IC Workflows - 52 - Qa review a released L3 S&P alert funct
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Inactive        |
-      | Status          | Released L3     |
+      | Status          | Released L1 (S) |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
@@ -30,13 +30,13 @@ Feature: 05 SP Alert IC Workflows - 52 - Qa review a released L3 S&P alert funct
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
-    And I assert that Alert status is "QA Review (WLM SP) (L3)"
+    And I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
-    Then I assert that Alert status is "QA Review (WLM SP) (L3)"
+    Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:

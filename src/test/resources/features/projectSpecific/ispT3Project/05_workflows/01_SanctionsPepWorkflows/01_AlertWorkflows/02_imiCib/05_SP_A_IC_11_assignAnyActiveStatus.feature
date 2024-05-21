@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_46 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_11 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_46
+@T3_05_SP_A_IC_11
 
   #  DEL-07 Chapter: 2.5.3.47
   # TODO check for other users, check for inactive statuses (negative), on new status (negative)

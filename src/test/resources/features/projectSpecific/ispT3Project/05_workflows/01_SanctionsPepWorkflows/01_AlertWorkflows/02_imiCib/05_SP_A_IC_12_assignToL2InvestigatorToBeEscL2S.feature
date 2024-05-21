@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_45 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_12 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_45
+@T3_05_SP_A_IC_12
   #  DEL-07 Chapter: 2.5.3.46
   # Can be done by NM L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 45 - Assign to L2 Investigator a to be escalated to L2 (S) S&P alert functionality

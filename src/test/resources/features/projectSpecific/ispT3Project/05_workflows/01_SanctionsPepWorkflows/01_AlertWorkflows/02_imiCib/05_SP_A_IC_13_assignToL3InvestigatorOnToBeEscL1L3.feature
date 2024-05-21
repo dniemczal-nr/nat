@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_43 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_13 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_43
+@T3_05_SP_A_IC_13
   # DEL-07 Chapter: 2.5.3.44
   # Can be done by NM L3 AML Officer
 Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escalated from l1 to l3 S&P alert functionality

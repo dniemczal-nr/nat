@@ -3,9 +3,9 @@
 @T3Workflows
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_50
-  #  DEL-07 Chapter: 2.5.3.51
+  #  DEL-07 Chapter: 2.5.3.59
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 50 - Qa review a released L1 (S) S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 56 - Qa Review a Released L2 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -19,7 +19,7 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa review a released L1 (S) S&P alert f
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Inactive        |
-      | Status          | Released L1 (S) |
+      | Status          | Released L2     |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page

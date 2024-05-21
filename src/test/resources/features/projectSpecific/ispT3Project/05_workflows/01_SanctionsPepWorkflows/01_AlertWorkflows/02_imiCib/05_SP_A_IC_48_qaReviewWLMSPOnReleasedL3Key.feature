@@ -1,16 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_09 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_48 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_09
-  #  DEL-07 Chapter: 2.5.3.10
+@T3_05_SP_A_IC_48
+  #  DEL-07 Chapter: 2.5.3.55
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 53 - QA review a Released L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can QA Review an Alert (key action)
+  Scenario Outline: Checking if user with permissions can QA review an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,7 +19,7 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Inactive        |
-      | Status          | Released L1     |
+      | Status          | Released L3     |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
@@ -27,15 +27,11 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
     And I select key action type: "QA Review"
     And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "All" and Comment screen
-    Then I assert that Alert status is "QA Review (WLM SP)"
-    And I assert that the assignee did not change if the alert was assigned already
+    Then I assert that Alert status is "QA Review (WLM SP) (L3)"
     And I assert that the assigner did not change if the alert was assigned already
+    And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
       | user      | lastBy    |
       | nmQaTeam1 | nmQaTeam1 |
-      | nmQaTeam1 | nmQaTeam1 |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
