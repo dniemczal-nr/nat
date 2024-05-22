@@ -77,6 +77,7 @@ Feature: [BASE][P1] Common - Customer Details Screen
     And I enter value: "[CUSTOMER_SOURCE_REF_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I run test for following jira stories: "DNBPLATMIG-3344"
+    And I enter value: "[cell_CDD_AssignedRiskLevel_1]" to filter field: "Risk Level"
     Then I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "RISK_LEVEL" in row: "1" in section name: "Result"
     When I click on first link in field "CUSTOMER_SOURCE_REF_ID" in section name: "Result"
     Then I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "cell_DNB_CDD_AlertBO_CDDRisk_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
