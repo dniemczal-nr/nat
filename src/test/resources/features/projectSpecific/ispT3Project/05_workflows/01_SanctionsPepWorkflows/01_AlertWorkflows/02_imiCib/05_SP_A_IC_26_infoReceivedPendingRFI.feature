@@ -61,7 +61,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Info received on Pending RFI S&P alert 
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
-    And I assert that "Assign" action is absent or not clickable
+    And I assert that "Info Received" action is absent or not clickable
 
     Examples:
       | user      |

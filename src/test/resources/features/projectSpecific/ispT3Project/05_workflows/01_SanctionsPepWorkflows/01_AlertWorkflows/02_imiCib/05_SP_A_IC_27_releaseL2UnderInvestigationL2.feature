@@ -62,7 +62,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
-    And I assert that "Assign" action is absent or not clickable
+    And I assert that "Release L2" action is absent or not clickable
 
     Examples:
       | user                |
