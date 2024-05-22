@@ -44,8 +44,8 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
 
     Examples:
       | user          | lastBy        | reason                 |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present          |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Alert Must be Reported |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present          |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Alert Must be Reported |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"

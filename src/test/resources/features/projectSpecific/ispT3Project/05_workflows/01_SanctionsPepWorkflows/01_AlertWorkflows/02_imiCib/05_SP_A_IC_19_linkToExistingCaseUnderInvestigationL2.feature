@@ -4,7 +4,7 @@
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_19
   #  DEL-07 Chapter: 2.5.3.20
-  # Can be done by NM L2 FIUAC HO2
+  # Can be done by NM L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investigation L2 S&P alert functionality
 
   Background:
@@ -49,7 +49,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
 
     Examples:
       | user          | lastBy        | reason               |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Regrouping of Alerts |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
