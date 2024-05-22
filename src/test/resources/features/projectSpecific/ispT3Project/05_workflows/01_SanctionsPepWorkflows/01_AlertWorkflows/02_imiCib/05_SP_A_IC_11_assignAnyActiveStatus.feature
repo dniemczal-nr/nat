@@ -24,7 +24,6 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign on Any active status S&P alert f
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I select key action type: "Assign"
