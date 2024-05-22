@@ -1,14 +1,14 @@
 @all
-@casesMigration
+@wlm
 @P2
-@Common_MandatoryComment
-Feature: Mandatory Audit Comment
+@WLM_MandatoryComment
+Feature: [DNBPLATMIG-5698] Mandatory Audit Comment
 
   Background:
     Given I open environment
 
   @DNBPLATMIG-5698
-  Scenario Outline: New
+  Scenario Outline: Check mandatory comment for alert in status New
     When I log into application by login: "<login>" and password: "<password>"
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"
     And I select value: "Release" from dropdown list with name: "ACTION_CODE"
@@ -24,7 +24,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Pending
+  Scenario Outline: Check mandatory comment for alert in status Pending
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"
@@ -43,7 +43,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Request Rejected
+  Scenario Outline: Check mandatory comment for alert in status Request Rejected
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"
@@ -62,7 +62,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Reassigned for Dual Control
+  Scenario Outline: Check mandatory comment for alert in status  Reassigned for Dual Control
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -93,7 +93,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Block Requested
+  Scenario Outline: Check mandatory comment for alert in status Block Requested
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"
@@ -112,7 +112,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Block Requested to Block
+  Scenario Outline: Check mandatory comment for alert in status Block Requested to Block
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"
@@ -131,7 +131,7 @@ Feature: Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Request Rejected to Rejected
+  Scenario Outline: Check mandatory comment for alert in status Request Rejected to Rejected
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I go to any active alert with type: "WLM - Filtering Transactions" and status: "New"

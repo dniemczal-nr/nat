@@ -2,7 +2,7 @@
 @wlm
 @P2
 @DisplaySenderReciever
-Feature: Displaying Sender and Reciever BIC
+Feature: [DNBPLATMIG-5699] Displaying Sender and Reciever BIC
 
   Background:
     Given I open environment

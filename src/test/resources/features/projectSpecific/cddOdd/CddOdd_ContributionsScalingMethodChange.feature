@@ -2,7 +2,7 @@
 @cdd_odd
 @P1
 @CddOdd_ScalingMethodChange
-Feature: [CRR2024] Transaction contributions scaling method change
+Feature: [DNBPLATMIG-5825][CRR2024] Transaction contributions scaling method change
 
 
   @DNBPLATMIG-5825
