@@ -4,7 +4,7 @@
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_22
   #  DEL-07 Chapter: 2.5.3.23
-  # Can be done by NM L2 FIUAC HO2
+  # Can be done by NM L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an Under Investigation L2 S&P alert functionality
 
   Background:
@@ -60,6 +60,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
 
 
     Examples:
-      | user          | lastBy        | reason               |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Regrouping of Alerts |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present        |
+      | user         | lastBy       | reason               |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present        |

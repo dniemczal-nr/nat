@@ -4,7 +4,7 @@
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_23
   #  DEL-07 Chapter: 2.5.3.24
-  # Can be done by NM L2 FIUAC HO2
+  # Can be done by NM L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation L2 S&P alert functionality
 
   Background:
@@ -44,6 +44,6 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user          | reason        | lastBy                 |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Doubt Present          |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Alert Must be Reported |
+      | user         | reason       | lastBy                 |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present          |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Alert Must be Reported |
