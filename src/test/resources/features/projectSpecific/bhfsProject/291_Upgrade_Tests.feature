@@ -31,9 +31,9 @@ Feature: Project Specific - 291 - 8.3.0.16 Upgrade Tests
     And I click element with label: "Send email via EIM Form"
     And I am on Main Menu
     And I open menu item: "Administration->System->System Parameters"
-    And I enter value: "bhfs.%" to text field with ValueName: "PARAMETER_KEY"
+    And I enter value: "bhfs.arachnys.%" to text field with ValueName: "PARAMETER_KEY"
     And I click element by id: "Submit"
-#    Then I see link with text: "System Parameters (13)"
+    Then I see link with text: "System Parameters (12)"
 
     Examples:
       | user  | search                 |
