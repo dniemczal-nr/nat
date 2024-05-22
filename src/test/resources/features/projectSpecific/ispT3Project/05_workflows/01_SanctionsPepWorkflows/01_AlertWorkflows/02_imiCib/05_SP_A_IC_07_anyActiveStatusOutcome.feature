@@ -37,9 +37,9 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user                   | lastBy      | status   |
-      | nmL1AnalystMaker2      | System User | Assigned |
-      | nmL1AnalystChecker1    | System User | New      |
-      | nmL1AnalystSupervisor2 | System User | New      |
-      | nmL2FiuacHo1           | System User | New      |
-      | nmL3AmlOfficer1        | System User | New      |
+      | user                | lastBy      | status   |
+      | nmL1AnalystMaker2   | System User | Assigned |
+      | nmL1AnalystChecker1 | System User | New      |
+      | nmL1Supervisor2     | System User | New      |
+      | nmL2FiuacHo1        | System User | New      |
+      | nmL3AmlOfficer1     | System User | New      |
