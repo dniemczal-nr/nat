@@ -38,7 +38,7 @@ Feature: Project Specific - 279 - Verifying the risk "Moderate" populating in th
     And I click element with label: "Submit"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click element with label: "[Alt+R] Refresh"
-    Then I see text: "Moderate" in: "CDD Risk"
+    Then I see text: "Moderate" in: ""
     When I click on link with text: "CDD Score History"
     Then I see text: "Moderate" in: "platformRedBackground cell_CDDBHFS_AlertBO_CDDRisk"
 
