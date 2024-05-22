@@ -33,5 +33,30 @@ Feature: 05 SP Alert IC Workflows - 29 - Escalate to L3 on an Under Investigatio
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user          | lastBy        |
-      | NML2FiuacHo21 | NML2FiuacHo21 |
+      | user         | lastBy       |
+      | NML2FiuacHo1 | NML2FiuacHo1 |
+
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value                  |
+      | Alert ID        | WS%                    |
+      | Active/Inactive | Active                 |
+      | Status          | Under Investigation L2 |
+      | Type/Sub-Type   | Sanctions & PEP        |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first available alert on All Alerts Page
+    And I assert that "Escalate to L3" action is absent or not clickable
+
+    Examples:
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |
