@@ -57,8 +57,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I assert that the second alert's assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
 
-
-
     Examples:
       | user         | lastBy       | reason               |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |

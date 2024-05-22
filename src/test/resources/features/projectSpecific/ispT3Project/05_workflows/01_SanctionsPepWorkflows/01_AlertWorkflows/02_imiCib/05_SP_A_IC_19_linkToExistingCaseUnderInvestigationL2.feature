@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user          | lastBy        | reason               |
+      | user         | lastBy       | reason               |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
@@ -57,11 +57,11 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
-      | Status          | New             |
-      | Type/Sub-Type   | Sanctions & PEP |
+      | field           | value                  |
+      | Alert ID        | WS%                    |
+      | Active/Inactive | Active                 |
+      | Status          | Under Investigation L2 |
+      | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "Link to Existing Case" action is absent or not clickable

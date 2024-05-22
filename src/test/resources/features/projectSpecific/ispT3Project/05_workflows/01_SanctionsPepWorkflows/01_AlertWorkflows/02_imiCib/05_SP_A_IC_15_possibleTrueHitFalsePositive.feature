@@ -45,7 +45,7 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page

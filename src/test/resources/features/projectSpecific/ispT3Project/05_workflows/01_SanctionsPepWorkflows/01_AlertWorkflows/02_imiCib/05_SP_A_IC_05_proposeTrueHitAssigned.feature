@@ -39,7 +39,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | nmL1AnalystMaker2 | nmL1AnalystMaker2 | nmL1AnalystMaker2 | Suspected Match |
       | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Other           |
 
-Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -48,18 +48,18 @@ Scenario Outline: Checking if user without enough permissions cannot perform ale
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "Propose true hit" action is absent or not clickable
 
     Examples:
-      | user                     |
-      | nmL1AnalystChecker1      |
-      | nmL1Supervisor1          |
-      | nmL2FiacHo1              |
-      | nmL3AmlOfficer1          |
-      | nmGovernance21           |
-      | amlComplianceAudit1      |
-      | nmQaTeam1                |
+      | user                |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL2FiacHo1         |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |

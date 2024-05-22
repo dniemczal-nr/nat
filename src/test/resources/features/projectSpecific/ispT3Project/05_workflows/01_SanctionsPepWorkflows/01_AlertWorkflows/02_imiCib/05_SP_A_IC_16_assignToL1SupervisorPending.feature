@@ -37,7 +37,7 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | user            | currentUser     | assignToUser    |
       | nmL1Supervisor1 | nmL1Supervisor1 | nmL1Supervisor2 |
 
-Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -46,18 +46,18 @@ Scenario Outline: Checking if user without enough permissions cannot perform ale
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "To be reviewed by supervisor" action is absent or not clickable
 
     Examples:
-      | user                     |
-      | nmL1AnalystMaker1        |
-      | nmL1AnalystChecker1      |
-      | nmL2FiacHo1              |
-      | nmL3AmlOfficer1          |
-      | nmGovernance21           |
-      | amlComplianceAudit1      |
-      | nmQaTeam1                |
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1AnalystChecker1 |
+      | nmL2FiacHo1         |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |

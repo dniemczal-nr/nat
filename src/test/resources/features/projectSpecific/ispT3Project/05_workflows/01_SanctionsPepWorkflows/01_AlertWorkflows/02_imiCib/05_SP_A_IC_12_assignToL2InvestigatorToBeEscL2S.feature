@@ -42,11 +42,11 @@ Feature: 05 SP Alert IC Workflows - 45 - Assign to L2 Investigator a to be escal
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
-      | Status          | New             |
-      | Type/Sub-Type   | Sanctions & PEP |
+      | field           | value                     |
+      | Alert ID        | WS%                       |
+      | Active/Inactive | Active                    |
+      | Status          | To Be Escalated To L2 (S) |
+      | Type/Sub-Type   | Sanctions & PEP           |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "Assign to L2 investigator" action is absent or not clickable

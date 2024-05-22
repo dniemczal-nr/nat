@@ -46,7 +46,7 @@ Feature: 05 SP Alert IC Workflows - 24 - Unlink a Linked S&P alert functionality
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | Linked          |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page

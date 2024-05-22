@@ -38,7 +38,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Match Closed as False Positive and Excluded |
       | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Match Closed as False Positive              |
 
-Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -47,18 +47,18 @@ Scenario Outline: Checking if user without enough permissions cannot perform ale
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "Release L1" action is absent or not clickable
 
     Examples:
-      | user                     |
-      | nmL1AnalystMaker1        |
-      | nmL1Supervisor1          |
-      | nmL2FiacHo1              |
-      | nmL3AmlOfficer1          |
-      | nmGovernance21           |
-      | amlComplianceAudit1      |
-      | nmQaTeam1                |
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1Supervisor1     |
+      | nmL2FiacHo1         |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |

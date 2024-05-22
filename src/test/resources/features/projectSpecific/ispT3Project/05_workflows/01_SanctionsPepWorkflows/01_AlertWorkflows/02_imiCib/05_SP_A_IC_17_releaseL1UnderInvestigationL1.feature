@@ -43,11 +43,11 @@ Feature: 05 SP Alert IC Workflows - 17 - Release L1 (S) on a Under Investigation
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
-      | Status          | New             |
-      | Type/Sub-Type   | Sanctions & PEP |
+      | field           | value                  |
+      | Alert ID        | WS%                    |
+      | Active/Inactive | Active                 |
+      | Status          | Under Investigation L1 |
+      | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I assert that "Release L1 (S)" action is absent or not clickable

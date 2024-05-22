@@ -47,3 +47,22 @@ Feature: 05 SP Alert IC Workflows - 27 - Info received on Pending RFI S&P alert 
       | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL3     | Under Investigation L3            |
       | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacescFrL1L3  | To Be Escalated From L1 To L3     |
       | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoescFrL1L3S | To Be Escalated From L1 To L3 (S) |
+
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | Pending RFI     |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first available alert on All Alerts Page
+    And I assert that "Assign" action is absent or not clickable
+
+    Examples:
+      | user      |
+      | nmQaTeam1 |

@@ -56,8 +56,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
 
-
-
     Examples:
       | user         | lastBy       | reason               |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present        |
