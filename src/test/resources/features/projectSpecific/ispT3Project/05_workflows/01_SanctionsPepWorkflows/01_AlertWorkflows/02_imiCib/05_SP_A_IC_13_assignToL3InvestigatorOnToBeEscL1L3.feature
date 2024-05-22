@@ -56,7 +56,7 @@ Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escal
       | nmL1AnalystMaker1   |
       | nmL1AnalystChecker1 |
       | nmL1Supervisor1     |
-      | nmL2FiacHo1         |
+      | nmL2FiuacHo1         |
       | nmGovernance21      |
       | amlComplianceAudit1 |
       | nmQaTeam1           |

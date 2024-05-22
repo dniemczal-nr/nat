@@ -56,7 +56,7 @@ Feature: 05 SP Alert IC Workflows - 17 - Release L1 (S) on a Under Investigation
       | user                |
       | nmL1AnalystMaker1   |
       | nmL1AnalystChecker1 |
-      | nmL2FiacHo1         |
+      | nmL2FiuacHo1         |
       | nmL3AmlOfficer1     |
       | nmGovernance21      |
       | amlComplianceAudit1 |

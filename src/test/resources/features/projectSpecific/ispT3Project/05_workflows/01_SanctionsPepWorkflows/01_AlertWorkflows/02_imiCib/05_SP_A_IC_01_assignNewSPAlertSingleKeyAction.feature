@@ -56,7 +56,7 @@ Scenario Outline: Checking if user without enough permissions cannot perform ale
       | user                     |
       | nmL1AnalystChecker1      |
       | nmL1Supervisor1          |
-      | nmL2FiacHo1              |
+      | nmL2FiuacHo1              |
       | nmL3AmlOfficer1          |
       | nmGovernance21           |
       | amlComplianceAudit1      |

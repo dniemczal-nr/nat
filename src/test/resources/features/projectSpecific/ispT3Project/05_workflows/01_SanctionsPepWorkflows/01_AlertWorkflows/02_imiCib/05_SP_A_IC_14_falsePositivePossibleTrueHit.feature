@@ -55,7 +55,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
       | user                |
       | nmL1AnalystMaker1   |
       | nmL1Supervisor1     |
-      | nmL2FiacHo1         |
+      | nmL2FiuacHo1         |
       | nmL3AmlOfficer1     |
       | nmGovernance21      |
       | amlComplianceAudit1 |
