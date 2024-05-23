@@ -34,13 +34,13 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user  | lastBy      | assignToUser | reason                                            |
-      | admin | System User | System User  | Additional Information Received From Other Source |
-      | admin | System User | System User  | Additional Information Received From Business     |
-      | admin | System User | System User  | Additional Alert                                  |
-      | admin | System User | System User  | Other                                             |
+      | user           | lastBy         | assignToUser    | reason                                            |
+      | nmL3AmlOfficer | nmL3AmlOfficer | nmL3AmlOfficer2 | Additional Information Received From Other Source |
+      | nmL3AmlOfficer | nmL3AmlOfficer | nmL3AmlOfficer2 | Additional Information Received From Business     |
+      | nmL3AmlOfficer | nmL3AmlOfficer | nmL3AmlOfficer2 | Additional Alert                                  |
+      | nmL3AmlOfficer | nmL3AmlOfficer | nmL3AmlOfficer2 | Other                                             |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot send back to l2
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

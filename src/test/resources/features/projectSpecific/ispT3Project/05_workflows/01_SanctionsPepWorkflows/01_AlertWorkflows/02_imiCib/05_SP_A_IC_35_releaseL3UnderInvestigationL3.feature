@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
       | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Schema Identified                   |
       | nmL3AmlOfficer1 | nmL3AmlOfficer1 | Other                               |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot release L3
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

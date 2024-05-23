@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 44 - Escalate To L2 an Under Investigation L
       | user            | lastBy          |
       | nmL1Supervisor1 | nmL1Supervisor1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot escalate to L2
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

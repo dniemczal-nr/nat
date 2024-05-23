@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert function
       | user      | lastBy    |
       | nmQaTeam1 | nmQaTeam1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot close
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -39,7 +39,7 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
       | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | ON OTHER WATCHLIST |
       | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | SANCTIONED         |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot block l3
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

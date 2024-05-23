@@ -39,7 +39,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | ON OTHER WATCHLIST |
       | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | PEP                |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot propose block on alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_47
   #  DEL-07 Chapter: 2.5.3.54
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 52 - Qa review a released L3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 47 - Qa review a released L3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

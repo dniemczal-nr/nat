@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
       | user                | lastBy              |
       | nmL1AnalystChecker1 | nmL1AnalystChecker1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform true hit - escalate to l2
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

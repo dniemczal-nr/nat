@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.48
   #TODO check for other users, check for inactive statuses (negative)
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 AML Officer
-Feature: 05 SP Alert IC Workflows - 47 - Edit any active S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

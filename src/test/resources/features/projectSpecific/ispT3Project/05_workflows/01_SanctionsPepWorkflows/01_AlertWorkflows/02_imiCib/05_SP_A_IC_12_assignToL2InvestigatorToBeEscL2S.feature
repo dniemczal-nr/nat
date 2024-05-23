@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_12
   #  DEL-07 Chapter: 2.5.3.46
   # Can be done by NM L2 FIUAC HO
-Feature: 05 SP Alert IC Workflows - 45 - Assign to L2 Investigator a to be escalated to L2 (S) S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escalated to L2 (S) S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 45 - Assign to L2 Investigator a to be escal
       | user         | lastBy       | assignToUser |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | nmL2FiuacHo2 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot assign to L2 investigator
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

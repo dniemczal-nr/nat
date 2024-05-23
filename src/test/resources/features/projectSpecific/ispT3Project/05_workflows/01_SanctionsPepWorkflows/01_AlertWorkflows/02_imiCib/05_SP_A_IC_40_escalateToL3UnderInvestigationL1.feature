@@ -35,9 +35,8 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
     Examples:
       | user           | lastBy         |
       | nmL1Supervisor | nmL1Supervisor |
-      | nmL1Supervisor | nmL1Supervisor |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot escalate to L3
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

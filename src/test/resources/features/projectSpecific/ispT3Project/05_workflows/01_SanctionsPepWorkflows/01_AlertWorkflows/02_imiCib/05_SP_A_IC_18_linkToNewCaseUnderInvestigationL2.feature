@@ -47,7 +47,7 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present          |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Alert Must be Reported |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot link to new case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

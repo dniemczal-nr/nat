@@ -34,7 +34,7 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
       | user              | assignedBy        | assignToUser      |
       | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 |
 
-Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -50,11 +50,11 @@ Scenario Outline: Checking if user without enough permissions cannot perform ale
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:
-      | user                     |
-      | nmL1AnalystChecker1      |
-      | nmL1Supervisor1          |
-      | nmL2FiuacHo1              |
-      | nmL3AmlOfficer1          |
-      | nmGovernance21           |
-      | amlComplianceAudit1      |
-      | nmQaTeam1                |
+      | user                |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL2FiuacHo1        |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |

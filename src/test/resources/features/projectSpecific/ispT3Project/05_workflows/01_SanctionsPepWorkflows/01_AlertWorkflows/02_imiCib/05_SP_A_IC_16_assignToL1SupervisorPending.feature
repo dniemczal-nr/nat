@@ -37,7 +37,7 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | user            | currentUser     | assignToUser    |
       | nmL1Supervisor1 | nmL1Supervisor1 | nmL1Supervisor2 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot assign to L1 supervisor
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -56,7 +56,7 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | user                |
       | nmL1AnalystMaker1   |
       | nmL1AnalystChecker1 |
-      | nmL2FiuacHo1         |
+      | nmL2FiuacHo1        |
       | nmL3AmlOfficer1     |
       | nmGovernance21      |
       | amlComplianceAudit1 |

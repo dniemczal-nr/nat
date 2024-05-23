@@ -39,7 +39,7 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Alert                                  |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Other                                             |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot send back to l2
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

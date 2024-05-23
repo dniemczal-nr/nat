@@ -49,7 +49,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
       | NML2FiuacHo | NML2FiuacHo | Schema Identified                   |
       | NML2FiuacHo | NML2FiuacHo | Other                               |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot release L2 an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

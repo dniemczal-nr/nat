@@ -38,7 +38,7 @@ Feature: 05 SP Alert IC Workflows - 58 - Reopen a QA review L2 S&P alert functio
       | user      | lastBy    |
       | nmQaTeam1 | nmQaTeam1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot reopen an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

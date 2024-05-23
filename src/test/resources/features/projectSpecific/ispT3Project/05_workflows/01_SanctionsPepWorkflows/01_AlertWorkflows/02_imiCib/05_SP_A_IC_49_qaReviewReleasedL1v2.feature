@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_49
   #  DEL-07 Chapter: 2.5.3.11
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 10 - QA review mass action on Released L1 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 49 - QA review mass action on Released L1 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment

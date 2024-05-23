@@ -37,7 +37,7 @@ Feature: 05 SP Alert IC Workflows - 24 - Unlink a Linked S&P alert functionality
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Irrelevant Re-groupment     |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Creation of a Specific Case |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot unlink an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

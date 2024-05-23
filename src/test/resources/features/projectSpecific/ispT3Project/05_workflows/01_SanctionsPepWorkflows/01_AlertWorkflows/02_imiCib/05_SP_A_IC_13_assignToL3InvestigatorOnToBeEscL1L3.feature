@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_13
   # DEL-07 Chapter: 2.5.3.44
   # Can be done by NM L3 AML Officer
-Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escalated from l1 to l3 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escalated from l1 to l3 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escal
       | user            | lastBy          | assignToUser    |
       | nmL3AmlOfficer1 | nmL3AmlOfficer1 | nmL3AmlOfficer2 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot assign to L3 investigator
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -56,7 +56,7 @@ Feature: 05 SP Alert IC Workflows - 43 - Assign to L3 Investigator a To be escal
       | nmL1AnalystMaker1   |
       | nmL1AnalystChecker1 |
       | nmL1Supervisor1     |
-      | nmL2FiuacHo1         |
+      | nmL2FiuacHo1        |
       | nmGovernance21      |
       | amlComplianceAudit1 |
       | nmQaTeam1           |

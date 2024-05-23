@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_09
   #  DEL-07 Chapter: 2.5.3.49
   # Can be done by NM L1 Supervisor
-Feature: 05 SP Alert IC Workflows - 48 - Send back an Under Investigation L1 S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 09 - Send back an Under Investigation L1 S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 48 - Send back an Under Investigation L1 S&P
       | user            | lastBy          |
       | nmL1Supervisor1 | nmL1Supervisor1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot send back an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -55,7 +55,7 @@ Feature: 05 SP Alert IC Workflows - 48 - Send back an Under Investigation L1 S&P
       | user                |
       | nmL1AnalystMaker1   |
       | nmL1AnalystChecker1 |
-      | nmL2FiuacHo1         |
+      | nmL2FiuacHo1        |
       | nmL3AmlOfficer1     |
       | nmGovernance21      |
       | amlComplianceAudit1 |

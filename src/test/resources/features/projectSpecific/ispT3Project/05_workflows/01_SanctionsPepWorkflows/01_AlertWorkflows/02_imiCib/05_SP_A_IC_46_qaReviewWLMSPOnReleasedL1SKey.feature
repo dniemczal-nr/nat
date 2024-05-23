@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 51 - QA review a Released L1 (S) S&P alert f
       | user      | lastBy    |
       | nmQaTeam1 | nmQaTeam1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot perform qa review
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

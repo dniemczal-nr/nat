@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.27
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 Aml Officer
   # Only new
-Feature: 05 SP Alert IC Workflows - 27 - Info received on Pending RFI S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Info received on Pending RFI S&P alert 
       | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacescFrL1L3  | To Be Escalated From L1 To L3     |
       | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoescFrL1L3S | To Be Escalated From L1 To L3 (S) |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot receive information on an alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

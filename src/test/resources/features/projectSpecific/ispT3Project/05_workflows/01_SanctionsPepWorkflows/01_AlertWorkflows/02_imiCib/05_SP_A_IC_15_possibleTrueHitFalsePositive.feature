@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
       | user                | lastBy              |
       | nmL1AnalystChecker1 | nmL1AnalystChecker1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot propose true hit
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -55,7 +55,7 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
       | user                |
       | nmL1AnalystMaker1   |
       | nmL1Supervisor1     |
-      | nmL2FiuacHo1         |
+      | nmL2FiuacHo1        |
       | nmL3AmlOfficer1     |
       | nmGovernance21      |
       | amlComplianceAudit1 |

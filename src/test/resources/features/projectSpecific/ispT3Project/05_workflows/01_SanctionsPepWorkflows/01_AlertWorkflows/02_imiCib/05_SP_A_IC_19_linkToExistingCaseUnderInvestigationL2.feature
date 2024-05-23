@@ -51,7 +51,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | user         | lastBy       | reason               |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot link to existing case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

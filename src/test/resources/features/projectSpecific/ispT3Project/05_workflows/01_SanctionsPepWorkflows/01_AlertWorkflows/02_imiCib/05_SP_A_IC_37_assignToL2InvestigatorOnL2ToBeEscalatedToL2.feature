@@ -38,7 +38,7 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
       | nmL2FiuacHo1 | nmL2FiuacHo1 | nmL2FiuacHo2 |
       | nmL2FiuacHo1 | nmL2FiuacHo1 | nmL2FiuacHo2 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot assign to L2 investigator
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

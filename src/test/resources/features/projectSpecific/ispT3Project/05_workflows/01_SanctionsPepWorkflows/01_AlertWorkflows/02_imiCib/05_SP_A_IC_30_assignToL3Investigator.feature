@@ -37,7 +37,7 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22 |
       | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without enough permissions cannot assign to L3 investigator
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
