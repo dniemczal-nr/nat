@@ -1,0 +1,88 @@
+<Message>
+    <Id>DNBPLATMIG-5698</Id>
+    <Type>SWIFT_ISO_20022_TRANSFORMER</Type>
+    <Sequence>SWIFT_ISO_20022_NO</Sequence>
+    <MsgDirect>TO_NETWORK</MsgDirect>
+    <Data>
+        <Document>
+            <FIToFICstmrCdtTrf>
+                <GrpHdr>
+                    <MsgId>12345678</MsgId>
+                    <CreDtTm>2021-11-29T00:00:00+00:00</CreDtTm>
+                    <NbOfTxs>1</NbOfTxs>
+                    <SttlmInf>
+                        <SttlmMtd>CLRG</SttlmMtd>
+                        <ClrSys>
+                            <Cd>TGT</Cd>
+                        </ClrSys>
+                    </SttlmInf>
+                </GrpHdr>
+                <CdtTrfTxInf>
+                    <PmtId>
+                        <InstrId>12345678</InstrId>
+                        <EndToEndId>NOTPROVIDED</EndToEndId>
+                        <UETR>8ce6c336-dea8-4b83-a4e1-232ff5f80018</UETR>
+                    </PmtId>
+                    <IntrBkSttlmAmt Ccy="EUR">43347.55</IntrBkSttlmAmt>
+                    <IntrBkSttlmDt>2022-07-12</IntrBkSttlmDt>
+                    <ChrgBr>SHAR</ChrgBr>
+                    <InstgAgt>
+                        <FinInstnId>
+                            <BICFI>DNBANOKCXXX</BICFI>
+                        </FinInstnId>
+                    </InstgAgt>
+                    <InstdAgt>
+                        <FinInstnId>
+                            <BICFI>CITIUS33XXX</BICFI>
+                        </FinInstnId>
+                    </InstdAgt>
+                    <Dbtr>
+                        <Nm>ABC TRADING CO</Nm>
+                        <PstlAdr>
+                            <AdrLine>875 EMBARCADERO DRIVE</AdrLine>
+                            <AdrLine>WEST SACRAMENTO</AdrLine>
+                        </PstlAdr>
+                    </Dbtr>
+                    <DbtrAcct>
+                        <Id>
+                            <Othr>
+                                <Id>29872023</Id>
+                            </Othr>
+                        </Id>
+                    </DbtrAcct>
+                    <DbtrAgt>
+                        <FinInstnId>
+                            <BICFI>BNACESM1XXX</BICFI>
+                        </FinInstnId>
+                    </DbtrAgt>
+                    <CdtrAgt>
+                        <FinInstnId>
+                            <BICFI>ANSBIRTHXXX</BICFI>
+                        </FinInstnId>
+                    </CdtrAgt>
+                    <Cdtr>
+                        <Nm>Compac Equipment (Kunshan) Co Ltd</Nm>
+                        <PstlAdr>
+                            <AdrLine>188 JingTan Rd</AdrLine>
+                            <AdrLine>Bachen Town</AdrLine>
+                            <AdrLine>Kunshan City JS  CN</AdrLine>
+                        </PstlAdr>
+                    </Cdtr>
+                    <CdtrAcct>
+                        <Id>
+                            <Othr>
+                                <Id>10530538040000232</Id>
+                            </Othr>
+                        </Id>
+                    </CdtrAcct>
+                    <InstrForCdtrAgt>
+                        <InstrInf>Shishan Field 72</InstrInf>
+                    </InstrForCdtrAgt>
+                    <RmtInf>
+                        <Ustrd>OSAMA BIN LADEN</Ustrd>
+                    </RmtInf>
+                </CdtTrfTxInf>
+            </FIToFICstmrCdtTrf>
+        </Document>
+    </Data>
+</Message>
