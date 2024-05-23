@@ -37,3 +37,28 @@ Feature: 05 SP Alert IC Workflows - 58 - Reopen a QA review L2 S&P alert functio
     Examples:
       | user      | lastBy    |
       | nmQaTeam1 | nmQaTeam1 |
+
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value                   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
+      | Status          | QA Review (WLM SP) (L2) |
+      | Type/Sub-Type   | Sanctions & PEP         |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first available alert on All Alerts Page
+    And I assert that "Reopen" action is absent or not clickable
+
+    Examples:
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL2FiuacHo1        |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
