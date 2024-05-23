@@ -159,3 +159,5 @@ Feature: CDD ODD - prerequirements
       | 1      | DNBPLATMIG-5823_Cust.xml                    |
       # CustId: DNNODNBPLATMIG58232
       | 1      | DNBPLATMIG-5823_Cust2.xml                   |
+       # Alerts for DNBLATMIG-5698
+      | 6      | DNBPLATMIG-5698.xml                         |
