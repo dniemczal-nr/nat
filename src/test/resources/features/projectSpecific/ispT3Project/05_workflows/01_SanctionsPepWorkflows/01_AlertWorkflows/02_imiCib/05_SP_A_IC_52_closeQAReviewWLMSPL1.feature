@@ -5,7 +5,7 @@
 @T3_05_SP_A_IC_52
   #  DEL-07 Chapter: 2.5.3.13
   # Can be done by NM QA Team
-Feature: 05 SP Alert IC Workflows - 11 - Close a QA review S&P alert functionality
+Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionality
 
   Background:
     Given I open NetReveal Environment
@@ -36,3 +36,28 @@ Feature: 05 SP Alert IC Workflows - 11 - Close a QA review S&P alert functionali
     Examples:
       | user      | lastBy    | reason                  |
       | nmQaTeam2 | nmQaTeam2 | Match Confirmed Release |
+
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value              |
+      | Alert ID        | WS%                |
+      | Active/Inactive | Active             |
+      | Status          | QA Review (WLM SP) |
+      | Type/Sub-Type   | Sanctions & PEP    |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first available alert on All Alerts Page
+    And I assert that "Close" action is absent or not clickable
+
+    Examples:
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL2FiuacHo1        |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
