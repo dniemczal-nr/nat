@@ -4,8 +4,6 @@
 @Common_RemovalGroupsFromBC
 Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in S21
 
-  Background:
-
 
   @DNBPLATMIG-5729
   Scenario Outline: Check data base tables
@@ -150,6 +148,7 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
     Then I see no rows in section name: "Groups"
+
     Examples:
       | group                     |
       | Prg-NR_Sweden_Markets_    |
@@ -166,7 +165,8 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with part of label: "Groups"
-    And I do not see value: "<group>" in dropdown field: "LIST_FROM"
+    Then I do not see value: "<group>" in dropdown field: "LIST_FROM"
+
     Examples:
       | group                     |
       | Prg-NR_Sweden_Markets_    |
