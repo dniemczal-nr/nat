@@ -1,6 +1,6 @@
 @all
 @P1
-@aml
+#@aml
 @AML_DuplicateCaseWhileLinkingMoreThanOneAlert
 
 Feature: [DNBPLATMIG-4622] While using shortcut and linking more than one alert to a new case, an empty duplicate case is created too
