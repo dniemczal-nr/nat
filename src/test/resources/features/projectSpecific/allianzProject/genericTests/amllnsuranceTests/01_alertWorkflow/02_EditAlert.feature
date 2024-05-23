@@ -27,8 +27,15 @@ Feature: AML - 002 - Alert - Edit an Alert
     Then I assert that "due date" field contains data entered during edition on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Update AML Alert Details" is present on Alert Audit Log page
-    And I assert that following reason: "Update Required" is present on Alert Audit Log page
+    And I store all entries from Audit Logs tab on AML Alert Details Page
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value                    |
+      | Comment      | Update AML Alert Details |
+      | From Status  | Linked                   |
+      | To Status    | Linked                   |
+      | Action       | Assign to me             |
+      | Performed By | System User              |
+      | Reason       | Update Required          |
 
     Examples:
       | user  |

@@ -8,27 +8,28 @@ import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.text.ParseException;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class TestFilesStepDefs {
 
+    private static final Logger logger = LogManager.getLogger();
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initDatabase();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = new Utils();
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private DatabaseDataHandler databaseDataHandler;
 
 
     @Given("I set connection with {int} BATCH server")
@@ -147,18 +148,6 @@ public class TestFilesStepDefs {
                 "subjectsIdsAlreadyEnteredByBatch.txt", content);
     }
 
-    @When("I clear file that stores CustomersIDs already entered by batch, "
-            + "if it is just after new QA build and old alerts do not exist in DB")
-    public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
-        boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
-        boolean condition2 = scenarioDataContainer.getValue("doOldAlertsExists").equals("yes");
-        if (condition1 && !condition2) {
-            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
-                    "subjectsIdsAlreadyEnteredByBatch.txt", "");
-        }
-
-    }
-
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
             throws SftpException {
@@ -171,7 +160,7 @@ public class TestFilesStepDefs {
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
-            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+            testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", today);
             scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
         } else {
@@ -241,22 +230,22 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
                                                                             EntityType entityType) {
-        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
-                rememberedName, columnName, rowId));
+        scenarioDataContainer.putValue(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
+                scenarioDataContainer.getValue("newTestFileName"), columnName, rowId));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
-        String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
-        scenarioDataContainer.putValue(entityType.getGenericFileDescription(), outputFileName);
+        String outputFileName = testDataHandler.getNewTestFileName(entityType,
+                scenarioDataContainer.getValue("CURRENTDAY"));
+        scenarioDataContainer.putValue("newTestFileName", outputFileName);
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
-                outputFileName, entityType.getDefaultTestFileIdName(),
-                entityType.getRandomEntityTypeId(), "");
+                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                        .generateRandomCustomerId(), "");
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
-                outputFileName, entityType.getDefaultTestFileIdName(),
-                entityType.getRandomEntityTypeId(), "");
+                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                        .generateRandomCustomerId(), "");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -303,7 +292,7 @@ public class TestFilesStepDefs {
     @When("I put remembered CURRENTDAY in endofday file on BATCH server")
     public void iPutRememberedCurrentdayInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
-        testDataHandler.createNewFile(filePath, "endofday.txt",
+        testDataHandler.createNewTextFile(filePath, "endofday.txt",
                 scenarioDataContainer.getValue("CURRENTDAY"));
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
@@ -312,7 +301,7 @@ public class TestFilesStepDefs {
     @When("I set date {string} in endofday file on BATCH server")
     public void iSetNewDateInEndofdayFileOnBatchServer(String newDate) throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
-        testDataHandler.createNewFile(filePath, "endofday.txt", newDate);
+        testDataHandler.createNewTextFile(filePath, "endofday.txt", newDate);
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
@@ -323,7 +312,7 @@ public class TestFilesStepDefs {
         String rememberedDate = scenarioDataContainer.getValue("rememberedDate");
         String increasedDate = utils.getDateWithDaysChanged(rememberedDate, "yyyy-MM-dd", days);
         increasedDate = increasedDate.replace("-", "");
-        testDataHandler.createNewFile(filePath, "endofday.txt", increasedDate);
+        testDataHandler.createNewTextFile(filePath, "endofday.txt", increasedDate);
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", increasedDate);
@@ -357,15 +346,13 @@ public class TestFilesStepDefs {
     @When("I get and store Batchwatch CUSTOMERS data from file {string}")
     public void iGetAndStoreBatchwatchCustomersDataFromFile(String fileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
-        Map<String, Map<String, String>> fileData = testDataHandler.readTestFileWithFirstRowAsHeader(
-                Config.getCustomerTestFilesPath(), fileName, ",", "subject_id");
-        scenarioDataContainer.putMap("batchwatchFileData", fileData);
+        testDataHandler.getAndStoreBatchwatchFileData(fileName);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")
     public void iGetAndStoreAsListRowsOfFileFromLocalTestFilesDirectory(String fileName, String sourceLocalFolder) {
-        String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder) + File.separator
-                + fileName;
+        String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder)
+                + File.separator + fileName;
         List<String> contentList = testDataHandler.readLocalFileAndGetNotEmptyRows(sourceFileLocalPath);
         scenarioDataContainer.putList("rememberedList", contentList);
     }
@@ -380,19 +367,184 @@ public class TestFilesStepDefs {
                 .that(testDataHandler.doFilesHaveTheSameAmountOfNotEmptyRows(path1, path2)).isTrue();
     }
 
-    @Then("I remove new created EntityType {} test file")
-    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
-        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, rememberedName);
+    @When("I copy file {string}, name it using stored endofday date and remember it")
+    public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
+        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday").trim());
+        testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
+        scenarioDataContainer.putValue("newTestFileName", newFileName);
     }
 
-    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
-            + "file {string}")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSentFromF(String fileName)
+    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
+        String rememberedName = scenarioDataContainer.getValue("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "RunTimestamp", scenarioDataContainer.getValue("endofday")
+                        + "111111");
+    }
+
+    @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
+    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile()
             throws Exception {
-        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
-        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
-                .isTrue();
+        String rememberedName = scenarioDataContainer.getValue("newTestFileName");
+        testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
+                "subjectsIdsAlreadyEnteredByBatch.txt");
+    }
+
+    @When("I clear file that stores CustomersIDs already entered by batch, "
+            + "if it is just after new QA build and old alerts do not exist in DB")
+    public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
+        boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
+        boolean condition2 = scenarioDataContainer.getValue("doOldAlertsExists").equals("yes");
+        if (condition1 && !condition2) {
+            testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(),
+                    "subjectsIdsAlreadyEnteredByBatch.txt", "");
+        }
+    }
+
+    @When("I write Zurich groups names")
+    public void iWriteZurichGroupNames() {
+        testDataHandler.writeToConsoleZurichGroupsNames();
+    }
+
+    @When("^I remove Zurich groups names")
+    public void iRemoveZurichGroupNames() {
+        testDataHandler.removeZurichGroupsNames();
+    }
+
+    @When("I create flag file needed for watchlist files to be processed using {string} aliases file")
+    public void iCreateFlagFileNeededForWatchlistFilesToBeProcessed(String nativeAliasesFileName) {
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        String content = scenarioDataContainer.getValue("rememberedWatchlist") + "~"
+                + nativeAliasesFileName + "~4";
+        testDataHandler.createNewTextFile(path, "flag.txt", content);
+    }
+
+    @When("I replace {string} with {string} in file {string} from local {string} test files directory")
+    public void iReplaceWithInFileFromLocalTestFilesDirectory(String oldSequence,
+                                                              String newSequence,
+                                                              String filename,
+                                                              String localDirectory) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDirectory);
+        testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence, newSequence);
+    }
+
+    @When("I set time in {string} file that CRON detection job should start in {int} minutes")
+    public void iSetTimeInFileThatCronDetectionJobShouldStartInMinutes(String cronScheduleConfigFileName, int minutes) {
+        String cronConfigFolderPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        String currentCronSchedule = testDataHandler.getCronTriggerSchedule(cronConfigFolderPath
+                + File.separator + cronScheduleConfigFileName);
+        String newCronSchedule = testDataHandler.getCronTriggerExpressionThatStartsInMinutes(minutes);
+        testDataHandler.replaceSequenceInLocalFile(cronConfigFolderPath, cronScheduleConfigFileName,
+                currentCronSchedule, newCronSchedule);
+    }
+
+    @When("I wait for {int} minutes to elapse after the set CRON trigger time stored in file {string}")
+    public void iWaitForMinutesToElapseAfterTheSetCronTriggerTimeSavedInFile(int minutes,
+                                                                             String cronTriggerTimeFileName) {
+        String cronTriggerTime = testDataHandler.readLocalFile(
+                testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
+                        + File.separator + cronTriggerTimeFileName);
+        cronTriggerTime = utils.getStringDateChanged(cronTriggerTime, "yyyy-MM-dd HH:mm", "minute", minutes);
+        utils.waitUntilDatetime(cronTriggerTime);
+    }
+
+    @When("I store remembered CRON schedule datetime in file {string} in {string} test files directory")
+    public void iStoreRememberedCronScheduleDatetimeInFile(String lastSetCronScheduleDatetimeFile, String destination) {
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String rememberedCroneDatetime = scenarioDataContainer.getValue("newCronDatetime");
+        testDataHandler.createNewTextFile(localTestFilesPath, lastSetCronScheduleDatetimeFile, rememberedCroneDatetime);
+    }
+
+    @When("I create test file {string} with content {string} in {string} test files directory")
+    public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
+                                                               String destination) {
+        String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
+        content = content.equals("CURRENT LOCAL TIME") ? now : content;
+        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.createNewTextFile(localTestFilesPath, fileName, content);
+    }
+
+    @When("I create new {string} directory with timestamp added in {string} test files directory")
+    public void iCreateNewDirectoryInTestFilesDirectory(String directoryName, String destination) {
+        String now = utils.getCurrentDateFormatted("yyyyMMddHHmm");
+        directoryName += "_" + now;
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.createNewLocalDirectory(localTestFilesPath, directoryName);
+        scenarioDataContainer.putValue("currentDirectoryName", directoryName);
+    }
+
+    @When("I create new {string} directory in {string} test files directory if it does not exist")
+    public void iCreateNewDirectoryInTestFilesDirectoryIfItDoesNotExist(String directoryName, String destination) {
+        if (directoryName.equals("environment_name")) {
+            directoryName = Config.getAppTestEnvironment();
+        }
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        String localFolderPath = localTestFilesPath + File.separator + directoryName;
+        if (!testDataHandler.doesLocalFileOrFolderExist(localFolderPath)) {
+            testDataHandler.createNewLocalDirectory(localTestFilesPath, directoryName);
+        } else {
+            logger.info("Directory '" + directoryName + "' already exists in destination local directory. "
+                    + "New folder have not been created. ");
+        }
+    }
+
+    @Then("I remove new created EntityType {} test file")
+    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
+        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, scenarioDataContainer.getValue(
+                "newTestFileName"));
+    }
+
+    @When("I read {string} file to decide whether {string} list or {string} list should be put in the system")
+    public void iReadFileToDecideWhetherListOrListShouldBePlacedInTheSystem(String lastWatchlistNameFile,
+                                                                            String watchlistName1,
+                                                                            String watchlistName2) {
+        String fullPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
+                + File.separator + lastWatchlistNameFile;
+        String lastWatchlistName = testDataHandler.readLocalFile(fullPath).trim();
+        scenarioDataContainer.putValue("rememberedWatchlist", lastWatchlistName.equals(watchlistName1)
+                ? watchlistName2 : watchlistName1);
+    }
+
+    @When("I save remembered watchlist name to {string} file")
+    public void iSaveRememberedWatchlistNameToFile(String lastWatchlistNameFile) {
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        testDataHandler.createNewTextFile(path, lastWatchlistNameFile,
+                scenarioDataContainer.getValue("rememberedWatchlist"));
+    }
+
+    @When("I save stored alerts in csv file with {string} name, put it locally in {string} test files and "
+            + "remember as {string}")
+    public void iSaveStoredAlertsInFileWithForHistoricalPurposesArrangeItsColumnsAndRememberAs(String fileName,
+                                                                                               String destination,
+                                                                                               String rememberAs) {
+        String separator = ";";
+        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
+        String finalFileContent = testDataHandler.getAlertListAsCsvContent(
+                scenarioDataContainer.getAlertCheckEntries(), separator);
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        if (finalFileContent == null) {
+            testDataHandler.createNewTextFile(path, finalFileName, "ALERTS NOT FOUND IN DB");
+        } else {
+            testDataHandler.createNewTextFile(path, finalFileName, finalFileContent);
+            String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
+                    "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
+            testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+        }
+        scenarioDataContainer.putValue(rememberAs, finalFileName);
+    }
+
+    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML messages file")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
+        boolean result = Boolean.parseBoolean(scenarioDataContainer.getValue("rtAlertsResult"));
+        assertWithMessage("RT alerts data is not as expected.").that(result).isTrue();
+    }
+
+    @Then("I verify data in DB for RT alerts generated from file {string} and store results")
+    public void iVerifyDataInDbForGeneratedRtAlertsAndStoreResults(String fileName)
+            throws Exception {
+        boolean result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
+        scenarioDataContainer.putValue("rtAlertsResult", Boolean.toString(result));
     }
 
     @Then("I assert that selected data for generated Batch alert"
@@ -401,5 +553,10 @@ public class TestFilesStepDefs {
             String customerFileName) {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
+    }
+
+    @When("I remember just used CUSTOMER file as {string}")
+    public void iRememberJustUsedCustomerFileAs(String keyToRemember) {
+        scenarioDataContainer.putValue(keyToRemember, scenarioDataContainer.getValue("newTestFileName"));
     }
 }

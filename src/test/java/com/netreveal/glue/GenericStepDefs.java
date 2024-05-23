@@ -1815,7 +1815,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//input[@type='text' or @type='password'][@name='"
                 + fieldName + "'] | .//textarea[@name='" + fieldName + "']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
-        assertThat(utils.isAttribtuePresent(element, attribute)).isEqualTo(attribute);
+        assertThat(utils.isAttributePresent(element, attribute)).isEqualTo(attribute);
     }
 
     @Then("^I see html attribute: disabledButton in button with label: \"([^\"]*)\"$")
