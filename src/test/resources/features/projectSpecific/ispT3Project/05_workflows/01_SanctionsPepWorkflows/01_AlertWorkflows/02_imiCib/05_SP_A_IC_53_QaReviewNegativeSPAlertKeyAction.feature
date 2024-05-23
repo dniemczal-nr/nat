@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.10 negative - Cannot be qa reviewed twice
   # Can be done by NM QA Team
 
-Feature: 05 SP Alert IC Workflows - 12 - QA Review (negative) S&P alerts (key action)
+Feature: 05 SP Alert IC Workflows - 53 - QA Review (negative) S&P alerts (key action)
 
   Background:
     Given I open NetReveal Environment
