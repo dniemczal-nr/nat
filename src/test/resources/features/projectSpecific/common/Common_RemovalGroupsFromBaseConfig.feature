@@ -1,5 +1,5 @@
 @all
-@casesMigration
+@common
 @P2
 @Common_RemovalGroupsFromBC
 Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in S21
@@ -10,7 +10,7 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
     When I select all values from "GRP_ORG_DOM_ROLE_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
     And I select all values from "USER_GROUP_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
     And I select all values from "GRP_ORG_DOM_ROLE_REVOCATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
-    And I select all values from "GROUPS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
+    And I select all values from "GROUPS" where "NAME IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
 
     Examples:
       | groups                                                                  |
