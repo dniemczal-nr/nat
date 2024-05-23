@@ -72,34 +72,34 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Kaitlyn Heaphy | P           |
       | admin | Kaitlyn Heaphy | P           |
       | admin | Kaitlyn Heaphy | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
+      | admin | Jan Kowalski  | P           |
 
   @GenerateSanPepAlerts
   Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
