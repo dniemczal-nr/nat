@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I wait here for: "5" seconds
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first available alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
@@ -34,8 +33,33 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user          | lastBy        | reason                                            |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Information Received From Other Source |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Information Received From Business     |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Additional Alert                                  |
-      | nmL2FiuacHo21 | nmL2FiuacHo21 | Other                                             |
+      | user         | lastBy       | reason                                            |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Other Source |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Business     |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Alert                                  |
+      | nmL2FiuacHo1 | nmL2FiuacHo1 | Other                                             |
+
+  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value                  |
+      | Alert ID        | WS%                    |
+      | Active/Inactive | Active                 |
+      | Status          | Under Investigation L2 |
+      | Type/Sub-Type   | Sanctions & PEP        |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first available alert on All Alerts Page
+    And I assert that "Under Investigation L1" action is absent or not clickable
+
+    Examples:
+      | user                |
+      | nmL1AnalystMaker1   |
+      | nmL1AnalystChecker1 |
+      | nmL1Supervisor1     |
+      | nmL3AmlOfficer1     |
+      | nmGovernance21      |
+      | amlComplianceAudit1 |
+      | nmQaTeam1           |
