@@ -125,8 +125,7 @@ Feature: CDD ODD - prerequirements
 
     Examples:
       | number | fileName                                    |
-      # CustId: 4716KVH
-      | 1      | DNBPLATMIG-4716_CustomerKVH.xml             |
+      # Customer 4716KVH send in Smoke tests
       # CustId: 111048042781
       | 1      | DNBPLATMIG-5211_Basic.xml                   |
       # CustId: 111048042782
