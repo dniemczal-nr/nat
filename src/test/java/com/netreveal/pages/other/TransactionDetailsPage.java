@@ -124,10 +124,13 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
+        caseLinkedNameFilter.clear();
+        waits.waitForElementVisibility(firstEntityRow);
         caseLinkedNameFilter.sendKeys(scenarioDataContainer.getValue("caseName"));
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        waits.waitForSeconds("8");
         boolean found;
         found = utils.isElementPresent(By.xpath(path));
         return found;

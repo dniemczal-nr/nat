@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_009_SendEmail
 
 Feature: Permissions - 009 - Alert - Send Email
