@@ -27,10 +27,13 @@ Feature: 05 SP Alert IC Workflows - 51 - Qa Review a Released L2 S&P alert funct
     And I select key action type: "QA Review"
     And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "All" and Comment screen
-    Then I assert that Alert status is "QA Review (WLM SP)"
+    Then I assert that Alert status is "QA Review (WLM SP) (L2)"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "All" is present on Alert Audit Log page
+    And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
       | user      | lastBy    |
