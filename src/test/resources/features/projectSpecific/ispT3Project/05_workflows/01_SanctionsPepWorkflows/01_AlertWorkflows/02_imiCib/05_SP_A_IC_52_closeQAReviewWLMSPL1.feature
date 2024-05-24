@@ -32,10 +32,10 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I save the alert ID in the file "qaReview.txt"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "<action>" is present on Alert Audit Log page
 
-And I assert that following comment: "Test comment" is present on Alert Audit Log page
-And I assert that following reason: "<reason>" is present on Alert Audit Log page
-And I assert that following action: "<action>" is present on Alert Audit Log page
     Examples:
       | user      | lastBy    | reason                  |
       | nmQaTeam2 | nmQaTeam2 | Match Confirmed Release |
@@ -55,9 +55,6 @@ And I assert that following action: "<action>" is present on Alert Audit Log pag
     And I select the first not locked alert on All Alerts Page
     And I assert that "Close" action is absent or not clickable
 
-And I assert that following comment: "Test comment" is present on Alert Audit Log page
-And I assert that following reason: "<reason>" is present on Alert Audit Log page
-And I assert that following action: "<action>" is present on Alert Audit Log page
     Examples:
       | user                |
       | nmL1AnalystMaker1   |
