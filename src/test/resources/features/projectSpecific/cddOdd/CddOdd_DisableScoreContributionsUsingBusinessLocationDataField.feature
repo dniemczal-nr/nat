@@ -13,6 +13,7 @@ Feature: [DNBPLATMIG-5799][CRR2024] Transaction contributions scaling method cha
   Scenario: Validation if particular scenarios are off
     When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
     And I click on first configuration in production
+    And I wait here for: "40" seconds
     And I click on tab with label: "Overview"
     Then I assert that scenario with name: "SC025 Business Location in EU-regulatory high risk country (Customer)" is "off" on Configuration Page
     And I assert that scenario with name: "SC301a Business Location in AML risk country (Customer)" is "off" on Configuration Page
