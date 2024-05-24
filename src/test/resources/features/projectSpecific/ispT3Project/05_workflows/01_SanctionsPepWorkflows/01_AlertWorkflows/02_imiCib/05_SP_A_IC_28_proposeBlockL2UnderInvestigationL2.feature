@@ -24,7 +24,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Propose Block"
+    And I select key action type: "Propose Block L2"
     And I click on stay on this alert checkbox
     And I fill the comment, reason, flag "<flag>" and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Block Proposed L2"
@@ -52,7 +52,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Propose Block" action is absent or not clickable
+    And I assert that "Propose Block L2" action is absent or not clickable
 
     Examples:
       | user                |

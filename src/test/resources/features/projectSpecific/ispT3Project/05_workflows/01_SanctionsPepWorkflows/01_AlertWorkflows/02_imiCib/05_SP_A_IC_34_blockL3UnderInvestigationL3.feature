@@ -34,10 +34,10 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
 
     Examples:
       | user           | lastBy         | reason              | flag               |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | RCA                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | PEP                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | ON OTHER WATCHLIST |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | SANCTIONED         |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | RCA                |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | PEP                |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | ON OTHER WATCHLIST |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | SANCTIONED         |
 
   Scenario Outline: Checking if user without enough permissions cannot block l3
     When I log into NetReveal as "<user>"

@@ -24,15 +24,20 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Assign to me"
+    And I select key action type: "<action>"
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<nmL1AnalystMaker1>"
+    And I assert that Alert is assigned to "<assignedBy>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
+    And I click on Audit button on Alert Details Page
+    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignedBy        |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 |
+      | user              | assignedBy        | action       | reason               |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"

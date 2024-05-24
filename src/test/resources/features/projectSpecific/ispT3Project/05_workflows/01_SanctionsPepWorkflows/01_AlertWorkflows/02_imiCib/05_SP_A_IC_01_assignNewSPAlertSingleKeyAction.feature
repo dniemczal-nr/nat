@@ -31,6 +31,11 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
+    And I click on Audit button on Alert Details Page
+    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
       | user              | assignedBy        | assignToUser      | reason               | action |

@@ -26,7 +26,6 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Release L2"
     And I click on stay on this alert checkbox
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L2"
     And I assert that the assigner did not change if the alert was assigned already

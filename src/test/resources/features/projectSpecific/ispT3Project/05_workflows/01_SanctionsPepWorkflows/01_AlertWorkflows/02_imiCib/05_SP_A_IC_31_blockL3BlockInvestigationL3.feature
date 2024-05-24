@@ -33,11 +33,11 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user           | lastBy         | reason              | flag               |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | RCA                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | PEP                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | ON OTHER WATCHLIST |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirm as relevant | SANCTIONED         |
+      | user           | lastBy         | reason                | flag               |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | RCA                |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | PEP                |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | ON OTHER WATCHLIST |
+      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | SANCTIONED         |
 
   Scenario Outline: Checking if user without enough permissions cannot block L3
     When I log into NetReveal as "<user>"
