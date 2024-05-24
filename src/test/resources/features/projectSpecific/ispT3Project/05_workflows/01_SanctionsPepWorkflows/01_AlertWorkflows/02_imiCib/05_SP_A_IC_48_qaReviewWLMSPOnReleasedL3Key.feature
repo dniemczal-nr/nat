@@ -31,6 +31,9 @@ Feature: 05 SP Alert IC Workflows - 48 - QA review a Released L3 S&P alert funct
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "All" is present on Alert Audit Log page
+    And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
       | user      | lastBy    |
@@ -49,7 +52,7 @@ Feature: 05 SP Alert IC Workflows - 48 - QA review a Released L3 S&P alert funct
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Assign" action is absent or not clickable
+    And I assert that "QA Review" action is absent or not clickable
 
     Examples:
       | user                |
