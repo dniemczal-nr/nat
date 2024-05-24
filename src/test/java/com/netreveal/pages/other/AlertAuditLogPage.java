@@ -23,12 +23,19 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "(//td[contains(@class, 'REASON')])[1]")
     private WebElement lastReason;
 
+    @FindBy(xpath = "(//td[contains(@class, 'ACTION')])[1]")
+    private WebElement lastAction;
+
     public String getLastComment() {
         return lastComment.getText();
     }
 
     public String getLastReason() {
         return lastReason.getText();
+    }
+
+    public String getLastAction() {
+        return lastAction.getText();
     }
 
     public void fillDateFromFieldWithTodayDate() {

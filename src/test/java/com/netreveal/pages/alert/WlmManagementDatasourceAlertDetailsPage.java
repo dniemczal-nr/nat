@@ -44,4 +44,8 @@ public class WlmManagementDatasourceAlertDetailsPage extends CommonNetRevealPage
         waits.waitForElementToBeClickableAndClick(subjectDataSourcesTab);
         return this;
     }
+
+    public String getDueDate() {
+        return mainSectionManagement.findElement(dueDateField).getText();
+    }
 }

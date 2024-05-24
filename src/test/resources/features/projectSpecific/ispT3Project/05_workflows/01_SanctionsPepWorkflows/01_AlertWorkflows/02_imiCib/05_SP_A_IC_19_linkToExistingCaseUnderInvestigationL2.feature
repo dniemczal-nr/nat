@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
@@ -63,7 +63,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Link to Existing Case" action is absent or not clickable
 
     Examples:

@@ -23,11 +23,12 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I update due date with a date "30" days from now
     And I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "<status>"
+    And I check due date with for a date "30" days from now
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"

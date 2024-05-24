@@ -22,7 +22,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Release L1"
     And I click on stay on this alert checkbox
@@ -50,7 +50,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Release L1" action is absent or not clickable
 
     Examples:

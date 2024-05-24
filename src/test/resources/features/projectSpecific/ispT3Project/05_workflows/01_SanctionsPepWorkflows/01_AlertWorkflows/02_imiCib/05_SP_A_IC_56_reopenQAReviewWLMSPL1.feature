@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 56 - Reopen a QA review S&P alert functional
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Reopen"
     And I click on stay on this alert checkbox
@@ -51,7 +51,7 @@ Feature: 05 SP Alert IC Workflows - 56 - Reopen a QA review S&P alert functional
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Reopen" action is absent or not clickable
 
     Examples:

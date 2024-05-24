@@ -88,7 +88,7 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab on Alert Details Page$")
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab on Alert Details " + "Page$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.chooseFirstCheckbox();
@@ -234,6 +234,12 @@ public class AlertStepDefs {
     public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
+    }
+
+    @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastAction().contains(action)).isTrue();
     }
 
     @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")
@@ -397,5 +403,13 @@ public class AlertStepDefs {
         } catch (WebDriverException e) {
             page.openManagamentTab().changeDueDate(targetDate).clickUpdate();
         }
+    }
+
+    @When("^I check due date with for a date \"(.*)\" days from now$")
+    public void iCheckDueDateForADateDaysFromNow(String daysFromNow) {
+        var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
+        var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
+        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(), targetDate.getMonth().getValue() , targetDate.getYear());
+        assertThat(page.getDueDate()).isEqualTo(dateFormatted);
     }
 }

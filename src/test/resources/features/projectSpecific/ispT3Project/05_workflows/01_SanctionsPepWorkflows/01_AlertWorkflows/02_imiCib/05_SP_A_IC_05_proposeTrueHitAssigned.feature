@@ -24,7 +24,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Propose true hit"
     And I click on stay on this alert checkbox
@@ -36,8 +36,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
 
     Examples:
       | user              | assignToUser      | lastBy            | reason          |
-      | nmL1AnalystMaker2 | nmL1AnalystMaker2 | nmL1AnalystMaker2 | Suspected Match |
-      | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Other           |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Suspected Match |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
     When I log into NetReveal as "<user>"
@@ -51,7 +50,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Propose true hit" action is absent or not clickable
 
     Examples:

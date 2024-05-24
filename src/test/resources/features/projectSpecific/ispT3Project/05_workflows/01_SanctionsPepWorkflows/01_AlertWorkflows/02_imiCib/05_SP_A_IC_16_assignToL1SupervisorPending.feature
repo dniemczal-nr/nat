@@ -22,9 +22,9 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "To be reviewed by supervisor"
+    And I select key action type: "Assign to L1 supervisor"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
@@ -49,8 +49,8 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
-    And I assert that "To be reviewed by supervisor" action is absent or not clickable
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "Assign to L1 supervisor" action is absent or not clickable
 
     Examples:
       | user                |

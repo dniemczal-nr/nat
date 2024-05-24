@@ -25,10 +25,10 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
     And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<assignToUser>"
+    And I assert that Alert is assigned to "<assignedBy>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user              | assignedBy        | assignToUser      |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 |
+      | user              | assignedBy        |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 |

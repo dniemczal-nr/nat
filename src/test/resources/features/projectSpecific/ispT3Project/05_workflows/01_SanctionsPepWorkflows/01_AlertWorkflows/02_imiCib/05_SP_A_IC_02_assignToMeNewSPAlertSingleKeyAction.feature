@@ -23,16 +23,16 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<assignToUser>"
+    And I assert that Alert is assigned to "<nmL1AnalystMaker1>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
 
     Examples:
-      | user              | assignedBy        | assignToUser      |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 |
+      | user              | assignedBy        |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
@@ -46,7 +46,7 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:

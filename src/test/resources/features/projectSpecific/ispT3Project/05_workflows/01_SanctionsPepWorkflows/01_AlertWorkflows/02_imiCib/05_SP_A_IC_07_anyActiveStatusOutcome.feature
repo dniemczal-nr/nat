@@ -5,7 +5,6 @@
 @T3_05_SP_A_IC_07
   # DEL-07 Chapter: 2.5.3.8 - Only a partial test, to be tested manually
   # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO, L3 AML Officer
-  # Only for assigned -> the rest of the statuses needs to be verified by TODO
 Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
 
   Background:
@@ -23,7 +22,7 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I remember alert status
     And I select all checkboxes in All Matches tab on Alert Details Page

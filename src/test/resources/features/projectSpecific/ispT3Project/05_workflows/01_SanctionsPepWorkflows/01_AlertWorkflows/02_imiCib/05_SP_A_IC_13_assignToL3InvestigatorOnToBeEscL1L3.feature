@@ -22,7 +22,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | Status          | To Be Escalated From L1 to L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I click on stay on this alert checkbox
@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | Status          | To Be Escalated From L1 to L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I filter results by "Description" column with "HOUDARY" value
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I assert that "Under Investigation L3" action is absent or not clickable
 
     Examples:
