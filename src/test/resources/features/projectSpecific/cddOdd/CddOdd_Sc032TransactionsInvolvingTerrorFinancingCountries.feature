@@ -41,5 +41,4 @@ Feature: [DNBPLATMIG-5897][CRR2024][NEW] SC032 Transactions involving terror-fin
   @DNBPLATMIG-5897
   Scenario: Validation of MQ
     When I check MQ queue: "RESPONSEQUEUEKYC" and check if messages amount equal: "1139"
-    And I read msg from queue: "<string>" with Id: "<string>" containing text: "<string>"
     And I check MQ queue: "RESPONSEQUEUEKYC" and check if messages amount equal: "A summary of the largest sums of transactions (in NOK) involving terror-financing countries as counter party address country/counter party bank address country in the last 12 months:"
