@@ -34,6 +34,9 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Possible True Match" is present on Alert Audit Log page
+    And I assert that following action: "Outcome and Reason" is present on Alert Audit Log page
 
     Examples:
       | user                | lastBy              | status                            |
