@@ -37,8 +37,10 @@ Feature: 05 SP Alert IC Workflows - 49 - QA review mass action on Released L1 S&
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
       | user      | lastBy    | reason |
-      | nmQaTeam1 | nmQaTeam1 | All    |
       | nmQaTeam1 | nmQaTeam1 | All    |
