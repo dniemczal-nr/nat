@@ -27,6 +27,7 @@ Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details P
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
+    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on AML Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
       | field        | value                     |
