@@ -240,6 +240,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@title,'ID')]")
     private WebElement filterCustomerId;
 
+    @FindBy(xpath = "//input[contains(@id,'LinkedAs')]")
+    private WebElement filterRelatedAsType;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -446,6 +449,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void filterForRememberedLinkedCustomerId() {
         waits.waitForElementVisibility(filterCustomerId);
+        filterRelatedAsType.sendKeys("Unknown");
         filterCustomerId.sendKeys(scenarioDataContainer.getValue("customerId"));
     }
 
