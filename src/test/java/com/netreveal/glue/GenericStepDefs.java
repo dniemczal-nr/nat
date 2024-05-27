@@ -564,68 +564,34 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I check and add example entity")
     public void iCheckAndAddExampleEntity() throws Throwable {
-        if (driver.findElements(By.xpath("//span[contains(text(),'Han Solo')]")).isEmpty()) {
+        if (driver.findElements(By.xpath("//span[contains(text(),'Hans Bring Meflammenwerfer')]")).isEmpty()) {
             String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
             iWaitHereForSeconds("3");
             driver.findElement(By.xpath(addRow)).click();
             driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
-            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY ID')]]"
+            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1001");
-            String lastName = "//span/input[ancestor::div/span/label[contains(text(),'LASTNAME')]]"
+            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'FULL_NAME')]]"
                     + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(lastName)).sendKeys("Solo");
-            String firstName = "//span/input[ancestor::div/span/label[contains(text(),'FIRSTNAME')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(firstName)).sendKeys("Han");
-            String wholeName = "//span/input[ancestor::div/span/label[contains(text(),'WHOLENAME')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(wholeName)).sendKeys("Han Solo");
-            String title = "//span/input[ancestor::div/span/label[contains(text(),'TITLE')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(title)).sendKeys("Capt.");
-            String addrCity = "//span/input[ancestor::div/span/label[contains(text(),'ADDR CITY')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(addrCity)).sendKeys("Rebel");
-            String addrCtry = "//span/input[ancestor::div/span/label[contains(text(),'ADDR CTRY')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(addrCtry)).sendKeys("Poland");
-            String birthCity = "//span/input[ancestor::div/span/label[contains(text(),'BIRTH CITY')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(birthCity)).sendKeys("Poland");
-            String gender = "//span/input[ancestor::div/span/label[contains(text(),'GENDER')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(gender)).sendKeys("Male");
-            String language = "//span/input[ancestor::div/span/label[contains(text(),'LANGUAGE')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(language)).sendKeys("Polish");
+            driver.findElement(By.xpath(fullName)).sendKeys("Hans Bring Meflammenwerfer");
             driver.findElement(By.xpath("//input[contains(@id,'submit')]")).click();
             driver.switchTo().parentFrame();
         }
-
-        if (driver.findElements(By.xpath("//span[contains(text(),'Leia Organa')]")).isEmpty()) {
+        if (driver.findElements(By.xpath("//span[contains(text(),'General Kenobi')]")).isEmpty()) {
             String addRow = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), "Add Row");
             iWaitHereForSeconds("3");
             driver.findElement(By.xpath(addRow)).click();
             driver.switchTo().frame( driver.findElement(By.xpath("//iframe")));
-            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY ID')]]"
+            String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1002");
-            String lastName = "//span/input[ancestor::div/span/label[contains(text(),'LASTNAME')]]"
+            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'FULL_NAME')]]"
                     + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(lastName)).sendKeys("Organa");
-            String firstName = "//span/input[ancestor::div/span/label[contains(text(),'FIRSTNAME')]]"
+            driver.findElement(By.xpath(fullName)).sendKeys("General Kenobi");
+            String description = "//span/input[ancestor::div/span/label[contains(text(),'DESCRIPTION')]]"
                     + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(firstName)).sendKeys("Leia");
-            String wholeName = "//span/input[ancestor::div/span/label[contains(text(),'WHOLENAME')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(wholeName)).sendKeys("Leia Organa");
-            String title = "//span/input[ancestor::div/span/label[contains(text(),'TITLE')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(title)).sendKeys("Princess");
-            String gender = "//span/input[ancestor::div/span/label[contains(text(),'GENDER')]]"
-                    + "[not(contains(@class,'textbutton'))]";
-            driver.findElement(By.xpath(gender)).sendKeys("Female");
+            driver.findElement(By.xpath(description)).sendKeys("Hello there");
             driver.findElement(By.xpath("//input[contains(@id,'submit')]")).click();
             driver.switchTo().parentFrame();
         }
