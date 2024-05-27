@@ -8,6 +8,7 @@ import org.openqa.selenium.support.FindBy;
  * Designed with accordance to FOP - fluent object pattern, to improve code flexibility, readability and ease of
  * maintenance.
  */
+@SuppressWarnings("unused")
 public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
     @FindBy(css = "#WLM_OutcomeActionFromAllMatches .cs-checkbox.ab-label.sr-only")
     private WebElement addToExclusionListLabel;

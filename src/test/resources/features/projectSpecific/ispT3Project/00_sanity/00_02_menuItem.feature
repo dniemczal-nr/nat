@@ -158,7 +158,6 @@ Feature: 00 Sanity - 02 - Menu items availability
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | True | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | True | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | True | False |
-      | Watchlist Manager->Synonyms                                              | True | False |
       | Watchlist Manager->Ad hoc Lookup                                         | True | False |
       | Watchlist Manager->Email Admin Table                                     | True | False |
       | Watchlist Manager->Test Message                                          | True | False |
@@ -173,10 +172,11 @@ Feature: 00 Sanity - 02 - Menu items availability
       | Services Manager->Operations->Monitoring Configuration                   | True | False |
       | Services Manager->Operations->Monitoring                                 | True | False |
       | Services Manager->Acquisition Progress                                   | True | False |
-      | Services Manager->Acquisition Results                                    | True | False |
       | Command And Control                                                      | True | True  |
       | Command And Control->Configuration                                       | True | False |
       | Command And Control->Export Configuration                                | True | False |
       | Command And Control->Import Configuration                                | True | False |
       | Command And Control->Reload Configuration                                | True | False |
       | Command And Control->Report Builder                                      | True | False |
+      | Compliance Simulation                                                    | True | True  |
+      | Compliance Simulation->WLM Simulation                                    | True | False |

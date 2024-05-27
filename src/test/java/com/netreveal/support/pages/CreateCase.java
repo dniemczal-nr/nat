@@ -24,20 +24,10 @@ public class CreateCase {
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Name":
-                name = value;
-                break;
-            case "Description":
-                description = value;
-                break;
-            case "Type/Sub-Type":
-                domainType = value;
-                break;
-            case "Organization Unit":
-                orgUnit = value;
-                break;
-            default:
-                break;
+            case "Name" -> name = value;
+            case "Description" -> description = value;
+            case "Type/Sub-Type" -> domainType = value;
+            case "Organization Unit" -> orgUnit = value;
         }
     }
 

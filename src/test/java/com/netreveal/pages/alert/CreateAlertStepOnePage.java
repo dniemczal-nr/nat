@@ -15,6 +15,12 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
+    @FindBy(id = "EIM_ChangeAlertType__DOMAIN_ID")
+    private WebElement typeSubTypeDropdown;
+
+    @FindBy(id = "EIM_ChangeAlertType__ORGUNIT_ID")
+    private WebElement orgunitDropdown;
+
     public void fillAlertDescription(String description) {
         waits.waitForElementVisibility(alertDescription);
         alertDescription.sendKeys(description);
@@ -22,5 +28,13 @@ public class CreateAlertStepOnePage extends CommonNetRevealPage<CreateAlertStepO
 
     public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void selectType(String type) {
+        utils.chooseValueFromSelectDropdown(typeSubTypeDropdown, type);
+    }
+
+    public void selectOrgUnit(String orgunit) {
+        utils.chooseValueFromSelectDropdown(orgunitDropdown, orgunit);
     }
 }

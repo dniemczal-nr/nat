@@ -370,6 +370,15 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I enter the comment and reason \"(.*)\" on Action Comment Section and choosing checkbox \"(.*)\" on Alert Details Page$")
+    public void iEnterTheCommentAndReasonOnActionCommentSectionAndChoosingCheckboxOnAlertDetailsPage(String reason, String checkbox) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseCheckbox(checkbox);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("^I am getting Card ID from related Card$")
     public void iAmGettingCardIdFromRelatedCard() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -383,11 +392,16 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("I assert that Alert status did not change")
+    @Then("I assert that Alert status did not change( or returned to previous one)")
     public void iAssertThatAlertStatusDidNotChange() {
         String status = CommonDataHolder.getInstance().getAlertStatus();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("I assert that Alert status returned to previous value")
+    public void iAssertThatAlertStatusReturnedToPreviousValue() {
+        iAssertThatAlertStatusDidNotChange();
     }
 
     @When("I select key action {string} on CDD Alert Details Page")
@@ -571,7 +585,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I am searching for all alerts with status \"(.*)\" on All Alerts Page$")
-    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String status) {
+    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String ignoredStatus) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.openAdditionalAttributesSection();
@@ -1581,7 +1595,7 @@ public class GroupWorkStepDefs {
     @When("^I add personal Associated Party by clicking person icon in Subjects tab on Case Details Page$")
     public void iAddPersonalAssociatedPartyByClickingPersonIconInSubjectsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickPersonIconToAddAssociatedParty("Personal");
+        caseDetailsPage.clickPersonIconToAddAssociatedParty();
         caseDetailsPage.fillRequiredToAddPersonalAssociatedPartyField();
         caseDetailsPage.clickSubmit();
     }
@@ -1885,6 +1899,7 @@ public class GroupWorkStepDefs {
                 alertDetailsManualPage.selectFirstCheckbox();
                 alertDetailsManualPage.clickSave();
             }
+            default -> throw new IllegalStateException("Unexpected value: " + removeOption.toLowerCase());
         }
     }
 
@@ -2274,7 +2289,8 @@ public class GroupWorkStepDefs {
 
     @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
     public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
-        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage =
+                SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
                 .clickOnSearch()
                 .chooseUser();

@@ -13,37 +13,38 @@ Feature: 04 Base platform - 01 - Orgunit configuration
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Organizational Units"
     Then I check for presence of the following orgunits
-      | 03069 | Intesa Sanpaolo               | Intesa Sanpaolo               |
-      | 03296 | Fideuram                      | Fideuram                      |
-      | 03239 | ISP Private Banking           | ISP Private Banking           |
-      | 03385 | ISYBank                       | ISYBank                       |
-      | 32334 | Prestitalia                   | Prestitalia                   |
-      | 70020 | Acantus                       | Acantus                       |
-      | 08685 | ISP-London                    | ISP-London                    |
-      | 09034 | ISP-Paris                     | ISP-Paris                     |
-      | 00791 | ISP-Francoforte               | ISP-Francoforte               |
-      | 00871 | ISP-Madrid                    | ISP-Madrid                    |
-      | 00797 | ISP-Singapore                 | ISP-Singapore                 |
-      | 00788 | ISP-Tokyo                     | ISP-Tokyo                     |
-      | 03706 | ISP-Varsavia                  | ISP-Varsavia                  |
-      | 80013 | ISP-Luxembourg                | ISP-Luxembourg                |
-      | 14336 | ISP-Doha                      | ISP-Doha                      |
-      | 09035 | ISP-Dubai                     | ISP-Dubai                     |
-      | 14334 | ISP-Abu Dhabi                 | ISP-Abu Dhabi                 |
-      | 05913 | ISP-Brazil                    | ISP-Brazil                    |
-      | 08684 | ISP-New York                  | ISP-New York                  |
-      | 08681 | ISP-Hong Kong                 | ISP-Hong Kong                 |
-      | 21644 | ISP-Sydney                    | ISP-Sydney                    |
-      | 08683 | ISP-Shanghai                  | ISP-Shanghai                  |
-      | 36865 | ISP-Amsterdam                 | ISP-Amsterdam                 |
-      | 80094 | ISP-Dublin                    | ISP-Dublin                    |
-      | 00038 | BIB Banca Intesa Beograd      | BIB Banca Intesa Beograd      |
-      | 80030 | BIH Intesa Sanpaolo Banka     | BIH Intesa Sanpaolo Banka     |
-      | 80031 | CIB Bank                      | CIB Bank                      |
-      | 80023 | Intesa Sanpaolo Bank Albania  | Intesa Sanpaolo Bank Albania  |
-      | 80007 | Intesa Sanpaolo Bank Romania  | Intesa Sanpaolo Bank Romania  |
-      | 80026 | Intesa Sanpaolo Bank Slovenia | Intesa Sanpaolo Bank Slovenia |
-      | 00037 | PBZ Privredna Banka Zagreb    | PBZ Privredna Banka Zagreb    |
-      | 80032 | Pravex Bank                   | Pravex Bank                   |
-      | 00035 | VUB Banka                     | VUB Banka                     |
-      | 80061 | Eximbank                      | Eximbank                      |
+      | 0306900000 | Intesa Sanpaolo               | Intesa Sanpaolo               |
+      | 0329600000 | Fideuram                      | Fideuram                      |
+      | 0323900000 | ISP Private Banking           | ISP Private Banking           |
+      | 0338500000 | ISYBank                       | ISYBank                       |
+      | 3233400000 | Prestitalia                   | Prestitalia                   |
+      | 7002000000 | Acantus                       | Acantus                       |
+      | 0306908685 | ISP-London                    | ISP-London                    |
+      | 0306909034 | ISP-Paris                     | ISP-Paris                     |
+      | 0306900791 | ISP-Francoforte               | ISP-Francoforte               |
+      | 0306900871 | ISP-Madrid                    | ISP-Madrid                    |
+      | 0306900797 | ISP-Singapore                 | ISP-Singapore                 |
+      | 0306900788 | ISP-Tokyo                     | ISP-Tokyo                     |
+      | 0306903706 | ISP-Varsavia                  | ISP-Varsavia                  |
+      | 8001300000 | ISP-Luxembourg                | ISP-Luxembourg                |
+      | 0306914336 | ISP-Doha                      | ISP-Doha                      |
+      | 0306909035 | ISP-Dubai                     | ISP-Dubai                     |
+      | 0306914334 | ISP-Abu Dhabi                 | ISP-Abu Dhabi                 |
+      | 0306905913 | ISP-Brazil                    | ISP-Brazil                    |
+      | 0306908684 | ISP-New York                  | ISP-New York                  |
+      | 0306908681 | ISP-Hong Kong                 | ISP-Hong Kong                 |
+      | 0306921644 | ISP-Sydney                    | ISP-Sydney                    |
+      | 0306908683 | ISP-Shanghai                  | ISP-Shanghai                  |
+      | 0306936865 | ISP-Amsterdam                 | ISP-Amsterdam                 |
+      | 0306980094 | ISP-Dublin                    | ISP-Dublin                    |
+      | 0003800000 | BIB Banca Intesa Beograd      | BIB Banca Intesa Beograd      |
+      | 8003000000 | BIH Intesa Sanpaolo Banka     | BIH Intesa Sanpaolo Banka     |
+      | 8003100000 | CIB Bank                      | CIB Bank                      |
+      | 8002300000 | Intesa Sanpaolo Bank Albania  | Intesa Sanpaolo Bank Albania  |
+      | 8000700000 | Intesa Sanpaolo Bank Romania  | Intesa Sanpaolo Bank Romania  |
+      | 8002600000 | Intesa Sanpaolo Bank Slovenia | Intesa Sanpaolo Bank Slovenia |
+      | 0003700000 | PBZ Privredna Banka Zagreb    | PBZ Privredna Banka Zagreb    |
+      | 8003200000 | Pravex Bank                   | Pravex Bank                   |
+      | 0003500000 | VUB Banka                     | VUB Banka                     |
+      | 8006100000 | Eximbank                      | Eximbank                      |
+      | 0306901595 | ISP-Istanbul                  | ISP-Istanbul                  |

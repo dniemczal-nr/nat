@@ -1,0 +1,77 @@
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_25 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@T3Workflows
+@T3_SP_A_IC_Workflows
+@T3_05_SP_A_IC_25
+  #  DEL-07 Chapter: 2.5.3.26
+  # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 Aml Officer
+Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functionality
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can Request information on an Alert (key action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | <status>        |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first not locked alert on All Alerts Page
+    And I select key action type: "Request info"
+    And I click on stay on this alert checkbox
+    And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
+    Then I assert that Alert status is "Pending RFI"
+    And I assert that the assigner did not change if the alert was assigned already
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the last updated by field is filled with "<lastBy>"
+    And I save the alert ID in the file "<filename>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Further Information Required" is present on Alert Audit Log page
+    And I assert that following action: "Request info" is present on Alert Audit Log page
+
+    Examples:
+      | user                | lastBy              | filename        | status                            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerNew        | New                               |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerAssigned | Assigned                          |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superFalPos     | False Positive                    |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacPosTruHit  | Possible True Hit                 |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amlLinked       | Linked                            |
+      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerPending    | Pending                           |
+      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerUInvL1   | Under Investigation L1            |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL1       | QA Review (WLM SP)                |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL2       | QA Review (WLM SP) (L2)           |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL3       | QA Review (WLM SP) (L3)           |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuactoBeEscL2  | To Be Escalated To L2             |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL2S   | To Be Escalated To L2 (S)         |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL2     | Under Investigation L2            |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacBlPropL2   | Block Proposed L2                 |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBlInvL3    | Block Investigation L3            |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL3    | To Be Escalated To L3             |
+      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL3     | Under Investigation L3            |
+      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacescFrL1L3  | To Be Escalated From L1 To L3     |
+      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoescFrL1L3S | To Be Escalated From L1 To L3 (S) |
+
+  Scenario Outline: Checking if user without enough permissions cannot request info
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | Linked          |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "Request info" action is absent or not clickable
+
+    Examples:
+      | user      |
+      | nmQaTeam1 |

@@ -5,22 +5,26 @@ import com.netreveal.pages.ReasonAndCommentPage;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.alert.WlmManagementDatasourceAlertDetailsPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriverException;
+
+import java.time.LocalDate;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
+    private final Utils utils = new Utils();
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private AlertAuditLogPage alertAuditLogPage;
-    private final Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -39,6 +43,8 @@ public class AlertStepDefs {
     public void iFillDescriptionAndScore(String description, String score) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
         createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.selectType("WLM");
+        createAlertStepOnePage.selectOrgUnit("New York");
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);
@@ -82,8 +88,7 @@ public class AlertStepDefs {
         alertDetailsManualPage.selectGroupToWhomTheAlertWillBeAssigned(groupName);
     }
 
-    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab "
-            + "on Alert Details Page$")
+    @Then("^I select first alert and choose icon Assign \\(Mass Action\\) in Open AML Alerts Tab on Alert Details " + "Page$")
     public void iSelectSecondAlertAndChooseIconAssignMassActionInOpenAMLAlertsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.chooseFirstCheckbox();
@@ -231,6 +236,12 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
 
+    @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastAction().contains(action)).isTrue();
+    }
+
     @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")
     public void iAssignAlertToUsingMassActionAssignOnAllAlertsPage(String username) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -294,6 +305,15 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert that the second alert's assignee did not change if the alert was assigned already")
+    public void iAssertThatTheSecondAlertsAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssignee = CommonDataHolder.getInstance().getSecondAlertAssignee();
+        if (!expectedAssignee.isBlank()) {
+            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+    }
+
     @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
     public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
@@ -311,9 +331,14 @@ public class AlertStepDefs {
     @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason)
-                .writeComment()
-                .submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
+    @When("^I fill the comment, reason, flag \"(.*)\" and hit save on \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonFlagAndHitSaveOnReasonAndCommentScreen(String flag, String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectFlag(flag);
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
     @When("I click on stay on this alert checkbox")
@@ -325,9 +350,7 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonAndHitSaveOnAndCommentScreenStayingOnTheAlert(String reason) {
         AlertDetailsManualPage.initAlertDetailsManualPage();
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
-        reasonAndCommentPage.selectReason(reason)
-                .writeComment()
-                .submitWorkflow();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
     }
 
     @When("I search for the first remembered alert on All alerts screen and open it")
@@ -369,5 +392,24 @@ public class AlertStepDefs {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         commonDataHolder.setAlertStatus(page.getAlertStatus());
+    }
+
+    @When("^I update due date with a date \"(.*)\" days from now$")
+    public void iUpdateDueDateWithADateDaysFromNow(String daysFromNow) {
+        var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
+        var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
+        try {
+            page.changeDueDate(targetDate).clickUpdate();
+        } catch (WebDriverException e) {
+            page.openManagamentTab().changeDueDate(targetDate).clickUpdate();
+        }
+    }
+
+    @When("^I check due date with for a date \"(.*)\" days from now$")
+    public void iCheckDueDateForADateDaysFromNow(String daysFromNow) {
+        var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
+        var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
+        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(), targetDate.getMonth().getValue() , targetDate.getYear());
+        assertThat(page.getDueDate()).isEqualTo(dateFormatted);
     }
 }

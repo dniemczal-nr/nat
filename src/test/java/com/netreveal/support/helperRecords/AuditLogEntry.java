@@ -15,6 +15,7 @@ import java.util.List;
  * - comment: an additional comment about the action
  * This record can be used in workflow tests.
  */
+@SuppressWarnings("unused")
 public record AuditLogEntry(String key, String date, String action, String performedBy, String fromStatus,
                             String toStatus, String reason, String comment) {
 

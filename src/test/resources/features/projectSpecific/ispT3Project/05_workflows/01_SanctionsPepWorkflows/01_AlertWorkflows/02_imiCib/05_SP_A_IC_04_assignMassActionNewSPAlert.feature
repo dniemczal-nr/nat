@@ -3,9 +3,9 @@
 @T3Workflows
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_04
-  # DEL-07 Chapter: 2.5.3.5
+  # DEL-07 Chapter: 2.5.3.4
   # Can be done by NM L1 Analyst Maker
-Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
+Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
 
   Background:
     Given I open NetReveal Environment
@@ -21,8 +21,6 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I wait here for: "5" seconds
-#    To select single match alert
     And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
@@ -44,10 +42,10 @@ Feature: 05 Workflows - 04 - Assign a new S&P alert (mass action)
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user  | assignedBy  | assignToUser |
-      | admin | System User | System User  |
-#      | user  | assignedBy  | assignToUser | customerName     |
-#      | admin | System User | System User  | multipleMatching |
-#      | admin | System User | System User  | singleMatching   |
+      | user              | assignedBy        | assignToUser      | reason               | action |
+      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Investigation Needed | Assign |

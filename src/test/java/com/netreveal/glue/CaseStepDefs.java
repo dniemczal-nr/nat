@@ -21,12 +21,11 @@ import static org.hamcrest.core.IsCollectionContaining.hasItem;
 import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class CaseStepDefs {
+    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private final ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-
-    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -39,6 +38,12 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
         assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
+    }
+
+    @Then("^I assert that Case is Assigned by \"(.*)\" on Case Details Page")
+    public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String assigner) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getAssignedByValue().equals(assigner)).isTrue();
     }
 
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")

@@ -158,7 +158,6 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE  | False |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE  | False |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE  | False |
-      | Watchlist Manager->Synonyms                                              | TRUE  | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | TRUE  | False |
       | Watchlist Manager->Test Message                                          | TRUE  | False |
@@ -173,10 +172,11 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Services Manager->Operations->Monitoring Configuration                   | FALSE | False |
       | Services Manager->Operations->Monitoring                                 | FALSE | False |
       | Services Manager->Acquisition Progress                                   | FALSE | False |
-      | Services Manager->Acquisition Results                                    | FALSE | False |
       | Command And Control                                                      | TRUE  | True  |
       | Command And Control->Configuration                                       | TRUE  | False |
       | Command And Control->Export Configuration                                | TRUE  | False |
       | Command And Control->Import Configuration                                | TRUE  | False |
       | Command And Control->Reload Configuration                                | TRUE  | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
