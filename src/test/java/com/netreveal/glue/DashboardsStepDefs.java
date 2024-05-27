@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.dashboards.alertsDashboards.SlaDashboardPag
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -120,8 +121,12 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
                 SlaDashboardPage.initSlaDashboardPage();
         SlaDashboardInactivePage slaDashboardInactivePage =
                 SlaDashboardInactivePage.initSlaDashboardInactivePage();
-        assertThat(String.valueOf(slaDashboardInactivePage.getTotalSum()).equals(slaDashboardPage
-                .getTotalSumFromScenarioDataContainer())).isTrue();
+        if (!(String.valueOf(slaDashboardInactivePage.getTotalSum()).equals(slaDashboardPage
+                .getTotalSumFromScenarioDataContainer()))) {
+            Assert.fail(String.format("Total sum from Inactive Page: %s\nTotal sum from current page: %s",
+                    String.valueOf(slaDashboardInactivePage.getTotalSum()), slaDashboardPage
+                    .getTotalSumFromScenarioDataContainer()));
+        }
     }
 
     @When("^I am getting total sum from SLA Dashboard Page$")

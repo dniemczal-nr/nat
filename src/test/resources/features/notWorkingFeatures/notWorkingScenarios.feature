@@ -257,3 +257,27 @@ Feature: Not working feature
     And I enter value: "CO" to filter field: "Related as"
     And I see value: "CO" in field: "LINKED_AS" in row: "1" in section: "Customers"
     Then I logout from application
+
+    # throws StaleElementException. Works fine locally and on Jenkins as single test
+  @DNBPLATMIG-4434
+  Scenario Outline: [AC S12][DNBPLATMIG-4434] My active alerts screen
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I select View with name: "Generic"
+    And I maximise section: "Search My Alerts"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I select value: "<mainValue>" from dropdown list with name: "<dropdownName>"
+    And I click button with label: "Search"
+    Then I assert that all values in column: "Type/Sub-Type" with FieldName: "DOMAIN_NAME" have expected value: "<mainValue>" in section name: "My Alerts"
+    When I click button with label: "Clear"
+    And I select current date to
+    And I select 2 values: "<mainValue>" and "AML - Suspicious Activity" from multi-choice dropdown list with name: "<dropdownName>"
+    And I click button with label: "Search"
+    Then I sort and validate sorted values for column: "Type/Sub-Type" with field "DOMAIN_NAME" in section: "My Alerts"
+    When I enter value: "<mainValue>" to filter field: "Type/Sub-Type"
+    Then I assert that all values in column: "Type/Sub-Type" with FieldName: "DOMAIN_NAME" have expected value: "<mainValue>" in section name: "My Alerts"
+    And I logout from application
+
+    Examples:
+      | mainValue             | dropdownName |
+      | WLM - Sanctions & PEP | DOMAIN_ID    |

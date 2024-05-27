@@ -18,6 +18,7 @@ Feature: WLM - prerequirements
 
     Examples:
       | number | fileName                                   |
+      # Alert with datasource: SWIFT_DE sent in smoke tests
       # CustId: 4297Close
       | 1      | DNBPLATMIG-4297_Close.xml                  |
        # CustId: 4297DisproveOnlyPEP
@@ -30,8 +31,6 @@ Feature: WLM - prerequirements
       | 1      | DNBPLATMIG-4297_Match_OnlyPEP.xml          |
        # CustId: 4297MatchOnlySP
       | 1      | DNBPLATMIG-4297_Match_OnlySELFPEP.xml      |
-      # Alert with datasource: SWIFT_DE
-      | 1      | DNBPLATMIG-4549_SWIFT_DE.xml               |
       # msg id: Real test
       | 20     | DNBPLATMIG-5586_Alert1.xml                 |
       | 20     | DNBPLATMIG-5586_Alert2.xml                 |

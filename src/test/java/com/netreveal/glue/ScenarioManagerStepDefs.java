@@ -32,6 +32,22 @@ public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
     }
 
     /**
+     * It checks if particular scenario is on or off on Configuration Page
+     */
+    @Then("^I assert that scenario with name: \"([^\"]*)\" is \"([on|off]*)\" on Configuration Page$")
+    public void iAssertThatScenarioWithNameIsOnOffOnConfigurationPage(String scenarioName, String status) {
+        String ariaChecked;
+        if (status.equals("on")) {
+            ariaChecked = "true";
+        } else {
+            ariaChecked = "false";
+        }
+        String xpath = String.format("//span[contains(text(), '%s')]//following-sibling::input[@aria-checked='%s']",
+                scenarioName, ariaChecked);
+        utils.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    /**
      * It validates if scenario applies to the proper org units
      *
      * @param orgUnit - orgUnit, which presence we want to validate
