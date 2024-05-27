@@ -29,9 +29,12 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
     And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
-    And I assert that Alert is assigned by the "<assignedBy>"
+    And I assert that Alert is assigned by the "<lastBy>"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "Send back to L2" is present on Alert Audit Log page
 
     Examples:
       | user           | lastBy         | assignToUser    | reason                                            |
