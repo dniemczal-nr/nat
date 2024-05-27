@@ -32,6 +32,9 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<currentUser>"
     And I assert that the last updated by field is filled with "<currentUser>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "To be reviewed by supervisor" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L1 supervisor" is present on Alert Audit Log page
 
     Examples:
       | user            | currentUser     | assignToUser    |
