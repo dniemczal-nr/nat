@@ -24,7 +24,7 @@ Feature: WLM - TF - 009 - Alert - Request review of the alert
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request Review" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:

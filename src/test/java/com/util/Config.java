@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sEnvironmentDependentDataFolderPath;
 
 public class Config {
 
@@ -46,6 +47,10 @@ public class Config {
 
     public static String getCurrentPropertyFile() {
         return properties;
+    }
+
+    public static String getAppTestEnvironment() {
+        return appTestEnvironment;
     }
 
     private static String getProperty(String s, boolean withAppHostNamePrefix) {
@@ -96,27 +101,51 @@ public class Config {
     }
 
     public static String getTransactionTestFilesPath() {
-        return sTransactTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentFolderPath() + sTransactTestFilesPath;
     }
 
     public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentFolderPath() + sCustomerTestFilesPath;
     }
 
     public static String getAccountTestFilesPath() {
-        return sAccountTestFilesPath + File.separator + appTestEnvironment;
+        return getEnvironmentFolderPath() + sAccountTestFilesPath;
     }
 
     public static String getCustomerAccountLinkTestFilesPath() {
-        return sCustomerAccountLinkTestFilesPath + File.separator + appTestEnvironment;
-    }
-
-    public static String getBatchwatchCustomerTestFilesPath() {
-        return sBatchwatchCustomerTestFilesPath;
+        return getEnvironmentFolderPath() + sCustomerAccountLinkTestFilesPath;
     }
 
     public static String getTestDataAcquisitionFolderPath() {
-        return sTestDataAcquisitionFolderPath;
+        return getEnvironmentFolderPath() + sTestDataAcquisitionFolderPath;
+    }
+
+    public static String getBatchAlertsHistoryFilesPath() {
+        return getEnvironmentFolderPath() + sBatchAlertsHistoryFilesPath;
+    }
+
+    public static String getBatchwatchAlertsHistoryFilesPath() {
+        return getEnvironmentFolderPath() + sBatchAlertsHistoryFilesPath;
+    }
+
+    public static String getRtAlertsHistoryFilesPath() {
+        return getEnvironmentFolderPath() + sRtAlertsHistoryFilesPath;
+    }
+
+    public static String getStandardListsFolderPath() {
+        return getEnvironmentFolderPath() + sStandardListsFolderPath;
+    }
+
+    public static String getScreenshotsFilesPath() {
+        return getEnvironmentFolderPath() + sScreenshotsFolderPath;
+    }
+
+    public static String getBatchwatchCustomerTestFilesPath() {
+        return getEnvironmentFolderPath() + sBatchwatchCustomerTestFilesPath;
+    }
+
+    public static String getWatchlistTestFilesPath() {
+        return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -127,8 +156,12 @@ public class Config {
         return sTestDataFolderPath;
     }
 
-    public static String getStandardListsFolderPath() {
-        return sStandardListsFolderPath;
+    public static String getEnvironmentFolderPath() {
+        return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getEnvironmentDependentDataFolderPath() {
+        return sEnvironmentDependentDataFolderPath;
     }
 
     public static String getGroupsTestFilesFolderPath() {

@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@16_LinkToExistingCase
+@16_Insurance_LinkToExistingCase
 
 Feature: AML - 016 - Alert - Link an Alert to existing Case on All Alerts Page (mass action)
 

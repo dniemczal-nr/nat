@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@22_Unlink
+@22_Insurance_Unlink
 
 Feature: AML - 022 - Alert - Unlink an Alert
 
@@ -20,12 +20,17 @@ Feature: AML - 022 - Alert - Unlink an Alert
       | Status          | Linked          |
       | Type/Sub-Type   | AML - Insurance |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
-    And I continue unlinking action on Alert Details Page
+    And I select key action "Unlink" on AML Alert Details Page
+    And I continue unlinking action remembering a comment on AML Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Unlinking Alert" is present on Alert Audit Log page
+    And I store all entries from Audit Logs tab on AML Alert Details Page
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value       |
+      | Comment      | REMEMBERED  |
+      | From Status  | Linked      |
+      | Action       | Unlink      |
+      | Performed By | System User |
 
     Examples:
       | user  |

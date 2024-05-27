@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@06_Assign
+@06_Insurance_Assign
 
 Feature: AML - 006 - Alert - Assign an Alert using Assign option in Open AML Alerts Tab on Alert Details Page
 
@@ -24,15 +24,20 @@ Feature: AML - 006 - Alert - Assign an Alert using Assign option in Open AML Ale
     And I select first alert checkbox in Open AML Alerts on Alert Details Page
     And I select "Assign to other user" action from Assign options in Open AML Alerts tab on Alert Details Page
     And I select specific user: "<assignedToUser>" from user result list on the User Search page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
+    And I store all entries from Audit Logs tab on AML Alert Details Page
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value                     |
+      | Comment      | REMEMBERED                |
+      | Action       | Assign                    |
+      | Performed By | <assignedToUser>          |
+      | Reason       | Alert Ready For Treatment |
 
     Examples:
-      | user  | assignedToUser   |
-      | admin | AML Investigator |
+      | user  | assignedToUser |
+      | admin | System User    |

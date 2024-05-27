@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@20_LinkToCurrentCase
+@20_Insurance_LinkToCurrentCase
 
 Feature: AML - 020 - Alert - Link an Alert to current Case
 

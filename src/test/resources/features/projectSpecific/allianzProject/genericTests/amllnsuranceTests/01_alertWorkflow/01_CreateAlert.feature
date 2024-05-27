@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@01_CreateAlert
+@01_Insurance_CreateAlert
 
 Feature: AML - 001 - Alert - Create an Alert
 

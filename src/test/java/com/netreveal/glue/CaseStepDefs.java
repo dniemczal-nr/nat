@@ -827,7 +827,7 @@ public class CaseStepDefs {
 
     @When("I create test file {string} with content {string} in CUSTOMERS test files directory")
     public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content) {
-        testDataHandler.createNewFile(Config.getCustomerTestFilesPath(), fileName, content);
+        testDataHandler.createNewTextFile(Config.getCustomerTestFilesPath(), fileName, content);
     }
 
     @Then("I remove test file from default test files directory")

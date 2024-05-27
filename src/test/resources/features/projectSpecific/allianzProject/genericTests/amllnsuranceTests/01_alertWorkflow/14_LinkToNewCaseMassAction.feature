@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@14_LinkToNewCase
+@14_Insurance_LinkToNewCase
 
 Feature: AML - 014 - Alert - Link an Alert to new Case (Mass Action)
 
@@ -18,7 +18,7 @@ Feature: AML - 014 - Alert - Link an Alert to new Case (Mass Action)
       | Date From       | 01/01/2000      |
       | Active/Inactive | Active          |
       | Type/Sub-Type   | AML - Insurance |
-    And I filter results by "Status" column with "Triage" value
+      | Status          | Triage          |
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to new Case Mass Action
     And I continue linking to new Case Mass action on Alert Details Page

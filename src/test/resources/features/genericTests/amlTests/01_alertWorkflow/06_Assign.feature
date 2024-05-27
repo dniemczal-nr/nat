@@ -25,7 +25,7 @@ Feature: AML - 006 - Alert - Assign an Alert using Assign option in Open AML Ale
     And I select first alert checkbox in Open AML Alerts on Alert Details Page
     And I select "Assign to other user" action from Assign options in Open AML Alerts tab on Alert Details Page
     And I select specific user: "<assignedToUser>" from user result list on the User Search page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page

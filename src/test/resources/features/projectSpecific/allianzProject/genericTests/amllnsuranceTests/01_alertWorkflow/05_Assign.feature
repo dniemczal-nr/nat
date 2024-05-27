@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@05_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@05_Insurance_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@05_Assign
+@05_Insurance_Assign
 
 Feature: AML - 005 - Alert - Assign an Alert using Mass Action Assign on All Alerts Page
 
@@ -29,8 +29,12 @@ Feature: AML - 005 - Alert - Assign an Alert using Mass Action Assign on All Ale
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Comments Entered: Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
+    And I store all entries from Audit Logs tab on AML Alert Details Page
+    Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
+      | field        | value                     |
+      | Action       | Assign                    |
+      | Performed By | <assignedToUser>          |
+      | Reason       | Alert Ready For Treatment |
 
     Examples:
       | user  | assignedToUser |

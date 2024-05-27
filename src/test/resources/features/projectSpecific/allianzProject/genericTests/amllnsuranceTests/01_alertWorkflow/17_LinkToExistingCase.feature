@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@17_LinkToExistingCase
+@17_Insurance_LinkToExistingCase
 
 Feature: AML - 017 - Alert - Link an Alert to existing Case on Alert Details Page
 
@@ -21,7 +21,7 @@ Feature: AML - 017 - Alert - Link an Alert to existing Case on Alert Details Pag
       | Status          | New             |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Case" on AML Alert Details Page
     And I continue linking to existing Case action with action on save "Go to case details" on Alert Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I search remembered Alert ID using subsearcher on Case Details Page

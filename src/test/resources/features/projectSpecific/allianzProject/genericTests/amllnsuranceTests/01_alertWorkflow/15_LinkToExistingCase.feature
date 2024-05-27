@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@15_LinkToExistingCase
+@15_Insurance_LinkToExistingCase
 
 Feature: AML - 015 - Alert - Link an Alert to existing Case through Related Cases on My Alerts Page
 

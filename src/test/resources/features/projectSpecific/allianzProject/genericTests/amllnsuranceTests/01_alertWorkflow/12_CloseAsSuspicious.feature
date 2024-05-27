@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceAlerts
-@12_CloseAsSuspicious
+@12_Insurance_CloseAsSuspicious
 
 Feature: AML - 012 - Alert - Close an Alert as suspicious in Open AML Alerts tab on Alert Details page
 
