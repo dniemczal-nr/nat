@@ -32,12 +32,18 @@ Feature: 05 SP Alert IC Workflows - 45 - Qa review a released L1 (S) S&P alert f
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "QA Review" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
       | user      | lastBy    | reason |
