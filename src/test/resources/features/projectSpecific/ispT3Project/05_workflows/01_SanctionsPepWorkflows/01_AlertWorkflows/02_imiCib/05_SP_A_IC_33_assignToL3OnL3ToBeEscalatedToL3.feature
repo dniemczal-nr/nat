@@ -32,6 +32,9 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "To be investigated" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
 
     Examples:
       | user            | lastBy          | assignToUser    |
