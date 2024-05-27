@@ -33,6 +33,9 @@ Feature: 05 SP Alert IC Workflows - 54 - Reopen a QA review L3 S&P alert functio
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the alert is assigned by a "<lastBy>" if it was unassigned
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Suspected Match" is present on Alert Audit Log page
+    And I assert that following action: "Reopen" is present on Alert Audit Log page
 
     Examples:
       | user      | lastBy    |
