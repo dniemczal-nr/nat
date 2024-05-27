@@ -31,6 +31,9 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "Propose Block L2" is present on Alert Audit Log page
 
     Examples:
       | user        | lastBy      | reason                | flag               |
