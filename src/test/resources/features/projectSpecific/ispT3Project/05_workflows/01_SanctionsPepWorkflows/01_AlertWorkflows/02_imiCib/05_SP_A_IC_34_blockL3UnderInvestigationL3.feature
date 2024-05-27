@@ -31,9 +31,12 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "Block L3" is present on Alert Audit Log page
 
     Examples:
-      | user           | lastBy         | reason              | flag               |
+      | user           | lastBy         | reason                | flag               |
       | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | RCA                |
       | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | PEP                |
       | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | ON OTHER WATCHLIST |
