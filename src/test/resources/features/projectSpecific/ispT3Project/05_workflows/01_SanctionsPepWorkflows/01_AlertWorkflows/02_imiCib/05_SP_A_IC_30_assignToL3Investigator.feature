@@ -31,6 +31,9 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Confirmed as relevant" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
 
     Examples:
       | user          | assignedBy    | assignToUser  |
