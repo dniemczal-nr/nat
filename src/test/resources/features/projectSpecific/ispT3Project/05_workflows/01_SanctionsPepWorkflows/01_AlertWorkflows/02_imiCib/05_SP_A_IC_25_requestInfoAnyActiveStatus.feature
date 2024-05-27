@@ -31,6 +31,9 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I save the alert ID in the file "<filename>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Further Information Required" is present on Alert Audit Log page
+    And I assert that following action: "Request info" is present on Alert Audit Log page
 
     Examples:
       | user                | lastBy              | filename        | status                            |
