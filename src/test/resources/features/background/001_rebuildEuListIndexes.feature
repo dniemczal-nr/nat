@@ -8,12 +8,12 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
+  Scenario Outline: Add entity to LIst
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Lists"
     And I wait here for: "1" seconds
-    And I click link with title: "List Name: EU list"
+    And I click link with title: "List Name: AVAL_local_blacklist_new"
     And I wait here for: "1" seconds
     And I check and add example entity
 
@@ -26,7 +26,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Lists"
     And I wait here for: "1" seconds
-    And I click link with title: "List Name: EU list"
+    And I click link with title: "List Name: AVAL_local_blacklist_new"
     And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_SearchIndexessys_wlm_button_RebuildIndexes2_spanicon"
     And I wait here for: "1" seconds
@@ -37,8 +37,8 @@ Feature: Watchlist Manager Standard List Rebuild indexes
       | user  |
       | admin |
 
-  Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Block Requested"
-    When I log into NetReveal as "admin"
+  Scenario Outline: Adding RBI user permissions
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I wait here for: "1" seconds
