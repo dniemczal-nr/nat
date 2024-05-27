@@ -47,6 +47,9 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I assert that the assignee did not change if the alert was assigned already
     # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -55,6 +58,9 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I assert that the second alert's assignee did not change if the alert was assigned already
     # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
 
     Examples:
       | user         | lastBy       | reason               |
