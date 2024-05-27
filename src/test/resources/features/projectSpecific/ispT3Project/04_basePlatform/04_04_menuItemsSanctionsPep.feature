@@ -178,6 +178,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | True | False |
       | Command And Control->Reload Configuration                                | True | False |
       | Command And Control->Report Builder                                      | True | False |
+      | Compliance Simulation                                                    | True | True  |
+      | Compliance Simulation->WLM Simulation                                    | True | False |
+
 
   Scenario: A test for asserting that the NM L1 Analyst Maker / NM L1 Local Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
@@ -352,6 +355,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L1 Analyst Checker / NM L1 Local Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
@@ -526,6 +532,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L1 Supervisor can access all of the expected screens
     When I open NetReveal Environment
@@ -700,6 +709,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L1 Local Supervisor can access all of the expected screens
     When I open NetReveal Environment
@@ -874,6 +886,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L2 FIUAC HO can access all of the expected screens
     When I open NetReveal Environment
@@ -1048,6 +1063,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L2 AML Officer can access all of the expected screens
     When I open NetReveal Environment
@@ -1222,6 +1240,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM L3 AML Officer can access all of the expected screens
     When I open NetReveal Environment
@@ -1396,6 +1417,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM Governance 2 can access all of the expected screens
     When I open NetReveal Environment
@@ -1570,6 +1594,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | TRUE  | False |
       | Command And Control->Reload Configuration                                | TRUE  | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | True  | True  |
+      | Compliance Simulation->WLM Simulation                                    | True  | False |
 
   Scenario: A test for asserting that the AML Compliance Audit can access all of the expected screens
     When I open NetReveal Environment
@@ -1744,6 +1770,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the NM QA Team can access all of the expected screens
     When I open NetReveal Environment
@@ -1918,6 +1946,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
+
 
   Scenario: A test for asserting that the NM Exclusion Approver can access all of the expected screens
     When I open NetReveal Environment
@@ -2092,3 +2123,5 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Command And Control->Import Configuration                                | FALSE | False |
       | Command And Control->Reload Configuration                                | FALSE | False |
       | Command And Control->Report Builder                                      | FALSE | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |

@@ -47,3 +47,4 @@ Feature: 04 Base platform - 01 - Orgunit configuration
       | 8003200000 | Pravex Bank                   | Pravex Bank                   |
       | 0003500000 | VUB Banka                     | VUB Banka                     |
       | 8006100000 | Eximbank                      | Eximbank                      |
+      | 0306901595 | ISP-Istanbul                  | ISP-Istanbul                  |

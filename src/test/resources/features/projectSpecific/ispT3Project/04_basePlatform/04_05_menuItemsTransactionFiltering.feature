@@ -178,6 +178,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L1AnalystChecker can access all of the menu items specified
     When I open NetReveal Environment
@@ -352,6 +354,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L1Supervisor can access all of the menu items specified
     When I open NetReveal Environment
@@ -526,6 +530,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L2HOMaker can access all of the menu items specified
     When I open NetReveal Environment
@@ -700,6 +706,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L2HOChecker can access all of the menu items specified
     When I open NetReveal Environment
@@ -874,6 +882,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L2AnalystMaker can access all of the menu items specified
     When I open NetReveal Environment
@@ -1048,6 +1058,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L2AmlChecker can access all of the menu items specified
     When I open NetReveal Environment
@@ -1222,6 +1234,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L1AmlMaker can access all of the menu items specified
     When I open NetReveal Environment
@@ -1396,6 +1410,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L1AmlChecker can access all of the menu items specified
     When I open NetReveal Environment
@@ -1570,6 +1586,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the L3AmlFx can access all of the menu items specified
     When I open NetReveal Environment
@@ -1744,6 +1762,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the FirstLevelControl can access all of the menu items specified
     When I open NetReveal Environment
@@ -1918,6 +1938,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the SecondLevelControl can access all of the menu items specified
     When I open NetReveal Environment
@@ -2092,6 +2114,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the ThirdLevelControl can access all of the menu items specified
     When I open NetReveal Environment
@@ -2266,6 +2290,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the Gov2 can access all of the menu items specified
     When I open NetReveal Environment
@@ -2440,6 +2466,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | True  | False |
       | Command And Control->Reload Configuration                                | True  | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | True  | True  |
+      | Compliance Simulation->WLM Simulation                                    | True  | False |
 
   Scenario: A test for asserting that the ComplianceAudit can access all of the menu items specified
     When I open NetReveal Environment
@@ -2614,6 +2642,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the QATeam can access all of the menu items specified
     When I open NetReveal Environment
@@ -2788,6 +2818,8 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
 
   Scenario: A test for asserting that the CCManager can access all of the menu items specified
     When I open NetReveal Environment
@@ -2962,3 +2994,5 @@ Feature: 04 Base platform - 05 - Menu item accessibility for Transaction filteri
       | Command And Control->Import Configuration                                | False | False |
       | Command And Control->Reload Configuration                                | False | False |
       | Command And Control->Report Builder                                      | True  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |

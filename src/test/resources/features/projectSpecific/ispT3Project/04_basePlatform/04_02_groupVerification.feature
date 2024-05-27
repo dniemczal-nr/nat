@@ -1263,3 +1263,34 @@ Feature: 04 Base platform - 02 - Groups configuration
       | TF Governance 2 Group         | WLM     | Group | WLM Global Watchlist Access Role |
       | TF Compliance Audit Group     | WLM TF  | Group | TF Compliance Audit              |
       | TF Compliance Audit Group     | WLM     | Group | WLM Global Watchlist Access Role |
+
+
+  Scenario: I check the groups configuration for 0306901595 specification
+    When I fetch and store all of the groups, with underlying information
+    Then I compare the groups configured with the following expected set
+      | 0306901595 TF L1 Analyst Maker Group               | WLM TF    | 0306901595 | TF L1 Analyst Maker              |
+      | 0306901595 TF L1 Analyst Maker Group               | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 TF L1 Analyst Checker Group             | WLM TF    | 0306901595 | TF L1 Analyst Checker            |
+      | 0306901595 TF L1 Analyst Checker Group             | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 TF L1 Supervisor Group                  | WLM TF    | 0306901595 | TF L1 Supervisor                 |
+      | 0306901595 TF L1 Supervisor Group                  | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 TF Compliance Audit Group               | WLM TF    | 0306901595 | TF Compliance Audit              |
+      | 0306901595 TF Compliance Audit Group               | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 TF QA Team                              | WLM TF    | 0306901595 | TF QA Team                       |
+      | 0306901595 TF QA Team                              | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 TF Competence Center Manager            | WLM TF    | 0306901595 | TF Competence Center Manager     |
+      | 0306901595 NM L1 Analyst Maker Group               | WLM S & P | 0306901595 | NM L1 Analyst Maker              |
+      | 0306901595 NM L1 Analyst Maker Group               | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM L1 Analyst Checker Group             | WLM S & P | 0306901595 | NM L1 Analyst Checker            |
+      | 0306901595 NM L1 Analyst Checker Group             | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM L1 Local Analyst Maker Local Group   | WLM S & P | 0306901595 | NM L1 Local Analyst Maker        |
+      | 0306901595 NM L1 Local Analyst Maker Local Group   | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM L1 Local Analyst Checker Local Group | WLM S & P | 0306901595 | NM L1 Local Analyst Checker      |
+      | 0306901595 NM L1 Local Analyst Checker Local Group | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM L1 Supervisor Group                  | WLM S & P | 0306901595 | NM L1 Supervisor                 |
+      | 0306901595 NM L1 Supervisor Group                  | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 AML Compliance Audit Group              | WLM S & P | 0306901595 | AML Compliance Audit             |
+      | 0306901595 AML Compliance Audit Group              | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM QA Team Group                        | WLM S & P | 0306901595 | NM QA Team                       |
+      | 0306901595 NM QA Team Group                        | WLM       | 0306901595 | WLM Global Watchlist Access Role |
+      | 0306901595 NM Exclusion Approver Group             | WLM S & P | 0306901595 | NM Exclusion Approver            |

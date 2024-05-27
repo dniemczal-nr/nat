@@ -178,3 +178,5 @@ Feature: 00 Sanity - 02 - Menu items availability
       | Command And Control->Import Configuration                                | True | False |
       | Command And Control->Reload Configuration                                | True | False |
       | Command And Control->Report Builder                                      | True | False |
+      | Compliance Simulation                                                    | True | True  |
+      | Compliance Simulation->WLM Simulation                                    | True | False |

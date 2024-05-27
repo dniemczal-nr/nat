@@ -178,3 +178,5 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Command And Control->Import Configuration                                | TRUE  | False |
       | Command And Control->Reload Configuration                                | TRUE  | False |
       | Command And Control->Report Builder                                      | TRUE  | False |
+      | Compliance Simulation                                                    | False | True  |
+      | Compliance Simulation->WLM Simulation                                    | False | False |
