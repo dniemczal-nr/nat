@@ -14,6 +14,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -25,6 +26,8 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -42,6 +45,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         this.generic = new Generic(utils);
         this.genericProjectWorkflowActions = new GenericProjectWorkflowActions(this);
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
+    }
+
+    public String uniqueNumberGenerator() {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");
+        return now.format(formatter);
     }
 
     @Given("^I open environment$")
@@ -243,6 +252,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iEnterValueToTextFieldWithId(String value, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter unique number to text field with Id: \"([^\"]*)\"$")
+    public void iEnterUniqueNumberToTextFieldWithId(String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        String value = uniqueNumberGenerator();
         driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
     }
@@ -773,7 +791,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeAtLeastRowsInSection(String rowNumber, String sectionName) {
         String xpath = ".//table//div[@id='" + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))]"
                 + "[not(contains(@id,'Limiter'))] | .//table[@id='" + sectionName + "'] | .//table[@id='"
-                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter')) "
+                + sectionName + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] "
                 + "| .//h3/a[text()='" + sectionName + "']/ancestor::div";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));

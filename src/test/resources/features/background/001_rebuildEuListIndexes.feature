@@ -8,11 +8,12 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Add entity to LIst
+  Scenario Outline: Add entity to "AVAL_local_blacklist_new" List
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Lists"
+    And I open menu item: "Watchlist Manager->Lists->Standard List"
     And I wait here for: "1" seconds
+    And I enter value: "AVAL_local_blacklist_new" to text field with title: "List Name"
     And I click link with title: "List Name: AVAL_local_blacklist_new"
     And I wait here for: "1" seconds
     And I check and add example entity
@@ -21,12 +22,30 @@ Feature: Watchlist Manager Standard List Rebuild indexes
       | user  |
       | admin |
 
-  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
+  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "AVAL_local_blacklist_new"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Lists"
+    And I open menu item: "Watchlist Manager->Lists->Standard List"
     And I wait here for: "1" seconds
+    And I enter value: "AVAL_local_blacklist_new" to text field with title: "List Name"
     And I click link with title: "List Name: AVAL_local_blacklist_new"
+    And I wait here for: "1" seconds
+    And I click element by id: "sys_wlm_section_SearchIndexessys_wlm_button_RebuildIndexes2_spanicon"
+    And I wait here for: "1" seconds
+    And I click button with label: "Rebuild Indexes"
+    Then I see section with name: "List Details"
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU_GROUP"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I wait here for: "1" seconds
+    And I enter value: "EU_GROUP" to text field with title: "List Name"
+    And I click link with title: "List Name: EU_GROUP"
     And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_SearchIndexessys_wlm_button_RebuildIndexes2_spanicon"
     And I wait here for: "1" seconds
