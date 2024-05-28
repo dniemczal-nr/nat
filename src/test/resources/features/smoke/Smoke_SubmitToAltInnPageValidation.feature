@@ -78,7 +78,8 @@ Feature: [DNBPLATMIG-427][DNBPLATMIG-428][DNBPLATMIG-576][DNBPLATMIG-783][DNBPLA
       | Sendt anbefaling FO                               | INTERNAL_CASE_REASON_TILTAK  |
       | Sendt avvikling                                   | INTERNAL_CASE_REASON_TILTAK  |
       | Sendt orientering FO and Videre analyse           | INTERNAL_CASE_REASON_TILTAK  |
-    When I click button with label: "Save"
+    When I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
+    And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout from application
 

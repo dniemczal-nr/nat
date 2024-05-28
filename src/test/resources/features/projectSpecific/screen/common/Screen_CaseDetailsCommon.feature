@@ -11,21 +11,24 @@ Feature: [BASE][P2] Screen Common - Case Details
     And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-3002
-  Scenario: [AC S1][DNBPLATMIG-3002] Case Name - Case UI change to Old UI when open case from Alert by click on Case name on Alert Management tab
+  Scenario Outline: [AC S1][DNBPLATMIG-3002] Case Name - Case UI change to Old UI when open case from Alert by click on Case name on Alert Management tab
     When I click on tab with label: "CDD Alerts"
-    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
+    And I enter value: "<custName>" to filter field: "Customer Name"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I store value in field: "CASE_NAME"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     And I click on tab with label: "Alert Management"
-    And I click on link with text: "CHINAMASA, PATRICK"
-    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_AML__CaseName"
+    And I click on link with text: "<caseName>"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
+
+    Examples:
+      | custName          | caseName           |
+      | Kristian Bjornsen | Bjornsen, Kristian |
 
   @DNBPLATMIG-3189
   Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via one click)
