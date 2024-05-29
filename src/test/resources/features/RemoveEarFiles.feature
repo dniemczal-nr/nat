@@ -7,9 +7,9 @@ Feature: Remove EAR files
 
   Scenario: A test for NetReveal Login
     When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/installedApps/localhostNode01Cell/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/applications/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/blas/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/cus/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/applications/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/blas/NetReveal*"
-    When I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/cus/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/applications/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/blas/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/cells/localhostNode01Cell/cus/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/applications/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/blas/NetReveal*"
+    And I send ssh command: "rm -r /opt/IBM/WebSphere/AppServer-9.0.0.10/profiles/AppSrv01/config/temp/download/cells/localhostNode01Cell/cus/NetReveal*"
