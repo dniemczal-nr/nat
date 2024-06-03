@@ -51,11 +51,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void selectFlag(String flag) {
-        switch(flag.toUpperCase()) {
+        switch (flag.toUpperCase()) {
             case "ON OTHER WATCHLIST" -> otherFlag.click();
             case "RCA" -> rcaFlag.click();
             case "PEP" -> pepFlag.click();
             case "SANCTIONED" -> sanctionedFlag.click();
+            default -> {
+            }
         }
     }
 }

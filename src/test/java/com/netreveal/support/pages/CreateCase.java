@@ -28,6 +28,8 @@ public class CreateCase {
             case "Description" -> description = value;
             case "Type/Sub-Type" -> domainType = value;
             case "Organization Unit" -> orgUnit = value;
+            default -> {
+            }
         }
     }
 
