@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
       | Type/Sub-Type   | Sanctions & PEP           |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Assign to L2 investigator"
+    And I select key action type: "Assign to L2"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
@@ -33,7 +33,7 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
     And I assert that the last updated by field is filled with "<lastBy>"
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
-    And I assert that following action: "Assign to L2 investigator" is present on Alert Audit Log page
+    And I assert that following action: "Assign to L2" is present on Alert Audit Log page
 
     Examples:
       | user         | lastBy       | assignToUser |
@@ -52,7 +52,7 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
       | Type/Sub-Type   | Sanctions & PEP           |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Assign to L2 investigator" action is absent or not clickable
+    And I assert that "Assign to L2" action is absent or not clickable
 
     Examples:
       | user                |

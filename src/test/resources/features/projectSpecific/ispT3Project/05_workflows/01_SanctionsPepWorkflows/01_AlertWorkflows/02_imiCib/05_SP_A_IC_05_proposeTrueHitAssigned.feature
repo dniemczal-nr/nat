@@ -38,8 +38,8 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignToUser      | lastBy            | reason          | action           |
-      | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Suspected Match | Propose true hit |
+      | user              | assignToUser      | lastBy            | reason          | action            |
+      | nmL1AnalystMaker2 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Suspected Match | Possible true hit |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
     When I log into NetReveal as "<user>"
@@ -54,7 +54,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Propose true hit" action is absent or not clickable
+    And I assert that "Possible true hit" action is absent or not clickable
 
     Examples:
       | user                |

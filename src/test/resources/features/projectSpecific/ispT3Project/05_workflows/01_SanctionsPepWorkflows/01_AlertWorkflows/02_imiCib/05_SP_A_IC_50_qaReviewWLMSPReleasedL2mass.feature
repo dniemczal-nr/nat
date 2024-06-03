@@ -30,7 +30,7 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa Review a Released L2 S&P alert funct
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
-    And I assert that Alert status is "QA Review (WLM SP)"
+    And I assert that Alert status is "QA Review (WLM SP) (L2)"
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

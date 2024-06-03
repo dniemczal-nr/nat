@@ -3,7 +3,7 @@
 @T3Workflows
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_03
-  #  DEL-07 Chapter: 2.5.3.4
+  #  DEL-07 Chapter: 2.5.3.3
   # Can be done by NM L1 Analyst Maker
 
 Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass action functionality
