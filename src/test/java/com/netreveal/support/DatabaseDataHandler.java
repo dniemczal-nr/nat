@@ -76,14 +76,10 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String conditions = "";
         if (phantomAlert.getAlertId() != null) {
             conditions = conditions + " and alert_identifier = '" + phantomAlert.getAlertId() + "'\n";
-        } else {
-            conditions = conditions;
         }
         conditions = phantomAlert.getStatus() != null ? new StringBuilder().append(conditions).append(" and ws.name =").append(" '").append(phantomAlert.getStatus()).append("'\n").toString() : conditions;
         if (phantomAlert.getNumberOfMatches() != null) {
             conditions = conditions + " and wl_counts = " + phantomAlert.getNumberOfMatches() + "\n";
-        } else {
-            conditions = conditions;
         }
         if (phantomAlert.getActionInAuditLog() != null) {
             conditions =
@@ -216,10 +212,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
         return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
-    }
-
-    public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
-        return null;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
