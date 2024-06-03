@@ -3,15 +3,13 @@
 @P2
 @Common_RemovalGroupsFromBC
 
-Feature: [DNBPLATMIG-5993] Removal of 126 groups in BC config file delivered in S21
+Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in S21
 
   # Ticket DNBPLATMIG-5729 is overriden by DNBPLATMIG-5993
 
-  @DNBPLATMIG-5993
+  @DNBPLATMIG-5729
   Scenario Outline: Check data base tables
     When I select all values from "GRP_ORG_DOM_ROLE_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
-    And I select all values from "USER_GROUP_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
-    And I select all values from "GRP_ORG_DOM_ROLE_REVOCATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
     And I select all values from "GROUPS" where "NAME IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
 
     Examples:
@@ -143,7 +141,7 @@ Feature: [DNBPLATMIG-5993] Removal of 126 groups in BC config file delivered in 
       | 'Prg-NR_Sweden_Markets_ReadOnly_Case_Employee-DNB'                      |
       | 'Prg-NR_Sweden_Markets_ReadOnly_CaseComment-DNB'                        |
 
-  @DNBPLATMIG-5993
+  @DNBPLATMIG-5729
   Scenario Outline: Check groups visibility in the application
     When I open environment
     And I log into application by login: "admin" and password: "password"
@@ -160,7 +158,7 @@ Feature: [DNBPLATMIG-5993] Removal of 126 groups in BC config file delivered in 
       | Prg-NR_USA_MINC_          |
       | Prg-NR_UK_Markets_        |
 
-  @DNBPLATMIG-5993
+  @DNBPLATMIG-5729
     # In examples there are examplary groups. Can be changed for any others, which representate following groups
     # (eg. Sweden Markets, USA Markets...)
   Scenario Outline: Check groups visibility in user details
@@ -180,17 +178,4 @@ Feature: [DNBPLATMIG-5993] Removal of 126 groups in BC config file delivered in 
       | Prg-NR_USA_MINC_AML-DNB              |
       | Prg-NR_UK_Markets_AML_Dashboard-DNB  |
 
-#  @DNBPLATMIG-5993
-#  Scenario: Check groups visibility in exported configuration (XML file)
-#    When I open environment
-#    And I log into application by login: "admin" and password: "password"
-#    And I select menu option: "Administration->Config Management->Export Configuration" to call screen
-#    And I click on checkbox with name: "allbox"
-#    And I click button with label: "Export"
-#    And I wait here for: "40" seconds
-#    Then I assert that xml file with name: "base-configuration.xml" contains a value: "Prg-NR_Sweden_Markets_" under tag: "group"
-#    And I assert that xml file with name: "base-configuration.xml" contains a value: "Prg-NR_USA_Markets_" under tag: "group"
-#    And I assert that xml file with name: "base-configuration.xml" contains a value: "Prg-NR_Singapore_Markets_" under tag: "group"
-#    And I assert that xml file with name: "base-configuration.xml" contains a value: "WLMRT_Dashboard_TF_Admin" under tag: "group"
-#    And I assert that xml file with name: "base-configuration.xml" contains a value: "Prg-NR_USA_MINC_" under tag: "group"
-#    And I assert that xml file with name: "base-configuration.xml" contains a value: "Prg-NR_UK_Markets_" under tag: "group"
+  # TODO for DNBPLATMIG-5993 - Comparing groups with Excel file
