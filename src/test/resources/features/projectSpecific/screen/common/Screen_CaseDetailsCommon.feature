@@ -62,15 +62,19 @@ Feature: [BASE][P2] Screen Common - Case Details
       | WLM - Filtering Transactions | CYRIL ALLEN CYRIL       | ALLEN CYRIL, CYRIL       |
 
   @DNBPLATMIG-3189
-  Scenario: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Link To New Case)
-    When I go to any active Alert with status: "New", type: "CDD - Customer Acceptance" and with main customer name: "PATRICK CHINAMASA"
+  Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Link To New Case)
+    When I go to any active Alert with status: "New", type: "CDD - Customer Acceptance" and with main customer name: "<custName>"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
-    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
     When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_AML__CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
+
+    Examples:
+      | custName       | caseName        |
+      | VALENTIN CORIC | CORIC, VALENTIN |
 
   @DNBPLATMIG-2901
   Scenario: [AC S1][DNBPLATMIG-2901] Check case details, For subjects tree, while on Person -> Customer -> Addresses or Accounts plus sign
