@@ -51,7 +51,7 @@ Feature: [DNBPLATMIG-5897][CRR2024][NEW] SC032 Transactions involving terror-fin
 
   @DNBPLATMIG-5897
   Scenario: Batch processing
-    When I send ssh command: "sh RunCDD.sh"
+    When I send ssh command: "bash /opt/netreveal/dnb_qa_batch_1/PF_Scripts/RunCDD.sh"
 
   @DNBPLATMIG-5897
   Scenario Outline: Validation of Batch processing

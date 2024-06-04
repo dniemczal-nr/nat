@@ -283,3 +283,9 @@ Feature: [AML][P1] AML - Submit to Altinn and Enter Post Submission Data
     And I go to Altinn Form
     Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form
     And I logout from application
+
+  @DNBPLATMIG-34
+  @DNBPLATMIG-test
+  @alamakota1
+  Scenario: A test for NetReveal Login
+    When I send ssh command: "ls -l"
