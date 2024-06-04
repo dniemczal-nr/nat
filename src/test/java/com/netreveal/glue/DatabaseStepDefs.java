@@ -8,6 +8,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.sql.PreparedStatement;
 import java.util.List;
 import java.util.Map;
 
@@ -164,5 +165,109 @@ public class DatabaseStepDefs {
             logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as failed");
             throw new Exception("Number of deleted WLM calendar signals has not increased.");
         }
+    }
+
+    @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
+    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String orgunit) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query1 = """
+                UPDATE
+                    alert_header
+                SET
+                    ww_status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    ww_status_code = '%1$s',
+                    ww_latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    ),
+                    WW_STATUS_ACTIVE_FLAG = 'Y'
+                where
+                    alert_key in (
+                        select
+                            alert_key
+                        from
+                            alert_header
+                        where
+                            SUBJECT_ID like '%%WF_%2$s_%1$s%%'
+                    )""".formatted(status, orgunit);
+        databaseDataHandler.executeUpdateStatementAndCommit(query1);
+
+        String query2 = """
+                UPDATE
+                    WORKFLOW_WORKITEM
+                SET
+                    status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    status_code = '%1$s',
+                    latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    )
+                where
+                    entity_key_num in (
+                        select
+                            w.entity_key_num
+                        from
+                            workflow_workitem w
+                            join alert_header ah on w.entity_key_num = ah.alert_key
+                        where
+                            ah.alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    SUBJECT_ID like '%%WF_%2$s_%1$s%%'
+                            )
+                    )
+                    and entity_name = 'WL Alert'""".formatted(status, orgunit);
+        databaseDataHandler.executeUpdateStatementAndCommit(query2);
+
+        String query3 = """
+                update
+                    alert_reasons
+                SET
+                    reason_outcome_id = 'R_WLM_WL_089'
+                where
+                    alert_key in (
+                        select
+                            ar.alert_key
+                        from
+                            alert_reasons ar
+                            join alert_header ah on ar.alert_key = ah.alert_key
+                        where
+                            ah.alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    SUBJECT_ID like '%%WF_%2$s_%1$s%%'
+                            )
+                    )""".formatted(status, orgunit);
+        databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 }

@@ -34,7 +34,8 @@ public class GroupConfigurationSupport {
             logger.error("Some difference between expected and actual roles found");
             logger.error("Actual: \n%s".formatted(groups));
             logger.error("Expected: \n%s".formatted(rolesExpected));
-            logger.error("Difference: \n%s".formatted(symDifference));
+            logger.error("Expected not present: \n%s".formatted(Sets.difference(rolesExpected, groups)));
+            logger.error("Present not expected: \n%s".formatted(Sets.difference(groups, rolesExpected)));
             throw new AssertionError("Roles and groups in config differ from expected");
         }
     }

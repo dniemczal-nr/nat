@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 
+@SuppressWarnings("StringBufferReplaceableByString")
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
     private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
@@ -229,6 +230,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                                 and rl.deleted = 'N'
                                 and org.deleted = 'N'
                                 and org.orgunit_code = '%s'
+                                and ldap_sync = 'Y'
                                 and d.id = rela.domain_id
                 """.formatted(orgunit);
         HashSet<Group> configuredGroups = new HashSet<>();
