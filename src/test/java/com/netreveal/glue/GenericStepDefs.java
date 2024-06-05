@@ -604,27 +604,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(selectedOption.equals(value)).isTrue();
     }
 
-    /**
-     * It checks if part of the given value is in the given dropdown list. If no the step (scenario) will fail. The
-     * dropdown name  is a name of the database column from the dropdown definition.
-     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000"
-     * name="ALERT_IDENTIFIER">}</p>
-     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
-     * name="COMMENT" >Text area value</textarea>}</p>
-     *
-     * @param value        e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value
-     *                     between
-     *                     angle brackets {@code <textarea>Text area value</textarea>}
-     * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     */
-    @And("^I see part of value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
-    public void iSeePartOfValueInDropdownListWithName(String value, String dropdownName) {
-        Select select = new Select(driver.findElement(
-                By.xpath(".//select[@name='" + dropdownName + "']/" + "option[contains(text(),'" + value + "')]")));
-        WebElement option = select.getFirstSelectedOption();
-        String defaultItem = option.getText();
-    }
-
     @And("^I clear group list with name: \"([^\"]*)\"$")
     public void iClearGroupListWithName(String listName) {
         utils.waitForElementVisibility(By.name(listName));
@@ -5315,6 +5294,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 System.out.println(element.getElementsByTagName(tag).item(index).getTextContent());
                 assertThat(element.getElementsByTagName(tag).item(index).getTextContent()).isEqualTo(value);
             }
+        }
+    }
+
+    /**
+     * The same method as  iAssertThatThereIsAValueUnderTagAtIndexInXmlFileWithNameWithStartingTag(String value,
+     * String tag, int index, String fileName, String beginTag), but it checks if the given value is the part of
+     * value from xml (in opposite to the above method, where this values have to be exact).
+     *
+     * @throws ParserConfigurationException exception
+     * @throws IOException exception
+     * @throws SAXException exception
+     */
+    @Then("^I assert that xml file with name: \"([^\"]*)\" contains a value: \"([^\"]*)\" under tag: \"([^\"]*)\"$")
+    public void iAssertThatXmlFileWithNameContainsAValueUnderTag(String fileName, String value, String beginTag)
+            throws ParserConfigurationException, IOException, SAXException {
+        File xmlFile = new File("envFiles/browser/tmp/downloads/" + fileName);
+        DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+        Document doc = dBuilder.parse(xmlFile);
+        doc.getDocumentElement().normalize();
+        NodeList nodeList = doc.getElementsByTagName(beginTag);
+        boolean found = false;
+        for (int itr = 0; itr < nodeList.getLength(); itr++) {
+            Node node = nodeList.item(itr);
+            String nodeText = node.getTextContent();
+            if (nodeText.contains(value)) {
+                found = true;
+                break;
+            }
+        }
+        if (!(found)) {
+            Assert.fail(String.format("%s was not found in the xml file with name %s", value, fileName));
         }
     }
 

@@ -15,8 +15,7 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Adding exemplary CDD scenario
-    When I change user: "dnb_aml_analyst" settings if there is force change password screen
-    And I click arrow icon button with hint: "Add New Scenario" and choose text link: "<textLink>"
+    When I click arrow icon button with hint: "Add New Scenario" and choose text link: "<textLink>"
     And I select value: "<typeSubtype>" from dropdown list with name: "V_DOMAIN_CODE" in popup section
     And I enter value: "<sla>" to text field: "V_SLA_DAYS" in popup section
     And I select value: "<orgUnit>" from tokenized list with name: "DNB_WLM_CDD_Scenarios_SLA_AddOrgunitCode_1_tokenised_dropdown_DNB_WLM_CDD_Scenarios_SLA_AddNewCDDScenario_select_tokenised_chosen" in popup section
@@ -25,17 +24,19 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
     Then I see value: "<sla>" in field: "SLA_DESCRIPTION" in the table
     And I see value: "<typeSubtype>" in field: "DOMAIN_ID" in the table
     When I click button with label: "Audit Log"
-    Then I see value: "Add Scenario (Mass Action)" in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_TypeAction" in the table
+    And I select value: "<action>" from dropdown list with name: "ACTION"
+    And I click button with label: "Submit"
+    Then I see value: "<action>" in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_TypeAction" in the table
     And I see value: "New Scenario PEP_OTHER with domain CDD and org unit <orgUnit> was added." in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_Comment" in the table
     And I logout from application
 
     Examples:
-      | textLink     | typeSubtype               | sla | typeDays     | orgUnit |
-      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | PBNO    |
-      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | AMNO    |
-      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | SMNO    |
-      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | PMNO    |
-      | CDD Scenario | CDD - Employee            | 5   | Calendar Day | AMNO    |
+      | textLink     | typeSubtype               | sla | typeDays     | orgUnit | action                     |
+      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | PBNO    | Add Scenario (Mass Action) |
+      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | AMNO    | Add Scenario (Mass Action) |
+      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | SMNO    | Add Scenario (Mass Action) |
+      | CDD Scenario | CDD - Customer Acceptance | 3   | Calendar Day | PMNO    | Add Scenario (Mass Action) |
+      | CDD Scenario | CDD - Employee            | 5   | Calendar Day | AMNO    | Add Scenario (Mass Action) |
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Recalculating SLA
@@ -58,8 +59,8 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
     And I logout from application
 
     Examples:
-      | orgUnit                 | typeSubType               | newSlaTableValue | detectionScenario |
-      | Norway PB               | CDD - Customer Acceptance | 3 calendar days  | PEP               |
+      | orgUnit   | typeSubType               | newSlaTableValue | detectionScenario |
+      | Norway PB | CDD - Customer Acceptance | 3 calendar days  | PEP               |
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Editing scenario (Mass Action)
@@ -73,13 +74,15 @@ Feature: [DNBPLATMIG-5381] AML SLA Dashboard modifications - WLM CDD Dashboard P
     And I clear filters on interactive section
     Then I see value: "<newSlaValueTable>" in field: "SLA_DESCRIPTION" in the table
     When I click button with label: "Audit Log"
-    Then I see value: "Edit Scenario (Mass Action)" in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_TypeAction" in the table
+    And I select value: "<action>" from dropdown list with name: "ACTION"
+    And I click button with label: "Submit"
+    Then I see value: "<action>" in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_TypeAction" in the table
     And I see value: "Scenario <checkReason> with domain <typeSubTypeAbb> and org unit <orgUnit> was updated." in field: "cell_DNB_WLM_CDD_Scenarios_SLA_AuditLog_Comment" in the table
     And I logout from application
 
     Examples:
-      | orgUnit | newSla | typeDays    | checkReason | typeSubTypeAbb | newSlaValueTable | typeSubType               |
-      | SMNO    | 5      | Working Day | PEP_OTHER   | CDD            | 5 working days   | CDD - Customer Acceptance |
+      | orgUnit | newSla | typeDays    | checkReason | typeSubTypeAbb | newSlaValueTable | typeSubType               | action                      |
+      | SMNO    | 5      | Working Day | PEP_OTHER   | CDD            | 5 working days   | CDD - Customer Acceptance | Edit Scenario (Mass Action) |
 
   @DNBPLATMIG-5381_4
   Scenario Outline: Recalculating SLA after edit

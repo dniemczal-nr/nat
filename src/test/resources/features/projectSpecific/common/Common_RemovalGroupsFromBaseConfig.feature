@@ -2,15 +2,15 @@
 @common
 @P2
 @Common_RemovalGroupsFromBC
+
 Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in S21
 
+  # Ticket DNBPLATMIG-5729 is overriden by DNBPLATMIG-5993
 
   @DNBPLATMIG-5729
   Scenario Outline: Check data base tables
-    When I select all values from "GRP_ORG_DOM_ROLE_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
-    And I select all values from "USER_GROUP_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
-    And I select all values from "GRP_ORG_DOM_ROLE_REVOCATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
-    And I select all values from "GROUPS" where "NAME IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))" and expect empty table
+    When I select all values from "GRP_ORG_DOM_ROLE_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
+    And I select all values from "GROUPS" where "NAME IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
 
     Examples:
       | groups                                                                  |
@@ -147,7 +147,7 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
-    Then I see no rows in section name: "Groups"
+    Then I see at least: "1" rows in section name: "Groups"
 
     Examples:
       | group                     |
@@ -159,19 +159,23 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
       | Prg-NR_UK_Markets_        |
 
   @DNBPLATMIG-5729
+    # In examples there are examplary groups. Can be changed for any others, which representate following groups
+    # (eg. Sweden Markets, USA Markets...)
   Scenario Outline: Check groups visibility in user details
     When I open environment
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with part of label: "Groups"
-    Then I do not see value: "<group>" in dropdown field: "LIST_FROM"
+    Then I see value: "<group>" in dropdown list with name: "LIST_FROM"
 
     Examples:
-      | group                     |
-      | Prg-NR_Sweden_Markets_    |
-      | Prg-NR_USA_Markets_       |
-      | Prg-NR_Singapore_Markets_ |
-      | WLMRT_Dashboard_TF_Admin  |
-      | Prg-NR_USA_MINC_          |
-      | Prg-NR_UK_Markets_        |
+      | group                                |
+      | Prg-NR_Sweden_Markets_AML-DNB        |
+      | Prg-NR_USA_Markets_AML_Dashboard-DNB |
+      | Prg-NR_Singapore_Markets_AML-DNB     |
+      | WLMRT_Dashboard_TF_Admin             |
+      | Prg-NR_USA_MINC_AML-DNB              |
+      | Prg-NR_UK_Markets_AML_Dashboard-DNB  |
+
+  # TODO for DNBPLATMIG-5993 - Comparing groups with Excel file
