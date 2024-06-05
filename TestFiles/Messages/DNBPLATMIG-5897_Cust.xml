@@ -19,8 +19,8 @@
 	<contName>Test for this ticket</contName>
 	<createdBy>0</createdBy>
 	<creationTimestamp>202006221122</creationTimestamp>
-	<customerId>PBNODNBPLATMIG5897</customerId>
-	<CustomerId77>PBNODNBPLATMIG5897</CustomerId77>
+	<customerId>PBNO5015016PP</customerId>
+	<CustomerId77>PBNO5015016PP</CustomerId77>
 	<!-- CustomerId according to the new org. structure in Detica v7.7(Org unit code + PartyId)-->
 	<PartyId>FX123456789</PartyId>
 	<customerIdType>RE</customerIdType>
@@ -73,7 +73,7 @@
 	<logon>H200X80</logon>
 	<maxIntTrxSize>A</maxIntTrxSize>
 	<nationalityCode>PL</nationalityCode>
-	<nationalId>PBNODNBPLATMIG5897</nationalId>
+	<nationalId>PBNO5015016PP</nationalId>
 	<nrIntTrx>A</nrIntTrx>
 	<nrTrxNaCountries>A</nrTrxNaCountries>
 	<occupation>NA</occupation>
@@ -111,7 +111,7 @@
 	<cicPersons77>
 		<!--New cicPersons77 for Detica Migration v7.7 -->
 		<cicPerson77>
-			<CustomerId77>PBNODNBPLATMIG5897</CustomerId77>
+			<CustomerId77>PBNO5015016PP</CustomerId77>
 			<organizationUnit77>
 				<code>PBNO</code>
 			</organizationUnit77>
@@ -141,12 +141,12 @@
 	</cicPersons77>
 	<cicAddresses>
 		<cicAddress>
-			<AddressId>COM_PBNODNBPLATMIG5897</AddressId>
+			<AddressId>COM_PBNO5015016PP</AddressId>
 			<!-- AddressType + CustomerId77 -->
 			<addressType>COM</addressType>
 			<email>Szymocha@nowyswiat.online</email>
 			<mobile>72440647278</mobile>
-			<CustomerId77>PBNODNBPLATMIG5897</CustomerId77>
+			<CustomerId77>PBNO5015016PP</CustomerId77>
 			<!--CustomerId of the person listed in cicPerson -->
 			<PersonPartyId>FX123456789</PersonPartyId>
 			<!--PartyId of the person listed in cicPerson -->
@@ -155,13 +155,13 @@
 			<ToTimestamp/>
 		</cicAddress>
 		<cicAddress>
-			<AddressId>MAIN_PBNODNBPLATMIG5897</AddressId>
+			<AddressId>MAIN_PBNO5015016PP</AddressId>
 			<!-- AddressType + CustomerId77 -->
 			<line1>Backers 690</line1>
 			<addressType>MAIN</addressType>
 			<country>PL</country>
 			<zipCode>4043</zipCode>
-			<CustomerId77>PBNODNBPLATMIG5897</CustomerId77>
+			<CustomerId77>PBNO5015016PP</CustomerId77>
 			<!--CustomerId of the person listed in cicPerson -->
 			<PersonPartyId>FX123456789</PersonPartyId>
 			<!--PartyId of the person listed in cicPerson -->
@@ -184,8 +184,8 @@
 	</cicBankRelations>
 	    <ConnectedParties>
                <ConnectedParty>
-                         <CustomerId1>PBNODNBPLATMIG5897</CustomerId1>
-                            <CustomerId2>PBNODNBPLATMIG5897</CustomerId2>
+                         <CustomerId1>PBNO5015016PP</CustomerId1>
+                            <CustomerId2>PBNO5015016PP</CustomerId2>
                             <Deleted>N</Deleted>
 							<FromTimestamp>202102110000</FromTimestamp>
                             <LinkType>OWNER</LinkType>

@@ -160,6 +160,8 @@ Feature: CDD ODD - prerequirements
       | 1      | DNBPLATMIG-5823_Cust2.xml                   |
        # Alerts for DNBLATMIG-5698
       | 6      | DNBPLATMIG-5698.xml                         |
-       # CustId: PBNODNBPLATMIG5897
+       # CustId: PBNO5015016PP
+      # Here there is an exception for changing cust name approach. After changing name there is no alert with SC032
+      # Risk Contribution
       | 1      | DNBPLATMIG-5897_Cust.xml                    |
 
