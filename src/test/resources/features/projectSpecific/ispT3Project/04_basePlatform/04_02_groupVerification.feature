@@ -1248,22 +1248,52 @@ Feature: 04 Base platform - 02 - Groups configuration
   Scenario: I check the groups configuration for Group specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | NM Governance 2 Group         | Sanctions & PEP | GRO | NM Governance 2                  |
-      | NM Governance 2 Group         | WLM             | GRO | WLM Global Watchlist Access Role |
-      | AML Compliance Audit Group    | Sanctions & PEP | GRO | AML Compliance Audit             |
-      | AML Compliance Audit Group    | WLM             | GRO | WLM Global Watchlist Access Role |
-      | NM Exclusion Approver Group   | Sanctions & PEP | GRO | NM Exclusion Approver            |
-      | TF First Level Control Group  | WLM TF          | GRO | TF First Level Control           |
-      | TF First Level Control Group  | WLM             | GRO | WLM Global Watchlist Access Role |
-      | TF Second Level Control Group | WLM TF          | GRO | TF Second Level Control          |
-      | TF Second Level Control Group | WLM             | GRO | WLM Global Watchlist Access Role |
-      | TF Third Level Control Group  | WLM TF          | GRO | TF Third Level Control           |
-      | TF Third Level Control Group  | WLM             | GRO | WLM Global Watchlist Access Role |
-      | TF Governance 2 Group         | WLM TF          | GRO | TF Governance 2                  |
-      | TF Governance 2 Group         | WLM             | GRO | WLM Global Watchlist Access Role |
-      | TF Compliance Audit Group     | WLM TF          | GRO | TF Compliance Audit              |
-      | TF Compliance Audit Group     | WLM             | GRO | WLM Global Watchlist Access Role |
-      | ISP Administrator Group       | Top Level       | GRO | ISP Administrator Role           |
+      | NM Governance 2 Group                     | Sanctions & PEP             | GRO | NM Governance 2                     |
+      | NM Governance 2 Group                     | WLM                         | GRO | WLM Global Watchlist Access Role    |
+      | AML Compliance Audit Group                | Sanctions & PEP             | GRO | AML Compliance Audit                |
+      | AML Compliance Audit Group                | WLM                         | GRO | WLM Global Watchlist Access Role    |
+      | NM Exclusion Approver Group               | Sanctions & PEP             | GRO | NM Exclusion Approver               |
+      | ISP Administrator Group                   | Top Level                   | GRO | ISP Administrator Role              |
+# In Payment filtering package
+#      | TF First Level Control Group              | WLM TF                      | GRO | TF First Level Control              |
+#      | TF First Level Control Group              | WLM                         | GRO | WLM Global Watchlist Access Role    |
+#      | TF Second Level Control Group             | WLM TF                      | GRO | TF Second Level Control             |
+#      | TF Second Level Control Group             | WLM                         | GRO | WLM Global Watchlist Access Role    |
+#      | TF Third Level Control Group              | WLM TF                      | GRO | TF Third Level Control              |
+#      | TF Third Level Control Group              | WLM                         | GRO | WLM Global Watchlist Access Role    |
+#      | TF Governance 2 Group                     | WLM TF                      | GRO | TF Governance 2                     |
+#      | TF Governance 2 Group                     | WLM                         | GRO | WLM Global Watchlist Access Role    |
+#      | TF Compliance Audit Group                 | WLM TF                      | GRO | TF Compliance Audit                 |
+#      | TF Compliance Audit Group                 | WLM                         | GRO | WLM Global Watchlist Access Role    |
+      | AML Optimization Data Analyst Basic Group | Top Level                   | GRO | AML Optimization Data Analyst Basic |
+      | AMLCB  Investigator Report Group          | AML - Correspondent Banking | GRO | SNA_search_search                   |
+      | EIM Development Group                     | Top Level                   | GRO | Approver                            |
+      | AMLCB  Investigator Report Group          | AML - Correspondent Banking | GRO | Command And Control Report Builder  |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Alert Case Interface            |
+      | AML Optimization Analyst Group            | Top Level                   | GRO | AML Optimization Data Analyst       |
+      | EIM Development Group                     | Top Level                   | GRO | Workflow Designer                   |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Associated Party Write          |
+      | EIM Development Group                     | Top Level                   | GRO | Workflow Rules Supervisor           |
+      | WLM Supervisor Reports Group              | WLM                         | GRO | Command And Control Report Builder  |
+      | AMLCB Supervisor Report Group             | AML - Correspondent Banking | GRO | SNA_search_search                   |
+      | EIM Development Group                     | Top Level                   | GRO | Queuing and Routing Administrator   |
+      | EIM Development Group                     | Top Level                   | GRO | Queue Subscriber                    |
+      | EIM Development Group                     | Top Level                   | GRO | Command And Control Administrator   |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Alert Investigator              |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Development Role                |
+      | WLM Administration List Group             | WLM                         | GRO | WLM Administration List Role        |
+      | EIM Development Group                     | Top Level                   | GRO | Administration Role                 |
+      | EIM Development Group                     | Top Level                   | GRO | Case Management Administrator       |
+      | AMLCB Supervisor Report Group             | AML - Correspondent Banking | GRO | Command And Control Report Builder  |
+      | WLM Investigator Reports Group            | WLM                         | GRO | Command And Control Report Builder  |
+      | EIM Development Group                     | Top Level                   | GRO | Queue Supervisor                    |
+      | EIM Development Group                     | Top Level                   | GRO | FTS Full Configuration Role         |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Associated Party Read Only      |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Case Investigator               |
+      | EIM Development Group                     | Top Level                   | GRO | EIM Case QA                         |
+      | EIM Development Group                     | Top Level                   | GRO | Command And Control Report Builder  |
+      | AML Optimization Supervisor Group         | Top Level                   | GRO | AML Optimization Supervisor         |
+      | EIM Development Group                     | Top Level                   | GRO | Case Management Role                |
 
 
   Scenario: I check the groups configuration for 0306901595 specification
