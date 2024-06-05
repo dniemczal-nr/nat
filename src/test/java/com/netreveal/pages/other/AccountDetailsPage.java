@@ -231,9 +231,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+            if (!found) {
+                goToNextPage.click();
+                Thread.sleep(3000);
+                nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+            }
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
