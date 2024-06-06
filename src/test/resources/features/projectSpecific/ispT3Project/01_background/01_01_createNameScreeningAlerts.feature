@@ -21,7 +21,7 @@ Feature: 01 Background - 01 - Create Alerts
       | filename               | filepath                                        | orgunit    |
       | CUSTOMERS_YYYYMMDD.txt | ./testFiles/projectSpecific/ispT3/02Background/ | 0306900871 |
 
-
+@T3_01_01_Adhoc
   Scenario: Generate Single Lookup San & PEP Alerts for QA environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -31,7 +31,7 @@ Feature: 01 Background - 01 - Create Alerts
     And I click button with label: "Change"
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
     And I enter value: "ANJEM CHOUDARY" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
-    And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_mvf_0"
+    And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_code_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
     And I click button with label: "Perform"
