@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
+import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -28,6 +29,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -256,6 +258,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to trade finance status text field")
+    public void iEnterValueToTradeFinanceStatusTextField(String value) throws Throwable {
+        By elementXpath = By.xpath("//div[contains(@id,'WLMRB_Work_AlertStatus_E_COMBO_1_tokenised_dropdown_WLMRB_TFBOLookupTransactionsWorklist_1')]/ul/li/input");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value) + Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"([^\"]*)\" to trade finance organization unit text field")
+    public void iEnterValueToTradeFinanceOrganizationUnitTextField(String value) throws Throwable {
+        By elementXpath = By.xpath("//div[contains("
+                + "@id,'WLMRB_OrganizationUnit_E_COMBO_1_tokenised_dropdown_WLMRB_TFBOLookupTransactionsWorklist_1_select_tokenised_chosen')]/ul/li/input");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value) + Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter unique number to text field with Id: \"([^\"]*)\"$")
     public void iEnterUniqueNumberToTextFieldWithId(String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
@@ -311,6 +332,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             ddList.selectByVisibleText(utils.getOrConvertValue(value));
             iWaitForProcessingEnd();
         }
+    }
+
+    @When("^I select value: \"([^\"]*)\" from dropdown list with Id: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithId(String value, String listId) throws Throwable {
+        waits.waitForElementVisibility(By.id(listId));
+        String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listId);
+        Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+        ddList.selectByVisibleText(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
     }
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
@@ -616,43 +646,69 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I check and add RBI groups")
-    public void iCheckAndAddRbiGroups() throws Throwable {
-        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
-                + "/option[contains(text(),'RBI AMM User Group')]")).isEmpty() ) {
-            driver.findElement(By.xpath("//select[contains(@id,'')]"
-                    + "/option[contains(text(),'RBI AMM User Group')]")).click();
+    @When("^I check and create RBI admin")
+    public void iCheckAndCreateRbiAdmin() throws Throwable {
+        if (driver.findElements(By.xpath("//a[@title='Login: rbi-admin']")).isEmpty()) {
+            iClickElementById("base_userSearchResultsbase_UserCreate10_spanicon");
+            iEnterValueToTextFieldWithId("rbi-admin","base_UserCreateSection__base_Users_Login");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Password");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_ConfirmPassword");
+            iEnterValueToTextFieldWithId("System","base_UserCreateSection__base_Users_FirstName");
+            iEnterValueToTextFieldWithId("User","base_UserCreateSection__base_Users_LastName");
+            iEnterValueToTextFieldWithId("0","base_UserCreateSection__base_Users_PwdExpiryPeriod");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserDetailSection__base_Users_Memo");
+            iClickElementById("save");
+
+        } else {
+
+            driver.findElement(By.xpath("//a[@title='Login: rbi-admin']")).click();
+
+        }
+        iClickElementById("base_UserDetailGroupstab");
+        while (driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__fromListField')]"
+                + "/option")).size() > 0) {
+            driver.findElement(By.xpath("//select[contains(@id,'base_UserDetailGroups__fromListField')]"
+                    + "/option")).click();
             driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
         }
+        iClickElementById("Save_spanicon");
+        iClickElementById("base_UserDetailRolestab");
 
-        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
-                + "/option[contains(text(),'RBI FiSa Compliance')]")).isEmpty() ) {
-            driver.findElement(By.xpath("//select[contains(@id,'')]"
-                    + "/option[contains(text(),'RBI FiSa Compliance')]")).click();
-            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='Administration Role']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("Administration Role", "ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
+            iClickElementById("save");
         }
-
-        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
-                + "/option[contains(text(),'RBI FiSa Transaction')]")).isEmpty() ) {
-            driver.findElement(By.xpath("//select[contains(@id,'')]"
-                    + "/option[contains(text(),'RBI FiSa Transaction')]")).click();
-            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Screens Role']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("WLMRB Entity Screens Role","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
         }
-
-        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
-                + "/option[contains(text(),'RBI Match Exclusion')]")).isEmpty() ) {
-            driver.findElement(By.xpath("//select[contains(@id,'')]"
-                    + "/option[contains(text(),'RBI Match Exclusion')]")).click();
-            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB Entity Workflows Role']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("WLMRB Entity Workflows Role","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
         }
-
-        if ( driver.findElements(By.xpath("//select[contains(@id,'base_UserDetailGroups__toListField')]"
-                + "/option[contains(text(),'RBI Roboticsn')]")).isEmpty() ) {
-            driver.findElement(By.xpath("//select[contains(@id,'')]"
-                    + "/option[contains(text(),'RBI Robotics')]")).click();
-            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Screens Role']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Screens Role","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
         }
-
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='WLMRB RT Transactions Workflows Rol']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("WLMRB RT Transactions Workflows Role","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
+        }
     }
 
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
@@ -989,6 +1045,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Worldcheck box")
+    public void iClickOnWorldcheckBox() throws Throwable {
+        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/input";
+        driver.findElement(By.name("WORLD_CHECK_FLAG")).click();
         iWaitForProcessingEnd();
     }
 
@@ -2308,6 +2371,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
         String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click All Active X button$")
+    public void iClickAllActiveXButton() throws Throwable {
+        String xpath = "//div[contains(@id,'WLMRB_Work_AlertStatus_E_COMBO_1_tokenised_dropdown_WLMRB_"
+                + "TFBOLookupTransactionsWorklist_1_select_tokenised_chosen')]/ul/li/a";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();

@@ -8,6 +8,18 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Background:
     Given I open NetReveal Environment
 
+  Scenario Outline: Creating RBI admin
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authentication->Users"
+    And I wait here for: "1" seconds
+    And I enter value: "rbi-admin" to text field with title: "Login"
+    And I check and create RBI admin
+
+    Examples:
+      | user      |
+      | rbi-admin |
+
   Scenario Outline: Add entity to "AVAL_local_blacklist_new" List
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -19,8 +31,8 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I check and add example entity
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |
 
   Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "AVAL_local_blacklist_new"
     When I log into NetReveal as "<user>"
@@ -36,8 +48,8 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     Then I see section with name: "List Details"
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |
 
   Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU_GROUP"
     When I log into NetReveal as "<user>"
@@ -53,21 +65,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     Then I see section with name: "List Details"
 
     Examples:
-      | user  |
-      | admin |
-
-  Scenario Outline: Adding RBI user permissions
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authentication->Users"
-    And I wait here for: "1" seconds
-    And I enter value: "Admin" to text field with title: "Login"
-    And I click link with title: "Login: admin"
-    And I click element by id: "base_UserDetailGroupstab"
-    And I check and add RBI groups
-
-    Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |
 
 
