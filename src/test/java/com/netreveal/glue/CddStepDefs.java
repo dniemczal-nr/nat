@@ -90,4 +90,14 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
         String weightedScore = driver.findElement(By.xpath(xpathTdClass)).getText();
         assertThat(weightedScore.equals(givenScore)).isTrue();
     }
+
+    /** Method which validates weight(%) for the given scenario name on CDD Risk Page. */
+    @Then("^I see weight: \"([^\"]*)\" under scenario with name: \"([^\"]*)\" on CDD Risk Page$")
+    public void iSeeWeightUnderScenarioWithNameOnCddRiskPage(String givenScore, String scenarioName) {
+        String xpathTdClass = String.format("//td[contains(@class, 'cell_CDD_ContributionCheckName_1')]"
+                + "[contains(text(), '%s')]//following-sibling::td[contains(@class, "
+                + "'cell_DNB_CRR_ContributionScoreWeight')]", scenarioName);
+        String weightedScore = driver.findElement(By.xpath(xpathTdClass)).getText();
+        assertThat(weightedScore.equals(givenScore)).isTrue();
+    }
 }
