@@ -10,7 +10,7 @@ Feature: [WLM][P2][DNBPLATMIG-1344][DNBPLATMIG-2825] DNB WLM Batch Dashboard - S
 
   @DNBPLATMIG-1344
   @DNBPLATMIG-2825
-  Scenario:
+  Scenario: Veryfing dates
     When I log into application by login: "wlm_batch_dashboards" and password: "Password1"
     And I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP MIS Alerts" to call screen
     And I select value: "Norway PB" from tokenized list with name: "DNB_WLM_PEPOrganizationUnit_tokenised_dropdown_WLM_Search_PEP_ReportMIS"

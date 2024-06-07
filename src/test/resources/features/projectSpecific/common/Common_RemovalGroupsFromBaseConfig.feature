@@ -10,7 +10,7 @@ Feature: [DNBPLATMIG-5729] Removal of 126 groups in BC config file delivered in 
   @DNBPLATMIG-5729
   Scenario Outline: Check data base tables
     When I select all values from "GRP_ORG_DOM_ROLE_RELATIONS" where "GROUP_ID IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
-    And I select all values from "GROUPS" where "NAME IN (SELECT ID FROM GROUPS WHERE NAME in (<groups>))"
+    And I select all values from "GROUPS" where "NAME IN (<groups>)"
 
     Examples:
       | groups                                                                  |

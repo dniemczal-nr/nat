@@ -1,11 +1,14 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.SftpException;
+import com.netreveal.support.Ssh;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
+import java.io.File;
 import java.io.IOException;
 
 import static com.netreveal.support.Ssh.sendSshCommand;
@@ -22,6 +25,7 @@ public class SshStepDefs {
     private String host = Config.getBatchServerHost();
     private int port = Integer.parseInt(Config.getBatchServerPort());
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private Ssh ssh = new Ssh();
 
     /**
      * It sends ssh command to certain host. It executes commands on Putty.
@@ -92,5 +96,21 @@ public class SshStepDefs {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         sendSshCommand(username, host, port, privateKeyPath, command);
+    }
+
+    @Given("I set SFTP Channel connection with BATCH server")
+    public void iSetSftpChannelConnectionWithBatchServer() {
+        ssh.setSftpChannelConnection();
+    }
+
+    @Given("I set connection with BATCH server")
+    public void iSetConnectionWithBatchServer() {
+        ssh.setConnection(username, host, port, privateKeyPath);
+    }
+
+    @When("I put file {string} into {string} remote server folder")
+    public void iPutFileIntoRemoteServerFolder(String fileName, String remoteDestination) throws SftpException {
+        String sourceFullPath = "TestFiles/Watchlist/" + File.separator + fileName;
+        ssh.putFileInRemoteDirectory(sourceFullPath, remoteDestination);
     }
 }
