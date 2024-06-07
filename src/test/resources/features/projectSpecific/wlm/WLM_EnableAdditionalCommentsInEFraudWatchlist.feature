@@ -23,3 +23,15 @@ Feature: [DNBPLATMIG-5397][POC] Enable additional comments (fields) in eFraud Wa
     Examples:
       | listName           |
       | eFraudWatchlistAML |
+
+  @DNBPLATMIG-5397
+    @alamakota1
+  Scenario: Loading eFraud files
+    #When I set connection with BATCH server
+    #And I set SFTP Channel connection with BATCH server
+    #And I put file "DNB_EFRAUD_WATCHLIST_AML_20230101115958_full.txt" into "/opt/netreveal/dnb_qa_batch_1/InBox/CAT" remote server folder
+    #And I put file "DNB_EFRAUD_WATCHLIST_AML_20230101115958_delta.txt" into "/opt/netreveal/dnb_qa_batch_1/InBox/CAT" remote server folder
+    #And I disconnect SFTP Channel from BATCH server
+    #And I set connection with BATCH server
+    And I send ssh command: "sh /opt/netreveal/dnb_qa_batch_1/PF_Scripts/LOAD-EFRAUDWATCHLIST.sh 20230101115958 EFRAUD_FULL"
+    And I send ssh command: "sh /opt/netreveal/dnb_qa_batch_1/PF_Scripts/LOAD-EFRAUDWATCHLIST.sh 20230101115958 EFRAUD_DELTA"

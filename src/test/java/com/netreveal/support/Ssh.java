@@ -16,22 +16,16 @@ public class Ssh {
     private Session session = null;
     JSch jsch = new JSch();
 
-    public static String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
-        JSch jsch = new JSch();
-        Session session = null;
-        try {
-            jsch.addIdentity(privateKeyPath);
-            session = jsch.getSession(username, host, port);
-            session.setConfig("PreferredAuthentications", "publickey");
-            java.util.Properties config = new java.util.Properties();
-            config.put("StrictHostKeyChecking", "no");
-            session.setConfig(config);
-        } catch (JSchException e) {
-            throw new RuntimeException("Failed to create Jsch Session object.", e);
-        }
-
+    public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
+        setConnection(username, host, port, privateKeyPath);
+        // connect session
         try {
             session.connect();
+            logger.info("Session connected");
+        } catch (JSchException e) {
+            logger.info("Session already connected. I proceed further");
+        }
+        try {
             ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);
             execChannel.setPty(false);
@@ -47,12 +41,10 @@ public class Ssh {
             }
             execChannel.disconnect();
             session.disconnect();
-
+            //print potential errors from script
+            logger.info(outputBuffer);
             return outputBuffer.toString();
-        } catch (JSchException ex) {
-            ex.printStackTrace();
-            return null;
-        } catch (IOException ex) {
+        } catch (JSchException | IOException ex) {
             ex.printStackTrace();
             return null;
         }
@@ -86,7 +78,6 @@ public class Ssh {
         } catch (JSchException e) {
             throw new RuntimeException("Failed to create Jsch Session object.", e);
         }
-
         try {
             session.connect();
         } catch (JSchException e) {
@@ -137,5 +128,13 @@ public class Ssh {
             }
         }
         return false;
+    }
+
+    public void disconnectSession() {
+        session.disconnect();
+    }
+
+    public void disconnectSftpChannel() {
+        sftpChannel.disconnect();
     }
 }

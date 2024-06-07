@@ -1,5 +1,0 @@
-1|PL19|111111111111|test 1|I|Active
-2|NO22|22222222231414|test comment 2|I|Active
-3|333|33333333333|test comment 3|I|Active
-4|444|4444444444|comment test 456|D|Active
-5|5555|555555555555|help me I am stuck in a batch file|U|Active

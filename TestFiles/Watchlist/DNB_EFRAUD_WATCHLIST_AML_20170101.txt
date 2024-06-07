@@ -1,4 +1,0 @@
-3|333|33333333333|test comment 3(flag to D, status to Inactive)|D|Inactive
-4|444|4444444444|comment test 444 status changed to Inactive. Flag remains as U|U|Inactive
-5|5555|555555555555|help me I am stuck in a batch file. Please!!!|U|Active
-6|6666|6666666666|test comment number 6|I|Active
