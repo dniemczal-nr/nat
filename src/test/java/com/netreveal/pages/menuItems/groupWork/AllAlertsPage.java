@@ -98,6 +98,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/input")
+    private WebElement statusSubsearcher;
+
+    @FindBy(xpath = "//td[contains(@id,'interactiveListTable_EIM_AlertStatus')]/span/button")
+    private WebElement statusSubsearcherArrow;
+
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'From')]")
     private WebElement numberOfMatchesFromFilter;
 
@@ -248,6 +254,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
             + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedAlert;
+
+    @FindBy(xpath = "(//table[contains(@id, 'LookupAssociatedAlerts')]//tbody//tr[not(child::td"
+            + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstNotLockedTradeFinanceAlert;
 
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
@@ -738,6 +748,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
             counter++;
         }
+    }
+
+    public void openFirstNotLockedTradeFinanceAlert() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedTradeFinanceAlert);
+    }
+
+    public void searchAlertInStatusUsingSubsearcher(String status) {
+        waits.waitForElementVisibility(statusSubsearcher);
+        statusSubsearcher.sendKeys(status);
+        waits.waitForElementToBeClickableAndClick(statusSubsearcherArrow);
     }
 
     public void selectType(String type) {

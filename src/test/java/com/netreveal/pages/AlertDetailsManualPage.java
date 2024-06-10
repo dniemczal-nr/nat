@@ -94,6 +94,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(@id,'Perform')] | //a[@type='button']/span[contains(text(),'Perform')]")
+    private WebElement performButton;
+
     @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
     private WebElement saveOutcomeButton;
 
@@ -112,8 +115,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
+    @FindBy(xpath = "//div[@id='topButtons-WLM_TF_AlertDetailsAllMatches']/div/a")
     private WebElement outcomeButtonInAllMatchesTab;
+
+    @FindBy(xpath = "//label[text()='Select All']")
+    private WebElement outcomeRbiButtonInAllMatchesTab;
+
+    @FindBy(xpath = "//th[@class='check ui-state-default sorting_disabled']")
+    private WebElement allOutcomeButtonInAllMatchesTab;
 
     @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInIndividualScoreDetailsSection;
@@ -974,6 +983,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
     }
 
+    public void clickOutcomeInnTradeFinanceAllMatchesTab() {
+        waits.waitForElementToBeClickableAndClick(outcomeRbiButtonInAllMatchesTab);
+        waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+    }
+
     public void clickOutcomeInIndividualScoreDetailsSection() {
         waits.waitForElementToBeClickableAndClick(outcomeButtonInIndividualScoreDetailsSection);
     }
@@ -989,6 +1003,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickPerform() {
+        waits.waitForElementToBeClickableAndClick(performButton);
     }
 
     public void clickSaveOutcome() {
@@ -2383,6 +2401,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 System.out.println("Action not found");
                 break;
         }
+    }
+
+    public void selectRbiAlertKeyActionWlm(String action, String reason) {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']/option[contains(text(),'" + action + "')]")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']/option[contains(text(),'" + reason + "')]")));
+        fillCommentField();
+        clickPerform();
     }
 
     public void selectKeyActionCDD(String action) {

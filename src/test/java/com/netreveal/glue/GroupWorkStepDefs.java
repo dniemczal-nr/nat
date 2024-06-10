@@ -259,10 +259,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.getFirstAvailableAlertId();
     }
 
+    @When("^I am searching for all alerts in status \"(.*)\" using subsearcher on All Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusUsingSubsearcherOnAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchAlertInStatusUsingSubsearcher(status);
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I select the first not locked alert on Trade Finance All Alerts Page$")
+    public void iSelectTheFirstNotLockedAlertOnTradeFinanceAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedTradeFinanceAlert();
     }
 
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
@@ -761,6 +773,12 @@ public class GroupWorkStepDefs {
     public void iPerformAnOutcomeActionInAllMatchTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+    }
+
+    @When("I perform an Outcome action in All Matches tab on Trade Finance Alert Details Page")
+    public void iPerformAnOutcomeActionInAllMatchTabOnTradeFinanceAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOutcomeInnTradeFinanceAllMatchesTab();
     }
 
     @When("I click save in Outcome Window on Alert Details Page")
@@ -1852,6 +1870,12 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+    }
+
+    @When("I select key action {string} and reason {string} on RBI Alert Details Page")
+    public void iSelectKeyActionOnRBIAlertDetailsPage(String keyAction ,String reason) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRbiAlertKeyActionWlm(keyAction,reason);
     }
 
     @When("I select key action {string} on Case Details Page")
