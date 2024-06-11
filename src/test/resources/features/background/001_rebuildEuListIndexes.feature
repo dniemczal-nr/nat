@@ -18,7 +18,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
 
     Examples:
       | user      |
-      | rbi-admin |
+      | admin     |
 
   Scenario Outline: Add entity to "AVAL_local_blacklist_new" List
     When I log into NetReveal as "<user>"

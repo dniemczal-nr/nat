@@ -2406,9 +2406,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectRbiAlertKeyActionWlm(String action, String reason) {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']")));
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']/option[contains(text(),'" + action + "')]")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowActionId']/option[text()='" + action + "']")));
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']")));
-        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']/option[contains(text(),'" + reason + "')]")));
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//select[@name='workflowReasonCode']/option[text()='" + reason + "']")));
         fillCommentField();
         clickPerform();
     }
