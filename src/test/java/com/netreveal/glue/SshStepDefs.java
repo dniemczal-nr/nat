@@ -1,14 +1,14 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.SftpException;
+import com.netreveal.support.Ssh;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
-import java.io.IOException;
-
-import static com.netreveal.support.Ssh.sendSshCommand;
+import java.io.File;
 
 public class SshStepDefs {
 
@@ -22,6 +22,17 @@ public class SshStepDefs {
     private String host = Config.getBatchServerHost();
     private int port = Integer.parseInt(Config.getBatchServerPort());
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private Ssh ssh = new Ssh();
+
+    @Given("I set SFTP Channel connection with BATCH server")
+    public void iSetSftpChannelConnectionWithBatchServer() {
+        ssh.setSftpChannelConnection();
+    }
+
+    @Given("I set connection with BATCH server")
+    public void iSetConnectionWithBatchServer() {
+        ssh.setConnection(username, host, port, privateKeyPath);
+    }
 
     /**
      * It sends ssh command to certain host. It executes commands on Putty.
@@ -31,19 +42,17 @@ public class SshStepDefs {
      */
     @When("^I send ssh command: \"([^\"]*)\"$")
     public void iSendSshCommand(String command) {
-        sendSshCommand(username, host, port, privateKeyPath, command);
+        ssh.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     /**
      * It sends ssh command to certain host and stores response as
      *
      * @param command e.g. /opt/mqm/samp/bin/amqsget  DNB_QA_UI.RESPONSEQUEUEKVH DNB_QA_QMGR|grep '^message <'|wc -l"
-     * @throws Throwable exception
-     * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
-    public void iSendSshCommandAndSaveResponse(String command, String responseName) throws Throwable, IOException {
-        String response = sendSshCommand(username, host, port, privateKeyPath, command);
+    public void iSendSshCommandAndSaveResponse(String command, String responseName) {
+        String response = ssh.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(responseName, response);
     }
 
@@ -51,14 +60,12 @@ public class SshStepDefs {
      * It checks MQ messages queue, saves messages amount under queue name and clears queue.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
-     * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and store messages amount as queue name")
-    public void iCheckMQQueueWithNameAndSaveMessagesAmount(String queueName) throws Throwable, IOException {
+    public void iCheckMQQueueWithNameAndSaveMessagesAmount(String queueName) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = sendSshCommand(username, host, port, privateKeyPath, command);
+        String response = ssh.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(queueName, response);
     }
 
@@ -67,15 +74,12 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
-     * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and check if messages amount equal: \"([^\"]*)\"")
-    public void iCheckMQQueueAndComapreMessagesAmount(String queueName, String messagesAmount)
-            throws Throwable, IOException {
+    public void iCheckMQQueueAndComapreMessagesAmount(String queueName, String messagesAmount) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = sendSshCommand(username, host, port, privateKeyPath, command);
+        String response = ssh.sendSshCommand(username, host, port, privateKeyPath, command);
         Assert.assertEquals(response.trim(), messagesAmount.trim());
     }
 
@@ -84,13 +88,27 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
-     * @throws IOException exception
      */
     @Given("^I clear MQ queue: \"([^\"]*)\"")
-    public void iClearMQQueue(String queueName) throws Throwable, IOException {
+    public void iClearMQQueue(String queueName) {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        sendSshCommand(username, host, port, privateKeyPath, command);
+        ssh.sendSshCommand(username, host, port, privateKeyPath, command);
+    }
+
+    @When("I put file {string} into {string} remote server folder")
+    public void iPutFileIntoRemoteServerFolder(String fileName, String remoteDestination) throws SftpException {
+        String sourceFullPath = "TestFiles/Watchlist/" + File.separator + fileName;
+        ssh.putFileInRemoteDirectory(sourceFullPath, remoteDestination);
+    }
+
+    @When("I disconnect from BATCH server")
+    public void iDisconnectFromBatchServer() {
+        ssh.disconnectSession();
+    }
+
+    @When("I disconnect SFTP Channel from BATCH server")
+    public void iDisconnectSftpChannelFromBatchServer() {
+        ssh.disconnectSftpChannel();
     }
 }
