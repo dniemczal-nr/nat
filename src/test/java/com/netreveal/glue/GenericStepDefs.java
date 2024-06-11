@@ -291,7 +291,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By elementXpath = By.xpath("//input[@title='" + title + "']");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).clear();
-        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value));
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value + Keys.ENTER));
         iWaitForProcessingEnd();
     }
 
@@ -620,7 +620,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1001");
-            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'FULL_NAME')]]"
+            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'STOP_WORDS')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(fullName)).sendKeys("Hans Bring Meflammenwerfer");
             driver.findElement(By.xpath("//input[contains(@id,'submit')]")).click();
@@ -634,7 +634,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String entityId = "//span/input[ancestor::div/span/label/u[contains(text(),'ENTITY_ID')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(entityId)).sendKeys("1002");
-            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'FULL_NAME')]]"
+            String fullName = "//span/input[ancestor::div/span/label[contains(text(),'STOP_WORDS')]]"
                     + "[not(contains(@class,'textbutton'))]";
             driver.findElement(By.xpath(fullName)).sendKeys("General Kenobi");
             String description = "//span/input[ancestor::div/span/label[contains(text(),'DESCRIPTION')]]"
@@ -656,7 +656,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iEnterValueToTextFieldWithId("System","base_UserCreateSection__base_Users_FirstName");
             iEnterValueToTextFieldWithId("User","base_UserCreateSection__base_Users_LastName");
             iEnterValueToTextFieldWithId("0","base_UserCreateSection__base_Users_PwdExpiryPeriod");
-            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserDetailSection__base_Users_Memo");
+            iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Memo");
             iClickElementById("save");
 
         } else {
@@ -1050,8 +1050,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on Worldcheck box")
     public void iClickOnWorldcheckBox() throws Throwable {
-        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/input";
-        driver.findElement(By.name("WORLD_CHECK_FLAG")).click();
+        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/label";
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
         iWaitForProcessingEnd();
     }
 
