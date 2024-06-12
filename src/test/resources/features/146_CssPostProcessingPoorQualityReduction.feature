@@ -34,7 +34,7 @@ Feature: 146 - CSS - Post processing to reduce poor quality alerts for individua
 
     Examples:
       | User Role | expectedCustomerId            | Key action | Status Before | Status After     |
-#      | admin     | RT_UQID_CUST_7396_6_Mugabe    |            | L1 Closed     | Closed By System |
-#      | admin     | RT_UQID_CUST_7396_6_Al_Sahaf  | Outcome    | L1 New        | L1 New           |
-#      | admin     | RT_UQID_CUST_7396_6_Il_Sahaf  | Outcome    | L1 New        | L1 New           |
+      | admin     | RT_UQID_CUST_7396_6_Mugabe    |            | L1 Closed     | Closed By System |
+      | admin     | RT_UQID_CUST_7396_6_Al_Sahaf  | Outcome    | L1 New        | L1 New           |
+      | admin     | RT_UQID_CUST_7396_6_Il_Sahaf  | Outcome    | L1 New        | L1 New           |
       | admin     | RT_UQID_CUST_7396_6_Al_Jaburi | Outcome    | L1 New        | L1 New           |

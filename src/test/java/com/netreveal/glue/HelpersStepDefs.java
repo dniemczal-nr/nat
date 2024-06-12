@@ -294,7 +294,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
     }
 
     @Then("^I check if the \"(.*)\" is active$")
-    public void iCheckIfTheUserIsActive(String user) {
+    public void iCheckIfTheUserIsActive(String user) throws InterruptedException {
         userListPage = UserListPage.initUserListPage();
         assertThat(userListPage.checkUserDisability(user)).isTrue();
     }

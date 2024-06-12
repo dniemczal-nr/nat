@@ -74,12 +74,13 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | Time Period   | Scenario Name                                                                    | Account ID          |
       | ForEachRecord | CB04 Large cross border transaction to or from a new country compared to history | 535_RF_ACCT_CB04_01 |
     When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
+    And I filter Contributing Transactions by ID "535-TX20161009000000-CB04-1.2" on AML Alert Details screen
     Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161004000000-CB04-1.2 | Automatic |        |
+      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
     When I click on Link transactions to current alert icon on AML Alert Details screen
     Then I assert that the transaction is described by initial values on AML Alert Details screen
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161004000000-CB04-1.2 | Automatic |        |
+      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
     And I am on Main Menu
     And I log out

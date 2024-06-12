@@ -77,6 +77,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//tr[1]/td[contains(@class,'UNLINK_IMG_SRC_IMG')]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
+    @FindBy(xpath = "//input[contains(@id,'CustomerTransListPersonal_tranID')]")
+    private WebElement idFilterInput;
+
     @FindBy(xpath = "//span[contains(@id,'LinkTransactionsToCurrentAlert')]")
     private WebElement linkTransactionsToCurrentAlert;
 
@@ -567,5 +570,12 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         clickBackButton();
         CustomersPage customersPage = CustomersPage.initCustomersPage();
         customersPage.clickOnTheSecondAlert();
+    }
+
+    public void filterById(String id) {
+        waits.waitForElementToBeClickableAndClick(idFilterInput);
+        idFilterInput.clear();
+        idFilterInput.sendKeys(id);
+        waitProcessingToFinish();
     }
 }

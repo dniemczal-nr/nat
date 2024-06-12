@@ -6970,4 +6970,10 @@ public class StepDefs {
             System.out.println((row.get("Profile Key") + "," + row.get("col1") + "," + row.get("col2") + " Correct" ));
         }
     }
+
+    @When("^I filter Contributing Transactions by ID \"(.*)\" on AML Alert Details screen$")
+    public void iFilterContributingTransactionsByIdOnAmlAlertDetailsScreen(String id) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.filterById(id);
+    }
 }
