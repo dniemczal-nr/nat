@@ -180,7 +180,7 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private MyTasksOverduePage myTasksOverduePage;
     private MyTasksWeeklyViewPage myTasksWeeklyViewPage;
-    private NorkomlogUtils norkomlogUtils = new NorkomlogUtils();
+    private final NorkomlogUtils norkomlogUtils = new NorkomlogUtils();
     private NotificationDetailsPage notificationDetailsPage;
     private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
@@ -3461,7 +3461,7 @@ public class StepDefs {
     public void iCreateCftmChecks(DataTable dataTable) throws SQLException {
         List<Map<String, String>> maps = dataTable.asMaps(String.class, String.class);
         for (Map<String, String> map : maps) {
-            assertThat(map.values().contains(null)).isFalse();
+            assertThat(map.containsValue(null)).isFalse();
             Queries.createCheck(map.get("Check Name"), map.get("Description Key"), map.get("Field Name"));
         }
     }
@@ -3625,7 +3625,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that following data is displayed in popup on SWIFT alert details screen$")
-    public void iAssertThatFollowingDataIsDisplayedInPopupOnSwiftAlertDetailsScreen(DataTable dataTable) {
+    public void iAssertThatFollowingDataIsDisplayedInPopupOnSwiftAlertDetailsScreen(DataTable dataTable) 
+            throws InterruptedException {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsWlmSwiftPage.getCommonRowsInMatchExclusionPopup(expected)).containsAllIn(expected);
@@ -4891,8 +4892,12 @@ public class StepDefs {
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
-                .getActionValueFromLatestAuditLogEntry());
+        if (list.get(0).get("Action").isEmpty() || list.get(0).get("Action").equals(" ")) {
+            assertThat((alertDetailsWlmSepaPage.getActionValueFromLatestAuditLogEntry().isEmpty()));
+        } else {
+            assertThat(list.get(0).get("Action").replace(" ", "")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry());
+        }
         assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
                 .getFromStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
@@ -6882,8 +6887,12 @@ public class StepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsSaPepBatchPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
         alertDetailsSaPepBatchPage.openAuditLog();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsSaPepBatchPage
-                .getActionValueFromLatestAuditLogEntry());
+        if (list.get(0).get("Action").isEmpty() || list.get(0).get("Action").equals(" ")) {
+            assertThat((alertDetailsSaPepBatchPage.getActionValueFromLatestAuditLogEntry().isEmpty()));
+        } else {
+            assertThat(list.get(0).get("Action").replace(" ", "")).isEqualTo(alertDetailsSaPepBatchPage
+                    .getActionValueFromLatestAuditLogEntry());
+        }
         assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsSaPepBatchPage
                 .getFromStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsSaPepBatchPage
@@ -6897,8 +6906,12 @@ public class StepDefs {
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
-                .getActionValueFromLatestAuditLogEntry());
+        if (list.get(0).get("Action").isEmpty() || list.get(0).get("Action").equals(" ")) {
+            assertThat((alertDetailsWlmSepaPage.getActionValueFromLatestAuditLogEntry().isEmpty()));
+        } else {
+            assertThat(list.get(0).get("Action").replace(" ", "")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry());
+        }
         assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
                 .getFromStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage

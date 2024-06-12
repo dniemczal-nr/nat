@@ -25,7 +25,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | 535_UQ_CUST_CB01d_01      | 535_UQ_ACCT_CB01d_01     |
     Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
       | CHECK_NAME                                                   | VIEW_ID              | CHECK_TIME_PERIOD | VALID |
-      | CB01d Transactions to or from countries known for corruption | 535_UQ_CUST_CB01d_01 | Weekly            | 1     |
+      | CB01d Transactions to or from countries known for corruption | 535_UQ_ACCT_CB01d_01 | Weekly            | 1     |
     And I assert that Customer with ID "535_UQ_CUST_CB01d_01" have following alert:
       | Source system | Alert Reason                                                 |
       | SM            | CB01d Transactions to or from countries known for corruption |
@@ -63,7 +63,7 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
       | 535_UQ_CUST_CB04_01       | 535_UQ_ACCT_CB04_01      |
     Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
       | CHECK_NAME                                                                       | VIEW_ID             | CHECK_TIME_PERIOD | VALID |
-      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_CUST_CB04_01 | ForEachRecord     | 1     |
+      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_ACCT_CB04_01 | ForEachRecord     | 1     |
     And I assert that Customer with ID "535_UQ_CUST_CB04_01" have following alert:
       | Source system | Alert Reason                                                                     |
       | SM            | CB04 Large cross border transaction to or from a new country compared to history |
@@ -76,10 +76,10 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
     Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161004000000-CB04-1.1 | Automatic |        |
+      | 535-TX20161004000000-CB04-1.2 | Automatic |        |
     When I click on Link transactions to current alert icon on AML Alert Details screen
     Then I assert that the transaction is described by initial values on AML Alert Details screen
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161004000000-CB04-1.1 | Automatic |        |
+      | 535-TX20161004000000-CB04-1.2 | Automatic |        |
     And I am on Main Menu
     And I log out

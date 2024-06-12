@@ -70,6 +70,7 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
                 userFilterInput.clear();
                 userFilterInput.sendKeys(user);
                 waitProcessingToFinish();
+                waits.waitForElementInvisibility(By.xpath("//div[contains(@class,'processing')]"));
                 deblockUser();
                 return true;
             default:

@@ -27,15 +27,15 @@ Feature: 181 Mass Close Script To Close Low Quality Alerts
     When I open menu item: "Back Office->Subjects->Customers"
     And I wait here for: "120" seconds
     And I open last closed alert on Customers page
-    Then I assert that I see alert in status "L1 Closed" on Alert Details screen
+    Then I assert that I see alert in status "Closed By System" on Alert Details screen
     Then I assert that latest entry in the Audit Log contains following data on CSS Batch Alert Details screen:
-      | Action  | From Status | To Status | Reason                   |
-      | Outcome | L1 New      | L1 New    | Not presented for review |
+      | Action | From Status | To Status        | Reason |
+      |        | L1 Closed   | Closed By System | Close  |
     And I am on Main Menu
     And I log out
 
     Examples:
-      | Id                  | Type | Name               |
+      | Id                | Type | Name               |
       | RT_UQID_CUST_7864 | CSS  | Stefano Cianciotta |
 
   Scenario Outline: Mass Close Low Quality Alerts TSS
@@ -61,8 +61,8 @@ Feature: 181 Mass Close Script To Close Low Quality Alerts
     Then I assert that I see alert in status "L1 Released" on Alert Details screen
     And I go to Audit Log tab
     Then I assert that the latest entry in the Audit Log contains the following data on the WLM SEPA RT Alert Details screen:
-      | Action  | From Status | To Status | Reason                   |
-      | Outcome | L1 New      | L1 New    | Not presented for review |
+      | Action | From Status | To Status   | Reason  |
+      |        | L1 New      | L1 Released | Release |
     And I am on Main Menu
     And I log out
 

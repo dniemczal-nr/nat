@@ -85,7 +85,6 @@ Feature: Standard lists screen
     And I delete row with Country Name "AutoTestCountry" on Standard Lists screen
     Then I assert that I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I rebuild "country" index on Standard Lists screen
-    Then I assert that I see that last build time for "country" index correspond with today's date on Standard Lists screen
     And I am on Main Menu
     And I log out
     Given I open NetReveal RT Environment

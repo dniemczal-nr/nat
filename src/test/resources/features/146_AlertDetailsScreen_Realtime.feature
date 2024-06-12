@@ -38,7 +38,7 @@ Background:
         And I log out
 
         @Sanity
-       @anity146-15
+        @Sanity146-15
         @CPL
         @EBE000320-4680
         Examples:
@@ -98,15 +98,14 @@ Background:
         And I log out
 
         @Sanity
-       @anity146-27
+        @Sanity146-27
         Examples:
-            | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Message ID        | Match Type | 4-eyes |
-            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 |                   | Sanctions  | Off    |
-            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    |                   | Fraud      | Off    |
-            | L1 TSS Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 |                   | Sanctions  | Off    |
-            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_sanc_loc_n_name | %SWIFT_MX_L1-N%   | Sanctions  | Off    |
-            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_l_fraud_iban    | %SWIFT_MX_L1-N%   | Fraud      | Off    |
-            | L1 TSS Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_sanc_loc_n_name | %SWIFT_MX_L1-RR%  | Sanctions  | Off    |
+            | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason            | Message ID    | Match Type | 4-eyes |
+            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6     |               | Sanctions  | Off    |
+            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban        |               | Fraud      | Off    |
+            | L1 TSS Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6     |               | Sanctions  | Off    |
+            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ind_name_low | %SWIFT%       | Sanctions  | Off    |
+            | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban        | %SWIFT%       | Fraud      | Off    |
 
     @146-28
         @WLM

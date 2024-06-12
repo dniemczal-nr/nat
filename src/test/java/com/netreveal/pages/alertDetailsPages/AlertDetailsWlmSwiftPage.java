@@ -381,8 +381,10 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
     }
 
-    public List<Map<String, String>> getCommonRowsInMatchExclusionPopup(List<Map<String, String>> expected) {
+    public List<Map<String, String>> getCommonRowsInMatchExclusionPopup(List<Map<String, String>> expected)
+            throws InterruptedException {
         waits.waitForElementVisibility(screenPopupContainer);
+        Thread.sleep(5000);
         List<Map<String, String>> popupTableAsMaps = utils.getMapsFromTable(
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
                 screenPopupContainer.findElement(By.xpath(".//table//tr")));
