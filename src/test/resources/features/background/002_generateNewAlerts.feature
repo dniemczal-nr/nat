@@ -67,32 +67,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
@@ -126,26 +100,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users     | values           |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
