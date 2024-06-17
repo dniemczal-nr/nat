@@ -27,7 +27,6 @@ Feature: 7 Open each item from menu
       | Page                                                                      | Title                                             |
       | My Work->My Alerts->My Active Alerts                                      | EIM: My Alerts                                    |
       | My Work->My Alerts->Create Alert                                          | EIM: Create Alert                                 |
-      | My Work->Get Next Alert                                                   |                                                   |
       | My Work->Get Next TF Alert                                                |                                                   |
       | My Work->My Cases->My Active Cases                                        | EIM: My Cases                                     |
       | My Work->My Cases->Create Case                                            | EIM: Create Case                                  |

@@ -1029,7 +1029,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkedToSectionDivider);
         waits.waitForElementToBeClickableAndClick(cssSubjectName);
         cssSubjectName.clear();
-        cssSubjectName.sendKeys(customerName);
+        utils.fillTextField(createdBetweenFromTextbox, "01/01/2018");
+        utils.fillTextField(cssSubjectName, customerName);
         searchButton.click();
     }
 
@@ -1037,7 +1038,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkedToSectionDivider);
         waits.waitForElementToBeClickable(cssSubjectIdField);
         cssSubjectIdField.clear();
-        cssSubjectIdField.sendKeys(customerId);
+        utils.fillTextField(createdBetweenFromTextbox, "01/01/2018");
+        utils.fillTextField(cssSubjectIdField, customerId);
         searchButton.click();
     }
 }

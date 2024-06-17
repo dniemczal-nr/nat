@@ -63,13 +63,15 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
     /**
      * check and solve the user disability
      */
-    public boolean checkUserDisability(String user) {
+    public boolean checkUserDisability(String user) throws InterruptedException {
         switch (user) {
             case "qa_l1_css_investigator":
             case "qa_wlm_user_administration":
                 userFilterInput.clear();
                 userFilterInput.sendKeys(user);
                 waitProcessingToFinish();
+                waits.waitForElementInvisibility(By.xpath("//div[contains(@class,'processing')]"));
+                Thread.sleep(5000);
                 deblockUser();
                 return true;
             default:
