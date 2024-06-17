@@ -7,7 +7,6 @@
 @WlmTfAlerts
 @21_AddNote
 @TESTAUTOAI-628
-@WIP
 
 Feature: WLM - TF - 021 - Alert - Add Note
 

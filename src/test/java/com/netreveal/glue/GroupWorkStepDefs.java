@@ -277,6 +277,18 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedTradeFinanceAlert();
     }
 
+    @When("^I select the first not locked alert on Alerted RT Transactions$")
+    public void iSelectTheFirstNotLockedAlertOnAlertedRTTransactions() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertedRTTransactionsAlert();
+    }
+
+    @When("^I select the first not locked Transaction on Alerted RT Transactions$")
+    public void iSelectTheFirstNotLockedTransactionOnAlertedRTTransactions() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertedTransactionAlert();
+    }
+
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
     public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

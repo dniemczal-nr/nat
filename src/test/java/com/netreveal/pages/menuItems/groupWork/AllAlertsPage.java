@@ -259,6 +259,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotLockedTradeFinanceAlert;
 
+    @FindBy(xpath = "(//table[contains(@id, 'WLM_AlertsForSelectedTransaction')]//tbody//tr"
+            + "[not(child::td/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a) [1]")
+    private WebElement firstNotLockedRtTransactionsAlert;
+
+    @FindBy(xpath = "(//table[contains(@id, 'WLMRB_TransactionWorklist')]//tbody//tr[not(child::td"
+            + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'NO_OF_ALERTS')]/a)[1]")
+    private WebElement firstNotLockedTransaction;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
 
@@ -752,6 +760,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openFirstNotLockedTradeFinanceAlert() {
         waits.waitForElementToBeClickableAndClick(firstNotLockedTradeFinanceAlert);
+    }
+
+    public void openFirstNotLockedAlertedRTTransactionsAlert() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedRtTransactionsAlert);
+    }
+
+    public void openFirstNotLockedAlertedTransactionAlert() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedTransaction);
     }
 
     public void searchAlertInStatusUsingSubsearcher(String status) {
