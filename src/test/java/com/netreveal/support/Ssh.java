@@ -13,6 +13,7 @@ import java.util.concurrent.TimeUnit;
 public class Ssh {
     private static final Logger logger = LogManager.getLogger();
     private ChannelSftp sftpChannel = null;
+    private ChannelExec execChannel = null;
     private Session session = null;
     JSch jsch = new JSch();
 
@@ -26,7 +27,8 @@ public class Ssh {
             logger.info("Session already connected. I proceed further");
         }
         try {
-            ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel.setEnv("NETREVEAL_HOME", "/opt/netreveal/dnb_qa_batch_1/");
             execChannel.setCommand(command);
             execChannel.setPty(false);
             execChannel.connect();
@@ -39,8 +41,8 @@ public class Ssh {
                 outputBuffer.append((char) readByte);
                 readByte = commandOutput.read();
             }
-            execChannel.disconnect();
-            session.disconnect();
+            //execChannel.disconnect();
+            //session.disconnect();
             //print potential errors from script
             logger.info(outputBuffer);
             return outputBuffer.toString();
@@ -136,5 +138,9 @@ public class Ssh {
 
     public void disconnectSftpChannel() {
         sftpChannel.disconnect();
+    }
+
+    public void disconnectExecChannel() {
+        execChannel.disconnect();
     }
 }
