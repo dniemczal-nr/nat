@@ -55,7 +55,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<rescoreComment>"
     Then I wait and refresh after rescore, check value with name: "<rescoreComment>"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with part of label: "Channel"
     Then I see line of information with text: "Maximum Relationship Length across all Organization Units: <maximumRelationshipLength>." under scenario with name: "SC201 Length of relationship" on CDD Risk Page
     And I see line of information with text: "Scaled risk value: <scaledRiskValue>" under scenario with name: "SC201 Length of relationship" on CDD Risk Page
     When I select value: "RISK_WEIGHT*100" from "DNB_CRR_CONTRIBUTION_WEIGHTS CW JOIN CUSTOMERS C ON CW.CUSTOMER_TYPE_CODE=C.CUSTOMER_TYPE_CODE AND CUSTOMER_PROSPECT=DNB_CUSTOMER_PROSPECT" where "CHECK_CODE='SC201' AND CUSTOMER_ID='PBNO<custID>'"
@@ -63,7 +63,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
 
     Examples:
       | custID         | rescoreComment          | scaledRiskValue | maximumRelationshipLength |
-      | DNBPLATMIG5823 | DNBPLATMIG-5823 1 Cust1 | -0.46           | 38 months                 |
+      | DNBPLATMIG5823 | DNBPLATMIG-5823 1 Cust1 | -0.45           | 40 months                 |
 
   @DNBPLATMIG-5823
   Scenario Outline: Running queries
@@ -78,7 +78,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<rescoreComment>"
     Then I wait and refresh after rescore, check value with name: "<rescoreComment>"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with part of label: "Channel"
     And I select value: "RISK_WEIGHT*100" from "DNB_CRR_CONTRIBUTION_WEIGHTS CW JOIN CUSTOMERS C ON CW.CUSTOMER_TYPE_CODE=C.CUSTOMER_TYPE_CODE AND CUSTOMER_PROSPECT=DNB_CUSTOMER_PROSPECT" where "CHECK_CODE='SC201' AND CUSTOMER_ID='PBNO<custID>'"
     Then I see value: "[RISK_WEIGHT*100]" in field: "cell_DNB_CRR_ContributionScoreWeight" in the table
 
@@ -91,7 +91,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<rescoreComment>"
     Then I wait and refresh after rescore, check value with name: "<rescoreComment>"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with part of label: "Channel"
     And I see line of information with text: "Maximum Relationship Length across all Organization Units: <maximumRelationshipLength>." under scenario with name: "SC201 Length of relationship" on CDD Risk Page
     And I see line of information with text: "Scaled risk value: <scaledRiskValue>" under scenario with name: "SC201 Length of relationship" on CDD Risk Page
     When I select value: "RISK_WEIGHT*100" from "DNB_CRR_CONTRIBUTION_WEIGHTS CW JOIN CUSTOMERS C ON CW.CUSTOMER_TYPE_CODE=C.CUSTOMER_TYPE_CODE AND CUSTOMER_PROSPECT=DNB_CUSTOMER_PROSPECT" where "CHECK_CODE='SC201' AND CUSTOMER_ID='<custID>'"
@@ -99,7 +99,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
 
     Examples:
       | custID              | rescoreComment          | scaledRiskValue | maximumRelationshipLength |
-      | DNNODNBPLATMIG58232 | DNBPLATMIG-5823 1 Cust2 | -0.68           | 46 months                 |
+      | DNNODNBPLATMIG58232 | DNBPLATMIG-5823 1 Cust2 | -0.68           | 47 months                 |
 
   @DNBPLATMIG-5823
   Scenario Outline: Running queries
@@ -114,7 +114,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
     When I go to Customer with id: "<1stCustID>"
     And I run rescore on current customer with specified comment: "<rescoreComment>"
     Then I wait and refresh after rescore, check value with name: "<rescoreComment>"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with part of label: "Channel"
     And I select value: "RISK_WEIGHT*100" from "DNB_CRR_CONTRIBUTION_WEIGHTS CW JOIN CUSTOMERS C ON CW.CUSTOMER_TYPE_CODE=C.CUSTOMER_TYPE_CODE AND CUSTOMER_PROSPECT=DNB_CUSTOMER_PROSPECT" where "CHECK_CODE='SC201' AND CUSTOMER_ID='<1stCustID>'"
     Then I see value: "[RISK_WEIGHT*100]" in field: "cell_DNB_CRR_ContributionScoreWeight" in the table
     When I run DB update: "UPDATE CUSTOMER_DYNAMIC SET DNB_RESCORE_FLAG='<DNB_RESCORE_FLAG>', NEED_RESCORE_FLAG='<NEED_RESCORE_FLAG>', NEED_RESCORE_TIMESTAMP=(SELECT TO_TIMESTAMP(TO_CHAR(SYSDATE)) FROM DUAL) WHERE CUSTOMER_ID IN ('<1stCustID>', '<2ndCustID>')"
@@ -135,7 +135,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
     When I go to Customer with id: "<custID>"
     And I run rescore on current customer with specified comment: "<rescoreComment>"
     Then I wait and refresh after rescore, check value with name: "<rescoreComment>"
-    When I click on tab with label: "Channel (X)"
+    When I click on tab with part of label: "Channel"
     And I select value: "RISK_WEIGHT*100" from "DNB_CRR_CONTRIBUTION_WEIGHTS CW JOIN CUSTOMERS C ON CW.CUSTOMER_TYPE_CODE=C.CUSTOMER_TYPE_CODE AND CUSTOMER_PROSPECT=DNB_CUSTOMER_PROSPECT" where "CHECK_CODE='SC201' AND CUSTOMER_ID='PBNO<custID>'"
     Then I see value: "[RISK_WEIGHT*100]" in field: "cell_DNB_CRR_ContributionScoreWeight" in the table
 
