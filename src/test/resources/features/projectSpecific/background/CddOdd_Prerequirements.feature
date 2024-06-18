@@ -164,4 +164,6 @@ Feature: CDD ODD - prerequirements
       # Here there is an exception for changing cust name approach. After changing name there is no alert with SC032
       # Risk Contribution
       | 1      | DNBPLATMIG-5897_Cust.xml                    |
+    # Customer for DNBPLATMIG-5757 | CustId: 8000066666
+      | 1      | DNBPLATMIG-5757_Customer.xml                |
 
