@@ -62,7 +62,7 @@ Feature: [DNBPLATMIG-5698] Mandatory Audit Comment
       | admin | password |
 
   @DNBPLATMIG-5698
-  Scenario Outline: Check mandatory comment for alert in status  Reassigned for Dual Control
+  Scenario Outline: Check mandatory comment for alert in status Reassigned for Dual Control
     When I log into application by login: "<login>" and password: "<password>"
     And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -72,6 +72,7 @@ Feature: [DNBPLATMIG-5698] Mandatory Audit Comment
     And I select value: "WLM - Filtering Transactions" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I enter value: "New" to filter field: "Status"
+    And I enter value: "USD" to filter field: "Currency"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I select value: "Reassign for Dual Control" from dropdown list with name: "ACTION_CODE"
     And I click button with label: "Save"

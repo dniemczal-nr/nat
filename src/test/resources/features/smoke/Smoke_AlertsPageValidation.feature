@@ -146,9 +146,7 @@ Feature: Smoke - All Alerts Page validation
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in dropdown field
-      | VALUE                 | DROPDOWN FIELD NAME |
-      | WLM - Sanctions & PEP | DOMAIN_ID           |
+    Then I see value: "WLM - Sanctions & PEP" in dropdown list with name: "DOMAIN_ID"
     But I do not see following values in list
       | VALUE                        | LIST NAME |
       | WLM - Filtering Transactions | DOMAIN_ID |
