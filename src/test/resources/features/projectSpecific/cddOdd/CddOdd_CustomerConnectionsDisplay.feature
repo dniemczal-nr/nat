@@ -2,7 +2,7 @@
 @cdd_odd
 @P3
 @cddOdd_CustomerConnectionsDisplay
-Feature: Connected persons is not removed from customers section under Subjects tab in NetReveal when the role has been deleted in NR DB
+Feature: [DNBPLATMIG-5757] Connected persons is not removed from customers section under Subjects tab in NetReveal when the role has been deleted in NR DB
 
   Background:
     Given I open environment
