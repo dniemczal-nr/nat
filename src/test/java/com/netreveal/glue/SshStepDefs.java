@@ -111,4 +111,9 @@ public class SshStepDefs {
     public void iDisconnectSftpChannelFromBatchServer() {
         ssh.disconnectSftpChannel();
     }
+
+    @When("I disconnect EXEC Channel from BATCH server")
+    public void iDisconnectExecChannelFromBatchServer() {
+        ssh.disconnectExecChannel();
+    }
 }
