@@ -28,7 +28,6 @@ public class Ssh {
         }
         try {
             execChannel = (ChannelExec) session.openChannel("exec");
-            execChannel.setEnv("NETREVEAL_HOME", "/opt/netreveal/dnb_qa_batch_1/");
             execChannel.setCommand(command);
             execChannel.setPty(false);
             execChannel.connect();
@@ -41,8 +40,6 @@ public class Ssh {
                 outputBuffer.append((char) readByte);
                 readByte = commandOutput.read();
             }
-            //execChannel.disconnect();
-            //session.disconnect();
             //print potential errors from script
             logger.info(outputBuffer);
             return outputBuffer.toString();

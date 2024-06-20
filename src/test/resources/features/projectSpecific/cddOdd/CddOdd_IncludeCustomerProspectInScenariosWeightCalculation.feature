@@ -1,5 +1,5 @@
 @all
-@cdd_odd
+#@cdd_odd
 @P2
 @CddOdd_IncludeCustomerProspectInScenariosWeightCalculation
 
@@ -9,7 +9,9 @@ Feature: [DNBPLATMIG-5827][CRR2024] Add CUSTOMER_PROSPECT column to CRR_Contribu
   Scenario: Running queries
     When I run DB update from file: "DNBPLATMIG-5827#INSERT_INTO_DNB_CRR_CONTRIBUTION_WEIGHTS#DATA#3#MAN.sql"
 
-    # temporary commented, below solution crashed db, so there is tested solution from above
+    # TO DO: temporary commented, below solution crashed db.
+   # It's necessary to make it short. Executing tag removed until it's not repaired.
+
 #  @DNBPLATMIG-5827
 #  Scenario: Clear DNB_CRR_CONTRIBUTION_WEIGHTS table
 #    When I run DB update: "DELETE FROM DNB_CRR_CONTRIBUTION_WEIGHTS"
