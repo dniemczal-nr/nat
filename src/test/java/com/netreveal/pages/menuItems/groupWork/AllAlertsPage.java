@@ -64,7 +64,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Watc')]")
     private WebElement selectWatchListManagerViewButton;
 
-    @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Insurance')]")
+    @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Insurance')]")
     private WebElement selectInsuranceViewButton;
 
     @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
