@@ -64,6 +64,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Watc')]")
     private WebElement selectWatchListManagerViewButton;
 
+    @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Insurance')]")
+    private WebElement selectInsuranceViewButton;
+
     @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
     private WebElement changeOrResetViewDropdown;
 
@@ -470,6 +473,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(selectGenericViewButton);
         } else if (view.equals("Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(selectWatchListManagerViewButton);
+        } else if (view.equals("Insurance")) {
+            waits.waitForElementToBeClickableAndClick(selectInsuranceViewButton);
         } else {
             logger.error("FAIL  {}", "There is no such view to choose");
         }
