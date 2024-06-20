@@ -18,7 +18,7 @@ Feature: AML - 001 - Alert - Create an Alert
       | Assignment        | <user>          |
       | Type/Sub-Type     | AML - Insurance |
       | Description       | BEST            |
-      | Organization Unit | Europe          |
+      | Organization Unit | Group           |
       | Score             | 55              |
       | Due Date          | default         |
     Then I assert that Alert is created on Alert Details Page

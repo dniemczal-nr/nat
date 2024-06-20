@@ -168,10 +168,23 @@ public class AlertStepDefs {
         assertThat(alertDetailsManualPage.isDataEnteredDuringEditionPresent(fieldName)).isTrue();
     }
 
+    @Then("I assert that {string} field contains data entered during edition on AML Insurance Alert Details Page")
+    public void iAssertThatFieldContainsDataEnteredDuringEditionOnAmlInsuranceAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isDataEnteredDuringAmlInsuranceAlertEditionPresent(fieldName)).isTrue();
+    }
+
     @When("I edit Alert {string} field on Alert Details Page")
     public void iEditAlertFieldOnAlertDetailsPage(String fieldName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.editAlertField(fieldName);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I edit AML Insurance Alert {string} field on Alert Details Page")
+    public void iEditAmlInsuranceAlertFieldOnAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.editAmlInsuranceAlertField(fieldName);
         alertDetailsManualPage.clickSave();
     }
 

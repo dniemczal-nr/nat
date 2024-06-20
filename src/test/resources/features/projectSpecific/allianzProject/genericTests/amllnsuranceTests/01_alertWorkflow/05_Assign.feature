@@ -34,7 +34,7 @@ Feature: AML - 005 - Alert - Assign an Alert using Mass Action Assign on All Ale
     And I store all entries from Audit Logs tab on AML Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
       | field        | value                     |
-      | Action       | Assign                    |
+      | Action       | Assign (Mass Action)      |
       | Performed By | <assignedToUser>          |
       | Reason       | Alert Ready For Treatment |
 

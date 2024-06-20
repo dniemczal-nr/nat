@@ -479,6 +479,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
     private WebElement dueDateField;
 
+    @FindBy(xpath = "//input[contains(@name,'DUE_TIME')]")
+    private WebElement dueDateFieldInAlertManagement;
+
     @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
     private WebElement alertDetailHeader;
 
@@ -2191,6 +2194,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return result;
     }
 
+    public boolean isDataEnteredDuringAmlInsuranceAlertEditionPresent(String fieldName) {
+        boolean result = false;
+        switch (fieldName.toLowerCase()) {
+            case "due date":
+                String rememberedDueDate = scenarioDataContainer.getValue("alertDueDate");
+                String dueDateValue = dueDateFieldInAlertManagement.getAttribute("value");
+                result = dueDateValue.equals(rememberedDueDate);
+                break;
+            default:
+                System.out.println("Error. None of the values matched the switch loop.");
+                break;
+        }
+        return result;
+    }
+
     public void editAlertField(String fieldName) {
         switch (fieldName.toLowerCase()) {
             case "description":
@@ -2210,6 +2228,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 cddDueDateField.clear();
                 cddDueDateField.sendKeys(cddDueDate);
                 scenarioDataContainer.putValue("cddAlertDueDate", cddDueDate);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void editAmlInsuranceAlertField(String fieldName) {
+        switch (fieldName.toLowerCase()) {
+            case "due date":
+                String dueDate = getRandomDate();
+                dueDateFieldInAlertManagement.clear();
+                dueDateFieldInAlertManagement.sendKeys(dueDate);
+                scenarioDataContainer.putValue("alertDueDate", dueDate);
                 break;
             default:
                 break;

@@ -824,7 +824,7 @@ public class CaseStepDefs {
             + "to gather newest log entry on Case Details Page")
     public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-62);
+        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-2);
     }
 
     @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")

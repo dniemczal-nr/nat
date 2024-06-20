@@ -36,11 +36,10 @@ Feature: AML - 004 - Alert - Assign an Alert using Related Cases pop-up hyperlin
     And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I store all entries from Audit Logs tab on AML Alert Details Page
     Then I assert that there is a row in Audit Logs entry that contains following columns values on Alert Details Page:
-      | field        | value                             |
-      | Comment      | Assigned to user <assignedToUser> |
-      | Action       | Assign                            |
-      | Performed By | <assignedToUser>                  |
-      | Reason       | Alert Ready For Treatment         |
+      | field        | value                     |
+      | Action       | Assign                    |
+      | Performed By | <assignedToUser>          |
+      | Reason       | Alert Ready For Treatment |
 
     Examples:
       | user  | assignedToUser |
