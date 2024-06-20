@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@03_AmlPerformCaseQaReviewAction
+@03_Insurance_AmlPerformCaseQaReviewAction
 
 Feature: AML - Permissions - 03 - Case - Perform case Qa Review action
 

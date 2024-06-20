@@ -13,12 +13,14 @@ Feature: AML - 008 - Alert - Assign an Alert using Key Action on Alert Details P
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Insurance" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Date From       | 01/01/2000      |
-      | Active/Inactive | Active          |
-      | Type/Sub-Type   | AML - Insurance |
-      | Status          | New             |
+      | field            | value           |
+      | Date From        | 01/01/2000      |
+      | Active/Inactive  | Active          |
+      | Type/Sub-Type    | AML - Insurance |
+      | Status           | New             |
+      | Main Customer Id | AT-*            |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on AML Alert Details Page
     And I enter and remember comment on Action Comment Section on Alert Details Page

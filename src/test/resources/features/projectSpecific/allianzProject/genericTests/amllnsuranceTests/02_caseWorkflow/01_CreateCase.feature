@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@01_AmlCreateCase
+@01_Insurance_AmlCreateCase
 
 Feature: AML - Permissions - 01 - Case - Create Case
 

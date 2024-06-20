@@ -57,10 +57,8 @@ public class GroupWorkStepDefs {
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.fillAllAlertsFields(list);
         allAlertsPage.clickSearch();
         allAlertsPage.resetResultView();
     }

@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@04_AmlReopenCaseFromCaseQaStatus
+@04_Insurance_AmlReopenCaseFromCaseQaStatus
 
 Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
 

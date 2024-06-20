@@ -127,14 +127,6 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putList("rememberedList", scenarioDataContainer.getList(listName));
     }
 
-    @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
-    public void iChangeSubjectIdsValuesInRememberedCustomersFileIfWereAlreadyEnteredByBatchProcess()
-            throws Exception {
-        String rememberedName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
-        testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
-                "subjectsIdsAlreadyEnteredByBatch.txt");
-    }
-
     @When("I save used SubjectIds from remembered CUSTOMERS file "
             + "to remember them until next QA environment cleaning rebuild")
     public void iSaveUsedSubjectsIdsFromRememberedCustomersFileToRememberThemUntilNextQaEnvironmentCleaningRebuild() {

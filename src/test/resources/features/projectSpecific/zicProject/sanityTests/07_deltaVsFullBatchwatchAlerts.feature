@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealAlertFromBatchwatch
+@ZurichAlertFromBatchwatch
 
 Feature: Check if Batchwatch alerts were generated as expected
 

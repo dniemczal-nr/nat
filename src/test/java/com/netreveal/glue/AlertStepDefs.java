@@ -212,7 +212,7 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickAuditButton();
     }
 
-    @When("^I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page$")
+    @When("I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page")
     public void iFillDateFromFieldWithTodayDateToGatherTheNewestLogEntryOnAlertAuditLogPage() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         alertAuditLogPage.fillDateFromFieldWithTodayDate();

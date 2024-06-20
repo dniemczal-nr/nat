@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@ZurichNetRevealAdHocLookup
+@ZurichAdHocLookup
 
 Feature: Check if Ad Hoc Lookup works properly
 

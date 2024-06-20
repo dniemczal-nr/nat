@@ -139,7 +139,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//input[contains(@id, 'CaseID')]")
+    @FindBy(xpath = "//input[contains(@name, 'CASE_ID')]")
     private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
@@ -163,7 +163,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
-    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
+    @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
@@ -326,8 +326,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     /**
      * @param mapList
      */
-    public void fillAllAlertsFields(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+    public void fillAllAlertsFields(List<Map<String, String>> mapList) {
         expandSupplementaryAttributesLabel();
+        expandLinkedToLabel();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -335,45 +336,45 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, allAlerts.getTypeSubType());
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
                         break;
                     case "Alert Source":
                         waits.waitForElementVisibility(alertSourceDropDown);
-                        utils.chooseValueFromSelectDropdown(alertSourceDropDown, allAlerts.getAlertSource());
+                        utils.chooseValueFromSelectDropdown(alertSourceDropDown, value);
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);
                         searchAlertId.clear();
-                        searchAlertId.sendKeys(allAlerts.getSearchAlertId());
+                        searchAlertId.sendKeys(value);
                         break;
                     case "Date From":
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
-                        dateFrom.sendKeys(allAlerts.getDateFrom());
+                        dateFrom.sendKeys(value);
                         break;
                     case "Created Between/From":
                         waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
-                        createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
+                        createdBetweenFromInput.sendKeys(value);
                         createdBetweenFromInput.sendKeys(Keys.TAB);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
-                        utils.chooseValueFromSelectDropdown(activeFlag, allAlerts.getActiveInactive());
+                        utils.chooseValueFromSelectDropdown(activeFlag, value);
                         break;
                     case "Status":
                         waits.waitForElementVisibility(alertStatus);
-                        utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
+                        utils.chooseValueFromSelectDropdown(alertStatus, value);
                         break;
                     case "Assigned to":
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
-                        assignedToField.sendKeys(allAlerts.getAssignedTo());
+                        assignedToField.sendKeys(value);
                         break;
                     case "Main Customer Id":
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
-                        linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
+                        linkedSubjectRefIdInput.sendKeys(value);
                         break;
                     default:
                         break;

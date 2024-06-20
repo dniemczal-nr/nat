@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@05_AmlCloseCaseFromCaseQaStatus
+@05_Insurance_AmlCloseCaseFromCaseQaStatus
 
 Feature: AML - Permissions - 05 - Case - Close case from Case Qa status
 
