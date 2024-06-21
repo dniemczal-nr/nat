@@ -61,6 +61,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.get(environment);
     }
 
+    public String getFilePathByFormat(String filePath) {
+        File file = new File(filePath);
+        return file.getAbsolutePath();
+    }
+
+    public void fillRequiredToAttachImportConfiguration() {
+        String fileName = "text-normalization-config.xml";
+
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
         int loginAtempts = 0;
@@ -841,6 +853,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             executor.executeScript("arguments[0].click();", element);
         }
         iWaitForProcessingEnd();
+    }
+
+    @Then("^I upload Text Normalization configuration")
+    public void iUploadTextNormalizationConfiguration() {
+        fillRequiredToAttachImportConfiguration();
     }
 
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
@@ -2346,12 +2363,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
+    @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
-                + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
-                + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')] |"
-                + "//tr/td/span[text()= '" + text + "']";
+                + " /td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + " //table/tbody//tr/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
+                + " //span/label[contains(text(),'" + text + "')] |"
+                + " //tr/td/span[text()= '" + text + "'] |"
+                + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
+                + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see any text in section: \"(.*)\"$")
+    public void iSeeAnyTextInSection(String sectionName) throws Throwable {
+        String xpath = " //table/tbody//tr/td[@class='" + sectionName + "']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'" + sectionName + "')]//span[string-length(text()) > 0] |"
+                + " .//span[contains(@class,'" + sectionName + "')]//a[string-length(text()) > 0]";
+        WebElement textPrint = driver.findElement(By.xpath(xpath));
+        System.out.println(textPrint.getText());
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see any text in parsed fields section: \"(.*)\"$")
+    public void iSeeAnyTextInParsedFieldsSection(String sectionName) throws Throwable {
+        String xpath = " //table/tbody//tr[@id='" + sectionName + "']/td[string-length(text()) > 0]";
+        WebElement textPrint = driver.findElement(By.xpath(xpath));
+        System.out.println(textPrint.getText());
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 

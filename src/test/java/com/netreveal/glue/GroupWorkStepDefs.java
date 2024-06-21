@@ -1494,6 +1494,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
     }
 
+    @When("^I check if first attached document Trash icon is disabled on Alert Details Page$")
+    public void iCheckIfFirstAttachedDocumentTrashIconIsDisabledOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.checkFirstDisabledDocumentTrashIcon();
+    }
+
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
