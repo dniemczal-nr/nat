@@ -1940,9 +1940,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
                         scenarioDataContainer.getValue("Comment").toLowerCase());
             }
+            if (key.equals("Comment")) {
+                mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
+            }
         });
-
-        mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
 
         List<Map<String, String>> storedAuditLogEntries = getStoredCaseAuditLogEntries();
         boolean result = false;

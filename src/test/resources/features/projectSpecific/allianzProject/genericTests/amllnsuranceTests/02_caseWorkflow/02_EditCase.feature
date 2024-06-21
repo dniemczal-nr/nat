@@ -48,6 +48,7 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on AML Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
+      | field        | value               |
       | Comment      | Update Case Details |
       | Performed By | System User         |
       | Action       | Edit Case           |
