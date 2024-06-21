@@ -18,7 +18,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I upload Text Normalization configuration
     And I click element by id: "Import Now_spanicon"
     And I assert that Workflow completion success message is visible on Confirmation page
-    
+
 
     Examples:
       | user      |
