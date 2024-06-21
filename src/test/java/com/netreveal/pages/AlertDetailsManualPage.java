@@ -416,6 +416,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             + " | (//img[contains(@title,'Delete')])[1] | (//img[contains(@title,'delete')])[1]")
     private WebElement firstDeleteTrashIcon;
 
+    @FindBy(xpath = "(//span[@class='ab-workflow-request-icon-disabled']/img[contains(@title,'Delete')])[1]")
+    private WebElement firstDisabledDeleteTrashIcon;
+
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
     private WebElement firstWlmSlDeleteTrashIcon;
 
@@ -1973,6 +1976,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
         waits.waitForProcessingToFinish(processingTable);
+    }
+
+    public void checkFirstDisabledDocumentTrashIcon() {
+        waits.waitForElementVisibility(firstDisabledDeleteTrashIcon);
     }
 
     public boolean isRememberedDocumentPresentOnAlertPage() {
