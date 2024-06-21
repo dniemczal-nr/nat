@@ -1,19 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags="19_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="19_RemoveDocumentDisabled" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @OOTB_WLM
 @WlmAlerts
 @WlmTf
 @WlmTfAlerts
-@19_RemoveDocument
+@19_RemoveDocumentDisabled
 @TESTAUTOAI-626
 
-Feature: WLM - TF - 019 - Alert - Remove Document
+Feature: WLM - TF - 019 - Alert - Remove Document Disabled
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Remove Document from TF Alert action
+  Scenario Outline: Check if Remove Document Icon from TF Alert action is Disabled
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->Trade Finance Alerted Transactions"
@@ -27,8 +27,7 @@ Feature: WLM - TF - 019 - Alert - Remove Document
     And I navigate to "Attached Files" tab on TF Alert Details Page
     And I attach document on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
-    When I delete first attached document using trash icon on Alert Details Page
-    Then I assert that remembered document is deleted on Alert Details Page
+    When I check if first attached document Trash icon is disabled on Alert Details Page
 
     Examples:
       | user      |
