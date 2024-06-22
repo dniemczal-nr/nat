@@ -26,6 +26,6 @@ Feature: 05 SP Case IC Workflows - 21 - Close a S&P Case functionality (L3)
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user      | reason                 |
-      | nmQaTeam1 | Investigation Complete |
-      | nmQaTeam1 | Other                  |
+      | user                    | reason                 |
+      | 0306900871_nm_qa_team_1 | Investigation Complete |
+      | 0306900871_nm_qa_team_1 | Other                  |

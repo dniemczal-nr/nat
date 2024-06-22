@@ -26,5 +26,5 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
     And I assert that Case status is "Block Proposed L2" on Case Details Page
 
     Examples:
-      | user         |
-      | nmL2FiuacHo1 |
+      | user                        |
+      | 0306900871_nm_l2_fiuac_ho_1 |

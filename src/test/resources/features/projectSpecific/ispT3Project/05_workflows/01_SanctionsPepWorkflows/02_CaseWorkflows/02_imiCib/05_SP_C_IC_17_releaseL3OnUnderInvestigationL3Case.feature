@@ -26,17 +26,17 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user         | reason                              |
-      | nmL3AmlOfficer1 | Recipient Not identified            |
-      | nmL3AmlOfficer1 | Client Not Identified               |
-      | nmL3AmlOfficer1 | Origin of Funds Not Identified      |
-      | nmL3AmlOfficer1 | Destination of Funds Not Identified |
-      | nmL3AmlOfficer1 | No Economic Justification           |
-      | nmL3AmlOfficer1 | Schema Not Identified               |
-      | nmL3AmlOfficer1 | Recipient Identified                |
-      | nmL3AmlOfficer1 | Client Identified                   |
-      | nmL3AmlOfficer1 | Origin of Funds Identified          |
-      | nmL3AmlOfficer1 | Destination of Funds Identified     |
-      | nmL3AmlOfficer1 | Economic Justification              |
-      | nmL3AmlOfficer1 | Schema Identified                   |
-      | nmL3AmlOfficer1 | Other                               |
+      | user                           | reason                              |
+      | 0306900871_nm_l3_aml_officer_1 | Recipient Not identified            |
+      | 0306900871_nm_l3_aml_officer_1 | Client Not Identified               |
+      | 0306900871_nm_l3_aml_officer_1 | Origin of Funds Not Identified      |
+      | 0306900871_nm_l3_aml_officer_1 | Destination of Funds Not Identified |
+      | 0306900871_nm_l3_aml_officer_1 | No Economic Justification           |
+      | 0306900871_nm_l3_aml_officer_1 | Schema Not Identified               |
+      | 0306900871_nm_l3_aml_officer_1 | Recipient Identified                |
+      | 0306900871_nm_l3_aml_officer_1 | Client Identified                   |
+      | 0306900871_nm_l3_aml_officer_1 | Origin of Funds Identified          |
+      | 0306900871_nm_l3_aml_officer_1 | Destination of Funds Identified     |
+      | 0306900871_nm_l3_aml_officer_1 | Economic Justification              |
+      | 0306900871_nm_l3_aml_officer_1 | Schema Identified                   |
+      | 0306900871_nm_l3_aml_officer_1 | Other                               |

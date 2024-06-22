@@ -26,5 +26,5 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
     And I assert that Case status is "Case QA L3" on Case Details Page
 
     Examples:
-      | user      | reason |
-      | nmQaTeam1 | All    |
+      | user                    | reason |
+      | 0306900871_nm_qa_team_1 | All    |

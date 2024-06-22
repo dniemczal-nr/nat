@@ -30,14 +30,14 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
     Examples:
-      | user            | status                 | assignToUser    | reason                           | currentUser     |
-      | nmL2FiuacHo1    | Under Investigation L2 | nmL2FiuacHo2    | Case Officer absent              | nmL2FiuacHo1    |
-      | nmL3AmlOfficer1 | Pending RFI            | nmL3AmlOfficer2 | Case officer left                | nmL3AmlOfficer1 |
-      | nmQaTeam1       | Block Proposed L2      | nmQaTeam2       | Case officer return from absence | nmQaTeam1       |
-      | nmL2FiuacHo1    | Block Investigation L3 | nmL2FiuacHo2    | Change in responsibility         | nmL2FiuacHo1    |
-      | nmL2FiuacHo1    | Case QA                | nmL2FiuacHo2    | Case officer left                | nmL2FiuacHo1    |
-      | nmL2FiuacHo1    | To Be Escalated To L3  | nmL2FiuacHo2    | Case officer return from absence | nmL2FiuacHo1    |
-      | nmL2FiuacHo1    | Under Investigation L3 | nmL2FiuacHo2    | Change in responsibility         | nmL2FiuacHo1    |
+      | user                           | status                 | assignToUser                   | reason                           | currentUser                    |
+      | 0306900871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0306900871_nm_l2_fiuac_ho_2    | Case Officer absent              | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l3_aml_officer_1 | Pending RFI            | 0306900871_nm_l3_aml_officer_2 | Case officer left                | 0306900871_nm_l3_aml_officer_1 |
+      | 0306900871_nm_qa_team_1        | Block Proposed L2      | 0306900871_nm_qa_team_2        | Case officer return from absence | 0306900871_nm_qa_team_1        |
+      | 0306900871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0306900871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l2_fiuac_ho_1    | Case QA                | 0306900871_nm_l2_fiuac_ho_2    | Case officer left                | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0306900871_nm_l2_fiuac_ho_2    | Case officer return from absence | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0306900871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0306900871_nm_l2_fiuac_ho_1    |
 
 
 

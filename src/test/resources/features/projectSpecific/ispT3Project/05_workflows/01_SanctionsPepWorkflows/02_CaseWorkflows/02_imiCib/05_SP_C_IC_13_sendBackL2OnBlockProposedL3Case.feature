@@ -26,8 +26,8 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
     And I assert that Case status is "Under Investigation L2" on Case Details Page
 
     Examples:
-      | user            | reason                                            |
-      | nmL3AmlOfficer1 | Additional Information Received From Other Source |
-      | nmL3AmlOfficer1 | Additional Information Received From Business     |
-      | nmL3AmlOfficer1 | Additional Alert                                  |
-      | nmL3AmlOfficer1 | Other                                             |
+      | user                           | reason                                            |
+      | 0306900871_nm_l3_aml_officer_1 | Additional Information Received From Other Source |
+      | 0306900871_nm_l3_aml_officer_1 | Additional Information Received From Business     |
+      | 0306900871_nm_l3_aml_officer_1 | Additional Alert                                  |
+      | 0306900871_nm_l3_aml_officer_1 | Other                                             |

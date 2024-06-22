@@ -26,5 +26,5 @@ Feature: 05 SP Case IC Workflows - 14 - Send back to L2 a S&P Case functionality
     And I assert that Case status is "Blocked L3" on Case Details Page
 
     Examples:
-      | user            | reason                |
-      | nmL3AmlOfficer1 | Confirmed as relevant |
+      | user                           | reason                |
+      | 0306900871_nm_l3_aml_officer_1 | Confirmed as relevant |

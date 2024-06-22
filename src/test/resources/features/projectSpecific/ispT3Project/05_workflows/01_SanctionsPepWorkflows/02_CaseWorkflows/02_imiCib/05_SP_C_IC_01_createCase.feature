@@ -25,5 +25,5 @@ Feature: 05 SP Case IC Workflows - 01 - Create a S&P Case functionality
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
     Examples:
-      | user  |
-      | admin |
+      | user                        |
+      | 0306900871_nm_l2_fiuac_ho_1 |

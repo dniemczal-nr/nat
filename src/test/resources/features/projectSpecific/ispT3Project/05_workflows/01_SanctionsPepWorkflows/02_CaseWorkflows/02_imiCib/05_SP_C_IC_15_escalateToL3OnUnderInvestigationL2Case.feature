@@ -26,5 +26,5 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
     And I assert that Case status is "To Be Escalated to L3" on Case Details Page
 
     Examples:
-      | user         | reason               |
-      | nmL2FiuacHo1 | Investigation Needed |
+      | user                        | reason               |
+      | 0306900871_nm_l2_fiuac_ho_1 | Investigation Needed |

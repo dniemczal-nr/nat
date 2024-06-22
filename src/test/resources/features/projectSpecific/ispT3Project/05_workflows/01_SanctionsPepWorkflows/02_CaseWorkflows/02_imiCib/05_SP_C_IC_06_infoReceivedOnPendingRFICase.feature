@@ -26,6 +26,6 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
     And I assert that Case status is "Under Investigation L2" on Case Details Page
 
     Examples:
-      | user           |
-      | nmL2FiuacHo1   |
-      | nmL3AmlOfficer |
+      | user                           |
+      | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l3_aml_officer_1 |

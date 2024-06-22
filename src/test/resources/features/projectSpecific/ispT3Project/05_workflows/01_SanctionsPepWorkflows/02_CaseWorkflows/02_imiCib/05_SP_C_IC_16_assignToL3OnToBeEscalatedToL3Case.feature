@@ -30,6 +30,6 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
     Examples:
-      | user            | assignToUser    | reason                            | currentUser     |
-      | nmL3AmlOfficer1 | nmL3AmlOfficer2 | Additional Investigation Required | nmL3AmlOfficer1 |
-      | nmL3AmlOfficer1 | nmL3AmlOfficer2 | Other                             | nmL3AmlOfficer1 |
+      | user                           | assignToUser                   | reason                            | currentUser                    |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_2 | Additional Investigation Required | 0306900871_nm_l3_aml_officer_1 |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_2 | Other                             | 0306900871_nm_l3_aml_officer_1 |

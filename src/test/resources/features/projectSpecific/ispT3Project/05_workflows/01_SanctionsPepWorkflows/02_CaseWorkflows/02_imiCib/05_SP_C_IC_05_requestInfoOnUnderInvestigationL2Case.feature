@@ -26,12 +26,6 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I assert that Case status is "Pending RFI" on Case Details Page
 
     Examples:
-      | user            |
-      | nmL2FiuacHo1    |
-      | nmL3amlOfficer1 |
-
-
-
-
-
-
+      | user                           |
+      | 0306900871_nm_l2_fiuac_ho_1    |
+      | 0306900871_nm_l3_aml_officer_1 |

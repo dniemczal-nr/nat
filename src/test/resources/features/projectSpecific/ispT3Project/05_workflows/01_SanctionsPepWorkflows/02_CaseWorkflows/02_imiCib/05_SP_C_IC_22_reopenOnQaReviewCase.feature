@@ -26,8 +26,8 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user      | reason                                            |
-      | nmQaTeam1 | Additional Information Received From Other Source |
-      | nmQaTeam1 | Additional Information Received From Business     |
-      | nmQaTeam1 | Additional Alert                                  |
-      | nmQaTeam1 | Other                                             |
+      | user                    | reason                                            |
+      | 0306900871_nm_qa_team_1 | Additional Information Received From Other Source |
+      | 0306900871_nm_qa_team_1 | Additional Information Received From Business     |
+      | 0306900871_nm_qa_team_1 | Additional Alert                                  |
+      | 0306900871_nm_qa_team_1 | Other                                             |
