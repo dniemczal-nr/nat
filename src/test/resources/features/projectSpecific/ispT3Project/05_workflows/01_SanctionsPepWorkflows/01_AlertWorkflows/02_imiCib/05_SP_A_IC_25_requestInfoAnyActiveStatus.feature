@@ -75,3 +75,27 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     Examples:
       | user      |
       | nmQaTeam1 |
+
+  Scenario Outline: Checking that the user cannot perform the request information workflow on inactive status
+    When I log into NetReveal as "nmL2FiuacHo1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | <status>        |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I filter results by "Description" column with "HOUDARY" value
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "Request info" action is absent or not clickable
+
+    Examples:
+      | status               |
+      | Released L1          |
+      | Released L2          |
+      | Released L3          |
+      | Released L1 (S)      |
+      | Linked - Released L2 |
+      | Linked - Blocked L2  |
