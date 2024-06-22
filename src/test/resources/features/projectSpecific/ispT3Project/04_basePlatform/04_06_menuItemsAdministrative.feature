@@ -5,6 +5,7 @@
 
 Feature: 04 Base platform - 06 - Menu item accessibility for Administrative roles
 
+  #TODO No user yet
   Scenario: A test for asserting that the ISPAdministrator can access all of the menu items specified
     When I open NetReveal Environment
     When I log into NetReveal as "ISPAdministrator"
