@@ -26,17 +26,17 @@ Feature: 04 Base platform - 01 - Orgunit configuration
       | 0306900797 | ISP-Singapore                 | ISP-Singapore                                                        |
       | 0306900788 | ISP-Tokyo                     | ISP-Tokyo                                                            |
       | 0306903706 | ISP-Varsavia                  | ISP-Varsavia                                                         |
-      | 8001300000 | ISP-Luxembourg                | ISP-Luxembourg                                                       |
+      | 1153700000 | ISP-Luxembourg                | ISP-Luxembourg                                                       |
       | 0306914336 | ISP-Doha                      | ISP-Doha                                                             |
       | 0306909035 | ISP-Dubai                     | ISP-Dubai                                                            |
       | 0306914334 | ISP-Abu Dhabi                 | ISP-Abu Dhabi                                                        |
-      | 0306905913 | ISP-Brazil                    | ISP-Brazil                                                           |
+      | 0306921222 | ISP-Brazil                    | ISP-Brazil                                                           |
       | 0306908684 | ISP-New York                  | ISP-New York                                                         |
       | 0306908681 | ISP-Hong Kong                 | ISP-Hong Kong                                                        |
       | 0306921644 | ISP-Sydney                    | ISP-Sydney                                                           |
       | 0306908683 | ISP-Shanghai                  | ISP-Shanghai                                                         |
       | 0306936865 | ISP-Amsterdam                 | ISP-Amsterdam                                                        |
-      | 0306980094 | ISP-Dublin                    | ISP-Dublin                                                           |
+      | 0306911536 | ISP-Dublin                    | ISP-Dublin                                                           |
       | 0003800000 | BIB Banca Intesa Beograd      | BIB Banca Intesa Beograd                                             |
       | 8003000000 | BIH Intesa Sanpaolo Banka     | BIH Intesa Sanpaolo Banka                                            |
       | 8003100000 | CIB Bank                      | CIB Bank                                                             |
