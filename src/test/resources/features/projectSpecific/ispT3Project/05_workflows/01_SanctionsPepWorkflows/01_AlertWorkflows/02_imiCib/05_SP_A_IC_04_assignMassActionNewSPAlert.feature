@@ -47,5 +47,6 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignedBy        | assignToUser      | reason               | action |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Investigation Needed | Assign |
+      | user                                   | assignedBy                             | assignToUser                           | reason               | action |
+      | 0306900871_nm_l1_local_analyst_maker_1 | 0306900871_nm_l1_local_analyst_maker_1 | 0306900871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | 0306900871_nm_l1_analyst_maker_1       | 0306900871_nm_l1_analyst_maker_1       | 0306900871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |

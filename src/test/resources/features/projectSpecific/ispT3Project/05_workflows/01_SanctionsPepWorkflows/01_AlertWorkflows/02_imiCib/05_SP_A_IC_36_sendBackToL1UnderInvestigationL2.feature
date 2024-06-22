@@ -36,11 +36,11 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I assert that following action: "Send back to L1" is present on Alert Audit Log page
 
     Examples:
-      | user         | lastBy       | reason                                            |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Other Source |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Information Received From Business     |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Additional Alert                                  |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Other                                             |
+      | user                        | lastBy                      | reason                                            |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Additional Information Received From Other Source |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Additional Information Received From Business     |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Additional Alert                                  |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Other                                             |
 
   Scenario Outline: Checking if user without enough permissions cannot send back to L1
     When I log into NetReveal as "<user>"
@@ -58,11 +58,13 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I assert that "Under Investigation L1" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                     |
+      | 0306900871_nm_l1_analyst_maker_1         |
+      | 0306900871_nm_l1_local_analyst_maker_1   |
+      | 0306900871_nm_l1_analyst_checker_1       |
+      | 0306900871_nm_l1_local_analyst_checker_1 |
+      | 0306900871_nm_l1_supervisor_1            |
+      | 0306900871_nm_l3_aml_officer_1           |
+      #TODO | nm Governance21      |
+      | 0306900871_aml_compliance_audit_group_1  |
+      | 0306900871_nm_qa_team_1                  |

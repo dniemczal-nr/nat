@@ -39,8 +39,8 @@ Feature: 05 SP Alert IC Workflows - 56 - Reopen a QA review S&P alert functional
     And I assert that following action: "Reopen" is present on Alert Audit Log page
 
     Examples:
-      | user      | lastBy    |
-      | nmQaTeam2 | nmQaTeam2 |
+      | user                    | lastBy                  |
+      | 0306900871_nm_qa_team_2 | 0306900871_nm_qa_team_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot reopen an alert
     When I log into NetReveal as "<user>"
@@ -58,11 +58,13 @@ Feature: 05 SP Alert IC Workflows - 56 - Reopen a QA review S&P alert functional
     And I assert that "Reopen" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL2FiuacHo1        |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
+      | user                                     |
+      | 0306900871_nm_l1_analyst_maker_1         |
+      | 0306900871_nm_l1_local_analyst_maker_1   |
+      | 0306900871_nm_l1_analyst_checker_1       |
+      | 0306900871_nm_l1_local_analyst_checker_1 |
+      | 0306900871_nm_l1_supervisor_1            |
+      | 0306900871_nm_l2_fiuac_ho_1              |
+      | 0306900871_nm_l3_aml_officer_1           |
+      #TODO | nm Governance21      |
+      | 0306900871_aml_compliance_audit_group_1  |

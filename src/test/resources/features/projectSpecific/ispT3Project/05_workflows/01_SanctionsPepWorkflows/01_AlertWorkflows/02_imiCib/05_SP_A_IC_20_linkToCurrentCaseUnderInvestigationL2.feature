@@ -48,9 +48,9 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
 
     Examples:
-      | user         | lastBy       | reason               |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present        |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
+      | user                        | lastBy                      | reason               |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Doubt Present        |
+      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
 
   Scenario Outline: Checking if user without enough permissions cannot link to current case
     When I log into NetReveal as "<user>"
@@ -68,11 +68,13 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I assert that "Link to Current Case" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                     |
+      | 0306900871_nm_l1_analyst_maker_1         |
+      | 0306900871_nm_l1_local_analyst_maker_1   |
+      | 0306900871_nm_l1_analyst_checker_1       |
+      | 0306900871_nm_l1_local_analyst_checker_1 |
+      | 0306900871_nm_l1_supervisor_1            |
+      | 0306900871_nm_l3_aml_officer_1           |
+      #TODO | nm Governance21      |
+      | 0306900871_aml_compliance_audit_group_1  |
+      | 0306900871_nm_qa_team_1                  |

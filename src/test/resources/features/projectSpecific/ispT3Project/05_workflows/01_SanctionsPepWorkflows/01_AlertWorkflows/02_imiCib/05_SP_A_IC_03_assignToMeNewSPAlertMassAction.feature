@@ -11,7 +11,7 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'assign to me' a new Alert (key action)
+  Scenario Outline: Checking if user with permissions can 'assign to me' a new Alert (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -33,5 +33,6 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignedBy        | reason               | action       |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | Investigation Needed | Assign to me |
+      | user                                   | assignedBy                             | reason               | action       |
+      | 0306900871_nm_l1_analyst_maker_1       | 0306900871_nm_l1_analyst_maker_1       | Investigation Needed | Assign to me |
+      | 0306900871_nm_l1_local_analyst_maker_1 | 0306900871_nm_l1_local_analyst_maker_1 | Investigation Needed | Assign to me |

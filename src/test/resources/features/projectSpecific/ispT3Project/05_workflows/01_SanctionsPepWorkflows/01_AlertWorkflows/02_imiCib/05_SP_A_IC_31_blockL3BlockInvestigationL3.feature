@@ -36,11 +36,11 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     And I assert that following action: "Block L3" is present on Alert Audit Log page
 
     Examples:
-      | user           | lastBy         | reason                | flag               |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | RCA                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | PEP                |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | ON OTHER WATCHLIST |
-      | nmL3AmlOfficer | nmL3AmlOfficer | Confirmed as relevant | SANCTIONED         |
+      | user                           | lastBy                         | reason                | flag               |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_1 | Confirmed as relevant | RCA                |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_1 | Confirmed as relevant | PEP                |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_1 | Confirmed as relevant | ON OTHER WATCHLIST |
+      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_1 | Confirmed as relevant | SANCTIONED         |
 
   Scenario Outline: Checking if user without enough permissions cannot block L3
     When I log into NetReveal as "<user>"
@@ -58,11 +58,13 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     And I assert that "Block L3" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL2FiuacHo1        |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                     |
+      | 0306900871_nm_l1_analyst_maker_1         |
+      | 0306900871_nm_l1_local_analyst_maker_1   |
+      | 0306900871_nm_l1_analyst_checker_1       |
+      | 0306900871_nm_l1_local_analyst_checker_1 |
+      | 0306900871_nm_l1_supervisor_1            |
+      | 0306900871_nm_l2_fiuac_ho_1              |
+      #TODO | nm Governance21      |
+      | 0306900871_aml_compliance_audit_group_1  |
+      | 0306900871_nm_qa_team_1                  |

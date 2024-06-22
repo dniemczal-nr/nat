@@ -46,5 +46,5 @@ Feature: 05 SP Alert IC Workflows - 47 - Qa review a released L3 S&P alert funct
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user      | lastBy    | reason |
-      | nmQaTeam1 | nmQaTeam1 | All    |
+      | user                    | lastBy                  | reason |
+      | 0306900871_nm_qa_team_1 | 0306900871_nm_qa_team_1 | All    |

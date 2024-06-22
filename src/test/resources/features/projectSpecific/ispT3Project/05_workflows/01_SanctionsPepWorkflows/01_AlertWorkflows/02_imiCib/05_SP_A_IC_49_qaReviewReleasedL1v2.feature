@@ -42,5 +42,5 @@ Feature: 05 SP Alert IC Workflows - 49 - QA review mass action on Released L1 S&
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
-      | user      | lastBy    | reason |
-      | nmQaTeam1 | nmQaTeam1 | All    |
+      | user                    | lastBy                  | reason |
+      | 0306900871_nm_qa_team_1 | 0306900871_nm_qa_team_1 | All    |

@@ -39,24 +39,24 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I assert that following action: "Outcome and Reason" is present on Alert Audit Log page
 
     Examples:
-      | user                | lastBy              | status                            |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | New                               |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Assigned                          |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Pending RFI                       |
-      | nmL1Supervisor1     | nmL1Supervisor1     | Possible True Hit                 |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | False Positive                    |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Pending                           |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Under Investigation L1            |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Linked                            |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | QA Review (WLM SP)                |
-      | nmL1Supervisor1     | nmL1Supervisor1     | QA Review (WLM SP) (L2)           |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | QA Review (WLM SP) (L3)           |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | To Be Escalated To L2             |
-      | nmL1Supervisor1     | nmL1Supervisor1     | To Be Escalated To L2 (S)         |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | Under Investigation L2            |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Block Proposed L2                 |
-      | nmL1Supervisor1     | nmL1Supervisor1     | Block Investigation L3            |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | To Be Escalated To L3             |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | Under Investigation L3            |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | To Be Escalated From L1 To L3     |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | To Be Escalated From L1 To L3 (S) |
+      | user                                     | lastBy                                   | status                            |
+      | 0306900871_nm_l1_analyst_maker_1         | 0306900871_nm_l1_analyst_maker_1         | New                               |
+      | 0306900871_nm_l1_analyst_maker_1         | 0306900871_nm_l1_analyst_maker_1         | Assigned                          |
+      | 0306900871_nm_l1_analyst_checker_1       | 0306900871_nm_l1_analyst_checker_1       | Pending RFI                       |
+      | 0306900871_nm_l1_supervisor_1            | 0306900871_nm_l1_supervisor_1            | Possible True Hit                 |
+      | 0306900871_nm_l2_fiuac_ho_1              | 0306900871_nm_l2_fiuac_ho_1              | False Positive                    |
+      | 0306900871_nm_l3_aml_officer_1           | 0306900871_nm_l3_aml_officer_1           | Pending                           |
+      | 0306900871_nm_l3_aml_officer_1           | 0306900871_nm_l3_aml_officer_1           | Under Investigation L1            |
+      | 0306900871_nm_l1_analyst_maker_1         | 0306900871_nm_l1_analyst_maker_1         | Linked                            |
+      | 0306900871_nm_l1_analyst_checker_1       | 0306900871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                |
+      | 0306900871_nm_l1_supervisor_1            | 0306900871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           |
+      | 0306900871_nm_l2_fiuac_ho_1              | 0306900871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           |
+      | 0306900871_nm_l3_aml_officer_1           | 0306900871_nm_l3_aml_officer_1           | To Be Escalated To L2             |
+      | 0306900871_nm_l1_supervisor_1            | 0306900871_nm_l1_supervisor_1            | To Be Escalated To L2 (S)         |
+      | 0306900871_nm_l1_analyst_maker_1         | 0306900871_nm_l1_analyst_maker_1         | Under Investigation L2            |
+      | 0306900871_nm_l1_analyst_checker_1       | 0306900871_nm_l1_analyst_checker_1       | Block Proposed L2                 |
+      | 0306900871_nm_l1_supervisor_1            | 0306900871_nm_l1_supervisor_1            | Block Investigation L3            |
+      | 0306900871_nm_l2_fiuac_ho_1              | 0306900871_nm_l2_fiuac_ho_1              | To Be Escalated To L3             |
+      | 0306900871_nm_l3_aml_officer_1           | 0306900871_nm_l3_aml_officer_1           | Under Investigation L3            |
+      | 0306900871_nm_l1_local_analyst_checker_1 | 0306900871_nm_l1_local_analyst_checker_1 | To Be Escalated From L1 To L3     |
+      | 0306900871_nm_l1_local_analyst_maker_1   | 0306900871_nm_l1_local_analyst_maker_1   | To Be Escalated From L1 To L3 (S) |
