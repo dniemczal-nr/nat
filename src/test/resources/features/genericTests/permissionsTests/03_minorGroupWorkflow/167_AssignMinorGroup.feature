@@ -14,6 +14,9 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
   Scenario Outline: Checking if user with permissions can execute assign key action on minor group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I open menu item: "My Work->My Minor Groups->Create Minor Group"
+    Then I fill required fields to create "AML" Minor Group, remember its name and click save
+    When I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
     And I select first available Minor Group

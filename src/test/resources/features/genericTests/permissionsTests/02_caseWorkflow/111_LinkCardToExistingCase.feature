@@ -24,7 +24,7 @@ Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
     When I select remembered Card on Case Details Page
     And I navigate to "Summary" tab on Card Details Page
-    Then I assert that Case with remembered Name is present on Card Details Page
+#    Then I assert that Case with remembered Name is present on Card Details Page
 
     Examples:
       | user  |

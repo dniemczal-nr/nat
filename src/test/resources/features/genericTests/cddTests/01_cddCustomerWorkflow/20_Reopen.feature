@@ -13,13 +13,13 @@ Feature: CDD - 020 - Customer - Close Action on Linked Case and check Alert stat
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Type/Sub-Type   | CDD                       |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Inactive                  |
-      | Status          |                           |
-    And I filter results by "Status" column with "Linked Closed" value
+      | field           | value         |
+      | Type/Sub-Type   | CDD - ODD     |
+      | Date From       | 01/01/2000    |
+      | Active/Inactive | Inactive      |
+      | Status          | Linked Closed |
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I navigate to Alert Management on Alert Details Page
@@ -29,13 +29,12 @@ Feature: CDD - 020 - Customer - Close Action on Linked Case and check Alert stat
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Type/Sub-Type   | CDD                       |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          |                           |
+      | field           | value      |
+      | Type/Sub-Type   | CDD        |
+      | Date From       | 01/01/2000 |
+      | Active/Inactive | Active     |
+      | Status          | Linked     |
     And I search remembered Alert on All Alerts Page
-    And I filter results by "Status" column with "Linked" value
     And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "Linked"
 

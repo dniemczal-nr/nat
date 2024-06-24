@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_010_SendEmail
 
 Feature: Permissions - 010 - Alert - Send Email
@@ -17,12 +17,12 @@ Feature: Permissions - 010 - Alert - Send Email
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I will remember First Available Alert Id on All Alerts Page
-    And I select first alert checkbox on All Alerts Page
+    And I select first not locked Alert checkbox on All Alerts Page
     And I send Email to "user@netreveal.ai" on All Alerts Page
     Then I assert that "Workflow action completed" label is present on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first available alert on All Alerts Page
-#    And I navigate to "Content" tab on Alert Details Page
+    And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page
 

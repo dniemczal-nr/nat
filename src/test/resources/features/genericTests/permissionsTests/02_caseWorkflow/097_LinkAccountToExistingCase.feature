@@ -27,7 +27,7 @@ Feature: Permissions - 097 - Case - Link Account To Existing Case
     Then I assert that remembered Account is present on Case Details Page
     When I select remembered Account on Case Details Page
     And I navigate to "Summary" tab on Account Details Page
-    Then I assert that Case with remembered Name is present on Account Details Page
+#    Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
       | user  |

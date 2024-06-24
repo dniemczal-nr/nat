@@ -88,7 +88,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
     private WebElement cardEntitiesOverlap;
 
-    @FindBy(xpath = "//textarea[contains(@id,'omment')]")
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
@@ -210,7 +210,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
     private WebElement trashIcon;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNoteBtn')]/img")
+    @FindBy(xpath = "//span[contains(@id,'AddNote')]//img[contains(@class, 'ab-image')]")
     private WebElement addNoteToAlertButton;
 
     @FindBy(xpath = "//span[contains(@id,'Exclude')]")
@@ -512,11 +512,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')]//span")
-    private WebElement anyKeyActionButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'WLM')])[1]")
+    private WebElement anyWlmAlertKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]/a[1]")
-    private WebElement anyCddKeyActionsButton;
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'CDD')])[1]")
+    private WebElement anyCddAlertKeyActionButton;
+
+    @FindBy(xpath = "(//div[contains(@class, 'collapsibleButtons')]//a[contains(@id, 'AML')])[1]")
+    private WebElement anyAmlAlertKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
@@ -823,9 +826,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
     private WebElement wlmInvestigatorFromList;
 
-    @FindBy(xpath = "//a[contains(@title, 'Cdd Investigator')]")
-    private WebElement cddInvestigatorFromList;
-
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
 
@@ -861,9 +861,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isThereSuccessLabel() {
-        waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-        return successLabel.getText().contains(succesLabelCorrect);
+        waits.waitForProcessingToFinish(processingTable);
+        String successLabelCorrect = "Workflow action completed";
+        return successLabel.getText().contains(successLabelCorrect);
     }
 
     public boolean isThereStatus(String status) {
@@ -1632,7 +1632,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isRememberedAccountPresent() {
+    public boolean isRememberedAccountIdPresent() {
         waits.waitForElementVisibility(accountsSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1644,9 +1644,27 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean isRememberedAccountNumberPresent() {
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("accountNumber") + "')]";
+            waits.waitForElementVisibility(firstAvailableToSelectAccount);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
     public void selectRememberedAccount() {
         String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("accountId") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void selectRememberedAccountNumber() {
+        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("accountNumber") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -2272,6 +2290,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectKeyActionAml(String action) {
+        waits.waitForProcessingToFinish(processingTable);
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyAmlAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -2306,10 +2327,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectAlertKeyActionWlm(String action) {
+    public void selectWlmAlertKeyAction(String action) {
         waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        actionLinkNewCase.moveToElement(anyWlmAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -2422,7 +2443,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectKeyActionCDD(String action) {
         Actions actionLinkNewCase = new Actions(driver);
-        actionLinkNewCase.moveToElement(anyCddKeyActionsButton).perform();
+        actionLinkNewCase.moveToElement(anyCddAlertKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignCddActionButton);
@@ -2819,34 +2840,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void searchForUserToAssignTo(String user) {
-        switch (user) {
-            case "cdd investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddInvestigatorFromList);
-                cddInvestigatorFromList.click();
-                break;
-            case "wlm investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(wlmInvestigatorFromList);
-                wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddSupervisorFromList);
-                cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
-        }
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 
     public void leaveAndSaveComment() {
@@ -2878,32 +2877,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         universalSaveButton.click();
     }
 
-
-    public void assignUserMassActionCDD(String user) {
-        String universalComment = "Test Auto Comment";
-
+    public void assignUserCddMassAction(String user) {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
         waits.waitForElementToBeClickableAndClick(massAssignButton);
-        switch (user) {
-            case "wlm investigator":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(wlmInvestigatorFromList);
-                wlmInvestigatorFromList.click();
-                break;
-            case "Cdd Supervisor*":
-                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
-                searchEimUserInput.clear();
-                searchEimUserInput.sendKeys(user);
-                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-                waits.waitForElementVisibility(cddSupervisorFromList);
-                cddSupervisorFromList.click();
-                break;
-            default:
-                System.out.println("User needed");
-        }
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
 }

@@ -370,6 +370,15 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void passFileUsingChooseFileButton(String inputElementXpath, String fileLocalPath) {
+        RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
+                By.xpath(inputElementXpath));
+        uploadInputElement.setFileDetector(new LocalFileDetector());
+        File file = new File(fileLocalPath);
+        String usersConfigFilePath = file.getAbsolutePath();
+        uploadInputElement.sendKeys(usersConfigFilePath);
+    }
+
     public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
                                                   int offsetY) {
         if (!filePath.exists()) {

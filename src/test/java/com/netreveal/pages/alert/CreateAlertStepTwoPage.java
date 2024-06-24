@@ -27,9 +27,9 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
         waits.waitForElementToBeClickableAndClick(save);
     }
 
-    public void fillDueDate() {
+    public void fillDueDate(String dueDateValue) {
         dueDate.click();
         dueDate.clear();
-        dueDate.sendKeys(utils.getSampleDueDate());
+        dueDate.sendKeys(dueDateValue);
     }
 }
