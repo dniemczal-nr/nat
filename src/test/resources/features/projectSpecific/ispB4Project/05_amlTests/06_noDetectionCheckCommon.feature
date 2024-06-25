@@ -2,12 +2,12 @@
 
 @B4AmlAll
 
-Feature: 06 Testing all scenarios - Detection check
+Feature: 06 Testing all scenarios - Unwanted detections check
 
   Background:
     Given I set connection with SMBD server
 
-  Scenario Outline: I verify that the given customer has desired detections present
+  Scenario Outline: I verify that the given customer has unwanted detections
     Then I assert that no detections are present for the following customer, scenario and model
       | <viewID> | <scenarioPrefix> | <smId> |
     Examples:
