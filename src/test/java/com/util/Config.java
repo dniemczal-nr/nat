@@ -15,7 +15,7 @@ public class Config {
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static final String amlConfig = System.getProperty("amlModel");
-    private static final String orgUnit = System.getProperty("orgUnit");
+    private static final String orgUnit = System.getProperty("orgUnitCode");
     private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static ResourceBundle bundle;
 
