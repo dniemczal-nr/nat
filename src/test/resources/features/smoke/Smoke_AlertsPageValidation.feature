@@ -109,6 +109,7 @@ Feature: Smoke - All Alerts Page validation
     When I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
+    And I wait here for several seconds
     Then I see following values in dropdown field
       | VALUE          | DROPDOWN FIELD NAME |
       | WLM - Employee | DOMAIN_ID           |
@@ -146,6 +147,7 @@ Feature: Smoke - All Alerts Page validation
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
+    And I wait here for several seconds
     Then I see value: "WLM - Sanctions & PEP" in dropdown list with name: "DOMAIN_ID"
     But I do not see following values in list
       | VALUE                        | LIST NAME |
@@ -242,6 +244,7 @@ Feature: Smoke - All Alerts Page validation
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
+    And I wait here for several seconds
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | WLM - Filtering Transactions | DOMAIN_ID           |
