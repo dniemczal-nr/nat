@@ -2437,10 +2437,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
-        if (keyAction.equals("QA Review")) {
-            return qaReviewKeyActions.isEmpty();
-        }
-        throw new IllegalArgumentException("Code: %s unsupported.".formatted(keyAction));
+        //TODO VERIFY XPATH
+        By by = By.xpath("//a[contains(@id,'%s')]".formatted(keyAction));
+        List<WebElement> keyActions = driver.findElements(by);
+        return keyActions.isEmpty();
     }
 
     public String getAlertStatus() {

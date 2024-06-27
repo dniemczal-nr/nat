@@ -33,3 +33,27 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | user                           | assignToUser                   | reason                            | currentUser                    |
       | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_2 | Additional Investigation Required | 0306900871_nm_l3_aml_officer_1 |
       | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_2 | Other                             | 0306900871_nm_l3_aml_officer_1 |
+
+
+  Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Sanctions & PEP       |
+      | Status        | To Be Escalated to L3 |
+      | Date From     | 01/05/2009            |
+    Then I click on first Case Name to see Case Details on all Cases Page
+    And I assert that "Assign to L3 investigator" action is absent or not clickable
+
+    Examples:
+      | user                                    |
+      | 0306900871_nm_l1_analyst_maker_1        |
+      | 0306900871_nm_l1_analyst_checker_1      |
+      | 0306900871_nm_l1_supervisor_1           |
+      | 0306900871_nm_l2_fiuac_ho_1             |
+      | NM Governance 2                         |
+      | 0306900871_aml_compliance_audit_group_1 |
+      | 0306900871_nm_qa_team_1                 |
+      | 0306900871_nm_exclusion_approver_1      |

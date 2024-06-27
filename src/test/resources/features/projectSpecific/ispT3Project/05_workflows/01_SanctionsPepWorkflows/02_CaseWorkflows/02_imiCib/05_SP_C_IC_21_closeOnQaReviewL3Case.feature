@@ -29,3 +29,27 @@ Feature: 05 SP Case IC Workflows - 21 - Close a S&P Case functionality (L3)
       | user                    | reason                 |
       | 0306900871_nm_qa_team_1 | Investigation Complete |
       | 0306900871_nm_qa_team_1 | Other                  |
+
+
+  Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value           |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Status        | Case QA L3     |
+      | Date From     | 01/05/2009      |
+    Then I click on first Case Name to see Case Details on all Cases Page
+    And I assert that "Close" action is absent or not clickable
+
+    Examples:
+      | user                                    |
+      | 0306900871_nm_l1_analyst_maker_1        |
+      | 0306900871_nm_l1_analyst_checker_1      |
+      | 0306900871_nm_l1_supervisor_1           |
+      | 0306900871_nm_l2_fiuac_ho_1             |
+      | NM Governance 2                         |
+      | 0306900871_aml_compliance_audit_group_1 |
+      | 0306900871_nm_l3_aml_officer_1          |
+      | 0306900871_nm_exclusion_approver_1      |
