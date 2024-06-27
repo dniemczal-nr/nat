@@ -63,4 +63,21 @@ public class AmlDatabaseStepDefs {
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_DETECTED"));
         assertThat(result).isTrue();
     }
+
+
+    @Then("I assert that no detections are present for the following customer, scenario and model")
+    public void iAssertThatNoDetectionsArePresentForTheFollowingCustomerScenarioAndModel(List<List<String>> cusDetScModel) {
+        List<String> myCusDetScModel = cusDetScModel.get(0);
+        String query = """ 
+                select case when count(1) = 0 then 'True' else 'False' end as IS_NOT_DETECTED
+                from smbd_detection
+                where view_id = '%s'
+                and trim(substr(check_name, 0, 5)) = '%s'
+                and scenario_model_id = '%s'
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_NOT_DETECTED"));
+        assertThat(result).isTrue();
+    }
+
 }

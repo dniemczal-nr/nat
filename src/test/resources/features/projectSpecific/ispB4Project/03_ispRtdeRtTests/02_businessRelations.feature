@@ -32,9 +32,9 @@ Feature: Testing Business relations with main customers and providers scenario
       | 80031   | 99       | KAFKA-REQUEST | 0     |
       | 80031   | 99,01,02 | KAFKA-REQUEST | 3     |
       | 00038   | 01       | KAFKA-REQUEST | 3     |
-      | 00038   | 02       | KAFKA-REQUEST | 2     |
+      | 00038   | 02       | KAFKA-REQUEST | 5000  |
       | 00038   | 00       | KAFKA-REQUEST | 0     |
       | 00038   | 99       | KAFKA-REQUEST | 0     |
-      | 00038   | 99,01,02 | KAFKA-REQUEST | 3     |
+      | 00038   | 99,01,02 | KAFKA-REQUEST | 5000  |
 
 
