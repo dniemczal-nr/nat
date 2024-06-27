@@ -71,8 +71,11 @@ public class Constants {
     public static final String sMqChannel = "mqChannel";
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmImiCibOutputTwoQueueName = "wlmImiCibOutputTwoQueueName";
     public static final String sCusSloOneQueueName = "cusSloOneQueueName";
-    public static final String sCustomerTemplateBatch = "20200531000000|80026_PROSPECT_IRR_IRR_KD_002|80026|80026_PROSPECT_IRR_IRR_KD_002||||||80026_PROSPECT_IRR_IRR_KD_002||||||||||||||||CZ|CZ|CZ||||||||||||P|ACTIVE|||||||||||||||||||||||||||||||||||||||||RETAIL|||||||||||||||||||||||||||||FI||||||||||||||0||||||||||||||||Y\n";
+    public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sMqUserId = "mqUserId";

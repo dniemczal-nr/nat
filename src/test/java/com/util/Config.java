@@ -303,8 +303,20 @@ public class Config {
         return getProperty(sCustomerInputQueueName, false);
     }
 
+    public static String getWlmImiCibInputQueueName() {
+        return getProperty(sWlmImiCibInputQueueName, false);
+    }
+
     public static String getCusSloOneQueueName() {
         return getProperty(sCusSloOneQueueName, false);
+    }
+
+    public static String getWlmImiCibOutputOneQueueName() {
+        return getProperty(sWlmImiCibOutputOneQueueName, false);
+    }
+
+    public static String getWlmImiCibOutputTwoQueueName() {
+        return getProperty(sWlmImiCibOutputTwoQueueName, false);
     }
 
     public static String getCusRomOneQueueName() {

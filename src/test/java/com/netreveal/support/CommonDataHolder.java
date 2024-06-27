@@ -60,6 +60,10 @@ public class CommonDataHolder {
         return Config.getCusSloOneQueueName();
     }
 
+    public String getFirstLevelResponseWlmOutputQueueImiCib() {
+        return Config.getWlmImiCibOutputOneQueueName();
+    }
+
     public String getCustomersBatch() {
         return customers;
     }

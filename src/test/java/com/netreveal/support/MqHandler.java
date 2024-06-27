@@ -1,11 +1,10 @@
 package com.netreveal.support;
 
-import com.ibm.mq.jms.*;
-import com.ibm.msg.client.wmq.*;
+import com.ibm.mq.jms.MQConnectionFactory;
+import com.ibm.msg.client.wmq.WMQConstants;
 
 import javax.jms.*;
-import java.util.*;
-import javax.jms.Queue;
+import java.util.Enumeration;
 
 public class MqHandler {
     private final int port;
@@ -16,7 +15,8 @@ public class MqHandler {
     private final String userId;
     private final String userPwd;
 
-    public MqHandler(String hostname, int port, String channel, String queueManager, String queueName, String userId, String userPwd) {
+    public MqHandler(String hostname, int port, String channel, String queueManager, String queueName, String userId,
+                     String userPwd) {
         this.hostname = hostname;
         this.port = port;
         this.channel = channel;
@@ -43,19 +43,43 @@ public class MqHandler {
         connection.close();
     }
 
-    public Enumeration<?> getMessages(String queueNm) throws JMSException {
+    //    public Enumeration<?> getMessages(String queueNm) throws JMSException {
+    //        MQConnectionFactory connectionFactory = new MQConnectionFactory();
+    //        connectionFactory.setHostName(hostname);
+    //        connectionFactory.setPort(port);
+    //        connectionFactory.setChannel(channel);
+    //        connectionFactory.setQueueManager(queueManager);
+    //        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+    //        Session session;
+    //        Connection connection = connectionFactory.createConnection(userId, userPwd);
+    //        connection.start();
+    //        session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
+    //        Queue queue = session.createQueue(queueNm);
+    //        QueueBrowser browser = session.createBrowser(queue);
+    //        final var enumer = browser.getEnumeration();
+    //        browser.close();
+    //        session.close();
+    //        connection.close();
+    //        return enumer;
+    //    }
+
+    public MessageEnumerationWrapper getMessages(String queueNm) throws JMSException {
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
         connectionFactory.setPort(port);
         connectionFactory.setChannel(channel);
         connectionFactory.setQueueManager(queueManager);
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
+
         Connection connection = connectionFactory.createConnection(userId, userPwd);
         connection.start();
         Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
         Queue queue = session.createQueue(queueNm);
         QueueBrowser browser = session.createBrowser(queue);
-        return browser.getEnumeration();
+        Enumeration<?> enumer = browser.getEnumeration();
+
+        // Wrap and return without closing resources
+        return new MessageEnumerationWrapper(enumer, browser, session, connection);
     }
 
     public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
@@ -65,6 +89,23 @@ public class MqHandler {
             if (message instanceof TextMessage) {
                 String payload = ((TextMessage) message).getText();
                 if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
+                    latestMessageContaining = payload;
+                }
+            }
+        }
+        return latestMessageContaining;
+    }
+
+    public String getMsgContaining(MessageEnumerationWrapper wrapper, String contained) throws JMSException {
+        Enumeration<?> enumeration = wrapper.getEnumeration();
+        String latestMessageContaining = "";
+
+        while (enumeration.hasMoreElements()) {
+            Message message = (Message) enumeration.nextElement();
+            if (message instanceof TextMessage) {
+                String payload = ((TextMessage) message).getText();
+                if (payload.contains(contained)
+                        && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
                     latestMessageContaining = payload;
                 }
             }

@@ -107,6 +107,14 @@ public class Waits extends BasePage<Waits> {
         waitForSeconds(String.valueOf(howLong));
     }
 
+    public void waitForMilliseconds(Integer howLong) {
+        try {
+            Thread.sleep(howLong.longValue());
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
             waitForElementVisibility(processingField, 5);
