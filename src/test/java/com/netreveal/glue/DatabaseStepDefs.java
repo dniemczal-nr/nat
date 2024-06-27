@@ -167,7 +167,14 @@ public class DatabaseStepDefs {
     }
 
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
-    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String orgunit) {
+    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status) {
+        String statusPrefix;
+
+        if (status.length() >= 3) {
+            statusPrefix = status.substring(status.length() - 3);
+        } else {
+            throw new IllegalArgumentException("Status code is too short");
+        }
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query1 = """
                 UPDATE
@@ -199,8 +206,8 @@ public class DatabaseStepDefs {
                         from
                             alert_header
                         where
-                            SUBJECT_ID like '%%WF_%2$s_%1$s%%'
-                    )""".formatted(status, orgunit);
+                            SUBJECT_ID like '%%NAT_W_%2$s%%'
+                    )""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         String query2 = """
@@ -239,10 +246,10 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%WF_%2$s_%1$s%%'
+                                    SUBJECT_ID like '%%NAT_W_%2$s%%'
                             )
                     )
-                    and entity_name = 'WL Alert'""".formatted(status, orgunit);
+                    and entity_name = 'WL Alert'""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
         String query3 = """
@@ -264,9 +271,9 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%WF_%2$s_%1$s%%'
+                                    SUBJECT_ID like '%%NAT_W_%2$s%%'
                             )
-                    )""".formatted(status, orgunit);
+                    )""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 }
