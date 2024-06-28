@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import com.jcraft.jsch.*;
+import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -27,8 +28,13 @@ public class Ssh {
             logger.info("Session already connected. I proceed further");
         }
         try {
+            String logDir = Config.getLogDirPath();
             execChannel = (ChannelExec) session.openChannel("exec");
-            execChannel.setCommand(command);
+            //prerequirements for running script:
+            //1) Loading bash profile (from Java it's necessary to do it manually)
+            //2) exporting variables NETREVEAL_HOME and LOG_DIR
+            execChannel.setCommand("cd ~ && . ~/.bash_profile && cd " + logDir + " && export NETREVEAL_HOME="
+                    + Config.getNetrevealHomeDirPath() + " && export LOG_DIR=" + logDir + "&& " + command);
             execChannel.setPty(false);
             execChannel.connect();
             StringBuilder outputBuffer = new StringBuilder();
