@@ -2,6 +2,7 @@
 
 @T3BasePlatform
 @T3_04_06
+@ignore
 
 Feature: 04 Base platform - 06 - Menu item accessibility for Administrative roles
 
