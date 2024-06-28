@@ -78,7 +78,6 @@ public class Constants {
     public static final String sBatchNetrevealHomeDir = "batchNetrevealHome";
     public static final String sBatchLogDir = "batchLogDir";
     public static final String sListDir = "listDir";
-
     public static final String sRealTimeMessagesFolderPath = "realTimeMessageFolderPath";
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
