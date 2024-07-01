@@ -94,6 +94,7 @@ public class Constants {
             + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
+    public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
     public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"

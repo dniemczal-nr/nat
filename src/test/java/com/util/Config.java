@@ -88,6 +88,10 @@ public class Config {
         return sBatchwatchFolderOnBatchServerPath;
     }
 
+    public static String getSmbdConfigFolderOnSmbdServerPath() {
+        return sSmbdConfigOnSmbdServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -147,6 +151,7 @@ public class Config {
     public static String getWatchlistTestFilesPath() {
         return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
     }
+
     public static String getInsuranceAmlDetectionFilesPath() {
         return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
