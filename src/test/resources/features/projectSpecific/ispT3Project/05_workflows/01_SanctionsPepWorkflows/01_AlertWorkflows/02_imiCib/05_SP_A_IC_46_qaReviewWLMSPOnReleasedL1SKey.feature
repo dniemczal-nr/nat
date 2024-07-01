@@ -63,5 +63,5 @@ Feature: 05 SP Alert IC Workflows - 51 - QA review a Released L1 (S) S&P alert f
       | 0100871_nm_l1_supervisor_1            |
       | 0100871_nm_l2_fiuac_ho_1              |
       | 0100871_nm_l3_aml_officer_1           |
-      #TODO | nm Governance21      |
+      | nm_governance_2                       |
       | 0100871_aml_compliance_audit_group_1  |

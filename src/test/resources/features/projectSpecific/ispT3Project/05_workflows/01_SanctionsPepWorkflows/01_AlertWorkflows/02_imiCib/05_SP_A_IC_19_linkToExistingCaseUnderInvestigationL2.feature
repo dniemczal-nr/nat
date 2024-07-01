@@ -77,6 +77,6 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | 0100871_nm_l1_local_analyst_checker_1 |
       | 0100871_nm_l1_supervisor_1            |
       | 0100871_nm_l3_aml_officer_1           |
-      #TODO | nm Governance21      |
+      | nm_governance_2                       |
       | 0100871_aml_compliance_audit_group_1  |
       | 0100871_nm_qa_team_1                  |
