@@ -76,6 +76,11 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
     public static final String sBatchServerPort3 = "batchServerPort3";
 
+    public static final String sSmbdServerUserName = "smbdServerUserName";
+    public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
+    public static final String sSmbdServerPort = "smbdServerPort";
+
     public static final String sIgsServerUserName = "igsServerUserName";
     public static final String sIgsServerHost = "igsServerHost";
     public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
@@ -101,6 +106,7 @@ public class Constants {
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
+    public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
@@ -110,7 +116,7 @@ public class Constants {
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
 
     //ENVIRONMENT DEPENDENT DATA
-    public static final String sTestDataAcquisitionFolderPath = "/watchlist/testDataAcquisition";
+    public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
     public static final String sStandardListsFolderPath = "/watchlist/standardLists";
 
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";

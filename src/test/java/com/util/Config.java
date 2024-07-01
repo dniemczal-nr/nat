@@ -147,6 +147,9 @@ public class Config {
     public static String getWatchlistTestFilesPath() {
         return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
     }
+    public static String getInsuranceAmlDetectionFilesPath() {
+        return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
+    }
 
     public static String getSqlQueriesFolderPath() {
         return sSqlQueriesFolderPath;
@@ -157,6 +160,10 @@ public class Config {
     }
 
     public static String getEnvironmentFolderPath() {
+        return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getInsuranceAmlDetectionFolderPath() {
         return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
     }
 
@@ -296,6 +303,10 @@ public class Config {
         }
     }
 
+    public static String getSmbdServerUserName() {
+        return getProperty(sSmbdServerUserName, false);
+    }
+
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
@@ -304,6 +315,10 @@ public class Config {
             default:
                 return getProperty(sBatchServerHost, false);
         }
+    }
+
+    public static String getSmbdServerHost() {
+        return getProperty(sSmbdServerHost, false);
     }
 
     public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
@@ -316,6 +331,10 @@ public class Config {
         }
     }
 
+    public static String getSmbdServerPrivateKeyLocalPath() {
+        return getProperty(sSmbdServerPrivateKeyLocalPath, false);
+    }
+
     public static String getBatchServerPort(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
@@ -324,5 +343,9 @@ public class Config {
             default:
                 return getProperty(sBatchServerPort, false);
         }
+    }
+
+    public static String getSmbdServerPort() {
+        return getProperty(sSmbdServerPort, false);
     }
 }

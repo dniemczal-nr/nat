@@ -39,13 +39,20 @@ public class TestFilesStepDefs {
                 Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
-    @Given("I set SFTP Channel connection with BATCH server")
-    public void iSetSftpChannelConnectionWithBatchServer() {
+    @Given("I set connection with SMBD server")
+    public void iSetConnectionWithSmbdServer() {
+        remoteServerOperations.setConnection(Config.getSmbdServerUserName(),
+                Config.getSmbdServerHost(), Integer.parseInt(Config.getSmbdServerPort()),
+                Config.getSmbdServerPrivateKeyLocalPath());
+    }
+
+    @Given("I set SFTP Channel connection with just connected server")
+    public void iSetSftpChannelConnectionWithJustConnectedServer() {
         remoteServerOperations.setSftpChannelConnection();
     }
 
-    @Then("I disconnect from BATCH server")
-    public void iDisconnectFromBatchServer() {
+    @Then("I disconnect from remote server")
+    public void iDisconnectFromRemoteServer() {
         remoteServerOperations.disconnectSession();
     }
 
