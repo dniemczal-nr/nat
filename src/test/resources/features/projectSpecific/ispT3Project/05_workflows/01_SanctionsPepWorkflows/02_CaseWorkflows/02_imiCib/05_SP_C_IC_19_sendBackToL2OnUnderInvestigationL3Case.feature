@@ -26,11 +26,11 @@ Feature: 05 SP Case IC Workflows - 19 - Send back to L2 a S&P Case functionality
     And I assert that Case status is "Under Investigation L2" on Case Details Page
 
     Examples:
-      | user                           | reason                                            |
-      | 0306900871_nm_l3_aml_officer_1 | Additional Information Received From Other Source |
-      | 0306900871_nm_l3_aml_officer_1 | Additional Information Received From Business     |
-      | 0306900871_nm_l3_aml_officer_1 | Additional Alert                                  |
-      | 0306900871_nm_l3_aml_officer_1 | Other                                             |
+      | user                        | reason                                            |
+      | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Other Source |
+      | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Business     |
+      | 0100871_nm_l3_aml_officer_1 | Additional Alert                                  |
+      | 0100871_nm_l3_aml_officer_1 | Other                                             |
 
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
@@ -46,12 +46,12 @@ Feature: 05 SP Case IC Workflows - 19 - Send back to L2 a S&P Case functionality
     And I assert that "Send back to L2" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0306900871_nm_l1_analyst_maker_1        |
-      | 0306900871_nm_l1_analyst_checker_1      |
-      | 0306900871_nm_l1_supervisor_1           |
-      | 0306900871_nm_l2_fiuac_ho_1             |
-      | NM Governance 2                         |
-      | 0306900871_aml_compliance_audit_group_1 |
-      | 0306900871_nm_qa_team_1                 |
-      | 0306900871_nm_exclusion_approver_1      |
+      | user                                 |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_analyst_checker_1      |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l2_fiuac_ho_1             |
+      | NM Governance 2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |
+      | 0100871_nm_exclusion_approver_1      |

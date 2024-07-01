@@ -36,9 +36,9 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
     And I assert that following action: "Possible true hit" is present on Alert Audit Log page
 
     Examples:
-      | user                                     | lastBy                                   |
-      | 0306900871_nm_l1_analyst_checker_1       | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_local_analyst_checker_1 | 0306900871_nm_l1_local_analyst_checker_1 |
+      | user                                  | lastBy                                |
+      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot propose true hit
     When I log into NetReveal as "<user>"
@@ -56,12 +56,12 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
     And I assert that "Possible true hit" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0306900871_nm_l1_analyst_maker_1        |
-      | 0306900871_nm_l1_local_analyst_maker_1  |
-      | 0306900871_nm_l1_supervisor_1           |
-      | 0306900871_nm_l2_fiuac_ho_1             |
-      | 0306900871_nm_l3_aml_officer_1          |
+      | user                                 |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_local_analyst_maker_1  |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l2_fiuac_ho_1             |
+      | 0100871_nm_l3_aml_officer_1          |
       #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1 |
-      | 0306900871_nm_qa_team_1                 |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |

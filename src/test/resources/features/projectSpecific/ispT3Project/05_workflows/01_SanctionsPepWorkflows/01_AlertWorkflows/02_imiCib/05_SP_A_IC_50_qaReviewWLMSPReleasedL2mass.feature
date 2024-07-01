@@ -43,5 +43,5 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa Review a Released L2 S&P alert funct
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
-      | user                    | lastBy                  | reason |
-      | 0306900871_nm_qa_team_1 | 0306900871_nm_qa_team_1 | All    |
+      | user                 | lastBy               | reason |
+      | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 | All    |

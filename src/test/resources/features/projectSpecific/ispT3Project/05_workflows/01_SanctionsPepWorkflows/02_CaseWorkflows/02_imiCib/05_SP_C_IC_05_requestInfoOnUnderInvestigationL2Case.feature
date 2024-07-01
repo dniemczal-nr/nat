@@ -26,9 +26,9 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I assert that Case status is "Pending RFI" on Case Details Page
 
     Examples:
-      | user                           |
-      | 0306900871_nm_l2_fiuac_ho_1    |
-      | 0306900871_nm_l3_aml_officer_1 |
+      | user                        |
+      | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_l3_aml_officer_1 |
 
 
   Scenario Outline: Checking if the user with insufficient permissions cannot request information on a case
@@ -44,12 +44,12 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I assert that "Request Info" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0306900871_nm_l1_analyst_maker_1        |
-      | 0306900871_nm_l1_analyst_checker_1      |
-      | 0306900871_nm_l1_supervisor_1           |
-      | NM Governance 2                         |
-      | 0306900871_aml_compliance_audit_group_1 |
-      | 0306900871_nm_qa_team_1                 |
-      | 0306900871_nm_exclusion_approver_1      |
+      | user                                 |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_analyst_checker_1      |
+      | 0100871_nm_l1_supervisor_1           |
+      | NM Governance 2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |
+      | 0100871_nm_exclusion_approver_1      |
 

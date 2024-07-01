@@ -63,6 +63,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
 
     Examples:
-      | user                        | lastBy                      | reason               |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Doubt Present        |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
+      | user                     | lastBy                   | reason               |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present        |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |

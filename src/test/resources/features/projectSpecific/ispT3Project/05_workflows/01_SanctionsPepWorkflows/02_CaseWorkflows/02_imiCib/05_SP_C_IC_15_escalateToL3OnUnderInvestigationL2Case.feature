@@ -26,8 +26,8 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
     And I assert that Case status is "To Be Escalated to L3" on Case Details Page
 
     Examples:
-      | user                        | reason               |
-      | 0306900871_nm_l2_fiuac_ho_1 | Investigation Needed |
+      | user                     | reason               |
+      | 0100871_nm_l2_fiuac_ho_1 | Investigation Needed |
 
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
@@ -43,12 +43,12 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
     And I assert that "To Be Escalated to L3" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0306900871_nm_l1_analyst_maker_1        |
-      | 0306900871_nm_l1_analyst_checker_1      |
-      | 0306900871_nm_l1_supervisor_1           |
-      | 0306900871_nm_l3_aml_officer_1          |
-      | NM Governance 2                         |
-      | 0306900871_aml_compliance_audit_group_1 |
-      | 0306900871_nm_qa_team_1                 |
-      | 0306900871_nm_exclusion_approver_1      |
+      | user                                 |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_analyst_checker_1      |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l3_aml_officer_1          |
+      | NM Governance 2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |
+      | 0100871_nm_exclusion_approver_1      |

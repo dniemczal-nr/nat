@@ -36,11 +36,11 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I assert that following action: "Propose Block L2" is present on Alert Audit Log page
 
     Examples:
-      | user                        | lastBy                      | reason                | flag               |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | RCA                |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | SANCTIONED         |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | ON OTHER WATCHLIST |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | PEP                |
+      | user                     | lastBy                   | reason                | flag               |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | RCA                |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | SANCTIONED         |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | ON OTHER WATCHLIST |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | PEP                |
 
   Scenario Outline: Checking if user without enough permissions cannot propose block on alert
     When I log into NetReveal as "<user>"
@@ -58,13 +58,13 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I assert that "Propose Block L2" action is absent or not clickable
 
     Examples:
-      | user                                     |
-      | 0306900871_nm_l1_analyst_maker_1         |
-      | 0306900871_nm_l1_local_analyst_maker_1   |
-      | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_local_analyst_checker_1 |
-      | 0306900871_nm_l1_supervisor_1            |
-      | 0306900871_nm_l3_aml_officer_1           |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l3_aml_officer_1           |
       #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1  |
-      | 0306900871_nm_qa_team_1                  |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

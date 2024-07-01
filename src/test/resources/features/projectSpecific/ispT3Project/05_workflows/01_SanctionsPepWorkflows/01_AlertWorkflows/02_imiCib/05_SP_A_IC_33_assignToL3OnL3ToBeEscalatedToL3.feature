@@ -37,8 +37,8 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
 
     Examples:
-      | user                           | lastBy                         | assignToUser                   |
-      | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_1 | 0306900871_nm_l3_aml_officer_2 |
+      | user                        | lastBy                      | assignToUser                |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to l3 investigator
     When I log into NetReveal as "<user>"
@@ -56,13 +56,13 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
-      | user                                     |
-      | 0306900871_nm_l1_analyst_maker_1         |
-      | 0306900871_nm_l1_local_analyst_maker_1   |
-      | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_local_analyst_checker_1 |
-      | 0306900871_nm_l1_supervisor_1            |
-      | 0306900871_nm_l2_fiuac_ho_1              |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l2_fiuac_ho_1              |
       #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1  |
-      | 0306900871_nm_qa_team_1                  |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

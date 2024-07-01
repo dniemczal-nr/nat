@@ -26,20 +26,20 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user                           | reason                              |
-      | 0306900871_nm_l3_aml_officer_1 | Recipient Not identified            |
-      | 0306900871_nm_l3_aml_officer_1 | Client Not Identified               |
-      | 0306900871_nm_l3_aml_officer_1 | Origin of Funds Not Identified      |
-      | 0306900871_nm_l3_aml_officer_1 | Destination of Funds Not Identified |
-      | 0306900871_nm_l3_aml_officer_1 | No Economic Justification           |
-      | 0306900871_nm_l3_aml_officer_1 | Schema Not Identified               |
-      | 0306900871_nm_l3_aml_officer_1 | Recipient Identified                |
-      | 0306900871_nm_l3_aml_officer_1 | Client Identified                   |
-      | 0306900871_nm_l3_aml_officer_1 | Origin of Funds Identified          |
-      | 0306900871_nm_l3_aml_officer_1 | Destination of Funds Identified     |
-      | 0306900871_nm_l3_aml_officer_1 | Economic Justification              |
-      | 0306900871_nm_l3_aml_officer_1 | Schema Identified                   |
-      | 0306900871_nm_l3_aml_officer_1 | Other                               |
+      | user                        | reason                              |
+      | 0100871_nm_l3_aml_officer_1 | Recipient Not identified            |
+      | 0100871_nm_l3_aml_officer_1 | Client Not Identified               |
+      | 0100871_nm_l3_aml_officer_1 | Origin of Funds Not Identified      |
+      | 0100871_nm_l3_aml_officer_1 | Destination of Funds Not Identified |
+      | 0100871_nm_l3_aml_officer_1 | No Economic Justification           |
+      | 0100871_nm_l3_aml_officer_1 | Schema Not Identified               |
+      | 0100871_nm_l3_aml_officer_1 | Recipient Identified                |
+      | 0100871_nm_l3_aml_officer_1 | Client Identified                   |
+      | 0100871_nm_l3_aml_officer_1 | Origin of Funds Identified          |
+      | 0100871_nm_l3_aml_officer_1 | Destination of Funds Identified     |
+      | 0100871_nm_l3_aml_officer_1 | Economic Justification              |
+      | 0100871_nm_l3_aml_officer_1 | Schema Identified                   |
+      | 0100871_nm_l3_aml_officer_1 | Other                               |
 
 
   Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
@@ -55,12 +55,12 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
     And I assert that "Release L3" action is absent or not clickable
 
     Examples:
-      | user                                    |
-      | 0306900871_nm_l1_analyst_maker_1        |
-      | 0306900871_nm_l1_analyst_checker_1      |
-      | 0306900871_nm_l1_supervisor_1           |
-      | 0306900871_nm_l2_fiuac_ho_1             |
-      | NM Governance 2                         |
-      | 0306900871_aml_compliance_audit_group_1 |
-      | 0306900871_nm_qa_team_1                 |
-      | 0306900871_nm_exclusion_approver_1      |
+      | user                                 |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_analyst_checker_1      |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l2_fiuac_ho_1             |
+      | NM Governance 2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |
+      | 0100871_nm_exclusion_approver_1      |

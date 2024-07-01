@@ -28,14 +28,14 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
     Examples:
-      | user                           | status                 | assignToUser                   | reason                           | currentUser                    |
-      | 0306900871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0306900871_nm_l2_fiuac_ho_2    | Case Officer absent              | 0306900871_nm_l2_fiuac_ho_1    |
-      | 0306900871_nm_l3_aml_officer_1 | Pending RFI            | 0306900871_nm_l3_aml_officer_2 | Case officer left                | 0306900871_nm_l3_aml_officer_1 |
-      | 0306900871_nm_qa_team_1        | Block Proposed L2      | 0306900871_nm_qa_team_2        | Case officer return from absence | 0306900871_nm_qa_team_1        |
-      | 0306900871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0306900871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0306900871_nm_l2_fiuac_ho_1    |
-      | 0306900871_nm_l2_fiuac_ho_1    | Case QA                | 0306900871_nm_l2_fiuac_ho_2    | Case officer left                | 0306900871_nm_l2_fiuac_ho_1    |
-      | 0306900871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0306900871_nm_l2_fiuac_ho_2    | Case officer return from absence | 0306900871_nm_l2_fiuac_ho_1    |
-      | 0306900871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0306900871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0306900871_nm_l2_fiuac_ho_1    |
+      | user                        | status                 | assignToUser                | reason                           | currentUser                 |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case officer left                | 0100871_nm_l3_aml_officer_1 |
+      | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence | 0100871_nm_qa_team_1        |
+      | 0100871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case officer left                | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case officer return from absence | 0100871_nm_l2_fiuac_ho_1    |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
 
 
 

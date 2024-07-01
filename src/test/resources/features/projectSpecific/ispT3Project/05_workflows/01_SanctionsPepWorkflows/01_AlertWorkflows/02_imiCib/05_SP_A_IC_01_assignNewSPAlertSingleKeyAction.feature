@@ -38,9 +38,9 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                                   | assignedBy                             | assignToUser                           | reason               | action |
-      | 0306900871_nm_l1_analyst_maker_1       | 0306900871_nm_l1_analyst_maker_1       | 0306900871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |
-      | 0306900871_nm_l1_local_analyst_maker_1 | 0306900871_nm_l1_local_analyst_maker_1 | 0306900871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | user                                | assignedBy                          | assignToUser                        | reason               | action |
+      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |
+      | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
@@ -58,12 +58,12 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that "Assign" action is absent or not clickable
 
     Examples:
-      | user                                     |
-      | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_supervisor_1            |
-      | 0306900871_nm_l2_fiuac_ho_1              |
-      | 0306900871_nm_l3_aml_officer_1           |
-      | 0306900871_nm_l1_local_analyst_checker_1 |
+      | user                                  |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l2_fiuac_ho_1              |
+      | 0100871_nm_l3_aml_officer_1           |
+      | 0100871_nm_l1_local_analyst_checker_1 |
       #TODO #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1  |
-      | 0306900871_nm_qa_team_1                  |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

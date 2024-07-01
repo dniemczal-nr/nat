@@ -48,6 +48,6 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user                        | reason                      | lastBy                 |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Doubt Present          |
-      | 0306900871_nm_l2_fiuac_ho_1 | 0306900871_nm_l2_fiuac_ho_1 | Alert Must be Reported |
+      | user                     | reason                   | lastBy                 |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present          |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Alert Must be Reported |

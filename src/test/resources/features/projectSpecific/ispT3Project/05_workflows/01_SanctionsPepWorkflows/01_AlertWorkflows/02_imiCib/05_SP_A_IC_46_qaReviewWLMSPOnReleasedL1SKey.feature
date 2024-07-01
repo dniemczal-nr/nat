@@ -36,8 +36,8 @@ Feature: 05 SP Alert IC Workflows - 51 - QA review a Released L1 (S) S&P alert f
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
-      | user                    | lastBy                  |
-      | 0306900871_nm_qa_team_1 | 0306900871_nm_qa_team_1 |
+      | user                 | lastBy               |
+      | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot perform qa review
     When I log into NetReveal as "<user>"
@@ -55,13 +55,13 @@ Feature: 05 SP Alert IC Workflows - 51 - QA review a Released L1 (S) S&P alert f
     And I assert that "QA Review" action is absent or not clickable
 
     Examples:
-      | user                                     |
-      | 0306900871_nm_l1_analyst_maker_1         |
-      | 0306900871_nm_l1_local_analyst_maker_1   |
-      | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_local_analyst_checker_1 |
-      | 0306900871_nm_l1_supervisor_1            |
-      | 0306900871_nm_l2_fiuac_ho_1              |
-      | 0306900871_nm_l3_aml_officer_1           |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l2_fiuac_ho_1              |
+      | 0100871_nm_l3_aml_officer_1           |
       #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1  |
+      | 0100871_aml_compliance_audit_group_1  |

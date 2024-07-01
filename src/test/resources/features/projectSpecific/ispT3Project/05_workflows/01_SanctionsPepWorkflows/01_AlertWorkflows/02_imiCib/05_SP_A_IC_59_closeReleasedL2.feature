@@ -36,8 +36,8 @@ Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert function
     And I assert that following action: "Close" is present on Alert Audit Log page
 
     Examples:
-      | user                    | lastBy                  |
-      | 0306900871_nm_qa_team_1 | 0306900871_nm_qa_team_1 |
+      | user                 | lastBy               |
+      | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot close
     When I log into NetReveal as "<user>"
@@ -55,13 +55,13 @@ Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert function
     And I assert that "Close" action is absent or not clickable
 
     Examples:
-      | user                                     |
-      | 0306900871_nm_l1_analyst_maker_1         |
-      | 0306900871_nm_l1_local_analyst_maker_1   |
-      | 0306900871_nm_l1_analyst_checker_1       |
-      | 0306900871_nm_l1_local_analyst_checker_1 |
-      | 0306900871_nm_l1_supervisor_1            |
-      | 0306900871_nm_l2_fiuac_ho_1              |
-      | 0306900871_nm_l3_aml_officer_1           |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l2_fiuac_ho_1              |
+      | 0100871_nm_l3_aml_officer_1           |
       #TODO | nm Governance21      |
-      | 0306900871_aml_compliance_audit_group_1  |
+      | 0100871_aml_compliance_audit_group_1  |
