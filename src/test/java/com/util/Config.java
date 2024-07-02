@@ -276,7 +276,7 @@ public class Config {
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
-        return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
+        return sSvnAutomationTestsWorkspaceDirectory;
     }
 
     public static String getSvnAutomationTestsEnvironmentWorkspaceDirectory() {
