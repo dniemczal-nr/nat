@@ -34,7 +34,7 @@ Feature: 01 Background - 01 - Create Alerts
 
 
   @T3_01_01_Adhoc
-    @ignore
+  @ignore
   Scenario: Generate Single Lookup San & PEP Alerts for QA environment
     When I log into NetReveal as "admin"
     And I am on Main Menu

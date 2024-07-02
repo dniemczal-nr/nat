@@ -167,11 +167,12 @@ public class DatabaseStepDefs {
     }
 
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
-    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status) {
+    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
 
         if (status.length() >= 3) {
             statusPrefix = status.substring(status.length() - 3);
+            System.out.println(statusPrefix);
         } else {
             throw new IllegalArgumentException("Status code is too short");
         }
@@ -206,10 +207,11 @@ public class DatabaseStepDefs {
                         from
                             alert_header
                         where
-                            SUBJECT_ID like '%%NAT_W_%2$s%%'
+                            SUBJECT_ID like '%%NAT_W%%%2$s%%'
                     )""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query2 = """
                 UPDATE
                     WORKFLOW_WORKITEM
@@ -246,12 +248,13 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%NAT_W_%2$s%%'
+                                    SUBJECT_ID like '%%NAT_W%%%2$s%%'
                             )
                     )
                     and entity_name = 'WL Alert'""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query3 = """
                 update
                     alert_reasons
@@ -271,7 +274,7 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%NAT_W_%2$s%%'
+                                    SUBJECT_ID like '%%NAT_W%%%2$s%%'
                             )
                     )""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
