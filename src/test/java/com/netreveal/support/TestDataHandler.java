@@ -2214,6 +2214,8 @@ public class TestDataHandler {
                 return Config.getEnvironmentDependentDataFolderPath();
             case "Environment":
                 return Config.getEnvironmentFolderPath();
+            case "Temporary data":
+                return Config.getTemporaryDataFolderPath();
             case "Insurance AML Detection":
                 return Config.getInsuranceAmlDetectionFilesPath();
             default:

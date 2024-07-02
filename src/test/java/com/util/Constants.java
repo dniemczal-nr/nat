@@ -27,23 +27,16 @@ public class Constants {
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
+    public static final String sSvnTestDataDirectory = "svnTestDataUrl";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "allianz__allianzgc/testData/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
-    public static final String sSvnWatchlistFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
-    public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-
-    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData";
+    public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
+    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
+            + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
+    public static final String sSvnWatchlistFileDirectory = sSvnTestDataDirectory + "/Worldcheck/Packages/Week/";
+    public static final String sSvnSqlFilesDirectory = sSvnTestDataDirectory + "/QA/WLM/DetectionUnitTest";
     public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
             + "/automationTestsWorkspace";
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
@@ -132,4 +125,5 @@ public class Constants {
     public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
+    public static final String sTemporaryDataFolderPath = "/temporaryData";
 }
