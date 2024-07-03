@@ -38,7 +38,12 @@ public class SshStepDefs {
      * It sends ssh command to certain host. It executes commands on Putty.
      *
      * @param command e.g. ls -l,
-     * running scripts: sh /path/to/script/Script.sh e.g. sh /opt/netreveal/dnb_qa_ui_1/PF_Scripts/LoadCAT.sh
+     * running scripts: sh /path/to/script/Script.sh e.g. sh ./LoadCAT.sh
+     * In the method, location is changed for script directory, so if you want to perform an action in the different
+     * location, it's necessary to change the directory first. Disconnecting from server is performed in the different
+     * method, so it's possible to perform action in few steps. Example:
+     * When I send ssh command: cd /exemplary/path
+     * And I send ssh command: rm -r exemplaryFileInExemplaryPath.txt
      */
     @When("^I send ssh command: \"([^\"]*)\"$")
     public void iSendSshCommand(String command) {
@@ -98,7 +103,7 @@ public class SshStepDefs {
 
     @When("I put file {string} into {string} remote server folder")
     public void iPutFileIntoRemoteServerFolder(String fileName, String remoteDestination) throws SftpException {
-        String sourceFullPath = "TestFiles/Watchlist/" + File.separator + fileName;
+        String sourceFullPath = Config.getListDirPath() + File.separator + fileName;
         ssh.putFileInRemoteDirectory(sourceFullPath, remoteDestination);
     }
 

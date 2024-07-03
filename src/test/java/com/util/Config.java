@@ -292,12 +292,24 @@ public class Config {
         return getProperty(sBatchServerPrivateKeyLocalPath, false);
     }
 
+    public static String getNetrevealHomeDirPath() {
+        return getProperty(sBatchNetrevealHomeDir, false);
+    }
+
+    public static String getLogDirPath() {
+        return getProperty(sBatchLogDir, false);
+    }
+
+    public static String getListDirPath() {
+        return getProperty(sListDir, false);
+    }
+
     public static String getBatchServerPort() {
         return getProperty(sBatchServerPort, false);
     }
 
     public static String getRealTimeMessagesFolderPath() {
-        return sRealTimeMessagesFolderPath;
+        return getProperty(sRealTimeMessagesFolderPath, false);
     }
 
     public static String getRestApiLoginName() {
