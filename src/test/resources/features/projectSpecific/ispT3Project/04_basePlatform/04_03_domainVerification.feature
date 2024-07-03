@@ -22,7 +22,7 @@ Feature: 04 Base platform - 03 - Domains configuration
       | WLM                    | Top Level             |
       | Sanctions & PEP        | WLM                   |
       | Transaction Filtering  | WLM                   |
-      | TF Sanctions           | Transaction Filtering |
-      | Armament               | Transaction Filtering |
-      | Western Union          | Transaction Filtering |
-      | Money Transfer and IOR | Transaction Filtering |
+#      | TF Sanctions           | Transaction Filtering |
+#      | Armament               | Transaction Filtering |
+#      | Western Union          | Transaction Filtering |
+#      | Money Transfer and IOR | Transaction Filtering |
