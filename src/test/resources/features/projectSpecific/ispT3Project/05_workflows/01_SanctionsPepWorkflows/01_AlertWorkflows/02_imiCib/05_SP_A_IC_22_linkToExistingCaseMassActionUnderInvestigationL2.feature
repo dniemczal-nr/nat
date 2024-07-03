@@ -35,7 +35,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
@@ -64,6 +63,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I assert that the last updated by field is filled with "<lastBy>"
 
     Examples:
-      | user         | lastBy       | reason               |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Regrouping of Alerts |
-      | nmL2FiuacHo1 | nmL2FiuacHo1 | Doubt Present        |
+      | user                     | lastBy                   | reason               |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present        |

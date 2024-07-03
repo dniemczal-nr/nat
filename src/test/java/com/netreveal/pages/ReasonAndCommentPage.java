@@ -1,8 +1,11 @@
 package com.netreveal.pages;
 
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
+
+import java.util.stream.Collectors;
 
 public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPage> {
 
@@ -33,7 +36,15 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public ReasonAndCommentPage selectReason(String reason) {
-        new Select(reasonSelect).selectByVisibleText(reason);
+        try {
+            new Select(reasonSelect).selectByVisibleText(reason);
+        } catch (NoSuchElementException e) {
+            var selectOptions = new Select(reasonSelect).getOptions();
+            String options = selectOptions.stream()
+                    .map(WebElement::getText)
+                    .collect(Collectors.joining(";"));
+            throw new RuntimeException("Reason mismatch. Expected: %s,%nActual: %s".formatted(reason, options));
+        }
         return this;
     }
 
@@ -51,11 +62,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void selectFlag(String flag) {
-        switch(flag.toUpperCase()) {
+        switch (flag.toUpperCase()) {
             case "ON OTHER WATCHLIST" -> otherFlag.click();
             case "RCA" -> rcaFlag.click();
             case "PEP" -> pepFlag.click();
             case "SANCTIONED" -> sanctionedFlag.click();
+            default -> {
+            }
         }
     }
 }

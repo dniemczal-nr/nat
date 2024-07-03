@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Request info"
     And I click on stay on this alert checkbox
@@ -36,26 +35,28 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     And I assert that following action: "Request info" is present on Alert Audit Log page
 
     Examples:
-      | user                | lastBy              | filename        | status                            |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerNew        | New                               |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerAssigned | Assigned                          |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superFalPos     | False Positive                    |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacPosTruHit  | Possible True Hit                 |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amlLinked       | Linked                            |
-      | nmL1AnalystMaker1   | nmL1AnalystMaker1   | makerPending    | Pending                           |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | checkerUInvL1   | Under Investigation L1            |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL1       | QA Review (WLM SP)                |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL2       | QA Review (WLM SP) (L2)           |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superQaL3       | QA Review (WLM SP) (L3)           |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuactoBeEscL2  | To Be Escalated To L2             |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL2S   | To Be Escalated To L2 (S)         |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL2     | Under Investigation L2            |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacBlPropL2   | Block Proposed L2                 |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBlInvL3    | Block Investigation L3            |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoBeEscL3    | To Be Escalated To L3             |
-      | nmL1Supervisor1     | nmL1Supervisor1     | superUInvL3     | Under Investigation L3            |
-      | nmL2FiuacHo1        | nmL2FiuacHo1        | fiuacescFrL1L3  | To Be Escalated From L1 To L3     |
-      | nmL3AmlOfficer1     | nmL3AmlOfficer1     | amltoescFrL1L3S | To Be Escalated From L1 To L3 (S) |
+      | user                                  | lastBy                                | filename             | status                            |
+      | 0100871_nm_l1_analyst_maker_1         | 0100871_nm_l1_analyst_maker_1         | makerNew             | New                               |
+      | 0100871_nm_l1_local_analyst_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | makerLocalNew        | New                               |
+      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       | checkerAssigned      | Assigned                          |
+      | 0100871_nm_l1_local_analyst_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | checkerLocalAssigned | Assigned                          |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superFalPos          | False Positive                    |
+      | 0100871_nm_l2_fiuac_ho_1              | 0100871_nm_l2_fiuac_ho_1              | fiuacPosTruHit       | Possible True Hit                 |
+      | 0100871_nm_l3_aml_officer_1           | 0100871_nm_l3_aml_officer_1           | amlLinked            | Linked                            |
+      | 0100871_nm_l1_analyst_maker_1         | 0100871_nm_l1_analyst_maker_1         | makerPending         | Pending                           |
+      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       | checkerUInvL1        | Under Investigation L1            |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superQaL1            | QA Review (WLM SP)                |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superQaL2            | QA Review (WLM SP) (L2)           |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superQaL3            | QA Review (WLM SP) (L3)           |
+      | 0100871_nm_l2_fiuac_ho_1              | 0100871_nm_l2_fiuac_ho_1              | fiuactoBeEscL2       | To Be Escalated To L2             |
+      | 0100871_nm_l3_aml_officer_1           | 0100871_nm_l3_aml_officer_1           | amltoBeEscL2S        | To Be Escalated To L2 (S)         |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superUInvL2          | Under Investigation L2            |
+      | 0100871_nm_l2_fiuac_ho_1              | 0100871_nm_l2_fiuac_ho_1              | fiuacBlPropL2        | Block Proposed L2                 |
+      | 0100871_nm_l3_aml_officer_1           | 0100871_nm_l3_aml_officer_1           | amltoBlInvL3         | Block Investigation L3            |
+      | 0100871_nm_l3_aml_officer_1           | 0100871_nm_l3_aml_officer_1           | amltoBeEscL3         | To Be Escalated To L3             |
+      | 0100871_nm_l1_supervisor_1            | 0100871_nm_l1_supervisor_1            | superUInvL3          | Under Investigation L3            |
+      | 0100871_nm_l2_fiuac_ho_1              | 0100871_nm_l2_fiuac_ho_1              | fiuacescFrL1L3       | To Be Escalated From L1 To L3     |
+      | 0100871_nm_l3_aml_officer_1           | 0100871_nm_l3_aml_officer_1           | amltoescFrL1L3S      | To Be Escalated From L1 To L3 (S) |
 
   Scenario Outline: Checking if user without enough permissions cannot request info
     When I log into NetReveal as "<user>"
@@ -68,10 +69,33 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Active/Inactive | Active          |
       | Status          | Linked          |
       | Type/Sub-Type   | Sanctions & PEP |
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "Request info" action is absent or not clickable
+
+    Examples:
+      | user                 |
+      | 0100871_nm_qa_team_1 |
+
+  Scenario Outline: Checking that the user cannot perform the request information workflow on inactive status
+    When I log into NetReveal as "0100871_nm_l2_fiuac_ho_1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | <status>        |
+      | Type/Sub-Type   | Sanctions & PEP |
     And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Request info" action is absent or not clickable
 
     Examples:
-      | user      |
-      | nmQaTeam1 |
+      | status               |
+      | Released L1          |
+      | Released L2          |
+      | Released L3          |
+      | Released L1 (S)      |
+      | Linked - Released L2 |
+      | Linked - Blocked L2  |

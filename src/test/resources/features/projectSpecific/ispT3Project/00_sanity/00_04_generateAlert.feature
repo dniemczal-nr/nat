@@ -16,8 +16,9 @@ Feature: 00 Sanity - 04 - Generate an S&P alert functionality
     And I select value: "WLM Processing Group" from dropdown list with name: "PG_ID"
     And I click button with label: "Change"
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
-    And I enter value: "ANJEM CHOUDARY" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
-    And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_mvf_0"
+    And I enter value: "JOINT STOCK COMPANY ALFA-BANK" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+    And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_code_mvf_0"
+    And I select value: "ISP-Madrid" from dropdown list with name: "organization"
     And I click button with label: "Perform"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -29,6 +30,6 @@ Feature: 00 Sanity - 04 - Generate an S&P alert functionality
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I wait here for: "5" seconds
-    And I filter results by "Description" column with "ANJEM CHOUDARY" value
+    And I filter results by "Description" column with "JOINT STOCK COMPANY ALFA-BANK" value
     And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "New"

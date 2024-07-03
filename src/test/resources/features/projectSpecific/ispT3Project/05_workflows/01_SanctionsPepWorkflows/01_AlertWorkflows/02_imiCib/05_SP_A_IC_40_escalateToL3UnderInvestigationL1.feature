@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Escalate to L3"
@@ -36,8 +35,8 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
     And I assert that following action: "Escalate to L3" is present on Alert Audit Log page
 
     Examples:
-      | user           | lastBy         |
-      | nmL1Supervisor | nmL1Supervisor |
+      | user                       | lastBy                     |
+      | 0100871_nm_l1_supervisor_1 | 0100871_nm_l1_supervisor_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot escalate to L3
     When I log into NetReveal as "<user>"
@@ -50,16 +49,17 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Escalate to L3" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL2FiuacHo1        |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l2_fiuac_ho_1              |
+      | 0100871_nm_l3_aml_officer_1           |
+      | nm_governance_2                       |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

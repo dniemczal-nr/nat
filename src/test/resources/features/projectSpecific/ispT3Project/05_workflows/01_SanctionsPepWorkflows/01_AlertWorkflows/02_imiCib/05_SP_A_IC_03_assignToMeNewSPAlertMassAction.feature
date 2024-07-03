@@ -3,7 +3,7 @@
 @T3Workflows
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_03
-  #  DEL-07 Chapter: 2.5.3.4
+  #  DEL-07 Chapter: 2.5.3.3
   # Can be done by NM L1 Analyst Maker
 
 Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass action functionality
@@ -11,7 +11,7 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'assign to me' a new Alert (key action)
+  Scenario Outline: Checking if user with permissions can 'assign to me' a new Alert (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -22,7 +22,6 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignedBy>"
@@ -33,5 +32,6 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignedBy        | reason               | action       |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | Investigation Needed | Assign to me |
+      | user                                | assignedBy                          | reason               | action       |
+      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | Investigation Needed | Assign to me |
+      | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Investigation Needed | Assign to me |

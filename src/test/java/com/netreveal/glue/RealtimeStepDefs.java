@@ -1,16 +1,17 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
-import com.util.*;
-import io.cucumber.java.en.*;
-import org.xml.sax.*;
+import com.util.Config;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.xml.sax.SAXException;
 
-import java.io.*;
-import java.util.*;
-import javax.jms.*;
-import javax.xml.parsers.*;
+import javax.jms.JMSException;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.util.Objects;
 
-import static org.assertj.core.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 
 public class RealtimeStepDefs {
@@ -27,6 +28,11 @@ public class RealtimeStepDefs {
     private ObXmlHandler obXmlHandler;
     private MqHandler mqHandler;
     private String response;
+    private WlmXmlHandler wlmXmlHandler;
+    private String queue;
+    private final String wlmInputQueueNameIMICib = Config.getWlmImiCibInputQueueName();
+    private String messageId;
+    private final Waits waits = new Waits();
 
     @When("^I prepare a message an onboarding message for orgUnit \"([^\"]*)\" and save customer id$")
     public void iPrepareAMessageAnOnboardingMessageForOrgUnitAndSaveCustomerId(String orgUnit) {
@@ -35,6 +41,16 @@ public class RealtimeStepDefs {
         obXmlHandler.generateSampleMessage(orgUnit);
         this.customerId = obXmlHandler.getCustomerId();
         this.commonDataHolder.setCustomerId(this.customerId);
+    }
+
+    @When("^I prepare a WLM screening message for orgunit \"([^\"]*)\" and save customer id$")
+    public void iPrepareAWlmScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
+        commonDataHolder.setOrgUnit(orgunit);
+        wlmXmlHandler = new WlmXmlHandler();
+        wlmXmlHandler.generateSampleMessage(orgunit);
+        this.customerId = wlmXmlHandler.getCustomerId();
+        this.commonDataHolder.setCustomerId(this.customerId);
+        messageId = wlmXmlHandler.getMessageId();
     }
 
     @When("^I adjust Crime and Negative News factors with \"([^\"]*)\" and \"([^\"]*)\"$")
@@ -51,40 +67,73 @@ public class RealtimeStepDefs {
     @When("^I adjust \"([^\"]*)\" factor with \"([^\"]*)\"$")
     public void iAdjustTagFactorWithValue(String tagName, String value) {
         obXmlHandler.editTag(tagName.trim(), value.trim());
-
     }
 
-    @When("I send the prepared onboarding message")
-    public void iSendThePreparedOnboardingMessage() throws JMSException {
-        String message = obXmlHandler.xmlToString();
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, inputQueueName, userId, userPwd);
-        mqHandler.send(message);
+    @When("I send the prepared WLM Screening message for IMI CIB")
+    public void iSendThePreparedWLMScreeningMessageForIMICIB() {
+        String message = wlmXmlHandler.xmlToString();
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, wlmInputQueueNameIMICib, userId, userPwd);
+        try {
+            mqHandler.send(message);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Thread.sleep(2500);
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
-        response = mqHandler.getMsgContaining(enumeration, customerId);
+        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
         for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
             System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
             Thread.sleep(2500);
-            enumeration = mqHandler.getMessages(outputQueue);
-            response = mqHandler.getMsgContaining(enumeration, customerId);
+            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
+        }
+    }
+
+    @Then("^I save the WLM response on queue \"([^\"]*)\" for saved customer$")
+    public void iSaveTheWLMResponseForSavedCustomer(String queue) {
+
+        try {
+            Thread.sleep(2500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        switch (queue) {
+            case "IMI CIB" -> outputQueue = commonDataHolder.getFirstLevelResponseWlmOutputQueueImiCib();
+            default -> throw new RuntimeException("Queue not configured in BEAST");
+        }
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
+
+        try {
+            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+
+        for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
+            System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
+            waits.waitForMilliseconds(2500);
+            try {
+                response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
+            } catch (JMSException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
     @Then("I save the latest response for saved customer")
     public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        Enumeration<?> enumeration = mqHandler.getMessages(outputQueue);
-        response = mqHandler.getMsgContaining(enumeration, customerId);
+        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
     }
 
 
     @Then("^I assert that \"([^\"]*)\" is contributing for saved customer with \"([^\"]*)\"$")
-    public void iAssertThatIsContributingForSavedCustomerWith(String tagName, String tagContent) throws ParserConfigurationException, IOException, SAXException {
+    public void iAssertThatIsContributingForSavedCustomerWith(String tagName, String tagContent) throws
+            ParserConfigurationException, IOException, SAXException {
         String realTagContent = obXmlHandler.getContribution(tagName, response);
         assertThat(realTagContent).containsIgnoringCase(tagContent);
     }
@@ -92,6 +141,11 @@ public class RealtimeStepDefs {
     @Then("^I assert that the Realtime response contains \"(.*)\"$")
     public void iAssertThatTheResponseContains(String contains) {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
+    }
+
+    @Then("^I assert that the WLM response contains \"(.*)\"$")
+    public void iAssertThatTheWLMResponseContains(String contains) {
+        assertThat(response).containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
     }
 
     @Then("^I assert that the Realtime response does not contain \"(.*)\"$")

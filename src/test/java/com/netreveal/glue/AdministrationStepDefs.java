@@ -178,7 +178,12 @@ public class AdministrationStepDefs {
 
     @Then("I compare the groups configured with the following expected set")
     public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) {
-        System.out.println(groupRolesExpectedSet);
-        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, groupRolesExpectedSet.get(0).get(2).trim());
+        String orgunit = groupRolesExpectedSet.get(0).get(2).trim();
+        if (orgunit.equals("Group")) {
+            orgunit = "GRO";
+        } else if (orgunit.equals("Shared")) {
+            orgunit = "SHA";
+        }
+        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, orgunit);
     }
 }

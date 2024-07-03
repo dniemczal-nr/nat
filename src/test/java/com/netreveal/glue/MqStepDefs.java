@@ -31,8 +31,7 @@ public class MqStepDefs {
 
     @Then("^I save the response for \"(.*)\"$")
     public void iSaveTheResponseFor(String customerId) throws JMSException {
-        Enumeration<?> enumeration = mqHandler.getMessages(outSloOneQueue);
-        response = mqHandler.getMsgContaining(enumeration, customerId);
+        response = mqHandler.getMsgContaining(mqHandler.getMessages(outSloOneQueue), customerId);
     }
 
     @Then("^I assert that the response contains \"(.*)\"$")

@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa Review a Released L2 S&P alert funct
       | Active/Inactive | Inactive        |
       | Status          | Released L2     |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
     And I click on stay on this alert checkbox
@@ -30,7 +29,7 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa Review a Released L2 S&P alert funct
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
-    And I assert that Alert status is "QA Review (WLM SP)"
+    And I assert that Alert status is "QA Review (WLM SP) (L2)"
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -43,5 +42,5 @@ Feature: 05 SP Alert IC Workflows - 50 - Qa Review a Released L2 S&P alert funct
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
-      | user      | lastBy    | reason |
-      | nmQaTeam1 | nmQaTeam1 | All    |
+      | user                 | lastBy               | reason |
+      | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 | All    |

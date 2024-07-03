@@ -1,7 +1,10 @@
 package com.netreveal.support;
 
+import com.netreveal.support.helperRecords.Orgunit;
 import com.util.Config;
 import org.apache.logging.log4j.*;
+
+import java.util.HashSet;
 
 public class CommonDataHolder {
     private static final Logger logger = LogManager.getLogger();
@@ -20,6 +23,7 @@ public class CommonDataHolder {
     private String assignedByUser;
     private String alertStatus;
     private String secondAlertAssignee;
+    private HashSet<Orgunit> orgunits;
 
     private CommonDataHolder() {
         customerId = "";
@@ -58,6 +62,10 @@ public class CommonDataHolder {
             return Config.getCusRomOneQueueName();
         }
         return Config.getCusSloOneQueueName();
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueImiCib() {
+        return Config.getWlmImiCibOutputOneQueueName();
     }
 
     public String getCustomersBatch() {
@@ -164,5 +172,13 @@ public class CommonDataHolder {
     public String getSecondAlertAssignee() {
         logger.info("Fetching second alert assignee to: %s".formatted(firstAlertId));
         return secondAlertAssignee;
+    }
+
+    public HashSet<Orgunit> getOrgunits() {
+        return orgunits;
+    }
+
+    public void setOrgunits(HashSet<Orgunit> orgunits) {
+        this.orgunits = orgunits;
     }
 }

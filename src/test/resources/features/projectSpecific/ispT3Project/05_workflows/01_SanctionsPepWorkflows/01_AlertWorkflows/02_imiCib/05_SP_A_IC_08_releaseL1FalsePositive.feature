@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | Active/Inactive | Active          |
       | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Release L1"
@@ -36,9 +35,9 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     And I assert that following action: "Release L1" is present on Alert Audit Log page
 
     Examples:
-      | user                | lastBy              | reason                                      |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Match Closed as False Positive and Excluded |
-      | nmL1AnalystChecker1 | nmL1AnalystChecker1 | Match Closed as False Positive              |
+      | user                                  | lastBy                                | reason                                      |
+      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       | Match Closed as False Positive and Excluded |
+      | 0100871_nm_l1_local_analyst_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | Match Closed as False Positive              |
 
   Scenario Outline: Checking if user without enough permissions cannot perform release L1
     When I log into NetReveal as "<user>"
@@ -51,16 +50,16 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | Active/Inactive | Active          |
       | Status          | False Positive  |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Release L1" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1Supervisor1     |
-      | nmL2FiuacHo1        |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                 |
+      | 0100871_nm_l1_local_analyst_maker_1  |
+      | 0100871_nm_l1_analyst_maker_1        |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l2_fiuac_ho_1             |
+      | 0100871_nm_l3_aml_officer_1          |
+      | nm_governance_2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |

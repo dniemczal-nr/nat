@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | Active/Inactive | Active            |
       | Status          | Block Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
@@ -36,9 +35,8 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
     And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
 
     Examples:
-      | user          | assignedBy    | assignToUser  |
-      | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22 |
-      | NML2FiuacHo21 | NML2FiuacHo21 | NML2FiuacHo22 |
+      | user                     | assignedBy               | assignToUser             |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L3 investigator
     When I log into NetReveal as "<user>"
@@ -51,16 +49,17 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | Active/Inactive | Active            |
       | Status          | Block Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                  |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l3_aml_officer_1           |
+      | nm_governance_2                       |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

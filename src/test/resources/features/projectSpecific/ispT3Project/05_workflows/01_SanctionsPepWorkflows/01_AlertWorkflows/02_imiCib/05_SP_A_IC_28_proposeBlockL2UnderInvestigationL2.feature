@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Propose Block L2"
@@ -36,11 +35,11 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     And I assert that following action: "Propose Block L2" is present on Alert Audit Log page
 
     Examples:
-      | user        | lastBy      | reason                | flag               |
-      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | RCA                |
-      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | SANCTIONED         |
-      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | ON OTHER WATCHLIST |
-      | NML2FiuacHo | NML2FiuacHo | Confirmed as Relevant | PEP                |
+      | user                     | lastBy                   | reason                | flag               |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | RCA                |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | SANCTIONED         |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | ON OTHER WATCHLIST |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | PEP                |
 
   Scenario Outline: Checking if user without enough permissions cannot propose block on alert
     When I log into NetReveal as "<user>"
@@ -53,16 +52,17 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Propose Block L2" action is absent or not clickable
 
     Examples:
-      | user                |
-      | nmL1AnalystMaker1   |
-      | nmL1AnalystChecker1 |
-      | nmL1Supervisor1     |
-      | nmL3AmlOfficer1     |
-      | nmGovernance21      |
-      | amlComplianceAudit1 |
-      | nmQaTeam1           |
+      | user                                  |
+      | 0100871_nm_l1_analyst_maker_1         |
+      | 0100871_nm_l1_local_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1            |
+      | 0100871_nm_l3_aml_officer_1           |
+      | nm_governance_2                       |
+      | 0100871_aml_compliance_audit_group_1  |
+      | 0100871_nm_qa_team_1                  |

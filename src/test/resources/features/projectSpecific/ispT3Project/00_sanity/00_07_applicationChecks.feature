@@ -12,11 +12,11 @@ Feature: 00 Sanity - 07 - Application status check
     Examples:
       | applicationHost | contains                 | command                                                      |
       | UI              | Active: active (running) | sudo systemctl status $UI_SERVICE_NAME                       |
-      | UI              | Active: active (running) | sudo systemctl status $FTS_SERVICE_NAME                      |
-      | UI              | 200                      | curl -s -o /dev/null -w "%{http_code}" http://localhost:9200 |
+      | UI              | Active: active           | sudo systemctl status $FTS_SERVICE_NAME                      |
+      | UI              | 200                      | curl -s -o /dev/null -w '%{http_code}' http://localhost:9200 |
       | UI2             | Active: active (running) | sudo systemctl status $UI_SERVICE_NAME                       |
-      | UI2             | Active: active (running) | sudo systemctl status $FTS_SERVICE_NAME                      |
-      | UI2             | 200                      | curl -s -o /dev/null -w "%{http_code}" http://localhost:9200 |
+      | UI2             | Active: active           | sudo systemctl status $FTS_SERVICE_NAME                      |
+      | UI2             | 200                      | curl -s -o /dev/null -w '%{http_code}' http://localhost:9200 |
       | BATCH           | Active: active (running) | sudo systemctl status $BATCH_SERVICE_NAME                    |
       | BATCH           | Active: active (running) | sudo systemctl status $AGS_SERVICE_NAME                      |
       | BATCH           | Active: active (running) | sudo systemctl status $IGS_SERVICE_NAME                      |

@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
@@ -47,5 +46,6 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user              | assignedBy        | assignToUser      | reason               | action |
-      | nmL1AnalystMaker1 | nmL1AnalystMaker1 | nmL1AnalystMaker2 | Investigation Needed | Assign |
+      | user                                | assignedBy                          | assignToUser                        | reason               | action |
+      | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |

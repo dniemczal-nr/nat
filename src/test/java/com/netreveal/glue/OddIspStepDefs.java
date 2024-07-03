@@ -25,6 +25,16 @@ public class OddIspStepDefs {
         }
     }
 
+    @Then("^The remembered customer is present in Customers table")
+    public void theRememberedCustomerIsPresentInCustomersTable() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", CommonDataHolder.getInstance().getCustomerId());
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new RuntimeException("Customer not in db, or id not unique"));
+        }
+    }
+
     @Given("The saved customer is present in Customers table")
     public void theSavedCustomerIsPresentInCustomersTable() throws Exception {
         theCustomerIsPresentInCustomersTable(CommonDataHolder.getInstance().getCustomerId());

@@ -32,14 +32,14 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
     And I assert that case edition record is present in the Audit Log on Case Log page
 
     Examples:
-      | user         | status                 |
-      | nmL2FiuacHo1 | Under Investigation L2 |
-      | nmL2FiuacHo1 | Pending RFI            |
-      | nmL2FiuacHo1 | Block Proposed L2      |
-      | nmL2FiuacHo1 | Block Investigation L3 |
-      | nmL2FiuacHo1 | Case QA                |
-      | nmL2FiuacHo1 | To Be Escalated To L3  |
-      | nmL2FiuacHo1 | Under Investigation L3 |
+      | user                     | status                 |
+      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 |
+      | 0100871_nm_l2_fiuac_ho_1 | Pending RFI            |
+      | 0100871_nm_l2_fiuac_ho_1 | Block Proposed L2      |
+      | 0100871_nm_l2_fiuac_ho_1 | Block Investigation L3 |
+      | 0100871_nm_l2_fiuac_ho_1 | Case QA                |
+      | 0100871_nm_l2_fiuac_ho_1 | To Be Escalated To L3  |
+      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L3 |
 
 
 

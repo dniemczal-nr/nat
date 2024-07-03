@@ -20,11 +20,13 @@ public class OrganisationalUnitsPage extends CommonNetRevealPage<OrganisationalU
     public HashSet<Orgunit> getOrgunits() throws IllegalArgumentException {
         HashSet<Orgunit> orgunits = new HashSet<>();
         for (var orgunitRow : orgunitRows) {
-            String code = getOrgunitCode(orgunitRow);
-            String name = getOrgunitName(orgunitRow);
-            String desc = getOrgunitDesc(orgunitRow);
-            if (!orgunits.add(new Orgunit(code, name, desc))) {
-                throw new IllegalArgumentException("Duplicated orgunit found");
+            if (orgunitEnabled(orgunitRow)) {
+                String code = getOrgunitCode(orgunitRow);
+                String name = getOrgunitName(orgunitRow);
+                String desc = getOrgunitDesc(orgunitRow);
+                if (!orgunits.add(new Orgunit(code, name, desc))) {
+                    throw new IllegalArgumentException("Duplicated orgunit found");
+                }
             }
         }
         return orgunits;
@@ -40,5 +42,9 @@ public class OrganisationalUnitsPage extends CommonNetRevealPage<OrganisationalU
 
     private String getOrgunitDesc(WebElement orgunitRow) {
         return orgunitRow.findElement(By.xpath(".//td[contains(@class, 'OrgUnitDesc')]")).getText();
+    }
+
+    private boolean orgunitEnabled(WebElement orgunitRow) {
+        return orgunitRow.findElement(By.xpath(".//input[contains(@name, 'DELETED')]")).getAttribute("value").equals("N");
     }
 }

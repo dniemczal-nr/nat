@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 49 - QA review mass action on Released L1 S&
       | Active/Inactive | Inactive        |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
@@ -42,5 +41,5 @@ Feature: 05 SP Alert IC Workflows - 49 - QA review mass action on Released L1 S&
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
     Examples:
-      | user      | lastBy    | reason |
-      | nmQaTeam1 | nmQaTeam1 | All    |
+      | user                 | lastBy               | reason |
+      | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 | All    |
