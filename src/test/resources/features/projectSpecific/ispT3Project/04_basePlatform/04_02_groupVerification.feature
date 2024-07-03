@@ -578,9 +578,9 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111536 NM Exclusion Approver Group             | Sanctions & PEP | 0306911536 | NM Exclusion Approver             |
 
 
-  Scenario: I check the groups configuration for 0003800000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 0003800000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 00038 TF L1 Analyst Maker Group             | WLM TF | 0003800000 | TF L1 Analyst Maker               |
 #      | 00038 TF L1 Analyst Checker Group           | WLM TF | 0003800000 | TF L1 Analyst Checker             |
 #      | 00038 TF L1 Supervisor Group                | WLM TF | 0003800000 | TF L1 Supervisor                  |
@@ -594,9 +594,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 00038 TF Competence Center Manager          | WLM TF | 0003800000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8003000000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8003000000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80030 TF L1 Analyst Maker Group             | WLM TF | 8003000000 | TF L1 Analyst Maker               |
 #      | 80030 TF L1 Analyst Checker Group           | WLM TF | 8003000000 | TF L1 Analyst Checker             |
 #      | 80030 TF L1 Supervisor Group                | WLM TF | 8003000000 | TF L1 Supervisor                  |
@@ -610,9 +610,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80030 TF Competence Center Manager          | WLM TF | 8003000000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8003100000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8003100000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80031 TF L1 Analyst Maker Group             | WLM TF | 8003100000 | TF L1 Analyst Maker               |
 #      | 80031 TF L1 Analyst Checker Group           | WLM TF | 8003100000 | TF L1 Analyst Checker             |
 #      | 80031 TF L1 Supervisor Group                | WLM TF | 8003100000 | TF L1 Supervisor                  |
@@ -626,9 +626,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80031 TF Competence Center Manager          | WLM TF | 8003100000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8002300000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8002300000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80023 TF L1 Analyst Maker Group             | WLM TF | 8002300000 | TF L1 Analyst Maker               |
 #      | 80023 TF L1 Analyst Checker Group           | WLM TF | 8002300000 | TF L1 Analyst Checker             |
 #      | 80023 TF L1 Supervisor Group                | WLM TF | 8002300000 | TF L1 Supervisor                  |
@@ -642,9 +642,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80023 TF Competence Center Manager          | WLM TF | 8002300000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8000700000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8000700000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80007 TF L1 Analyst Maker Group             | WLM TF | 8000700000 | TF L1 Analyst Maker               |
 #      | 80007 TF L1 Analyst Checker Group           | WLM TF | 8000700000 | TF L1 Analyst Checker             |
 #      | 80007 TF L1 Supervisor Group                | WLM TF | 8000700000 | TF L1 Supervisor                  |
@@ -658,9 +658,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80007 TF Competence Center Manager          | WLM TF | 8000700000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8002600000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8002600000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80026 TF L1 Analyst Maker Group             | WLM TF | 8002600000 | TF L1 Analyst Maker               |
 #      | 80026 TF L1 Analyst Checker Group           | WLM TF | 8002600000 | TF L1 Analyst Checker             |
 #      | 80026 TF L1 Supervisor Group                | WLM TF | 8002600000 | TF L1 Supervisor                  |
@@ -674,9 +674,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80026 TF Competence Center Manager          | WLM TF | 8002600000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 0003700000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 0003700000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 00037 TF L1 Analyst Maker Group             | WLM TF | 0003700000 | TF L1 Analyst Maker               |
 #      | 00037 TF L1 Analyst Checker Group           | WLM TF | 0003700000 | TF L1 Analyst Checker             |
 #      | 00037 TF L1 Supervisor Group                | WLM TF | 0003700000 | TF L1 Supervisor                  |
@@ -690,9 +690,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 00037 TF Competence Center Manager          | WLM TF | 0003700000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8003200000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8003200000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80032 TF L1 Analyst Maker Group             | WLM TF | 8003200000 | TF L1 Analyst Maker               |
 #      | 80032 TF L1 Analyst Checker Group           | WLM TF | 8003200000 | TF L1 Analyst Checker             |
 #      | 80032 TF L1 Supervisor Group                | WLM TF | 8003200000 | TF L1 Supervisor                  |
@@ -706,9 +706,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 80032 TF Competence Center Manager          | WLM TF | 8003200000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 0003500000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 0003500000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 00035 TF L1 Analyst Maker Group             | WLM TF | 0003500000 | TF L1 Analyst Maker               |
 #      | 00035 TF L1 Analyst Checker Group           | WLM TF | 0003500000 | TF L1 Analyst Checker             |
 #      | 00035 TF L1 Supervisor Group                | WLM TF | 0003500000 | TF L1 Supervisor                  |
@@ -722,9 +722,9 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 00035 TF Competence Center Manager          | WLM TF | 0003500000 | TF Competence Center Manager      |
 
 
-  Scenario: I check the groups configuration for 8006100000 specification
-    When I fetch and store all of the groups, with underlying information
-    Then I compare the groups configured with the following expected set
+#  Scenario: I check the groups configuration for 8006100000 specification
+#    When I fetch and store all of the groups, with underlying information
+#    Then I compare the groups configured with the following expected set
 #      | 80061 TF L1 Analyst Maker Group             | WLM TF | 8006100000 | TF L1 Analyst Maker               |
 #      | 80061 TF L1 Analyst Checker Group           | WLM TF | 8006100000 | TF L1 Analyst Checker             |
 #      | 80061 TF L1 Supervisor Group                | WLM TF | 8006100000 | TF L1 Supervisor                  |
