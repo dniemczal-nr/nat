@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 44 - Escalate To L2 an Under Investigation L
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Escalate to L2"
@@ -50,7 +49,6 @@ Feature: 05 SP Alert IC Workflows - 44 - Escalate To L2 an Under Investigation L
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Escalate to L2" action is absent or not clickable
 

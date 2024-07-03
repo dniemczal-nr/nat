@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | Active/Inactive | Active            |
       | Status          | Block Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
@@ -50,7 +49,6 @@ Feature: 05 SP Alert IC Workflows - 30 - Assign to L3 investigator a Block Propo
       | Active/Inactive | Active            |
       | Status          | Block Proposed L2 |
       | Type/Sub-Type   | Sanctions & PEP   |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 

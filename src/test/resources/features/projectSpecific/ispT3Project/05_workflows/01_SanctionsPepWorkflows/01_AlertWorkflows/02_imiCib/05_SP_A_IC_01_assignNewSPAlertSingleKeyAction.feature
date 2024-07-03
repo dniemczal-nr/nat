@@ -24,7 +24,6 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -52,17 +51,16 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
 
     Examples:
       | user                                  |
       | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_analyst_checker_1 |
       | 0100871_nm_l1_supervisor_1            |
       | 0100871_nm_l2_fiuac_ho_1              |
       | 0100871_nm_l3_aml_officer_1           |
-      | 0100871_nm_l1_local_analyst_checker_1 |
       | nm_governance_2                       |
       | 0100871_aml_compliance_audit_group_1  |
       | 0100871_nm_qa_team_1                  |

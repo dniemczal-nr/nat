@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 09 - Send back an Under Investigation L1 S&P
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send Back"

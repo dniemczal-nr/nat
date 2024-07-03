@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 45 - Qa review a released L1 (S) S&P alert f
       | Active/Inactive | Inactive        |
       | Status          | Released L1 (S) |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
     And I click on stay on this alert checkbox

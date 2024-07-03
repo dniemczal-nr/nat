@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I remember alert status

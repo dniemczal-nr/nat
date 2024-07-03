@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 57 - Close a QA Review S&P alert functionali
       | Active/Inactive | Active             |
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Close L1 (S)"
@@ -50,7 +49,6 @@ Feature: 05 SP Alert IC Workflows - 57 - Close a QA Review S&P alert functionali
       | Active/Inactive | Active             |
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Close L1 (S)" action is absent or not clickable
 

@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
       | Active/Inactive | Active                |
       | Status          | To Be Escalated to L2 |
       | Type/Sub-Type   | Sanctions & PEP       |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign To L2"
@@ -51,7 +50,6 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
       | Active/Inactive | Active                |
       | Status          | To Be Escalated to L2 |
       | Type/Sub-Type   | Sanctions & PEP       |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign To L2 investigator" action is absent or not clickable
 

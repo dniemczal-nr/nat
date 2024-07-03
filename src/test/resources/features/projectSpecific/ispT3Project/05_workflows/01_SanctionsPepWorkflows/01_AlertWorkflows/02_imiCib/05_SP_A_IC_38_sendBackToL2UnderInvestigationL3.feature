@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L2"
@@ -53,7 +52,6 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Send back to L2" action is absent or not clickable
 

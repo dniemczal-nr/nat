@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 24 - Unlink a Linked S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | Linked          |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Unlink"
@@ -51,7 +50,6 @@ Feature: 05 SP Alert IC Workflows - 24 - Unlink a Linked S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | Linked          |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Unlink" action is absent or not clickable
 

@@ -22,7 +22,6 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignedBy>"

@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
       | Active/Inactive | Active                 |
       | Status          | Block Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Block L3"
@@ -53,7 +52,6 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
       | Active/Inactive | Active                 |
       | Status          | Block Investigation L3 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Block L3" action is absent or not clickable
 

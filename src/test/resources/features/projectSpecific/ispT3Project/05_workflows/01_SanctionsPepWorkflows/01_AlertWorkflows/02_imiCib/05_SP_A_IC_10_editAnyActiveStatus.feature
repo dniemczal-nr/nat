@@ -22,7 +22,6 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I update due date with a date "30" days from now

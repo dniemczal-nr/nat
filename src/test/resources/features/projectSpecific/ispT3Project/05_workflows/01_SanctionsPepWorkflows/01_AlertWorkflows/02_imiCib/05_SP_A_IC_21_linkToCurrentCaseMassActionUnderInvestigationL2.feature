@@ -32,7 +32,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page

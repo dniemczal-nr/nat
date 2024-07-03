@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
       | Active/Inactive | Inactive        |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "QA Review"
@@ -50,7 +49,6 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
       | Active/Inactive | Inactive        |
       | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "QA Review" action is absent or not clickable
 
