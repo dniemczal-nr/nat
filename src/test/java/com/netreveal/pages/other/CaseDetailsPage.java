@@ -13,8 +13,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
-import java.util.List;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -23,6 +23,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//button[contains(text(), 'Done')]")
+    private WebElement doneButtonInDateFilterPopup;
+
+    @FindBy(xpath = "//button[contains(text(), 'Now')]")
+    private WebElement nowButtonInDateFilterPopup;
+
+    @FindBy(xpath = "//input[contains(@title, 'Date From')]")
+    private WebElement dateFrom;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
     private WebElement reopenKeyActionButton;
@@ -1814,26 +1823,42 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillCaseDetailsFields(CaseDetails caseDetails) {
-        waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.clear();
-        createCaseNameField.sendKeys(caseDetails.getName());
-        waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.clear();
-        caseDescriptionField.sendKeys(caseDetails.getDescription());
-        waits.waitForElementVisibility(orgUnitDropdown);
-        utils.chooseValueFromSelectDropdown(orgUnitDropdown, caseDetails.getOrgUnit());
-        waits.waitForElementVisibility(categoryDropdown);
-        utils.chooseValueFromSelectDropdown(categoryDropdown, caseDetails.getCategory());
-        waits.waitForElementVisibility(subCategoryDropdown);
-        utils.chooseValueFromSelectDropdown(subCategoryDropdown, caseDetails.getSubCategory());
-        waits.waitForElementVisibility(riskDropdown);
-        utils.chooseValueFromSelectDropdown(riskDropdown, caseDetails.getRisk());
-        waits.waitForElementVisibility(caseDueDate);
-        caseDueDate.clear();
-        caseDueDate.sendKeys(caseDetails.getDueDate());
-        waits.waitForElementVisibility(alternativeIdentifier);
-        alternativeIdentifier.clear();
-        alternativeIdentifier.sendKeys(caseDetails.getAlternativeIdentifier());
+        if (caseDetails.getName() != null) {
+            waits.waitForElementVisibility(createCaseNameField);
+            createCaseNameField.clear();
+            createCaseNameField.sendKeys(caseDetails.getName());
+        }
+        if (caseDetails.getDescription() != null) {
+            waits.waitForElementVisibility(caseDescriptionField);
+            caseDescriptionField.clear();
+            caseDescriptionField.sendKeys(caseDetails.getDescription());
+        }
+        if (caseDetails.getOrgUnit() != null) {
+            waits.waitForElementVisibility(orgUnitDropdown);
+            utils.chooseValueFromSelectDropdown(orgUnitDropdown, caseDetails.getOrgUnit());
+        }
+        if (caseDetails.getCategory() != null) {
+            waits.waitForElementVisibility(categoryDropdown);
+            utils.chooseValueFromSelectDropdown(categoryDropdown, caseDetails.getCategory());
+        }
+        if (caseDetails.getSubCategory() != null) {
+            waits.waitForElementVisibility(subCategoryDropdown);
+            utils.chooseValueFromSelectDropdown(subCategoryDropdown, caseDetails.getSubCategory());
+        }
+        if (caseDetails.getRisk() != null) {
+            waits.waitForElementVisibility(riskDropdown);
+            utils.chooseValueFromSelectDropdown(riskDropdown, caseDetails.getRisk());
+        }
+        if (caseDetails.getDueDate() != null) {
+            waits.waitForElementVisibility(caseDueDate);
+            caseDueDate.clear();
+            caseDueDate.sendKeys(caseDetails.getDueDate());
+        }
+        if (caseDetails.getAlternativeIdentifier() != null) {
+            waits.waitForElementVisibility(alternativeIdentifier);
+            alternativeIdentifier.clear();
+            alternativeIdentifier.sendKeys(caseDetails.getAlternativeIdentifier());
+        }
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
 
@@ -1842,6 +1867,92 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         utils.chooseValueFromSelectDropdown(orgUnitDropdown, caseDetails.getOrgUnit());
         waits.waitForElementVisibility(riskDropdown);
         utils.chooseValueFromSelectDropdown(riskDropdown, caseDetails.getRisk());
+    }
+
+    public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
+        Date today = Calendar.getInstance().getTime();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        waits.waitForElementToBeClickableAndClick(dateFrom);
+        try {
+            String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
+                    "dd/MM/yyyy, HH:mm:ss", minutes);
+            dateFrom.clear();
+            dateFrom.sendKeys(twoMinutesBeforeDate);
+            doneButtonInDateFilterPopup.click();
+        } catch (Exception ex) {
+            nowButtonInDateFilterPopup.click();
+        }
+    }
+
+    public void storeCaseAuditLogEntries() {
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+
+        do {
+            waits.waitForProcessingToFinish(processingTable);
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'Audit')]//tbody//tr");
+            List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+
+            for (int i = 1; i <= auditLogRows.size(); i++) {
+                Map<String, String> map = new HashMap<>();
+
+                map.put("Action", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'ACTION_RESOURCE')])[" + i + "]")).getText());
+
+                String comment = driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'COMMENT')])[" + i + "]")).getText();
+                int idx = comment.toLowerCase().indexOf("comment:") + 8;
+                comment = comment.toLowerCase()
+                        .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
+                System.out.println(comment);
+
+                map.put("Comment", comment);
+
+                map.put("Performed By", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'PERFORMED')])[" + i + "]")).getText());
+
+                map.put("Reason", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
+
+                map.put("From Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
+
+                map.put("To Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
+
+                listOfMaps.add(map);
+            }
+        }
+        while (goToNextPageIfExists());
+
+        scenarioDataContainer.putListOfMaps(listOfMaps);
+    }
+
+    public List<Map<String, String>> getStoredCaseAuditLogEntries() {
+        return scenarioDataContainer.getListOfMaps();
+    }
+
+    public boolean doesAuditLogsContainEntryWithSuchColumnsValues(
+            List<Map<String, String>> expectedAuditLogColumnsValues) {
+        Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(expectedAuditLogColumnsValues);
+
+        mapConvertedFromListOfMaps.forEach((key, value) -> {
+            if (key.equals("Comment") && value.equals("REMEMBERED")) {
+                mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
+                        scenarioDataContainer.getValue("Comment").toLowerCase());
+            }
+            if (key.equals("Comment")) {
+                mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
+            }
+        });
+
+        List<Map<String, String>> storedAuditLogEntries = getStoredCaseAuditLogEntries();
+        boolean result = false;
+        for (Map<String, String> auditLogEntry : storedAuditLogEntries) {
+            if (utils.doesMapContainKeysAndValuesFromAnotherMap(auditLogEntry, mapConvertedFromListOfMaps)) {
+                result = true;
+            }
+        }
+        return result;
     }
 
     public void editUniqueCaseName(CaseDetails caseDetails) {
@@ -1872,39 +1983,47 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean checkCaseDetailsFields(CaseDetails caseDetails) {
         boolean check = true;
         waits.waitForElementVisibility(createCaseNameField);
-        if (!(createCaseNameField.getAttribute("value").equals(caseDetails.getName()))) {
+        if (!(createCaseNameField.getAttribute("value").equals(caseDetails.getName()))
+                && caseDetails.getName() != null) {
             check = false;
         }
         waits.waitForElementVisibility(caseDescriptionField);
-        if (!(caseDescriptionField.getText().equals(caseDetails.getDescription()))) {
+        if (!(caseDescriptionField.getText().equals(caseDetails.getDescription()))
+                && caseDetails.getDescription() != null) {
             check = false;
         }
         waits.waitForElementVisibility(orgUnitDropdown);
         Select orgUnit = new Select(orgUnitDropdown);
-        if (!(orgUnit.getFirstSelectedOption().getText().equals(caseDetails.getOrgUnit()))) {
+        if (!(orgUnit.getFirstSelectedOption().getText().equals(caseDetails.getOrgUnit()))
+                && caseDetails.getOrgUnit() != null) {
             check = false;
         }
         waits.waitForElementVisibility(categoryDropdown);
         Select category = new Select(categoryDropdown);
-        if (!(category.getFirstSelectedOption().getText().equals(caseDetails.getCategory()))) {
+        if (!(category.getFirstSelectedOption().getText().equals(caseDetails.getCategory()))
+                && caseDetails.getCategory() != null) {
             check = false;
         }
         waits.waitForElementVisibility(subCategoryDropdown);
         Select subCategory = new Select(subCategoryDropdown);
-        if (!(subCategory.getFirstSelectedOption().getText().equals(caseDetails.getSubCategory()))) {
+        if (!(subCategory.getFirstSelectedOption().getText().equals(caseDetails.getSubCategory()))
+                && caseDetails.getSubCategory() != null) {
             check = false;
         }
         waits.waitForElementVisibility(riskDropdown);
         Select risk = new Select(riskDropdown);
-        if (!(risk.getFirstSelectedOption().getText().equals(caseDetails.getRisk()))) {
+        if (!(risk.getFirstSelectedOption().getText().equals(caseDetails.getRisk()))
+                && caseDetails.getRisk() != null) {
             check = false;
         }
         waits.waitForElementVisibility(caseDueDate);
-        if (!(caseDueDate.getAttribute("value").equals(caseDetails.getDueDate()))) {
+        if (!(caseDueDate.getAttribute("value").equals(caseDetails.getDueDate()))
+                && caseDetails.getDueDate() != null) {
             check = false;
         }
         waits.waitForElementVisibility(alternativeIdentifier);
-        if (!(alternativeIdentifier.getAttribute("value").equals(caseDetails.getAlternativeIdentifier()))) {
+        if (!(alternativeIdentifier.getAttribute("value").equals(caseDetails.getAlternativeIdentifier()))
+                && caseDetails.getAlternativeIdentifier() != null) {
             check = false;
         }
         return check;

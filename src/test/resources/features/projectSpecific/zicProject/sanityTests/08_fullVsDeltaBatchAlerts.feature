@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealFullVsDeltaAlertFromBatch
+@ZurichFullVsDeltaAlertFromBatch
 
 Feature: Check if Batch alerts were generated as expected
 

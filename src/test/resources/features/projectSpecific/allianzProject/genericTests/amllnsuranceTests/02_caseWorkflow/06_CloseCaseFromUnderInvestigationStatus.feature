@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@06_AmlCloseCaseFromUnderInvestigationStatus
+@06_Insurance_AmlCloseCaseFromUnderInvestigationStatus
 
 Feature: AML - Permissions - 06 - Case - Close case from Under Investigation status
 

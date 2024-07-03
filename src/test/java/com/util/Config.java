@@ -15,6 +15,8 @@ public class Config {
     private static final String appHostName = System.getProperty(appHostnameKey);
     private static final String appPort = System.getProperty(appPortKey);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static final String jenkinsBuildInfo = System.getProperty(jenkinsBuildInfoKey,
+            "jenkins_build_info_not_provided" + System.currentTimeMillis());
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
@@ -88,6 +90,10 @@ public class Config {
         return sBatchwatchFolderOnBatchServerPath;
     }
 
+    public static String getSmbdConfigFolderOnSmbdServerPath() {
+        return sSmbdConfigOnSmbdServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -140,12 +146,20 @@ public class Config {
         return getEnvironmentFolderPath() + sScreenshotsFolderPath;
     }
 
+    public static String getTemporaryDataFolderPath() {
+        return getEnvironmentFolderPath() + sTemporaryDataFolderPath;
+    }
+
     public static String getBatchwatchCustomerTestFilesPath() {
         return getEnvironmentFolderPath() + sBatchwatchCustomerTestFilesPath;
     }
 
     public static String getWatchlistTestFilesPath() {
         return getEnvironmentFolderPath() + sWatchlistTestFilesPath;
+    }
+
+    public static String getInsuranceAmlDetectionFilesPath() {
+        return getEnvironmentFolderPath() + sInsuranceAmlDetectionFolderPath;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -157,6 +171,10 @@ public class Config {
     }
 
     public static String getEnvironmentFolderPath() {
+        return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getInsuranceAmlDetectionFolderPath() {
         return sEnvironmentDependentDataFolderPath + File.separator + appTestEnvironment;
     }
 
@@ -241,6 +259,9 @@ public class Config {
         return appPort != null ? appPort : getProperty(sAppPort, false);
     }
 
+    public static String getSvnTestDataUrl() {
+        return getProperty(sSvnTestDataDirectory, false);
+    }
 
     public static String getSvnUsername() {
         return getProperty(sSVNUsername, false);
@@ -255,6 +276,10 @@ public class Config {
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return sSvnAutomationTestsWorkspaceDirectory;
+    }
+
+    public static String getSvnAutomationTestsEnvironmentWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
 
@@ -272,6 +297,32 @@ public class Config {
 
     public static String getSvnRealTimeTestMessagesDirectory() {
         return sSvnRealTimeTestMessagesDirectory;
+    }
+
+    public static String getSvnWatchlistFileDirectory() {
+        return sSvnWatchlistFileDirectory;
+    }
+
+    public static String getSvnBatchAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
+                + sSvnBatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnBatchwatchAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator
+                + sSvnBatchwatchAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnRtAlertsHistoryFileDirectory() {
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator + sSvnRtAlertsHistoryFilesFolder;
+    }
+
+    public static String getSvnScreenshotsDirectory() {
+        return getSvnAutomationTestsEnvironmentWorkspaceDirectory() + File.separator + sSvnScreenshotsFolder;
+    }
+
+    public static String getSvnTestDataDirectory() {
+        return sSvnTestDataDirectory;
     }
 
     public static String getUserDataAdminUsername() {
@@ -296,6 +347,10 @@ public class Config {
         }
     }
 
+    public static String getSmbdServerUserName() {
+        return getProperty(sSmbdServerUserName, false);
+    }
+
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
@@ -304,6 +359,10 @@ public class Config {
             default:
                 return getProperty(sBatchServerHost, false);
         }
+    }
+
+    public static String getSmbdServerHost() {
+        return getProperty(sSmbdServerHost, false);
     }
 
     public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
@@ -316,6 +375,10 @@ public class Config {
         }
     }
 
+    public static String getSmbdServerPrivateKeyLocalPath() {
+        return getProperty(sSmbdServerPrivateKeyLocalPath, false);
+    }
+
     public static String getBatchServerPort(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
@@ -324,5 +387,13 @@ public class Config {
             default:
                 return getProperty(sBatchServerPort, false);
         }
+    }
+
+    public static String getSmbdServerPort() {
+        return getProperty(sSmbdServerPort, false);
+    }
+
+    public static String getJenkinsBuildInfo() {
+        return jenkinsBuildInfo;
     }
 }

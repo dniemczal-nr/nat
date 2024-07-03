@@ -27,23 +27,16 @@ public class Constants {
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
+    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/allianz__allianzgc/testData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
-    public static final String sSvnWatchlistFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
-    public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-
-    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData";
+    public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
+    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
+            + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
+    public static final String sSvnWatchlistFileDirectory = sSvnTestDataDirectory + "/Worldcheck/Packages/Week/";
+    public static final String sSvnSqlFilesDirectory = sSvnTestDataDirectory + "/QA/WLM/DetectionUnitTest";
     public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
             + "/automationTestsWorkspace";
     public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
@@ -76,6 +69,11 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
     public static final String sBatchServerPort3 = "batchServerPort3";
 
+    public static final String sSmbdServerUserName = "smbdServerUserName";
+    public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
+    public static final String sSmbdServerPort = "smbdServerPort";
+
     public static final String sIgsServerUserName = "igsServerUserName";
     public static final String sIgsServerHost = "igsServerHost";
     public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
@@ -89,6 +87,7 @@ public class Constants {
             + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
+    public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
     public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
@@ -101,6 +100,7 @@ public class Constants {
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
+    public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
 
     //CROSS ENVIRONMENT DATA
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
@@ -110,7 +110,7 @@ public class Constants {
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
 
     //ENVIRONMENT DEPENDENT DATA
-    public static final String sTestDataAcquisitionFolderPath = "/watchlist/testDataAcquisition";
+    public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
     public static final String sStandardListsFolderPath = "/watchlist/standardLists";
 
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
@@ -125,4 +125,5 @@ public class Constants {
     public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
+    public static final String sTemporaryDataFolderPath = "/temporaryData";
 }

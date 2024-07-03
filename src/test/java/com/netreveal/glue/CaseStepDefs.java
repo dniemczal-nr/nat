@@ -12,13 +12,9 @@ import io.cucumber.java.en.When;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.core.IsCollectionContaining.hasItem;
-import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
@@ -779,7 +775,7 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getCasePriority()).contains(casePriorityValue);
     }
 
-    @Then("^I edit case details with following data and update:$")
+    @Then("I edit case details with following data and update:")
     public void iEditCaseDetailsWithFollowingDataAndUpdate(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -809,14 +805,26 @@ public class CaseStepDefs {
         caseAuditLogPage.searchTodayDateFromDateFromField();
     }
 
-    @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
-    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
-        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-        Map<String, String> map = dataTable.asMap(String.class, String.class);
-        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
+    @Then("I assert that there is Audit Logs entry that contains following columns values "
+            + "on Case Details Page:")
+    public void iAssertThatThereIsAuditLogsEntryThatContainsFollowingColumnValuesOnCaseDetailsPage(
+            DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(caseDetailsPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+    }
 
-        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
-                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    @When("I store all entries from Audit Logs on AML Case Details Page")
+    public void iStoreAllEntriesFromAuditLogsAmlCaseAuditLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.storeCaseAuditLogEntries();
+    }
+
+    @When("I fill DateFrom filter field with datetime from 2 minutes before "
+            + "to gather newest log entry on Case Details Page")
+    public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-2);
     }
 
     @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")

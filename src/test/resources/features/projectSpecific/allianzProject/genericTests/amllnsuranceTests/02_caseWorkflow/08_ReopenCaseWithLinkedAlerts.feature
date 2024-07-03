@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@08_AmlReopenCaseWithLinkedAlerts
+@08_Insurance_AmlReopenCaseWithLinkedAlerts
 
 Feature: AML - Permissions - 08 - Case - Reopen case with linked alerts
 

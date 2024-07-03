@@ -2,7 +2,7 @@
 
 @Allianz_AML
 @Allianz_AmlInsuranceCases
-@07_AmlCloseCaseWithLinkedAlerts
+@07_Insurance_AmlCloseCaseWithLinkedAlerts
 
 Feature: AML - Permissions - 07 - Case - Close case with linked alerts
 

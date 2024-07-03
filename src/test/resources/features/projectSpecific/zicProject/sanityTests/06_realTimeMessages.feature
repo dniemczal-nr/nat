@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealAlertFromRtMessage
+@ZurichAlertFromRtMessage
 
 Feature: Send RT messages and check if alerts are generated as expected
 

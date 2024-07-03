@@ -14,13 +14,15 @@ Feature: AML - 019 - Alert - Link an Alert to current Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field     | value               |
-      | Date From | 01/01/2000          |
-      | Status    | Under Investigation |
+      | field            | value               |
+      | Date From        | 01/01/2000          |
+      | Status           | Under Investigation |
+      | Main Customer Id | AT-*                |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Insurance" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Date From       | 01/01/2000      |

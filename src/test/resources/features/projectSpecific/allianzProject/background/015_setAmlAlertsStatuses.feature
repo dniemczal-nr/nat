@@ -8,7 +8,7 @@ Feature: QA Data - Set AML - Insurance Alerts statuses for AutoTests purposes
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Set alert status from Triage to Linked
+  Scenario Outline: Set alert status from New to Linked
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -17,7 +17,7 @@ Feature: QA Data - Set AML - Insurance Alerts statuses for AutoTests purposes
       | Date From       | 01/01/2000      |
       | Active/Inactive | Active          |
       | Type/Sub-Type   | AML - Insurance |
-      | Status          | Triage          |
+      | Status          | New             |
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to new Case Mass Action
     And I continue linking to new Case Mass action on Alert Details Page
@@ -30,35 +30,6 @@ Feature: QA Data - Set AML - Insurance Alerts statuses for AutoTests purposes
 
     Examples:
       | user  |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
       | admin |
       | admin |
       | admin |
