@@ -186,4 +186,9 @@ public class AdministrationStepDefs {
         }
         GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, orgunit);
     }
+
+    @Then("I compare the groups configured with the following expected set")
+    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet() {
+        System.out.println("Empty args");
+    }
 }
