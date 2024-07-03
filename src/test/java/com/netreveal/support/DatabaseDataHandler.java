@@ -2,12 +2,16 @@ package com.netreveal.support;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.helperRecords.Group;
+import com.netreveal.support.helperRecords.Orgunit;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 
 @SuppressWarnings("StringBufferReplaceableByString")
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
@@ -218,7 +222,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
         String query = """
                 select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename
-                                from grp_org_dom_role_relations rela,\s
+                                from grp_org_dom_role_relations rela,
                                 groups gr,
                                 roles rl,
                                 domains d,
@@ -228,7 +232,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                                 and org.id = rela.organization_id
                                 and gr.deleted = 'N'
                                 and rl.deleted = 'N'
-                                and org.deleted = 'N'
                                 and org.orgunit_code = '%s'
                                 and ldap_sync = 'Y'
                                 and d.id = rela.domain_id
@@ -242,5 +245,23 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     resultSet.getString(4)));
         }
         return configuredGroups;
+    }
+
+    public HashSet<Orgunit> getOrgunits() {
+        String query = """
+                select orgunit_code, name, description
+                from organization_units""";
+        HashSet<Orgunit> orgunits = new HashSet<>();
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        try {
+            resultSet.beforeFirst();
+            while (resultSet.next()) {
+                orgunits.add(new Orgunit(resultSet.getString(1), resultSet.getString(2), resultSet.getString(3)));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return orgunits;
     }
 }

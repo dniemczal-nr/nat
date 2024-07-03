@@ -9,9 +9,7 @@ Feature: 04 Base platform - 01 - Orgunit configuration
     Given I open NetReveal Environment
 
   Scenario: Check if a given user can sign in to netreveal
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Administration->Authorisation->Organizational Units"
+    When I fetch orgunits from the database
     Then I check for presence of the following orgunits
       | 0306900000 | Intesa Sanpaolo               | Intesa Sanpaolo Head Office                                          |
       | 0329600000 | Fideuram                      | Fideuram                                                             |
@@ -50,3 +48,8 @@ Feature: 04 Base platform - 01 - Orgunit configuration
       | 0306901595 | ISP-Istanbul                  | ISP-Istanbul                                                         |
       | SHA        | Shared                        | Shared organization - accessible to all orgs (child of all children) |
       | GRO        | Group                         | Highest Level of the Group of Banks (Parent for all children)        |
+      | AP         | Asia Pacific                  | Asia Pacific                                                         |
+      | EUR        | Europe                        | Europe                                                               |
+      | NA         | North America                 | North America                                                        |
+      | SA         | South America                 | South America                                                        |
+      | TOP        | Global Organization           | Top level of bank Organization                                       |

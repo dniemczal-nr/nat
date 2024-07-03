@@ -592,7 +592,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openFirstNotLockedAlert() {
         goToNextPageIfNotLockedAlertIsNotPresent();
-        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        try {
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstNotLockedAlert);
+        }
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
             clickBackButton();

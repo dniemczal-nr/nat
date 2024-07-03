@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
+import com.netreveal.support.helperRecords.Orgunit;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -8,6 +9,7 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -278,5 +280,12 @@ public class DatabaseStepDefs {
                             )
                     )""".formatted(status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
+
+    @When("I fetch orgunits from the database")
+    public void iFetchOrgunitsFromTheDatabase() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
+        CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 }

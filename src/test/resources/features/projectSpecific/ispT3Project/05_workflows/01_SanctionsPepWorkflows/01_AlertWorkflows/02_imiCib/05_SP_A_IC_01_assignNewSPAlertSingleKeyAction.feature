@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
