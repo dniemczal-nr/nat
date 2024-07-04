@@ -87,7 +87,6 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Active/Inactive | Active          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I filter results by "Description" column with "HOUDARY" value
     And I select the first not locked alert on All Alerts Page
     And I assert that "Request info" action is absent or not clickable
 
