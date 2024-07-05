@@ -43,6 +43,8 @@ public class Constants {
     public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
     public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
     public static final String sSvnScreenshotsFolder = "errorsScreenshots";
+    public static final String sSvnRunAmlScriptDirectory = sSvnTestDataDirectory + "/QA/AML_C4I/run_smbd_script/";
+
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -88,6 +90,7 @@ public class Constants {
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
     public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
+    public static final String sSmbdBinOnSmbdServerPath = "/opt/NetReveal_SMBD_1/bin/";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
     public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"

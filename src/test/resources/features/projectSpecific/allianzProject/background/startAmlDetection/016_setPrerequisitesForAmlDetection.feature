@@ -8,13 +8,15 @@ Feature: Check if SMBD detection process started for current ENDOFDAY date
   Scenario Outline: Check if SMBD detection process started for current ENDOFDAY date
     Given I set connection with SMBD server
     And I set SFTP Channel connection with connected REMOTE server
-    And I create new directory with "automationTestsWorkspace" as name in SVN "Test Data" folder if it does not exist
-    And I create new directory with "environment_name" as name in SVN "Automation Tests Workspace" folder if it does not exist
     And I get file "processing-config.xml" from "SMBD Config" REMOTE server directory and save it in local "Insurance AML Detection" test files directory
     And I replace "<target1>" with "<destination1>" in file "processing-config.xml" from local "Insurance AML Detection" test files directory
     And I replace "<target2>" with "<destination2>" in file "processing-config.xml" from local "Insurance AML Detection" test files directory
-
-    When I put file "processing-config.xml" from "Insurance AML Detection" local test files into "SMBD Config" remote server folder
+    And I put file "processing-config.xml" from "Insurance AML Detection" local test files into "SMBD Config" remote server folder
+    And I get file "run_smbd_AllianzGC.sh" from SVN "Run AML script" folder and put it locally in "Insurance AML Detection" test files
+    And I get file "run_smbd_dates_AllianzGC.txt" from SVN "Run AML script" folder and put it locally in "Insurance AML Detection" test files
+    And I put file "run_smbd_AllianzGC.sh" from "Insurance AML Detection" local test files into "SMBD Bin" remote server folder
+    And I put file "run_smbd_dates_AllianzGC.txt" from "Insurance AML Detection" local test files into "SMBD Bin" remote server folder
+    And I send ssh command: "nohup ./run_smbd_AllianzGC.sh > ../logs/$(date -d \"today\" +\"%Y.%m.%d.%H:%M\")_manualSMBD.log  2>&1 &" and store response as: "Run_AML_response"
 
     And I disconnect from REMOTE server
 

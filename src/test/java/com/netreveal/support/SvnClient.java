@@ -238,6 +238,8 @@ public class SvnClient {
                 return Config.getSvnRtAlertsHistoryFileDirectory();
             case "Screenshots":
                 return Config.getSvnScreenshotsDirectory();
+            case "Run AML script":
+                return Config.getSvnRunAmlScriptDirectory();
             default:
                 return null;
         }

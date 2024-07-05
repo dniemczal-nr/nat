@@ -94,6 +94,10 @@ public class Config {
         return sSmbdConfigOnSmbdServerPath;
     }
 
+    public static String getSmbdBinOnSmbdServerPath() {
+        return sSmbdBinOnSmbdServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -323,6 +327,10 @@ public class Config {
 
     public static String getSvnTestDataDirectory() {
         return sSvnTestDataDirectory;
+    }
+
+    public static String getSvnRunAmlScriptDirectory() {
+        return sSvnRunAmlScriptDirectory;
     }
 
     public static String getUserDataAdminUsername() {

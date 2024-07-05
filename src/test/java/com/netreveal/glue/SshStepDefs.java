@@ -16,8 +16,7 @@ public class SshStepDefs {
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = new Utils();
     private Waits waits = new Waits();
-    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
-
+    private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     private String username = Config.getBatchServerUserName(1);
@@ -29,11 +28,9 @@ public class SshStepDefs {
      * It sends ssh command to certain host
      *
      * @param command e.g. testdata >> test.txt
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
-    @Given("^I send ssh command: \"([^\"]*)\"$")
-    public void iSendSshCommand(String command) throws Throwable, IOException {
+    @Given("I send ssh command: {string}")
+    public void iSendSshCommand(String command) {
         remoteServerOperations.sendCommandToRemoteServer(command, false, null);
     }
 
@@ -41,12 +38,10 @@ public class SshStepDefs {
      * It sends ssh command to certain host and stores response as
      *
      * @param command e.g. /opt/mqm/samp/bin/amqsget  DNB_QA_UI.RESPONSEQUEUEKVH DNB_QA_QMGR|grep '^message <'|wc -l"
-     * @throws Throwable   exception
-     * @throws IOException exception
      */
-    @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
-    public void iSendSshCommandAndStoreResponseAs(String command, String responseName) throws Throwable, IOException {
-        String response = remoteServerOperations.sendCommandToRemoteServer(command, false, null);
+    @Given("I send ssh command: {string} and store response as: {string}")
+    public void iSendSshCommandAndStoreResponseAs(String command, String responseName) {
+        String response = remoteServerOperations.sendCommandToRemoteServer(command, true, null);
         scenarioDataContainer.putValue(responseName, response);
     }
 
