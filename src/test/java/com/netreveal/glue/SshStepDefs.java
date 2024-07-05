@@ -31,7 +31,7 @@ public class SshStepDefs {
      */
     @Given("I send ssh command: {string}")
     public void iSendSshCommand(String command) {
-        remoteServerOperations.sendCommandToRemoteServer(command, false, null);
+        remoteServerOperations.sendCommandToRemoteServer(command, true, null);
     }
 
     /**

@@ -16,7 +16,7 @@ Feature: Check if SMBD detection process started for current ENDOFDAY date
     And I get file "run_smbd_dates_AllianzGC.txt" from SVN "Run AML script" folder and put it locally in "Insurance AML Detection" test files
     And I put file "run_smbd_AllianzGC.sh" from "Insurance AML Detection" local test files into "SMBD Bin" remote server folder
     And I put file "run_smbd_dates_AllianzGC.txt" from "Insurance AML Detection" local test files into "SMBD Bin" remote server folder
-    And I send ssh command: "nohup ./run_smbd_AllianzGC.sh > ../logs/$(date -d \"today\" +\"%Y.%m.%d.%H:%M\")_manualSMBD.log  2>&1 &" and store response as: "Run_AML_response"
+    And I send ssh command: "cd /;cd ./opt/NetReveal_SMBD_1/bin;sudo chmod 777 ./run_smbd_AllianzGC.sh;sudo chmod 777 ./run_smbd_dates_AllianzGC.txt;nohup ./run_smbd_AllianzGC.sh > ../logs/$(date -d \"today\" +\"%Y.%m.%d.%H:%M\")_manualSMBD.log  2>&1" and store response as: "Run_AML_response"
 
     And I disconnect from REMOTE server
 

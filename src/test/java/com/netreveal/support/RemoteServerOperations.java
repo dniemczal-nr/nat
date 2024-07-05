@@ -116,7 +116,7 @@ public class RemoteServerOperations {
                 String outputResult = outputBuffer.toString();
                 logger.info("Remote Server Connection: {}", "COMMAND OUTPUT: \n"
                         + "-------------  COMMAND OUTPUT BEGIN  -------------\n"
-                        + (outputResult.equals("") ? "  >>> NO OUTPUT FROM SERVER <<<" : outputResult)
+                        + (outputResult.equals("") ? "  >>> NO OUTPUT FROM SERVER <<<\n" : outputResult)
                         + "-------------  COMMAND OUTPUT END  -------------");
                 return outputResult;
             } else {
