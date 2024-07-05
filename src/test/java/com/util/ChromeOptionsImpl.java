@@ -12,6 +12,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         ChromeOptions chromeOptions = super.getCapabilities();
         chromeOptions.addArguments("--no-sandbox");
         chromeOptions.addArguments("--disable-dev-shm-usage");
+        chromeOptions.addArguments("--headless");
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
         chromeOptions.addArguments("--force-device-scale-factor=1");

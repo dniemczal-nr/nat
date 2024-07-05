@@ -9,7 +9,7 @@ public class LoginHelper {
         switch (userType.toLowerCase()) {
             case "admin" ->
                     loginPage.loginToNetReveal(userType, Config.getUserDataAdminPassword(), 2);
-            case "nm_aml_compliance_audit_group", "nm_governance_2" ->
+            case "nm_aml_compliance_audit_group", "nm_governance_2", "ispadministrator" ->
                     loginPage.loginToNetReveal(userType, Config.getUserDataPassword1(), 2);
             default -> loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(), 2);
         }

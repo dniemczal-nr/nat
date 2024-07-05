@@ -8,7 +8,7 @@ Feature: 04 Base platform - 03 - Domains configuration
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if a given user can sign in to netreveal
+  Scenario Outline: Check if the specific domain is configured
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Domains"
