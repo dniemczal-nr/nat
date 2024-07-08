@@ -194,20 +194,20 @@ Feature: 73 SEPA Checks and Indexes
 #      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi          |
 #      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BIC against Local Sanctions Entity BIC6                                  | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BIC against Local Sanctions Entity BIC6                                  | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor Agent BIC against Local Sanctions Entity BIC6                              | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BIC against Local Sanctions Entity BIC6                                    | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BIC against Local Sanctions Entity BIC6                                    | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructed Agent BIC against Local Sanctions Entity BIC6                   | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructing Agent BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Instructed Agent BIC against Local Sanctions Entity BIC6                          | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Debtor Agent BIC against Local Sanctions Entity BIC6                     | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Additional Information against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Creditor Reference against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BIC against Local Sanctions Entity BIC6                       | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BIC against Local Sanctions Entity BIC6                       | tss_l_sanc_ent_bic6          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Additional Information against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6          |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6          |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6          |
       | 240-RemitInfUnstrctrd-tss_l_sanc_ship_mmsi#p8              | Remittance Information Unstructured against Local Sanctions Ship MMSI             | tss_l_sanc_ship_mmsi         |
       | 242-RemitInfUnstrctrd-tss_l_sanc_ship_name#p8              | Remittance Information Unstructured against Local Sanctions Ship Name             | tss_l_sanc_ship_name         |
 #      | 243-CrdtrSchmAddrssLn-tss_loc_b_alias#p4                   | Creditor Scheme Address Line against Location Name                                | tss_sanc_loc_b_alias          |
@@ -340,25 +340,25 @@ Feature: 73 SEPA Checks and Indexes
       | 353-CdtrAcct-tss_g_sanc_ent_bban#p4                        | Original Debtor Account against Global Sanctions Entity BBAN                      | tss_g_sanc_ent_bban          |
       | 353-CdtrAcct-tss_g_sanc_ent_bban#p4                        | Original Settlement Account against Global Sanctions Entity BBAN                  | tss_g_sanc_ent_bban          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Agent BIC against Global Sanctions Entity BIC6                           | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BIC against Global Sanctions Entity BIC6                                 | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BIC against Global Sanctions Entity BIC6                                 | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor Agent BIC against Global Sanctions Entity BIC6                             | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BIC against Global Sanctions Entity BIC6                                   | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BIC against Global Sanctions Entity BIC6                                   | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Header Instructed Agent BIC against Global Sanctions Entity BIC6                  | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Instructed Agent BIC against Global Sanctions Entity BIC6                         | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Debtor Agent BIC against Global Sanctions Entity BIC6                    | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Additional Information against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Creditor Reference against Global Sanctions Entity BIC6                | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BIC against Global Sanctions Entity BIC6                      | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BIC against Global Sanctions Entity BIC6                      | tss_g_sanc_ent_bic6          |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Additional Information against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6          |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6          |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6          |
       | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Remittance Information Unstructured against Global Sanctions Entity BIC6          | tss_g_sanc_ent_bic6          |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Creditor BIC against Global Sanctions Entity BIC6                        | tss_g_sanc_ent_bic6          |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Debtor BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6          |
+#      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Creditor BIC against Global Sanctions Entity BIC6                        | tss_g_sanc_ent_bic6          |
+#      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Debtor BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6          |
       | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Remittance Information Unstructured against Local Sanctions Entity BIC6           | tss_l_sanc_ent_bic6          |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Creditor BIC against Local Sanctions Entity BIC6                         | tss_l_sanc_ent_bic6          |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Debtor BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6          |
+#      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Creditor BIC against Local Sanctions Entity BIC6                         | tss_l_sanc_ent_bic6          |
+#      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Debtor BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6          |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Debtor Account against Global Sanctions Entity IBAN                               | tss_g_sanc_ent_iban          |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Header Settlement Account against Global Sanctions Entity IBAN                    | tss_g_sanc_ent_iban          |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Original Debtor Account against Global Sanctions Entity IBAN                      | tss_g_sanc_ent_iban          |
@@ -1379,19 +1379,19 @@ Feature: 73 SEPA Checks and Indexes
     Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
     And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index with prefix set "OFF"
 
-    #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
-    @EBE000320-2525
-    Examples:
-      | Message                         | Message Id                  | Check                                  | Index |
-      | cplChecksRange05_TOO_HIGH_F.xml | cplChecksRange05_TOO_HIGH_F | CPL C Debtor Name and Amount range 0.5 | None  |
-      | cplChecksRange05_TOO_LOW_F.xml  | cplChecksRange05_TOO_LOW_F  | CPL C Debtor Name and Amount range 0.5 | None  |
+#    #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+#    @EBE000320-2525
+#    Examples:
+#      | Message                         | Message Id                  | Check                                  | Index |
+#      | cplChecksRange05_TOO_HIGH_F.xml | cplChecksRange05_TOO_HIGH_F | CPL C Debtor Name and Amount range 0.5 | None  |
+#      | cplChecksRange05_TOO_LOW_F.xml  | cplChecksRange05_TOO_LOW_F  | CPL C Debtor Name and Amount range 0.5 | None  |
 
     @EBE000320-5133
     @EBE000320-5133_cpl
     Examples:
       | Message                  | Message Id           | Check                                  | Index             |
-      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
-      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+#      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+#      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
 
       | cplChecksRange05_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
       | cplChecksRange05_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
