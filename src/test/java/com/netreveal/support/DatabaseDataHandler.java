@@ -273,6 +273,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String auditDate = driver.findElement(By.xpath("//td[contains(@class,'ACTION_DATE')]"
                         + "[(following-sibling::td[contains(text(),'Assigned to user test cddinvestigator')])]"))
                 .getText();
+        System.out.println("Audit date: " + auditDate);
+        System.out.println("First Assign TS: " + firstAssignTs.get(0).toString());
         if (formattedDate.equals(auditDate)) {
             return true;
         } else {
