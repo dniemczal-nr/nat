@@ -400,18 +400,18 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 121222 TF Compliance Audit Group               | WLM TF          | 306921222 | TF Compliance Audit               |
 #      | 121222 TF QA Team                              | WLM TF          | 306921222 | TF QA Team                        |
 #      | 121222 TF Competence Center Manager            | WLM TF          | 306921222 | TF Competence Center Manager      |
-      | 121222 NM L1 Analyst Maker Group               | Sanctions & PEP | 0306921222 | NM L1 Analyst Maker         |
-      | 121222 NM L1 Analyst Checker Group             | Sanctions & PEP | 0306921222 | NM L1 Analyst Checker       |
-      | 121222 NM L1 Local Analyst Maker Local Group   | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Maker   |
-      | 121222 NM L1 Local Analyst Checker Local Group | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Checker |
-      | 121222 NM L1 Supervisor Group                  | Sanctions & PEP | 0306921222 | NM L1 Supervisor            |
-      | 121222 NM L1 Local Supervisor Group            | Sanctions & PEP | 0306921222 | NM L1 Local Supervisor      |
-      | 121222 NM L2 FIUAC HO Group                    | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO              |
-      | 121222 NM L2 AML Officer Group                 | Sanctions & PEP | 0306921222 | NM L2 AML Officer           |
-      | 121222 NM L3 AML Officer Group                 | Sanctions & PEP | 0306921222 | NM L3 AML Officer           |
-      | 121222 AML Compliance Audit Group              | Sanctions & PEP | 0306921222 | AML Compliance Audit        |
-      | 121222 NM QA Team Group                        | Sanctions & PEP | 0306921222 | NM QA Team                  |
-      | 121222 NM Exclusion Approver Group             | Sanctions & PEP | 0306921222 | NM Exclusion Approver       |
+      | 0121222 NM L1 Analyst Maker Group               | Sanctions & PEP | 0306921222 | NM L1 Analyst Maker         |
+      | 0121222 NM L1 Analyst Checker Group             | Sanctions & PEP | 0306921222 | NM L1 Analyst Checker       |
+      | 0121222 NM L1 Local Analyst Maker Local Group   | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Maker   |
+      | 0121222 NM L1 Local Analyst Checker Local Group | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Checker |
+      | 0121222 NM L1 Supervisor Group                  | Sanctions & PEP | 0306921222 | NM L1 Supervisor            |
+      | 0121222 NM L1 Local Supervisor Group            | Sanctions & PEP | 0306921222 | NM L1 Local Supervisor      |
+      | 0121222 NM L2 FIUAC HO Group                    | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO              |
+      | 0121222 NM L2 AML Officer Group                 | Sanctions & PEP | 0306921222 | NM L2 AML Officer           |
+      | 0121222 NM L3 AML Officer Group                 | Sanctions & PEP | 0306921222 | NM L3 AML Officer           |
+      | 0121222 AML Compliance Audit Group              | Sanctions & PEP | 0306921222 | AML Compliance Audit        |
+      | 0121222 NM QA Team Group                        | Sanctions & PEP | 0306921222 | NM QA Team                  |
+      | 0121222 NM Exclusion Approver Group             | Sanctions & PEP | 0306921222 | NM Exclusion Approver       |
 
 
   Scenario: I check the groups configuration for 0306908684 specification
