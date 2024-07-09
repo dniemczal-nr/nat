@@ -3,8 +3,8 @@
 @T3Workflows
 @T3_SP_A_IC_Workflows
 @T3_05_SP_A_IC_07
-  # DEL-07 Chapter: 2.5.3.8 - Only a partial test, to be tested manually
-  # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO, L3 AML Officer
+  # DEL-07 Chapter: 2.3.3.10 - Only a partial test, to be tested manually
+  # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
 
   Background:
@@ -44,12 +44,12 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Pending RFI               |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Possible True Hit         |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | False Positive            |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Pending                   |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L1    |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Pending                   |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L1    |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Linked                    |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | QA Review (WLM SP)        |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | QA Review (WLM SP) (M)    |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | QA Review (WLM SP) (L2)   |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Possible True Hit L1      |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | Possible True Hit L1      |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | To Be Escalated To L2 (S) |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2    |

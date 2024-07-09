@@ -56,7 +56,6 @@ Feature: 05 HO Alert IC Workflows - 04 - Assign to me a new S&P alert
       | 0100871_nm_l1_analyst_checker_1       |
       | 0100871_nm_l1_supervisor_1            |
       | 0100871_nm_l2_fiuac_ho_1              |
-      | 0100871_nm_l3_aml_officer_1           |
       | nm_governance_2                       |
       | 0100871_aml_compliance_audit_group_1  |
       | 0100871_nm_qa_team_1                  |
