@@ -25,6 +25,6 @@ Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

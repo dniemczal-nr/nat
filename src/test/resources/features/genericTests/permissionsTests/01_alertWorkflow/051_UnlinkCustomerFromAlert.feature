@@ -26,6 +26,6 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

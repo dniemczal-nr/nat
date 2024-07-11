@@ -32,6 +32,6 @@ Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

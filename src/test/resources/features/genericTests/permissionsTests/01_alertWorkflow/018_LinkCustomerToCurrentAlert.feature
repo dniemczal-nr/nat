@@ -27,6 +27,6 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

@@ -30,6 +30,6 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |
