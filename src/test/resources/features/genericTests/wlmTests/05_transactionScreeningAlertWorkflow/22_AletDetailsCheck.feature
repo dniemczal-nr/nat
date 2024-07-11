@@ -38,10 +38,6 @@ Feature: WLM - TS - 001 - Alert - Pass key action
     And I see any text in parsed fields section: "WLM_SwiftMessageInfo_EimInt_v46row39"
     And I see any text in parsed fields section: "WLM_SwiftMessageInfo_EimInt_v46row105"
 
-
-
-
-
     Examples:
       | user      |
-      | admin |
+      | rbi-admin |

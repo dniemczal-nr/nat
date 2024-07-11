@@ -28,5 +28,5 @@ Feature: WLM - TS - 003 - Alert - Request Pass action
     And I assert that Alert status is exactly "Request Pass" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Hit    |
+      | user      | status |
+      | rbi-admin | Hit    |

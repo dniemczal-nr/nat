@@ -28,5 +28,5 @@ Feature: WLM - TS - 005 - Alert - Request Transaction Information action
     And I assert that Alert status is exactly "Pending" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Hit    |
+      | user      | status |
+      | rbi-admin | Hit    |

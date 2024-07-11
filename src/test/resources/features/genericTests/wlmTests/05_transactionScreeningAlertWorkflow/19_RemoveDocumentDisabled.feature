@@ -28,5 +28,5 @@ Feature: WLM - TS - 019 - Alert - Remove Document Disabled
     When I check if first attached document Trash icon is disabled on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |
