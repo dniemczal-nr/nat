@@ -209,8 +209,9 @@ public class DatabaseStepDefs {
                         from
                             alert_header
                         where
-                            SUBJECT_ID like '%%NAT_W%%%2$s%%'
+                            SUBJECT_ID like '%%NAT_W%%%2$s'
                     )""".formatted(status, statusPrefix);
+        System.out.println(query1);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -250,10 +251,11 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%NAT_W%%%2$s%%'
+                                    SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )
                     and entity_name = 'WL Alert'""".formatted(status, statusPrefix);
+        System.out.println(query2);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -276,9 +278,10 @@ public class DatabaseStepDefs {
                                 from
                                     alert_header
                                 where
-                                    SUBJECT_ID like '%%NAT_W%%%2$s%%'
+                                    SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )""".formatted(status, statusPrefix);
+        System.out.println(query3);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
