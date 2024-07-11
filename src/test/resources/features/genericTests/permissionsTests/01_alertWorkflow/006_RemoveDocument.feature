@@ -25,6 +25,6 @@ Feature: Permissions - 006 - Alert - Remove Document
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

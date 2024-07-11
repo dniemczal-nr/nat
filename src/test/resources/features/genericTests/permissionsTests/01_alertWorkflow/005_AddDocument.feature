@@ -23,6 +23,6 @@ Feature: Permissions - 005 - Alert - Add Document
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |

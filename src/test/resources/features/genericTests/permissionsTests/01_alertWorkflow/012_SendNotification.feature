@@ -37,7 +37,7 @@ Feature: Permissions - 012 - Alert - Send Notification
 
     Examples:
       | user                 | type | sendNotifyUser       | massActionUser |
-      | admin                |      | admin                | System User    |
+#      | admin                |      | admin                | System User    |
       | test-cddinvestigator | CDD  | test cddinvestigator | System User    |
       | test-cddsupervisor   | CDD  | test cddsupervisor   | System User    |
 

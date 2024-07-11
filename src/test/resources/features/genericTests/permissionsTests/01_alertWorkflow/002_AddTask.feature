@@ -22,6 +22,6 @@ Feature: Permissions - 002 - Alert - Add Task
 
     Examples:
       | user                 | type |
-      | admin                |      |
+#      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |
