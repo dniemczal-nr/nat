@@ -1860,6 +1860,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
     }
 
+    @Then("I assert that Import completion success message is visible on Confirmation page")
+    public void iAssertThatImportCompletionSuccessMessageIsVisibleConfirmationPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isImportSuccessMsgPresent()).isTrue();
+    }
+
     @Then("I assert that Workflow completion success message is visible on Alert Details Page")
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

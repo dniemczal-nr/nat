@@ -48,12 +48,12 @@ public class Constants {
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
-
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
-
+    public static final String sAppServerUserName = "appServerUserName";
+    public static final String sAppServerPort = "appServerPort";
     public static final String sBatchServerUserName2 = "batchServerUserName2";
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
@@ -63,6 +63,8 @@ public class Constants {
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
+    public static final String sWlmConfigFolderOnAppServerPath = "/opt/NetReveal_UI_1/conf/importexport";
+
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";

@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.LoginPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import com.util.Config;
@@ -33,10 +34,13 @@ import java.time.format.DateTimeFormatter;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.util.Config.getLoginURL;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
+    private SimpleSupport simpleSupport;
+    private LoginPage loginPage;
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -68,8 +72,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     public void fillRequiredToAttachImportConfiguration() {
         String fileName = "text-normalization-config.xml";
-
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    public void fillRequiredToAttachImportMatchExclusionConfiguration() {
+        String fileName = "me-rules-config-export-2024-04-11-12h08m18s.zip";
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    public void fillRequiredToAttachImportSynonymsConfiguration() {
+        String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    public void fillRequiredToAttachConfig92MergePart1() {
+        String fileName = "filtering-config-92merge-2024-03-22.zip";
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    public void fillRequiredToAttachConfigFilteringConfig2() {
+        String fileName = "filtering-config_2.zip";
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    public void fillRequiredToAttachConfig92MergePart2() {
+        String fileName = "filtering-config-92merge2-2024-04-11.zip";
+        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
         uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
@@ -658,6 +691,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I try login into NetReveal as \"(.*)\"$")
+    public void iTryLogIntoNetRevealAs(String userType) {
+        simpleSupport = new SimpleSupport();
+        loginPage = LoginPage.open(getLoginURL());
+        if (( !driver.findElements(By.xpath("//body[contains(@class,'loginPage')]//button")).isEmpty()))
+        {
+            simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
+        }
+    }
+
     @When("^I check and create RBI admin")
     public void iCheckAndCreateRbiAdmin() throws Throwable {
         if (driver.findElements(By.xpath("//a[@title='Login: rbi-admin']")).isEmpty()) {
@@ -858,6 +901,36 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I upload Text Normalization configuration")
     public void iUploadTextNormalizationConfiguration() {
         fillRequiredToAttachImportConfiguration();
+    }
+
+    @Then("^I upload match exclusion configuration")
+    public void iUploadMatchExclusionConfiguration() {
+        fillRequiredToAttachImportMatchExclusionConfiguration();
+    }
+
+    @Then("^I upload Synonyms configuration")
+    public void iUploadSynonymsConfiguration() {
+        fillRequiredToAttachImportSynonymsConfiguration();
+    }
+
+    @Then("^I upload 92 WLM config merge file part 1")
+    public void iUpload92WlmConfigMergeFilePart1() {
+        fillRequiredToAttachConfig92MergePart1();
+    }
+
+    @Then("^I upload WLM config 2")
+    public void iUploadWlmConfig2() {
+        fillRequiredToAttachConfigFilteringConfig2();
+    }
+
+    @Then("^I upload 92 WLM config merge file part 2")
+    public void iUpload92WlmConfigMergeFilePart2() {
+        fillRequiredToAttachConfig92MergePart2();
+    }
+
+    @Then("^I upload 92 WLM config merge IBL file")
+    public void iUpload92WlmConfigMergeIBLsFile() {
+        fillRequiredToAttachConfig92MergePart2();
     }
 
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
@@ -1068,6 +1141,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click on Worldcheck box")
     public void iClickOnWorldcheckBox() throws Throwable {
         String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/label";
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on import now box")
+    public void iClickOnImportNowBox() throws Throwable {
+        String xpath = "//span[contains(@class,'pairRight fieldspan_sys_wlm_field_import_config_importNow ')]/input[contains(@id,'checkbox_sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_import_config_importNow')]";
+        new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Rebuild all indexes in model box")
+    public void iClickOnRebuildAllIndexesInModelNowBox() throws Throwable {
+        String xpath = "//input[contains(@id,'checkbox_SYSWLMAP_Bulid_Indexes__SYSWLMAP_Model_All_Indexes')]";
         new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
         iWaitForProcessingEnd();
     }

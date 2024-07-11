@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
@@ -38,9 +39,36 @@ public class TestFilesStepDefs {
                 Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
+    public String getFilePathByFormat(String filePath) {
+        File file = new File(filePath);
+        return file.getAbsolutePath();
+    }
+
+    @Given("I set connection with App server")
+    public void iSetConnectionWithAppServer() {
+        remoteServerOperations.setConnection(Config.getAppServerUserName(),
+                Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                Config.getBatchServerPrivateKeyLocalPath(1));
+    }
+
     @Given("I set SFTP Channel connection with BATCH server")
     public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerOperations.setSftpChannelConnection();
+    }
+
+    @Given("I set SFTP Channel connection with App server")
+    public void iSetSftpChannelConnectionWithAppServer() {
+        remoteServerOperations.setSftpChannelConnection();
+    }
+
+    @Given("I execute {} SQL script via bash")
+    public void iExecuteSqlScriptViaBash(int part) throws JSchException {
+        remoteServerOperations.executeBashScript(Config.getDBUserName(), part);
+    }
+
+    @Given("I check if WLM import was successfully ended")
+    public void  iIfWlmImportWasSuccessful() throws JSchException, InterruptedException {
+        assertThat(remoteServerOperations.checkWlmImportSuccess()).isTrue();
     }
 
     @Then("I disconnect from BATCH server")
@@ -346,6 +374,58 @@ public class TestFilesStepDefs {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", endOfday);
+    }
+
+    @When("I upload WLM config zip file to App server")
+    public void iUploadWlmConfigZipFileToAppServer() throws SftpException {
+        String fileName = "filtering-config.zip";
+        String filepath = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName);
+        remoteServerOperations.putFileInRemoteDirectory(filepath,
+                Config.getWlmConfigFolderOnAppServerPath());
+        String fileNameLst = "WlmImport.lst";
+        String filepathLst = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileNameLst);
+        remoteServerOperations.putFileInRemoteDirectory(filepathLst,
+                Config.getWlmConfigFolderOnAppServerPath());
+        String fileNameFlag = "WlmImport.lst.flag";
+        String filepathFlag = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileNameFlag);
+        remoteServerOperations.putFileInRemoteDirectory(filepathFlag,
+                Config.getWlmConfigFolderOnAppServerPath());
+    }
+
+    @When("I upload SQL config files to App server")
+    public void iUploadSQLConfigFileToAppServer() throws SftpException {
+        String fileName = "IDC_35526_INSERT_INTO_LOOKUP_BLOCK_v1.sql";
+        String filepath = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName);
+        remoteServerOperations.putFileInRemoteDirectory(filepath,
+                "/home/ec2-user");
+        String fileName2 = "IDC_35526_INSERT_RB_EMAIL_TEMPLATES_v1.sql";
+        String filepath2 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName2);
+        remoteServerOperations.putFileInRemoteDirectory(filepath2,
+                "/home/ec2-user");
+        String fileName3 = "IDC_34563_update92_match_type_v1.sql";
+        String filepath3 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName3);
+        remoteServerOperations.putFileInRemoteDirectory(filepath3,
+                "/home/ec2-user");
+        String fileName4 = "IDC_34563_cleanup92_v3.sql";
+        String filepath4 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName4);
+        remoteServerOperations.putFileInRemoteDirectory(filepath4,
+                "/home/ec2-user");
+        String fileName5 = "IDC_34563_deactivate_CATP_IBLs92_v2.sql";
+        String filepath5 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName5);
+        remoteServerOperations.putFileInRemoteDirectory(filepath5,
+                "/home/ec2-user");
+        String fileName6 = "Execute_Beast_SQL.sh";
+        String filepath6 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName6);
+        remoteServerOperations.putFileInRemoteDirectory(filepath6,
+                "/home/ec2-user");
+        String fileName7 = "01_CREATE_RBI_H_TABLES_WLM.sql";
+        String filepath7 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName7);
+        remoteServerOperations.putFileInRemoteDirectory(filepath7,
+                "/home/ec2-user");
+        String fileName8 = "RBIV9UPGDR-712_Insert_Data_source_Field.sql";
+        String filepath8 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName8);
+        remoteServerOperations.putFileInRemoteDirectory(filepath8,
+                "/home/ec2-user");
     }
 
     @When("I get and store RT messages data from file {string}")

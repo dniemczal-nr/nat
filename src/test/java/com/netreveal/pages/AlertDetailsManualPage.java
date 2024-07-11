@@ -1026,6 +1026,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isImportSuccessMsgPresent() {
+        String path = "//span[contains(text(), 'Import has completed successfully')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
     public boolean isAuditDateAscending() {
         String path = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]";
         return utils.isElementPresent(By.xpath(path));

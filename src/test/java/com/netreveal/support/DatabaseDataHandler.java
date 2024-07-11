@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -37,6 +38,84 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     userLastNameList.get(i), userDbIdList.get(i)));
         }
         scenarioDataContainer.putUsers(usersList);
+    }
+
+    public Boolean waitForIndexationEnd() throws InterruptedException {
+        netRevealDatabase.loadQueryResultSet("select * "
+                + "from server_states "
+                + "where current_state != new_state");
+        ArrayList<String> iDList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "ID");
+        int timeout = 0;
+        while (iDList.size() > 0) {
+            System.out.println(iDList.size() + " : Remaining operations");
+            Thread.sleep(1000 * 120);
+            netRevealDatabase.loadQueryResultSet("select * "
+                    + "from server_states "
+                    + "where current_state != new_state");
+            iDList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                    "ID");
+            if (timeout >= 90) {
+                return false;
+            }
+            timeout++;
+        }
+        return true;
+    }
+
+    public void cleanUpMatchType() throws SQLException {
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Free Text Match >= 85% + threshold 86%'\n"
+                + "\t,DISTANCE_TYPE = 2\n"
+                + "WHERE description_key = 'Free Text Match (RBI) >= 86%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Fuzzy Match >= 85% + threshold 86%'\n"
+                + "\t,DISTANCE_TYPE = 3\n"
+                + "WHERE description_key = 'Fuzzy Match (RBI) >= 86%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Weighted Free Text Match >= 80% + OSA Plus, + updated: extraWordPenalty, firstLetterMissmatchPenalty, missingWordPenalty, weigths'\n"
+                + "WHERE description_key = 'Weighted Free Text Match (RBI) >= 80%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Weighted Free Text Match >= 85% + updated extraWordPenalty, firstLetterMissmatchPenalty, missingWordPenalty, weigths'\n"
+                + "WHERE description_key = 'Weighted Free Text Match (RBI) >= 85%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Weighted Free Text Match >= 85% + threshold 86%, + updated extraWordPenalty, firstLetterMissmatchPenalty, missingWordPenalty, weigths'\n"
+                + "WHERE description_key = 'Weighted Free Text Match (RBI) >= 86%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Weighted Free Text Match >= 90% + updated extraWordPenalty, firstLetterMissmatchPenalty, missingWordPenalty, weigths'\n"
+                + "WHERE description_key = 'Weighted Free Text Match (RBI) >= 90%'\n");
+        netRevealDatabase.executeUpdateQuery("UPDATE match_type SET\n"
+                + "\tDESCRIPTION = 'Weighted Free Text Match >= 95% + updated extraWordPenalty, firstLetterMissmatchPenalty, missingWordPenalty, weigths'\n"
+                + "WHERE description_key = 'Weighted Free Text Match (RBI) >= 95%'\n");
+        netRevealDatabase.executeUpdateQuery("INSERT INTO db_scripts (dcr_no, dcr_desc, date_applied, version)\n"
+                + "SELECT COALESCE(MAX(dcr_no), 0) + 1, 'IDC-35526#cleanup92_match_type_v1.sql', CURRENT_TIMESTAMP, 'R1.2.0' FROM db_scripts\n");
+    }
+
+    public void cleanUpGTfieldType() throws SQLException {
+        netRevealDatabase.executeUpdateQuery("UPDATE DATA_SOURCE_FIELD\n"
+                + "   SET IS_DELETED = 1\n"
+                + "WHERE DATA_SOURCE_ID in (SELECT ID FROM DATA_SOURCE WHERE NAME in ('GenericTransaction', 'RBRO_GenericTransaction')\n"
+                + "   AND FIELD_NAME IN\n"
+                + "      ('creditor_agent_address'\n"
+                + "      ,'debtor_text_test'\n"
+                + "      ,'ftr_account_names_organisation_exception_'\n"
+                + "      ,'ftr_valid_account_name_80_'\n"
+                + "      ,'instructed_agent_address'\n"
+                + "      ,'instructed_reimbursement_agent_address'\n"
+                + "      ,'instructing_agent_address'\n"
+                + "      ,'instructing_reimbursement_agent_address'\n"
+                + "      ,'intermediary_agent_address'\n"
+                + "      ,'is_payment'\n"
+                + "      ,'non_eu/ewr_transaction'\n"
+                + "      ,'previous_instructing_agent_address'\n"
+                + "      ,'senderbic6_equal_debtor_agent_bic6'\n"
+                + "      ,'senderbic6_equal_debtor_agent_name_bic6'\n"
+                + "      ,'ultimate_creditor_address'\n"
+                + "      ,'ultimate_debtor_address'\n"
+                + "      ,'3rd_reimbursement_agent_address'\n"
+                + "      ,'59_acc_exists'))\n");
+        netRevealDatabase.executeUpdateQuery("INSERT INTO db_scripts (dcr_no, dcr_desc, date_applied, version)\n"
+                + "SELECT COALESCE(MAX(dcr_no), 0) + 1, 'IDC-35526#cleanup92_GTfields_v3.sql', CURRENT_TIMESTAMP, 'R1.2.0' FROM db_scripts");
     }
 
     public void storeExampleWlmAlertsData() {

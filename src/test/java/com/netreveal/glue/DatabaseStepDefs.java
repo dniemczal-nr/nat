@@ -10,11 +10,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
@@ -36,6 +38,30 @@ public class DatabaseStepDefs {
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.storeExampleWlmAlertsData();
+    }
+
+    @Given("I wait for indexation to end")
+    public void iTestDb() throws InterruptedException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.waitForIndexationEnd()).isTrue();
+    }
+
+    @Given("I execute WLM configuration SQL clean up matching")
+    public void iExecuteWlmConfigurationSqlCleanUpMatching() throws SQLException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.cleanUpMatchType();
+    }
+
+    @Given("I execute WLM configuration SQL clean up GTfield")
+    public void iExecuteWlmConfigurationSqlCleanUpGTfield() throws SQLException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.cleanUpGTfieldType();
+    }
+
+    @Given("I phase 2 DB")
+    public void iPhase2Db() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+
     }
 
     @When("I search in DB and store an Alert Id that meets the following conditions:")

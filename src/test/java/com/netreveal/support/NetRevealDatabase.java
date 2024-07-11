@@ -29,6 +29,11 @@ public class NetRevealDatabase implements IDatabase {
         }
     }
 
+    public void commit() throws SQLException {
+        connection.commit();
+        System.out.println("Transaction committed successfully.");
+    }
+
     public void setConnection() {
         if (connection == null) {
             try {
@@ -54,6 +59,17 @@ public class NetRevealDatabase implements IDatabase {
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void executeUpdateQuery(String query) {
+        try {
+            setConnection();
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            statement.executeUpdate(query);
         } catch (Exception e) {
             e.printStackTrace();
         }

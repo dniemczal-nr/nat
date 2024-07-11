@@ -88,6 +88,10 @@ public class Config {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
 
+    public static String getWlmConfigFolderOnAppServerPath() {
+        return sWlmConfigFolderOnAppServerPath;
+    }
+
     public static String getAcquisitionDoneFolderOnBatchServerPath() {
         return sAcquisitionDoneFolderOnBatchServerPath;
     }
@@ -252,6 +256,18 @@ public class Config {
 
     public static String getUserDataDefaultPassword() {
         return getProperty(sUserDataDefaultPassword, false);
+    }
+
+    public static String getAppServerUserName() {
+        return getProperty(sAppServerUserName, false);
+    }
+
+    public static String getAppServerHost() {
+        return getProperty(sAppHostName, false);
+    }
+
+    public static String getAppServerPort() {
+        return getProperty(sAppServerPort, false);
     }
 
     public static String getBatchServerUserName(int batchServerNo) {
