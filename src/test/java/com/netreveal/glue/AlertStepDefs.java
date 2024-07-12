@@ -383,6 +383,7 @@ public class AlertStepDefs {
     public void iRememberAssignedByAssignedToAndLastByFields() {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
         commonDataHolder.setAssignedToUser(page.getAssignedToUser());
         commonDataHolder.setAssignedByUser(page.getAssignedByUser());
     }
