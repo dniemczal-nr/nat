@@ -20,7 +20,7 @@ Feature: Project Specific - 383 - KYB & CDD Outbound Calls Timestamp Format
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
-    And I select value: "CDD-KYB" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Business Entity Review Complete" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
