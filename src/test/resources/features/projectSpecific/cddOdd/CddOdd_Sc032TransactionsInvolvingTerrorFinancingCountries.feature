@@ -4,6 +4,8 @@
 @cddOdd_Sc032TransactionInvolvingTerrorFinancingCountries
 
 Feature: [DNBPLATMIG-5897][CRR2024][NEW] SC032 Transactions involving terror-financing countries
+
+  # Feature file not relevant anymore due to DNBPLATMIG-6173
   
     # Prerequirements
 

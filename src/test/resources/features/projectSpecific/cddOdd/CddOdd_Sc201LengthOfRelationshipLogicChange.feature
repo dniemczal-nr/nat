@@ -99,7 +99,7 @@ Feature: [DNBPLATMIG-5823][CRR2024] SC201 Length of relationship logic change
 
     Examples:
       | custID              | rescoreComment          | scaledRiskValue | maximumRelationshipLength |
-      | DNNODNBPLATMIG58232 | DNBPLATMIG-5823 1 Cust2 | -0.68           | 47 months                 |
+      | DNNODNBPLATMIG58232 | DNBPLATMIG-5823 1 Cust2 | -0.68           | 48 months                 |
 
   @DNBPLATMIG-5823
   Scenario Outline: Running queries
