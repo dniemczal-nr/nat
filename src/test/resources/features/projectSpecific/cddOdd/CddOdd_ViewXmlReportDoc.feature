@@ -6,7 +6,6 @@
 Feature: [CRR 2024][DNBPLATMIG-6053] View XML Report Documentation
 
   @DNBPLATMIG-6053
-    @alamakota1
   Scenario Outline: Validation of presence of new values on View XML Report Page
     When I open environment
     And I log into application by login: "admin" and password: "password"
