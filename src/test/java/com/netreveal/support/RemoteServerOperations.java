@@ -96,10 +96,9 @@ public class RemoteServerOperations {
                 BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
                 channelExec.connect();
                 String line = reader.readLine();
-                System.out.println(line + " test");
+                System.out.println("Waiting for process to finish ...");
                 if (line != null) {
                     if (line.length() > 0) {
-                        System.out.println(line + " test 2");
                         foundSucces = line.contains("WlmImport.lst processed successfully");
                         if (line.contains("error")) {
                             return false;

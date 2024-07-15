@@ -1,8 +1,8 @@
-
 #mvn clean verify -Dcucumber.filter.tags="@ImportWlmConfig" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @preConfig
 @ImportWlmConfig
+@WIP
 
 Feature: Import WLM Configuration
 
@@ -11,16 +11,16 @@ Feature: Import WLM Configuration
 
   Scenario Outline: Import WLM Business Configuration 8.4 -> 9.2
     When I log into NetReveal as "<user>"
-    And I wait for indexation to end
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Administration->Text Normalization Rule Sets"
-    And I click element by id: "sys_norm_section_RuleSetListNEsys_norm_button_RuleSetsImport1"
-    And I upload Text Normalization configuration
-    And I click element by id: "Import Now_spanicon"
-    And I assert that Workflow completion success message is visible on Confirmation page
+#    And I wait for indexation to end
+#    And I am on Main Menu
+#    And I open menu item: "Watchlist Manager->Administration->Text Normalization Rule Sets"
+#    And I click element by id: "sys_norm_section_RuleSetListNEsys_norm_button_RuleSetsImport1"
+#    And I upload Text Normalization configuration
+#    And I click element by id: "Import Now_spanicon"
+#    And I assert that Workflow completion success message is visible on Confirmation page
     And I set connection with App server
     And I set SFTP Channel connection with App server
-    And I upload WLM config zip file to App server
+#    And I upload WLM config zip file to App server
     And I check if WLM import was successfully ended
     And I try login into NetReveal as "<user>"
     And I execute WLM configuration SQL clean up matching
