@@ -35,9 +35,9 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     And I assert that following action: "True hit - escalate to L2" is present on Alert Audit Log page
 
     Examples:
-      | user                                  | lastBy                                |
-      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
+      | user                            | lastBy                          |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_a_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit - escalate to l2
     When I log into NetReveal as "<user>"
@@ -54,12 +54,12 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     And I assert that "True hit - escalate to L2" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_local_analyst_maker_1  |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | 0100871_nm_l3_aml_officer_1          |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
+      | user                          |
+      | 0100871_nm_l1_analyst_maker_1 |
+      | 0100871_nm_l1_local_a_maker_1 |
+      | 0100871_nm_l1_supervisor_1    |
+      | 0100871_nm_l2_fiuac_ho_1      |
+      | 0100871_nm_l3_aml_officer_1   |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |

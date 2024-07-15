@@ -56,13 +56,13 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     And I assert that "Block L3" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_maker_1         |
-      | 0100871_nm_l1_local_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_local_a_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

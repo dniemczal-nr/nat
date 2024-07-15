@@ -19,7 +19,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | field           | value                         |
       | Alert ID        | WS%                           |
       | Active/Inactive | Active                        |
-      | Status          | To Be Escalated From L1 to L3 |
+      | Status          | To Be Escalated From L1 To L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
@@ -53,13 +53,13 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     And I assert that "Under Investigation L3" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_maker_1         |
-      | 0100871_nm_l1_local_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_local_a_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

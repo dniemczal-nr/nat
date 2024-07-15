@@ -19,7 +19,6 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Assigned to     | <assignToUser>  |
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
@@ -37,9 +36,9 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
     And I assert that following action: "False Positive" is present on Alert Audit Log page
 
     Examples:
-      | user                                | lastBy                              | assignToUser                        | reason   |
-      | 0100871_nm_l1_analyst_maker_2       | 0100871_nm_l1_analyst_maker_2       | 0100871_nm_l1_analyst_maker_2       | No Match |
-      | 0100871_nm_l1_local_analyst_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | 0100871_nm_l1_local_analyst_maker_1 | Other    |
+      | user                          | lastBy                        | reason   |
+      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2 | No Match |
+      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_a_maker_2 | Other    |
 
   Scenario Outline: Checking if user without enough permissions cannot perform false positive
     When I log into NetReveal as "<user>"
@@ -56,12 +55,12 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
     And I assert that "False Positive" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | 0100871_nm_l3_aml_officer_1           |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | 0100871_nm_l3_aml_officer_1     |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |
