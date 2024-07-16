@@ -73,37 +73,37 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachImportConfiguration() {
         String fileName = "text-normalization-config.xml";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachImportMatchExclusionConfiguration() {
         String fileName = "me-rules-config-export-2024-04-11-12h08m18s.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachImportSynonymsConfiguration() {
         String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfig92MergePart1() {
         String fileName = "filtering-config-92merge-2024-03-22.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfigFilteringConfig2() {
         String fileName = "filtering-config_2.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfig92MergePart2() {
         String fileName = "filtering-config-92merge2-2024-04-11.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
     }
 
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
