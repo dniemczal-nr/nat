@@ -34,8 +34,8 @@ Feature: 05 HO Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                                | assignedBy                          | action       | reason               |
-      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | Assign to me | Investigation Needed |
+      | user                          | assignedBy                    | action       | reason               |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
@@ -52,10 +52,10 @@ Feature: 05 HO Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                                 |
+      | 0100871_nm_l1_analyst_checker_1      |
+      | 0100871_nm_l1_supervisor_1           |
+      | 0100871_nm_l2_fiuac_ho_1             |
+      | nm_governance_2                      |
+      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_nm_qa_team_1                 |

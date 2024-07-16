@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_IC_07 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@T3_SP_A_IC_Workflows
-@T3_05_SP_A_IC_07
+@T3_SP_A_HO_Workflows
+@T3_05_SP_A_HO_07
   # DEL-07 Chapter: 2.3.3.10 - Only a partial test, to be tested manually
   # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO
 Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
@@ -33,7 +33,7 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following comment: "Test" is present on Alert Audit Log page
     And I assert that following reason: "Possible True Match" is present on Alert Audit Log page
     And I assert that following action: "Outcome and Reason" is present on Alert Audit Log page
 
