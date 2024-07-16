@@ -29,16 +29,15 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
-    And I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                    | assignToUser                  | reason               | action |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_2 | Investigation Needed | Assign |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_2 | Investigation Needed | Assign |
+      | user                                | assignedBy                          | assignToUser                        | reason               | action |
+      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |
+      | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"

@@ -41,11 +41,12 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                    | assignToUser                  | reason               | action |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_2 | Investigation Needed | Assign |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_2 | Investigation Needed | Assign |
+      | user                          | assignedBy                          | assignToUser                        | reason               | action |
+      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |

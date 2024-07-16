@@ -35,9 +35,9 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                    | action       | reason               |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | Assign to me | Investigation Needed |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_1 | Assign to me | Investigation Needed |
+      | user                          | assignedBy                          | action       | reason               |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | Assign to me | Investigation Needed |
+      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"

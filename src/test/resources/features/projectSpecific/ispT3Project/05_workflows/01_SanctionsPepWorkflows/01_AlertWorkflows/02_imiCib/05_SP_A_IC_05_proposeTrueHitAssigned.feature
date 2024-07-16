@@ -19,27 +19,26 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Assigned to     | <assignToUser>  |
       | Active/Inactive | Active          |
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "<action>"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignToUser                  | lastBy                        | reason          | action            |
-      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_2 | Suspected Match | Possible true hit |
-      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_2 | Suspected Match | Possible true hit |
+      | user                          | lastBy                              | reason          | action            |
+      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2       | Suspected Match | Possible True Hit |
+      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | Suspected Match | Possible True Hit |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
     When I log into NetReveal as "<user>"
