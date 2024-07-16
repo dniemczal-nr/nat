@@ -25,12 +25,12 @@ Feature: 05 SP Alert IC Workflows - 16 - Assign to L1 Supervisor on a Pending S&
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L1 supervisor"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<currentUser>"
     And I assert that the last updated by field is filled with "<currentUser>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be reviewed by supervisor" is present on Alert Audit Log page
     And I assert that following action: "Assign to L1 supervisor" is present on Alert Audit Log page
