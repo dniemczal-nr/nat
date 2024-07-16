@@ -1,6 +1,5 @@
 #mvn clean verify -Dtags="@TroubledUsersActivityCheck" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.155 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
-@Sanity4-2
 @TroubledUsersActivityCheck
 
 Feature: Check if the user is active
