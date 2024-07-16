@@ -24,12 +24,12 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L1"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Send back to L1" is present on Alert Audit Log page

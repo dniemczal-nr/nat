@@ -24,13 +24,13 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Close"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I save the alert ID in the file "qaReview.txt"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page

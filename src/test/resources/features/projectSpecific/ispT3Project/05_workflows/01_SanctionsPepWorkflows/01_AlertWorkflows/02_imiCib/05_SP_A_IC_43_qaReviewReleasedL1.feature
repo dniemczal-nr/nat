@@ -24,12 +24,12 @@ Feature: 05 SP Alert IC Workflows - 09 - QA Review a Released L1 S&P alert funct
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "QA Review"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "All" and Comment screen
     Then I assert that Alert status is "QA Review (WLM SP)"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "All" is present on Alert Audit Log page
     And I assert that following action: "QA Review" is present on Alert Audit Log page

@@ -24,13 +24,13 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign To L2"
-    And I click on stay on this alert checkbox
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Further Investigation Required" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that the alert is assigned to a "<assignToUser>" if it was unassigned
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further Investigation Required" is present on Alert Audit Log page
     And I assert that following action: "Assign To L2" is present on Alert Audit Log page

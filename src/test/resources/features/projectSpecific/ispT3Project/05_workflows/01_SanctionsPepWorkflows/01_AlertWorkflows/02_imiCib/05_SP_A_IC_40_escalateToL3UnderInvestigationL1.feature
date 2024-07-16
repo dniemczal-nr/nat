@@ -24,12 +24,12 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Escalate to L3"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "To Be Escalated From L1 to L3 (S)"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
     And I assert that following action: "Escalate to L3" is present on Alert Audit Log page

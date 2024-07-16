@@ -35,7 +35,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
-    And I choose "Stay on this alert" checkbox on Alert Details Page
     And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "<On RCA List>" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
@@ -57,6 +56,7 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I assert that the second alert's assignee did not change if the alert was assigned already
     # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
