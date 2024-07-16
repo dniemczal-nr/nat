@@ -10,15 +10,15 @@ import org.openqa.selenium.support.FindBy;
  */
 @SuppressWarnings("unused")
 public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
-    @FindBy(css = "#WLM_OutcomeActionFromAllMatches .cs-checkbox.ab-label.sr-only")
+    @FindBy(xpath = "//label[contains(@for, 'checkbox_WLM_OutcomeActionFromAllMatches__WLM_AddToExclusionListMass')]")
     private WebElement addToExclusionListLabel;
     @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_AddToExclusionListMass")
     private WebElement hiddenInputExcluded;
-    @FindBy(id = "#WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS")
+    @FindBy(id = "WLM_OutcomeReasonMass_tokenised_dropdown_WLM_OutcomeActionFromAllMatches_select_tokenised")
     private WebElement selectOutcome;
     @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_Outcome_CommentMass")
     private WebElement commentTextField;
-    @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1")
+    @FindBy(xpath = "//label[contains(@for, 'WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1')]")
     private WebElement stayOnThisAlertRadio;
     @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__0")
     private WebElement getNextAlertRadio;
@@ -26,6 +26,13 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
     private WebElement saveButton;
     @FindBy(id = "WLM_OutcomeActionFromAllMatchesWLM_ClosePopup10")
     private WebElement cancelButton;
+    @FindBy(id = "WLM_OutcomeReasonMass_tokenised_dropdown_WLM_OutcomeActionFromAllMatches")
+    private WebElement areaOutcome;
+    @FindBy(css = ".chosen-search-input.default")
+    private WebElement areaOutcomeWritable;
+    @FindBy(css = ".chosen-results > li")
+    private WebElement firstOption;
+
 
     public static OutcomePage initOutcomePage() {
         return new OutcomePage().get();
@@ -40,7 +47,9 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
     }
 
     public OutcomePage selectOutcomeByText(String toSelect) {
-        utils.chooseValueFromSelectDropdown(selectOutcome, toSelect);
+        areaOutcome.click();
+        areaOutcomeWritable.sendKeys(toSelect);
+        firstOption.click();
         return this;
     }
 

@@ -17,6 +17,9 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[1]/textarea")
     private WebElement lastComment;
 
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[2]/textarea")
+    private WebElement secondLastComment;
+
     @FindBy(xpath = "//input[contains(@title, 'Date From')]")
     private WebElement dateFrom;
 
@@ -27,7 +30,13 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement lastAction;
 
     public String getLastComment() {
+        System.out.println(lastComment.getText());
         return lastComment.getText();
+    }
+
+    public String getSecondLastComment() {
+        System.out.println(secondLastComment.getText());
+        return secondLastComment.getText();
     }
 
     public String getLastReason() {

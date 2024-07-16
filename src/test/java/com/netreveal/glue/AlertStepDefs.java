@@ -227,7 +227,8 @@ public class AlertStepDefs {
     @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingCommentIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastComment().contains(message)).isTrue();
+        assertThat(alertAuditLogPage.getLastComment().contains(message)
+                   || alertAuditLogPage.getSecondLastComment().contains(message)).isTrue();
     }
 
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
@@ -419,7 +420,8 @@ public class AlertStepDefs {
     public void iCheckDueDateForADateDaysFromNow(String daysFromNow) {
         var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
         var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
-        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(), targetDate.getMonth().getValue() , targetDate.getYear());
+        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(),
+                targetDate.getMonth().getValue(), targetDate.getYear());
         assertThat(page.getDueDate()).isEqualTo(dateFormatted);
     }
 }

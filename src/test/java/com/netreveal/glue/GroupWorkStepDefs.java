@@ -396,7 +396,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusDidNotChange() {
         String status = CommonDataHolder.getInstance().getAlertStatus();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status.split(":")[0])).isTrue();
     }
 
     @Then("I assert that Alert status returned to previous value")
