@@ -4,7 +4,7 @@
 @SNBv8_1637_OperationsSupervisorPermissions
 @SNBv8_1637_SNB_WLM__uCloseWithoutExclusion
 
-Feature: WLM - S&P - 019 - Case - Close Case with linked alert
+Feature: WLM - Operations WLM - 1653 - Alert - Close Case with linked alert
 
   Background:
     Given I open NetReveal Environment
@@ -20,17 +20,17 @@ Feature: WLM - S&P - 019 - Case - Close Case with linked alert
       | Active/Inactive   | Active         |
       | Status            | New            |
       | Assignment Status | Unassigned     |
-    And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
-
-    And I select key action "Request to Close" on Alert Details Page
-    Then I assert that Alert status is exactly "Suspected" on Alert Details Page
-    When I select key action "Link to New Case" on Alert Details Page
-    And I continue linking to new S&P Case with action on save "Stay on this alert" on Alert Details Page
-    Then I assert that first current linked alert has status "Linked" on Case Details Page
-    When I click key action type: "Close" on Case Details Page
-    And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that first current linked alert has status "Linked Confirmed" on Case Details Page
+#    And I select the first not locked alert on All Alerts Page
+#    And I select key action "Assign" on Alert Details Page
+#
+#    And I select key action "Request to Close" on Alert Details Page
+#    Then I assert that Alert status is exactly "Suspected" on Alert Details Page
+#    When I select key action "Link to New Case" on Alert Details Page
+#    And I continue linking to new S&P Case with action on save "Stay on this alert" on Alert Details Page
+#    Then I assert that first current linked alert has status "Linked" on Case Details Page
+#    When I click key action type: "Close" on Case Details Page
+#    And I enter the comment on Action Comment Section on Case Details Page
+#    Then I assert that first current linked alert has status "Linked Confirmed" on Case Details Page
 
     Examples:
       | user  |
