@@ -28,5 +28,5 @@ Feature: WLM - TS - 006 - Alert - Confirm to Reject action
     And I assert that Alert status is exactly "Failed Rejected" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Failed |
+      | user      | status |
+      | rbi-admin | Failed |

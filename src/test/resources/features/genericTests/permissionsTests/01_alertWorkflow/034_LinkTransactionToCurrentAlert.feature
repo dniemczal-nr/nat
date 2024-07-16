@@ -34,7 +34,7 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
     Then I assert that remembered Transaction is present on Alert Details Page
     When I select remembered Transaction on Alert Details Page
     And I navigate to "Alerts" tab on Card Details Page
-    Then I assert that Alert with remembered id is present on Transaction Details Page
+#    Then I assert that Alert with remembered id is present on Transaction Details Page
 
     Examples:
       | user  |

@@ -28,5 +28,5 @@ Feature: WLM - TS - 002 - Alert - Fail key action
     And I assert that Alert status is exactly "Failed" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Hit    |
+      | user      | status |
+      | rbi-admin | Hit    |

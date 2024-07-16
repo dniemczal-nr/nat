@@ -13,15 +13,15 @@ Feature: CDD - 016 - Customer - Link To Existing Case Action on Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Type/Sub-Type   | CDD                       |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Inactive                  |
-      | Status          |                           |
-    And I filter results by "Status" column with "Closed - Rejected" value
+      | field           | value             |
+      | Type/Sub-Type   | CDD               |
+      | Date From       | 01/01/2000        |
+      | Active/Inactive | Inactive          |
+      | Status          | Closed - Rejected |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Case" on CDD Alert Details Page
     And I continue linking to existing Case action with action on save "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Linked"
 

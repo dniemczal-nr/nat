@@ -28,5 +28,5 @@ Feature: WLM - TS - 007 - Alert - Confirm to Correct action
     And I assert that Alert status is exactly "Confirm to Correct" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Failed |
+      | user      | status |
+      | rbi-admin | Failed |

@@ -28,5 +28,5 @@ Feature: WLM - TS - 004 - Alert - Request Fail action
     And I assert that Alert status is exactly "Approve Fail" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | Hit    |
+      | user      | status |
+      | rbi-admin | Hit    |

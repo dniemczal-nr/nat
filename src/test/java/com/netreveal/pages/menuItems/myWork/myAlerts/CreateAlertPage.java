@@ -14,13 +14,16 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement description;
 
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDate;
+
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement alertScore;
 
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
@@ -31,6 +34,12 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
+    }
+
+    public void fillDueDate(String dueDateValue) {
+        dueDate.click();
+        dueDate.clear();
+        dueDate.sendKeys(dueDateValue);
     }
 
     public void fillCreateAlertFirstFields(CreateAlert createAlert) {
@@ -44,6 +53,9 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     public void fillCreateAlertSecondFields(CreateAlert createAlert) {
         waits.waitForElementVisibility(alertScore);
         alertScore.sendKeys(createAlert.getScore());
+        String dueDate = createAlert.getDueDate();
+        dueDate = dueDate.equals("default") ? utils.getSampleDueDate() : dueDate;
+        fillDueDate(dueDate);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

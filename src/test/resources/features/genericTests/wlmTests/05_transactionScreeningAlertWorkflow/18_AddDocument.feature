@@ -29,5 +29,5 @@ Feature: WLM - TS - 018 - Alert - Add Document
     Then I assert that remembered document is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |

@@ -13,13 +13,13 @@ Feature: CDD - 014 - Customer - Re-work the CDD Alert with Recommended To Reject
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Type/Sub-Type   | CDD                       |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          |                           |
-    And I filter results by "Status" column with "Recommend to Reject" value
+    Then I assert that I am on the "Generic" screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value               |
+      | Type/Sub-Type   | CDD                 |
+      | Date From       | 01/01/2000          |
+      | Active/Inactive | Active              |
+      | Status          | Recommend to Reject |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Rework" on CDD Alert Details Page
     And I continue last action by clicking Save on Alert Details Page

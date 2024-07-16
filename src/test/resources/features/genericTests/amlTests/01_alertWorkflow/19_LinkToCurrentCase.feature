@@ -30,7 +30,7 @@ Feature: AML - 019 - Alert - Link an Alert to current Case
       | Status          | <status>                  |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
-    And I select key action "Link to Current Case" on Alert Details Page
+    And I select key action "Link to Current Case" on AML Alert Details Page
     And I continue linking to current Case action with action on save "Go to case details" on Alert Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I search remembered Alert ID using subsearcher on Case Details Page

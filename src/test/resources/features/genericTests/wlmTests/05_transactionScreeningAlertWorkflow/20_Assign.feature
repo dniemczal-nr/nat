@@ -30,5 +30,5 @@ Feature: WLM - TF - 020 - Alert - Assign
     Then I assert that Alert is assigned to user "System User" on SL Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user      |
+      | rbi-admin |

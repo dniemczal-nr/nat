@@ -35,7 +35,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
         String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
         HttpClient httpClient = HttpClient.newHttpClient();
-
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToGetToken()))
                 .headers("Content-Type", "application/x-www-form-urlencoded", "Authorization", "Basic " + encodedKeys)
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
@@ -44,12 +43,13 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             root = jsonMapper.readTree(response.body().toString());
-            if (root.get("error").asText() != null) {
+            if (root.has("error")) {
                 throw new RuntimeException("Response ERROR description:" + root.get("error_description").asText());
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        System.out.println(root.get("access_token").asText());
         return root.get("access_token").asText();
     }
 
@@ -97,6 +97,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        System.out.println(responseInfo);
         scenarioDataContainer.putMap("responseInfo", responseInfo);
     }
 }

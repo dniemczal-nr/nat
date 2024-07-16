@@ -9,7 +9,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
@@ -26,8 +25,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
+    private WebElement firstUserFromList;
+
     @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
     private WebElement mainCustomerId;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
+    private WebElement firstRowStatus;
 
     @FindBy(xpath = "//span[contains(@id,'ontextSwitch')]/img/parent::span")
     private WebElement chooseViewDropdown;
@@ -190,7 +195,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
-    private WebElement firstCheckboxButton;
+    private WebElement firstNotLockedAlertCheckbox;
 
     @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")
     private WebElement firstCddCheckbox;
@@ -308,6 +313,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
+
+    @FindBy(xpath = "//a[contains(@title, 'Select Generic View')]")
+    private WebElement switchToGenericView;
 
     @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
@@ -712,8 +720,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void chooseFirstAlertCheckBox() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+    public void chooseFirstNotLockedAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertCheckbox);
     }
 
     public void linkAlertToCurrentCase() {
@@ -872,7 +880,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseFirstAlertCheckBoxAllAlertsPage() {
-        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlertCheckbox);
     }
 
     public void assignIconByClickinIcon() {
@@ -1128,7 +1136,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(massAssignButton);
         searchEimUsername.sendKeys(username);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
         provideActionComment();
     }
 
@@ -1145,6 +1153,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         if (!pageView.equals("View: Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
+        }
+        return true;
+    }
+
+    public boolean assertThatIAmOnGenericScreen() {
+        String pageView = allAlertPageViewButton.getText();
+        if (!pageView.equals("View: Generic")) {
+            waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
+            waits.waitForElementToBeClickableAndClick(switchToGenericView);
         }
         return true;
     }
@@ -1167,22 +1184,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public boolean assertThatFirstAlertStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        WebElement firstRowStatus =
-                driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
         String firstStatus = firstRowStatus.getText();
-        String expectedStatus = status;
-        return (firstStatus.equals(expectedStatus));
+        return (firstStatus.equals(status));
     }
 
     public void fillSearchMainCustomerIdField(String id) {
         mainCustomerId.clear();
         mainCustomerId.sendKeys(id);
-    }
-
-    public void selectTheFirstCddCheckbox() {
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].scrollIntoView(true);", firstCddCheckbox);
-        wait.until(ExpectedConditions.elementToBeClickable(firstCddCheckbox));
-        firstCddCheckbox.click();
     }
 }

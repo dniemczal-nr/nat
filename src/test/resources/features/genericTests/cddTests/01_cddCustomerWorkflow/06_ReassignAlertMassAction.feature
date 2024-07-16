@@ -17,14 +17,14 @@ Feature: CDD - 006 - Customer - Reassign alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    Then I assert that I am on the Watch List Manager screen on All Alerts Page
-    Then I filter the result by "Under Investigation" status on All Alerts Page
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value      |
-      | Created Between/From | 01/01/2020 |
-      | Active/Inactive      | Active     |
-      | Type/Sub-Type        | CDD - ODD  |
-    Then I select first checkbox on CDD All Alerts Page
+      | field                | value               |
+      | Created Between/From | 01/01/2020          |
+      | Active/Inactive      | Active              |
+      | Type/Sub-Type        | CDD - ODD           |
+      | Status               | Under Investigation |
+    Then I select first not locked Alert checkbox on All Alerts Page
     Then I assign alert to "Cdd Supervisor*" using Mass Action Assign on the CDD All Alerts Page
     And I add and save comment on the Reason and Comment page
     And I select the first not locked CDD Alert on the All Alerts Page

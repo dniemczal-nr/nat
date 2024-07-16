@@ -21,6 +21,7 @@ Feature: AML - 001 - Alert - Create an Alert
       | Description       | BEST                      |
       | Organization Unit | Europe                    |
       | Score             | 55                        |
+      | Due Date          | default                   |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Triage" on Alert Details Page
 

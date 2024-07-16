@@ -13,15 +13,15 @@ Feature: CDD - 018 - Customer - Unlink Action on Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the "Generic" screen on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Type/Sub-Type   | CDD                       |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          |                           |
-    And I filter results by "Status" column with "Linked" value
+      | field           | value      |
+      | Type/Sub-Type   | CDD - ODD  |
+      | Date From       | 01/01/2000 |
+      | Active/Inactive | Active     |
+      | Status          | Linked     |
     And I select the first available alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
+    And I select key action "Unlink" on CDD Alert Details Page
     And I continue unlinking action on Alert Details Page
     Then I assert that Alert status is "Closed - Rejected"
 

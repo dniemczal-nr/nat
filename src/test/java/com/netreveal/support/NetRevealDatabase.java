@@ -1,27 +1,19 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 
 import java.sql.*;
 import java.util.ArrayList;
 
-public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
+public class NetRevealDatabase implements IDatabase {
 
     private ResultSet resultSet;
     private Connection connection;
+    private static NetRevealDatabase netRevealDatabase;
 
-    public static NetRevealDatabase initNetRevealDatabase() {
-        return new NetRevealDatabase().get();
-    }
-
-    public void loadDbDriver() {
-        try {
-            Class.forName(Config.getDBDriverName());
-        } catch (Exception e) {
-            System.out.println("Error loadDbDriver");
-            ErrHandler.handleErr(e);
-        }
+    public static NetRevealDatabase initDatabase() {
+        netRevealDatabase = netRevealDatabase == null ? new NetRevealDatabase() : netRevealDatabase;
+        return netRevealDatabase;
     }
 
     public void executeSqlUpdateQuery(String[] a) {
@@ -37,8 +29,12 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
     }
 
+    public void commit() throws SQLException {
+        connection.commit();
+        System.out.println("Transaction committed successfully.");
+    }
+
     public void setConnection() {
-        loadDbDriver();
         if (connection == null) {
             try {
                 connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
@@ -63,6 +59,17 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void executeUpdateQuery(String query) {
+        try {
+            setConnection();
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            statement.executeUpdate(query);
         } catch (Exception e) {
             e.printStackTrace();
         }

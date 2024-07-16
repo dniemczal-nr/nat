@@ -242,7 +242,7 @@ public class GroupWorkStepDefs {
     @When("^I link Alert to current Case on All Alerts Page$")
     public void iLinkAlertToCurrentCaseOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToCurrentCase();
         allAlertsPage.provideActionComment();
     }
@@ -321,14 +321,14 @@ public class GroupWorkStepDefs {
     @When("^I am linking Alert to new Case Mass Action$")
     public void iAmLinkingAlertToNewCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToNewCase();
     }
 
     @When("^I am linking Alert to Existing Case Mass Action$")
     public void iAmLinkingAlertToNewExistingCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.linkAlertToExistingCase();
     }
 
@@ -343,7 +343,7 @@ public class GroupWorkStepDefs {
     @When("^I select alert and choose icon link Alert to existing Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToExistingCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.chooseLinkAlertToExistingCaseIcon();
     }
 
@@ -368,7 +368,7 @@ public class GroupWorkStepDefs {
     @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
@@ -1180,10 +1180,10 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
     }
 
-    @When("^I select first alert checkbox on All Alerts Page$")
+    @When("^I select first not locked Alert checkbox on All Alerts Page$")
     public void iSelectFirstAlertCheckboxOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.chooseFirstNotLockedAlertCheckBox();
     }
 
     @When("^I send Notification to \"(.*)\" on All Alerts Page \\(Mass Action\\)$")
@@ -1243,16 +1243,28 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToSpecifiedTabInEntitiesTab(tabName);
     }
 
-    @Then("^I assert that remembered Account is present on Alert Details Page$")
-    public void iAssertThatRememberedAccountIsPresentOnAlertDetailsPage() {
+    @Then("^I assert that remembered Account ID is present on Alert Details Page$")
+    public void iAssertThatRememberedAccountIdIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedAccountIdPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Account Number is present on Alert Details Page$")
+    public void iAssertThatRememberedAccountNumberIsPresentOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedAccountNumberPresent()).isTrue();
     }
 
     @When("^I select remembered Account on Alert Details Page$")
     public void iSelectRememberedAccountOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectRememberedAccount();
+    }
+
+    @When("^I select remembered Account Number on Alert Details Page$")
+    public void iSelectRememberedAccountNumberOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectRememberedAccountNumber();
     }
 
     @When("^I link Account To current Alert in Account tab on Alert Details Page$")
@@ -1407,7 +1419,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered Account is not present in Accounts Tab on Alert Details Page$")
     public void iAssertThatRememberedAccountIsNotPresentInAccountsTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedAccountPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedAccountIdPresent()).isFalse();
     }
 
     @When("^I get first available Transaction Id in Transactions Tab on Alert Details Page$")
@@ -1492,6 +1504,12 @@ public class GroupWorkStepDefs {
     public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
+    }
+
+    @When("^I check if first attached document Trash icon is disabled on Alert Details Page$")
+    public void iCheckIfFirstAttachedDocumentTrashIconIsDisabledOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.checkFirstDisabledDocumentTrashIcon();
     }
 
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
@@ -1842,6 +1860,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
     }
 
+    @Then("I assert that Import completion success message is visible on Confirmation page")
+    public void iAssertThatImportCompletionSuccessMessageIsVisibleConfirmationPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isImportSuccessMsgPresent()).isTrue();
+    }
+
     @Then("I assert that Workflow completion success message is visible on Alert Details Page")
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1881,7 +1905,13 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+        alertDetailsManualPage.selectWlmAlertKeyAction(keyAction);
+    }
+
+    @When("I select key action {string} on AML Alert Details Page")
+    public void iSelectKeyActionOnAmlAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyActionAml(keyAction);
     }
 
     @When("I select key action {string} and reason {string} on RBI Alert Details Page")
@@ -2310,10 +2340,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectAssignToMeLink();
     }
 
-    @Then("I assert that I am on the Watch List Manager screen on All Alerts Page")
-    public void iAssertThatIAmOnTheWatchListManagerScreenOnAllAlertsPage() {
+    @Then("I assert that I am on the {string} screen on All Alerts Page")
+    public void iAssertThatIAmOnTheScreenOnAllAlertsPage(String viewName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+        if (viewName.equals("Watch List Manager")) {
+            assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+        } else {
+            assertThat(allAlertsPage.assertThatIAmOnGenericScreen()).isTrue();
+        }
     }
 
     @When("I go to the the Audit Log on Alert Details Page")
@@ -2330,14 +2364,14 @@ public class GroupWorkStepDefs {
         }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
-                .getActionFromAuditLog());
-        assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
-                .getStatusBeforeFromAuditLog());
-        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
-                .getStatusAfterFromAuditLog());
-        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
-                .getAuditReasonFromLog());
+        assertThat(alertDetailsManualPage
+                .getActionFromAuditLog()).isEqualTo(list.get(0).get("Action"));
+        assertThat(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog()).isEqualTo(list.get(0).get("Status Before"));
+        assertThat(alertDetailsManualPage
+                .getStatusAfterFromAuditLog()).isEqualTo(list.get(0).get("Status After"));
+        assertThat(alertDetailsManualPage
+                .getAuditReasonFromLog()).isEqualTo(list.get(0).get("Reason"));
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")
@@ -2382,15 +2416,9 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
     }
 
-    @Then("I select first checkbox on CDD All Alerts Page")
-    public void iSelectFirstCheckboxOnCddAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectTheFirstCddCheckbox();
-    }
-
     @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
     public void iAssignAlertToUsingMassActionAssignOnTheCddAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.assignUserMassActionCDD(user);
+        alertDetailsManualPage.assignUserCddMassAction(user);
     }
 }

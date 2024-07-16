@@ -11,20 +11,21 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
-    private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appHostName = System.getProperty(appHostnameKey);
+    private static final String appPort = System.getProperty(appPortKey);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
     public static void setCustomPropertiesFileName() {
-        String customPropertiesFilePath = "src/test/resources/config/customEnvironments";
+        String customPropertiesFilePath = "src/test/resources/config/";
         if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
             properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
         }
     }
 
     private static ResourceBundle getResourceBundle() {
+        System.out.println(appTestEnvironment);
         setCustomPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
@@ -54,8 +55,8 @@ public class Config {
             bundle = getResourceBundle();
         }
         if (withAppHostNamePrefix) {
-            value = bundle.getString(appHostName + "." + s);
-            System.out.println("Property Loaded: '" + appHostName + "." + s + "=" + value + "'");
+            value = bundle.getString(getAppHostName() + "." + s);
+            System.out.println("Property Loaded: '" + getAppHostName() + "." + s + "=" + value + "'");
         } else {
             value = bundle.getString(s);
             System.out.println("Property Loaded: '" + s + "=" + value + "'");
@@ -64,13 +65,13 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = "http://" + getAppHostName() + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }
@@ -85,6 +86,10 @@ public class Config {
 
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
+    }
+
+    public static String getWlmConfigFolderOnAppServerPath() {
+        return sWlmConfigFolderOnAppServerPath;
     }
 
     public static String getAcquisitionDoneFolderOnBatchServerPath() {
@@ -127,6 +132,10 @@ public class Config {
         return sTestDataFolderPath;
     }
 
+    public static String getStandardListsFolderPath() {
+        return sStandardListsFolderPath;
+    }
+
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
     }
@@ -159,6 +168,18 @@ public class Config {
         return getProperty(sDBPassword, false);
     }
 
+    public static String getAutoTestDBConnectString() {
+        return getProperty(sAutoTestDBConnectionString, false);
+    }
+
+    public static String getAutoTestDBUserName() {
+        return getProperty(sAutoTestDBUsername, false);
+    }
+
+    public static String getAutoTestDBPassword() {
+        return getProperty(sAutoTestDBPassword, false);
+    }
+
     public static String getDBDriverName() {
         return getProperty(Constants.sDBDriverName, false);
     }
@@ -184,9 +205,14 @@ public class Config {
         return getProperty(sRestApiUrlToProcessRtMessage, false);
     }
 
-    public static String getAppPort() {
-        return appPort;
+    public static String getAppHostName() {
+        return appHostName != null ? appHostName : getProperty(sAppHostName, false);
     }
+
+    public static String getAppPort() {
+        return appPort != null ? appPort : getProperty(sAppPort, false);
+    }
+
 
     public static String getSvnUsername() {
         return getProperty(sSVNUsername, false);
@@ -230,6 +256,18 @@ public class Config {
 
     public static String getUserDataDefaultPassword() {
         return getProperty(sUserDataDefaultPassword, false);
+    }
+
+    public static String getAppServerUserName() {
+        return getProperty(sAppServerUserName, false);
+    }
+
+    public static String getAppServerHost() {
+        return getProperty(sAppHostName, false);
+    }
+
+    public static String getAppServerPort() {
+        return getProperty(sAppServerPort, false);
     }
 
     public static String getBatchServerUserName(int batchServerNo) {

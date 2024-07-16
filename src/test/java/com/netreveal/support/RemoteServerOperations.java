@@ -6,9 +6,7 @@ import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +37,7 @@ public class RemoteServerOperations {
         try {
             session.connect();
         } catch (JSchException e) {
+            e.printStackTrace();
             throw new RuntimeException(e.getMessage());
         }
     }
@@ -55,6 +54,74 @@ public class RemoteServerOperations {
         } catch (JSchException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void executeBashScript(String dbUsername, int part) throws JSchException {
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+            channelExec.setCommand("bash " + "/home/ec2-user/Execute_Beast_SQL.sh " + dbUsername + " " + part);
+            InputStream output = channelExec.getInputStream();
+            BufferedReader reader = new BufferedReader(new InputStreamReader(output));
+            channelExec.connect();
+            System.out.print(reader.readLine());
+            System.out.print(reader.readLine());
+            System.out.print(reader.readLine());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (channelExec != null) {
+                channelExec.disconnect();
+            }
+        }
+    }
+
+    public Boolean checkWlmImportSuccess() throws JSchException, InterruptedException {
+        boolean foundSucces = false;
+        int timeout = 0;
+        while (!foundSucces) {
+            setConnection(Config.getAppServerUserName(),
+                    Config.getAppServerHost(), Integer.parseInt(Config.getAppServerPort()),
+                    Config.getBatchServerPrivateKeyLocalPath(1));
+            try {
+                sftpChannel = (ChannelSftp) session.openChannel("sftp");
+                sftpChannel.connect();
+                logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
+            } catch (JSchException e) {
+                throw new RuntimeException(e);
+            }
+            ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+            try {
+
+                channelExec.setCommand("grep -E 'WlmImport.lst processed successfully|error' /opt/NetReveal_UI_1/logs/importexport.log");
+                BufferedReader reader = new BufferedReader(new InputStreamReader(channelExec.getInputStream()));
+                channelExec.connect();
+                String line = reader.readLine();
+                System.out.println("Waiting for process to finish ...");
+                if (line != null) {
+                    if (line.length() > 0) {
+                        foundSucces = line.contains("WlmImport.lst processed successfully");
+                        if (line.contains("error")) {
+                            return false;
+                        }
+                    }
+                }
+            } catch (JSchException | IOException e) {
+                throw new RuntimeException(e);
+            } finally {
+                if (channelExec != null) {
+                    channelExec.disconnect();
+                }
+                if (sftpChannel != null) {
+                    sftpChannel.disconnect();
+                }
+            }
+            if (timeout >= 135) {
+                return false;
+            }
+            Thread.sleep(1000 * 120);
+            timeout++;
+        }
+        return true;
     }
 
     public void disconnectSftpChannel() {

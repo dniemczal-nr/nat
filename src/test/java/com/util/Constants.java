@@ -8,9 +8,9 @@ public class Constants {
     public static final String appTestEnvironmentKey = "application.environment";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "rbiv92.qa.ui.1.fs.caws.local";
-    public static final String sDefaultAppPort = "8080";
-    public static final String sDefaultTestEnvironment = "stg";
+    public static final String sAppHostName = "appHostName";
+    public static final String sAppPort = "appPort";
+    public static final String sDefaultTestEnvironment = "qa1";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
@@ -19,6 +19,10 @@ public class Constants {
     public static final String sDBUsername = "DbUsername";
     public static final String sDBPassword = "DbPassword";
     public static final String sDBDriverName = "DbDriverName";
+
+    public static final String sAutoTestDBConnectionString = "AutoTestDbConnectionString";
+    public static final String sAutoTestDBUsername = "AutoTestDbUsername";
+    public static final String sAutoTestDBPassword = "AutoTestDbPassword";
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
@@ -44,12 +48,12 @@ public class Constants {
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
-
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
-
+    public static final String sAppServerUserName = "appServerUserName";
+    public static final String sAppServerPort = "appServerPort";
     public static final String sBatchServerUserName2 = "batchServerUserName2";
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
@@ -59,10 +63,13 @@ public class Constants {
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
+    public static final String sWlmConfigFolderOnAppServerPath = "/opt/NetReveal_UI_1/conf/importexport";
+
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sStandardListsFolderPath = "./testFiles/watchlist/standardLists";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sAccountTestFilesPath = sTestDataAcquisitionFolderPath + "/ACCOUNTS";

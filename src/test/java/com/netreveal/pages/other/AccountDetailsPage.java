@@ -82,6 +82,36 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//a[contains(@class,'disabled')][contains(@id,'interactiveListTable')][contains(text(),'Next')]")
     private WebElement disabledNextPageButton;
 
+    @FindBy(xpath = "//div[contains(@id, 'EntityAlertsSearch')]//span[contains(@class, 'collapse')]")
+    private WebElement expandAlertsSearchArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertSubjectSearch')]")
+    private WebElement searchAlertIdField;
+
+    @FindBy(xpath = "//span[contains(@id,'clear')]")
+    private WebElement clearButton;
+
+    public void expandAlertsSearchSection() {
+        if (!searchAlertIdField.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(expandAlertsSearchArrow);
+        }
+    }
+
+    public void searchRememberedAlertIdOnAccountDetails() {
+        waits.waitForElementVisibility(searchAlertIdField);
+        waits.waitForElementToBeClickable(searchAlertIdField);
+        searchAlertIdField.clear();
+        searchAlertIdField.sendKeys(scenarioDataContainer.getValue("alertId"));
+        if (utils.isElementPresent(searchButton)) {
+            searchButton.click();
+            waits.waitForProcessingToFinish(processingTable);
+        }
+    }
+
+    public void clickClearButtonToClearSearchCriteria() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
     public void navigateToTab(String tab) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tab + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -192,14 +222,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
                 + "/span/following-sibling::a";
         boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
-        if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-        } else {
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            found = utils.isElementPresent(By.xpath(path));
-        }
         while (nextPagePresent && !found) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
@@ -208,11 +230,20 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
-
             }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+            if (!found) {
+                goToNextPage.click();
+                Thread.sleep(3000);
+                nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+            }
+        }
+        if (caseName.length() > 25) {
+            String displayedCaseName = caseName.substring(0, 25);
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+        } else {
+            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+            found = utils.isElementPresent(By.xpath(path));
         }
         return found;
     }

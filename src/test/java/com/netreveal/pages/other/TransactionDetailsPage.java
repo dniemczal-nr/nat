@@ -43,8 +43,11 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//img[@src='/netreveal/imgs/LinkNewCases.png']")
     private WebElement linkTransactionToNewCaseButton;
 
-    @FindBy(xpath = "//input[contains(@title,'Case Name')]")
+    @FindBy(xpath = "//input[contains(@id,'NameCreateCase')]")
     private WebElement caseNameField;
+
+    @FindBy(xpath = "//td[contains(@id,'Cases_NAME')]/input[contains(@id,'ViewLinkedCases')]")
+    private WebElement caseLinkedNameFilter;
 
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
@@ -121,11 +124,13 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
-        caseNameField.sendKeys(scenarioDataContainer.getValue("caseName"));
-        utils.wait(3);
+        caseLinkedNameFilter.clear();
+        waits.waitForElementVisibility(firstEntityRow);
+        caseLinkedNameFilter.sendKeys(scenarioDataContainer.getValue("caseName"));
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        waits.waitForSeconds("8");
         boolean found;
         found = utils.isElementPresent(By.xpath(path));
         return found;
