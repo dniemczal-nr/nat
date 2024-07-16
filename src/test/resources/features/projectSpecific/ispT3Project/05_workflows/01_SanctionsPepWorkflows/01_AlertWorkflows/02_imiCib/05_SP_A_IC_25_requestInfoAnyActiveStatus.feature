@@ -22,7 +22,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Request info"
+    And I select key action type: "Request Info"
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
     And I assert that the assigner did not change if the alert was assigned already

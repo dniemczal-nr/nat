@@ -23,6 +23,7 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Send back to L1"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
