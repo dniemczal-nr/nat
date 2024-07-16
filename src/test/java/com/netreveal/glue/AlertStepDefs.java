@@ -412,7 +412,7 @@ public class AlertStepDefs {
         try {
             page.changeDueDate(targetDate).clickUpdate();
         } catch (WebDriverException e) {
-            page.openManagamentTab().changeDueDate(targetDate).clickUpdate();
+            page.openManagamentTab().openManagamentTab().changeDueDate(targetDate).clickUpdate();
         }
     }
 

@@ -30,14 +30,15 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Release L1" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                          | reason                                      |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Match Closed as False Positive and Excluded |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_a_checker_1 | Match Closed as False Positive              |
+      | user                            | lastBy                                | reason                                      |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Match Closed as False Positive and Excluded |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | Match Closed as False Positive              |
 
   Scenario Outline: Checking if user without enough permissions cannot perform release L1
     When I log into NetReveal as "<user>"
