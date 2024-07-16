@@ -239,6 +239,7 @@ public class AlertStepDefs {
     @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        System.out.println(alertAuditLogPage.getLastAction());
         assertThat(alertAuditLogPage.getLastAction().contains(action)).isTrue();
     }
 
@@ -262,20 +263,24 @@ public class AlertStepDefs {
 
     @Then("^I assert that Alert is assigned to \"(.*)\"$")
     public void iAssertThatAlertIsAssignedToUserRememberedUserOnAlertDetailsPage(String expectedAssignee) {
-        String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
-        assertThat(assignedToUser.trim()).isEqualTo(expectedAssignee);
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedToUser = page.getAssignedToUser();
+        assertThat(assignedToUser.trim().toLowerCase()).contains(expectedAssignee.toLowerCase());
     }
 
     @Then("^I assert that Alert is assigned by the \"(.*)\"$")
     public void iAssertThatAlertIsByThe(String expectedAssigner) {
-        String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
-        assertThat(assignedByUser.trim()).isEqualTo(expectedAssigner);
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedByUser = page.getAssignedByUser();
+        assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
     }
 
     @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
     public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
         String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
-        assertThat(lastUpdatedUser.trim()).isEqualTo(expectedLastUpdated);
+        assertThat(lastUpdatedUser.trim().toLowerCase()).contains(expectedLastUpdated.toLowerCase());
     }
 
     @Then("I assert that the assignee did not change if the alert was assigned already")

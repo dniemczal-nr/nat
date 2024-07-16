@@ -2263,6 +2263,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.goToAuditLogPage();
     }
 
+    @When("I go to audit log on WLM alert")
+    public void iGoToAuditLogOnWlmAlert() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickAuditLogWlmAlert();
+    }
+
     @Then("I assert that Audit log contains the following data on the Alert Details Page:")
     public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
             DataTable dataTable) {

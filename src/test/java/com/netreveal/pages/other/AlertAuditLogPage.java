@@ -14,16 +14,16 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         return new AlertAuditLogPage().get();
     }
 
-    @FindBy(xpath = "(//td[contains(@class, 'COMMENT')])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[1]/textarea")
     private WebElement lastComment;
 
     @FindBy(xpath = "//input[contains(@title, 'Date From')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "(//td[contains(@class, 'REASON')])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'Reason')])[1]/span")
     private WebElement lastReason;
 
-    @FindBy(xpath = "(//td[contains(@class, 'ACTION')])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[1]/span")
     private WebElement lastAction;
 
     public String getLastComment() {
