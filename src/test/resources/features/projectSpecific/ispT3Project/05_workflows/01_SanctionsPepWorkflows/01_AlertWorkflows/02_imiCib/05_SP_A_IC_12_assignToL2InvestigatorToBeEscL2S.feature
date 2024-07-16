@@ -30,13 +30,14 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
     And I assert that following action: "Assign to L2" is present on Alert Audit Log page
 
     Examples:
-      | user                     | lastBy                   | assignToUser |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | nmL2FiuacHo2 |
+      | user                     | lastBy                   | assignToUser             |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L2 investigator
     When I log into NetReveal as "<user>"
