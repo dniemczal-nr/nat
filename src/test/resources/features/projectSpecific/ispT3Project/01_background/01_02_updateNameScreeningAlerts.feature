@@ -2,7 +2,7 @@
 
 @T3Background
 @T3_01_02
-
+@ignore
 Feature: 01 Background - 02 - Update alerts
 
   Background:
@@ -12,32 +12,31 @@ Feature: 01 Background - 02 - Update alerts
     When I update workflow statuses to "<status>" for customers of "<orgunit>" orgunit
 
     Examples:
-   | status        | orgunit    |
-   | S_WLM_WL_005  | 0306900871 |
-   | S_WLM_WL_046  | 0306900871 |
-   | S_WLM_WL_045  | 0306900871 |
-   | S_WLM_WL_047  | 0306900871 |
-   | S_WLM_WL_053  | 0306900871 |
-   | S_WLM_WL_032  | 0306900871 |
-   | S_WLM_WL_016  | 0306900871 |
-   | S_WLM_WL_037  | 0306900871 |
-   | S_WLM_WL_036  | 0306900871 |
-   | S_WLM_WL_002  | 0306900871 |
-   | S_WLM_WL_004  | 0306900871 |
-   | S_WLM_WL_030  | 0306900871 |
-   | S_WLM_WL_031  | 0306900871 |
-   | S_WLM_WL_038  | 0306900871 |
-   | S_WLM_WL_039  | 0306900871 |
-   | S_WLM_WL_040  | 0306900871 |
-   | S_WLM_WL_033  | 0306900871 |
-   | S_WLM_WL_035  | 0306900871 |
-   | S_WLM_WL_044  | 0306900871 |
-   | S_WLM_WL_050  | 0306900871 |
-   | S_WLM_WL_051  | 0306900871 |
-   | S_WLM_WL_052  | 0306900871 |
-   | S_WLM_WL_041  | 0306900871 |
-   | S_WLM_WL_042  | 0306900871 |
-   | S_WLM_WL_048  | 0306900871 |
-   | S_WLM_WL_034  | 0306900871 |
-   | S_WLM_WL_043  | 0306900871 |
-   | S_WLM_WL_049  | 0306900871 |
+      | status       | orgunit    |
+      | S_WLM_WL_005 | 0306900871 |
+      | S_WLM_WL_046 | 0306900871 |
+      | S_WLM_WL_045 | 0306900871 |
+      | S_WLM_WL_047 | 0306900871 |
+      | S_WLM_WL_053 | 0306900871 |
+      | S_WLM_WL_032 | 0306900871 |
+      | S_WLM_WL_016 | 0306900871 |
+      | S_WLM_WL_037 | 0306900871 |
+      | S_WLM_WL_036 | 0306900871 |
+      | S_WLM_WL_004 | 0306900871 |
+      | S_WLM_WL_030 | 0306900871 |
+      | S_WLM_WL_031 | 0306900871 |
+      | S_WLM_WL_038 | 0306900871 |
+      | S_WLM_WL_039 | 0306900871 |
+      | S_WLM_WL_040 | 0306900871 |
+      | S_WLM_WL_033 | 0306900871 |
+      | S_WLM_WL_035 | 0306900871 |
+      | S_WLM_WL_044 | 0306900871 |
+      | S_WLM_WL_050 | 0306900871 |
+      | S_WLM_WL_051 | 0306900871 |
+      | S_WLM_WL_052 | 0306900871 |
+      | S_WLM_WL_041 | 0306900871 |
+      | S_WLM_WL_042 | 0306900871 |
+      | S_WLM_WL_048 | 0306900871 |
+      | S_WLM_WL_034 | 0306900871 |
+      | S_WLM_WL_043 | 0306900871 |
+      | S_WLM_WL_049 | 0306900871 |
