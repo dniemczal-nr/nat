@@ -73,11 +73,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     public void fillRequiredToAttachImportConfiguration() {
 
-
+        System.out.println("Current working directory: " + System.getProperty("user.dir"));
         List<String> command = new ArrayList<>();
         command.add("tree /var/jenkins_home/workspace/BEAST-WLM-Import-OnDemand/CLIENT_SERVER_NAME/beast/testFiles");
         String fileName = "text-normalization-config.xml";
-        executeCommand(command.toString());
+        // Execute the command
+        executeCommand(String.join(" ", command));
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
         uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
