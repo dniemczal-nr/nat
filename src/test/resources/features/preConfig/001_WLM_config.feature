@@ -2,7 +2,7 @@
 
 @preConfig
 @ImportWlmConfig
-  @WIP
+
 
 Feature: Import WLM Configuration
 

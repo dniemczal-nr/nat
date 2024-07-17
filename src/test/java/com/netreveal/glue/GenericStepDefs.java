@@ -20,6 +20,7 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.InputStreamReader;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -73,37 +74,65 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachImportConfiguration() {
         String fileName = "text-normalization-config.xml";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        List<String> command = new ArrayList<>();
+        command.add("tree");
+        command.add("/var/jenkins_home/workspace/BEAST-WLM-Import-OnDemand/CLIENT_SERVER_NAME/beast/testFiles");
+
+        executeCommand(command.toString());
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+    }
+
+    private static void executeCommand(String command) {
+        try {
+            Process process = Runtime.getRuntime().exec(command);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            while ((line = errorReader.readLine()) != null) {
+                System.err.println(line);
+            }
+
+            int exitCode = process.waitFor();
+            System.out.println("Exit Code: " + exitCode);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void fillRequiredToAttachImportMatchExclusionConfiguration() {
         String fileName = "me-rules-config-export-2024-04-11-12h08m18s.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachImportSynonymsConfiguration() {
         String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfig92MergePart1() {
         String fileName = "filtering-config-92merge-2024-03-22.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfigFilteringConfig2() {
         String fileName = "filtering-config_2.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
     public void fillRequiredToAttachConfig92MergePart2() {
         String fileName = "filtering-config-92merge2-2024-04-11.zip";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("testFiles/preConfig" + File.separator + fileName));
+        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
     }
 
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
