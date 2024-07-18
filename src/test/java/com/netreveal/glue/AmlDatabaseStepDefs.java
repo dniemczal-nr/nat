@@ -1,7 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.DatabaseDataHandler;
-import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
