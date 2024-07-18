@@ -2,7 +2,7 @@
 
 @preConfig
 @ImportWlmConfig
-
+  @WIP
 
 Feature: Import WLM Configuration
 
@@ -81,6 +81,7 @@ Feature: Import WLM Configuration
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
     And I click element by id: "popup_SYSWLMAP_ProcessingGroupsrow0__SYSWLMAP_Model_Publish__SYSWLMAP_PublishModel"
     And I click element by id: "SYSWLMAP_PublishModelSYSWLMAP_PublishModel10_spanicon"
+    And I wait for indexation to end
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
     And I click element by id: "popup_SYSWLMAP_ModelVersionsrow1__SYSWLMAP_BuildIndexes__SYSWLMAP_Bulid_Indexes"

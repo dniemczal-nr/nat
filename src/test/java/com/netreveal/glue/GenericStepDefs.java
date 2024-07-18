@@ -20,7 +20,6 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.io.InputStreamReader;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -71,52 +70,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         return file.getAbsolutePath();
     }
 
-    public void logDirectoryContents(String dirPath) {
-        File dir = new File(dirPath);
-        if (dir.exists() && dir.isDirectory()) {
-            System.out.println("Listing contents of: " + dirPath);
-            String[] files = dir.list();
-            if (files != null) {
-                for (String file : files) {
-                    System.out.println(file);
-                }
-            }
-        } else {
-            System.out.println("Directory does not exist or is not a directory: " + dirPath);
-        }
-    }
-
     public void fillRequiredToAttachImportConfiguration() {
-
-        System.out.println("Current working directory: " + System.getProperty("user.dir"));
         String fileName = "text-normalization-config.xml";
-        // Execute the command
-        logDirectoryContents("/var/jenkins_home/workspace/BEAST-WLM-Import-OnDemand/CLIENT_SERVER_NAME/beast/testFiles/preConfig");
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    private static void executeCommand(String command) {
-        try {
-            Process process = Runtime.getRuntime().exec(command);
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
-
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-
-            while ((line = errorReader.readLine()) != null) {
-                System.err.println(line);
-            }
-
-            int exitCode = process.waitFor();
-            System.out.println("Exit Code: " + exitCode);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        uploadFile.sendKeys(Config.getAppServerUserName() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachImportMatchExclusionConfiguration() {

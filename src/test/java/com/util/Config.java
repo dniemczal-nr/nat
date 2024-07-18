@@ -152,6 +152,10 @@ public class Config {
         return sRealTimeMessagesFolderPath;
     }
 
+    public static String getWlmConfigFolderPath() {
+        return sWlmConfigFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
