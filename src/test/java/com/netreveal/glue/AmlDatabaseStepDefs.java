@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.DatabaseDataHandler;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -49,7 +50,8 @@ public class AmlDatabaseStepDefs {
     }
 
     @Then("I assert that the number of detections is at least for the following customer, scenario and model")
-    public void iAssertThatTheNumberOfDetectionsIsAtLeastForTheFollowingCustomerScenarioAndModel(List<List<String>> cusDetScModel) {
+    public void iAssertThatTheNumberOfDetectionsIsAtLeastForTheFollowingCustomerScenarioAndModel(List<List<String>> cusDetScModel, String smModel) {
+        String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
         List<String> myCusDetScModel = cusDetScModel.get(0);
         String query = """
                 select
@@ -58,7 +60,8 @@ public class AmlDatabaseStepDefs {
                 where view_id = '%s'
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
-                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), model);
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_DETECTED"));
         assertThat(result).isTrue();
