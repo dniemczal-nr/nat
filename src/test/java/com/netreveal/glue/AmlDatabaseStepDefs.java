@@ -44,9 +44,9 @@ public class AmlDatabaseStepDefs {
                 myMonitorDefinition.get(2),
                 myMonitorDefinition.get(3),
                 myMonitorDefinition.get(4));
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeInsertStatementAndCommit(query);
-        System.out.println(query);
     }
 
     @Then("I assert that the number of detections is at least for the following customer, scenario and model")
