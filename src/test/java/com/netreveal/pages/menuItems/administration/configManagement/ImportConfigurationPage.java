@@ -44,32 +44,32 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
 
     public void fillRequiredToAttachImportConfiguration() {
         String fileName = "text-normalization-config.xml";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachImportMatchExclusionConfiguration() {
         String fileName = "me-rules-config-export-2024-04-11-12h08m18s.zip";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachImportSynonymsConfiguration() {
         String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachConfig92MergePart1() {
         String fileName = "filtering-config-92merge-2024-03-22.zip";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachConfig92MergePart2() {
         String fileName = "filtering-config-92merge2-2024-04-11.zip";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachConfigFilteringConfig2() {
         String fileName = "filtering-config_2.zip";
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void clickOnUsersToImportCheckbox() {
