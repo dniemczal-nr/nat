@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import com.util.Config;
@@ -866,6 +867,49 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
     }
+
+    @Then("^I upload Text Normalization configuration")
+    public void iUploadTextNormalizationConfiguration() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachImportConfiguration();
+    }
+
+    @Then("^I upload match exclusion configuration")
+    public void iUploadMatchExclusionConfiguration() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachImportMatchExclusionConfiguration();
+    }
+
+    @Then("^I upload Synonyms configuration")
+    public void iUploadSynonymsConfiguration() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachImportSynonymsConfiguration();
+    }
+
+    @Then("^I upload 92 WLM config merge file part 1")
+    public void iUpload92WlmConfigMergeFilePart1() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfig92MergePart1();
+    }
+
+    @Then("^I upload WLM config 2")
+    public void iUploadWlmConfig2() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfigFilteringConfig2();
+    }
+
+    @Then("^I upload 92 WLM config merge file part 2")
+    public void iUpload92WlmConfigMergeFilePart2() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachImportConfiguration();
+    }
+
+    @Then("^I upload 92 WLM config merge IBL file")
+    public void iUpload92WlmConfigMergeIBLsFile() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfig92MergePart2();
+    }
+
 
     @Then("^I see at least: \"([^\"]*)\" rows in section name: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName) {
