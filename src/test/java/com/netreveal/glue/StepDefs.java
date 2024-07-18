@@ -136,7 +136,7 @@ public class StepDefs {
                 .filter(n -> Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)
                 .collect(Collectors.toCollection(HashSet::new));
-
+        //
         HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
                 .filter(n -> !Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)

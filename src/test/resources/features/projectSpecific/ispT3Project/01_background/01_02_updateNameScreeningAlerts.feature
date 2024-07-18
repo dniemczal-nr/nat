@@ -2,7 +2,7 @@
 
 @T3Background
 @T3_01_02
-@ignore
+
 Feature: 01 Background - 02 - Update alerts
 
   Background:
