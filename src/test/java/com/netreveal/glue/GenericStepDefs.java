@@ -73,7 +73,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void fillRequiredToAttachImportConfiguration() {
         String fileName = "text-normalization-config.xml";
         WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
-        uploadFile.sendKeys(Config.getAppServerUserName() + File.separator + fileName);
+        uploadFile.sendKeys(Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
     public void fillRequiredToAttachImportMatchExclusionConfiguration() {
