@@ -87,7 +87,8 @@ public class AmlDatabaseStepDefs {
         String query = """
                 update ISP_DATA_LABEL_PARAMETERS
                 set '%s' = '%s'
-                where ORGANISATIONAL_UNIT like '%s'""".formatted(myMonitorDefinition.get(0),
+                where ORGANISATIONAL_UNIT like '%s'
+                """.formatted(myMonitorDefinition.get(0),
                 myMonitorDefinition.get(1),
                 myMonitorDefinition.get(2));
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
