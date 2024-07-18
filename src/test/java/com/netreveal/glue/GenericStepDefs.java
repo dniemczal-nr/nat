@@ -901,7 +901,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I upload 92 WLM config merge file part 2")
     public void iUpload92WlmConfigMergeFilePart2() {
         ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
-        importConfigurationPage.fillRequiredToAttachImportConfiguration();
+        importConfigurationPage.fillRequiredToAttachConfig92MergePart2();
     }
 
     @Then("^I upload 92 WLM config merge IBL file")
@@ -909,7 +909,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.fillRequiredToAttachConfig92MergePart2();
     }
-
 
     @Then("^I see at least: \"([^\"]*)\" rows in section name: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName) {

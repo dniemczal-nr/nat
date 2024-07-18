@@ -2,8 +2,6 @@ package com.netreveal.pages.menuItems.administration.configManagement;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
-import io.cucumber.java.en.Then;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -56,28 +54,22 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
 
     public void fillRequiredToAttachImportSynonymsConfiguration() {
         String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]");
-
+        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]");
     }
 
     public void fillRequiredToAttachConfig92MergePart1() {
         String fileName = "filtering-config-92merge-2024-03-22.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    public void fillRequiredToAttachConfigFilteringConfig2() {
-        String fileName = "filtering-config_2.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
     }
 
     public void fillRequiredToAttachConfig92MergePart2() {
         String fileName = "filtering-config-92merge2-2024-04-11.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
+        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
+    }
+
+    public void fillRequiredToAttachConfigFilteringConfig2() {
+        String fileName = "filtering-config_2.zip";
+        utils.passFileUsingChooseFileButton(Config.getWlmConfigFolderPath() + File.separator + fileName,"//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]");
     }
 
     public void clickOnUsersToImportCheckbox() {
