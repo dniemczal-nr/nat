@@ -65,49 +65,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.get(environment);
     }
 
-    public String getFilePathByFormat(String filePath) {
-        File file = new File(filePath);
-        return file.getAbsolutePath();
-    }
-
-    public void fillRequiredToAttachImportConfiguration() {
-
-        System.out.println("Current working directory: " + System.getProperty("user.dir"));
-        String fileName = "text-normalization-config.xml";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_norm_section_Import__sys_wlm_field_ListImport')]"));
-        uploadFile.sendKeys("/var/jenkins_home/workspace/BEAST-WLM-Import-OnDemand/CLIENT_SERVER_NAME/beast/testFiles/preConfig" + File.separator + fileName);
-    }
-
-    public void fillRequiredToAttachImportMatchExclusionConfiguration() {
-        String fileName = "me-rules-config-export-2024-04-11-12h08m18s.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMAP_importMEConfiguration__SYSWLMAP_importMEConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    public void fillRequiredToAttachImportSynonymsConfiguration() {
-        String fileName = "synonyms-config-export-2024-04-11-12h10m36s.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'SYSWLMPP_importSynonymsConfiguration__SYSWLMPP_importSynonymsConf_entireFilePath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    public void fillRequiredToAttachConfig92MergePart1() {
-        String fileName = "filtering-config-92merge-2024-03-22.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    public void fillRequiredToAttachConfigFilteringConfig2() {
-        String fileName = "filtering-config_2.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
-    public void fillRequiredToAttachConfig92MergePart2() {
-        String fileName = "filtering-config-92merge2-2024-04-11.zip";
-        WebElement uploadFile = driver.findElement(By.xpath("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]"));
-        uploadFile.sendKeys(getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName));
-    }
-
     @When("^I log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
         int loginAtempts = 0;
@@ -898,41 +855,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             executor.executeScript("arguments[0].click();", element);
         }
         iWaitForProcessingEnd();
-    }
-
-    @Then("^I upload Text Normalization configuration")
-    public void iUploadTextNormalizationConfiguration() {
-        fillRequiredToAttachImportConfiguration();
-    }
-
-    @Then("^I upload match exclusion configuration")
-    public void iUploadMatchExclusionConfiguration() {
-        fillRequiredToAttachImportMatchExclusionConfiguration();
-    }
-
-    @Then("^I upload Synonyms configuration")
-    public void iUploadSynonymsConfiguration() {
-        fillRequiredToAttachImportSynonymsConfiguration();
-    }
-
-    @Then("^I upload 92 WLM config merge file part 1")
-    public void iUpload92WlmConfigMergeFilePart1() {
-        fillRequiredToAttachConfig92MergePart1();
-    }
-
-    @Then("^I upload WLM config 2")
-    public void iUploadWlmConfig2() {
-        fillRequiredToAttachConfigFilteringConfig2();
-    }
-
-    @Then("^I upload 92 WLM config merge file part 2")
-    public void iUpload92WlmConfigMergeFilePart2() {
-        fillRequiredToAttachConfig92MergePart2();
-    }
-
-    @Then("^I upload 92 WLM config merge IBL file")
-    public void iUpload92WlmConfigMergeIBLsFile() {
-        fillRequiredToAttachConfig92MergePart2();
     }
 
     @Then("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
