@@ -44,7 +44,6 @@ public class AmlDatabaseStepDefs {
                 myMonitorDefinition.get(2),
                 myMonitorDefinition.get(3),
                 myMonitorDefinition.get(4));
-        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeInsertStatementAndCommit(query);
     }
@@ -91,6 +90,7 @@ public class AmlDatabaseStepDefs {
                 """.formatted(myMonitorDefinition.get(0),
                 myMonitorDefinition.get(1),
                 myMonitorDefinition.get(2));
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeInsertStatementAndCommit(query);
 
