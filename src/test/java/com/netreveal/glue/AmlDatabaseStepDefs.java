@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.DatabaseDataHandler;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -80,4 +81,18 @@ public class AmlDatabaseStepDefs {
         assertThat(result).isTrue();
     }
 
+    @When("^I update ISP_DATA_LABEL_PARAMETERS for following org unit")
+    public void iUpdateISPdataLabelParameters(List<List<String>> monitorDefinition, String smOrgUnit) {
+        String orgUnit = Config.getOrgunit() == null ? smOrgUnit : Config.getOrgunit();
+        List<String> myMonitorDefinition = monitorDefinition.get(0);
+        String query = """
+                update ISP_DATA_LABEL_PARAMETERS
+                set '%s' = '%s'
+                where ORGANISATIONAL_UNIT like '%s'""".formatted(myMonitorDefinition.get(0),
+                myMonitorDefinition.get(1),
+                myMonitorDefinition.get(Integer.parseInt(orgUnit)));
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.executeInsertStatementAndCommit(query);
+
+    }
 }
