@@ -92,7 +92,7 @@ public class AmlDatabaseStepDefs {
                 myMonitorDefinition.get(2));
         System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        databaseDataHandler.executeInsertStatementAndCommit(query);
+        databaseDataHandler.executeUpdateStatementAndCommit(query);
 
     }
 }
