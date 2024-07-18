@@ -90,7 +90,7 @@ public class AmlDatabaseStepDefs {
                 set '%s' = '%s'
                 where ORGANISATIONAL_UNIT like '%s'""".formatted(myMonitorDefinition.get(0),
                 myMonitorDefinition.get(1),
-                myMonitorDefinition.get(Integer.parseInt(orgUnit)));
+                myMonitorDefinition.get(2));
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.executeInsertStatementAndCommit(query);
 
