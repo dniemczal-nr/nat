@@ -9,7 +9,7 @@ Feature: 05 Testing all scenarios - Detection check
     Given I set connection with SMBD server
 
   Scenario Outline: I verify that th customer has desired detections present
-    Then I assert that the number of detections is at least for the following customer, scenario and model
+    Then I assert that the number of detections is at least for the following customer, scenario and model "given"
       | <viewID> | <scenarioPrefix> |
 
     Examples:

@@ -49,7 +49,7 @@ public class AmlDatabaseStepDefs {
         databaseDataHandler.executeInsertStatementAndCommit(query);
     }
 
-    @Then("I assert that the number of detections is at least for the following customer, scenario and model")
+    @Then("I assert that the number of detections is at least for the following customer, scenario and model \"([^\"]*)\"$")
     public void iAssertThatTheNumberOfDetectionsIsAtLeastForTheFollowingCustomerScenarioAndModel(List<List<String>> cusDetScModel, String smModel) {
         String model = Config.getAmlConfig() == null ? smModel : Config.getAmlConfig();
         List<String> myCusDetScModel = cusDetScModel.get(0);
