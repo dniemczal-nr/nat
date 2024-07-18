@@ -82,8 +82,7 @@ public class AmlDatabaseStepDefs {
     }
 
     @When("^I update ISP_DATA_LABEL_PARAMETERS for following org unit")
-    public void iUpdateISPdataLabelParameters(List<List<String>> monitorDefinition, String smOrgUnit) {
-        String orgUnit = Config.getOrgunit() == null ? smOrgUnit : Config.getOrgunit();
+    public void iUpdateISPdataLabelParameters(List<List<String>> monitorDefinition) {
         List<String> myMonitorDefinition = monitorDefinition.get(0);
         String query = """
                 update ISP_DATA_LABEL_PARAMETERS
