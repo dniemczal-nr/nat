@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.DatabaseDataHandler;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -58,7 +59,7 @@ public class AmlDatabaseStepDefs {
                 where view_id = '%s'
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
-                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), Config.getAmlConfig());
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_DETECTED"));
         assertThat(result).isTrue();
