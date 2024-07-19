@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@DS01_Dets -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @B4AmlAll
-
+@06False_DetectionCheck
 Feature: 06 Testing all scenarios - Unwanted detections check
 
   Background:
