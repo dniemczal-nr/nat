@@ -22,6 +22,12 @@ Feature: Import WLM Configuration
     And I set SFTP Channel connection with App server
     And I upload WLM config zip file to App server
     And I check if WLM import was successfully ended
+
+    Examples:
+      | user      |
+      | admin     |
+
+  Scenario Outline: Import WLM Configuration
     And I try login into NetReveal as "<user>"
     And I execute WLM configuration SQL clean up matching
     And I am on Main Menu
