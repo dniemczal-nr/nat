@@ -1,9 +1,10 @@
 @all
-@cdd_odd
+#@cdd_odd
 @P1
 @CddOdd_ScalingMethodChange
 Feature: [DNBPLATMIG-5825][CRR2024] Transaction contributions scaling method change
 
+  # Adding to not working features due to the issue with refreshing materialized view
 
   @DNBPLATMIG-5825
   Scenario Outline: Perform inserts into database

@@ -11,6 +11,7 @@ Feature: [CRR 2024][DNBPLATMIG-6053] View XML Report Documentation
     And I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
+    And I click on column header with label: "Score Date" to sort
     And I click on link in row: "1" in field "cell_DNB_XML_Report" in section name: "Customer CDD Risk History"
     Then I see value: "<incomeName> (Classification Instance)" in field: "pairLeft2"
     And I see value: "<incomeName>:" in field: "pairLeft"

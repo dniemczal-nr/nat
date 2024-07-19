@@ -57,6 +57,7 @@ public class GroupWorkStepDefs {
     public void iSeeAtLeastRowsInAuditLogSection(String rowNumber) {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
+
     /**
      * Exemplary usage:
          | field           | value                     |
@@ -65,7 +66,6 @@ public class GroupWorkStepDefs {
         | Status          | New                       |
         | Type/Sub-Type   | AML - Suspicious Activity |
      */
-
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
