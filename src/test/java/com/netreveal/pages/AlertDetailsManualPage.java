@@ -847,8 +847,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'CloseReject")
     private WebElement closeRejectButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'Request to Close")
+    private WebElement requestToCloseButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'Close Without Exclusion")
+    private WebElement closeWithoutExclusionButton;
+
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
+
+    @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
+    private Select groupDropdownForSearchUser;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2438,6 +2447,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Close Reject":
                 keyAction(closeRejectButton);
                 break;
+            case "Request to Close":
+                keyAction(requestToCloseButton);
+                break;
+            case "Close Without Exclusion":
+                keyAction(closeWithoutExclusionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2913,6 +2928,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         searchEimUserInput.clear();
         searchEimUserInput.sendKeys(user);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+    }
+
+    public void searchForUserAndGroupToAssignTo(String user, String group) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        groupDropdownForSearchUser.selectByVisibleText(group);
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
