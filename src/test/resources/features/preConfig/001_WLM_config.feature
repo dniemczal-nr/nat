@@ -28,7 +28,9 @@ Feature: Import WLM Configuration
       | admin     |
 
   Scenario Outline: Import WLM Configuration
-    And I try login into NetReveal as "<user>"
+    When I log into NetReveal as "<user>"
+    And I set connection with App server
+    And I set SFTP Channel connection with App server
     And I execute WLM configuration SQL clean up matching
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Import WLM config"
