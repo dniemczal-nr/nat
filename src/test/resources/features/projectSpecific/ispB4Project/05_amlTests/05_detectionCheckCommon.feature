@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=@DS01_Dets -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @B4AmlAll
-  @05_DetectionCheck
+@05_DetectionCheck
 
 Feature: 05 Testing all scenarios - Detection check
 
@@ -10,169 +10,169 @@ Feature: 05 Testing all scenarios - Detection check
 
   Scenario Outline: I verify that the given customer has desired detections present
     Then I assert that the number of detections is at least for the following customer, scenario and model
-      | <viewID> | <scenarioPrefix> | <smId> |
+      | <viewID> | <scenarioPrefix> |
 
     Examples:
-      | viewID              | scenarioPrefix | smId |
-      | AUTO_DS01HO_P01     | DS01           | 3400 |
-      | AUTO_DS01HO_P02     | DS01           | 3400 |
-      | AUTO_DS02HO_P01_ACC | DS02           | 3400 |
-      | AUTO_DS02HO_P02_ACC | DS02           | 3400 |
-      | AUTO_DS03HO_P01     | DS03           | 3400 |
-      | AUTO_DS03HO_P02     | DS03           | 3400 |
-      | AUTO_DS04HO_P01     | DS04           | 3400 |
-      | AUTO_DS04HO_P02     | DS04           | 3400 |
-      | AUTO_DS04HO_P03     | DS04           | 3400 |
-      | AUTO_DS05HO_P01     | DS05           | 3400 |
-      | AUTO_DS05HO_P02     | DS05           | 3400 |
-      | AUTO_DS06HO_P01     | DS06           | 3400 |
-      | AUTO_DS06HO_P02     | DS06           | 3400 |
-      | AUTO_DS06HO_P03     | DS06           | 3400 |
-      | AUTO_DS06HO_P04     | DS06           | 3400 |
-      | AUTO_DS06HO_P05     | DS06           | 3400 |
-      | AUTO_DS07HO_P01     | DS07           | 3400 |
-      | AUTO_DS07HO_P02     | DS07           | 3400 |
-      | AUTO_DS07HO_P03     | DS07           | 3400 |
-      | AUTO_DS07HO_P04     | DS07           | 3400 |
-      | AUTO_DS07HO_P05     | DS07           | 3400 |
-      | AUTO_DS08HO_P01     | DS08           | 3400 |
-      | AUTO_DS08HO_P02     | DS08           | 3400 |
-      | AUTO_DS08HO_P03     | DS08           | 3400 |
-      | AUTO_DS08HO_P04     | DS08           | 3400 |
-      | AUTO_DS09HO_P01     | DS09           | 3400 |
-      | AUTO_DS09HO_P02     | DS09           | 3400 |
-      | AUTO_DS09HO_P03     | DS09           | 3400 |
-      | AUTO_DS09HO_P04     | DS09           | 3400 |
-      | AUTO_DS10HO_P01     | DS10           | 3400 |
-      | AUTO_DS10HO_P02     | DS10           | 3400 |
-      | AUTO_DS10HO_P03     | DS10           | 3400 |
-      | AUTO_DS10HO_P04     | DS10           | 3400 |
-      | AUTO_DS11HO_P01     | DS11           | 3400 |
-      | AUTO_DS11HO_P02     | DS11           | 3400 |
-      | AUTO_DS11HO_P03     | DS11           | 3400 |
-      | AUTO_DS12HO_P01     | DS12           | 3400 |
-      | AUTO_DS12HO_P02     | DS12           | 3400 |
-      | AUTO_DS12HO_P03     | DS12           | 3400 |
-      | AUTO_DS13HO_P01     | DS13           | 3400 |
-      | AUTO_DS13HO_P02     | DS13           | 3400 |
-      | AUTO_DS14HO_P01     | DS14           | 3400 |
-      | AUTO_DS15HO_P01     | DS15           | 3400 |
-      | AUTO_DS15HO_P02     | DS15           | 3400 |
-      | AUTO_DS15HO_P03     | DS15           | 3400 |
-      | AUTO_DS16HO_P01     | DS16           | 3400 |
-      | AUTO_DS16HO_P02     | DS16           | 3400 |
-      | AUTO_DS16HO_P03     | DS16           | 3400 |
-      | AUTO_DS16HO_P04     | DS16           | 3400 |
-      | AUTO_DS16HO_P05     | DS16           | 3400 |
-      | AUTO_DS16HO_P06     | DS16           | 3400 |
-      | AUTO_DS16HO_P07     | DS16           | 3400 |
-      | AUTO_DS16HO_P08     | DS16           | 3400 |
-      | AUTO_DS16HO_P09     | DS16           | 3400 |
-      | AUTO_DS17HO_P01     | DS17           | 3400 |
-      | AUTO_DS17HO_P02     | DS17           | 3400 |
-      | AUTO_DS17HO_P03     | DS17           | 3400 |
-      | AUTO_DS17HO_P04     | DS17           | 3400 |
-      | AUTO_DS17HO_P05     | DS17           | 3400 |
-      | AUTO_DS17HO_P06     | DS17           | 3400 |
-      | AUTO_DS17HO_P07     | DS17           | 3400 |
-      | AUTO_DS18HO_P01     | DS18           | 3400 |
-      | AUTO_DS18HO_P02     | DS18           | 3400 |
-      | AUTO_DS18HO_P03     | DS18           | 3400 |
-      | AUTO_DS18HO_P04     | DS18           | 3400 |
-      | AUTO_DS18HO_P05     | DS18           | 3400 |
-      | AUTO_DS18HO_P06     | DS18           | 3400 |
-      | AUTO_DS18HO_P07     | DS18           | 3400 |
-      | AUTO_DS20HO_P01     | DS20           | 3400 |
-      | AUTO_DS20HO_P02     | DS20           | 3400 |
-      | AUTO_DS21HO_P01_ACC | DS21           | 3400 |
-      | AUTO_DS21HO_P02_ACC | DS21           | 3400 |
-      | AUTO_DS21HO_P03_ACC | DS21           | 3400 |
-      | AUTO_DS22HO_P01     | DS22           | 3400 |
-      | AUTO_DS23HO_P01     | DS23           | 3400 |
-      | AUTO_DS24HO_P01     | DS24           | 3400 |
-      | AUTO_DS24HO_P02     | DS24           | 3400 |
-      | AUTO_DS24HO_P03     | DS24           | 3400 |
-      | AUTO_DS25HO_P01     | DS25           | 3400 |
-      | AUTO_DS25HO_P02     | DS25           | 3400 |
-      | AUTO_DS25HO_P03     | DS25           | 3400 |
-      | AUTO_DS25HO_P04     | DS25           | 3400 |
-      | AUTO_DS25HO_P05     | DS25           | 3400 |
-      | AUTO_DS26HO_P01     | DS26           | 3400 |
-      | AUTO_DS26HO_P02     | DS26           | 3400 |
-      | AUTO_DS26HO_P03     | DS26           | 3400 |
-      | AUTO_DS26HO_P04     | DS26           | 3400 |
-      | AUTO_DS26HO_P05     | DS26           | 3400 |
-      | AUTO_DS27HO_P01     | DS27           | 3400 |
-      | AUTO_DS27HO_P02     | DS27           | 3400 |
-      | AUTO_DS27HO_P03     | DS27           | 3400 |
-      | AUTO_DS27HO_P04     | DS27           | 3400 |
-      | AUTO_DS27HO_P05     | DS27           | 3400 |
-      | AUTO_DS28HO_P01     | DS28           | 3400 |
-      | AUTO_DS28HO_P02     | DS28           | 3400 |
-      | AUTO_DS28HO_P03     | DS28           | 3400 |
-      | AUTO_DS28HO_P04     | DS28           | 3400 |
-      | AUTO_DS28HO_P05     | DS28           | 3400 |
-      | AUTO_DS29HO_P01     | DS29           | 3400 |
-      | AUTO_DS29HO_P02     | DS29           | 3400 |
-      | AUTO_DS30aFB_P01    | DS30a          | 3400 |
-      | AUTO_DS30bFB_P01    | DS30b          | 3400 |
-      | AUTO_DS31HO_P01     | DS31           | 3400 |
-      | AUTO_DS32HO_P01     | DS32           | 3400 |
-      | AUTO_DS32HO_P02     | DS32           | 3400 |
-      | AUTO_DS32HO_P03     | DS32           | 3400 |
-      | AUTO_DS33HO_P01     | DS33           | 3400 |
-      | AUTO_DS33HO_P02     | DS33           | 3400 |
-      | AUTO_DS33HO_P03     | DS33           | 3400 |
-      | AUTO_DS33HO_P04     | DS33           | 3400 |
-      | AUTO_DS34HO_P01     | DS34           | 3400 |
-      | AUTO_DS34HO_P02     | DS34           | 3400 |
-      | AUTO_DS34HO_P03     | DS34           | 3400 |
-      | AUTO_DS34HO_P04     | DS34           | 3400 |
-      | AUTO_DS35HO_P01     | DS35           | 3400 |
-      | AUTO_DS35HO_P02     | DS35           | 3400 |
-      | AUTO_DS36HO_P01     | DS36           | 3400 |
-      | AUTO_DS36HO_P02     | DS36           | 3400 |
-      | AUTO_DS36HO_P03     | DS36           | 3400 |
-      | AUTO_DS37HO_P01     | DS37           | 3400 |
-      | AUTO_DS37HO_P02     | DS37           | 3400 |
-      | AUTO_DS37HO_P03     | DS37           | 3400 |
-      | AUTO_DS38FB_P01     | DS38           | 3400 |
-      | AUTO_DS38FB_P02     | DS38           | 3400 |
-      | AUTO_DS39FB_P01     | DS39           | 3400 |
-      | AUTO_DS39FB_P02     | DS39           | 3400 |
-      | AUTO_DS39FB_P03     | DS39           | 3400 |
-      | AUTO_DS50HO_P01     | DS50           | 3400 |
-      | AUTO_DS50HO_P02     | DS50           | 3400 |
-      | AUTO_DS50HO_P03     | DS50           | 3400 |
-      | AUTO_DS51HO_P01     | DS51           | 3400 |
-      | AUTO_DS51HO_P02     | DS51           | 3400 |
-      | AUTO_DS52HO_P01     | DS52           | 3400 |
-      | AUTO_DS52HO_P02     | DS52           | 3400 |
-      | AUTO_DS52HO_P03     | DS52           | 3400 |
-      | AUTO_DS60BHO_P01    | DS60b          | 3400 |
-      | AUTO_DS60BHO_P02    | DS60b          | 3400 |
-      | AUTO_DS60BHO_P03    | DS60b          | 3400 |
-      | AUTO_DS61HO_P01     | DS61           | 3400 |
-      | AUTO_DS61HO_P04     | DS61           | 3400 |
-      | AUTO_DS62FB_P01     | DS62           | 3400 |
-      | AUTO_DS62FB_P02     | DS62           | 3400 |
-      | AUTO_DS62FB_P03     | DS62           | 3400 |
-      | AUTO_DS62FB_P04     | DS62           | 3400 |
-      | AUTO_DS62FB_P05     | DS62           | 3400 |
-      | AUTO_DS62FB_P06     | DS62           | 3400 |
-      | AUTO_DS70HO_P01     | DS70           | 3400 |
-      | AUTO_DS70HO_P02     | DS70           | 3400 |
-      | AUTO_DS70HO_P03     | DS70           | 3400 |
-      | AUTO_DS70HO_P04     | DS70           | 3400 |
-      | AUTO_DS71HO_P01     | DS71           | 3400 |
-      | AUTO_DS71HO_P02     | DS71           | 3400 |
-      | AUTO_DS71HO_P03     | DS71           | 3400 |
-      | AUTO_DS71HO_P04     | DS71           | 3400 |
-      | AUTO_DS74HO_P01     | DS74           | 3400 |
-      | AUTO_DS74HO_P02     | DS74           | 3400 |
-      | AUTO_DS75HO_P01     | DS75           | 3400 |
-      | AUTO_DS75HO_P02     | DS75           | 3400 |
-      | AUTO_DS76HO_P01     | DS76           | 3400 |
-      | AUTO_DS76HO_P02     | DS76           | 3400 |
-      | AUTO_DS76HO_P03     | DS76           | 3400 |
-      | AUTO_DS76HO_P04     | DS76           | 3400 |
+      | viewID              | scenarioPrefix |
+      | AUTO_DS01HO_P01     | DS01           |
+      | AUTO_DS01HO_P02     | DS01           |
+      | AUTO_DS02HO_P01_ACC | DS02           |
+      | AUTO_DS02HO_P02_ACC | DS02           |
+      | AUTO_DS03HO_P01     | DS03           |
+      | AUTO_DS03HO_P02     | DS03           |
+      | AUTO_DS04HO_P01     | DS04           |
+      | AUTO_DS04HO_P02     | DS04           |
+      | AUTO_DS04HO_P03     | DS04           |
+      | AUTO_DS05HO_P01     | DS05           |
+      | AUTO_DS05HO_P02     | DS05           |
+      | AUTO_DS06HO_P01     | DS06           |
+      | AUTO_DS06HO_P02     | DS06           |
+      | AUTO_DS06HO_P03     | DS06           |
+      | AUTO_DS06HO_P04     | DS06           |
+      | AUTO_DS06HO_P05     | DS06           |
+      | AUTO_DS07HO_P01     | DS07           |
+      | AUTO_DS07HO_P02     | DS07           |
+      | AUTO_DS07HO_P03     | DS07           |
+      | AUTO_DS07HO_P04     | DS07           |
+      | AUTO_DS07HO_P05     | DS07           |
+      | AUTO_DS08HO_P01     | DS08           |
+      | AUTO_DS08HO_P02     | DS08           |
+      | AUTO_DS08HO_P03     | DS08           |
+      | AUTO_DS08HO_P04     | DS08           |
+      | AUTO_DS09HO_P01     | DS09           |
+      | AUTO_DS09HO_P02     | DS09           |
+      | AUTO_DS09HO_P03     | DS09           |
+      | AUTO_DS09HO_P04     | DS09           |
+      | AUTO_DS10HO_P01     | DS10           |
+      | AUTO_DS10HO_P02     | DS10           |
+      | AUTO_DS10HO_P03     | DS10           |
+      | AUTO_DS10HO_P04     | DS10           |
+      | AUTO_DS11HO_P01     | DS11           |
+      | AUTO_DS11HO_P02     | DS11           |
+      | AUTO_DS11HO_P03     | DS11           |
+      | AUTO_DS12HO_P01     | DS12           |
+      | AUTO_DS12HO_P02     | DS12           |
+      | AUTO_DS12HO_P03     | DS12           |
+      | AUTO_DS13HO_P01     | DS13           |
+      | AUTO_DS13HO_P02     | DS13           |
+      | AUTO_DS14HO_P01     | DS14           |
+      | AUTO_DS15HO_P01     | DS15           |
+      | AUTO_DS15HO_P02     | DS15           |
+      | AUTO_DS15HO_P03     | DS15           |
+      | AUTO_DS16HO_P01     | DS16           |
+      | AUTO_DS16HO_P02     | DS16           |
+      | AUTO_DS16HO_P03     | DS16           |
+      | AUTO_DS16HO_P04     | DS16           |
+      | AUTO_DS16HO_P05     | DS16           |
+      | AUTO_DS16HO_P06     | DS16           |
+      | AUTO_DS16HO_P07     | DS16           |
+      | AUTO_DS16HO_P08     | DS16           |
+      | AUTO_DS16HO_P09     | DS16           |
+      | AUTO_DS17HO_P01     | DS17           |
+      | AUTO_DS17HO_P02     | DS17           |
+      | AUTO_DS17HO_P03     | DS17           |
+      | AUTO_DS17HO_P04     | DS17           |
+      | AUTO_DS17HO_P05     | DS17           |
+      | AUTO_DS17HO_P06     | DS17           |
+      | AUTO_DS17HO_P07     | DS17           |
+      | AUTO_DS18HO_P01     | DS18           |
+      | AUTO_DS18HO_P02     | DS18           |
+      | AUTO_DS18HO_P03     | DS18           |
+      | AUTO_DS18HO_P04     | DS18           |
+      | AUTO_DS18HO_P05     | DS18           |
+      | AUTO_DS18HO_P06     | DS18           |
+      | AUTO_DS18HO_P07     | DS18           |
+      | AUTO_DS20HO_P01     | DS20           |
+      | AUTO_DS20HO_P02     | DS20           |
+      | AUTO_DS21HO_P01_ACC | DS21           |
+      | AUTO_DS21HO_P02_ACC | DS21           |
+      | AUTO_DS21HO_P03_ACC | DS21           |
+      | AUTO_DS22HO_P01     | DS22           |
+      | AUTO_DS23HO_P01     | DS23           |
+      | AUTO_DS24HO_P01     | DS24           |
+      | AUTO_DS24HO_P02     | DS24           |
+      | AUTO_DS24HO_P03     | DS24           |
+      | AUTO_DS25HO_P01     | DS25           |
+      | AUTO_DS25HO_P02     | DS25           |
+      | AUTO_DS25HO_P03     | DS25           |
+      | AUTO_DS25HO_P04     | DS25           |
+      | AUTO_DS25HO_P05     | DS25           |
+      | AUTO_DS26HO_P01     | DS26           |
+      | AUTO_DS26HO_P02     | DS26           |
+      | AUTO_DS26HO_P03     | DS26           |
+      | AUTO_DS26HO_P04     | DS26           |
+      | AUTO_DS26HO_P05     | DS26           |
+      | AUTO_DS27HO_P01     | DS27           |
+      | AUTO_DS27HO_P02     | DS27           |
+      | AUTO_DS27HO_P03     | DS27           |
+      | AUTO_DS27HO_P04     | DS27           |
+      | AUTO_DS27HO_P05     | DS27           |
+      | AUTO_DS28HO_P01     | DS28           |
+      | AUTO_DS28HO_P02     | DS28           |
+      | AUTO_DS28HO_P03     | DS28           |
+      | AUTO_DS28HO_P04     | DS28           |
+      | AUTO_DS28HO_P05     | DS28           |
+      | AUTO_DS29HO_P01     | DS29           |
+      | AUTO_DS29HO_P02     | DS29           |
+      | AUTO_DS30aFB_P01    | DS30a          |
+      | AUTO_DS30bFB_P01    | DS30b          |
+      | AUTO_DS31HO_P01     | DS31           |
+      | AUTO_DS32HO_P01     | DS32           |
+      | AUTO_DS32HO_P02     | DS32           |
+      | AUTO_DS32HO_P03     | DS32           |
+      | AUTO_DS33HO_P01     | DS33           |
+      | AUTO_DS33HO_P02     | DS33           |
+      | AUTO_DS33HO_P03     | DS33           |
+      | AUTO_DS33HO_P04     | DS33           |
+      | AUTO_DS34HO_P01     | DS34           |
+      | AUTO_DS34HO_P02     | DS34           |
+      | AUTO_DS34HO_P03     | DS34           |
+      | AUTO_DS34HO_P04     | DS34           |
+      | AUTO_DS35HO_P01     | DS35           |
+      | AUTO_DS35HO_P02     | DS35           |
+      | AUTO_DS36HO_P01     | DS36           |
+      | AUTO_DS36HO_P02     | DS36           |
+      | AUTO_DS36HO_P03     | DS36           |
+      | AUTO_DS37HO_P01     | DS37           |
+      | AUTO_DS37HO_P02     | DS37           |
+      | AUTO_DS37HO_P03     | DS37           |
+      | AUTO_DS38FB_P01     | DS38           |
+      | AUTO_DS38FB_P02     | DS38           |
+      | AUTO_DS39FB_P01     | DS39           |
+      | AUTO_DS39FB_P02     | DS39           |
+      | AUTO_DS39FB_P03     | DS39           |
+      | AUTO_DS50HO_P01     | DS50           |
+      | AUTO_DS50HO_P02     | DS50           |
+      | AUTO_DS50HO_P03     | DS50           |
+      | AUTO_DS51HO_P01     | DS51           |
+      | AUTO_DS51HO_P02     | DS51           |
+      | AUTO_DS52HO_P01     | DS52           |
+      | AUTO_DS52HO_P02     | DS52           |
+      | AUTO_DS52HO_P03     | DS52           |
+      | AUTO_DS60BHO_P01    | DS60b          |
+      | AUTO_DS60BHO_P02    | DS60b          |
+      | AUTO_DS60BHO_P03    | DS60b          |
+      | AUTO_DS61HO_P01     | DS61           |
+      | AUTO_DS61HO_P04     | DS61           |
+      | AUTO_DS62FB_P01     | DS62           |
+      | AUTO_DS62FB_P02     | DS62           |
+      | AUTO_DS62FB_P03     | DS62           |
+      | AUTO_DS62FB_P04     | DS62           |
+      | AUTO_DS62FB_P05     | DS62           |
+      | AUTO_DS62FB_P06     | DS62           |
+      | AUTO_DS70HO_P01     | DS70           |
+      | AUTO_DS70HO_P02     | DS70           |
+      | AUTO_DS70HO_P03     | DS70           |
+      | AUTO_DS70HO_P04     | DS70           |
+      | AUTO_DS71HO_P01     | DS71           |
+      | AUTO_DS71HO_P02     | DS71           |
+      | AUTO_DS71HO_P03     | DS71           |
+      | AUTO_DS71HO_P04     | DS71           |
+      | AUTO_DS74HO_P01     | DS74           |
+      | AUTO_DS74HO_P02     | DS74           |
+      | AUTO_DS75HO_P01     | DS75           |
+      | AUTO_DS75HO_P02     | DS75           |
+      | AUTO_DS76HO_P01     | DS76           |
+      | AUTO_DS76HO_P02     | DS76           |
+      | AUTO_DS76HO_P03     | DS76           |
+      | AUTO_DS76HO_P04     | DS76           |

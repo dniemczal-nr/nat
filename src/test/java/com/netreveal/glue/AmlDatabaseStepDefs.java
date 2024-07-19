@@ -60,6 +60,7 @@ public class AmlDatabaseStepDefs {
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
                 """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), Config.getAmlConfig());
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_DETECTED"));
         assertThat(result).isTrue();
@@ -75,7 +76,8 @@ public class AmlDatabaseStepDefs {
                 where view_id = '%s'
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
-                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), Config.getAmlConfig());
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_NOT_DETECTED"));
         assertThat(result).isTrue();
