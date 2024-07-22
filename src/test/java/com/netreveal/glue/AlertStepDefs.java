@@ -243,10 +243,16 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
 
-    @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")
+    @When("I assign alert to {string} using Mass Action Assign on All Alerts Page")
     public void iAssignAlertToUsingMassActionAssignOnAllAlertsPage(String username) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignAlertUsingMassActionAssign(username);
+    }
+
+    @When("I assign alert to user {string} from user group {string} using Mass Action Assign on All Alerts Page")
+    public void iAssignAlertToUserFromUserGroupUsingMassActionAssignOnAllAlertsPage(String username, String group) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAlertToUserFromGroupUsingMassActionAssign(username, group);
     }
 
     @When("I assign Alert to me \\(using hyperlink) on Alert Details Page")
