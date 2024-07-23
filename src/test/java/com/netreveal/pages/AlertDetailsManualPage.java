@@ -844,20 +844,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'CloseAccept)]")
     private WebElement closeAcceptButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'CloseReject")
+    @FindBy(xpath = "//a[contains(@id, 'CloseReject')]")
     private WebElement closeRejectButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'Request to Close")
+    @FindBy(xpath = "//a//span[contains(text(), 'Request to Close')]")
     private WebElement requestToCloseButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'Close Without Exclusion")
+    @FindBy(xpath = "//a//span[contains(text(), 'Close Without Exclusion')]")
     private WebElement closeWithoutExclusionButton;
 
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
 
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
-    private Select groupDropdownForSearchUser;
+    private WebElement groupDropdownForSearchUser;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2936,8 +2936,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchEimUserInput);
         searchEimUserInput.clear();
         searchEimUserInput.sendKeys(user);
+        Select groupDropdown = new Select(groupDropdownForSearchUser);
+        groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
-        groupDropdownForSearchUser.selectByVisibleText(group);
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
     }
