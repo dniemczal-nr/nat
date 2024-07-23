@@ -47,7 +47,6 @@ if [ "$2" = "4" ]; then
 sqlplus -s $db_login << eof_disp > log_beast_file_$$.log
 
 @/home/ec2-user/RBIV9UPGDR-712_Insert_Data_source_Field.sql
-@/home/ec2-user/01_CREATE_RBI_H_TABLES_WLM.sql
 
 exit
 eof_disp
