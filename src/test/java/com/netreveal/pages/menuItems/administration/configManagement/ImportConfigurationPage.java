@@ -72,6 +72,21 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
         utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
     }
 
+    public void fillRequiredToAttachConfigFilteringImport92() {
+        String fileName = "filtering-import92.zip";
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
+    }
+
+    public void fillRequiredToAttachConfigFilteringConfig92Ibl() {
+        String fileName = "filtering-config92-IBLs-2024-06-21.zip";
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
+    }
+
+    public void fillRequiredToAttachConfigFilteringConfig92IblPost() {
+        String fileName = "filtering92-IBLs-post-import.zip";
+        utils.passFileUsingChooseFileButton("//input[contains(@id,'sys_wlm_sectionImportWLMConfig_input__sys_wlm_field_entirefilepath')]", Config.getWlmConfigFolderPath() + File.separator + fileName);
+    }
+
     public void clickOnUsersToImportCheckbox() {
         usersToImportCheckbox.click();
     }

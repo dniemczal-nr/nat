@@ -2,14 +2,14 @@
 
 @preConfig
 @ImportWlmConfig
+@ImportWlmConfig15
 
 Feature: Import WLM Configuration
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Import WLM Configuration
-    ##Import WLM Business Configuration 8.4 -> 9.2
+  Scenario Outline: Import WLM Business Configuration 8.4 -> 9.2
     When I log into NetReveal as "<user>"
     And I wait for indexation to end
     And I am on Main Menu
@@ -22,13 +22,7 @@ Feature: Import WLM Configuration
     And I set SFTP Channel connection with App server
     And I upload WLM config zip file to App server
     And I check if WLM import was successfully ended
-
-    Examples:
-      | user      |
-      | admin     |
-
-  Scenario Outline: Import WLM Configuration
-    When I log into NetReveal as "<user>"
+    When I try login into NetReveal as "<user>"
     And I set connection with App server
     And I set SFTP Channel connection with App server
     And I execute WLM configuration SQL clean up matching
@@ -62,8 +56,13 @@ Feature: Import WLM Configuration
     And I set SFTP Channel connection with App server
     And I upload SQL config files to App server
     And I execute 1 SQL script via bash
-    ##Import WLM TF Business Configuration 7.2 -> 9.2
-    And I try login into NetReveal as "<user>"
+
+    Examples:
+      | user      |
+      | admin     |
+
+  Scenario Outline: Import WLM TF Business Configuration 7.2 -> 9.2
+    When I log into NetReveal as "<user>"
     And I set connection with App server
     And I set SFTP Channel connection with App server
     And I execute 2 SQL script via bash

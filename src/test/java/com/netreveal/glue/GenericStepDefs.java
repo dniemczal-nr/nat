@@ -910,6 +910,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         importConfigurationPage.fillRequiredToAttachConfig92MergePart2();
     }
 
+    @Then("^I upload Filtering Import 92 WLM config file")
+    public void iUploaFilteringImport92WlmConfigFile() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfigFilteringImport92();
+    }
+
+    @Then("^I upload Filtering Config 92 IBL WLM config file")
+    public void iUploaFilteringConfig92IblWlmConfigFile() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfigFilteringConfig92Ibl();
+    }
+
+    @Then("^I upload Filtering Config 92 IBL Post WLM config file")
+    public void iUploaFilteringConfig92IblPostWlmConfigFile() {
+        ImportConfigurationPage importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.fillRequiredToAttachConfigFilteringConfig92IblPost();
+    }
+
     @Then("^I see at least: \"([^\"]*)\" rows in section name: \"([^\"]*)\"$")
     public void iSeeAtLeastRowsInSectionName(String rowNumber, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);

@@ -12,6 +12,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 import java.text.ParseException;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -394,38 +395,26 @@ public class TestFilesStepDefs {
 
     @When("I upload SQL config files to App server")
     public void iUploadSQLConfigFileToAppServer() throws SftpException {
-        String fileName = "IDC_35526_INSERT_INTO_LOOKUP_BLOCK_v1.sql";
-        String filepath = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName);
-        remoteServerOperations.putFileInRemoteDirectory(filepath,
-                "/home/ec2-user");
-        String fileName2 = "IDC_35526_INSERT_RB_EMAIL_TEMPLATES_v1.sql";
-        String filepath2 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName2);
-        remoteServerOperations.putFileInRemoteDirectory(filepath2,
-                "/home/ec2-user");
-        String fileName3 = "IDC_34563_update92_match_type_v1.sql";
-        String filepath3 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName3);
-        remoteServerOperations.putFileInRemoteDirectory(filepath3,
-                "/home/ec2-user");
-        String fileName4 = "IDC_34563_cleanup92_v3.sql";
-        String filepath4 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName4);
-        remoteServerOperations.putFileInRemoteDirectory(filepath4,
-                "/home/ec2-user");
-        String fileName5 = "IDC_34563_deactivate_CATP_IBLs92_v2.sql";
-        String filepath5 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName5);
-        remoteServerOperations.putFileInRemoteDirectory(filepath5,
-                "/home/ec2-user");
-        String fileName6 = "Execute_Beast_SQL.sh";
-        String filepath6 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName6);
-        remoteServerOperations.putFileInRemoteDirectory(filepath6,
-                "/home/ec2-user");
-        String fileName7 = "01_CREATE_RBI_H_TABLES_WLM.sql";
-        String filepath7 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName7);
-        remoteServerOperations.putFileInRemoteDirectory(filepath7,
-                "/home/ec2-user");
-        String fileName8 = "RBIV9UPGDR-712_Insert_Data_source_Field.sql";
-        String filepath8 = getFilePathByFormat("./testFiles/preConfig" + File.separator + fileName8);
-        remoteServerOperations.putFileInRemoteDirectory(filepath8,
-                "/home/ec2-user");
+        List<String> fileNames = Arrays.asList(
+                "IDC_35526_INSERT_INTO_LOOKUP_BLOCK_v1.sql",
+                "IDC_35526_INSERT_RB_EMAIL_TEMPLATES_v1.sql",
+                "IDC_34563_update92_match_type_v1.sql",
+                "IDC_34563_cleanup92_v3.sql",
+                "IDC_34563_deactivate_CATP_IBLs92_v2.sql",
+                "Execute_Beast_SQL.sh",
+                "01_CREATE_RBI_H_TABLES_WLM.sql",
+                "RBIV9UPGDR-712_Insert_Data_source_Field.sql",
+                "IDC_39872_preimport_cleanup92_v1.sql",
+                "IDC_39872_postimport_cleanup92_v1.sql"
+        );
+
+        String localDirectory = "./testFiles/preConfig";
+        String remoteDirectory = "/home/ec2-user";
+
+        for (String fileName : fileNames) {
+            String filepath = getFilePathByFormat(localDirectory + File.separator + fileName);
+            remoteServerOperations.putFileInRemoteDirectory(filepath, remoteDirectory);
+        }
     }
 
     @When("I get and store RT messages data from file {string}")
