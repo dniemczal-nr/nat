@@ -32,13 +32,13 @@ public class WatchlistManagerStepDefs {
 
     @When("^I change Processing Group to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeProcessingGroupToOnAdHocLookupPage(String processingGroup) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
     }
 
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
         adHocLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
