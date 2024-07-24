@@ -1166,9 +1166,10 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSend();
     }
 
-    @When("^I search remembered Alert on All Alerts Page$")
+    @When("I search remembered Alert on All Alerts Page")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
         allAlertsPage.clickSearch();
     }
@@ -1890,6 +1891,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectReason("Irrelevant Regroupment");
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue Assign action to user {string} from group {string}")
+    public void iContinueAssignActionToUserFromGroupOnAlertDetailsPage(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assignAlertToUserFromGroup(user, group);
     }
 
     @When("I continue unlinking action remembering a comment on AML Alert Details Page")

@@ -853,11 +853,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a//span[contains(text(), 'Close Without Exclusion')]")
     private WebElement closeWithoutExclusionButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'MatchSingleAlert')]")
+    private WebElement requestToMatchKeyActionButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'InvestigationRequired')]")
+    private WebElement investigationRequiredKeyActionButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'EscalateToSanctions')]")
+    private WebElement escalateToSanctionsKeyActionButton;
+
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
 
+    @FindBy(xpath = "//input[contains(@id,'searchEIMUser_userName')]")
+    private WebElement searchUsername;
+
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
-    private WebElement groupDropdownForSearchUser;
+    private WebElement inGroupDropdown;
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -872,6 +885,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isThereStatus(String status) {
         waits.waitForProcessingToFinish(processingTable);
         return alertStatus.getText().contains(status);
+    }
+
+    public void assignAlertToUserFromGroup(String username, String group) {
+        searchUsername.sendKeys(username);
+        utils.chooseValueFromSelectDropdown(inGroupDropdown, group);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstUserFromList);
+        provideActionComment();
+    }
+
+    public void provideActionComment() {
+        commentField.sendKeys("Test comment");
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void getAlertIdFromMainContent() {
@@ -2452,6 +2478,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close Without Exclusion":
                 keyAction(closeWithoutExclusionButton);
+            case "Request to Match":
+                keyAction(requestToMatchKeyActionButton);
+                break;
+            case "Investigation Required":
+                keyAction(investigationRequiredKeyActionButton);
+                break;
+            case "Escalate to Sanctions":
+                keyAction(investigationRequiredKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2936,7 +2970,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchEimUserInput);
         searchEimUserInput.clear();
         searchEimUserInput.sendKeys(user);
-        Select groupDropdown = new Select(groupDropdownForSearchUser);
+        Select groupDropdown = new Select(inGroupDropdown);
         groupDropdown.selectByVisibleText(group);
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
