@@ -64,29 +64,28 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
-#  Scenario Outline: Generate Single Lookup Transaction Screening Alert for value: "<values>"
-#    When I log into NetReveal as "<users>"
-#    And I am on Main Menu
-##    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
-##    And I select value: "GenericTransaction" from dropdown list with name: "DS_ID"
-##    And I click button with label: "Change"
-##    And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__creditor_agent_text_mvf_0"
-##    And I click button with label: "Perform"
-##    And I wait here for: "2" seconds
-##    And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
-##    And I click element by id: "WLM_SingleLookup_AlertsListPopUprow0"
-##    Then I see value: "Message Details" in field: "WLM_AlertDetailsMessageDetails_EimInt_v46tab"
-#    Then I send xml RT messages via REST API from file "test.xml" and store Response Info
+  Scenario Outline: Generate RT Transaction Screening Alert
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    Then I send xml RT MT messages via REST API from file "SWIFT_MT_message.xml" and store Response Info
 
-#    Examples:
-#      | users     | values           |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
-#      | rbi-admin | AL MAZIDIH       |
+    Examples:
+      | users     |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
 
 #  @GenerateSanPepAlerts
 #  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
