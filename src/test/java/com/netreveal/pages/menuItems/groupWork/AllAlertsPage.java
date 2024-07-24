@@ -127,9 +127,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement saveMassActionButton;
     @FindBy(xpath = "//a[contains(@title, 'Alert Identifier')]")
     private WebElement firstAvailableAlert;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../label")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[1]")
     private WebElement firstAvailableNotLockedAlertCheckbox;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../label")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)]/../label)[2]")
     private WebElement secondAvailableNotLockedAlertCheckbox;
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement firstAvailableNotLockedAlertId;
@@ -895,6 +895,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setFirstAlertId(firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setAssignedToUser(firstAvailableNotLockedAlertAssignedTo.getText());
+
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
     }

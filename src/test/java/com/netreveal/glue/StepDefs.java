@@ -20,7 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
 public class StepDefs {
-    private CommonNetRevealPage commonNetRevealPage;
+    private CommonNetRevealPage<?> commonNetRevealPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
@@ -136,7 +136,6 @@ public class StepDefs {
                 .filter(n -> Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)
                 .collect(Collectors.toCollection(HashSet::new));
-        //
         HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
                 .filter(n -> !Boolean.parseBoolean(n.get(1)))
                 .map(NrMenuItem::new)

@@ -30,12 +30,10 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement lastAction;
 
     public String getLastComment() {
-        System.out.println(lastComment.getText());
         return lastComment.getText();
     }
 
     public String getSecondLastComment() {
-        System.out.println(secondLastComment.getText());
         return secondLastComment.getText();
     }
 

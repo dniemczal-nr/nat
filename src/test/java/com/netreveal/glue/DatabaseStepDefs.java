@@ -211,7 +211,6 @@ public class DatabaseStepDefs {
                         where
                             SUBJECT_ID like '%%NAT_W%%%2$s'
                     )""".formatted(status, statusPrefix);
-        System.out.println(query1);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -255,7 +254,6 @@ public class DatabaseStepDefs {
                             )
                     )
                     and entity_name = 'WL Alert'""".formatted(status, statusPrefix);
-        System.out.println(query2);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -281,7 +279,6 @@ public class DatabaseStepDefs {
                                     SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )""".formatted(status, statusPrefix);
-        System.out.println(query3);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
