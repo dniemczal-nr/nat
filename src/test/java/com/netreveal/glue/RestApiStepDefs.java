@@ -4,6 +4,7 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -26,6 +27,12 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+    }
+
+    @When("I send xml RT MT messages via REST API from file {string} and store Response Info")
+    public void iSendXmlRtMtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) throws IOException {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendRtMtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
     @Then("I assert that response to RT messages sent is as expected")
