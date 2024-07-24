@@ -871,7 +871,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'GROUP_ID')]")
     private WebElement inGroupDropdown;
 
-
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
