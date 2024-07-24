@@ -1,4 +1,7 @@
-#mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
+
+@SNBv8_NetRevealLoginWithSanity
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -18,7 +21,70 @@ Feature: NetReveal login permission procedure tests per user
 
     @SNBv8_NetRevealLogin
     Examples:
-      | user                         |
-      | test_admin                   |
-      | test_master_ins_investigator |
-      | test_master_ins_supervisor   |
+      | user                      |
+      | amlfincen                 |
+      | amlinvestigator           |
+      | amloptimization           |
+      | amloptimizationanalyst    |
+      | amloptimizationsupervisor |
+      | amlreportadmin            |
+      | amlsainvestigator         |
+      | amlsascenariomanager      |
+      | amlsasupervisor           |
+      | amlscenariomanager        |
+      | amlsupervisor             |
+      | amlsupervisor             |
+      | cbinvestigator            |
+      | cbscenariomanager         |
+      | cbsupervisor              |
+      | cdd-wlm                   |
+      | cddadmin                  |
+      | cddinvestigator           |
+      | cddsupervisor             |
+      | config                    |
+      | ctralertinvestigator      |
+      | ctrauditor                |
+      | ctrefiler                 |
+      | ctrreportadmin            |
+      | ctrscenariomanager        |
+      | ctrsupervisor             |
+      | doepcaseinvestigator      |
+      | fincensaradministrator    |
+      | fincensarapprover         |
+      | fincensarefiler           |
+      | fincensarinvestigator     |
+      | fincensarreviewer         |
+      | frmsupervisor             |
+      | opsinvestigator           |
+      | ag_opssupervisor          |
+      | qareview                  |
+      | recordmanager             |
+      | samainvestigator          |
+      | samasupervisor            |
+      | sanctinvestigator         |
+      | sanctsupervisor           |
+      | sanpepinvestigator        |
+      | sanpepseniorinvestigator  |
+      | sanpepsupervisor          |
+      | sarefiler                 |
+      | sarinvestigator           |
+      | sarsupervisor             |
+      | si                        |
+      | snbadmin                  |
+      | ssuadmin                  |
+      | ssuinvestigator           |
+      | ssurecordmanager          |
+      | ssusupervisor             |
+      | supervisor                |
+      | tfinvestigator            |
+      | tfseniorinvestigator      |
+      | tfsupervisor              |
+      | wfapprover                |
+      | wlmadministrator          |
+      | wlminvestigator           |
+      | wlmlistadmin              |
+      | wlmqareview               |
+      | wlmreportadmin            |
+      | wlmsupervisor             |
+      | wlmtestuser               |
+      | wlmvalidation             |
