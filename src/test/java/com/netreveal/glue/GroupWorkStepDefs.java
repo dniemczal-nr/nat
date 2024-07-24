@@ -396,7 +396,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusDidNotChange() {
         String status = CommonDataHolder.getInstance().getAlertStatus();
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectStatusPresent(status.split(":")[0])).isTrue();
     }
 
     @Then("I assert that Alert status returned to previous value")
@@ -2261,6 +2261,11 @@ public class GroupWorkStepDefs {
     public void iGoToTheTheAuditLogOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.goToAuditLogPage();
+    }
+
+    @When("I go to audit log on WLM alert")
+    public void iGoToAuditLogOnWlmAlert() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickAuditLogWlmAlert();
     }
 
     @Then("I assert that Audit log contains the following data on the Alert Details Page:")

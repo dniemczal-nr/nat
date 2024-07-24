@@ -42,6 +42,7 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
@@ -66,13 +67,13 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I assert that "Link to Current Case" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_maker_1         |
-      | 0100871_nm_l1_local_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l3_aml_officer_1           |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_local_a_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l3_aml_officer_1     |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

@@ -29,7 +29,7 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     }
 
     public SearchEimUserToAssignAlertPage typeUserNameToBeSearched(String user) {
-        groupNameTextField.sendKeys(user + "*");
+        groupNameTextField.sendKeys(user + "%");
         return this;
     }
 

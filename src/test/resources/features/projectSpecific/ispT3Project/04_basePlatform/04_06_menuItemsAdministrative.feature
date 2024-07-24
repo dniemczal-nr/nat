@@ -3,13 +3,11 @@
 @T3BasePlatform
 @T3_04_06
 
-@ignore
 Feature: 04 Base platform - 06 - Menu item accessibility for Administrative roles
 
-  #TODO No user yet
   Scenario: A test for asserting that the ISPAdministrator can access all of the menu items specified
     When I open NetReveal Environment
-    When I log into NetReveal as "ISPAdministrator"
+    When I log into NetReveal as "ispadministrator"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected

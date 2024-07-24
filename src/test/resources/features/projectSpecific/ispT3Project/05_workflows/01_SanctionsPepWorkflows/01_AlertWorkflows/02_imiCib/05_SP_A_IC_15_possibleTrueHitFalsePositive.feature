@@ -24,20 +24,20 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Possible true hit"
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
     And I assert that following action: "Possible true hit" is present on Alert Audit Log page
 
     Examples:
-      | user                                  | lastBy                                |
-      | 0100871_nm_l1_analyst_checker_1       | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
+      | user                            | lastBy                                |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot propose true hit
     When I log into NetReveal as "<user>"
@@ -54,12 +54,12 @@ Feature: 05 SP Alert IC Workflows - 15 - Possible True hit on a False Positive S
     And I assert that "Possible true hit" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_local_analyst_maker_1  |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | 0100871_nm_l3_aml_officer_1          |
-      | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
+      | user                          |
+      | 0100871_nm_l1_analyst_maker_1 |
+      | 0100871_nm_l1_local_a_maker_1 |
+      | 0100871_nm_l1_supervisor_1    |
+      | 0100871_nm_l2_fiuac_ho_1      |
+      | 0100871_nm_l3_aml_officer_1   |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |

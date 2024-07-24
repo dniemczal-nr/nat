@@ -19,7 +19,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | field           | value                         |
       | Alert ID        | WS%                           |
       | Active/Inactive | Active                        |
-      | Status          | To Be Escalated From L1 to L3 |
+      | Status          | To Be Escalated From L1 To L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 investigator"
@@ -30,13 +30,14 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
     And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
 
     Examples:
-      | user                        | lastBy                      | assignToUser    |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | nmL3AmlOfficer2 |
+      | user                        | lastBy                      | assignToUser                |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L3 investigator
     When I log into NetReveal as "<user>"
@@ -53,13 +54,13 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     And I assert that "Under Investigation L3" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_maker_1         |
-      | 0100871_nm_l1_local_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_local_a_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

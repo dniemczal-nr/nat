@@ -25,12 +25,12 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L3"
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that Alert is assigned to "<assignToUser>"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
     And I assert that following action: "Assign to L3 investigator" is present on Alert Audit Log page
@@ -54,13 +54,13 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_maker_1         |
-      | 0100871_nm_l1_local_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_local_a_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

@@ -29,15 +29,14 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
     And I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                                | assignedBy                          | action       | reason               |
-      | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_1       | Assign to me | Investigation Needed |
-      | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Assign to me | Investigation Needed |
+      | user                          | assignedBy                          | action       | reason               |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | Assign to me | Investigation Needed |
+      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
     When I log into NetReveal as "<user>"
@@ -54,12 +53,12 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:
-      | user                                  |
-      | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1            |
-      | 0100871_nm_l2_fiuac_ho_1              |
-      | 0100871_nm_l3_aml_officer_1           |
-      | nm_governance_2                       |
-      | 0100871_aml_compliance_audit_group_1  |
-      | 0100871_nm_qa_team_1                  |
+      | user                            |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_local_a_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | 0100871_nm_l3_aml_officer_1     |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

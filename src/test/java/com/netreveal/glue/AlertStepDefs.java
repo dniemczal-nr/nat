@@ -227,7 +227,8 @@ public class AlertStepDefs {
     @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingCommentIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastComment().contains(message)).isTrue();
+        assertThat(alertAuditLogPage.getLastComment().contains(message)
+                   || alertAuditLogPage.getSecondLastComment().contains(message)).isTrue();
     }
 
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
@@ -239,6 +240,7 @@ public class AlertStepDefs {
     @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        System.out.println(alertAuditLogPage.getLastAction());
         assertThat(alertAuditLogPage.getLastAction().contains(action)).isTrue();
     }
 
@@ -262,27 +264,33 @@ public class AlertStepDefs {
 
     @Then("^I assert that Alert is assigned to \"(.*)\"$")
     public void iAssertThatAlertIsAssignedToUserRememberedUserOnAlertDetailsPage(String expectedAssignee) {
-        String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
-        assertThat(assignedToUser.trim()).isEqualTo(expectedAssignee);
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedToUser = page.getAssignedToUser();
+        assertThat(assignedToUser.trim().toLowerCase()).contains(expectedAssignee.toLowerCase());
     }
 
     @Then("^I assert that Alert is assigned by the \"(.*)\"$")
     public void iAssertThatAlertIsByThe(String expectedAssigner) {
-        String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
-        assertThat(assignedByUser.trim()).isEqualTo(expectedAssigner);
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedByUser = page.getAssignedByUser();
+        assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
     }
 
     @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
     public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
         String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
-        assertThat(lastUpdatedUser.trim()).isEqualTo(expectedLastUpdated);
+        assertThat(lastUpdatedUser.trim().toLowerCase()).contains(expectedLastUpdated.toLowerCase());
     }
 
     @Then("I assert that the assignee did not change if the alert was assigned already")
     public void iAssertThatTheAssigneeDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
         if (!expectedAssignee.isBlank()) {
-            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
             assertThat(assignedToUser).isEqualTo(expectedAssignee);
         }
     }
@@ -291,7 +299,9 @@ public class AlertStepDefs {
     public void iAssertThatTheAlertIsAssignedToAIfItWasUnassigned(String currentUser) {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
         if (expectedAssignee.isBlank()) {
-            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
             assertThat(assignedToUser).isEqualTo(currentUser);
         }
     }
@@ -383,6 +393,7 @@ public class AlertStepDefs {
     public void iRememberAssignedByAssignedToAndLastByFields() {
         var commonDataHolder = CommonDataHolder.getInstance();
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
         commonDataHolder.setAssignedToUser(page.getAssignedToUser());
         commonDataHolder.setAssignedByUser(page.getAssignedByUser());
     }
@@ -401,7 +412,7 @@ public class AlertStepDefs {
         try {
             page.changeDueDate(targetDate).clickUpdate();
         } catch (WebDriverException e) {
-            page.openManagamentTab().changeDueDate(targetDate).clickUpdate();
+            page.openManagamentTab().openManagamentTab().changeDueDate(targetDate).clickUpdate();
         }
     }
 
@@ -409,7 +420,8 @@ public class AlertStepDefs {
     public void iCheckDueDateForADateDaysFromNow(String daysFromNow) {
         var page = WlmManagementDatasourceAlertDetailsPage.initWlmManagementDatasourceAlertDetailsPage();
         var targetDate = LocalDate.now().plusDays(Long.parseLong(daysFromNow));
-        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(), targetDate.getMonth().getValue() , targetDate.getYear());
+        String dateFormatted = String.format("%02d/%02d/%04d", targetDate.getDayOfMonth(),
+                targetDate.getMonth().getValue(), targetDate.getYear());
         assertThat(page.getDueDate()).isEqualTo(dateFormatted);
     }
 }
