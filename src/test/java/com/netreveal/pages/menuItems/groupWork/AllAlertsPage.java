@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.FunctionalInterfacesNAT;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
@@ -895,7 +896,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setFirstAlertId(firstAvailableNotLockedAlertId.getText());
         CommonDataHolder.getInstance().setAssignedToUser(firstAvailableNotLockedAlertAssignedTo.getText());
-
+        Utils.scrollBy(1000, driver);
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
     }

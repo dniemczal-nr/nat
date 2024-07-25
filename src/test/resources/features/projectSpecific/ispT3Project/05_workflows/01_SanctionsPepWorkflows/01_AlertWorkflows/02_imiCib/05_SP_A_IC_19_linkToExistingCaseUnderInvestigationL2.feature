@@ -18,7 +18,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | field             | value                |
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
-      | Type/Sub-Type     | WLM                  |
+      | Type/Sub-Type     | Sanctions & PEP      |
       | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
@@ -39,6 +39,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
+    And I am searching for all Cases in status "Under Investigation L2" and type "WLM" on All Cases Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page

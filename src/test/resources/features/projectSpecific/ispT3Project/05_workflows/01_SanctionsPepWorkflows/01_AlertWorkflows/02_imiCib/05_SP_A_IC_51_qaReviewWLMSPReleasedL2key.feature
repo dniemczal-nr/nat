@@ -46,7 +46,7 @@ Feature: 05 SP Alert IC Workflows - 51 - Qa Review a Released L2 S&P alert funct
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
+      | Active/Inactive | Inactive        |
       | Status          | Released L2     |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page

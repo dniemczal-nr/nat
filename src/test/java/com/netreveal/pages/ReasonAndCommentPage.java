@@ -24,7 +24,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(css = ".pairRight.fieldspan_WLM__PEP")
     private WebElement pepFlag;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__RCA")
+    @FindBy(css = "#checkbox_WLM__ReasonCommentFlags__WLM__RCA")
     private WebElement rcaFlag;
 
     @FindBy(css = ".pairRight.fieldspan_WLM__OnOtherWatchList")

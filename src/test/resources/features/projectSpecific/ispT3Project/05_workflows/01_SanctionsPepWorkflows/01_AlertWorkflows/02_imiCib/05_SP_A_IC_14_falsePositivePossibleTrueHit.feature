@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "False Positive"
+    And I select key action type: "False positive"
     And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert that the assigner did not change if the alert was assigned already

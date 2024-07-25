@@ -24,11 +24,11 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Send back to L2"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Alert is assigned by the "<lastBy>"
-    And I assert that Alert is assigned to "<assignToUser>"
+    And I assert that the assignee did not change if the alert was assigned already
+    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
@@ -36,11 +36,11 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
     And I assert that following action: "Send back to L2" is present on Alert Audit Log page
 
     Examples:
-      | user                        | lastBy                      | assignToUser                | reason                                            |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Additional Information Received From Other Source |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Additional Information Received From Business     |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Additional Alert                                  |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Other                                             |
+      | user                        | lastBy                      | reason                                            |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Other Source |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Additional Information Received From Business     |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Additional Alert                                  |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Other                                             |
 
   Scenario Outline: Checking if user without enough permissions cannot send back to l2
     When I log into NetReveal as "<user>"

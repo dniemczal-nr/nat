@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 42 - True Hit escalate to L3 a Possible true
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "True Hit - escalate to L3"
+    And I select key action type: "True hit - escalate to L3"
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "To Be Escalated From L1 to L3"
     And I assert that the assigner did not change if the alert was assigned already

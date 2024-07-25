@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
       | Type/Sub-Type   | Sanctions & PEP |
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I search for "<assignToUserSearch>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -47,6 +47,6 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                          | assignToUser                        | reason               | action |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |
+      | user                          | assignToUserSearch            | assignedBy                          | assignToUser                        | reason               | action |
+      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |

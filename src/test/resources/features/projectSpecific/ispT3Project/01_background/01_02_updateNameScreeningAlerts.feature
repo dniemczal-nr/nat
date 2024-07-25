@@ -19,7 +19,8 @@ Feature: 01 Background - 02 - Update alerts
       | S_WLM_WL_047 | 0306900871 |
       | S_WLM_WL_053 | 0306900871 |
       | S_WLM_WL_032 | 0306900871 |
-      | S_WLM_WL_016 | 0306900871 |
+#      | S_WLM_WL_016 | 0306900871 |
+#      Use only linked alerts - workflow does not work if no case is linked
       | S_WLM_WL_037 | 0306900871 |
       | S_WLM_WL_036 | 0306900871 |
       | S_WLM_WL_004 | 0306900871 |

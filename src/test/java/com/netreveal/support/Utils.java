@@ -765,4 +765,9 @@ public class Utils extends BasePage<Utils> {
         }
         return String.valueOf((char) nextLetter);
     }
+
+    public static void scrollBy(int verticalPixels, WebDriver driver) {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollBy(0, arguments[0])", verticalPixels);
+    }
 }

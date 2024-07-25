@@ -18,7 +18,7 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
       | field             | value                |
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
-      | Type/Sub-Type     | WLM                  |
+      | Type/Sub-Type     | Sanctions & PEP      |
       | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page

@@ -36,8 +36,8 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                 | lastBy               | reason                  |
-      | 0100871_nm_qa_team_2 | 0100871_nm_qa_team_2 | Match Confirmed Release |
+      | user                 | lastBy               | reason                  | action |
+      | 0100871_nm_qa_team_2 | 0100871_nm_qa_team_2 | Match Confirmed Release | Close  |
 
   Scenario Outline: Checking if user without enough permissions cannot close an alert
     When I log into NetReveal as "<user>"

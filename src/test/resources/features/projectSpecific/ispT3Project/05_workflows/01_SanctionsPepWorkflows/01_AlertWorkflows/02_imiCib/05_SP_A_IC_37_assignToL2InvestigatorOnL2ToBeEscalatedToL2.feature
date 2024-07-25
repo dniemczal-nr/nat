@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
       | Type/Sub-Type   | Sanctions & PEP       |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Assign To L2"
+    And I select key action type: "Assign to L2"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "Further Investigation Required" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"

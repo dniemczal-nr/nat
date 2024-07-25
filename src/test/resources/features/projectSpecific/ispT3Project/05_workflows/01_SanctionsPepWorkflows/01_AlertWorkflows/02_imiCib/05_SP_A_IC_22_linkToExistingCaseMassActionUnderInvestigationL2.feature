@@ -18,7 +18,7 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
       | field             | value                |
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
-      | Type/Sub-Type     | WLM                  |
+      | Type/Sub-Type     | Sanctions & PEP      |
       | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
@@ -38,6 +38,7 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
+    And I am searching for all Cases in status "Under Investigation L2" and type "WLM" on All Cases Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
