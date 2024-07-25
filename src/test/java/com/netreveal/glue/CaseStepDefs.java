@@ -819,6 +819,12 @@ public class CaseStepDefs {
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 
+    @Then("^I assert that entry with action \"(.*)\" is present in Case Audit Log$")
+    public void iAssertThatEntryWithActionIsPresentInCaseAuditLog(String action) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        assertThat(caseAuditLogPage.isCorrectActionPresent(action)).isTrue();
+    }
+
     @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
     public void iWaitRefreshAndCheckStatus(String statusName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

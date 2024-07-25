@@ -24,11 +24,20 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//table[contains(@id,'CaseAuditLog_Results')]")
+    private WebElement caseAuditLogResults;
+
     public void searchTodayDateFromDateFromField() {
         waits.waitForElementToBeClickableAndClick(dateFromField);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementInvisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public boolean isCorrectActionPresent(String action) {
+        String path = "//td[contains(@class,'ACTION_RESOURCE_KEY')][contains(text(),'" + action + "')]";
+        waits.waitForElementVisibility(caseAuditLogResults);
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public List<Map<String,String>> getAuditLogEntries() {
