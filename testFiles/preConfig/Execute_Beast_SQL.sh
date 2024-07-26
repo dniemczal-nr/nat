@@ -46,8 +46,27 @@ fi
 if [ "$2" = "4" ]; then
 sqlplus -s $db_login << eof_disp > log_beast_file_$$.log
 
-@/home/ec2-user/01_CREATE_RBI_H_TABLES_WLM.sql
 @/home/ec2-user/RBIV9UPGDR-712_Insert_Data_source_Field.sql
+
+exit
+eof_disp
+
+fi
+
+if [ "$2" = "5" ]; then
+sqlplus -s $db_login << eof_disp > log_beast_file_$$.log
+
+@/home/ec2-user/IDC_39872_preimport_cleanup92_v1.sql
+
+exit
+eof_disp
+
+fi
+
+if [ "$2" = "5" ]; then
+sqlplus -s $db_login << eof_disp > log_beast_file_$$.log
+
+@/home/ec2-user/IDC_39872_postimport_cleanup92_v1.sql
 
 exit
 eof_disp

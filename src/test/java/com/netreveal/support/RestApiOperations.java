@@ -11,6 +11,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
@@ -77,6 +79,17 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
 
         return wlmResultValues;
+    }
+
+    public void sendRtMtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) throws IOException {
+        String xmlMessage = new String(Files.readAllBytes(Paths.get(Config.getRealTimeMessagesFolderPath()
+                + File.separator + xmlMessagesFileName)), "UTF-8");
+        Map<String, Map<String, String>> responseInfo = new HashMap<>();
+        String responseBody = sendRequestToProcessRtMessage(xmlMessage);
+        String messageId = testDataHandler.getElementTextFromXmlByXpath(xmlMessage, "//Message/Id");
+        responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
+        System.out.println(responseInfo);
+        scenarioDataContainer.putMap("responseInfo", responseInfo);
     }
 
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
