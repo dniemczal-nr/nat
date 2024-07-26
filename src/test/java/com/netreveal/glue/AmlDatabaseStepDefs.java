@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.DatabaseDataHandler;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -58,7 +59,8 @@ public class AmlDatabaseStepDefs {
                 where view_id = '%s'
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
-                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), Config.getAmlConfig());
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_DETECTED"));
         assertThat(result).isTrue();
@@ -74,10 +76,26 @@ public class AmlDatabaseStepDefs {
                 where view_id = '%s'
                 and trim(substr(check_name, 0, 5)) = '%s'
                 and scenario_model_id = '%s'
-                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), myCusDetScModel.get(2));
+                """.formatted(myCusDetScModel.get(0), myCusDetScModel.get(1), Config.getAmlConfig());
+        System.out.println(query);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = Boolean.parseBoolean(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "IS_NOT_DETECTED"));
         assertThat(result).isTrue();
     }
 
+    @When("^I update ISP_DATA_LABEL_PARAMETERS for following org unit")
+    public void iUpdateISPdataLabelParameters(List<List<String>> monitorDefinition) {
+        List<String> myMonitorDefinition = monitorDefinition.get(0);
+        String query = """
+                update ISP_DATA_LABEL_PARAMETERS
+                set %s = %s
+                where ORGANISATIONAL_UNIT like '%s'
+                """.formatted(myMonitorDefinition.get(0),
+                myMonitorDefinition.get(1),
+                myMonitorDefinition.get(2));
+        System.out.println(query);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.executeUpdateStatementAndCommit(query);
+
+    }
 }
