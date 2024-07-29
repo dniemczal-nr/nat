@@ -2477,6 +2477,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close Without Exclusion":
                 keyAction(closeWithoutExclusionButton);
+                break;
             case "Request to Match":
                 keyAction(requestToMatchKeyActionButton);
                 break;
