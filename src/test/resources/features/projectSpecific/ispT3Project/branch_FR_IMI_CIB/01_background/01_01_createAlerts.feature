@@ -9,7 +9,7 @@ Feature: 01 Background - 01 - Create Alerts
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
+  Scenario Outline: I put CUSTOMERS files into the acquisition directory to generate alerts by BATCH
     Given I increment endofday by one for orgUnit code: "0306900871"
     And I open NetReveal Environment
     Given I set connection with BATCH server
