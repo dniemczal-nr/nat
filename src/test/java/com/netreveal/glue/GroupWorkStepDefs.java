@@ -2365,6 +2365,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserToAssignTo(user);
     }
 
+    @When("I search and select for {string} user in {string} group on the Search EIM User Page")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
+    }
+
     @When("I add and save comment on the Reason and Comment page")
     public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
