@@ -171,6 +171,7 @@ public class DatabaseStepDefs {
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
     public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
 
         if (status.length() >= 3) {
             statusPrefix = status.substring(status.length() - 3);
@@ -201,7 +202,7 @@ public class DatabaseStepDefs {
                         where
                             CODE = 'SRV001'
                     ),
-                    WW_STATUS_ACTIVE_FLAG = 'Y'
+                    WW_STATUS_ACTIVE_FLAG = '%3$s'
                 where
                     alert_key in (
                         select
@@ -210,7 +211,7 @@ public class DatabaseStepDefs {
                             alert_header
                         where
                             SUBJECT_ID like '%%NAT_W%%%2$s'
-                    )""".formatted(status, statusPrefix);
+                    )""".formatted(status, statusPrefix, statusActive);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
