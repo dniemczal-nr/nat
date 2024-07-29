@@ -11,6 +11,7 @@ Feature: Import WLM Configuration
 
   Scenario Outline: Import WLM ES Business Configuration 7.2 -> 9.2
     When I log into NetReveal as "<user>"
+    And I set connection with App server
     And I set SFTP Channel connection with App server
     And I upload SQL config files to App server
     And I execute 5 SQL script via bash
