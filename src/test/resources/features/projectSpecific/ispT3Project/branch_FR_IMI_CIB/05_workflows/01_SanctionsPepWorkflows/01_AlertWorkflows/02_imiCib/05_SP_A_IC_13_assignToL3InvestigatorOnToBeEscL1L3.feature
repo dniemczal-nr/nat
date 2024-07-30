@@ -24,7 +24,6 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L3 Investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L3"
     And I assert that Alert is assigned to "<assignToUser>"

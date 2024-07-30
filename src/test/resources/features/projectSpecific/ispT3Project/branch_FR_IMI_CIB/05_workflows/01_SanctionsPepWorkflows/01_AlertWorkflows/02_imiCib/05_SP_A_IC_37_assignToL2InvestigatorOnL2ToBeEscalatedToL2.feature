@@ -48,7 +48,7 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
       | field           | value                 |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | To Be Escalated to L2 |
+      | Status          | To Be Escalated To L2 |
       | Type/Sub-Type   | Sanctions & PEP       |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign To L2 investigator" action is absent or not clickable

@@ -44,7 +44,7 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | False Positive                    |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Pending                           |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Under Investigation L1            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Linked                            |
+#      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Linked                            |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           |

@@ -311,7 +311,9 @@ public class AlertStepDefs {
     public void iAssertThatTheAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
         if (!expectedAssigner.isBlank()) {
-            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedByUser();
             assertThat(assignedToUser).isEqualTo(expectedAssigner);
         }
     }
@@ -320,7 +322,9 @@ public class AlertStepDefs {
     public void iAssertThatTheSecondAlertsAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssignee = CommonDataHolder.getInstance().getSecondAlertAssignee();
         if (!expectedAssignee.isBlank()) {
-            String assignedToUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedToUser();
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
             assertThat(assignedToUser).isEqualTo(expectedAssignee);
         }
     }

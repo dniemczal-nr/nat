@@ -23,6 +23,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Propose Block L2"
     And I fill the comment, reason, flag "<flag>" and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Block Proposed L2"

@@ -66,7 +66,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement searchButton;
     @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
     private WebElement updateCaseDetailsButton;
-    @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]/a")
     private WebElement currentAlertButton;
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
@@ -449,6 +449,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickCurrentAlertButton() {
+        Utils.scrollBy(1500, driver);
         waits.waitForElementToBeClickableAndClick(currentAlertButton);
     }
 

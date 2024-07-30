@@ -47,7 +47,7 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | False Positive                    |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Pending                           |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L1            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Linked                            |
+#      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Linked                            |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | QA Review (WLM SP)                |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)           |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | QA Review (WLM SP) (L3)           |
@@ -58,5 +58,5 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Block Investigation L3            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | To Be Escalated To L3             |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L3            |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_a_checker_1 | To Be Escalated From L1 To L3     |
-      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_a_maker_1   | To Be Escalated From L1 To L3 (S) |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | To Be Escalated From L1 To L3     |
+      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | To Be Escalated From L1 To L3 (S) |

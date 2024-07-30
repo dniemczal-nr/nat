@@ -27,13 +27,12 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
     And I select key action type: "Link to New Case"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     #Create case
-    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     And I create a new WLM case with following data and save
       | field             | value              |
       | Name              | NewCaseName        |
       | Description       | NewCaseDescription |
       | Type/Sub-Type     | Sanctions & PEP    |
-      | Organization Unit | Group              |
+      | Organization Unit | ISP-Madrid         |
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
     And I am going back to current Alert

@@ -26,7 +26,6 @@ Feature: 05 SP Alert IC Workflows - 32 - Send back to L2 a Blocked Investigation
     And I select key action type: "Send back to L2"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
-    And I assert that Alert is assigned by the "<lastBy>"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"

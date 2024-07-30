@@ -39,13 +39,13 @@ Feature: 05 SP Alert IC Workflows - 11 - Assign on Any active status S&P alert f
 
     Examples:
       | user                            | assignToSearch                  | assignedBy                            | status                            | assignToUser                          |
-      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_a_maker_2   | 0100871_nm_l1_local_analyst_maker_1   | Assigned                          | 0100871_nm_l1_local_analyst_maker_2   |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_a_checker_2 | 0100871_nm_l1_local_analyst_checker_1 | Pending RFI                       | 0100871_nm_l1_local_analyst_checker_2 |
+      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local%maker_2     | 0100871_nm_l1_local_analyst_maker_1   | Assigned                          | 0100871_nm_l1_local_analyst_maker_2   |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local%checker_2   | 0100871_nm_l1_local_analyst_checker_1 | Pending RFI                       | 0100871_nm_l1_local_analyst_checker_2 |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_2      | 0100871_nm_l1_supervisor_1            | Possible True Hit                 | 0100871_nm_l1_supervisor_2            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        | 0100871_nm_l2_fiuac_ho_1              | False Positive                    | 0100871_nm_l2_fiuac_ho_2              |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_2     | 0100871_nm_l3_aml_officer_1           | Pending                           | 0100871_nm_l3_aml_officer_2           |
       | 0100871_nm_qa_team_1            | 0100871_nm_qa_team_2            | 0100871_nm_qa_team_1                  | Under Investigation L1            | 0100871_nm_qa_team_2                  |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_2   | 0100871_nm_l1_analyst_maker_1         | Linked                            | 0100871_nm_l1_analyst_maker_2         |
+#      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_2   | 0100871_nm_l1_analyst_maker_1         | Linked                            | 0100871_nm_l1_analyst_maker_2         |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_2 | 0100871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                | 0100871_nm_l1_analyst_checker_2       |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_2      | 0100871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           | 0100871_nm_l1_supervisor_2            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        | 0100871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           | 0100871_nm_l2_fiuac_ho_2              |

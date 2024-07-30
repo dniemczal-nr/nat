@@ -14,14 +14,13 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

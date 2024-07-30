@@ -18,16 +18,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(id = "Save")
     private WebElement saveButton;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__Sanctioned")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__Sanctioned')]/..")
     private WebElement sanctionedFlag;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__PEP")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__PEP')]/..")
     private WebElement pepFlag;
 
-    @FindBy(css = "#checkbox_WLM__ReasonCommentFlags__WLM__RCA")
+    @FindBy(xpath = "//*[contains(@id, 'WLM__ReasonCommentFlags__WLM__RCA')]/..")
     private WebElement rcaFlag;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__OnOtherWatchList")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__OnOtherWatchList')]/..")
     private WebElement otherFlag;
 
 

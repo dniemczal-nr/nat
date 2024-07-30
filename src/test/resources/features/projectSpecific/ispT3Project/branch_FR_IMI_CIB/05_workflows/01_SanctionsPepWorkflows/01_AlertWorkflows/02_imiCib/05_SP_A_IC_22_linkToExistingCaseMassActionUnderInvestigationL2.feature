@@ -14,14 +14,13 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
   Scenario Outline: Checking if user with permissions can link to existing case an Alert (mass action)

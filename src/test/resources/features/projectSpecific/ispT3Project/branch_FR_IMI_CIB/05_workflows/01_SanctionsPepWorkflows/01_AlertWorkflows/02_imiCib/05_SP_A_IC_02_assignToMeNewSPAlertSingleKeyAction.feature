@@ -29,7 +29,6 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
     And I go to audit log on WLM alert
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 

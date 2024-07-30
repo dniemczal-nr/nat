@@ -136,9 +136,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement firstAvailableNotLockedAlertId;
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement secondAvailableNotLockedAlertId;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'ASSIGNED')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
     private WebElement firstAvailableNotLockedAlertAssignedTo;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'ASSIGNED')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
     private WebElement secondAvailableNotLockedAlertAssignedTo;
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;

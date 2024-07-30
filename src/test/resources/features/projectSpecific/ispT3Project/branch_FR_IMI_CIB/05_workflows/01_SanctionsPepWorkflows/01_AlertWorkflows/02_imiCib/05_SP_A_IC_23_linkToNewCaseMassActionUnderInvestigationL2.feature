@@ -24,7 +24,13 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I select and remember multiple available checkbox on All Alerts Page
     And I hove over Key Actions button
     And I select key action "Link to New Case" on Alert Details Page
-    And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page

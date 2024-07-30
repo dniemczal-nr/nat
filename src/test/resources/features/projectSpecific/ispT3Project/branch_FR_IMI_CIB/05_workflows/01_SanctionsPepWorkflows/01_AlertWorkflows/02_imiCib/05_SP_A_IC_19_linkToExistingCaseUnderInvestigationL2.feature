@@ -14,15 +14,15 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
-    And I assert that WLM Case Reason value is: "Further Investigation on Case"
+    And I assert that Case status is "Under Investigation L2" on Case Details Page
+
 
   Scenario Outline: Checking if user with permissions can 'Link to Existing Case' 'Under Investigation L2' Alerts as key action
     When I log into NetReveal as "<user>"
@@ -39,7 +39,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
-    And I am searching for all Cases in status "Under Investigation L2" and type "WLM" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
