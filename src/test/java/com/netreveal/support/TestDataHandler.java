@@ -4,6 +4,8 @@ import com.netreveal.support.pages.Alert;
 import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -557,6 +559,21 @@ public class TestDataHandler {
             throw new RuntimeException();
         }
     }
+
+    public static String extractTextFromPDF(String filePath) throws IOException {
+        PDDocument document = null;
+        try {
+            File file = new File(filePath);
+            document = PDDocument.load(file);
+            PDFTextStripper pdfStripper = new PDFTextStripper();
+            return pdfStripper.getText(document);
+        } finally {
+            if (document != null) {
+                document.close();
+            }
+        }
+    }
+
 
     public List<String> getListOfCustomerIdsFromCustomerFile() {
         return null; // TODO
