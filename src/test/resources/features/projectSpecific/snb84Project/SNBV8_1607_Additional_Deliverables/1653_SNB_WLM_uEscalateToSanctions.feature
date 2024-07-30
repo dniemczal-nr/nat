@@ -34,7 +34,7 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     And I open menu item: "Group Work->All Alerts"
     And I search remembered Alert on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
-    And I assign alert to user "SNB Operations Supervisor Test User" from user group "Operations Supervisory Group" using Mass Action Assign on All Alerts Page
+    And I assign alert to user "Aneta Opssupervisor" from user group "Operations Supervisory Group" using Mass Action Assign on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate to Sanctions" on Alert Details Page
@@ -42,5 +42,5 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
-      | user          |
-      | opssupervisor |
+      | user             |
+      | ag_opssupervisor |
