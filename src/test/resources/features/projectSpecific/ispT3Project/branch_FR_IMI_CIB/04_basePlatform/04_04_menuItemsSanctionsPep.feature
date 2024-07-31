@@ -182,7 +182,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | True  | True  |
       | Compliance Simulation->WLM Simulation                                    | True  | False |
 
-@temporaryT3
   Scenario: A test for asserting that the NM L1 Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"
@@ -362,7 +361,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the NM L1 Local Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_nm_l1_local_analyst_maker_1"
+    When I log into NetReveal as "0100871_nm_l1_local_a_maker_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
@@ -716,7 +715,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the NM L1 Local Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_nm_l1_local_analyst_checker_1"
+    When I log into NetReveal as "0100871_nm_l1_local_a_checker_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
@@ -1744,14 +1743,14 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Processing->WLM Validation                            | FALSE | True  |
       | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | FALSE | False |
       | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | FALSE | False |
-      | Watchlist Manager->Match Exclusion                                       | FALSE | True  |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | FALSE | False |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | FALSE | False |
+      | Watchlist Manager->Match Exclusion                                       | TRUE  | True  |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | TRUE  | False |
+      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | TRUE  | False |
       | Watchlist Manager->Ad hoc Lookup                                         | TRUE  | False |
       | Watchlist Manager->Email Admin Table                                     | FALSE | False |
       | Watchlist Manager->Test Message                                          | FALSE | False |
@@ -1955,7 +1954,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the AML Compliance Audit can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_aml_compliance_audit_group_1"
+    When I log into NetReveal as "0100871_aml_com_audit_group_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
@@ -2306,7 +2305,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  @tempT3
   Scenario: A test for asserting that the NM Exclusion Approver can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_exclusion_approver_1"
