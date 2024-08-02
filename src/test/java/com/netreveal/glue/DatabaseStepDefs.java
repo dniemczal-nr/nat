@@ -145,10 +145,10 @@ public class DatabaseStepDefs {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
         String query = """
-                        select count(1) as SIGNALS from calendar_signal
-                        where signal_group_name = 'WLM Delta'
-                        and update_timestamp > current_timestamp - 0.5
-                        and deleted = 'Y'""";
+                select count(1) as SIGNALS from calendar_signal
+                where signal_group_name = 'WLM Delta'
+                and update_timestamp > current_timestamp - 0.5
+                and deleted = 'Y'""";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
@@ -168,17 +168,16 @@ public class DatabaseStepDefs {
         }
     }
 
-    @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
-    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
+    @When("I update workflow statuses to {string} for customers of {string} orgunit")
+    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String statusCode, String ignored) {
         String statusPrefix;
 
-        if (status.length() >= 3) {
-            statusPrefix = status.substring(status.length() - 3);
+        if (statusCode.length() >= 3) {
+            statusPrefix = statusCode.substring(statusCode.length() - 3);
             System.out.println(statusPrefix);
         } else {
             throw new IllegalArgumentException("Status code is too short");
         }
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query1 = """
                 UPDATE
                     alert_header
@@ -210,10 +209,8 @@ public class DatabaseStepDefs {
                             alert_header
                         where
                             SUBJECT_ID like '%%NAT_W%%%2$s'
-                    )""".formatted(status, statusPrefix);
+                    )""".formatted(statusCode, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
-
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query2 = """
                 UPDATE
                     WORKFLOW_WORKITEM
@@ -253,10 +250,8 @@ public class DatabaseStepDefs {
                                     SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )
-                    and entity_name = 'WL Alert'""".formatted(status, statusPrefix);
+                    and entity_name = 'WL Alert'""".formatted(statusCode, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
-
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query3 = """
                 update
                     alert_reasons
@@ -278,8 +273,113 @@ public class DatabaseStepDefs {
                                 where
                                     SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
-                    )""".formatted(status, statusPrefix);
+                    )""".formatted(statusCode, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
+        databaseDataHandler.closeDatabaseConnection();
+    }
+
+    @When("I update random Case with status {string} to status {string} with reason id {string}")
+    public void iUpdateRandomCaseWithStatusToStatusWithReasonId(
+            String fromStatusName, String toStatusName, String reasonId) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        testDataHandler = TestDataHandler.getInstance();
+        String randomKeyOfCaseWithFromStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                "SELECT CASE_KEY FROM V_CASES c "
+                        + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE "
+                        + "WHERE ws.NAME = '" + fromStatusName + "' FETCH FIRST 1 ROW ONLY",
+                "CASE_KEY");
+        logger.info("Key of random CASE to be UPDATED: " + randomKeyOfCaseWithFromStatus);
+
+        String toStatusCode = testDataHandler.getCaseStatusCode(toStatusName);
+        String fromStatusCode = testDataHandler.getCaseStatusCode(fromStatusName);
+        boolean isToStatusClosing = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                "SELECT ACTIVE_FLAG FROM WORKFLOW_STATUSES ws WHERE CODE ='" + toStatusCode + "'",
+                "ACTIVE_FLAG").equals("N");
+        String updateCasesTableQuery;
+        if (isToStatusClosing) {
+            updateCasesTableQuery = """
+                    UPDATE CASES
+                    SET
+                        CLOSED_TIMESTAMP = SYSDATE,
+                        CLOSING_REASON_ID = '%1$s'
+                    WHERE CASE_KEY = '%2$s'
+                    """.formatted(reasonId, randomKeyOfCaseWithFromStatus);
+        } else {
+            updateCasesTableQuery = """
+                    UPDATE CASES
+                    SET
+                        CLOSED_TIMESTAMP = NULL,
+                        CLOSING_REASON_ID = NULL
+                    WHERE CASE_KEY = '%1$s'
+                    """.formatted(randomKeyOfCaseWithFromStatus);
+        }
+        String updateWorkflowWorkitemTableQuery = """
+                UPDATE WORKFLOW_WORKITEM ww
+                   SET
+                       ww.STATUS_ID = (SELECT ID FROM WORKFLOW_STATUSES WHERE CODE = '%2$s' FETCH FIRST 1 ROW ONLY),
+                       ww.STATUS_CODE = '%2$s',
+                       ww.STATUS_TIMESTAMP = SYSDATE,
+                       ww.LATEST_ACTION_TIMESTAMP = SYSDATE,
+                       ww.LATEST_ACTION_USERID = '1175',
+                       ww.ASSIGNED_BY = '1175',
+                       ww.ASSIGNED_TO = '1175',
+                       ww.ASSIGNED_TIMESTAMP = SYSDATE,
+                       ww.LATEST_ACTION_REASON_ID = '%3$s'
+                   WHERE
+                       ww.ENTITY_KEY = '%1$s'
+                       AND ww.ENTITY_NAME = 'Case'"""
+                .formatted(randomKeyOfCaseWithFromStatus, toStatusCode, reasonId);
+
+        String insertWorkflowActionLogTableQuery = """
+                INSERT INTO WORKFLOW_ACTION_LOG (
+                     WORKFLOW_WORKITEM_ID,
+                     ENTITY_NAME,
+                     ENTITY_KEY,
+                     ENTITY_KEY_NUM,
+                     AUDIT_SEQUENCE,
+                     WORKFLOW_ACTION_ID,
+                     WORKFLOW_REASON_ID,
+                     FROMSTATUS_ID,
+                     TOSTATUS_ID,
+                     USERID,
+                     LOGTIMESTAMP,
+                     COMMENT_TEXT,
+                     ASSIGNED_TO_ID,
+                     ASSIGNED_TO_GROUPID,
+                     ASSIGNED_BY_ID,
+                     FROM_STATUS_TIMESTAMP
+                 )
+                 VALUES (
+                     (SELECT C.WORKFLOW_WORKITEM_ID FROM V_CASES c WHERE C.CASE_KEY = '%1$s' FETCH FIRST 1 ROW ONLY),
+                     'Case',          -- ENTITY_NAME
+                     '%1$s',          -- ENTITY_KEY
+                     '%1$s',          -- ENTITY_KEY_NUM
+                     (SELECT NEXT_ID FROM UNIQUE_KEYS
+                        WHERE UPPER(TABLE_NAME) = 'WORKFLOW_ACTION_LOG'),      -- AUDIT_SEQUENCE
+                     NULL,            -- WORKFLOW_ACTION_ID
+                     '%3$s',          -- WORKFLOW_REASON_ID
+                     (SELECT ID FROM WORKFLOW_STATUSES ws WHERE ws.CODE = '%2$s' FETCH FIRST 1 ROW ONLY),--FROMSTATUS_ID
+                     (SELECT ID FROM WORKFLOW_STATUSES ws WHERE ws.CODE = '%4$s' FETCH FIRST 1 ROW ONLY),--IOSTATUS_ID
+                     '1175',              -- USERID
+                     SYSDATE,             -- LOGTIMESTAMP
+                     'Case status changed in DB by AUTOTEST FRAMEWORK (BGalazka)',   -- COMMENT_TEXT
+                     '1175',           -- ASSIGNED_TO_ID
+                     NULL,             -- ASSIGNED_TO_GROUPID
+                     '1175',           -- ASSIGNED_BY_ID
+                     SYSDATE           -- FROM_STATUS_TIMESTAMP
+                     )
+                 """.formatted(randomKeyOfCaseWithFromStatus, fromStatusCode, reasonId, toStatusCode);
+
+        String updateUniqueKeysTableQuery = """
+                UPDATE UNIQUE_KEYS
+                   SET NEXT_ID = COALESCE(NEXT_ID, (SELECT MAX(AUDIT_SEQUENCE) FROM WORKFLOW_ACTION_LOG)) + 1
+                WHERE UPPER(TABLE_NAME) = 'WORKFLOW_ACTION_LOG'
+                   """;
+        databaseDataHandler.executeUpdateStatementAndCommit(updateCasesTableQuery);
+        databaseDataHandler.executeUpdateStatementAndCommit(updateWorkflowWorkitemTableQuery);
+        databaseDataHandler.executeUpdateStatementAndCommit(insertWorkflowActionLogTableQuery);
+        databaseDataHandler.executeUpdateStatementAndCommit(updateUniqueKeysTableQuery);
+        databaseDataHandler.closeDatabaseConnection();
     }
 
     @When("I fetch orgunits from the database")

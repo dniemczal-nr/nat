@@ -16,10 +16,14 @@ import java.util.Map;
 @SuppressWarnings("StringBufferReplaceableByString")
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
-    private final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private static final NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
         return new DatabaseDataHandler().get();
+    }
+
+    public void closeDatabaseConnection() {
+        netRevealDatabase.closeConnection();
     }
 
     public void storeAllUsersData() {

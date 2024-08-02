@@ -25,16 +25,6 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     }
 
     public void executeSqlUpdateQuery(String[] a) {
-        //        try {
-        //            setConnection();
-        //            Statement statement = connection.createStatement();
-        //            for (int i = 0; i < a.length; i++) {
-        //                statement.executeUpdate(a[i]);
-        //            }
-        //            connection.close();
-        //        } catch (Exception e) {
-        //            ErrHandler.handleErr(e);
-        //        }
         Statement statement = null;
         try {
             setConnection();
@@ -44,17 +34,6 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             }
         } catch (Exception e) {
             e.printStackTrace();
-        } finally {
-            try {
-                if (statement != null) {
-                    statement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                ErrHandler.handleErr(e);
-            }
         }
     }
 

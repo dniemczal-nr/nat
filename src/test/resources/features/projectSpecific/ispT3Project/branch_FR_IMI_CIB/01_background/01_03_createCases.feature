@@ -21,9 +21,9 @@ Feature: 01 Background - 02 - Create Cases
       | Type/Sub-Type     | WLM                  |
       | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
+    And I assert that Case status is "Under Investigation L2" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
-    And I assert that Case status is "Under Investigation" on Case Details Page
+    And I assert that Case status is "Under Investigation L2" on Case Details Page
 
     Examples:
       | user  |

@@ -379,6 +379,26 @@ public class TestDataHandler {
         return null;
     }
 
+    public String getCaseStatusCode(String caseStatusName) {
+        return switch (caseStatusName) {
+            case "Under Investigation L2" -> "S_WLM_CA_056";
+            case "Pending RFI" -> "S_WLM_CA_057";
+            case "Block Proposed L2" -> "S_WLM_CA_058";
+            case "Released L2" -> "S_WLM_CA_059";
+            case "Block Investigation L3" -> "S_WLM_CA_060";
+            case "Case QA" -> "S_WLM_CA_061";
+            case "To Be Escalated To L3" -> "S_WLM_CA_062";
+            case "Under Investigation L3" -> "S_WLM_CA_063";
+            case "Released L3" -> "S_WLM_CA_064";
+            case "Case QA L3" -> "S_WLM_CA_066";
+            default -> {
+                String message = "'" + caseStatusName + "' - no such status.";
+                logger.error(message);
+                throw new RuntimeException(message);
+            }
+        };
+    }
+
     public String translateWatchlistFieldCodeToFieldName(String code) {
         switch (code) {
             case "NAM" -> {
