@@ -6,9 +6,6 @@
 
 Feature: 01 Background - 02 - Change Cases statuses for testing purposes
 
-  Background:
-    Given I open NetReveal Environment
-
   Scenario Outline: I update the Case status from "<fromStatusName>" to "<toStatusName>"
     When I update random Case with status "<fromStatusName>" to status "<toStatusName>" with reason id "<reasonId>"
 
