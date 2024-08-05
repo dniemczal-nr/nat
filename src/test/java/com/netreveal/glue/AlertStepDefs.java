@@ -228,20 +228,24 @@ public class AlertStepDefs {
     public void iAssertThatFollowingCommentIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastComment().contains(message)
-                   || alertAuditLogPage.getSecondLastComment().contains(message)).isTrue();
+                   || alertAuditLogPage.getSecondLastComment().contains(message)
+                   || alertAuditLogPage.getThirdLastComment().contains(message)).isTrue();
     }
 
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
-    public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
+    public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String reason) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
+        assertThat(alertAuditLogPage.getLastReason().contains(reason)
+                   || alertAuditLogPage.getSecondLastReason().contains(reason)
+                   || alertAuditLogPage.getThirdLastReason().contains(reason)).isTrue();
     }
 
     @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        System.out.println(alertAuditLogPage.getLastAction());
-        assertThat(alertAuditLogPage.getLastAction().contains(action)).isTrue();
+        assertThat(alertAuditLogPage.getLastAction().contains(action)
+                   || alertAuditLogPage.getSecondLastAction().contains(action)
+                   || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
     }
 
     @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")

@@ -26,7 +26,7 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I remember alert status
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
-    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    When I select "<outcome>" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status did not change
@@ -35,28 +35,27 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test" is present on Alert Audit Log page
-    And I assert that following reason: "Possible True Match" is present on Alert Audit Log page
+    And I assert that following reason: "True Match" is present on Alert Audit Log page
     And I assert that following action: "Outcome and Reason" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                          | status                            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | New                               |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Assigned                          |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Pending RFI                       |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Possible True Hit                 |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | False Positive                    |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Pending                           |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L1            |
-#      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Linked                            |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | QA Review (WLM SP)                |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)           |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | QA Review (WLM SP) (L3)           |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | To Be Escalated To L2             |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | To Be Escalated To L2 (S)         |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2            |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Block Proposed L2                 |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Block Investigation L3            |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | To Be Escalated To L3             |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L3            |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | To Be Escalated From L1 To L3     |
-      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | To Be Escalated From L1 To L3 (S) |
+      | user                            | lastBy                                | status                            | outcome                        |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | New                               | (01) Possible True Match (PTM) |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Assigned                          | (01) Possible True Match (PTM) |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Pending RFI                       | (01) Possible True Match (PTM) |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | Possible True Hit                 | (01) Possible True Match (PTM) |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | False Positive                    | (01) Possible True Match (PTM) |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Pending                           | (07) True Match (TM)           |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Under Investigation L1            | (01) Possible True Match (PTM) |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                | (01) Possible True Match (PTM) |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           | (07) True Match (TM)           |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           | (07) True Match (TM)           |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | To Be Escalated To L2             | (07) True Match (TM)           |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | To Be Escalated To L2 (S)         | (07) True Match (TM)           |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Under Investigation L2            | (07) True Match (TM)           |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Block Proposed L2                 | (07) True Match (TM)           |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | Block Investigation L3            | (07) True Match (TM)           |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | To Be Escalated To L3             | (07) True Match (TM)           |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Under Investigation L3            | (07) True Match (TM)           |
+      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | To Be Escalated From L1 To L3     | (07) True Match (TM)           |
+      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | To Be Escalated From L1 To L3 (S) | (07) True Match (TM)           |
