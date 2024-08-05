@@ -15,11 +15,11 @@ Feature: 01 Background - 02 - Change Cases statuses for testing purposes
     Examples:
       | fromStatusName         | toStatusName           | reasonId |
       | Under Investigation L2 | Pending RFI            | 1060     |
-#      | Under Investigation L2 | Block Proposed L2      | 1280     |
-#      | Under Investigation L2 | Released L2            | 1070     |
-#      | Under Investigation L2 | Block Investigation L3 | 1281     |
-#      | Under Investigation L2 | Case QA                | 1054     |
-#      | Under Investigation L2 | To Be Escalated To L3  | 1189     |
-#      | Under Investigation L2 | Under Investigation L3 | 1078     |
-#      | Under Investigation L2 | Released L3            | 1070     |
-#      | Under Investigation L2 | Case QA L3             | 1054     |
+      | Under Investigation L2 | Block Proposed L2      | 1280     |
+      | Under Investigation L2 | Released L2            | 1070     |
+      | Under Investigation L2 | Block Investigation L3 | 1281     |
+      | Under Investigation L2 | Case QA                | 1054     |
+      | Under Investigation L2 | To Be Escalated To L3  | 1189     |
+      | Under Investigation L2 | Under Investigation L3 | 1078     |
+      | Under Investigation L2 | Released L3            | 1070     |
+      | Under Investigation L2 | Case QA L3             | 1054     |
