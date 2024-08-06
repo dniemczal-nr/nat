@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can edit a case
+  Scenario Outline: Checking if user "<user>" with permissions can Edit a Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

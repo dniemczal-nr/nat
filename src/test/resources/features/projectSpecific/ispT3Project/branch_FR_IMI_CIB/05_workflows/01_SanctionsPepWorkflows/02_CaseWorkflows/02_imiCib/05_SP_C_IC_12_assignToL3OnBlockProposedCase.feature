@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can assign to L3 a case
+  Scenario Outline: Checking if user "<user>" with permissions can assign to L3 a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -34,7 +34,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Suspected Match | 0100871_nm_l3_aml_officer_1 |
 
 
-  Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

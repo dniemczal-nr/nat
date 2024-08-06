@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can acknowledge information retrieval for a case
+  Scenario Outline: Checking if user "<user>" with permissions can acknowledge information retrieval for a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -31,7 +31,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | 0100871_nm_l3_aml_officer_1 |
 
 
-  Scenario Outline: Checking if the user with insufficient permissions cannot acknowledge information retrieval a case
+  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot acknowledge information retrieval a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

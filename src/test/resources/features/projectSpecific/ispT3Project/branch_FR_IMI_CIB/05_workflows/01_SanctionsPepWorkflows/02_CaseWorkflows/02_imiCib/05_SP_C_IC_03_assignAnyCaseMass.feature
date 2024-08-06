@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can assign cases (mass action)
+  Scenario Outline: Checking if user "<user>" with permissions can Assign Cases (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

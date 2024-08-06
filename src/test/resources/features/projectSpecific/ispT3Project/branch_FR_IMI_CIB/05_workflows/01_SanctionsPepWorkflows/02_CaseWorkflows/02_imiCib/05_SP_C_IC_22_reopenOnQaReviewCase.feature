@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can reopen a case
+  Scenario Outline: Checking if user "<user>" with permissions can reopen a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -33,7 +33,7 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
       | 0100871_nm_qa_team_1 | Other                                             |
 
 
-  Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 01 - Create a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can create a case
+  Scenario Outline: Checking if user "<user>" with permissions can create a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"

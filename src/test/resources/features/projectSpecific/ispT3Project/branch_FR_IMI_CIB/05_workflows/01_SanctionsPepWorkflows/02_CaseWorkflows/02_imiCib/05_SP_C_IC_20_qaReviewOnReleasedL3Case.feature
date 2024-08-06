@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if the user with permissions can qa review an L3 case
+  Scenario Outline: Checking if user "<user>" with permissions can qa review an L3 case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -30,7 +30,7 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
       | 0100871_nm_qa_team_1 | All    |
 
 
-  Scenario Outline: Checking if the user with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
