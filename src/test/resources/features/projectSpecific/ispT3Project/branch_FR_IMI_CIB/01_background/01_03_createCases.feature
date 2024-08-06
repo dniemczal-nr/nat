@@ -10,7 +10,7 @@ Feature: 01 Background - 02 - Create Cases
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Prepare the cases for S&P to be linked
+  Scenario Outline: Create S&P Case for testing purposes
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -18,7 +18,7 @@ Feature: 01 Background - 02 - Create Cases
       | field             | value                |
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
-      | Type/Sub-Type     | WLM                  |
+      | Type/Sub-Type     | Sanctions & PEP      |
       | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
@@ -27,6 +27,17 @@ Feature: 01 Background - 02 - Create Cases
 
     Examples:
       | user  |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
       | admin |
       | admin |
       | admin |
