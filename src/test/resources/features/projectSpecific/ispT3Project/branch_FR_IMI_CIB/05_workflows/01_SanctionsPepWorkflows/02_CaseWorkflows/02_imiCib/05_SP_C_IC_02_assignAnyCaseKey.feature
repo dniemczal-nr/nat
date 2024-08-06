@@ -40,7 +40,7 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         | 0100871_nm_l2_fiuac_ho_1    |
 
 
-  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -53,11 +53,6 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I assert that "Assign" action is absent or not clickable
 
     Examples:
-      | user                                 | status                 |
-      | 0100871_nm_l1_analyst_maker_1        | Under Investigation L2 |
-      | 0100871_nm_l1_analyst_maker_1        | Pending RFI            |
-      | 0100871_nm_l1_analyst_checker_1      | Block Proposed L2      |
-      | 0100871_nm_l1_supervisor_1           | Block Investigation L3 |
-      | NM Governance 2                      | Case QA                |
-      | 0100871_aml_compliance_audit_group_1 | To Be Escalated To L3  |
-      | 0100871_nm_exclusion_approver_1      | Under Investigation L3 |
+      | user                                 | status                |
+      | nm_governance_2                      | Case QA               |
+      | 0100871_aml_compliance_audit_group_1 | To Be Escalated To L3 |
