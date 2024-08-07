@@ -17,7 +17,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                 |
       | Type/Sub-Type | Sanctions & PEP       |
-      | Status        | To Be Escalated to L3 |
+      | Status        | To Be Escalated To L3 |
       | Date From     | 01/05/2009            |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Assign to L3 investigator"
@@ -42,7 +42,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                 |
       | Type/Sub-Type | Sanctions & PEP       |
-      | Status        | To Be Escalated to L3 |
+      | Status        | To Be Escalated To L3 |
       | Date From     | 01/05/2009            |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that "Assign to L3 investigator" action is absent or not clickable
@@ -53,7 +53,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | 0100871_nm_l1_analyst_checker_1      |
       | 0100871_nm_l1_supervisor_1           |
       | 0100871_nm_l2_fiuac_ho_1             |
-      | NM Governance 2                      |
+      | nm_governance_2                      |
       | 0100871_aml_compliance_audit_group_1 |
       | 0100871_nm_qa_team_1                 |
       | 0100871_nm_exclusion_approver_1      |

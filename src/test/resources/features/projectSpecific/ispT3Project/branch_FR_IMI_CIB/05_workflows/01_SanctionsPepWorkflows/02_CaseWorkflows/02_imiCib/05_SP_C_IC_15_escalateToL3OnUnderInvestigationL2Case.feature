@@ -23,7 +23,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
     And I select key action type: "Escalate to L3"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "To Be Escalated to L3" on Case Details Page
+    And I assert that Case status is "To Be Escalated To L3" on Case Details Page
 
     Examples:
       | user                     | reason               |
@@ -40,7 +40,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "To Be Escalated to L3" action is absent or not clickable
+    And I assert that "To Be Escalated To L3" action is absent or not clickable
 
     Examples:
       | user                                 |
@@ -48,7 +48,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
       | 0100871_nm_l1_analyst_checker_1      |
       | 0100871_nm_l1_supervisor_1           |
       | 0100871_nm_l3_aml_officer_1          |
-      | NM Governance 2                      |
+      | nm_governance_2                      |
       | 0100871_aml_compliance_audit_group_1 |
       | 0100871_nm_qa_team_1                 |
       | 0100871_nm_exclusion_approver_1      |

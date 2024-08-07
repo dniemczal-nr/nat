@@ -60,7 +60,7 @@ Feature: 05 SP Case IC Workflows - 08 - Release L2 for a S&P Case functionality
       | 0100871_nm_l1_analyst_checker_1      |
       | 0100871_nm_l1_supervisor_1           |
       | 0100871_nm_l3_aml_officer_1          |
-      | NM Governance 2                      |
+      | nm_governance_2                      |
       | 0100871_aml_compliance_audit_group_1 |
       | 0100871_nm_qa_team_1                 |
       | 0100871_nm_exclusion_approver_1      |

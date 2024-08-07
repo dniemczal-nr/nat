@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can Assign Cases (mass action)
-    When I log into NetReveal as "<user>"
+  Scenario Outline: Checking if user "<userLogin>" with permissions can Assign Cases (mass action)
+    When I log into NetReveal as "<userLogin>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -20,22 +20,22 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
       | Status        | <status>        |
       | Date From     | 01/05/2009      |
     And I select first available Case checkbox on all Cases Page
-    And I assign case to user "<assignToUser>" (mass action) with reason "<reason>" on All Cases Page
+    And I assign case to user "<assignToUserName>" (mass action) with reason "<reason>" on All Cases Page
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that Case status is "<status>" on Case Details Page
     And I assert that WLM Case Reason value is: "<reason>"
-    And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
-    And I assert that Case is Assigned by "<user>" on Case Details Page
+    And I assert that Case is Assigned to "<assignToUserName>" on Case Details Page
+    And I assert that Case is Assigned by "<loggedUserName>" on Case Details Page
 
     Examples:
-      | user                        | status                 | assignToUser                | reason                           |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              |
-      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case officer left                |
-      | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence |
-      | 0100871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
-      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case officer left                |
-      | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case officer return from absence |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
+      | userLogin                   | loggedUserName                | status                 | assignToUserName              | reason                           |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_NM_L2_FIUAC_HO_1_n    | Under Investigation L2 | 0100871_NM_L2_FIUAC_HO_2_n    | Case Officer absent              |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_NM_L3_AML_Officer_1_n | Pending RFI            | 0100871_NM_L3_AML_Officer_2_n | Case officer left                |
+      | 0100871_nm_qa_team_1        | 0100871_NM_QA_Team_1_n        | Block Proposed L2      | 0100871_NM_QA_Team_2_n        | Case officer return from absence |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_NM_L2_FIUAC_HO_1_n    | Block Investigation L3 | 0100871_NM_L2_FIUAC_HO_2_n    | Change in responsibility         |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_NM_L2_FIUAC_HO_1_n    | Case QA                | 0100871_NM_L2_FIUAC_HO_2_n    | Case officer left                |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_NM_L2_FIUAC_HO_1_n    | To Be Escalated To L3  | 0100871_NM_L2_FIUAC_HO_2_n    | Case officer return from absence |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_NM_L2_FIUAC_HO_1_n    | Under Investigation L3 | 0100871_NM_L2_FIUAC_HO_2_n    | Change in responsibility         |
 
 
 
