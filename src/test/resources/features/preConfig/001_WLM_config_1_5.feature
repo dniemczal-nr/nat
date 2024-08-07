@@ -4,60 +4,58 @@
 @ImportWlmConfig
 @ImportWlmConfig15
 
-
 Feature: Import WLM Configuration
 
   Background:
     Given I open NetReveal Environment
 
-    @WIP
   Scenario Outline: Import WLM Business Configuration 8.4 -> 9.2
     When I log into NetReveal as "<user>"
     And I wait for indexation to end
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Administration->Text Normalization Rule Sets"
-#    And I click element by id: "sys_norm_section_RuleSetListNEsys_norm_button_RuleSetsImport1"
-#    And I upload Text Normalization configuration
-#    And I click element by id: "Import Now_spanicon"
-#    And I assert that Workflow completion success message is visible on Confirmation page
-#    And I set connection with App server
-#    And I set SFTP Channel connection with App server
-#    And I upload WLM config zip file to App server
-#    And I check if WLM import was successfully ended
-#    When I try login into NetReveal as "<user>"
-#    And I set connection with App server
-#    And I set SFTP Channel connection with App server
-#    And I execute WLM configuration SQL clean up matching
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Administration->Import WLM config"
-#    And I click on import now box
-#    And I upload 92 WLM config merge file part 1
-#    And I click element by id: "Next"
-#    And I click element by id: "Import"
-#    And I assert that Import completion success message is visible on Confirmation page
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Administration->Import WLM config"
-#    And I click on import now box
-#    And I upload 92 WLM config merge file part 2
-#    And I click element by id: "Next"
-#    And I click element by id: "Import"
-#    And I assert that Import completion success message is visible on Confirmation page
-#    And I execute WLM configuration SQL clean up GTfield
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration"
-#    And I select value: "Refresh" from dropdown list with name: "METHOD"
-#    And I upload match exclusion configuration
-#    And I click element by id: "Import"
-#    And I assert that Import completion success message is visible on Confirmation page
-#    And I am on Main Menu
-#    And I open menu item: "Watchlist Manager->Synonyms->Import Synonyms"
-#    And I select value: "Refresh" from dropdown list with name: "METHOD"
-#    And I upload Synonyms configuration
-#    And I click element by id: "Import"
-#    And I assert that Import completion success message is visible on Confirmation page
-#    And I set SFTP Channel connection with App server
-#    And I upload SQL config files to App server
-#    And I execute 1 SQL script via bash
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Administration->Text Normalization Rule Sets"
+    And I click element by id: "sys_norm_section_RuleSetListNEsys_norm_button_RuleSetsImport1"
+    And I upload Text Normalization configuration
+    And I click element by id: "Import Now_spanicon"
+    And I assert that Workflow completion success message is visible on Confirmation page
+    And I set connection with App server
+    And I set SFTP Channel connection with App server
+    And I upload WLM config zip file to App server
+    And I check if WLM import was successfully ended
+    When I try login into NetReveal as "<user>"
+    And I set connection with App server
+    And I set SFTP Channel connection with App server
+    And I execute WLM configuration SQL clean up matching
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Administration->Import WLM config"
+    And I click on import now box
+    And I upload 92 WLM config merge file part 1
+    And I click element by id: "Next"
+    And I click element by id: "Import"
+    And I assert that Import completion success message is visible on Confirmation page
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Administration->Import WLM config"
+    And I click on import now box
+    And I upload 92 WLM config merge file part 2
+    And I click element by id: "Next"
+    And I click element by id: "Import"
+    And I assert that Import completion success message is visible on Confirmation page
+    And I execute WLM configuration SQL clean up GTfield
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration"
+    And I select value: "Refresh" from dropdown list with name: "METHOD"
+    And I upload match exclusion configuration
+    And I click element by id: "Import"
+    And I assert that Import completion success message is visible on Confirmation page
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Synonyms->Import Synonyms"
+    And I select value: "Refresh" from dropdown list with name: "METHOD"
+    And I upload Synonyms configuration
+    And I click element by id: "Import"
+    And I assert that Import completion success message is visible on Confirmation page
+    And I set SFTP Channel connection with App server
+    And I upload SQL config files to App server
+    And I execute 1 SQL script via bash
 
     Examples:
       | user      |
