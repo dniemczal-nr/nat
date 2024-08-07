@@ -166,4 +166,6 @@ Feature: CDD ODD - prerequirements
       | 1      | DNBPLATMIG-5897_Cust.xml                    |
     # Customer for DNBPLATMIG-5757 | CustId: 8000066666
       | 1      | DNBPLATMIG-5757_Customer.xml                |
+    # Customer for DNBPLATMIG-5916 | CustId: 2096044844_TEST_920
+      | 1      | DNBPLATMIG-5916_Customer1.xml               |
 
