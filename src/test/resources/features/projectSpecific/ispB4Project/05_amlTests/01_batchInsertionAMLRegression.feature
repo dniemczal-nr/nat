@@ -20,3 +20,15 @@ Feature: 01 Processing batch files for AML regression set
       | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/DS01/80026/ | 80026   |
       | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/isp/aml/DS01/80026/ | 80026   |
       | TRANSACTION_TYPE_YYYYMMDD.txt      | ./testFiles/isp/aml/DS01/80026/ | 80026   |
+      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | TRANSACTION_TYPE_YYYYMMDD.txt      | ./testFiles/isp/aml/DS01/00037/ | 00037   |
+      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/isp/aml/DS01/80030/ | 80030   |
+      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/DS01/80030/ | 80030   |
+      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/DS01/80030/ | 80030   |
+      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/DS01/80030/ | 80030   |
+      | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/isp/aml/DS01/80030/ | 80030   |
+      | TRANSACTION_TYPE_YYYYMMDD.txt      | ./testFiles/isp/aml/DS01/80030/ | 80030   |
