@@ -18,17 +18,20 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(id = "Save")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__Sanctioned')]/..")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__Sanctioned')]/label")
     private WebElement sanctionedFlag;
 
-    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__PEP')]/..")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__PEP')]/../label")
     private WebElement pepFlag;
 
-    @FindBy(xpath = "//*[contains(@id, 'WLM__ReasonCommentFlags__WLM__RCA')]/..")
+    @FindBy(xpath = "//*[contains(@id, 'WLM__ReasonCommentFlags__WLM__RCA')]/../label")
     private WebElement rcaFlag;
 
-    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__OnOtherWatchList')]/..")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__OnOtherWatchList')]/../label")
     private WebElement otherFlag;
+
+    @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")
+    private WebElement stayOnThisAlert;
 
 
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
@@ -58,15 +61,16 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void submitWorkflow() {
+        stayOnThisAlert.click();
         saveButton.click();
     }
 
     public void selectFlag(String flag) {
         switch (flag.toUpperCase()) {
-            case "ON OTHER WATCHLIST" -> otherFlag.click();
-            case "RCA" -> rcaFlag.click();
-            case "PEP" -> pepFlag.click();
-            case "SANCTIONED" -> sanctionedFlag.click();
+            case "ON OTHER WATCHLIST" -> utils.clickUsingJavascript(otherFlag);
+            case "RCA" -> utils.clickUsingJavascript(rcaFlag);
+            case "PEP" -> utils.clickUsingJavascript(pepFlag);
+            case "SANCTIONED" -> utils.clickUsingJavascript(sanctionedFlag);
             default -> {
             }
         }

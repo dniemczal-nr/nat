@@ -534,6 +534,11 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void clickUsingJavascript(WebElement element) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();

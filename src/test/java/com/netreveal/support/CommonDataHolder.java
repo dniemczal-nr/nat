@@ -137,11 +137,11 @@ public class CommonDataHolder {
     }
 
     public void setAssignedToUser(String assignedToUser) {
-        this.assignedToUser = assignedToUser;
+        this.assignedToUser = assignedToUser == null ? "" : assignedToUser;
     }
 
     public void setAssignedByUser(String assignedByUser) {
-        this.assignedByUser = assignedByUser;
+        this.assignedByUser = assignedByUser == null ? "" : assignedByUser;
     }
 
     public String getAssignedToUser() {

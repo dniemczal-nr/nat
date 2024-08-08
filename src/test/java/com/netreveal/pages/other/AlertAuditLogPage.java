@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -68,7 +69,13 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     }
 
     public String getThirdLastAction() {
-        return thirdLastAction.getText();
+        String text = "";
+        try {
+            text = thirdLastAction.getText();
+        } catch (NoSuchElementException ignored) {
+
+        }
+        return text;
     }
 
     public void fillDateFromFieldWithTodayDate() {

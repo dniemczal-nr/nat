@@ -22,6 +22,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Request Info"
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
@@ -32,7 +33,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further Information Required" is present on Alert Audit Log page
-    And I assert that following action: "Request info" is present on Alert Audit Log page
+    And I assert that following action: "Request Info" is present on Alert Audit Log page
 
     Examples:
       | user                            | lastBy                                | filename             | status                            |
