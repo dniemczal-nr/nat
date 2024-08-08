@@ -33,7 +33,7 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select first not locked Alert checkbox on All Alerts Page
     And I assign alert to user "Aneta Opssupervisor" from user group "Operations Supervisory Group" using Mass Action Assign on All Alerts Page
-    And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate to Sanctions" on Alert Details Page
     And I click save on Alert Details Page
