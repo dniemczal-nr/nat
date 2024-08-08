@@ -3,7 +3,6 @@
 @P2
 @Common_AmlSlaDashboardModifications
 @Common_AmlSlaDashboardModificationsDateClosedFieldRemoved
-@MStag
 Feature: [DNBPLATMIG-6299][SLA DASHBOARD] Remove Date closed column from table displayed under charts section
 
   @DNBPLATMIG-6299
