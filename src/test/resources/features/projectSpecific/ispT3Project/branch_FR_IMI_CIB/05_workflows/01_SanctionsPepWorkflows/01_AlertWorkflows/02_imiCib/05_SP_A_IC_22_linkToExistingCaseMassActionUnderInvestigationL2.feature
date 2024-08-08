@@ -35,8 +35,7 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select and remember multiple available checkbox on All Alerts Page
-    And I hove over Key Actions button
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select Link to Existing Case mass action icon on All Alerts Page
     And I am searching for all Cases in status "Under Investigation L2" and type "WLM" on All Cases Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert

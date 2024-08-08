@@ -22,8 +22,7 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select and remember multiple available checkbox on All Alerts Page
-    And I hove over Key Actions button
-    And I select key action "Link to New Case" on Alert Details Page
+    And I select Link to New Case mass action icon on All Alerts Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I create a new WLM case with following data and save
       | field             | value              |

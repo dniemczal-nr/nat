@@ -182,7 +182,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | True  | True  |
       | Compliance Simulation->WLM Simulation                                    | True  | False |
 
-@temporaryT3
+
   Scenario: A test for asserting that the NM L1 Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"

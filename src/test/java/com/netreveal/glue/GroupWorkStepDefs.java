@@ -8,6 +8,7 @@ import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
+import com.netreveal.pages.other.SearchForCaseWorkflow;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -164,8 +165,8 @@ public class GroupWorkStepDefs {
     @Then("^I am searching for all Cases in status \"(.*)\" and type \"(.*)\" on All Cases Page$")
     public void iAmSearchingForAllCasesInStatusAndTypeOnAllCasesPage(String status, String type) {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillDateFromField("01/05/2009");
-        allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        // allCasesPage.fillDateFromField("01/05/2009");
+        // allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         allCasesPage.selectType(type);
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
@@ -305,6 +306,11 @@ public class GroupWorkStepDefs {
     public void iSelectTheFirstAvailableCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstAvailableCase();
+    }
+
+    @When("^I select the first available case on search for cases worfkflow screen$")
+    public void iSelectTheFirstAvailableCaseOnSearchForCasesWorkflowScreen() {
+        SearchForCaseWorkflow.initCaseDetailsPage().selectFirstCase();
     }
 
     @When("I wait here for unlocking first case on All Cases Page")
@@ -2084,6 +2090,18 @@ public class GroupWorkStepDefs {
     public void iSelectLinkToCurrentCaseMassActionIconOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @When("I select Link to Existing Case mass action icon on All Alerts Page")
+    public void iSelectLinkToExitingCaseMassActionIconOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToExistingCaseIcon();
+    }
+
+    @When("I select Link to New Case mass action icon on All Alerts Page")
+    public void iSelectLinkToNewCaseMassActionIconOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToNewCaseIcon();
     }
 
     @When("I select the Alert Details subpage on the Alert Details page")

@@ -35,7 +35,7 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
-    And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
     And I assert that the assigner did not change if the alert was assigned already

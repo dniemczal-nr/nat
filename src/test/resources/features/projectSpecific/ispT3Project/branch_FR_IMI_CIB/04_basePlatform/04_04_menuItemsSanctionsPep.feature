@@ -2305,7 +2305,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  @tempT3
+
   Scenario: A test for asserting that the NM Exclusion Approver can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_exclusion_approver_1"

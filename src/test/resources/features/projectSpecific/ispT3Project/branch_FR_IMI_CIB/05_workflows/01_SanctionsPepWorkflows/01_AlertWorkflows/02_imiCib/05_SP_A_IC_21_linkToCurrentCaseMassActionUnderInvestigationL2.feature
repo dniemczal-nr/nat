@@ -32,9 +32,8 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select and remember multiple available checkbox on All Alerts Page
-    And I hove over Key Actions button
-    And I select key action "Link to Current Case" on Alert Details Page
-    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "<On RCA List>" on Alert Details Page
+    And I select Link to Current Case mass action icon on All Alerts Page
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

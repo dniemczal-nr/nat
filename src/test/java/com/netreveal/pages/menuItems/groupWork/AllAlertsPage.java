@@ -634,6 +634,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
     }
 
+    public void chooseLinkAlertToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
+    }
+
     public boolean isCorrectIconPresent(String iconType) {
         switch (iconType.toLowerCase()) {
             case "link to new case" -> {

@@ -10,6 +10,7 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
   Background:
     Given I open NetReveal Environment
 
+
   Scenario: Prepare the case to be linked
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -40,7 +41,9 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
-    And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
+    And I select the first available case on search for cases worfkflow screen
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    #And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
     And I assert that the assigner did not change if the alert was assigned already
@@ -49,11 +52,12 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Link to New Case" is present on Alert Audit Log page
+    And I assert that following action: "Link to Existing Case" is present on Alert Audit Log page
 
     Examples:
       | user                     | lastBy                   | reason               |
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
+
 
   Scenario Outline: Checking if user without enough permissions cannot link to existing case
     When I log into NetReveal as "<user>"
