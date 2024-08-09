@@ -8,7 +8,7 @@ public class FunctionalInterfacesNAT {
     public static boolean filterMainAndSpQaButtonsAllAlerts(WebElement n) {
         String title = n.getAttribute("title");
         boolean main = StringUtils.equalsIgnoreCase(title, "open for qa");
-        boolean sanctions = StringUtils.equalsIgnoreCase(title, "wlm s&p qa");
+        boolean sanctions = StringUtils.equalsIgnoreCase(title, "wlm s&p");
         return main | sanctions;
     }
 }

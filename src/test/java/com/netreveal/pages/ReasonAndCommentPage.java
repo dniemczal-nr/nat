@@ -61,7 +61,10 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void submitWorkflow() {
-        stayOnThisAlert.click();
+        try {
+            stayOnThisAlert.click();
+        } catch (NoSuchElementException ignored) {
+        }
         saveButton.click();
     }
 

@@ -284,8 +284,8 @@ public class AlertStepDefs {
 
     @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
     public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
-        String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
         AlertDetailsManualPage.initAlertDetailsManualPage().clickOnAlertManagementTabPage();
+        String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
         assertThat(lastUpdatedUser.trim().toLowerCase()).contains(expectedLastUpdated.toLowerCase());
     }
 

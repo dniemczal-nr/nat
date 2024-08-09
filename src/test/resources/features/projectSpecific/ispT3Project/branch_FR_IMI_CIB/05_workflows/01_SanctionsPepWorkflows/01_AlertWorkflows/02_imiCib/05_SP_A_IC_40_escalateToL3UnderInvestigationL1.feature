@@ -25,7 +25,7 @@ Feature: 05 SP Alert IC Workflows - 40 - Escalate to L3 an Under Investigation L
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Escalate to L3"
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
-    Then I assert that Alert status is "To Be Escalated From L1 to L3 (S)"
+    Then I assert that Alert status is "To Be Escalated From L1 To L3 (S)"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"

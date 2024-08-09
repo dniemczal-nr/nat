@@ -68,13 +68,13 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "https://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "https://" + getProperty(sApplicationHostName, false) + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "https://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = "https://" + getProperty(sApplicationHostName, false) + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }

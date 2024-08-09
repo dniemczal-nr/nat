@@ -32,7 +32,7 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "Further Investigation Required" is present on Alert Audit Log page
+    And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
     And I assert that following action: "Assign To L2" is present on Alert Audit Log page
 
     Examples:
