@@ -48,8 +48,7 @@ Feature: NetReveal login permission procedure tests per user
       | ctrscenariomanager        |
       | ctrsupervisor             |
       | doepcaseinvestigator      |
-      # Issue with no option for logging out for fincen users.
-      # Separate ticket will be created
+      # Issue with no option for logging out for fincen users. Commented until it's solved - SNBV8-1741
       #| fincensaradministrator    |
       #| fincensarapprover         |
       #| fincensarefiler           |
