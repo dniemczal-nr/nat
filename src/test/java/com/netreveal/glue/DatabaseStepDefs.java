@@ -288,7 +288,7 @@ public class DatabaseStepDefs {
                         + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE "
                         + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY "
                         + "WHERE ws.NAME = '" + fromStatusName
-                        + "AND vcd.ORGUNIT_ID = '" + orgUnitId + "' FETCH FIRST 1 ROW ONLY",
+                        + "' AND vcd.ORGUNIT_ID = '" + orgUnitId + "' FETCH FIRST 1 ROW ONLY ",
                 "CASE_KEY");
         logger.info("Key of random CASE to be UPDATED: " + randomKeyOfCaseWithFromStatus);
 
