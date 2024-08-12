@@ -19,7 +19,7 @@ Feature: 01 Background - 02 - Create Cases
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
       | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+      | Organization Unit | ISP-Madrid           |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
@@ -28,30 +28,30 @@ Feature: 01 Background - 02 - Create Cases
     Examples:
       | user  |
       | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |
+#      | admin |

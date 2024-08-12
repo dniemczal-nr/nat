@@ -278,15 +278,17 @@ public class DatabaseStepDefs {
         databaseDataHandler.closeDatabaseConnection();
     }
 
-    @When("I update random Case with status {string} to status {string} with reason id {string}")
+    @When("I update random Case with status {string} to status {string} with reason id {string} and orgUnitId {string}")
     public void iUpdateRandomCaseWithStatusToStatusWithReasonId(
-            String fromStatusName, String toStatusName, String reasonId) {
+            String fromStatusName, String toStatusName, String reasonId, String orgUnitId) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();
         String randomKeyOfCaseWithFromStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
                 "SELECT CASE_KEY FROM V_CASES c "
                         + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE "
-                        + "WHERE ws.NAME = '" + fromStatusName + "' FETCH FIRST 1 ROW ONLY",
+                        + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY "
+                        + "WHERE ws.NAME = '" + fromStatusName
+                        + "AND vcd.ORGUNIT_ID = '" + orgUnitId + "' FETCH FIRST 1 ROW ONLY",
                 "CASE_KEY");
         logger.info("Key of random CASE to be UPDATED: " + randomKeyOfCaseWithFromStatus);
 

@@ -19,7 +19,7 @@ Feature: 05 SP Case IC Workflows - 01 - Create a S&P Case functionality
       | Name              | Create WLM Case Test |
       | Description       | Create Case WLM      |
       | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+      | Organization Unit | ISP-Madrid           |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
