@@ -7,7 +7,7 @@
 Feature: 01 Background - 02 - Change Cases statuses for testing purposes
 
   Scenario Outline: I update the Case status from "<fromStatusName>" to "<toStatusName>"
-    When I update random Case with status "<fromStatusName>" to status "<toStatusName>" with reason id "<reasonId>"
+    When I update random Case with status "<fromStatusName>" to status "<toStatusName>" with reason id "<reasonId>" and orgUnitId "1019"
 
     Examples:
       | fromStatusName         | toStatusName           | reasonId |
