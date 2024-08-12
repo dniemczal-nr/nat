@@ -284,7 +284,7 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();
         String randomKeyOfCaseWithFromStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
-                "SELECT CASE_KEY FROM V_CASES c "
+                "SELECT c.CASE_KEY FROM V_CASES c "
                         + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE "
                         + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY "
                         + "WHERE ws.NAME = '" + fromStatusName
