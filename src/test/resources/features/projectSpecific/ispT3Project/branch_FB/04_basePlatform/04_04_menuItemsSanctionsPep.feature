@@ -1955,7 +1955,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 
   Scenario: A test for asserting that the AML Compliance Audit can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_aml_compliance_audit_group_1"
+    When I log into NetReveal as "0100871_aml_com_audit_group_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected

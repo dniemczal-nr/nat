@@ -3,10 +3,7 @@ package com.netreveal.support;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
@@ -46,6 +43,12 @@ public class ScenarioDataContainer {
 
     public List<User> getUsers() {
         return userList;
+    }
+
+    public Optional<User> getStoredUserByLogin(String userLogin) {
+        return userList.stream()
+                .filter(user -> user.getLogin().equals(userLogin))
+                .findFirst();
     }
 
     public void putAlerts(List<Alert> alertList) {

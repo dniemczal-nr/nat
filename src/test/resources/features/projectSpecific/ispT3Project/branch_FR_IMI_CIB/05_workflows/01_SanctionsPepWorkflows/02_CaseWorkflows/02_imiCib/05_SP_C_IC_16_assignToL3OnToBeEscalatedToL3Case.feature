@@ -10,7 +10,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can assign to L3 a case
+  Scenario Outline: Checking if user "<user>" with permissions can Assign to L3 a Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -30,12 +30,12 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I assert that Case is Assigned by "<currentUser>" on Case Details Page
 
     Examples:
-      | user                        | assignToUser                | reason                            | currentUser                 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Additional Investigation Required | 0100871_nm_l3_aml_officer_1 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Other                             | 0100871_nm_l3_aml_officer_1 |
+      | user                        | assignToUser                | status |  reason                            | currentUser                 |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | status |  Additional Investigation Required | 0100871_nm_l3_aml_officer_1 |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | status |  Other                             | 0100871_nm_l3_aml_officer_1 |
 
 
-  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -48,12 +48,12 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
-      | 0100871_nm_exclusion_approver_1      |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |
+      | 0100871_nm_exclusion_approver_1 |

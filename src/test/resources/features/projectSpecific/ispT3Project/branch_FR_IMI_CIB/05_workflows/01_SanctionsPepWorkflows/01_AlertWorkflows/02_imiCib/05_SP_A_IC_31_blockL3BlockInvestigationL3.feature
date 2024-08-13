@@ -6,7 +6,7 @@
   #  DEL-07 Chapter: 2.5.3.32
   # Can be done by NM L3 AML Officer
 Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
-
+ž
   Background:
     Given I open NetReveal Environment
 

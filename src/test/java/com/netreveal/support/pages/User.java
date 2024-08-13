@@ -70,6 +70,10 @@ public class User {
         }
     }
 
+    public String getUserFullName() {
+        return  this.getFirstName().concat(" ").concat(this.getLastName());
+    }
+
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();

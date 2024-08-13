@@ -100,6 +100,15 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String getDateWithMinutesChanged(String date, String pattern, int minutes) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        calendar.add(Calendar.MINUTE, minutes);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
@@ -112,6 +121,20 @@ public class Utils extends BasePage<Utils> {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(dateToWorkOn);
         return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public boolean doesMapContainKeysAndValuesFromAnotherMap(Map<String, String> mapToSearchIn,
+                                                             Map<String, String> mapWithValuesToFind) {
+        boolean result = true;
+        if (mapToSearchIn.size() < mapWithValuesToFind.size()) {
+            throw new RuntimeException("mapToSearchIn cannot be smaller than mapWithValuesToFind");
+        }
+        for (String key : mapWithValuesToFind.keySet()) {
+            if (!mapToSearchIn.get(key).equalsIgnoreCase(mapWithValuesToFind.get(key))) {
+                result = false;
+            }
+        }
+        return result;
     }
 
     public String getDateWithDaysChanged(String date, String pattern, int days) throws ParseException {

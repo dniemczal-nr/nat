@@ -10,15 +10,16 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can Edit a Case
+  Scenario Outline: Checking if user "<user>" can perform 'Edit' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value           |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Status        | <status>        |
-      | Date From     | 01/05/2009      |
+      | field             | value           |
+      | Type/Sub-Type     | Sanctions & PEP |
+      | Status            | <status>        |
+      | Date From         | 01/05/2009      |
+      | Organization Unit | ISP-Madrid      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that Case status is "<status>" on Case Details Page
     When I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier on the Case Details Page with following data:
@@ -26,10 +27,15 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | Name              | TF_TC           |
       | Description       | New description |
       | Risk              | High            |
-      | Organization Unit | South America   |
-    And I click on Audit button on Case Details Page
+      | Organization Unit | ISP-Varsavia    |
     Then I assert that Case status is "<status>" on Case Details Page
-    And I assert that case edition record is present in the Audit Log on Case Log page
+    When I click on Audit button on Case Details Page
+    And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
+    And I store all entries from Audit Logs on WLM Case Details Page
+    Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
+      | field       | value    |
+      | From Status | <status> |
+      | To Status   | <status> |
 
     Examples:
       | user                     | status                 |

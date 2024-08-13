@@ -26,14 +26,14 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
     And I assert that Case status is "Released L3" on Case Details Page
 
     Examples:
-      | user                 | reason                                            |
-      | 0100871_nm_qa_team_1 | Additional Information Received From Other Source |
-      | 0100871_nm_qa_team_1 | Additional Information Received From Business     |
-      | 0100871_nm_qa_team_1 | Additional Alert                                  |
-      | 0100871_nm_qa_team_1 | Other                                             |
+      | user                 | fromStatus | toStatus | reason                                            |
+      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Information Received From Other Source |
+      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Information Received From Business     |
+      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Alert                                  |
+      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Other                                             |
 
 
-  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -46,12 +46,12 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
     And I assert that "Reopen" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_l3_aml_officer_1          |
-      | 0100871_nm_exclusion_approver_1      |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_analyst_checker_1 |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_l3_aml_officer_1     |
+      | 0100871_nm_exclusion_approver_1 |

@@ -59,4 +59,4 @@ Feature: 05 SP Alert HO Workflows - 09 - QA Review a Released L1 S&P alert funct
       | 0100871_nm_l1_supervisor_1           |
       | 0100871_nm_l2_fiuac_ho_1             |
       | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_aml_com_audit_group_1 |

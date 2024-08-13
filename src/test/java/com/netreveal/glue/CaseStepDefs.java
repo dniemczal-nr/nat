@@ -5,6 +5,7 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.pages.User;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -34,16 +35,18 @@ public class CaseStepDefs {
     }
 
     @Then("^I assert that Case is Assigned to \"(.*)\" on Case Details Page$")
-    public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String assignment) {
+    public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String userLogin) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.openCaseManagementSection();
-        assertThat(caseDetailsPage.getAssignedToValue().equals(assignment)).isTrue();
+        User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
+        assertThat(caseDetailsPage.getAssignedToValue().equals(user.getUserFullName())).isTrue();
     }
 
-    @Then("^I assert that Case is Assigned by \"(.*)\" on Case Details Page")
-    public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String assigner) {
+    @Then("I assert that Case is Assigned by {string} on Case Details Page")
+    public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String userLogin) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.getAssignedByValue().equals(assigner)).isTrue();
+        User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
+        assertThat(caseDetailsPage.getAssignedByValue().equals(user.getUserFullName())).isTrue();
     }
 
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
@@ -57,6 +60,22 @@ public class CaseStepDefs {
     public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
+    }
+
+    @Then("I assert that there is Audit Logs entry that contains following columns values "
+            + "on Case Details Page:")
+    public void iAssertThatThereIsAuditLogsEntryThatContainsFollowingColumnValuesOnCaseDetailsPage(
+            DataTable dataTable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(caseDetailsPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
+    }
+
+    @When("I fill DateFrom filter field with datetime from 2 minutes before "
+            + "to gather newest log entry on Case Details Page")
+    public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-2);
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
@@ -806,6 +825,12 @@ public class CaseStepDefs {
     public void iClickOnAuditButtonOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAuditButton();
+    }
+
+    @When("I store all entries from Audit Logs on WLM Case Details Page")
+    public void iStoreAllEntriesFromAuditLogsAmlCaseAuditLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.storeCaseAuditLogEntries();
     }
 
     @When("I select date from on Case Audit Page")

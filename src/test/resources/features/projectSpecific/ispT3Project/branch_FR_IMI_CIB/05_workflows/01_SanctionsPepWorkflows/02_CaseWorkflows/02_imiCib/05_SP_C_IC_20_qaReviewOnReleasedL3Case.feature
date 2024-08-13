@@ -30,7 +30,7 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
       | 0100871_nm_qa_team_1 | All    |
 
 
-  Scenario Outline: Checking if user "<user>" with insufficient permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -43,12 +43,12 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
     And I assert that "Send back to L2" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_l3_aml_officer_1          |
-      | 0100871_nm_exclusion_approver_1      |
+      | user                            | fromStatus | toStatus |
+      | 0100871_nm_l1_analyst_maker_1   | fromStatus | toStatus |
+      | 0100871_nm_l1_analyst_checker_1 | fromStatus | toStatus |
+      | 0100871_nm_l1_supervisor_1      | fromStatus | toStatus |
+      | 0100871_nm_l2_fiuac_ho_1        | fromStatus | toStatus |
+      | nm_governance_2                 | fromStatus | toStatus |
+      | 0100871_aml_com_audit_group_1   | fromStatus | toStatus |
+      | 0100871_nm_l3_aml_officer_1     | fromStatus | toStatus |
+      | 0100871_nm_exclusion_approver_1 | fromStatus | toStatus |

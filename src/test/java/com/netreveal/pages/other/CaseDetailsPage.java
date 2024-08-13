@@ -13,8 +13,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
-import java.util.List;
-import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
@@ -54,6 +54,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement unlinkIcon;
     @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
     private WebElement addAssociatedPartyHover;
+    @FindBy(xpath = "//button[contains(text(), 'Done')]")
+    private WebElement doneButtonInDateFilterPopup;
+    @FindBy(xpath = "//button[contains(text(), 'Now')]")
+    private WebElement nowButtonInDateFilterPopup;
+    @FindBy(xpath = "//input[contains(@title, 'Date From')]")
+    private WebElement dateFrom;
     @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
     private WebElement caseIdentifier;
     @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
@@ -1745,6 +1751,92 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public String getAssignedByValue() {
         return assignedBy.getAttribute("value");
+    }
+
+    public void storeCaseAuditLogEntries() {
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+
+        do {
+            waits.waitForProcessingToFinish(processingTable);
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'Audit')]//tbody//tr");
+            List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+
+            for (int i = 1; i <= auditLogRows.size(); i++) {
+                Map<String, String> map = new HashMap<>();
+
+                map.put("Action", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'ACTION_RESOURCE')])[" + i + "]")).getText());
+
+                String comment = driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'COMMENT')])[" + i + "]")).getText();
+                int idx = comment.toLowerCase().indexOf("comment:") + 8;
+                comment = comment.toLowerCase()
+                        .contains("comment:") ? comment.substring(idx).trim().toLowerCase() : comment;
+                System.out.println(comment);
+
+                map.put("Comment", comment);
+
+                map.put("Performed By", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'PERFORMED')])[" + i + "]")).getText());
+
+                map.put("Reason", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
+
+                map.put("From Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
+
+                map.put("To Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
+
+                listOfMaps.add(map);
+            }
+        }
+        while (goToNextPageIfExists());
+
+        scenarioDataContainer.putListOfMaps(listOfMaps);
+    }
+
+    public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
+        Date today = Calendar.getInstance().getTime();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        waits.waitForElementToBeClickableAndClick(dateFrom);
+        try {
+            String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
+                    "dd/MM/yyyy, HH:mm:ss", minutes);
+            dateFrom.clear();
+            dateFrom.sendKeys(twoMinutesBeforeDate);
+            doneButtonInDateFilterPopup.click();
+        } catch (Exception ex) {
+            nowButtonInDateFilterPopup.click();
+        }
+    }
+
+    public List<Map<String, String>> getStoredCaseAuditLogEntries() {
+        return scenarioDataContainer.getListOfMaps();
+    }
+
+    public boolean doesAuditLogsContainEntryWithSuchColumnsValues(
+            List<Map<String, String>> expectedAuditLogColumnsValues) {
+        Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(expectedAuditLogColumnsValues);
+
+        mapConvertedFromListOfMaps.forEach((key, value) -> {
+            if (key.equals("Comment") && value.equals("REMEMBERED")) {
+                mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
+                        scenarioDataContainer.getValue("Comment").toLowerCase());
+            }
+            if (key.equals("Comment")) {
+                mapConvertedFromListOfMaps.replace("Comment", mapConvertedFromListOfMaps.get("Comment").toLowerCase());
+            }
+        });
+
+        List<Map<String, String>> storedAuditLogEntries = getStoredCaseAuditLogEntries();
+        boolean result = false;
+        for (Map<String, String> auditLogEntry : storedAuditLogEntries) {
+            if (utils.doesMapContainKeysAndValuesFromAnotherMap(auditLogEntry, mapConvertedFromListOfMaps)) {
+                result = true;
+            }
+        }
+        return result;
     }
 }
 

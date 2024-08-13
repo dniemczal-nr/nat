@@ -10,11 +10,14 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriverException;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -80,6 +83,15 @@ public class AlertStepDefs {
     public void iAssertThatWarningWithIdIsDisplayedOnAlertDetailsPage(String warningId) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(allAlertsPage.isAppropriateWarningPresent(warningId)).isTrue();
+    }
+
+    @Then("I assert that there is a row in Audit Logs entry that contains following columns values "
+            + "on Alert Details Page:")
+    public void iAssertThatThereIsARowInAuditLogsThatContainsFollowingColumnValuesOnAlertDetailsPage(
+            DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
     }
 
     @Then("^I select group \"(.*)\" to whom the alert will be assigned on Alert Details Page$")

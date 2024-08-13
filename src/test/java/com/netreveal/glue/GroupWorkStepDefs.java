@@ -9,6 +9,7 @@ import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.*;
+import com.netreveal.support.pages.User;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -29,6 +30,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -1474,10 +1476,12 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
-    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
+    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String userLogin, String reason)
+            throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
-        allCasesPage.selectUserToWhomCaseWillBeAssigned(user);
+        User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
+        allCasesPage.selectUserToWhomCaseWillBeAssigned(user.getUserFullName());
         allCasesPage.selectReason(reason);
         allCasesPage.fillCommentField();
         allCasesPage.clickSave();
@@ -2292,11 +2296,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserToAssignTo(user);
     }
 
-    @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
-    public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
+    @When("I search for {string} user and select it in group on the Search EIM User Page")
+    public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String userLogin) {
         SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage =
                 SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
-        searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
+        User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
+        searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user.getUserFullName())
                 .clickOnSearch()
                 .chooseUser();
     }

@@ -61,5 +61,5 @@ Feature: 05 HO Alert IC Workflows - 05 - Propose true hit on an assigned S&P ale
       | 0100871_nm_l1_supervisor_1           |
       | 0100871_nm_l2_fiuac_ho_1             |
       | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
+      | 0100871_aml_com_audit_group_1 |
       | 0100871_nm_qa_team_1                 |
