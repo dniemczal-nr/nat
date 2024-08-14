@@ -37,7 +37,7 @@ public class CaseStepDefs {
     @Then("^I assert that Case is Assigned to \"(.*)\" on Case Details Page$")
     public void iAssertThatCaseIsAssignedToOnCaseDetailsPage(String userLogin) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.openCaseManagementSection();
+        caseDetailsPage.clickCaseDetailsButton();
         User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
         assertThat(caseDetailsPage.getAssignedToValue().equals(user.getUserFullName())).isTrue();
     }
@@ -45,6 +45,7 @@ public class CaseStepDefs {
     @Then("I assert that Case is Assigned by {string} on Case Details Page")
     public void iAssertThatCaseIsAssignedByOnCaseDetailsPage(String userLogin) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickCaseDetailsButton();
         User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
         assertThat(caseDetailsPage.getAssignedByValue().equals(user.getUserFullName())).isTrue();
     }

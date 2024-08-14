@@ -1481,7 +1481,7 @@ public class GroupWorkStepDefs {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
         User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
-        allCasesPage.selectUserToWhomCaseWillBeAssigned(user.getUserFullName());
+        allCasesPage.selectUserToWhomCaseWillBeAssigned(user.getUserFullName().substring(0, 30));
         allCasesPage.selectReason(reason);
         allCasesPage.fillCommentField();
         allCasesPage.clickSave();
@@ -2301,7 +2301,7 @@ public class GroupWorkStepDefs {
         SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage =
                 SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
         User user = scenarioDataContainer.getStoredUserByLogin(userLogin).get();
-        searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user.getUserFullName())
+        searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user.getUserFullName().substring(0, 30))
                 .clickOnSearch()
                 .chooseUser();
     }

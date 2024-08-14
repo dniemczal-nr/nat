@@ -48,6 +48,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement noRowsFoundLabel;
     @FindBy(xpath = "//a[contains(@id,'CaseManagemen')]")
     private WebElement caseManagementLabel;
+    @FindBy(xpath = "//a[@title = 'Case Details']//span[contains(@id,'CaseDetails')]")
+    private WebElement caseDetailsButton;
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
     @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
@@ -367,6 +369,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void openCaseManagementSection() {
         caseManagementLabel.click();
+    }
+
+    public void clickCaseDetailsButton() {
+        caseDetailsButton.click();
     }
 
     public void fillCommentFieldWithDefaultText() {
