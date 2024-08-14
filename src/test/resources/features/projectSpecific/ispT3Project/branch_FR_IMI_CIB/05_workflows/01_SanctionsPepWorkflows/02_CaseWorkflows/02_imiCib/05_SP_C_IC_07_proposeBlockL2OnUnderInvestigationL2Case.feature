@@ -28,7 +28,8 @@ Feature: 05 SP Case IC Workflows - 07 - Propose block L2 for a S&P Case function
     And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
-      | field       | value        |      | From Status | <fromStatus> |
+      | field       | value        |
+      | From Status | <fromStatus> |
       | To Status   | <toStatus>   |
 
     Examples:
