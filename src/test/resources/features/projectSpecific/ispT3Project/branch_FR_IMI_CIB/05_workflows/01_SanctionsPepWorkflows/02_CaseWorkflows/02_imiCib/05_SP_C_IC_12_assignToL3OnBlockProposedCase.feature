@@ -29,6 +29,15 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToLogin>" on Case Details Page
     And I assert that Case is Assigned by "<userLogin>" on Case Details Page
+    When I click on Audit button on Case Details Page
+    And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
+    And I store all entries from Audit Logs on WLM Case Details Page
+    Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
+      | field       | value        |
+      | Comment     | Test comment |
+      | From Status | <fromStatus> |
+      | To Status   | <toStatus>   |
+      | Reason      | <reason>     |
 
     Examples:
       | userLogin                   | assignToLogin               | fromStatus        | toStatus               | reason          |
