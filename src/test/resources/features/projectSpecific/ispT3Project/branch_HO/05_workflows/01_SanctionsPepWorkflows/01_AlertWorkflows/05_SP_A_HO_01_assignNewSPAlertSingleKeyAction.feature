@@ -5,12 +5,38 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_01
   # DEL-07 Chapter: 2.3.3.2
   # Can be done by NM L1 Analyst Maker
-Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (mass action)
+Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can assign an Alert (key action)
+  Scenario: Testing the assign (key action) workflow as a user that has the access to it
+    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | New             |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action type: "Assign"
+    And I search for "0101800_nm_l1_analyst_maker_2" user and select it in group on the Search EIM User Page
+    And I verify the reasons available
+      | Investigation Needed |
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    Then I assert that Alert status is "Assigned"
+    And I assert that Alert is assigned to "0101800_nm_l1_analyst_maker_2"
+    And I assert that Alert is assigned by the "0101800_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
+    And I go to audit log on WLM alert
+    And I assert that following comment: "Test comment" is present on Alert Audit Log page
+    And I assert that following reason: "Investigation Needed" is present on Alert Audit Log page
+    And I assert that following action: "Assign" is present on Alert Audit Log page
+
+  Scenario Outline: Checking if user with relevant permissions can assign an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,37 +47,37 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (mass action)
       | Active/Inactive | Active          |
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
-    And I select and remember multiple available checkbox on All Alerts Page
-    And I click on assign alerts button on All Alerts Page
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I search for the first remembered alert on All alerts screen and open it
-    And I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
-    And I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "<action>" is present on Alert Audit Log page
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I search for the second remembered alert on All alerts screen and open it
+    And I select the first not locked alert on All Alerts Page
+    And I select key action type: "Assign"
+    And I search for "<assignToSearch>" user and select it in group on the Search EIM User Page
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<assignToUser>"
-    And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
-    And I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                    | assignToUser                  | reason               | action |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_2 | Investigation Needed | Assign |
+      | user                          | assignToSearch                |
+      | 0101800_nm_l1_local_a_maker_1 | 0101800_nm_l1_local%maker_2   |
+      | 0101800_nm_l1_analyst_maker_1 | 0101800_nm_l1_analyst_maker_2 |
+
+  Scenario Outline: Checking if user without relevant permissions cannot assign an Alert (key action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | New             |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "Assign" action is absent or not clickable
+
+    Examples:
+      | user                            |
+      | 0101800_nm_l1_analyst_checker_1 |
+      | 0101800_nm_l1_local_a_checker_1 |
+      | 0101800_nm_l1_supervisor_1      |
+      | 0101800_nm_l2_fiuac_ho_1        |
+      | 0101800_aml_com_audit_group_1   |
+      | 0101800_nm_qa_team_1            |
+      | nm_governance_2                 |

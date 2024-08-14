@@ -3,15 +3,35 @@
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02
-  #  DEL-07 Chapter: 2.3.3.3
+  # DEL-07 Chapter: 2.3.3.3
   # Can be done by NM L1 Analyst Maker
-
-Feature: 05 HO Alert IC Workflows - 02 - Assign to me a new S&P alert
+Feature: 05 SP Alert HO Workflows - 02 - Assign to me a new S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user with permissions can 'Assign to me' an Alert (key action)
+  Scenario: Testing the assign to me (key action) workflow as a user that has the access to it
+    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value           |
+      | Alert ID        | WS%             |
+      | Active/Inactive | Active          |
+      | Status          | New             |
+      | Type/Sub-Type   | Sanctions & PEP |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action type: "Assign to me"
+    Then I assert that Alert status is "Assigned"
+    And I assert that Alert is assigned to "0101800_nm_l1_analyst_maker_1"
+    And I assert that Alert is assigned by the "0101800_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
+    And I go to audit log on WLM alert
+    And I assert that following reason: "Investigation Needed" is present on Alert Audit Log page
+    And I assert that following action: "Assign to me" is present on Alert Audit Log page
+
+  Scenario Outline: Checking if user with relevant permissions can assign to themself an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,21 +43,14 @@ Feature: 05 HO Alert IC Workflows - 02 - Assign to me a new S&P alert
       | Status          | New             |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "<action>"
+    And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "<assignedBy>"
-    And I assert that Alert is assigned by the "<assignedBy>"
-    And I assert that the last updated by field is filled with "<assignedBy>"
-    And I click on Audit button on Alert Details Page
-    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                    | action       | reason               |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1 | Assign to me | Investigation Needed |
+      | user                          |
+      | 0101800_nm_l1_analyst_maker_1 |
 
-  Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
+  Scenario Outline: Checking if user without relevant permissions cannot assign an Alert to themself (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -52,10 +65,11 @@ Feature: 05 HO Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l2_fiuac_ho_1             |
-      | nm_governance_2                      |
-      | 0100871_aml_compliance_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
+      | user                            |
+      | 0101800_nm_l1_analyst_checker_1 |
+      | 0101800_nm_l1_local_a_checker_1 |
+      | 0101800_nm_l1_supervisor_1      |
+      | 0101800_nm_l2_fiuac_ho_1        |
+      | 0101800_aml_com_audit_group_1   |
+      | 0101800_nm_qa_team_1            |
+      | nm_governance_2                 |

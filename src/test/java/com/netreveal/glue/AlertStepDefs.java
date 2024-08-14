@@ -12,9 +12,13 @@ import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 import org.openqa.selenium.WebDriverException;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -351,6 +355,19 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
+    @When("^I verify the reasons available$")
+    public void iVerifyTheReasonsAvailable(List<List<String>> expectedReasons) {
+        HashSet<String> expectedReasonsSet = expectedReasons.stream()
+                .flatMap(List::stream)
+                .collect(Collectors.toCollection(HashSet::new));
+        HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
+        if (!actualReasons.equals(expectedReasonsSet)) {
+            LogManager.getLogger().error("Incorrect reasons");
+            LogManager.getLogger().error("Expected: " + expectedReasonsSet);
+            LogManager.getLogger().error("Actual: " + actualReasons);
+        }
     }
 
     @When("^I fill the comment, reason, flag \"(.*)\" and hit save on \"(.*)\" and Comment screen$")

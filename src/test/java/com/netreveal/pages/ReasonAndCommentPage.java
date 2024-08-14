@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.HashSet;
 import java.util.stream.Collectors;
 
 public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPage> {
@@ -49,6 +50,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             throw new RuntimeException("Reason mismatch. Expected: %s,%nActual: %s".formatted(reason, options));
         }
         return this;
+    }
+
+    public HashSet<String> getReasons() {
+            var selectOptions = new Select(reasonSelect).getOptions();
+        return selectOptions.stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toCollection(HashSet<String>::new));
     }
 
     public ReasonAndCommentPage writeComment(String comment) {
