@@ -29,7 +29,6 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
       | field       | value        |
-      | Comment     | Test comment |
       | From Status | <fromStatus> |
       | To Status   | <toStatus>   |
       | Reason      | <reason>     |

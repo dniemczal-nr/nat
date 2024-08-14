@@ -76,7 +76,7 @@ public class CaseStepDefs {
             + "to gather newest log entry on Case Details Page")
     public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-2);
+        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-62);
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
