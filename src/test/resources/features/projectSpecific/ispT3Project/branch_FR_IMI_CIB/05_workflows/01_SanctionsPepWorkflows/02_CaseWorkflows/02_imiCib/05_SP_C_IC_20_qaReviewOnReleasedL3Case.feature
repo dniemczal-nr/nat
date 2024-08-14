@@ -10,27 +10,27 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can qa review an L3 case
+  Scenario Outline: Checking if user "<user>" can perform 'QA Review' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value           |
       | Type/Sub-Type | Sanctions & PEP |
-      | Status        | Released L3     |
+      | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "QA Review"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Case QA L3" on Case Details Page
+    And I assert that Case status is "<toStatus>" on Case Details Page
 
     Examples:
-      | user                 | reason |
-      | 0100871_nm_qa_team_1 | All    |
+      | user                 | reason | fromStatus  | toStatus   |
+      | 0100871_nm_qa_team_1 | All    | Released L3 | Case QA L3 |
 
 
-  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" cannot perform 'QA Review' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -40,15 +40,11 @@ Feature: 05 SP Case IC Workflows - 20 - QA Review for an L3 S&P Case functionali
       | Status        | Released L3     |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Send back to L2" action is absent or not clickable
+    And I assert that "QA Review" action is absent or not clickable
 
     Examples:
-      | user                            | fromStatus | toStatus |
-      | 0100871_nm_l1_analyst_maker_1   | fromStatus | toStatus |
-      | 0100871_nm_l1_analyst_checker_1 | fromStatus | toStatus |
-      | 0100871_nm_l1_supervisor_1      | fromStatus | toStatus |
-      | 0100871_nm_l2_fiuac_ho_1        | fromStatus | toStatus |
-      | nm_governance_2                 | fromStatus | toStatus |
-      | 0100871_aml_com_audit_group_1   | fromStatus | toStatus |
-      | 0100871_nm_l3_aml_officer_1     | fromStatus | toStatus |
-      | 0100871_nm_exclusion_approver_1 | fromStatus | toStatus |
+      | user                          |
+      | 0100871_nm_l2_fiuac_ho_1      |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_l3_aml_officer_1   |

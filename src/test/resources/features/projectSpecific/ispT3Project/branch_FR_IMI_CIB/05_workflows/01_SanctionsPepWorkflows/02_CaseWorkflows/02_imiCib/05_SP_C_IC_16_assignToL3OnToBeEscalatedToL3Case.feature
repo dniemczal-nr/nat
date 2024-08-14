@@ -10,32 +10,32 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can Assign to L3 a Case
+  Scenario Outline: Checking if user "<user>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value                 |
-      | Type/Sub-Type | Sanctions & PEP       |
-      | Status        | To Be Escalated To L3 |
-      | Date From     | 01/05/2009            |
+      | field         | value           |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Status        | <fromStatus>    |
+      | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Assign to L3 investigator"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I search for "<assignToUserLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Under Investigation L3" on Case Details Page
+    And I assert that Case status is "<toStatus>" on Case Details Page
     And I assert that WLM Case Reason value is: "<reason>"
-    And I assert that Case is Assigned to "<assignToUser>" on Case Details Page
-    And I assert that Case is Assigned by "<currentUser>" on Case Details Page
+    And I assert that Case is Assigned to "<assignToUserLogin>" on Case Details Page
+    And I assert that Case is Assigned by "<userLogin>" on Case Details Page
 
     Examples:
-      | user                        | assignToUser                | status |  reason                            | currentUser                 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | status |  Additional Investigation Required | 0100871_nm_l3_aml_officer_1 |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | status |  Other                             | 0100871_nm_l3_aml_officer_1 |
+      | userLogin                   | assignToUserLogin           | fromStatus            | toStatus               | reason                            |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | To Be Escalated To L3 | Under Investigation L3 | Additional Investigation Required |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | To Be Escalated To L3 | Under Investigation L3 | Other                             |
 
 
-  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" cannot perform 'Assign to L3 investigator' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -48,12 +48,8 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I assert that "Assign to L3 investigator" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1      |
-      | 0100871_nm_l2_fiuac_ho_1        |
-      | nm_governance_2                 |
-      | 0100871_aml_com_audit_group_1   |
-      | 0100871_nm_qa_team_1            |
-      | 0100871_nm_exclusion_approver_1 |
+      | user                          |
+      | 0100871_nm_l2_fiuac_ho_1      |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |

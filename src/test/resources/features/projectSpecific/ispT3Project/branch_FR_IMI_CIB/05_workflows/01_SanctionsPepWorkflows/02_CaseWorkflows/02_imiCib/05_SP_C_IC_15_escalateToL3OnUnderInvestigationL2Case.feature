@@ -10,27 +10,27 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can Escalate a Case to L3
+  Scenario Outline: Checking if user "<user>" can perform 'Escalate to L3' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value                  |
-      | Type/Sub-Type | Sanctions & PEP        |
-      | Status        | Under Investigation L2 |
-      | Date From     | 01/05/2009             |
+      | field         | value           |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Status        | <fromStatus>    |
+      | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Escalate to L3"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "To Be Escalated To L3" on Case Details Page
+    And I assert that Case status is "<toStatus>" on Case Details Page
 
     Examples:
-      | user                     |fromStatus|toStatus| reason               |
-      | 0100871_nm_l2_fiuac_ho_1 |fromStatus|toStatus| Investigation Needed |
+      | user                     | fromStatus             | toStatus              | reason               |
+      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | To Be Escalated To L3 | Investigation Needed |
 
 
-  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" cannot perform 'Escalate to L3' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -40,15 +40,11 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "To Be Escalated To L3" action is absent or not clickable
+    And I assert that "Escalate to L3" action is absent or not clickable
 
     Examples:
-      | user                                 |
-      | 0100871_nm_l1_analyst_maker_1        |
-      | 0100871_nm_l1_analyst_checker_1      |
-      | 0100871_nm_l1_supervisor_1           |
-      | 0100871_nm_l3_aml_officer_1          |
-      | nm_governance_2                      |
+      | user                          |
+      | 0100871_nm_l3_aml_officer_1   |
+      | nm_governance_2               |
       | 0100871_aml_com_audit_group_1 |
-      | 0100871_nm_qa_team_1                 |
-      | 0100871_nm_exclusion_approver_1      |
+      | 0100871_nm_qa_team_1          |

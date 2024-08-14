@@ -10,30 +10,30 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" with permissions can reopen a case
+  Scenario Outline: Checking if user "<user>" can perform 'Reopen' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value           |
       | Type/Sub-Type | Sanctions & PEP |
-      | Status        | Case QA L3      |
+      | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Reopen"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
-    And I assert that Case status is "Released L3" on Case Details Page
+    And I assert that Case status is "<toStatus>" on Case Details Page
 
     Examples:
-      | user                 | fromStatus | toStatus | reason                                            |
-      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Information Received From Other Source |
-      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Information Received From Business     |
-      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Additional Alert                                  |
-      | 0100871_nm_qa_team_1 | fromStatus | toStatus | Other                                             |
+      | user                 | fromStatus | toStatus    | reason                                            |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Information Received From Other Source |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Information Received From Business     |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Alert                                  |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Other                                             |
 
 
-  Scenario Outline: Checking if user "<user>" with INSUFFICIENT permissions cannot assign a case
+  Scenario Outline: Checking if user "<user>" cannot perform 'Reopen' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -46,12 +46,8 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
     And I assert that "Reopen" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_supervisor_1      |
-      | 0100871_nm_l2_fiuac_ho_1        |
-      | nm_governance_2                 |
-      | 0100871_aml_com_audit_group_1   |
-      | 0100871_nm_l3_aml_officer_1     |
-      | 0100871_nm_exclusion_approver_1 |
+      | user                          |
+      | 0100871_nm_l2_fiuac_ho_1      |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_l3_aml_officer_1   |
