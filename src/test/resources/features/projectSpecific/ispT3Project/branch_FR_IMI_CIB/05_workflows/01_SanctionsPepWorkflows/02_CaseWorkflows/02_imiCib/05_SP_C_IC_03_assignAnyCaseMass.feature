@@ -44,9 +44,3 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
       | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case Officer Left                |
       | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case Officer return from absence |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
-
-
-
-
-
-
