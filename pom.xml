@@ -2,11 +2,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.baesystems</groupId>
-    <artifactId>beast</artifactId>
+    <groupId>ai.netreveal</groupId>
+    <artifactId>nat</artifactId>
     <version>4.0.0-ALPHA</version>
-    <name>NetReveal Automation Tests Framework - NAT</name>
-    <description>NetReveal BEAST</description>
+    <name>NAT</name>
+    <description>NetReveal Automation Test Framework</description>
 
     <prerequisites>
         <maven>3.1.1</maven>
