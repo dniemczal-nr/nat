@@ -79,7 +79,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
     private WebElement changeOrResetViewDropdown;
 
-    @FindBy(xpath = "(//a[contains(@class,'eset') and contains(@class,'utton')])[1]")
+    @FindBy(xpath = "//span[contains(text(), 'Reset to Default View')]")
     private WebElement resetResultViewButton;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
@@ -667,7 +667,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     private void expandAssignmentAttributesLabel() {
-        if (!activeFlag.isDisplayed()) {
+        if (!unassignedRadioButton.isDisplayed()) {
             waits.waitForElementToBeClickableAndClick(assignmentAttributesLabel);
             waits.waitForElementVisibility(activeFlag);
         }

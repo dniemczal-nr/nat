@@ -5,7 +5,7 @@
 @SNBv8_1637_OperationsSupervisorPermissions
 @SNBv8_1637_SNB_WLM__uCloseWithoutExclusion
 
-Feature: WLM - Operations WLM - 1653 - Alert - Close Case with linked alert
+Feature: Check if Operation Supervisor is able to perform workflow action SNB_WLM__uCloseWithoutExclusion
 
   Background:
     Given I open NetReveal Environment
@@ -14,6 +14,7 @@ Feature: WLM - Operations WLM - 1653 - Alert - Close Case with linked alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
       | Type/Sub-Type     | Operations WLM |

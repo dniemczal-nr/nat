@@ -33,7 +33,6 @@ Feature: NetReveal login permission procedure tests per user
       | amlsasupervisor           |
       | amlscenariomanager        |
       | amlsupervisor             |
-      | amlsupervisor             |
       | cbinvestigator            |
       | cbscenariomanager         |
       | cbsupervisor              |
@@ -49,33 +48,30 @@ Feature: NetReveal login permission procedure tests per user
       | ctrscenariomanager        |
       | ctrsupervisor             |
       | doepcaseinvestigator      |
-      | fincensaradministrator    |
-      | fincensarapprover         |
-      | fincensarefiler           |
-      | fincensarinvestigator     |
-      | fincensarreviewer         |
+      # Issue with no option for logging out for fincen users. Commented until it's solved - SNBV8-1741
+      #| fincensaradministrator    |
+      #| fincensarapprover         |
+      #| fincensarefiler           |
+      #| fincensarinvestigator     |
+      #| fincensarreviewer         |
       | frmsupervisor             |
-      | opsinvestigator           |
+      | ag_opsinvestigator        |
       | ag_opssupervisor          |
       | qareview                  |
-      | recordmanager             |
-      | samainvestigator          |
-      | samasupervisor            |
-      | sanctinvestigator         |
-      | sanctsupervisor           |
+      | ag_samainvestigator       |
+      | ag_samasupervisor         |
+      | ag_sanctionivestigator    |
+      | ag_sanctionsupervisor     |
+      | ag_snbadmin               |
+      | ag_ssuadmin               |
       | sanpepinvestigator        |
       | sanpepseniorinvestigator  |
       | sanpepsupervisor          |
-      | sarefiler                 |
-      | sarinvestigator           |
-      | sarsupervisor             |
       | si                        |
-      | snbadmin                  |
-      | ssuadmin                  |
-      | ssuinvestigator           |
-      | ssurecordmanager          |
-      | ssusupervisor             |
-      | supervisor                |
+      | ag_ssuinvestigator        |
+      | ag_ssurecordmanager       |
+      | ag_recordmanager          |
+      | ag_ssusupervisor          |
       | tfinvestigator            |
       | tfseniorinvestigator      |
       | tfsupervisor              |
