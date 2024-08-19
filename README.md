@@ -1,8 +1,8 @@
-# NetReveal BEAST - BAE Systems [![](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4)]() [Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4 "http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/")
+# NetReveal Automation Test Framework - SAI [![](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4)]() [Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4 "http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/")
 
 ## Introduction
 
-NetReveal BEAST
+NetReveal Automation Test Framework
 This is alpha version of NetReveal BEAST 4.0. Please report bugs to BEAST Team and we will fix them as soon as possible.
 
 The project unifies previously created NetReveal Technologies for Test Automation.

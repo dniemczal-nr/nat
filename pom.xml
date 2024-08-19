@@ -5,7 +5,7 @@
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
     <version>4.0.0-ALPHA</version>
-    <name>NetReveal BEAST</name>
+    <name>NetReveal Automation Tests Framework - NAT</name>
     <description>NetReveal BEAST</description>
 
     <prerequisites>
