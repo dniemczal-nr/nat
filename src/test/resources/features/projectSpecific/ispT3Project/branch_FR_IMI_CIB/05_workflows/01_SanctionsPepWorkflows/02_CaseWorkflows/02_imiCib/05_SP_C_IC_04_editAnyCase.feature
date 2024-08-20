@@ -27,15 +27,16 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | Name              | TF_TC           |
       | Description       | New description |
       | Risk              | High            |
-      | Organization Unit | ISP-Varsavia    |
+      | Organization Unit | Shared          |
     Then I assert that Case status is "<status>" on Case Details Page
     When I click on Audit button on Case Details Page
     And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
-      | field       | value    |
-      | From Status | <status> |
-      | To Status   | <status> |
+      | field       | value               |
+      | From Status | <status>            |
+      | To Status   | <status>            |
+      | Comment     | Update Case Details |
 
     Examples:
       | user                     | status                 |
