@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @384_CDDAlertDashboard
-@BHFS-5585
+@BHFS-5510
 @screenshot
 
 Feature: Project Specific - 384 - CDD Alert Dashboard

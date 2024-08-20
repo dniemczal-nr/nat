@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @385_PartnerRiskDashboard
-@BHFS-5585
+@BHFS-5210
 @screenshot
 
 Feature: Project Specific - 385 - Partner Risk Dashboard
