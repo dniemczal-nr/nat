@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@383_KYB_CDD_Outbound_Calls_Timestamp_Format"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@384_CDDAlertDashboard"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
