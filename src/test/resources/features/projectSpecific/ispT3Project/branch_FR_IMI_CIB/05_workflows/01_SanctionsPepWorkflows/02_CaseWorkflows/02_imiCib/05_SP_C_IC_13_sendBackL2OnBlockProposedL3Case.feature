@@ -9,6 +9,7 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
 
   Background:
     Given I open NetReveal Environment
+    And I get and store NetReveal users data from DB
 
   Scenario Outline: Checking if user "<user>" can perform 'Send back to L2' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
@@ -21,6 +22,7 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I select key action type: "Send back to L2"
+    And I search for "<assignToUserLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
@@ -34,11 +36,11 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
       | Reason      | <reason>     |
 
     Examples:
-      | user                        | fromStatus             | toStatus               | reason                                            |
-      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | Additional Information Received From Other Source |
-      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | Additional Information Received From Business     |
-      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | Additional Alert                                  |
-      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | Other                                             |
+      | user                        | fromStatus             | toStatus               | assignToUserLogin        | reason                                            |
+      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_1 | Additional Information Received From Other Source |
+      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_1 | Additional Information Received From Business     |
+      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_1 | Additional Alert                                  |
+      | 0100871_nm_l3_aml_officer_1 | Block Investigation L3 | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_1 | Other                                             |
 
 
   Scenario Outline: Checking if user "<user>" cannot perform 'Send back to L2' action

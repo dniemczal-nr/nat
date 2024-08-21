@@ -34,11 +34,11 @@ Feature: 05 SP Case IC Workflows - 11 - Reopen a S&P Case functionality
       | Reason      | <reason>     |
 
     Examples:
-      | user                 | fromStatus | toStatus    | reason                                            |
-      | 0100871_nm_qa_team_1 | Case QA    | Released L2 | Additional Information Received From Other Source |
-      | 0100871_nm_qa_team_1 | Case QA    | Released L2 | Additional Information Received From Business     |
-      | 0100871_nm_qa_team_1 | Case QA    | Released L2 | Additional Alert                                  |
-      | 0100871_nm_qa_team_1 | Case QA    | Released L2 | Other                                             |
+      | user                 | fromStatus | toStatus               | reason                                            |
+      | 0100871_nm_qa_team_1 | Case QA    | Under Investigation L2 | Additional Information Received From Other Source |
+      | 0100871_nm_qa_team_1 | Case QA    | Under Investigation L2 | Additional Information Received From Business     |
+      | 0100871_nm_qa_team_1 | Case QA    | Under Investigation L2 | Additional Alert                                  |
+      | 0100871_nm_qa_team_1 | Case QA    | Under Investigation L2 | Other                                             |
 
 
   Scenario Outline: Checking if user "<user>" cannot perform 'Reopen' action

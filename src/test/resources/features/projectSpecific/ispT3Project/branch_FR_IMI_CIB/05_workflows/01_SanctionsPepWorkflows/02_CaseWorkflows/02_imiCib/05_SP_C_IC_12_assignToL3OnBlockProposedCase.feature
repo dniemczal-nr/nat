@@ -11,7 +11,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     Given I open NetReveal Environment
     And I get and store NetReveal users data from DB
 
-  Scenario Outline: Checking if user "<userLogin>" can perform 'Propose Block L3' action changing status from "<fromStatus>" to "<toStatus>"
+  Scenario Outline: Checking if user "<userLogin>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<userLogin>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -21,7 +21,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Propose Block L3"
+    And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
@@ -42,7 +42,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | userLogin                   | assignToLogin               | fromStatus        | toStatus               | reason          |
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | Block Proposed L2 | Block Investigation L3 | Suspected Match |
 
-  Scenario Outline: Checking if user "<user>" cannot perform 'Propose Block L3' action
+  Scenario Outline: Checking if user "<user>" cannot perform 'Assign to L3 investigator' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -52,7 +52,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | Status        | Block Proposed L2 |
       | Date From     | 01/05/2009        |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Propose Block L3" action is absent or not clickable on Case Details Page
+    And I assert that "Assign to L3 investigator" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |
