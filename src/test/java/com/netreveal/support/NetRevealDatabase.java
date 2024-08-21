@@ -80,6 +80,9 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        if (resultList.size() == 0) {
+            throw new RuntimeException("RESULT LIST FOR THIS QUERY IS EMPTY.");
+        }
         return resultList;
     }
 
