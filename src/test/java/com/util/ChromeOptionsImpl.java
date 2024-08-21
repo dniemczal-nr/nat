@@ -18,6 +18,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--high-dpi-support=0.5");
         chromeOptions.addArguments("--window-size=1920,1080");
         chromeOptions.addArguments("--remote-debugging-port=9222");
+        chromeOptions.addArguments("--disable-search-engine-choice-screen");
         return chromeOptions;
     }
 

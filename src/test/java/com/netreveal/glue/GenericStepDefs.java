@@ -2304,6 +2304,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + " //table/tbody//tr/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
                 + " //span/label[contains(text(),'" + text + "')] |"
                 + " //tr/td/span[text()= '" + text + "'] |"
+                + " //tr/td/div/span[text()= '" + text + "'] |"
+                + " //tr/td/div/p/span[text()= '" + text + "'] |"
                 + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "'] |"
                 + " .//div[contains(@class,'" + sectionName + "')]//b[text()='" + text + "'] ";
         waits.waitForElementVisibility(By.xpath(xpath));

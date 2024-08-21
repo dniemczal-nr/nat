@@ -29,6 +29,23 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I see text: "Number of Partners by CDD Risk" in: ""
     And I see text: "Partners by Country of Residence Risk" in: ""
 
+    Examples:
+      | user    |
+      | admin   |
+
+  Scenario Outline: View Partner Risk Dashboard Filter Functionality
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Partner Risk Dashboard"
+    And I select value: "High" from multi-choice dropdown list with name: "RISK_LEVEL"
+    And I select value: "Moderate" from multi-choice dropdown list with name: "RISK_LEVEL"
+    And I select value: "Low" from multi-choice dropdown list with name: "RISK_LEVEL"
+    And I select value: "Chain" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
+    And I select value: "Core" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
+    And I select value: "Home" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
+    And I select value: "MPP" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
+    And I select value: "No Partner Type" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
+    And I click element by text: "Search"
 
     Examples:
       | user    |
