@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Request Info"
+    And I click key action type: "Request Info" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page

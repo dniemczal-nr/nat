@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Reopen"
+    And I click key action type: "Reopen" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
@@ -34,11 +34,11 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
       | Reason      | <reason>     |
 
     Examples:
-      | user                 | fromStatus | toStatus    | reason                                            |
-      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Information Received From Other Source |
-      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Information Received From Business     |
-      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Additional Alert                                  |
-      | 0100871_nm_qa_team_1 | Case QA L3 | Released L3 | Other                                             |
+      | user                 | fromStatus | toStatus               | reason                                            |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Under Investigation L3 | Additional Information Received From Other Source |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Under Investigation L3 | Additional Information Received From Business     |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Under Investigation L3 | Additional Alert                                  |
+      | 0100871_nm_qa_team_1 | Case QA L3 | Under Investigation L3 | Other                                             |
 
 
   Scenario Outline: Checking if user "<user>" cannot perform 'Reopen' action

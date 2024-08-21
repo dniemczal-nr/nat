@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<user>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
-    When I log into NetReveal as "<user>"
+  Scenario Outline: Checking if user "<userLogin>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
+    When I log into NetReveal as "<userLogin>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Assign to L3 investigator"
+    And I click key action type: "Assign to L3 investigator" on Case Details Page
     And I search for "<assignToUserLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page

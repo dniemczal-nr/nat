@@ -21,7 +21,7 @@ Feature: 05 SP Case IC Workflows - 13 - Send back to L2 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Send back to L2"
+    And I click key action type: "Send back to L2" on Case Details Page
     And I search for "<assignToUserLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page

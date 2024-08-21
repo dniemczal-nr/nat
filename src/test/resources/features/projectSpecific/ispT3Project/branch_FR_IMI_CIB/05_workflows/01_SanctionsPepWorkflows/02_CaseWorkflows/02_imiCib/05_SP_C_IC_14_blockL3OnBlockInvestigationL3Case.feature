@@ -5,7 +5,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_02_CaseWorkflows_02_imiCib_14
   #  DEL-07 Chapter: 2.6.3.15
   # Can be done by NM L3 AML Officer
-Feature: 05 SP Case IC Workflows - 14 - Send back to L2 a S&P Case functionality
+Feature: 05 SP Case IC Workflows - 14 - 'Block L3' a S&P Case functionality
 
   Background:
     Given I open NetReveal Environment
@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 14 - Send back to L2 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Block L3"
+    And I click key action type: "Block L3" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page

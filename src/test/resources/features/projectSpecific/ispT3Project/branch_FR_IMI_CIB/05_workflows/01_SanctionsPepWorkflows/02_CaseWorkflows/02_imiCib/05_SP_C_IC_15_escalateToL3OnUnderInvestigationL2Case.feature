@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 15 - Escalate to L3 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Escalate to L3"
+    And I click key action type: "Escalate to L3" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page

@@ -21,7 +21,7 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Assign to L3 investigator"
+    And I click key action type: "Assign to L3 investigator" on Case Details Page
     And I search for "<assignToLogin>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
