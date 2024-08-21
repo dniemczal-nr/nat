@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Status        | Pending RFI     |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Information Received"
+    And I select key action type: "Info Received"
     And I fill the comment, reason and hit save on "<reason> " and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
@@ -34,12 +34,12 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Reason      | <reason>     |
 
     Examples:
-      | user                        | fromStatus             | toStatus    | reason                      |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Further Information Require |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Further Information Require |
+      | user                        | fromStatus             | toStatus    | reason                       |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Further Information Required |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Further Information Required |
 
 
-  Scenario Outline: Checking if user "<user>" cannot perform 'Information Received' action
+  Scenario Outline: Checking if user "<user>" cannot perform 'Info Received' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -52,7 +52,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
     And I assert that "Information Received" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | nm_governance_2                 |
-      | 0100871_aml_com_audit_group_1   |
-      | 0100871_nm_qa_team_1            |
+      | user                          |
+      | nm_governance_2               |
+      | 0100871_aml_com_audit_group_1 |
+      | 0100871_nm_qa_team_1          |

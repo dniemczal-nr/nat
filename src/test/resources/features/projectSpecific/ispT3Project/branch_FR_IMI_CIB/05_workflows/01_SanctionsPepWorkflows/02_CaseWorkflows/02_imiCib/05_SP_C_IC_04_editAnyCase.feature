@@ -28,7 +28,8 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
       | Description       | New description |
       | Risk              | High            |
       | Organization Unit | Shared          |
-    Then I assert that Case status is "<status>" on Case Details Page
+    Then I assert that Workflow completion success message is visible on Case Details Page
+    And I assert that Case status is "<status>" on Case Details Page
     When I click on Audit button on Case Details Page
     And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page

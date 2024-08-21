@@ -72,7 +72,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.chooseValueFromSelectDropdown(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementVisibility(riskDropdown);
-        utils.chooseValueFromSelectDropdown(riskDropdown, "High");
+        utils.chooseValueFromSelectDropdown(riskDropdown, "Low");
         waits.waitForElementToBeClickableAndClick(dueDate);
         int i = 0;
         while (i < 5) {

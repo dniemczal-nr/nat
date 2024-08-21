@@ -34,9 +34,9 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
       | Reason      | <reason>     |
 
     Examples:
-      | user                        | fromStatus             | toStatus    | reason                      |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Further Information Require |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Further Information Require |
+      | user                        | fromStatus             | toStatus    | reason                       |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Further Information Required |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Further Information Required |
 
 
   Scenario Outline: Checking if user "<user>" cannot perform 'Request Information' action
