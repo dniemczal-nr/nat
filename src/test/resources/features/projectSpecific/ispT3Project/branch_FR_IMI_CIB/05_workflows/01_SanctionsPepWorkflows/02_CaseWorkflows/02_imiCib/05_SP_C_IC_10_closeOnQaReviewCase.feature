@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 10 - Close a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I select key action type: "Close"
+    And I click key action type: "Close" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
@@ -49,7 +49,7 @@ Feature: 05 SP Case IC Workflows - 10 - Close a S&P Case functionality
       | Status        | Case QA         |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Close" action is absent or not clickable
+    And I assert that "Close" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |

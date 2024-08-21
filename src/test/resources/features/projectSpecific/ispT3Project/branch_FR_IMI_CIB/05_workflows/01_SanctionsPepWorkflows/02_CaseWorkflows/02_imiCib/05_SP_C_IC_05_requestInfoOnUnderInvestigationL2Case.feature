@@ -49,7 +49,7 @@ Feature: 05 SP Case IC Workflows - 05 - Request information for a S&P Case funct
       | Status        | Under Investigation L2 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Request Info" action is absent or not clickable
+    And I assert that "Request Info" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |

@@ -349,7 +349,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.comeBackToAllAlertsPage();
     }
 
-    @When("^I select key action type: \"(.*)\"$")
+    @When("I select key action type: {string}")
     public void iSelectKeyActionType(String action) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAlertAction(action);
@@ -2366,7 +2366,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.hoverOverOpenForQaAndSelectSP();
     }
 
-    @Then("^I assert that \"(.*)\" action is absent or not clickable$")
+    @Then("I assert that {string} action is absent or not clickable")
     public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(

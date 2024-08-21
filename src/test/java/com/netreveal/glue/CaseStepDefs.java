@@ -205,10 +205,18 @@ public class CaseStepDefs {
         caseDetailsPage.getAlertIdFromFirstAlertInRelatedAlertsTab();
     }
 
-    @When("^I click key action type: \"(.*)\" on Case Details Page$")
+    @When("I click key action type: {string} on Case Details Page")
     public void iClickKeyActionTypeOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.selectCaseAction(action);
+    }
+
+    @Then("I assert that {string} action is absent or not clickable on Case Details Page")
+    public void iAssertThatActionIsAbsentOrNotClickableOnCaseDetailsPage(String keyAction) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(
+                caseDetailsPage.isKeyActionAbsentOrNotClickable(keyAction)
+        ).isTrue();
     }
 
     @When("^I link Customer to current Case in Customers tab on Case Details Page$")

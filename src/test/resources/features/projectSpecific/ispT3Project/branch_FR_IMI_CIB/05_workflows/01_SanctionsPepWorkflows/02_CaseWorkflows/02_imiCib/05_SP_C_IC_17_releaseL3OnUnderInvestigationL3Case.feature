@@ -60,7 +60,7 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
       | Status        | Under Investigation L3 |
       | Date From     | 01/05/2009             |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Release L3" action is absent or not clickable
+    And I assert that "Release L3" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |

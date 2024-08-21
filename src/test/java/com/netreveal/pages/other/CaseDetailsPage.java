@@ -539,6 +539,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         je.executeScript("arguments[0].click();", element);
     }
 
+    public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
+        By by = By.xpath("//a[contains(@class,'textbutton')]/span[contains(text(),'"
+                + keyAction + "')]");
+        List<WebElement> keyActions = driver.findElements(by);
+        return keyActions.isEmpty();
+    }
+
     private void keyAction(WebElement action) {
         waits.waitForElementToBeClickable(action);
         new Actions(driver).moveToElement(action).pause(3000).click(action).build().perform();

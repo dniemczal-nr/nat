@@ -51,7 +51,7 @@ Feature: 05 SP Case IC Workflows - 22 - Reopen a S&P Case functionality (L3)
       | Status        | Case QA L3      |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Reopen" action is absent or not clickable
+    And I assert that "Reopen" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |

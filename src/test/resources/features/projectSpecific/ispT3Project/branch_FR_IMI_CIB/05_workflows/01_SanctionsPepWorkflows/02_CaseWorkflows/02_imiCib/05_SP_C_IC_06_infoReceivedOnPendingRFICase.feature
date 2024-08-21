@@ -49,7 +49,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Status        | Pending RFI     |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Information Received" action is absent or not clickable
+    And I assert that "Information Received" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |

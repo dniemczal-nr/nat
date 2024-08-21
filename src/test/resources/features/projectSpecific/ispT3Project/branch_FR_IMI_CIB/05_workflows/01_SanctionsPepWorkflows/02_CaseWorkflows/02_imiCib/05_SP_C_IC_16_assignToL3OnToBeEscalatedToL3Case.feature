@@ -53,7 +53,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | Status        | To Be Escalated To L3 |
       | Date From     | 01/05/2009            |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Assign to L3 investigator" action is absent or not clickable
+    And I assert that "Assign to L3 investigator" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |
