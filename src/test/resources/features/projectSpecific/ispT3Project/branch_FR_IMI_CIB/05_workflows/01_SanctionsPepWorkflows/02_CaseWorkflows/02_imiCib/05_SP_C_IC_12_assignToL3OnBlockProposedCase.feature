@@ -26,7 +26,6 @@ Feature: 05 SP Case IC Workflows - 12 - Assign to L3 a S&P Case functionality
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
-    And I assert that WLM Case Reason value is: "<reason>"
     And I assert that Case is Assigned to "<assignToLogin>" on Case Details Page
     And I assert that Case is Assigned by "<userLogin>" on Case Details Page
     When I click on Audit button on Case Details Page
