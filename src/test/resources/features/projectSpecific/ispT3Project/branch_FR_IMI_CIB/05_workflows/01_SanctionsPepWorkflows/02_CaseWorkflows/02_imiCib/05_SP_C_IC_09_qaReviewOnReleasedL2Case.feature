@@ -19,6 +19,7 @@ Feature: 05 SP Case IC Workflows - 09 - QA Review for a S&P Case functionality
       | Type/Sub-Type | Sanctions & PEP |
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
+      | Risk          | Low             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I click key action type: "QA Review" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
@@ -37,7 +38,6 @@ Feature: 05 SP Case IC Workflows - 09 - QA Review for a S&P Case functionality
       | user                 | fromStatus  | toStatus | reason |
       | 0100871_nm_qa_team_1 | Released L2 | Case QA  | All    |
 
-
   Scenario Outline: Checking if user "<user>" cannot perform 'QA Review' action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -47,6 +47,7 @@ Feature: 05 SP Case IC Workflows - 09 - QA Review for a S&P Case functionality
       | Type/Sub-Type | Sanctions & PEP |
       | Status        | Released L2     |
       | Date From     | 01/05/2009      |
+      | Risk          | Low             |
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that "QA Review" action is absent or not clickable on Case Details Page
 
