@@ -30,8 +30,8 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I see text: "Partners by Country of Residence Risk" in: ""
 
     Examples:
-      | user    |
-      | admin   |
+      | user  |
+      | admin |
 
   Scenario Outline: View Partner Risk Dashboard Filter Functionality
     When I log into NetReveal as "<user>"
@@ -52,5 +52,24 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I click element with title: "Export to PNG"
 
     Examples:
-      | user    |
-      | admin   |
+      | user  |
+      | admin |
+
+  Scenario Outline: Permissions Partner Risk Dashboard
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Partner Risk Dashboard"
+    Then I assert that the title of the page contains: "Partner Risk Dashboard"
+
+    Examples:
+      | user         |
+      | admin        |
+      | aml-test-l3  |
+      | aml-test-l4  |
+      | aml-test-l5  |
+      | cdd-test2-l3 |
+      | cdd-test2-l5 |
+      | cdd-test1    |
+      | test-wlml3   |
+      | test-wlml4   |
+      | test-wlml5   |
