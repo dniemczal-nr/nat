@@ -46,6 +46,10 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I select value: "MPP" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
     And I select value: "No Partner Type" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
     And I click element by text: "Search"
+    And I click element with title: "Export to PNG"
+    And I click element by text: "Clear"
+    And I click element by text: "Search"
+    And I click element with title: "Export to PNG"
 
     Examples:
       | user    |
