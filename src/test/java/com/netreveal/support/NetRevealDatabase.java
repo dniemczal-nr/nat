@@ -63,6 +63,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
+            logger.info("loadQueryResultSet() -> LOADED QUERY: \n" + query);
         } catch (Exception e) {
             e.printStackTrace();
         }
