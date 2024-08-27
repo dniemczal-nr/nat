@@ -12,14 +12,10 @@ Feature: 05 SP Case IC Workflows - 09 - QA Review for a S&P Case functionality
 
   Scenario Outline: Checking if user "<user>" can perform 'QA Review' action changing status from "<fromStatus>" to "<toStatus>"
     When I log into NetReveal as "<user>"
+    And I get from DB and remember random Id of Case with status "<fromStatus>" by query from the step definition
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am providing and submitting a search criteria on All Cases:
-      | field         | value           |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Status        | <fromStatus>    |
-      | Date From     | 01/05/2009      |
-      | Risk          | Low             |
+    And I search for stored Case ID on All Cases Page
     Then I click on first Case Name to see Case Details on all Cases Page
     And I click key action type: "QA Review" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen

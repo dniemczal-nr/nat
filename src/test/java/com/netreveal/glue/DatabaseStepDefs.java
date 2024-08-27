@@ -278,8 +278,28 @@ public class DatabaseStepDefs {
         databaseDataHandler.closeDatabaseConnection();
     }
 
+    @When("I get from DB and remember random Id of Case with status {string} by query from the step definition")
+    public void iGetFromDbAndRememberRandomIdByOfCaseWithStatusByQueryFromTheStepDefinition(String statusName) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        testDataHandler = TestDataHandler.getInstance();
+        String randomCaseKeyReturnedByQuery = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                "SELECT c.CASE_KEY FROM V_CASES c \n"
+                        + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE \n"
+                        + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY \n"
+                        + "INNER JOIN WORKFLOW_WORKITEM ww ON ww.ENTITY_KEY = TO_NCHAR(c.CASE_KEY) \n"
+                        + "LEFT JOIN WORKFLOW_WORKITEM_FLAG wwf ON wwf.WORKFLOW_WORKITEM_ID = ww.ID \n"
+                        + "WHERE ws.NAME = '" + statusName
+                        + "'\n AND vcd.ORGUNIT_ID = '1019'"
+                        + "\n AND ww.ENTITY_NAME = 'Case'"
+                        + "\n AND WWF.WORKFLOW_WORKITEM_ID IS NULL "
+                        + "\n AND vcd.RISK  = 'Low'\n FETCH FIRST 1 ROW ONLY ",
+                "CASE_KEY");
+        logger.info("Key of random CASE to be REMEMBERED: " + randomCaseKeyReturnedByQuery);
+        scenarioDataContainer.putValue("caseId", randomCaseKeyReturnedByQuery);
+    }
+
     @When("I update random Case with status {string} to status {string} with reason id {string} and orgUnitId {string}")
-    public void iUpdateRandomCaseWithStatusToStatusWithReasonId(
+    public void iUpdateRandomCaseWithStatusToStatusWithReasonIdAndOrgUnitId(
             String fromStatusName, String toStatusName, String reasonId, String orgUnitId) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();

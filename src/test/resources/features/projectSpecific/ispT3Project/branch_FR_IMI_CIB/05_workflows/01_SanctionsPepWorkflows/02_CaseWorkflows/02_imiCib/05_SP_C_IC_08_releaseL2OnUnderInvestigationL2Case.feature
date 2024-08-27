@@ -35,9 +35,9 @@ Feature: 05 SP Case IC Workflows - 08 - Release L2 for a S&P Case functionality
 
     Examples:
       | user                     | fromStatus             | toStatus    | reason                              |
-      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Recipient Not identified            |
+      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Recipient not Identified            |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Client Not Identified               |
-      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Origin of Funds Not Identified      |
+      | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Origin of funds not identified      |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Destination of Funds Not Identified |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | No Economic Justification           |
       | 0100871_nm_l2_fiuac_ho_1 | Under Investigation L2 | Released L2 | Schema Not Identified               |

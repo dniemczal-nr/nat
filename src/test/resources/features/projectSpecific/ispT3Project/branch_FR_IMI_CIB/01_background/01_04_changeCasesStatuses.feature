@@ -15,6 +15,8 @@ Feature: 01 Background - 02 - Change Cases statuses for testing purposes
       | Under Investigation L2 | Block Proposed L2      | 1280     |
       | Under Investigation L2 | Released L2            | 1070     |
       | Under Investigation L2 | Block Investigation L3 | 1281     |
+      | Under Investigation L2 | Block Investigation L3 | 1281     |
+      | Under Investigation L2 | Block Investigation L3 | 1281     |
       | Under Investigation L2 | Case QA                | 1054     |
       | Under Investigation L2 | To Be Escalated To L3  | 1189     |
       | Under Investigation L2 | Under Investigation L3 | 1078     |

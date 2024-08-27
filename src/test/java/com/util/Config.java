@@ -238,6 +238,10 @@ public class Config {
         return getProperty(sUserDataPassword1, false);
     }
 
+    public static String getUserDataPassword2() {
+        return getProperty(sUserDataPassword2, false);
+    }
+
     public static String getSmbdServerUserName() {
         return getProperty(sSmbdServerUserName, false);
     }

@@ -55,3 +55,9 @@ Feature: 01 Background - 02 - Create Cases
       | admin |
       | admin |
       | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
