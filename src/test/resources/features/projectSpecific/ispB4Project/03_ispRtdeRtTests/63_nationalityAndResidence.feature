@@ -8,7 +8,7 @@
 
 Feature: Testing Nationality and Residence risk scenario
 
-  Scenario Outline: I send an OB message and verify Nationality risk cdd scenario
+  Scenario Outline: I send an OB message and verify Nationality and Residence risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
     And I adjust "NationalityCode" factor with "<nationalityCode>"
     And I adjust "CountryOfResidence" factor with "<residenceCode>"
