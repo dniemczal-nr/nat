@@ -1,0 +1,69 @@
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1752_SNB_WLM_RemoveAssignActionAfterEscalateToSanction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@SNBv8_1620_C1DeliveryDefects
+@SNBv8_1752_SNB_WLM_RemoveAssignActionAfterEscalateToSanction
+
+Feature: Remove Assign action after Escalate to Sanction is performed by Ops supervisor
+
+  Background:
+    Given I open NetReveal Environment
+
+    # ok
+  Scenario Outline: Performing action Request to Match
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value          |
+      | Type/Sub-Type   | Operations WLM |
+      | Date From       | 01/01/2000     |
+      | Active/Inactive | Active         |
+      | Status          | New            |
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
+    And I navigate to Alert Management on Alert Details Page
+    And I am getting Alert ID from main content on Alert Details Page
+    And I select key action "Request to Match" on Alert Details Page
+    Then I assert that Alert status is "Match Requested" on Alert Details Page
+    And I logout
+
+    Examples:
+      | user               |
+      | ag_opsinvestigator |
+
+    #ok
+  Scenario Outline: Assigning to <assignToUser>
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    And I select key action "Assign" on Alert Details Page
+    And I search and select for "<assignedToUser>" user in "Operations Supervisory Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I navigate to Alert Management on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
+
+    Examples:
+      | user               | assignedToUser      |
+      | ag_opsinvestigator | Aneta Opssupervisor |
+
+  Scenario Outline: Escalating to sanctions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Escalate To Sanctions" on Alert Details Page
+    And I search and select for "Aneta Sanctioninvestigator" user in "Sanctions Investigation Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I am searching for an alert with a remembered id on All Alerts Page
+    Then I see text: "No records found" in : "dataTables_empty"
+
+    Examples:
+      | user             |
+      | ag_opssupervisor |
+

@@ -2484,8 +2484,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Investigation Required":
                 keyAction(investigationRequiredKeyActionButton);
                 break;
-            case "Escalate to Sanctions":
-                keyAction(investigationRequiredKeyActionButton);
+            case "Escalate To Sanctions":
+                keyAction(escalateToSanctionsKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
