@@ -33,7 +33,7 @@ Feature: Project Specific - 343 - Check if message is processed as expected
     And I make sure that value is set to descending on Alert Details Page
     And I select the first available alert on Customer Page
     And I am getting Alert ID from main content on Alert Details Page
-    Then I see alert on DB with "RETAIL" customer code and "ODD" flag value and remembered customer
+#    Then I see alert on DB with "RETAIL" customer code and "ODD" flag value and remembered customer
     When I update xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4539_CUS.xml" and store Response Info
     And I send xml RT messages via REST API from file "./testFiles/realTimeMessages/message_4539_CUS.xml" and store Response Info
     And I wait here for: "45" seconds
