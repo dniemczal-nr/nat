@@ -35,7 +35,7 @@ public class RealtimeStepDefs {
         obXmlHandler.generateSampleMessage(orgUnit);
         this.customerId = obXmlHandler.getCustomerId();
         this.commonDataHolder.setCustomerId(this.customerId);
-        System.out.println(this.customerId);
+        System.out.println("CUSTOMER ID: " + this.customerId);
     }
 
     @When("^I adjust Crime and Negative News factors with \"([^\"]*)\" and \"([^\"]*)\"$")
