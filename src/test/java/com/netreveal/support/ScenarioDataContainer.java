@@ -68,7 +68,6 @@ public class ScenarioDataContainer {
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {
         this.listOfMaps = listOfMaps;
-
     }
 
     public void putMap(Map<String, String> map) {

@@ -25,6 +25,15 @@ public class RemoteServerOperations {
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private Utils utils = new Utils();
 
+    private static RemoteServerOperations instance;
+
+    public static RemoteServerOperations getInstance() {
+        if (instance == null) {
+            instance = new RemoteServerOperations();
+        }
+        return instance;
+    }
+
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
             jsch.addIdentity(privKeyPath);

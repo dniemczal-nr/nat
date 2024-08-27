@@ -32,7 +32,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
-    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
+    private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
     private  ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();

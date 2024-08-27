@@ -20,7 +20,7 @@ public class RemoteServerStepDefs {
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private Utils utils = new Utils();
     private Waits waits = new Waits();
-    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
+    private RemoteServerOperations remoteServerOperations = RemoteServerOperations.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();

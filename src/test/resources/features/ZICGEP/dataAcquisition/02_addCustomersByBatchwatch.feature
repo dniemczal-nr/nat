@@ -13,8 +13,8 @@ Feature: Put Batchwatch data to be processed to give an alert as a result
     When I get file "zic_orgunits_flags.txt" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
     And I run an sql script to change some flags for the purposes of screening process
     Then I assert that zurich OrgUnit flags are properly changed in DB
-
-    When I create test file "<lastPutDateFile>" with content "CURRENT DB TIME" in "Batchwatch CUSTOMERS" test files directory
+    When I get file "{string}" from "{string}" REMOTE server directory and save it in local "{string}" test files directory
+    And I create test file "<lastPutDateFile>" with content "CURRENT DB TIME" in "Batchwatch CUSTOMERS" test files directory
     And I get file "<file>" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
     And I get and store Batchwatch CUSTOMERS data from file "<file>"
     Then I assert that CUSTOMERS required for BATCHWATCH processing exist in DB
