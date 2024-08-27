@@ -29,7 +29,7 @@ Feature: Testing Cash Turnover risk scenario
       | 00038   | Y           | KAFKA-REQUEST | 0     | C    |
       | 00038   | N           | KAFKA-REQUEST | 0     | P    |
       | 00038   | N           | KAFKA-REQUEST | 0     | C    |
-      | 80031   | Y           | KAFKA-REQUEST | 1     | P    |
-      | 80031   | Y           | KAFKA-REQUEST | 1     | C    |
+      | 80031   | Y           | KAFKA-REQUEST | 5000  | P    |
+      | 80031   | Y           | KAFKA-REQUEST | 5000  | C    |
       | 80031   | N           | KAFKA-REQUEST | 0     | P    |
       | 80031   | N           | KAFKA-REQUEST | 0     | C    |

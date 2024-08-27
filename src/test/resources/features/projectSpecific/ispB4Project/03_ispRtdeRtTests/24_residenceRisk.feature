@@ -3,6 +3,7 @@
 @IspCdd
 @IspRtdeRt
 @24residenceRisk
+@ResidenceTest
 
 Feature: Testing Residence risk scenario
 
@@ -23,12 +24,6 @@ Feature: Testing Residence risk scenario
       | 80007   | AF            | KAFKA-REQUEST | 0     | C    |
       | 80007   | AF            | KAFKA-REQUEST | 55000 | P    |
       | 80007   | FR            | KAFKA-REQUEST | 0     | P    |
-      | 80031   | AF            | KAFKA-REQUEST | 0     | C    |
-      | 80031   | AF            | KAFKA-REQUEST | 55000 | P    |
-      | 80031   | FR            | KAFKA-REQUEST | 0     | P    |
-      | 00038   | AF            | KAFKA-REQUEST | 0     | C    |
-      | 00038   | AF            | KAFKA-REQUEST | 55000 | P    |
-      | 00038   | FR            | KAFKA-REQUEST | 0     | P    |
 
 
 

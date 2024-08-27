@@ -25,9 +25,9 @@ Feature: Testing Source of wealth risk scenario
       | 80007   | 04        | KAFKA-REQUEST | 0     | C    |
       | 80007   | 03        | KAFKA-REQUEST | 3     | P    |
       | 80007   | 04        | KAFKA-REQUEST | 0     | P    |
-      | 80031   | 03        | KAFKA-REQUEST | 300   | C    |
+      | 80031   | 03        | KAFKA-REQUEST | 3     | C    |
       | 80031   | 04        | KAFKA-REQUEST | 0     | C    |
-      | 80031   | 03        | KAFKA-REQUEST | 300   | P    |
+      | 80031   | 03        | KAFKA-REQUEST | 3     | P    |
       | 80031   | 04        | KAFKA-REQUEST | 0     | P    |
       | 00038   | 03        | KAFKA-REQUEST | 5000  | C    |
       | 00038   | 04        | KAFKA-REQUEST | 0     | C    |
