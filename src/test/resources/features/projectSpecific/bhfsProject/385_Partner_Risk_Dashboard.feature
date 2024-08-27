@@ -68,7 +68,7 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
       | aml-test-l4  |
       | aml-test-l5  |
       | cdd-test2-l3 |
-      | cdd-test2-l5 |
+      | cdd-test3-l5 |
       | cdd-test1    |
       | test-wlml3   |
       | test-wlml4   |
