@@ -262,6 +262,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
     private WebElement assignIcon;
 
+    @FindBy(xpath = "//img[contains(@alt, 'Go back to Alert')]")
+    private WebElement goBackToAlertLink;
+
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
@@ -833,6 +836,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             case "assign":
                 if (utils.isElementPresent(assignIcon)) {
+                    return true;
+                }
+                break;
+            case "go back to alert":
+                if (utils.isElementPresent(goBackToAlertLink)) {
                     return true;
                 }
                 break;

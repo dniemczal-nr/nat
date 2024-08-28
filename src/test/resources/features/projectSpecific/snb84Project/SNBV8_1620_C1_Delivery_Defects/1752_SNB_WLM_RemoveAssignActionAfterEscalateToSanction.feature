@@ -60,8 +60,10 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
     And I search and select for "Aneta Sanctioninvestigator" user in "Sanctions Investigation Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    When I am searching for an alert with a remembered id on All Alerts Page
-    Then I see text: "No records found" in : "dataTables_empty"
+    When I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    Then I assert that icon "Go back to Alert" is not displayed on All Alerts Page
+    And I see text: "No records found" in : "dataTables_empty"
 
     Examples:
       | user             |

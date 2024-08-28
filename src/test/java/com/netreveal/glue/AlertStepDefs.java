@@ -57,6 +57,12 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickOpenAmlAlertsTab();
     }
 
+    @Then("^I assert that icon \"(.*)\" is not displayed on All Alerts Page$")
+    public void iAssertThatIconIsNotDisplayedOnCaseDetailsPage(String iconName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isCorrectIconPresent(iconName)).isFalse();
+    }
+
     @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
     public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
