@@ -47,7 +47,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             String options = selectOptions.stream()
                     .map(WebElement::getText)
                     .collect(Collectors.joining(";"));
-            throw new RuntimeException("Reason mismatch. Expected: %s,%nActual: %s".formatted(reason, options));
+            throw new RuntimeException(String.format("Reason mismatch. Expected: %s,%nActual: %s", reason, options));
         }
         return this;
     }
