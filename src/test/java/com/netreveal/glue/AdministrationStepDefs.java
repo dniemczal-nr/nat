@@ -3,10 +3,13 @@ package com.netreveal.glue;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.authorisation.*;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
+import com.netreveal.support.*;
 import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.helperRecords.*;
+import com.netreveal.support.pages.*;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -112,5 +115,46 @@ public class AdministrationStepDefs {
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         assertThat(importConfigurationPage.isSuccessNotificationPresent()).isTrue();
+    }
+
+    @Then("I check for presence of the following orgunits")
+    public void iCheckForPresenceOfTheFollowingOrgunits(List<List<String>> orgunitsRows) {
+        var organisationalUnitsPage = OrganisationalUnitsPage.initOrganisationalUnitsPage();
+        var organisationalUnitsPageSupport = OrganisationalUnitsPageSupport.getSupport(organisationalUnitsPage);
+        organisationalUnitsPageSupport.test(orgunitsRows);
+    }
+
+    @When("I fetch and store all of the groups, with underlying information")
+    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() {
+    }
+
+    @Then("I compare the groups configured with the following expected set")
+    public void iCompareTheGroupsConfiguredWithTheFollowingExpectedSet(List<List<String>> groupRolesExpectedSet) {
+        String orgunit = groupRolesExpectedSet.get(0).get(2).trim();
+        if (orgunit.equals("Group")) {
+            orgunit = "GRO";
+        } else if (orgunit.equals("Shared")) {
+            orgunit = "SHA";
+        }
+        GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, orgunit);
+    }
+
+    @Then("^I open the expected \"([^\"]*)\"$")
+    public void iOpenTheExpected(String domainName) {
+        var domainsPage = DomainsPage.initDomainsPage();
+        domainsPage.clickOnTheDomain(domainName);
+    }
+
+    @Then("I check for presence of the following domain with its parent on edit domain screen")
+    public void iCheckForPresenceOfTheFollowingDomainWithItsParentOnEditDomainScreen(List<List<String>> domainsDefinition) {
+        Domain expectedDomain = new Domain(domainsDefinition.get(0));
+        var editDomainpage = EditDomainPage.initEditDomainPage();
+        Domain actualDomain = editDomainpage.getDomainInformation();
+        if (expectedDomain.parentDomain().equals("-")) {
+            assertThat(actualDomain.parentDomain()).isEmpty();
+            assertThat(actualDomain.domainName()).isEqualTo(expectedDomain.domainName());
+        } else {
+            assertThat(actualDomain).isEqualTo(expectedDomain);
+        }
     }
 }

@@ -4,6 +4,7 @@ import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
+import com.netreveal.support.batchgen.*;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -41,6 +42,12 @@ public class TestFilesStepDefs {
     @Given("I set SFTP Channel connection with BATCH server")
     public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerOperations.setSftpChannelConnection();
+    }
+
+    @Given("I set connection with BATCH server")
+    public void iSetConnectionWithBatchServer() {
+        remoteServerOperations.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
     }
 
     @Then("I disconnect from BATCH server")
@@ -401,5 +408,43 @@ public class TestFilesStepDefs {
             String customerFileName) {
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
+    }
+
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
+            + "it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
+                                                                              String edit) {
+        CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
+        batchGenerator.generateRowFromTemplate(edit);
+        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
+        CommonDataHolder.getInstance().setOrgUnit(orgunit);
+        String row = batchGenerator.buildRow();
+        CommonDataHolder.getInstance().appendToCustomers(row);
+    }
+
+    @When("^I create customers file \"([^\"]*)\" and save it$")
+    public void iCreateCustomersAAndSaveIt(String fileName) {
+        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCustomersBatch());
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
+                                                                       String orgunit) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        try {
+            remoteServerOperations.putFileInRemoteDirectory(outputPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
+        } catch (SftpException e) {
+            throw new RuntimeException(e);
+        }
+        File fileToRemove = new File(outputPath);
+        fileToRemove.delete();
+    }
+
+    @When("^I delete the file \"([^\"]*)\" from \"([^\"]*)\"$")
+    public void iDeleteTheFileFrom(String name, String filename) {
+        testDataHandler.removeFileFromLocalDirectory(filename, name);
     }
 }

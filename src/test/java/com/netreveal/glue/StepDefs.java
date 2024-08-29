@@ -2,10 +2,13 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import com.netreveal.support.helperRecords.*;
+import com.netreveal.support.pages.*;
+import io.cucumber.java.en.*;
 import io.qameta.allure.Step;
+
+import java.util.*;
+import java.util.stream.*;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -114,5 +117,28 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @When("I fetch and store all of the menu items available")
+    public void iFetchAndStoreAllOfTheMenuItemsAvailable() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+    }
+
+    @Then("I compare the actual menu items with expected")
+    public void iCompareTheActualMenuItemsWithExpected(List<List<String>> givenMenuItems) {
+
+        HashSet<NrMenuItem> expectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+        HashSet<NrMenuItem> unexpectedMenuItemsSet = givenMenuItems.stream()
+                .filter(n -> !Boolean.parseBoolean(n.get(1)))
+                .map(NrMenuItem::new)
+                .collect(Collectors.toCollection(HashSet::new));
+
+        MenuItemHelper menuHelper = MenuItemHelper.initMenuItemHelper();
+        boolean areExpectedPresent = menuHelper.checkForMenuItemsPresence(expectedMenuItemsSet);
+        boolean areUnexpectedAbsent = menuHelper.checkForMenuItemsAbsence(unexpectedMenuItemsSet);
+        assertThat(areExpectedPresent && areUnexpectedAbsent).isTrue();
     }
 }
