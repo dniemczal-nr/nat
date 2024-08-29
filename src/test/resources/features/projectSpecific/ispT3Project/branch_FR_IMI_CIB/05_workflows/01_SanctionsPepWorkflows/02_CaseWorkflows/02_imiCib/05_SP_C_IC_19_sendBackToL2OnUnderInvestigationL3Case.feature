@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 19 - Send back to L2 a S&P Case functionality
       | Status        | <fromStatus>    |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I click key action type:.* on Case Details Page
+    And I click key action type: "Send back to L2" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
