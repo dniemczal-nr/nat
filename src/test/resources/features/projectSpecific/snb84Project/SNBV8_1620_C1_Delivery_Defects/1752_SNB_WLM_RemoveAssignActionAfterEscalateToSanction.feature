@@ -8,7 +8,6 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
   Background:
     Given I open NetReveal Environment
 
-    # ok
   Scenario Outline: Performing action Request to Match
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -31,8 +30,7 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
       | user               |
       | ag_opsinvestigator |
 
-    #ok
-  Scenario Outline: Assigning to <assignToUser>
+  Scenario Outline: Assigning to <assignedToUser>
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
