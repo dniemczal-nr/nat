@@ -107,6 +107,10 @@ public class Config {
         return sCustomerTestFilesPath;
     }
 
+    public static String getDeltaDetectionFolderPath() {
+        return sDeltaDetectionFolderPath;
+    }
+
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
     }

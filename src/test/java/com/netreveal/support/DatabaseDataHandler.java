@@ -6,12 +6,17 @@ import com.netreveal.support.helperRecords.Orgunit;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+
 
 @SuppressWarnings("StringBufferReplaceableByString")
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
@@ -176,13 +181,124 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
+    public void getAndStoreAllDeltaCheckDefinitionIds() {
+        String query =
+                "SELECT dsc.CHECK_DEFINITION_ID FROM DATA_SOURCE_CHECK DSC"
+                        + "\nWHERE 1=1"
+                        + "\nAND DSC.VALUE = 'Y'"
+                        + "\nAND dsc.DATA_SOURCE_FIELD_ID = '3063' --delta_record_flag";
+        netRevealDatabase.loadQueryResultSet(query);
+        ArrayList<String> deltaCheckDefinitionIdsList = netRevealDatabase.getSingleColumnValuesFromResultSet("CHECK_DEFINITION_ID");
+        scenarioDataContainer.putList("deltaCheckDefinitionIds", deltaCheckDefinitionIdsList);
+    }
+
+    public String prepareValuesFromListForInCondition(List<String> list) {
+        List<String> updatedList = new ArrayList<>();
+        for (String item : list) {
+            updatedList.add("'" + item + "',");
+        }
+        updatedList.set(0, "('" + updatedList.get(0).substring(1));
+        updatedList.set(updatedList.size() - 1, updatedList.get(updatedList.size() - 1).replace(",", ")"));
+        return utils.getListAsSingleMultilineValue(updatedList);
+    }
+
+    public static void resultSetToPipeSeparatedFile(ResultSet resultSet, String localPath, String fileName) {
+        try (FileWriter writer = new FileWriter(localPath + File.separator + fileName)) {
+            ResultSetMetaData metaData = resultSet.getMetaData();
+            int columnCount = metaData.getColumnCount();
+
+            for (int i = 1; i <= columnCount; i++) {
+                writer.append(metaData.getColumnName(i));
+                if (i < columnCount) {
+                    writer.append("|");
+                }
+            }
+            writer.append("\n");
+
+            while (resultSet.next()) {
+                for (int i = 1; i <= columnCount; i++) {
+                    String value = resultSet.getString(i);
+                    writer.append(value != null ? value : "");
+                    if (i < columnCount) {
+                        writer.append("|");
+                    }
+                }
+                writer.append("\n");
+            }
+        } catch (IOException | SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void getAndSaveInFileAllDeltaListCheckConditions(String fileLocalPathDestination, String fileName) {
+        List<String> deltaCheckDefinitionIdsList = scenarioDataContainer.getList("deltaCheckDefinitionIds");
+        String inCondition = prepareValuesFromListForInCondition(deltaCheckDefinitionIdsList);
+        String query =
+                """
+                        SELECT CDID, CHECK_NAME, CHECK_DESCRIPTION, substr (LISTAGG(CHECKS_GROUPS) WITHIN GROUP (ORDER BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID),4) CHECKS
+                        FROM (
+                            SELECT CDID, LCID,CHECK_NAME, CHECK_DESCRIPTION, LISTAGG(L1_Checks) WITHIN GROUP (ORDER BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID,ordSeq) AS CHECKS_GROUPS
+                            FROM
+                                (
+                                SELECT  cd.id AS CDID,cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, lc.id AS LCID, 1 AS ordSeq, 
+                                ' or Generate an alert when there is an entry in the '||ld.LIST_DEFINITION_NAME||' list where ' as L1_Checks
+                                FROM CHECK_DEFINITION cd
+                                  JOIN LIST_CHECK lc ON  cd.id =lc.CHECK_DEFINITION_ID
+                                  JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
+                                  WHERE  cd.is_deleted=0
+                                    AND  cd.CHECK_TYPE='alert'
+                                UNION
+                                SELECT
+                                  cd.id, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION,   lc.id AS LCID,2 AS ordSeq,
+                                  ' and the index '||ind.index_name ||  ' has a(n) ' || REPLACE(mt.description_key,'configuration.detection.check.match.type.','')||' with the data source field '||dsf.field_name
+                                  from  LIST_WITH_DATA_SOURCE_CHECK lwdc
+                                  left outer JOIN  LIST_WDSC_PARAM lwp on lwp.LIST_WDSC_ID=lwdc.id and lwp.PARAM_NAME='list.with.datasource.check.weight'
+                                  JOIN LIST_CHECK lc ON  lwdc.list_check_id =lc.id
+                                  JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
+                                  JOIN CHECK_DEFINITION cd ON lc.check_definition_id=cd.id
+                                  JOIN DATA_SOURCE_FIELD dsf ON lwdc.data_source_field_id = dsf.id
+                                  JOIN MATCH_TYPE mt ON lwdc.match_type_id=mt.id
+                                  JOIN LIST_INDEX ind ON lwdc.list_index_id = ind.id
+                                where
+                                  dsf.is_deleted=0 and
+                                  cd.is_deleted=0 and
+                                  cd.CHECK_TYPE='alert' and
+                                  ld.is_deleted=0
+                                UNION
+                                 SELECT CD.ID, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, LWLC.LIST_CHECK_ID, 3 AS ordSeq,
+                                 'and the index '||li1.index_name||' is listed in the '||ld.list_definition_name||' list in the index '||li2.index_name
+                                   FROM CHECK_DEFINITION cd
+                                JOIN LIST_CHECK lc ON  lc.CHECK_DEFINITION_ID =cd.id
+                                JOIN  LIST_WITH_LIST_CHECK lwlc ON LWLC.LIST_CHECK_ID =LC.ID
+                                   JOIN LIST_DEFINITION ld ON lwlc.OTHER_LIST_ID = ld.id
+                                  JOIN LIST_INDEX li1 ON LI1.ID=LWLC.LIST_INDEX_ID
+                                  JOIN LIST_INDEX li2 ON LI2.ID=LWLC.OTHER_LIST_INDEX_ID
+                                  JOIN LIST_DEFINITION ld1 ON LD1.ID=LI1.LIST_DEFINITION_ID
+                                  JOIN LIST_DEFINITION ld2 ON LD2.ID=LI2.LIST_DEFINITION_ID
+                                WHERE
+                                    cd.IS_DELETED =0 AND
+                                    cd.CHECK_TYPE='alert' AND
+                                    ld.IS_DELETED =0 AND
+                                    ld1.IS_DELETED =0 AND
+                                    ld2.IS_DELETED =0 AND
+                                    li1.IS_DELETED =0 AND
+                                    li2.IS_DELETED =0
+                                ) GROUP BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID
+                            ) WHERE 1=1
+                            AND CDID IN %1s
+                            GROUP BY CDID, CHECK_NAME, CHECK_DESCRIPTION
+                            """.formatted(inCondition);
+        netRevealDatabase.loadQueryResultSet(query);
+        resultSetToPipeSeparatedFile(netRevealDatabase.getQueryResultSet(), fileLocalPathDestination, fileName);
+    }
+
     public String getDateOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
 
-    public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
+    public String executeSelectStatementAndGetSpecificColumnFirstValue(String query, String col) {
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
     }
@@ -196,7 +312,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public int getNumberOfNewDetections() {
         String query = new StringBuilder().append("SELECT COUNT(1) AS NEW_DETECTIONS FROM SMBD_DETECTION\n").append(
                 "WHERE DETECTION_TIMESTAMP > ").append("CURRENT_TIMESTAMP - 0.4").toString();
-        String result = executeSelectStatementAndGetSpecificColumn(query, "NEW_DETECTIONS");
+        String result = executeSelectStatementAndGetSpecificColumnFirstValue(query, "NEW_DETECTIONS");
         return Integer.parseInt(result);
     }
 
@@ -208,7 +324,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 where list_definition_name = '%s'
                 and import_state <> '-5'
                 """.formatted(listName);
-        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryForError, "ERROR"));
     }
 
     public boolean isListImportedLately(String listName) {
@@ -220,7 +336,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_start_timestamp > current_timestamp - 0.15
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
-        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumnFirstValue(queryImported, "IS_IMPORTED"));
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {

@@ -68,7 +68,7 @@ public class WlmBackendSupport {
                 select count(1) as reasons from alert_reasons
                 where reason_entity_id = '%s'
                 and UPPER(reason_group) = '%s'""".formatted(customer, reasonGroup.toUpperCase());
-        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumn(query, "reasons"));
+        return Integer.parseInt(DatabaseDataHandler.initDatabaseDataHandler().executeSelectStatementAndGetSpecificColumnFirstValue(query, "reasons"));
     }
 
     public void verifyNumberOfReasonsForDetectionForCustomerGroup(List<List<String>> inputData, boolean detectionsExpected) {

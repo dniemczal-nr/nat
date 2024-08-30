@@ -19,7 +19,7 @@ public class OddIspStepDefs {
     public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", customer);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer not in db, or id not unique"));
         }
@@ -29,7 +29,7 @@ public class OddIspStepDefs {
     public void theRememberedCustomerIsPresentInCustomersTable() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", CommonDataHolder.getInstance().getCustomerId());
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new RuntimeException("Customer not in db, or id not unique"));
         }
@@ -50,7 +50,7 @@ public class OddIspStepDefs {
             }
             databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
             String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
-            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
         }
         while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
@@ -69,7 +69,7 @@ public class OddIspStepDefs {
     public void iCheckForCustomerSPresenceInTheViewVCddCustomerInscope(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer is awaiting scoring already"));
         }
@@ -85,7 +85,7 @@ public class OddIspStepDefs {
         String result;
         int i = 0;
         do {
-            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "customerCount");
             if (result.equalsIgnoreCase("1")) {
                 i++;
                 waits.waitForSeconds("30");
@@ -106,11 +106,11 @@ public class OddIspStepDefs {
                 + "%' and ww_creation_timestamp > current_timestamp - 0.5";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         waits = new Waits();
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "AHC");
         boolean alertsPresent = !result.equalsIgnoreCase("0");
         for (int i = 0; i < 10 && !alertsPresent; i++) {
             waits.waitForSeconds(String.valueOf(30));
-            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "AHC");
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "AHC");
             alertsPresent = !result.equalsIgnoreCase("0");
         }
     }
@@ -124,7 +124,7 @@ public class OddIspStepDefs {
     public void iAssertThatTheCustomerSRiskValueIsEqualToTheScore(String customer, String score) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("SELECT CALCULATED_SCORE FROM CUSTOMER_DYNAMIC WHERE CUSTOMER_ID = '%s'", customer);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CALCULATED_SCORE");
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "CALCULATED_SCORE");
         assertThat(result).contains(score);
     }
 
@@ -133,7 +133,7 @@ public class OddIspStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB " + "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON " + "CONTRIB.SCORE_ID = SCORE.ID " + "WHERE CUSTOMER_ID = '%s' " + "AND CHECK_NAME = '%s'", customer, checkName);
         System.out.println(query);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");// %1$s - first string; %2$s - second string
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "CONTRIBUTION");// %1$s - first string; %2$s - second string
         assertThat(result).contains(value);
     }
 

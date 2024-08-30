@@ -564,6 +564,7 @@ public class TestDataHandler {
             case "CUSTOMERS" -> Config.getCustomerTestFilesPath();
             case "SQL queries" -> Config.getSqlQueriesFolderPath();
             case "Batchwatch CUSTOMERS" -> Config.getBatchwatchCustomerTestFilesPath();
+            case "Delta Detection" -> Config.getDeltaDetectionFolderPath();
             default -> null;
         };
     }

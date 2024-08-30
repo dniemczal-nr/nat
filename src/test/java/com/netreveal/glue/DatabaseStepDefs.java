@@ -88,7 +88,7 @@ public class DatabaseStepDefs {
     @Given("I check the number of full screening signals today and store it")
     public void iCheckTheNumberOfFullScreeningSignalsTodayAndStoreIt() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue("""
                 select count(1) as SIGNALS from calendar_signal
                 where signal_group_name = 'WLM Full'
                 and orgunit_code = 'SHARED'
@@ -102,7 +102,7 @@ public class DatabaseStepDefs {
     @Given("I check the number of delta screening signals from last 12 hours and store it")
     public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(
                 """
                         select count(1) as SIGNALS from calendar_signal
                         where signal_group_name = 'WLM Delta'
@@ -125,11 +125,11 @@ public class DatabaseStepDefs {
                 and deleted = 'Y'""";
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "SIGNALS"));
         boolean isFinished = signals > previousSignals;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "SIGNALS"));
             isFinished = signals > previousSignals;
         }
         if (isFinished) {
@@ -152,11 +152,11 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
-        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "SIGNALS"));
         boolean isFinished = signals == previousSignals + signalsIncrement;
         for (int i = 0; i < seconds && !isFinished; i += 30) {
             waits.waitForSeconds("30");
-            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"));
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(query, "SIGNALS"));
             isFinished = signals == previousSignals + signalsIncrement;
         }
         if (isFinished) {
@@ -282,7 +282,7 @@ public class DatabaseStepDefs {
     public void iGetFromDbAndRememberRandomIdByOfCaseWithStatusByQueryFromTheStepDefinition(String statusName) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();
-        String randomCaseKeyReturnedByQuery = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+        String randomCaseKeyReturnedByQuery = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(
                 "SELECT c.CASE_KEY FROM V_CASES c \n"
                         + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE \n"
                         + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY \n"
@@ -303,7 +303,7 @@ public class DatabaseStepDefs {
             String fromStatusName, String toStatusName, String reasonId, String orgUnitId) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();
-        String randomKeyOfCaseWithFromStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+        String randomKeyOfCaseWithFromStatus = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(
                 "SELECT c.CASE_KEY FROM V_CASES c \n"
                         + "INNER JOIN WORKFLOW_STATUSES ws ON ws.CODE = c.STATUS_CODE \n"
                         + "INNER JOIN V_CASE_DETAILS vcd ON vcd.CASE_KEY = c.CASE_KEY \n"
@@ -319,7 +319,7 @@ public class DatabaseStepDefs {
 
         String toStatusCode = testDataHandler.getCaseStatusCode(toStatusName);
         String fromStatusCode = testDataHandler.getCaseStatusCode(fromStatusName);
-        boolean isToStatusClosing = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+        boolean isToStatusClosing = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(
                 "SELECT ACTIVE_FLAG FROM WORKFLOW_STATUSES ws WHERE CODE ='" + toStatusCode + "'",
                 "ACTIVE_FLAG").equals("N");
         String updateCasesTableQuery;
@@ -407,6 +407,29 @@ public class DatabaseStepDefs {
         databaseDataHandler.executeUpdateStatementAndCommit(insertWorkflowActionLogTableQuery);
         databaseDataHandler.executeUpdateStatementAndCommit(updateUniqueKeysTableQuery);
         databaseDataHandler.closeDatabaseConnection();
+    }
+
+    @When("I get and store all {string} WLM Alert Check Definition Ids from DB")
+    public void iGetAndStoreAllCheckDefinitionIdsFromDb(String deltaOrFull) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        if (deltaOrFull.equalsIgnoreCase("delta")) {
+            databaseDataHandler.getAndStoreAllDeltaCheckDefinitionIds();
+        } else if (deltaOrFull.equalsIgnoreCase("full")) {
+            logger.error("NOT IMPLEMENTED CASE");
+        }
+    }
+
+    @When("I get and store in {string} local folder with name {string} "
+            + "all {string} WLM Alert Check Conditions Ids from DB")
+    public void iGetAndStoreAllCheckDefinitionIdsFromDb(String destination, String fileName, String deltaOrFull) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        testDataHandler = TestDataHandler.getInstance();
+        if (deltaOrFull.equalsIgnoreCase("delta")) {
+            databaseDataHandler.getAndSaveInFileAllDeltaListCheckConditions(
+                    testDataHandler.getSpecifiedTestFilesLocalPath(destination), fileName);
+        } else if (deltaOrFull.equalsIgnoreCase("full")) {
+            logger.error("NOT IMPLEMENTED CASE");
+        }
     }
 
     @When("I fetch orgunits from the database")

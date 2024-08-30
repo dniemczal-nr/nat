@@ -69,6 +69,11 @@ public class Constants {
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
+    public static final String sForGenAiPurposesFolderPath = "./testFiles/forGenAiPurposes";
+    public static final String sWlmAlertDetectionFolderPath = sForGenAiPurposesFolderPath
+            + "/wlmAlertDetection";
+    public static final String sDeltaDetectionFolderPath = sWlmAlertDetectionFolderPath
+            + "/deltaDetection";
     public static final String sMqChannel = "mqChannel";
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
