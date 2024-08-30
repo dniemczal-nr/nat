@@ -20,7 +20,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Status        | Pending RFI     |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I click key action type: "Information Received" on Case Details Page
+    And I click key action type: "Info Received" on Case Details Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
@@ -34,9 +34,9 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Reason      | <reason>     |
 
     Examples:
-      | user                        | fromStatus             | toStatus    | reason        |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Info Received |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Info Received |
+      | user                        | fromStatus             | toStatus    | reason               |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | Pending RFI | Information Received |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L2 | Pending RFI | Information Received |
 
 
   Scenario Outline: Checking if user "<user>" cannot perform 'Info Received' action
@@ -49,7 +49,7 @@ Feature: 05 SP Case IC Workflows - 06 - Information received for a S&P Case func
       | Status        | Pending RFI     |
       | Date From     | 01/05/2009      |
     Then I click on first Case Name to see Case Details on all Cases Page
-    And I assert that "Information Received" action is absent or not clickable on Case Details Page
+    And I assert that "Info Received" action is absent or not clickable on Case Details Page
 
     Examples:
       | user                          |
