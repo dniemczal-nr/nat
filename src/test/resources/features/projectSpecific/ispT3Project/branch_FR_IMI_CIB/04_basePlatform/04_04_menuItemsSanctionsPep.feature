@@ -123,9 +123,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | True  | False |
       | Administration->Queuing and Routing->Reload Configuration                | True  | False |
       | Watchlist Manager                                                        | True  | True  |
-      | Watchlist Manager->Lists                                                 | True  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | True  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | True  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | True  | True  |
       | Watchlist Manager->Administration->Model Repository                      | True  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | True  | False |
@@ -299,9 +299,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -476,9 +476,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -653,9 +653,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -830,9 +830,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1007,9 +1007,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1184,9 +1184,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 #      | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
 #      | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
 #      | Watchlist Manager                                                        | TRUE  | True  |
-#      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-#      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-#      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+#      | Watchlist Manager->Lists                                                 | FALSE | True  |
+#      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+#      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
 #      | Watchlist Manager->Administration                                        | FALSE | True  |
 #      | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
 #      | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1361,9 +1361,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1538,9 +1538,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
 #      | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
 #      | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
 #      | Watchlist Manager                                                        | TRUE  | True  |
-#      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-#      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-#      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+#      | Watchlist Manager->Lists                                                 | FALSE | True  |
+#      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+#      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
 #      | Watchlist Manager->Administration                                        | FALSE | True  |
 #      | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
 #      | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1715,9 +1715,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | TRUE  | False |
       | Administration->Queuing and Routing->Reload Configuration                | TRUE  | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | TRUE  | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -1892,9 +1892,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | TRUE  | False |
       | Administration->Queuing and Routing->Reload Configuration                | TRUE  | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | TRUE  | True  |
       | Watchlist Manager->Administration->Model Repository                      | TRUE  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | TRUE  | False |
@@ -2069,9 +2069,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -2246,9 +2246,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | FALSE | False |
       | Administration->Queuing and Routing->Reload Configuration                | FALSE | False |
       | Watchlist Manager                                                        | TRUE  | True  |
-      | Watchlist Manager->Lists                                                 | TRUE  | True  |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
