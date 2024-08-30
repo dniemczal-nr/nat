@@ -53,7 +53,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public HashSet<String> getReasons() {
-            var selectOptions = new Select(reasonSelect).getOptions();
+        var selectOptions = new Select(reasonSelect).getOptions();
         return selectOptions.stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toCollection(HashSet<String>::new));
