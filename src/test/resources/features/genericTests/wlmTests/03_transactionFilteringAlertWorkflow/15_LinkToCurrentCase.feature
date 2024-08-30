@@ -33,7 +33,7 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
       | Status          | Unlinked              |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
 
@@ -62,7 +62,7 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
       | Status          | Blocked               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
 
@@ -91,7 +91,7 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
       | Status          | Released              |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
 
     Examples:
@@ -119,7 +119,7 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
       | Status          | Blocked               |
     And I select first not locked Alert checkbox on All Alerts Page
     And I select Link to Current Case mass action icon on All Alerts Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
 

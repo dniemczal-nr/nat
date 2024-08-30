@@ -56,7 +56,7 @@ Feature: WLM - S&P - 001 - Case - Create Case
 #    And I am searching for alerts in status "New", and type "WLM" on All Alerts Page
 #    And I select the first available alert on All Alerts Page
 #    And I select key action type: "Link to New Case"
-#    And I enter the comment on Action Comment Section on Alert Details Page
+#    And I enter and remember comment on Action Comment Section on Alert Details Page
 #    And I create WLM case with following data and save:
 #      | field             | value                                 |
 #      | Name              | Create WLM Case Test on Alert Details |

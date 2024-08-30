@@ -25,11 +25,11 @@ Feature: AML - 002 - Alert - Edit an Alert
     And I edit Alert "description" field on Alert Details Page
     And I edit Alert "due date" field on Alert Details Page
     Then I assert that "description" field contains data entered during edition on Alert Details Page
-    Then I assert that "due date" field contains data entered during edition on Alert Details Page
+    And I assert that "due date" field contains data entered during edition on Alert Details Page
     When I click on Audit button on Alert Details Page
-    When I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    And I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     Then I assert that following comment: "Update AML Alert Details" is present on Alert Audit Log page
-    Then I assert that following reason: "Update Required" is present on Alert Audit Log page
+    And I assert that following reason: "Update Required" is present on Alert Audit Log page
 
     Examples:
       | user  |

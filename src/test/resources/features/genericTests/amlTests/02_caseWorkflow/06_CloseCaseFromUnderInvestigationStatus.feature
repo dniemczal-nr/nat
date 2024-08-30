@@ -14,8 +14,8 @@ Feature: AML - Permissions - 06 - Case - Close case from Under Investigation sta
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
       | field             | value                     |
-      | Name              | Test Case Name           |
-      | Description       | Test Case Description    |
+      | Name              | Test Case Name            |
+      | Description       | Test Case Description     |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I am logging out
@@ -44,7 +44,7 @@ Feature: AML - Permissions - 06 - Case - Close case from Under Investigation sta
       | Other                               | REASON_CODE         |
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page
-    
+
     Examples:
       | user  |
       | admin |

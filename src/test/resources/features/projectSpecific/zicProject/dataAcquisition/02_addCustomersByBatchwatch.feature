@@ -9,7 +9,7 @@ Feature: Put Batchwatch data to be processed to give an alert as a result
 
   Scenario Outline: Put Batchwatch files to be processed to give an alert as a result
     Given I set connection with 1 BATCH server
-    And I set SFTP Channel connection with BATCH server
+    And I set SFTP Channel connection with just connected server
 
     When I get file "BATCHWATCH.txt" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
     And I get file "BATCHWATCH.txt.flag" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files

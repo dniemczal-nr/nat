@@ -9,7 +9,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
 
   Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server
-    And I set SFTP Channel connection with BATCH server
+    And I set SFTP Channel connection with just connected server
     When I get file "zic_orgunits_flags.txt" from SVN "CUSTOMERS" folder and put it locally in "SQL queries" test files
     And I run an sql script to change some flags for the purposes of batch processing
     Then I assert that zurich OrgUnit flags are properly changed in DB
@@ -50,9 +50,9 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
 
-    And I disconnect from BATCH server
+    And I disconnect from remote server
     Given I set connection with 2 BATCH server
-    And I set SFTP Channel connection with BATCH server
+    And I set SFTP Channel connection with just connected server
 
     When I read and store date from endofday file from BATCH server for orgUnit code: "ITA"
     And I get file "CUSTOMERS_ITA_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
@@ -91,7 +91,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I remove new created EntityType CUSTOMER test file
 
     And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
-    And I disconnect from BATCH server
+    And I disconnect from remote server
 
     Examples:
       | user  |

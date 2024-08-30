@@ -62,8 +62,8 @@ Feature: WLM - SP - 046 - Alert - WFA WLM SAN PEP AM - Alert : False - Check qua
     And I assert that Key Action "Fail" is present on Alert Details Page
     And I assert that Key Action "Passed" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
-    And I store all entries from Audit Logs tab on Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I store all entries from Audit Logs tab on WLM Alert Details Page
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value             |
       | Status       | Quality check     |
       | Comment      | REMEMBERED        |
@@ -78,8 +78,8 @@ Feature: WLM - SP - 046 - Alert - WFA WLM SAN PEP AM - Alert : False - Check qua
     And I assert that Key Action "Fail" is present on Alert Details Page
     And I assert that Key Action "Passed" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
-    And I store all entries from Audit Logs tab on Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I store all entries from Audit Logs tab on WLM Alert Details Page
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value             |
       | Status       | Quality check     |
       | Comment      | REMEMBERED        |

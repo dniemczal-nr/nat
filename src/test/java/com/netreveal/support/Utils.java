@@ -22,11 +22,16 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import javax.jms.*;
@@ -49,6 +54,7 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+    private static Utils instance;
 
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
@@ -106,11 +112,78 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(c.getTime());
     }
 
-    public String getDateFormatted(String date, String pattern) throws ParseException {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
-        Date dateToWorkOn = simpleDateFormat.parse(date);
+    public File takeScreenshotAndReturnFile() {
+        return ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+    }
+
+    public void saveFile(File file, String destinationPath) {
+        try {
+            Files.copy(file.toPath(), new File(destinationPath).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            logger.info("SCREENSHOT '" + file.getName() + "' have been saved TO: ");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void waitUntilTime(String targetTime) {
+        LocalTime time = LocalTime.parse(targetTime, DateTimeFormatter.ofPattern("HH:mm"));
+        LocalDateTime targetDatetime = LocalDateTime.now().with(time);
+        LocalDateTime now = LocalDateTime.now();
+        logger.info("Now it is: '" + now + "'. I wait until '" + targetDatetime + "'.");
+        while (now.isBefore(targetDatetime)) {
+            waitFor("1");
+            now = LocalDateTime.now();
+        }
+    }
+
+    public void waitUntilDatetime(String targetDatetime) {
+        LocalDateTime datetimeToWaitFor = LocalDateTime.parse(targetDatetime,
+                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        LocalDateTime now = LocalDateTime.now();
+        logger.info("Now it is: '" + now + "'. I wait until '" + datetimeToWaitFor + "'.");
+        while (now.isBefore(datetimeToWaitFor)) {
+            waitFor("1");
+            now = LocalDateTime.now();
+        }
+    }
+
+    public String getDateFormatted(String date, String oldPattern, String newPattern) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(oldPattern);
+        SimpleDateFormat newSimpleDateFormat = new SimpleDateFormat(newPattern);
+        Date dateToWorkOn = null;
+        try {
+            dateToWorkOn = simpleDateFormat.parse(date);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(dateToWorkOn);
+        return newSimpleDateFormat.format(calendar.getTime());
+    }
+
+    public String getStringDateChanged(String date, String pattern, String datePartToChange, int valueOfChange) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = null;
+        try {
+            dateToWorkOn = simpleDateFormat.parse(date);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        switch (datePartToChange) {
+            case "hour":
+                calendar.add(Calendar.HOUR_OF_DAY, valueOfChange);
+                break;
+            case "minute":
+                calendar.add(Calendar.MINUTE, valueOfChange);
+                break;
+            case "day":
+                calendar.add(Calendar.DAY_OF_YEAR, valueOfChange);
+                break;
+            default:
+
+        }
         return simpleDateFormat.format(calendar.getTime());
     }
 
@@ -132,6 +205,15 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
+    public String getDateWithMinutesChanged(String date, String pattern, int minutes) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        calendar.add(Calendar.MINUTE, minutes);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
     public int compareTwoStringDates(String date1, String patternOfDate1, String date2, String patternOfDate2) {
         try {
             Date dateToCompare1 = new SimpleDateFormat(patternOfDate1).parse(date1);
@@ -140,11 +222,6 @@ public class Utils extends BasePage<Utils> {
         } catch (ParseException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public String getDateFromValueWithoutSeparators(String dateWithoutSeparators) {
-        return dateWithoutSeparators.substring(0, 4) + "-" + dateWithoutSeparators.substring(4, 6)
-                + "-" + dateWithoutSeparators.substring(6, 8);
     }
 
     public void goToMainMenuSection() throws InterruptedException {
@@ -227,19 +304,13 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
-    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
-        if (map1.size() != map2.size()) {
-            return false;
-        }
-        return map1.entrySet().stream()
-                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
-    }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
@@ -283,14 +354,6 @@ public class Utils extends BasePage<Utils> {
             putVariable("MESSAGE_ID", id);
         }
         return sw.toString();
-    }
-
-    public void waitFor(String seconds) {
-        try {
-            waits.waitForSeconds(seconds);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     public String getPropertyValue(String propertyName) throws Throwable {
@@ -528,10 +591,12 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
+
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
+
 
     public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
         while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
@@ -588,6 +653,7 @@ public class Utils extends BasePage<Utils> {
 
 
     // GENERIC //
+
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
@@ -647,7 +713,7 @@ public class Utils extends BasePage<Utils> {
         return messages;
     }
 
-    public String isAttribtuePresent(WebElement element, String attribute) {
+    public String isAttributePresent(WebElement element, String attribute) {
         String result = "Attribute not found";
         try {
             String value = element.getAttribute(attribute);
@@ -694,6 +760,15 @@ public class Utils extends BasePage<Utils> {
         return peersNameBegining;
     }
 
+    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
+        if (map1.size() != map2.size()) {
+            return false;
+        }
+        return map1.entrySet().stream()
+                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
+    }
+
+
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":
@@ -710,6 +785,7 @@ public class Utils extends BasePage<Utils> {
         }
         return user;
     }
+
 
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
@@ -745,6 +821,17 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String replaceNthPhraseOccurrence(String input, String target, int n, String replacement) {
+        int index = 0;
+        for (int i = 0; i < n; i++) {
+            index = input.indexOf(target, index + 1);
+            if (index == -1) {
+                return input;
+            }
+        }
+        return input.substring(0, index) + replacement + input.substring(index + target.length());
+    }
+
     public String getListAsSingleMultilineValue(List<String> list) {
         StringBuilder content = new StringBuilder();
         for (String singleRow : list) {
@@ -753,7 +840,21 @@ public class Utils extends BasePage<Utils> {
                 content.append("\n");
             }
         }
-        return content.toString();
+        return removeLastSequenceOccurrence(content.toString(), "\n");
+    }
+
+    public ArrayList<String> generateNumberList(int start, int end) {
+        ArrayList<String> numberList = new ArrayList<>();
+
+        for (int i = start; i <= end; i++) {
+            numberList.add(Integer.toString(i));
+        }
+
+        return numberList;
+    }
+
+    public String removeLastSequenceOccurrence(String str, String sequence) {
+        return str.replaceFirst("(?s)(.*)" + sequence, "$1");
     }
 
     public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
@@ -773,5 +874,64 @@ public class Utils extends BasePage<Utils> {
             throw new Exception("There is no next letter in specified range");
         }
         return String.valueOf((char) nextLetter);
+    }
+
+    public void waitFor(String seconds) {
+        try {
+            waits.waitForSeconds(seconds);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public <K, V> Map.Entry<K, V> getFirstEntry(LinkedHashMap<K, V> linkedHashMap) {
+        for (Map.Entry<K, V> entry : linkedHashMap.entrySet()) {
+            return entry;
+        }
+        return null;
+    }
+
+    public boolean doesMapContainKeysAndValuesFromAnotherMap(Map<String, String> mapToSearchIn,
+                                                             Map<String, String> mapWithValuesToFind) {
+        boolean result = true;
+        if (mapToSearchIn.size() < mapWithValuesToFind.size()) {
+            throw new RuntimeException("mapToSearchIn cannot be smaller than mapWithValuesToFind");
+        }
+        for (String key : mapWithValuesToFind.keySet()) {
+            if (!mapToSearchIn.get(key).equalsIgnoreCase(mapWithValuesToFind.get(key))) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
+    public boolean compareListsAndShowDifferences(List<String> list1, List<String> list2) {
+        boolean result = true;
+        if (list1 != null && list2 != null) {
+            int listSize1 = list1.size();
+            int listSize2 = list2.size();
+            int i = 0;
+            boolean list1BiggerOrEqual = listSize1 >= listSize2;
+            List<String> biggerList = list1BiggerOrEqual ? list1 : list2;
+            String biggerListName = list1BiggerOrEqual ? "list1" : "list2";
+            List<String> smallerList = list1BiggerOrEqual ? list2 : list1;
+
+            for (String biggerListElement : biggerList) {
+                boolean doesSmallerListContain = smallerList.contains(biggerListElement);
+                if (!doesSmallerListContain) {
+                    result = false;
+                    logger.warn("!!!  doListsContainSameElements() -> " + biggerListName
+                            + " has the element: '" + biggerListElement
+                            + "' BUT the second list does not have it. !!!");
+                }
+                i++;
+            }
+            if (!result) {
+                logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
+            }
+        } else {
+            logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
+        }
+        return result;
     }
 }

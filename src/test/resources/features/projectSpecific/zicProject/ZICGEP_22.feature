@@ -54,15 +54,15 @@ Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False
     And I assert that Key Action "Reopen" is present on Alert Details Page
     And I assert that Key Action "Check Quality" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
-    And I store all entries from Audit Logs tab on Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I store all entries from Audit Logs tab on WLM Alert Details Page
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value            |
       | Status       | False            |
       | Comment      | REMEMBERED       |
       | Action       | Outcome          |
       | Performed By | <userSystemName> |
       | Reason       | False Match      |
-    And I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value            |
       | Status       | False            |
       | Comment      | REMEMBERED       |
@@ -101,8 +101,8 @@ Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "New" on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
-    And I store all entries from Audit Logs tab on Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I store all entries from Audit Logs tab on WLM Alert Details Page
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value            |
       | Status       | New              |
       | Comment      | REMEMBERED       |
@@ -120,15 +120,15 @@ Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False
     And I assert that Key Action "Reopen" is present on Alert Details Page
     And I assert that Key Action "Check Quality" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
-    And I store all entries from Audit Logs tab on Alert Details Page
-    Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I store all entries from Audit Logs tab on WLM Alert Details Page
+    Then I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value            |
       | Status       | False            |
       | Comment      | REMEMBERED       |
       | Action       | Outcome          |
       | Performed By | <userSystemName> |
       | Reason       | False Match      |
-    And I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
+    And I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:
       | field        | value            |
       | Status       | False            |
       | Comment      | REMEMBERED       |
