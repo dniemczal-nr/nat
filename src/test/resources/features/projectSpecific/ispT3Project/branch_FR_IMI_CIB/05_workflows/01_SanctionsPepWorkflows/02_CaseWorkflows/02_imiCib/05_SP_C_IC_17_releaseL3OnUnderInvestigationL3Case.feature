@@ -35,10 +35,10 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
 
     Examples:
       | user                        | fromStatus             | toStatus    | reason                              |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Recipient not Identified            |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Recipient Not identified            |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Client Not Identified               |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Origin of funds not identified      |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Destination of Funds Not Identified |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Origin of Funds Not Identified      |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Destination Of Funds Not Identified |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | No Economic Justification           |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Schema Not Identified               |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Recipient Identified                |

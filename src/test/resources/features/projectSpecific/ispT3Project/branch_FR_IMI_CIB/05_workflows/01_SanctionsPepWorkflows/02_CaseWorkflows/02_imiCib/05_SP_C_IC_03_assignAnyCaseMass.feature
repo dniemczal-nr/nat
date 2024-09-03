@@ -37,10 +37,10 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
 
     Examples:
       | userLogin                   | status                 | assignToUserLogin           | reason                           |
-      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer Absent              |
-      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case Officer Left                |
-      | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case Officer return from absence |
+      | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              |
+      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case Officer left                |
+      | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence |
       | 0100871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
-      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case Officer Left                |
-      | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case Officer return from absence |
+      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case Officer left                |
+      | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case officer return from absence |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |

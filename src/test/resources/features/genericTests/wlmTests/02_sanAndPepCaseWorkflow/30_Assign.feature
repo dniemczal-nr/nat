@@ -32,7 +32,7 @@ Feature: WLM - S&P - 030 - Case - Assign the Case to a NetReveal user
     Examples:
       | user  | reason                           |
       | admin | Case Officer Absent              |
-      | admin | Case Officer Left                |
+      | admin | Case Officer left                |
       | admin | Case Officer return from absence |
       | admin | Change in responsibility         |
 
