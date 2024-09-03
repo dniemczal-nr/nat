@@ -2330,4 +2330,13 @@ public class TestDataHandler {
         File fileOrFolder = new File(localPath);
         return fileOrFolder.exists();
     }
+
+    public void copyExplicitFile(String sourceFilePath, String outputPath) {
+        try {
+            Files.copy(new File(sourceFilePath).toPath(), new File(outputPath).toPath(),
+                    StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

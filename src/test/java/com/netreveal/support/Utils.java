@@ -304,7 +304,6 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
@@ -591,12 +590,10 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
-
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
-
 
     public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
         while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
@@ -653,7 +650,6 @@ public class Utils extends BasePage<Utils> {
 
 
     // GENERIC //
-
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
@@ -768,7 +764,6 @@ public class Utils extends BasePage<Utils> {
                 .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
-
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":
@@ -785,7 +780,6 @@ public class Utils extends BasePage<Utils> {
         }
         return user;
     }
-
 
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
@@ -933,5 +927,10 @@ public class Utils extends BasePage<Utils> {
             logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
         }
         return result;
+    }
+
+    public void clickUsingJavascript(WebElement element) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
     }
 }

@@ -87,4 +87,8 @@ public class NetRevealDatabase {
         }
         return resultList;
     }
+
+    public ResultSet getQueryResultSet() {
+        return resultSet;
+    }
 }

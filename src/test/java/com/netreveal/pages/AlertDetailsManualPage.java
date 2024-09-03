@@ -850,6 +850,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
     private WebElement massAssignButton;
 
+    @FindBy(xpath = "//span[contains(@class,'assignedToName') and contains(@class,'Right')]")
+    private WebElement assignedToUser;
+
+    @FindBy(xpath = "//span[contains(@class,'assignedBy_Name') and contains(@class,'Right')]")
+    private WebElement assignedByUser;
+
+    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'WLM_Audit_Logstab')]")
+    private WebElement auditLogsTabWlmAlert;
+
+    @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
+    private WebElement lastUpdatedBy;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2956,5 +2968,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
+    }
+
+    public String getAssignedToUser() {
+        return assignedToUser.getText();
+    }
+
+    public String getAssignedByUser() {
+        return assignedByUser.getText();
+    }
+
+    public void clickAuditLogWlmAlert() {
+        waits.waitForElementToBeClickableAndClick(auditLogsTabWlmAlert);
+    }
+
+    public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
+        String xpathExpression = String.format("//a[contains(@id,'%s')]", keyAction);
+        By by = By.xpath(xpathExpression);
+        List<WebElement> keyActions = driver.findElements(by);
+        return keyActions.isEmpty();
+    }
+
+    public String getLastUpdatedUser() {
+        return lastUpdatedBy.getText();
     }
 }

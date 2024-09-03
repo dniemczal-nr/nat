@@ -2,6 +2,7 @@ package com.netreveal.support;
 
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
+import com.netreveal.support.helperRecords.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -17,6 +18,9 @@ public class DatabaseDataHandler {
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
     private static DatabaseDataHandler instance;
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private HashSet<Orgunit> orgunits;
+
 
     public static DatabaseDataHandler getInstance() {
         if (instance == null) {
@@ -171,7 +175,6 @@ public class DatabaseDataHandler {
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
-
 
     public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
 
@@ -484,5 +487,50 @@ public class DatabaseDataHandler {
         }
         scenarioDataContainer.appendToTestFinalMessage(message);
         return areListsEqual;
+    }
+
+    public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+    }
+
+    public void executeUpdateStatementAndCommit(String query) {
+        String[] queries = new String[1];
+        queries[0] = query;
+        netRevealDatabase.executeSqlUpdateQuery(queries);
+    }
+
+    public HashSet<Orgunit> getOrgunits() {
+        return orgunits;
+    }
+
+    public void setOrgunits(HashSet<Orgunit> orgunits) {
+        this.orgunits = orgunits;
+    }
+
+    public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
+        String query = String.format("select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename " +
+                "from grp_org_dom_role_relations rela, " +
+                "groups gr, " +
+                "roles rl, " +
+                "domains d, " +
+                "organization_units org " +
+                "where gr.id = rela.group_id " +
+                "and rl.id = rela.role_id " +
+                "and org.id = rela.organization_id " +
+                "and gr.deleted = 'N' " +
+                "and rl.deleted = 'N' " +
+                "and org.orgunit_code = '%s' " +
+                "and ldap_sync = 'Y' " +
+                "and d.id = rela.domain_id", orgunit);
+        HashSet<Group> configuredGroups = new HashSet<>();
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            configuredGroups.add(new Group(resultSet.getString(1), resultSet.getString(2), resultSet.getString(3),
+                    resultSet.getString(4)));
+        }
+        return configuredGroups;
     }
 }

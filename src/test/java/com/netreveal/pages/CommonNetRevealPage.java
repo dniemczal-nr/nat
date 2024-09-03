@@ -1,64 +1,49 @@
 package com.netreveal.pages;
 
-import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
+import com.frameworkium.core.ui.pages.*;
+import com.netreveal.support.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.*;
 
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BasePage<T> {
-    public static CommonNetRevealPage initCommonNetRevealPage() {
-        return (CommonNetRevealPage) new CommonNetRevealPage().get();
-    }
-
     private static final String sHeaderPath = "//h1";
     private static final String sAlternativeHeaderId = "content";
-
-    @FindBy(xpath = sHeaderPath)
-    private WebElement header;
-
-    @FindBy(id = sAlternativeHeaderId)
-    private WebElement alternativeHeader;
-
-    @FindBy(id = "screenId")
-    private WebElement footer;
-
-    @FindBy(xpath = "//div[@class='pi-button-body']")
-    private WebElement ftsSearchButton;
-
-    @FindBy(xpath = "//input[@class='nw-search-box-input pi-text-box']")
-    private WebElement ftsSearchTextBox;
-
-    @FindBy(id = "back")
-    private WebElement backButton;
-
-    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
-    private WebElement refreshButton;
-
-    @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
-    private WebElement errorOrWarningMessage;
-
-    @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
-    private WebElement notificationMessage;
-
-    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
-    protected WebElement processingTable;
-
-    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
-            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
-    protected WebElement entityLockedNotification;
-
-    @FindBy(xpath = "//td[contains(text(),'No records found')]")
-    protected WebElement noRecordsFound;
-
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
+    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
+            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
+    protected WebElement entityLockedNotification;
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    protected WebElement noRecordsFound;
+    @FindBy(xpath = sHeaderPath)
+    private WebElement header;
+    @FindBy(id = sAlternativeHeaderId)
+    private WebElement alternativeHeader;
+    @FindBy(id = "screenId")
+    private WebElement footer;
+    @FindBy(xpath = "//div[@class='pi-button-body']")
+    private WebElement ftsSearchButton;
+    @FindBy(xpath = "//input[@class='nw-search-box-input pi-text-box']")
+    private WebElement ftsSearchTextBox;
+    @FindBy(id = "back")
+    private WebElement backButton;
+    @FindBy(xpath = "//a[contains(@title, 'Refresh')]")
+    private WebElement refreshButton;
+    @FindBy(xpath = "(//div[contains(@class, 'error' ) or contains(@class, 'warning')])")
+    private WebElement errorOrWarningMessage;
+    @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
+    private WebElement notificationMessage;
+    @FindBy(xpath = "//nav[contains(@id,'mainMenu')]")
+    private WebElement navigationMenu;
+
+    public static CommonNetRevealPage initCommonNetRevealPage() {
+        return (CommonNetRevealPage) new CommonNetRevealPage().get();
+    }
 
     public String getsHeaderPath() {
         return sHeaderPath;
@@ -162,5 +147,53 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public void logThatEntityIsLocked() throws Exception {
         logger.error(" <<< Entity IS LOCKED by another process >>> ");
         throw new Exception();
+    }
+
+    public boolean isItemPresent(String pathToMenuItem) {
+        WebElement iterElement = navigationMenu;
+        for (Iterator<String> it = Arrays.stream(pathToMenuItem.split("->")).iterator(); it.hasNext(); ) {
+            String submenuText = it.next();
+            if (it.hasNext()) {
+                iterElement = getSubmenuByText(iterElement, submenuText);
+            } else {
+                iterElement = getLastLevelMenuItem(iterElement, submenuText);
+            }
+            if (iterElement == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isSubmenuPresent(String pathToSubmenu) {
+        WebElement iterElement = navigationMenu;
+        for (Iterator<String> it = Arrays.stream(pathToSubmenu.split("->")).iterator(); it.hasNext(); ) {
+            String submenuText = it.next();
+            iterElement = getSubmenuByText(iterElement, submenuText);
+            if (iterElement == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private WebElement getSubmenuByText(WebElement iterElement, String submenuText) {
+        WebElement toReturn = null;
+        try {
+            toReturn = iterElement.findElement(By.xpath("./div/ul/li/span[text()='" + submenuText + "']/.."));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("No element: " + submenuText);
+        }
+        return toReturn;
+    }
+
+    private WebElement getLastLevelMenuItem(WebElement iterElement, String submenuText) {
+        WebElement toReturn = null;
+        try {
+            toReturn = iterElement.findElement(By.xpath("./div/ul/li/a[text()='" + submenuText + "']"));
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            logger.info("No element: " + submenuText);
+        }
+        return toReturn;
     }
 }

@@ -2399,4 +2399,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.assignUserCddMassAction(user);
     }
+
+    @When("I go to audit log on WLM alert")
+    public void iGoToAuditLogOnWlmAlert() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickAuditLogWlmAlert();
+    }
+
+    @Then("^I assert that \"(.*)\" action is absent or not clickable$")
+    public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
+        ).isTrue();
+    }
 }
