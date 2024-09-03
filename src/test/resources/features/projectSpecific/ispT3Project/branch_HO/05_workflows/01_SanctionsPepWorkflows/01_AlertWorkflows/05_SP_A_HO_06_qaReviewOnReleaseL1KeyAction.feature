@@ -67,7 +67,7 @@ Feature: 05 SP Alert HO Workflows - 06 - QA Review on a Released L1 S&P alert (k
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Inactive        |
-      | Status          | Release L1      |
+      | Status          | Released L1     |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I assert that "QA Review" action is absent or not clickable
