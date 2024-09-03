@@ -190,7 +190,6 @@ public class DatabaseStepDefs {
 
         if (status.length() >= 3) {
             statusPrefix = status.substring(status.length() - 3);
-            System.out.println(statusPrefix);
         } else {
             throw new IllegalArgumentException("Status code is too short");
         }

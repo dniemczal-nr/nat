@@ -108,11 +108,9 @@ public class SshStepDefs {
 
     @Then("^I assert that the response \"([^\"]*)\" the expected result$")
     public void iAssertThatTheResponseTheExpectedResult(String expected) {
-        boolean ok = this.response.contains(expected);
-        if (!ok) {
-            System.out.println(response);
+        if (this.response.contains(expected)) {
+            throw new AssertionError(String.format("Response does not contain the expected value\nExpected: %s\nActual: %s", expected, response));
         }
-        Assert.assertTrue(ok);
     }
 
     @Then("I assert that the response is empty")

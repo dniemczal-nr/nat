@@ -7,7 +7,6 @@
 Feature: 04 Base platform - 02 - Groups configuration
 
   Scenario: I check the groups configuration for 0306900000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 ##      | 0101800 TF L1 Analyst Maker Group               | WLM TF          | 0306900000 | TF L1 Analyst Maker               |
 ##      | 0101800 TF L1 Analyst Checker Group             | WLM TF          | 0306900000 | TF L1 Analyst Checker             |
@@ -29,7 +28,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0329600000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 ##      | 0903296 TF L1 Analyst Maker Group               | WLM TF          | 329600000 | TF L1 Analyst Maker               |
 ##      | 0903296 TF L1 Analyst Checker Group             | WLM TF          | 329600000 | TF L1 Analyst Checker             |
@@ -51,7 +49,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0323900000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 2403239 TF L1 Analyst Maker Group               | WLM TF          | 323900000 | TF L1 Analyst Maker               |
 #      | 2403239 TF L1 Analyst Checker Group             | WLM TF          | 323900000 | TF L1 Analyst Checker             |
@@ -73,7 +70,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0338500000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 3503385 TF L1 Analyst Maker Group               | WLM TF          | 0338500000 | TF L1 Analyst Maker               |
 #      | 3503385 TF L1 Analyst Checker Group             | WLM TF          | 0338500000 | TF L1 Analyst Checker             |
@@ -95,7 +91,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 3233400000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
       | 0193100 NM L1 Analyst Maker Group               | Sanctions & PEP | 3233400000 | NM L1 Analyst Maker         |
       | 0193100 NM L1 Analyst Checker Group             | Sanctions & PEP | 3233400000 | NM L1 Analyst Checker       |
@@ -109,7 +104,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 7002000000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
       | 8037234 NM L1 Analyst Maker Group               | Sanctions & PEP | 7002000000 | NM L1 Analyst Maker         |
       | 8037234 NM L1 Analyst Checker Group             | Sanctions & PEP | 7002000000 | NM L1 Analyst Checker       |
@@ -123,7 +117,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306908685 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0108685 TF L1 Analyst Maker Group               | WLM TF          | 306908685 | TF L1 Analyst Maker               |
 #      | 0108685 TF L1 Analyst Checker Group             | WLM TF          | 306908685 | TF L1 Analyst Checker             |
@@ -149,7 +142,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306909034 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0109034 TF L1 Analyst Maker Group               | WLM TF          | 0306909034 | TF L1 Analyst Maker               |
 #      | 0109034 TF L1 Analyst Checker Group             | WLM TF          | 0306909034 | TF L1 Analyst Checker             |
@@ -175,7 +167,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306900791 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0100791 TF L1 Analyst Maker Group               | WLM TF          | 306900791 | TF L1 Analyst Maker               |
 #      | 0100791 TF L1 Analyst Checker Group             | WLM TF          | 306900791 | TF L1 Analyst Checker             |
@@ -201,7 +192,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306900871 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0100871 TF L1 Analyst Maker Group               | WLM TF          | 0306900871 | TF L1 Analyst Maker               |
 #      | 0100871 TF L1 Analyst Checker Group             | WLM TF          | 0306900871 | TF L1 Analyst Checker             |
@@ -227,7 +217,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306900797 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0100797 TF L1 Analyst Maker Group               | WLM TF          | 306900797 | TF L1 Analyst Maker               |
 #      | 0100797 TF L1 Analyst Checker Group             | WLM TF          | 306900797 | TF L1 Analyst Checker             |
@@ -255,7 +244,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306900788 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0100788 TF L1 Analyst Maker Group               | WLM TF          | 0306900788 | TF L1 Analyst Maker               |
 #      | 0100788 TF L1 Analyst Checker Group             | WLM TF          | 0306900788 | TF L1 Analyst Checker             |
@@ -283,7 +271,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306903706 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0103706 TF L1 Analyst Maker Group               | WLM TF          | 0306903706 | TF L1 Analyst Maker               |
 #      | 0103706 TF L1 Analyst Checker Group             | WLM TF          | 0306903706 | TF L1 Analyst Checker             |
@@ -304,7 +291,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 1153700000 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 111537 TF L1 Analyst Maker Group               | WLM TF          | 1153700000 | TF L1 Analyst Maker               |
 #      | 111537 TF L1 Analyst Checker Group             | WLM TF          | 1153700000 | TF L1 Analyst Checker             |
@@ -325,7 +311,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306914336 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0114336 TF L1 Analyst Maker Group               | WLM TF          | 306914336 | TF L1 Analyst Maker               |
 #      | 0114336 TF L1 Analyst Checker Group             | WLM TF          | 306914336 | TF L1 Analyst Checker             |
@@ -346,7 +331,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306909035 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0109035 TF L1 Analyst Maker Group               | WLM TF          | 306909035 | TF L1 Analyst Maker               |
 #      | 0109035 TF L1 Analyst Checker Group             | WLM TF          | 306909035 | TF L1 Analyst Checker             |
@@ -367,7 +351,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306914334 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0114334 TF L1 Analyst Maker Group               | WLM TF          | 306914334 | TF L1 Analyst Maker               |
 #      | 0114334 TF L1 Analyst Checker Group             | WLM TF          | 306914334 | TF L1 Analyst Checker             |
@@ -388,7 +371,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 306921222 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 121222 TF L1 Analyst Maker Group               | WLM TF          | 306921222 | TF L1 Analyst Maker               |
 #      | 121222 TF L1 Analyst Checker Group             | WLM TF          | 306921222 | TF L1 Analyst Checker             |
@@ -416,7 +398,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306908684 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0108684 TF L1 Analyst Maker Group               | WLM TF          | 306908684 | TF L1 Analyst Maker               |
 #      | 0108684 TF L1 Analyst Checker Group             | WLM TF          | 306908684 | TF L1 Analyst Checker             |
@@ -444,7 +425,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306908681 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0108681 TF L1 Analyst Maker Group               | WLM TF          | 306908681 | TF L1 Analyst Maker               |
 #      | 0108681 TF L1 Analyst Checker Group             | WLM TF          | 306908681 | TF L1 Analyst Checker             |
@@ -472,7 +452,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306921644 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0121644 TF L1 Analyst Maker Group               | WLM TF          | 306921644 | TF L1 Analyst Maker               |
 #      | 0121644 TF L1 Analyst Checker Group             | WLM TF          | 306921644 | TF L1 Analyst Checker             |
@@ -500,7 +479,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306908683 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0108683 TF L1 Analyst Maker Group               | WLM TF          | 306908683 | TF L1 Analyst Maker               |
 #      | 0108683 TF L1 Analyst Checker Group             | WLM TF          | 306908683 | TF L1 Analyst Checker             |
@@ -528,7 +506,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 0306936865 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0136865 TF L1 Analyst Maker Group               | WLM TF          | 306936865 | TF L1 Analyst Maker               |
 #      | 0136865 TF L1 Analyst Checker Group             | WLM TF          | 306936865 | TF L1 Analyst Checker             |
@@ -554,7 +531,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
   Scenario: I check the groups configuration for 306911536 specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
 #      | 0111536 TF L1 Analyst Maker Group               | WLM TF          | 306911536 | TF L1 Analyst Maker               |
 #      | 0111536 TF L1 Analyst Checker Group             | WLM TF          | 306911536 | TF L1 Analyst Checker             |
@@ -580,7 +556,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 0003800000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 00038 TF L1 Analyst Maker Group             | WLM TF | 0003800000 | TF L1 Analyst Maker               |
 #      | 00038 TF L1 Analyst Checker Group           | WLM TF | 0003800000 | TF L1 Analyst Checker             |
@@ -596,7 +572,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8003000000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80030 TF L1 Analyst Maker Group             | WLM TF | 8003000000 | TF L1 Analyst Maker               |
 #      | 80030 TF L1 Analyst Checker Group           | WLM TF | 8003000000 | TF L1 Analyst Checker             |
@@ -612,7 +588,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8003100000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80031 TF L1 Analyst Maker Group             | WLM TF | 8003100000 | TF L1 Analyst Maker               |
 #      | 80031 TF L1 Analyst Checker Group           | WLM TF | 8003100000 | TF L1 Analyst Checker             |
@@ -628,7 +604,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8002300000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80023 TF L1 Analyst Maker Group             | WLM TF | 8002300000 | TF L1 Analyst Maker               |
 #      | 80023 TF L1 Analyst Checker Group           | WLM TF | 8002300000 | TF L1 Analyst Checker             |
@@ -644,7 +620,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8000700000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80007 TF L1 Analyst Maker Group             | WLM TF | 8000700000 | TF L1 Analyst Maker               |
 #      | 80007 TF L1 Analyst Checker Group           | WLM TF | 8000700000 | TF L1 Analyst Checker             |
@@ -660,7 +636,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8002600000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80026 TF L1 Analyst Maker Group             | WLM TF | 8002600000 | TF L1 Analyst Maker               |
 #      | 80026 TF L1 Analyst Checker Group           | WLM TF | 8002600000 | TF L1 Analyst Checker             |
@@ -676,7 +652,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 0003700000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 00037 TF L1 Analyst Maker Group             | WLM TF | 0003700000 | TF L1 Analyst Maker               |
 #      | 00037 TF L1 Analyst Checker Group           | WLM TF | 0003700000 | TF L1 Analyst Checker             |
@@ -692,7 +668,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8003200000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80032 TF L1 Analyst Maker Group             | WLM TF | 8003200000 | TF L1 Analyst Maker               |
 #      | 80032 TF L1 Analyst Checker Group           | WLM TF | 8003200000 | TF L1 Analyst Checker             |
@@ -708,7 +684,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 0003500000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 00035 TF L1 Analyst Maker Group             | WLM TF | 0003500000 | TF L1 Analyst Maker               |
 #      | 00035 TF L1 Analyst Checker Group           | WLM TF | 0003500000 | TF L1 Analyst Checker             |
@@ -724,7 +700,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 8006100000 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 80061 TF L1 Analyst Maker Group             | WLM TF | 8006100000 | TF L1 Analyst Maker               |
 #      | 80061 TF L1 Analyst Checker Group           | WLM TF | 8006100000 | TF L1 Analyst Checker             |
@@ -740,7 +716,6 @@ Feature: 04 Base platform - 02 - Groups configuration
 
   @T3_04_02_Group
   Scenario: I check the groups configuration for Group specification
-    When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
       | NM Governance 2 Group                     | Sanctions & PEP             | GRO | NM Governance 2                     |
       | AML Compliance Audit Group                | Sanctions & PEP             | GRO | AML Compliance Audit                |
@@ -784,7 +759,7 @@ Feature: 04 Base platform - 02 - Groups configuration
 
 
 #  Scenario: I check the groups configuration for 0306901595 specification
-#    When I fetch and store all of the groups, with underlying information
+
 #    Then I compare the groups configured with the following expected set
 #      | 01595 TF L1 Analyst Maker Group               | WLM TF          | 0306901595 | TF L1 Analyst Maker               |
 #      | 01595 TF L1 Analyst Checker Group             | WLM TF          | 0306901595 | TF L1 Analyst Checker             |

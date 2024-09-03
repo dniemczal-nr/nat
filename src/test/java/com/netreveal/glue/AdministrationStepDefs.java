@@ -1,23 +1,19 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.MainMenuPage;
-import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
-import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.*;
+import com.netreveal.pages.menuItems.administration.authentication.*;
 import com.netreveal.pages.menuItems.administration.authorisation.*;
-import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
-import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
+import com.netreveal.pages.menuItems.administration.configManagement.*;
+import com.netreveal.pages.menuItems.administration.scheduler.*;
 import com.netreveal.support.*;
-import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
-import com.util.Config;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import com.util.*;
+import io.cucumber.java.en.*;
 
-import java.util.List;
+import java.util.*;
 
-import static com.google.common.truth.Truth.assertThat;
-import static com.google.common.truth.Truth.assertWithMessage;
+import static com.google.common.truth.Truth.*;
 
 public class AdministrationStepDefs {
 
@@ -122,10 +118,6 @@ public class AdministrationStepDefs {
         var organisationalUnitsPage = OrganisationalUnitsPage.initOrganisationalUnitsPage();
         var organisationalUnitsPageSupport = OrganisationalUnitsPageSupport.getSupport(organisationalUnitsPage);
         organisationalUnitsPageSupport.test(orgunitsRows);
-    }
-
-    @When("I fetch and store all of the groups, with underlying information")
-    public void iFetchAndStoreAllOfTheGroupsWithUnderlyingInformation() {
     }
 
     @Then("I compare the groups configured with the following expected set")

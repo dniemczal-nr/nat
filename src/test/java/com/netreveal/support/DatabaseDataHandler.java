@@ -1,9 +1,8 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.*;
 import com.netreveal.support.helperRecords.*;
-import com.netreveal.support.pages.Alert;
-import com.netreveal.support.pages.User;
+import com.netreveal.support.pages.*;
 
 import java.sql.*;
 import java.util.*;
@@ -346,20 +345,20 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
-String query = String.format("select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename " +
-        "from grp_org_dom_role_relations rela, " +
-        "groups gr, " +
-        "roles rl, " +
-        "domains d, " +
-        "organization_units org " +
-        "where gr.id = rela.group_id " +
-        "and rl.id = rela.role_id " +
-        "and org.id = rela.organization_id " +
-        "and gr.deleted = 'N' " +
-        "and rl.deleted = 'N' " +
-        "and org.orgunit_code = '%s' " +
-        "and ldap_sync = 'Y' " +
-        "and d.id = rela.domain_id", orgunit);
+        String query = String.format("select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename " +
+                "from grp_org_dom_role_relations rela, " +
+                "groups gr, " +
+                "roles rl, " +
+                "domains d, " +
+                "organization_units org " +
+                "where gr.id = rela.group_id " +
+                "and rl.id = rela.role_id " +
+                "and org.id = rela.organization_id " +
+                "and gr.deleted = 'N' " +
+                "and rl.deleted = 'N' " +
+                "and org.orgunit_code = '%s' " +
+                "and ldap_sync = 'Y' " +
+                "and d.id = rela.domain_id", orgunit);
         HashSet<Group> configuredGroups = new HashSet<>();
         netRevealDatabase.loadQueryResultSet(query);
         ResultSet resultSet = netRevealDatabase.getQueryResultSet();

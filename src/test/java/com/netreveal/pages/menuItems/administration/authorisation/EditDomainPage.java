@@ -8,7 +8,6 @@ import org.openqa.selenium.support.ui.Select;
 
 public class EditDomainPage extends CommonNetRevealPage<EditDomainPage> {
 
-    //    @FindBy(xpath = "//select[contains(@name, 'PARENT')]/option[contains(@selected, 'selected')]")
     @FindBy(xpath = "//select[contains(@name, 'PARENT')]")
     WebElement parentDomainOption;
 
