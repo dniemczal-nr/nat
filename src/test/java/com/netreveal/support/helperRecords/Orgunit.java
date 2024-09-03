@@ -27,12 +27,16 @@ public final class Orgunit {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
         var that = (Orgunit) obj;
-        return Objects.equals(this.orgunitCode, that.orgunitCode) &&
-                Objects.equals(this.orgunitName, that.orgunitName) &&
-                Objects.equals(this.orgunitDescription, that.orgunitDescription);
+        return Objects.equals(this.orgunitCode, that.orgunitCode)
+                && Objects.equals(this.orgunitName, that.orgunitName)
+                && Objects.equals(this.orgunitDescription, that.orgunitDescription);
     }
 
     @Override
@@ -42,10 +46,9 @@ public final class Orgunit {
 
     @Override
     public String toString() {
-        return "Orgunit[" +
-                "orgunitCode=" + orgunitCode + ", " +
-                "orgunitName=" + orgunitName + ", " +
-                "orgunitDescription=" + orgunitDescription + ']';
+        return "Orgunit["
+                + "orgunitCode=" + orgunitCode + ", "
+                + "orgunitName=" + orgunitName + ", "
+                + "orgunitDescription=" + orgunitDescription + ']';
     }
-
 }

@@ -138,9 +138,9 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
     }
 
     public String getSqlIspGetStatusActive(String statusCode) {
-        return "select  ACTIVE_FLAG\n" +
-                "from workflow_statuses\n" +
-                "where code = '" + statusCode + "'";
+        return "select  ACTIVE_FLAG\n"
+                + "from workflow_statuses\n"
+                + "where code = '" + statusCode + "'";
     }
 }
 

@@ -359,10 +359,6 @@ public class Config {
         return getProperty(sSmbdServerUserName, false);
     }
 
-    public static String getBatchServerUserName() {
-        return getBatchServerUserName(0);
-    }
-
     public static String getBatchServerHost(int batchServerNo) {
         switch (batchServerNo) {
             case 2:
@@ -409,18 +405,6 @@ public class Config {
         return jenkinsBuildInfo;
     }
 
-    public static String getBatchServerPort() {
-        return getBatchServerPort(0);
-    }
-
-    public static String getBatchServerHost() {
-        return getBatchServerHost(0);
-    }
-
-    public static String getBatchServerPrivateKeyLocalPath() {
-        return getBatchServerPrivateKeyLocalPath(0);
-    }
-
     public static String getCustomersTemplateBatch() {
         return sCustomerTemplateBatch;
     }
@@ -428,7 +412,7 @@ public class Config {
     public static String getFullHostname(String host) {
         switch (host) {
             case "BATCH":
-                return getBatchServerHost();
+                return getBatchServerHost(0);
             default:
                 return null;
         }

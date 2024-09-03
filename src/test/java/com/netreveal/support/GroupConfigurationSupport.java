@@ -25,7 +25,7 @@ public class GroupConfigurationSupport {
         var rolesExpected = TypeConverter.twoDimStrListToGroupSet(groupRows);
         HashSet<Group> groups;
         try {
-            groups = DatabaseDataHandler.initDatabaseDataHandler().getRolesFromResults(orgunit);
+            groups = DatabaseDataHandler.getInstance().getRolesFromResults(orgunit);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

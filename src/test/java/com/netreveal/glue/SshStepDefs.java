@@ -115,13 +115,14 @@ public class SshStepDefs {
         boolean isEmpty = this.response == null || this.response.trim().isEmpty();
         if (!isEmpty) {
             throw new AssertionError(String.format(
-                    "Some errors in logs have been found.\n" +
-                    "Results:\n" +
-                    "%s",
+                    "Some errors in logs have been found.\n"
+                            + "Results:\n"
+                            + "%s",
                     this.response
             ));
         }
     }
+
     @When("^I open connection with the \"([^\"]*)\" and send the \"([^\"]*)\"$")
     public void iOpenConnectionWithTheAndSendThe(String hostname, String command) {
         String fullHostname = Config.getFullHostname(hostname);

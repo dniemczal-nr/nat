@@ -1,6 +1,8 @@
 package com.netreveal.support;
 
 import com.util.Config;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -8,6 +10,8 @@ import java.util.ArrayList;
 public class NetRevealDatabase {
 
     private ResultSet resultSet;
+    private Connection connection;
+    private static final Logger logger = LogManager.getLogger();
 
     private static NetRevealDatabase instance;
 
@@ -46,15 +50,29 @@ public class NetRevealDatabase {
                 Config.getDBPassword());
     }
 
-    public void loadSingleQueryResultSet(String query) {
+    public void setConnection() {
+        loadDbDriver();
         try {
-            Connection connection = getConnection();
+            if (connection == null || connection.isClosed()) {
+                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                        Config.getDBPassword());
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void loadQueryResultSet(String query) {
+        try {
+            setConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
+            statement.setMaxRows(10000);
+            statement.setFetchSize(10000);
             resultSet = statement.executeQuery(query);
-            connection.close();
+            logger.info("loadQueryResultSet() -> LOADED QUERY: \n" + query);
         } catch (Exception e) {
-            ErrHandler.handleErr(e);
+            e.printStackTrace();
         }
     }
 

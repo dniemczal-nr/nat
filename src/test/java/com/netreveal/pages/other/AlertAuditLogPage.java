@@ -82,6 +82,7 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         }
         return text;
     }
+
     public void fillDateFromFieldWithTodayDate() {
         Date today = Calendar.getInstance().getTime();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");

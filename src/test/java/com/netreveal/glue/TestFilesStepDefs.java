@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
@@ -412,7 +413,7 @@ public class TestFilesStepDefs {
 
     @When("^I create customers file \"([^\"]*)\" and save it$")
     public void iCreateCustomersAAndSaveIt(String fileName) {
-        testDataHandler.createNewFile(".", fileName, CommonDataHolder.getInstance().getCustomersBatch());
+        testDataHandler.createNewTextFile(".", fileName, CommonDataHolder.getInstance().getCustomersBatch());
     }
 
     @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")

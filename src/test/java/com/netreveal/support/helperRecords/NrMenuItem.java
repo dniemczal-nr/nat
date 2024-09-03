@@ -27,12 +27,16 @@ public final class NrMenuItem {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
         var that = (NrMenuItem) obj;
-        return Objects.equals(this.name, that.name) &&
-                this.isExpected == that.isExpected &&
-                this.isSubmenu == that.isSubmenu;
+        return Objects.equals(this.name, that.name)
+                && this.isExpected == that.isExpected
+                && this.isSubmenu == that.isSubmenu;
     }
 
     @Override
@@ -42,10 +46,10 @@ public final class NrMenuItem {
 
     @Override
     public String toString() {
-        return "NrMenuItem[" +
-                "name=" + name + ", " +
-                "isExpected=" + isExpected + ", " +
-                "isSubmenu=" + isSubmenu + ']';
+        return "NrMenuItem["
+                + "name=" + name + ", "
+                + "isExpected=" + isExpected + ", "
+                + "isSubmenu=" + isSubmenu + ']';
     }
 
     public NrMenuItem(String text) {
