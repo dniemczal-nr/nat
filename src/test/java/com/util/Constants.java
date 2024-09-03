@@ -80,4 +80,5 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
     public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+    public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
 }

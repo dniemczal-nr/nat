@@ -774,4 +774,9 @@ public class Utils extends BasePage<Utils> {
         }
         return String.valueOf((char) nextLetter);
     }
+
+    public void clickUsingJavascript(WebElement element) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
+    }
 }

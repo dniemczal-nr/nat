@@ -1,23 +1,13 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.*;
 
 public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
-    public static SqlInstructions initSqlInstructions() {
-        return new SqlInstructions().get();
-    }
-
-    public String getSqlIspSetNewSeq(String tableName) {
-        return "UPDATE unique_keys SET next_id = ( SELECT MAX(next_id) + 1 FROM unique_keys WHERE lower(table_name) ="
-                + " " + tableName + " ) WHERE table_name = " + tableName + ";";
-    }
-
     private String sqlIspSetNewSeqForAll = "DECLARE TYPE tabv_ids IS TABLE OF VARCHAR2(55); tab_tab tabv_ids; BEGIN "
             + "tab_tab := tabv_ids('alert_header', 'alert_details_aml', 'workflow_workitem', 'workflow_workitem_link', "
             + "'cases'); FOR lp "
             + "IN 1..tab_tab.count LOOP UPDATE unique_keys SET next_id = ( SELECT MAX(next_id) + 1 FROM unique_keys "
             + "WHERE lower(table_name) = tab_tab(lp) ) WHERE lower(table_name) = tab_tab(lp); END LOOP; COMMIT; END;";
-
     private String sqlIspInsertAlertHeader = "INSERT INTO alert_header ( alert_key, alert_identifier, first_reason, "
             + "reported_by_name, alert_text, priority, alert_score, risk_weighting, source_system, version_id, "
             + "is_deleted, event_date, ww_assigned_to, ww_assigned_to_username, ww_assigned_by, "
@@ -38,10 +28,8 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + "'admin lastname', '1010', '01-08685', '1006', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS'))"
             + ", 'DD/MM/YYYY HH24:MI:SS'), 'S_AML_AL_001', 'Y', '1011', '1036', 'Y', "
             + "'CUST-UNIQ-000046', 'CUST-000046', 'ALYSIA RUST', 'CORP', 1010)";
-
     private String sqlIspInsertAlertDetailsAml = "INSERT INTO alert_details_aml (alert_key) VALUES (((SELECT next_id "
             + "FROM unique_keys WHERE lower(table_name) = 'alert_header')))";
-
     private String sqlIspInsertWorkflowWorkitemAlert = "INSERT INTO workflow_workitem ( id, assigned_by, "
             + "assigned_timestamp, "
             + "assigned_to, created_by_userid, creation_timestamp, domain_id, entity_key, entity_key_num, entity_name, "
@@ -55,7 +43,6 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + "'Manual Alert', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), "
             + "'0', '1010', '1006', to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'),"
             + " 'S_AML_AL_001', '1011', '1136')";
-
     private String sqlIspInsertWorkflowWorkitemLinkAlert = "INSERT INTO workflow_workitem_link ( id, entity_name, "
             + "entity_key, "
             + "entity_key_num, linked_entity_name, linked_entity_key, from_timestamp, to_timestamp, entity_link_code, "
@@ -65,14 +52,12 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + "next_id FROM unique_keys WHERE lower(table_name) = 'alert_header' ), 'Customer', 'CUST-UNIQ-000046', "
             + "to_timestamp((to_char(sysdate, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), to_timestamp"
             + "('31/12/9999 00:00:00', 'DD/MM/YYYY HH24:MI:SS'), 'AC0006', 'C')";
-
     private String sqlIspInsertCase = "INSERT INTO cases ( case_key, case_identifier, case_description, version_id, "
             + "priority, case_name, reasons_for_suspicions, case_risk, first_reason_id, outstanding_balance_amount) "
             + "VALUES ( ( SELECT next_id FROM unique_keys WHERE lower(table_name) = 'cases' ), 'C33333' || ( SELECT "
             + "next_id FROM unique_keys WHERE lower(table_name) = 'cases' ), 'BEAST::' || TO_CHAR(SYSDATE, "
             + "'YY-MM-DD::HH:MI:SS'), '0', '5', 'BEAST::' || TO_CHAR(SYSDATE, 'YY-MM-DD::HH:MI:SS'), 'R_EIM_CA_055', "
             + "'84', '1102', '0')";
-
     private String sqlIspInsertWorkflowWorkitemCase = "INSERT INTO workflow_workitem ( id, assigned_by, "
             + "assigned_timestamp, assigned_to, created_by_userid, creation_timestamp, domain_id, entity_key, "
             + "entity_key_num, entity_name, latest_action_timestamp, latest_action_userid, orgunit_id, status_id, "
@@ -85,7 +70,6 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + "'1010', '1016', to_timestamp((TO_CHAR(SYSDATE, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), "
             + "to_timestamp((TO_CHAR(SYSDATE, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), 'S_EIM_CA_001', "
             + "'1102', '1094')";
-
     private String sqlIspInsertWorkflowWorkitemLinkCase = "INSERT INTO workflow_workitem_link ( id, entity_name, "
             + "entity_key, entity_key_num, linked_entity_name, linked_entity_key, from_timestamp, to_timestamp, "
             + "entity_link_code, link_time_status) VALUES ( ( SELECT next_id FROM unique_keys WHERE lower(table_name) ="
@@ -93,7 +77,6 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + " ), ( SELECT next_id FROM unique_keys WHERE lower(table_name) = 'cases' ), 'Customer', "
             + "'CUST-UNIQ-000046', to_timestamp((TO_CHAR(SYSDATE, 'DD/MM/YYYY HH24:MI:SS')), 'DD/MM/YYYY HH24:MI:SS'), "
             + "to_timestamp('31/12/9999 00:00:00', 'DD/MM/YYYY HH24:MI:SS'), 'AC0007', 'C')";
-
     private String sqlIspInsertAlertsLinkedToCase = "DECLARE sqlInst varchar2(2000) := ''; BEGIN FOR i IN 0..2 LOOP "
             + "UPDATE unique_keys SET next_id = ( SELECT MAX(next_id) + 1 FROM unique_keys WHERE lower(table_name) = "
             + "'workflow_workitem_link' ) WHERE lower(table_name) = 'workflow_workitem_link'; commit;   sqlInst := "
@@ -108,6 +91,15 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
             + "''DD/MM/YYYY HH24:MI:SS''), to_timestamp(''31/12/9999 00:00:00'', ''DD/MM/YYYY HH24:MI:SS''), "
             + "''AL0001'', ''C'' )'; execute immediate sqlInst; /*dbms_output.put_line('i: ' || i || ' ' || sqlInst);*/"
             + " COMMIT; END LOOP; END;";
+
+    public static SqlInstructions initSqlInstructions() {
+        return new SqlInstructions().get();
+    }
+
+    public String getSqlIspSetNewSeq(String tableName) {
+        return "UPDATE unique_keys SET next_id = ( SELECT MAX(next_id) + 1 FROM unique_keys WHERE lower(table_name) ="
+                + " " + tableName + " ) WHERE table_name = " + tableName + ";";
+    }
 
     public String getSqlIspSetNewSeqForAll() {
         return sqlIspSetNewSeqForAll;
@@ -144,4 +136,11 @@ public class SqlInstructions extends CommonNetRevealPage<SqlInstructions> {
     public String getSqlIspInsertAlertsLinkedToCase() {
         return sqlIspInsertAlertsLinkedToCase;
     }
+
+    public String getSqlIspGetStatusActive(String statusCode) {
+        return "select  ACTIVE_FLAG\n" +
+                "from workflow_statuses\n" +
+                "where code = '" + statusCode + "'";
+    }
 }
+

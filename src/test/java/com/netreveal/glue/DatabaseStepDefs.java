@@ -1,27 +1,22 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
-import com.util.Config;
-import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.netreveal.support.helperRecords.*;
+import com.util.*;
+import io.cucumber.datatable.*;
+import io.cucumber.java.en.*;
+import org.apache.logging.log4j.*;
 
-import java.io.File;
-import java.text.ParseException;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.*;
+import java.text.*;
+import java.util.*;
 
-import static com.google.common.truth.Truth.assertWithMessage;
+import static com.google.common.truth.Truth.*;
 
 public class DatabaseStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
-    private static final Logger logger = LogManager.getLogger();
-
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initDatabase();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
@@ -176,5 +171,75 @@ public class DatabaseStepDefs {
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();
+    }
+
+    @Then("^The remembered customer is present in Customers table")
+    public void theRememberedCustomerIsPresentInCustomersTable() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", CommonDataHolder.getInstance().getCustomerId());
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new RuntimeException("Customer not in db, or id not unique"));
+        }
+    }
+
+    @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
+    public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
+        String statusPrefix;
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+
+        if (status.length() >= 3) {
+            statusPrefix = status.substring(status.length() - 3);
+        } else {
+            throw new IllegalArgumentException("Status code is too short");
+        }
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query1 = String.format(
+                "UPDATE alert_header " +
+                        "SET ww_status_id = (" +
+                        "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'" +
+                        "), ww_status_code = '%1$s', " +
+                        "ww_latest_action_reason_id = (" +
+                        "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'" +
+                        "), WW_STATUS_ACTIVE_FLAG = '%3$s' " +
+                        "where alert_key in (" +
+                        "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'" +
+                        ")", status, statusPrefix, statusActive);
+        databaseDataHandler.executeUpdateStatementAndCommit(query1);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query2 = String.format(
+                "UPDATE WORKFLOW_WORKITEM " +
+                        "SET status_id = (" +
+                        "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'" +
+                        "), status_code = '%1$s', " +
+                        "latest_action_reason_id = (" +
+                        "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'" +
+                        ") where entity_key_num in (" +
+                        "select w.entity_key_num from workflow_workitem w " +
+                        "join alert_header ah on w.entity_key_num = ah.alert_key " +
+                        "where ah.alert_key in (" +
+                        "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'" +
+                        ")" +
+                        ") and entity_name = 'WL Alert'", status, statusPrefix);
+        databaseDataHandler.executeUpdateStatementAndCommit(query2);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query3 = String.format(
+                "update alert_reasons SET reason_outcome_id = 'R_WLM_WL_089' where alert_key in (" +
+                        "select ar.alert_key from alert_reasons ar " +
+                        "join alert_header ah on ar.alert_key = ah.alert_key " +
+                        "where ah.alert_key in (" +
+                        "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'" +
+                        ")" +
+                        ")", status, statusPrefix);
+        databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
+
+    @When("I fetch orgunits from the database")
+    public void iFetchOrgunitsFromTheDatabase() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
+        CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 }
