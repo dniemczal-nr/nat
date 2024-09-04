@@ -4,14 +4,13 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03
   # DEL-07 Chapter: 2.3.3.6
-  # Can be done by NM L1 Analyst Maker???
+  # Can be done by NM L1 Analyst Maker
 Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Testing the propose true hit (key action) workflow as a user that has the access to it
-    #TODO
     When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -57,7 +56,6 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
 
     Examples:
       | user                          |
-      | 0101800_nm_l1_local_a_maker_1 |
       | 0101800_nm_l1_analyst_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot propose true hit on an Alert (key action)
@@ -77,7 +75,6 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
     Examples:
       | user                            |
       | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
       | 0101800_nm_l1_supervisor_1      |
       | 0101800_nm_l2_fiuac_ho_1        |
       | 0101800_aml_com_audit_group_1   |

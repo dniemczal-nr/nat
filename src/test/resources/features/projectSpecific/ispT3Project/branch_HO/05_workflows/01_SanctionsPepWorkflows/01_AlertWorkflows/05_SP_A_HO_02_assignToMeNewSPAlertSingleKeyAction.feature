@@ -67,7 +67,6 @@ Feature: 05 SP Alert HO Workflows - 02 - Assign to me a new S&P alert (key actio
     Examples:
       | user                            |
       | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
       | 0101800_nm_l1_supervisor_1      |
       | 0101800_nm_l2_fiuac_ho_1        |
       | 0101800_aml_com_audit_group_1   |

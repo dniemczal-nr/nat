@@ -12,7 +12,6 @@ Feature: 05 SP Alert HO Workflows - 19 - Info Received on Pending RFI S&P alert 
 
 
   Scenario: Testing the Info Received on a Pending RFI (key action) workflow as a user that has the access to it
-    #TODO - users!
     When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
     And I read the alert ID from the file "requestInfoMain.txt"
     And I am on Main Menu
@@ -47,20 +46,20 @@ Feature: 05 SP Alert HO Workflows - 19 - Info Received on Pending RFI S&P alert 
 
     Examples:
     # Expected user, expected status
-      | user                          | status                    | filename                  |
-      | 0101800_nm_l1_local_a_maker_1 | New                       | New1.txt                  |
-      | 0101800_nm_l1_analyst_maker_1 | Assigned                  | Assigned1.txt             |
-      | 0101800_nm_l1_local_a_maker_1 | Possible True Hit         | PossibleTrueHit1.txt      |
-      | 0101800_nm_l1_local_a_maker_1 | False Positive            | FalsePositive1.txt        |
-      | 0101800_nm_l1_local_a_maker_1 | Pending                   | Pending1.txt              |
-      | 0101800_nm_l1_local_a_maker_1 | Under Investigation L1    | UnderInvestigationL11.txt |
-      | 0101800_nm_l1_local_a_maker_1 | Linked                    | Linked1.txt               |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP)        | QAReviewWLMSP1.txt        |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP) (M)    | QAReviewWLMSPM1.txt       |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
-      | 0101800_nm_l1_local_a_maker_1 | Possible True Hit L1      | PossibleTrueHitL1.txt     |
-      | 0101800_nm_l1_local_a_maker_1 | To Be Escalated to L2 (S) | ToBeEscalatedtoL2S1.txt   |
-      | 0101800_nm_l1_local_a_maker_1 | Under Investigation L2    | UnderInvestigationL21.txt |
+      | user                            | status                    | filename                  |
+      | 0101800_nm_l1_analyst_maker_1   | New                       | New1.txt                  |
+      | 0101800_nm_l1_analyst_checker_1 | Assigned                  | Assigned1.txt             |
+      | 0101800_nm_l1_supervisor_1      | Possible True Hit         | PossibleTrueHit1.txt      |
+      | 0101800_nm_l2_fiuac_ho_1        | False Positive            | FalsePositive1.txt        |
+      | 0101800_nm_l1_analyst_maker_1   | Pending                   | Pending1.txt              |
+      | 0101800_nm_l1_analyst_checker_1 | Under Investigation L1    | UnderInvestigationL11.txt |
+      | 0101800_nm_l1_supervisor_1      | Linked                    | Linked1.txt               |
+      | 0101800_nm_l2_fiuac_ho_1        | QA Review (WLM SP)        | QAReviewWLMSP1.txt        |
+      | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP) (M)    | QAReviewWLMSPM1.txt       |
+      | 0101800_nm_l1_analyst_checker_1 | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
+      | 0101800_nm_l1_supervisor_1      | Possible True Hit L1      | PossibleTrueHitL1.txt     |
+      | 0101800_nm_l2_fiuac_ho_1        | To Be Escalated to L2 (S) | ToBeEscalatedtoL2S1.txt   |
+      | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2    | UnderInvestigationL21.txt |
 
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Info Received on a Linked Alert (key action)
@@ -74,10 +73,6 @@ Feature: 05 SP Alert HO Workflows - 19 - Info Received on Pending RFI S&P alert 
 
     Examples:
       | user                            |
-      | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
-      | 0101800_nm_l1_supervisor_1      |
-      | 0101800_nm_l2_fiuac_ho_1        |
       | 0101800_aml_com_audit_group_1   |
       | 0101800_nm_qa_team_1            |
       | nm_governance_2                 |

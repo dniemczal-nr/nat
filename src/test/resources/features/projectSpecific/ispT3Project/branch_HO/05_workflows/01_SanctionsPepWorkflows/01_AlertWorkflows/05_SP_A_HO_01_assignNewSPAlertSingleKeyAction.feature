@@ -55,7 +55,6 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
 
     Examples:
       | user                          | assignToSearch                |
-      | 0101800_nm_l1_local_a_maker_1 | 0101800_nm_l1_local%maker_2   |
       | 0101800_nm_l1_analyst_maker_1 | 0101800_nm_l1_analyst_maker_2 |
 
   Scenario Outline: Checking if user without relevant permissions cannot assign an Alert (key action)
@@ -75,9 +74,9 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
     Examples:
       | user                            |
       | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
       | 0101800_nm_l1_supervisor_1      |
       | 0101800_nm_l2_fiuac_ho_1        |
+      | nm_governance_2                 |
       | 0101800_aml_com_audit_group_1   |
       | 0101800_nm_qa_team_1            |
-      | nm_governance_2                 |
+`

@@ -4,24 +4,23 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_10
   # DEL-07 Chapter: 2.3.3.15
-  # Can be done by NM L1 Analyst Maker???
+  # Can be done by NM L1 Analyst Checker
 Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Testing the False Positive on a Possible True Hit alert (key action) workflow as a user that has the access to it
-    #TODO - users!
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0101800_nm_l1_analyst_checker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value              |
-      | Alert ID        | WS%                |
-      | Active/Inactive | Active             |
-      | Status          | Possible True Hit  |
-      | Type/Sub-Type   | Sanctions & PEP    |
+      | field           | value             |
+      | Alert ID        | WS%               |
+      | Active/Inactive | Active            |
+      | Status          | Possible True Hit |
+      | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "False positive"
@@ -31,7 +30,7 @@ Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S
     Then I assert that Alert status is "Pending"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_checker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
@@ -43,20 +42,19 @@ Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value              |
-      | Alert ID        | WS%                |
-      | Active/Inactive | Active             |
-      | Status          | Possible True Hit  |
-      | Type/Sub-Type   | Sanctions & PEP    |
+      | field           | value             |
+      | Alert ID        | WS%               |
+      | Active/Inactive | Active            |
+      | Status          | Possible True Hit |
+      | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "False positive"
     And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
     Then I assert that Alert status is "Pending"
 
     Examples:
-      | user                          |
-      | 0101800_nm_l1_local_a_maker_1 |
-      | 0101800_nm_l1_analyst_maker_1 |
+      | user                            |
+      | 0101800_nm_l1_analyst_checker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform False positive on a Possible True Hit Alert (key action)
     When I log into NetReveal as "<user>"
@@ -64,20 +62,19 @@ Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value              |
-      | Alert ID        | WS%                |
-      | Active/Inactive | Active             |
-      | Status          | Possible True Hit  |
-      | Type/Sub-Type   | Sanctions & PEP    |
+      | field           | value             |
+      | Alert ID        | WS%               |
+      | Active/Inactive | Active            |
+      | Status          | Possible True Hit |
+      | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I assert that "False positive" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
-      | 0101800_nm_l1_supervisor_1      |
-      | 0101800_nm_l2_fiuac_ho_1        |
-      | 0101800_aml_com_audit_group_1   |
-      | 0101800_nm_qa_team_1            |
-      | nm_governance_2                 |
+      | user                          |
+      | 0101800_nm_l1_analyst_maker_1 |
+      | 0101800_nm_l1_supervisor_1    |
+      | 0101800_nm_l2_fiuac_ho_1      |
+      | 0101800_aml_com_audit_group_1 |
+      | 0101800_nm_qa_team_1          |
+      | nm_governance_2               |

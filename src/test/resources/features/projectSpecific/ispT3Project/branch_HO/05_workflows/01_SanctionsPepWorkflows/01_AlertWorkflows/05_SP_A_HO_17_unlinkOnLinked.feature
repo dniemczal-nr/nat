@@ -11,8 +11,7 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
     Given I open NetReveal Environment
 
   Scenario: Testing the Unlink on a Linked alert (key action) workflow as a user that has the access to it
-    #TODO - users!
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0101800_nm_l2_fiuac_ho_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -32,7 +31,7 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Irrelevant Re-groupment" is present on Alert Audit Log page
@@ -55,9 +54,8 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
     Then I assert that Alert status is "Under Investigation L2"
 
     Examples:
-      | user                          |
-      | 0101800_nm_l1_local_a_maker_1 |
-      | 0101800_nm_l1_analyst_maker_1 |
+      | user                     |
+      | 0101800_nm_l2_fiuac_ho_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Unlink on a Linked Alert (key action)
     When I log into NetReveal as "<user>"
@@ -76,9 +74,8 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
     Examples:
       | user                            |
       | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
+      | 0101800_nm_l1_analyst_maker_1   |
       | 0101800_nm_l1_supervisor_1      |
-      | 0101800_nm_l2_fiuac_ho_1        |
       | 0101800_aml_com_audit_group_1   |
       | 0101800_nm_qa_team_1            |
       | nm_governance_2                 |

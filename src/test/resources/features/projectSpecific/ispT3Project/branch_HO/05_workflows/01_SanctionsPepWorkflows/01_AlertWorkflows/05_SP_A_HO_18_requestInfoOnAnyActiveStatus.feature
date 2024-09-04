@@ -4,14 +4,13 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_18
   # DEL-07 Chapter: 2.3.3.26
-  # Can be done by NM L1 Analyst Maker???
+  # Can be done by NM L1 Analyst Maker, Checker, Supervisor, L2 FIUAC HO
 Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Testing the Request info on an active alert (key action) workflow as a user that has the access to it
-    #TODO - users!
     When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -57,21 +56,21 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
 
     Examples:
     # Expected user, expected status
-      | user                          | status                    | filename                  |
-      | 0101800_nm_l1_local_a_maker_1 | New                       | New1.txt                  |
-      | 0101800_nm_l1_local_a_maker_1 | New                       | New2.txt                  |
-      | 0101800_nm_l1_analyst_maker_1 | Assigned                  | Assigned1.txt             |
-      | 0101800_nm_l1_local_a_maker_1 | Possible True Hit         | PossibleTrueHit1.txt      |
-      | 0101800_nm_l1_local_a_maker_1 | False Positive            | FalsePositive1.txt        |
-      | 0101800_nm_l1_local_a_maker_1 | Pending                   | Pending1.txt              |
-      | 0101800_nm_l1_local_a_maker_1 | Under Investigation L1    | UnderInvestigationL11.txt |
-      | 0101800_nm_l1_local_a_maker_1 | Linked                    | Linked1.txt               |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP)        | QAReviewWLMSP1.txt        |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP) (M)    | QAReviewWLMSPM1.txt       |
-      | 0101800_nm_l1_local_a_maker_1 | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
-      | 0101800_nm_l1_local_a_maker_1 | Possible True Hit L1      | PossibleTrueHitL1.txt     |
-      | 0101800_nm_l1_local_a_maker_1 | To Be Escalated to L2 (S) | ToBeEscalatedtoL2S1.txt   |
-      | 0101800_nm_l1_local_a_maker_1 | Under Investigation L2    | UnderInvestigationL21.txt |
+      | user                            | status                    | filename                  |
+      | 0101800_nm_l1_analyst_maker_1   | New                       | New1.txt                  |
+      | 0101800_nm_l1_analyst_checker_1 | New                       | New2.txt                  |
+      | 0101800_nm_l1_supervisor_1      | Assigned                  | Assigned1.txt             |
+      | 0101800_nm_l2_fiuac_ho_1        | Possible True Hit         | PossibleTrueHit1.txt      |
+      | 0101800_nm_l1_analyst_maker_1   | False Positive            | FalsePositive1.txt        |
+      | 0101800_nm_l1_analyst_maker_1   | Pending                   | Pending1.txt              |
+      | 0101800_nm_l1_analyst_maker_1   | Under Investigation L1    | UnderInvestigationL11.txt |
+      | 0101800_nm_l1_analyst_maker_1   | Linked                    | Linked1.txt               |
+      | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP)        | QAReviewWLMSP1.txt        |
+      | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP) (M)    | QAReviewWLMSPM1.txt       |
+      | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
+      | 0101800_nm_l1_analyst_maker_1   | Possible True Hit L1      | PossibleTrueHitL1.txt     |
+      | 0101800_nm_l1_analyst_maker_1   | To Be Escalated to L2 (S) | ToBeEscalatedtoL2S1.txt   |
+      | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2    | UnderInvestigationL21.txt |
 
 
   Scenario Outline: Checking if user without relevant permissions or from the incorrect status cannot perform Unlink on a Linked Alert (key action)
@@ -91,20 +90,20 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
     Examples:
       | user                            | status                    | active   |
       # Expected user, status not expected
-      | 0101800_nm_l1_analyst_checker_1 | Pending RFI               | Active   |
-      | 0101800_nm_l1_local_a_checker_1 | Released L1               | Inactive |
+      | 0101800_nm_l1_analyst_maker_1   | Pending RFI               | Active   |
+      | 0101800_nm_l1_analyst_checker_1 | Released L1               | Inactive |
       | 0101800_nm_l1_supervisor_1      | Released L1 (M)           | Inactive |
       | 0101800_nm_l2_fiuac_ho_1        | Released L1 (S)           | Inactive |
-      | 0101800_aml_com_audit_group_1   | Linked - Released L2      | Inactive |
-      | 0101800_nm_qa_team_1            | Linked - Blocked L2       | Inactive |
-      | nm_governance_2                 | Released L2               | Inactive |
-      | nm_governance_2                 | Blocked L2                | Inactive |
-      | nm_governance_2                 | Blocked L1 (M)            | Inactive |
+      | 0101800_nm_l1_analyst_maker_1   | Linked - Released L2      | Inactive |
+      | 0101800_nm_l1_analyst_maker_1   | Linked - Blocked L2       | Inactive |
+      | 0101800_nm_l1_analyst_checker_1 | Released L2               | Inactive |
+      | 0101800_nm_l1_supervisor_1      | Blocked L2                | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1        | Blocked L1 (M)            | Inactive |
       # Unexpeded user, expected status
-      | 0101800_nm_l1_analyst_checker_1 | New                       | Active   |
-      | 0101800_nm_l1_local_a_checker_1 | Assigned                  | Active   |
-      | 0101800_nm_l1_supervisor_1      | Possible True Hit         | Active   |
-      | 0101800_nm_l2_fiuac_ho_1        | False Positive            | Active   |
+      | 0101800_nm_qa_team_1            | New                       | Active   |
+      | 0101800_nm_qa_team_1            | Assigned                  | Active   |
+      | 0101800_nm_qa_team_1            | Possible True Hit         | Active   |
+      | 0101800_nm_qa_team_1            | False Positive            | Active   |
       | 0101800_aml_com_audit_group_1   | Pending                   | Active   |
       | 0101800_nm_qa_team_1            | Under Investigation L1    | Active   |
       | nm_governance_2                 | Linked                    | Active   |

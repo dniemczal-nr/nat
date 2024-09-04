@@ -37,10 +37,10 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
 
     Examples:
       | user                     | lastBy                   | reason                | flag               |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | RCA                |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | SANCTIONED         |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | ON OTHER WATCHLIST |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as Relevant | PEP                |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as relevant | RCA                |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as relevant | SANCTIONED         |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as relevant | ON OTHER WATCHLIST |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Confirmed as relevant | PEP                |
 
   Scenario Outline: Checking if user without enough permissions cannot propose block on alert
     When I log into NetReveal as "<user>"

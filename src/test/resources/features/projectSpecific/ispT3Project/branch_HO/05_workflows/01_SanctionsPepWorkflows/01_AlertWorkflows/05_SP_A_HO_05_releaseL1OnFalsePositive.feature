@@ -4,15 +4,14 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_05
   # DEL-07 Chapter: 2.3.3.9
-  # Can be done by NM L1 Analyst Maker???
+  # Can be done by NM L1 Analyst Checker
 Feature: 05 SP Alert HO Workflows - 05 - Release L1 on a False Positive S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Testing the Release L1 (key action) workflow as a user that has the access to it
-    #TODO - users!
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0101800_nm_l1_analyst_checker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -33,7 +32,7 @@ Feature: 05 SP Alert HO Workflows - 05 - Release L1 on a False Positive S&P aler
     Then I assert that Alert status is "Released L1"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_checker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Match Closed as False Positive" is present on Alert Audit Log page
@@ -56,9 +55,8 @@ Feature: 05 SP Alert HO Workflows - 05 - Release L1 on a False Positive S&P aler
     Then I assert that Alert status is "Released L1"
 
     Examples:
-      | user                          |
-      | 0101800_nm_l1_local_a_maker_1 |
-      | 0101800_nm_l1_analyst_maker_1 |
+      | user                            |
+      | 0101800_nm_l1_analyst_checker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot assign an Alert (key action)
     When I log into NetReveal as "<user>"
@@ -75,11 +73,10 @@ Feature: 05 SP Alert HO Workflows - 05 - Release L1 on a False Positive S&P aler
     And I assert that "Release L1" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0101800_nm_l1_analyst_checker_1 |
-      | 0101800_nm_l1_local_a_checker_1 |
-      | 0101800_nm_l1_supervisor_1      |
-      | 0101800_nm_l2_fiuac_ho_1        |
-      | 0101800_aml_com_audit_group_1   |
-      | 0101800_nm_qa_team_1            |
-      | nm_governance_2                 |
+      | user                          |
+      | 0101800_nm_l1_analyst_maker_1 |
+      | 0101800_nm_l1_supervisor_1    |
+      | 0101800_nm_l2_fiuac_ho_1      |
+      | 0101800_aml_com_audit_group_1 |
+      | 0101800_nm_qa_team_1          |
+      | nm_governance_2               |
