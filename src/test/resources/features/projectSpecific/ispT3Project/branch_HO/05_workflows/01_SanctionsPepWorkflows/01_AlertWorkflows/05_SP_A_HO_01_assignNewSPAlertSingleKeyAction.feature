@@ -79,4 +79,3 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
       | nm_governance_2                 |
       | 0101800_aml_com_audit_group_1   |
       | 0101800_nm_qa_team_1            |
-`
