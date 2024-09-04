@@ -18,7 +18,7 @@ Feature: 00 Sanity - 04 - Generate an S&P alert functionality
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
     And I enter value: "JOINT STOCK COMPANY ALFA-BANK" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
     And I enter value: "P" to text field with Id: "sys_singlelookup_section_DSFields__subject_type_code_mvf_0"
-    And I select value: "ISP-Madrid" from dropdown list with name: "organization"
+    And I select value: "Intesa Sanpaolo" from dropdown list with name: "organization"
     And I click button with label: "Perform"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

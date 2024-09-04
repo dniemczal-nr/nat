@@ -20,7 +20,7 @@ Feature: 01 Background - 01 - Create Alerts
 
     Examples:
       | filename               | filepath                               | orgunit    |
-      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/ispt3/background/workflow/ | 0306900871 |
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | 0306900871 |
 
   Scenario: I trigger WLM by CCL trigger and wait for finish
     Given I check the number of delta screening signals from last 12 hours and store it
