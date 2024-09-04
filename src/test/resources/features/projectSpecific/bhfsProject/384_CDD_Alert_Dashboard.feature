@@ -23,7 +23,7 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     When I click element by text: "Clear"
     And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
-    Then I see text: "Count of Alertgs" in: ""
+    Then I see text: "Count of Alerts" in: ""
     And I see text: "Open Alerts" in: ""
     And I see text: "Closed Alerts" in: ""
     And I see text: "Open/Closed Status" in: ""
