@@ -312,10 +312,13 @@ public class DatabaseStepDefs {
                         + "WHERE ws.NAME = '" + fromStatusName
                         + "'\n AND vcd.ORGUNIT_ID = '" + orgUnitId
                         + "'\n AND ww.ENTITY_NAME = 'Case'"
-                        + "\n AND WWF.WORKFLOW_WORKITEM_ID IS NULL "
+                        + "\n AND (WWF.WORKFLOW_WORKITEM_ID IS NULL OR WWF.WORKFLOW_WORKITEM_ID = '0')"
                         + "\n AND  vcd.RISK  = 'Low'\n FETCH FIRST 1 ROW ONLY ",
                 "CASE_KEY");
         logger.info("Key of random CASE to be UPDATED: " + randomKeyOfCaseWithFromStatus);
+
+        boolean allowStatusToBeTakenByAutoQaReviewAction = toStatusName.contains(":forAutoAction");
+        toStatusName = toStatusName.replace(":forAutoAction", "");
 
         String toStatusCode = testDataHandler.getCaseStatusCode(toStatusName);
         String fromStatusCode = testDataHandler.getCaseStatusCode(fromStatusName);
@@ -339,6 +342,32 @@ public class DatabaseStepDefs {
                         CLOSING_REASON_ID = NULL
                     WHERE CASE_KEY = '%1$s'
                     """.formatted(randomKeyOfCaseWithFromStatus);
+        }
+        if (!allowStatusToBeTakenByAutoQaReviewAction
+                && (toStatusName.equalsIgnoreCase("Released L2")
+                || toStatusName.equalsIgnoreCase("Released L3"))) {
+            String workflowWorkitemIdForTheRandomCaseKey;
+            if (randomKeyOfCaseWithFromStatus != null && !randomKeyOfCaseWithFromStatus.equals("")) {
+
+                workflowWorkitemIdForTheRandomCaseKey = databaseDataHandler.executeSelectStatementAndGetSpecificColumnFirstValue(
+                        """
+                                SELECT ww.ID FROM V_CASES c
+                                INNER JOIN WORKFLOW_WORKITEM ww ON ww.ENTITY_KEY = TO_NCHAR(c.CASE_KEY)
+                                WHERE 1=1
+                                AND ww.ENTITY_NAME = 'Case'
+                                AND ww.ENTITY_KEY = '%1$s'
+                                FETCH FIRST 1 ROW ONLY 
+                                """.formatted(randomKeyOfCaseWithFromStatus),
+                        "ID");
+            } else {
+                throw new RuntimeException("randomKeyOfCaseWithFromStatus CANNOT BE EMPTY");
+            }
+
+            String insertWorkflowWorkitemFlagTableQuery = """
+                    INSERT INTO WORKFLOW_WORKITEM_FLAG (WORKFLOW_WORKITEM_ID, FLAG_NAME, FLAG_VALUE)
+                    VALUES (%1$s, 'qaed', 0);
+                    """.formatted(workflowWorkitemIdForTheRandomCaseKey);
+            databaseDataHandler.executeUpdateStatementAndCommit(insertWorkflowWorkitemFlagTableQuery);
         }
         String updateWorkflowWorkitemTableQuery = """
                 UPDATE WORKFLOW_WORKITEM ww
