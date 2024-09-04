@@ -1,0 +1,12 @@
+ID	LIST NAME	ACTIVATION FLAG	LAST NAME	FIRST NAME	ACTIVATION FROM	ACTIVATION TO	ALIASES~	LOW QUALITIVE ALIASES~	ALTERNATIVE SPELLING~	CATEGORY	SUB CATEGORY	POSITION	AGE	DOB	PLACE OF BIRTH	DECEASED	COMPANIES	PASSAPORT	SSN	ADDRESS	COUNTRY	GENDER	LINKED TO~	ADDITIONAL INFO	KEYWORDS~	EXTERNAL SOURCES~	UPDATED CATEGORY	CITIZENSHIP~	ENTERED	UPDATED	EDITOR	AGE DATE	USER	ENTERED TIME STAMP	UPDATED TIME STAMP	ID NUMBERS~	DOBS~
+1		Y	Carlos	Carlos																																	
+2		Y					Diaz																														
+3		Y																																		888999000	
+4		Y																																		222444999	
+5		Y												2000/12/01																						333444555	1977/07/07
+6		Y	Mendoza	Federico										1988/08/08																							2000/12/01
+7		Y					Pigeon							1988/08/08																							2000/12/01
+8		Y												1977/07/07																							2000/12/01
+9		Y	Santana	Lucia										2000/12/01																							1977/07/07
+10		Y					Ladybird							2000/12/01																							1977/07/07
+11		Y	Gracias	Carlita																																	1999/09/09
