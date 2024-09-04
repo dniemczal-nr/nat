@@ -25,7 +25,7 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
     When I click on Audit button on Case Details Page
-    And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
+    And I fill DateFrom filter field with datetime from 1 minute before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
       | field       | value        |
@@ -38,7 +38,7 @@ Feature: 05 SP Case IC Workflows - 17 - Release L3 a S&P Case functionality
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Recipient Not identified            |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Client Not Identified               |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Origin of Funds Not Identified      |
-      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Destination Of Funds Not Identified |
+      | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Destination of Funds Not Identified |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | No Economic Justification           |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Schema Not Identified               |
       | 0100871_nm_l3_aml_officer_1 | Under Investigation L3 | Released L3 | Recipient Identified                |

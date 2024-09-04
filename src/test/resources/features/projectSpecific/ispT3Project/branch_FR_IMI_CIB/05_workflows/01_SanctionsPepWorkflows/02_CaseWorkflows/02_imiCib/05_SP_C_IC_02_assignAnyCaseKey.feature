@@ -29,7 +29,7 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     And I assert that Case is Assigned to "<assignToUserLogin>" on Case Details Page
     And I assert that Case is Assigned by "<userLogin>" on Case Details Page
     When I click on Audit button on Case Details Page
-    And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
+    And I fill DateFrom filter field with datetime from 1 minute before to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
       | field       | value        |
@@ -40,10 +40,10 @@ Feature: 05 SP Case IC Workflows - 02 - Assign a S&P Case functionality
     Examples:
       | userLogin                   | status                 | assignToUserLogin           | reason                           |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              |
-      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case Officer left                |
+      | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case officer left                |
       | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence |
       | 0100871_nm_l2_fiuac_ho_1    | Block Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
-      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case Officer left                |
+      | 0100871_nm_l2_fiuac_ho_1    | Case QA                | 0100871_nm_l2_fiuac_ho_2    | Case officer left                |
       | 0100871_nm_l2_fiuac_ho_1    | To Be Escalated To L3  | 0100871_nm_l2_fiuac_ho_2    | Case officer return from absence |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L3 | 0100871_nm_l2_fiuac_ho_2    | Change in responsibility         |
 
