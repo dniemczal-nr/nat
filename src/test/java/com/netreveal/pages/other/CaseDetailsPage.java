@@ -1811,11 +1811,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
         Date today = Calendar.getInstance().getTime();
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, hh:mm:ss a");
         waits.waitForElementToBeClickableAndClick(dateFrom);
         try {
             String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
-                    "dd/MM/yyyy, HH:mm:ss", minutes);
+                    "dd/MM/yyyy, hh:mm:ss a", minutes);
             dateFrom.clear();
             dateFrom.sendKeys(twoMinutesBeforeDate);
             doneButtonInDateFilterPopup.click();
