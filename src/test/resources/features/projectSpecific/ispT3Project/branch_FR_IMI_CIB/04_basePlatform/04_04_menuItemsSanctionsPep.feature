@@ -123,9 +123,9 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Queuing and Routing->Export Configuration                | True  | False |
       | Administration->Queuing and Routing->Reload Configuration                | True  | False |
       | Watchlist Manager                                                        | True  | True  |
-      | Watchlist Manager->Lists                                                 | True  | True  |
-      | Watchlist Manager->Lists->Standard Lists                                 | True  | False |
-      | Watchlist Manager->Lists->Worldcheck                                     | True  | False |
+      | Watchlist Manager->Lists                                                 | FALSE | True  |
+      | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
+      | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
       | Watchlist Manager->Administration                                        | True  | True  |
       | Watchlist Manager->Administration->Model Repository                      | True  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | True  | False |
