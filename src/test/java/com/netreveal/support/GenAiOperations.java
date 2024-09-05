@@ -1,19 +1,15 @@
 package com.netreveal.support;
 
-
 import com.azure.ai.openai.OpenAIClient;
 import com.azure.ai.openai.OpenAIClientBuilder;
 import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
-
 import com.netreveal.pages.CommonNetRevealPage;
-
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
 
