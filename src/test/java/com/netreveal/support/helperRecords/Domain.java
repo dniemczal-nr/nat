@@ -21,11 +21,15 @@ public final class Domain {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
         var that = (Domain) obj;
-        return Objects.equals(this.parentDomain, that.parentDomain) &&
-                Objects.equals(this.domainName, that.domainName);
+        return Objects.equals(this.parentDomain, that.parentDomain)
+                && Objects.equals(this.domainName, that.domainName);
     }
 
     @Override
@@ -35,9 +39,9 @@ public final class Domain {
 
     @Override
     public String toString() {
-        return "Domain[" +
-                "parentDomain=" + parentDomain + ", " +
-                "domainName=" + domainName + ']';
+        return "Domain["
+                + "parentDomain=" + parentDomain + ", "
+                + "domainName=" + domainName + ']';
     }
 
     public Domain(List<String> strings) {

@@ -1,12 +1,9 @@
 package com.netreveal.support;
 
-import com.netreveal.support.pages.Alert;
+import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
@@ -22,17 +19,30 @@ public class ScenarioDataContainer {
     }
 
     private HashMap<String, String> valueContainer = new HashMap<>();
-    private HashMap<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+    private HashMap<String, LinkedHashMap<String, LinkedHashMap<String, String>>> mapsContainer = new LinkedHashMap<>();
     private HashMap<String, List<String>> listContainer = new HashMap<>();
     private List<User> userList = new ArrayList<>();
-    private List<Alert> alertList = new ArrayList<>();
+    private List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
-    private Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
+    private Map<String, String> map = new LinkedHashMap<>();
+    private StringBuilder testFinalMessage = new StringBuilder();
 
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
         valueContainer.put(key + currentThread.getId(), value);
+    }
+
+    public String getTestFinalMessage() {
+        return testFinalMessage.toString();
+    }
+
+    public void appendToTestFinalMessage(String messageToAppend) {
+        testFinalMessage.append("\n").append(messageToAppend);
+    }
+
+    public void appendToTestFinalMessage(StringBuilder messageToAppend) {
+        testFinalMessage.append("\n").append(messageToAppend);
     }
 
     public String getValue(String key) {
@@ -48,28 +58,36 @@ public class ScenarioDataContainer {
         return userList;
     }
 
-    public void putAlerts(List<Alert> alertList) {
-        this.alertList = alertList;
+    public void putAlertCheckEntries(List<AlertCheckEntry> alertCheckEntryList) {
+        this.alertCheckEntryList = alertCheckEntryList;
     }
 
-    public List<Alert> getAlerts() {
-        return alertList;
+    public List<AlertCheckEntry> getAlertCheckEntries() {
+        return alertCheckEntryList;
     }
 
-    public void putListOfMaps(List<Map<String, String>> listOfMaps) {
-        this.listOfMaps = listOfMaps;
+    public void putMapOfMaps(String mapName, LinkedHashMap<String, LinkedHashMap<String, String>> mapOfMaps) {
+        mapsContainer.put(mapName, mapOfMaps);
+    }
+
+    public LinkedHashMap<String, LinkedHashMap<String, String>> getMapOfMaps(String mapName) {
+        return mapsContainer.get(mapName);
     }
 
     public List<Map<String, String>> getListOfMaps() {
         return listOfMaps;
     }
 
-    public void putMap(String mapName, Map map) {
-        mapsContainer.put(mapName, map);
+    public void putListOfMaps(List<Map<String, String>> listOfMaps) {
+        this.listOfMaps = listOfMaps;
     }
 
-    public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
-        return mapsContainer.get(mapName);
+    public Map<String, String> getMap() {
+        return this.map;
+    }
+
+    public void putMap(Map<String, String> map) {
+        this.map = map;
     }
 
     public void putList(String listName, List<String> list) {

@@ -92,6 +92,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             case "SANCTIONED":
                 utils.clickUsingJavascript(sanctionedFlag);
                 break;
+            default:
         }
     }
 }

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@ImportTestUsers" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ZurichBackground
-@ImportTestUsers
+@ZIC_ImportTestUsers
 
 Feature: QA Data - Import Test Users to QA environment
 

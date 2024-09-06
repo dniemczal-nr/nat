@@ -33,13 +33,17 @@ public final class Group {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != this.getClass()) {
+            return false;
+        }
         var that = (Group) obj;
-        return Objects.equals(this.group, that.group) &&
-                Objects.equals(this.domain, that.domain) &&
-                Objects.equals(this.orgunit, that.orgunit) &&
-                Objects.equals(this.role, that.role);
+        return Objects.equals(this.group, that.group)
+                && Objects.equals(this.domain, that.domain)
+                && Objects.equals(this.orgunit, that.orgunit)
+                && Objects.equals(this.role, that.role);
     }
 
     @Override
@@ -49,11 +53,11 @@ public final class Group {
 
     @Override
     public String toString() {
-        return "Group[" +
-                "group=" + group + ", " +
-                "domain=" + domain + ", " +
-                "orgunit=" + orgunit + ", " +
-                "role=" + role + ']';
+        return "Group["
+                + "group=" + group + ", "
+                + "domain=" + domain + ", "
+                + "orgunit=" + orgunit + ", "
+                + "role=" + role + ']';
     }
 
     public Group(List<String> groupDefinition) {

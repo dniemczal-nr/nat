@@ -1,24 +1,39 @@
 package com.netreveal.support;
 
 import com.util.Config;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.sql.*;
 import java.util.ArrayList;
 
-public class NetRevealDatabase implements IDatabase {
+public class NetRevealDatabase {
 
     private ResultSet resultSet;
     private Connection connection;
-    private static NetRevealDatabase netRevealDatabase;
+    private static final Logger logger = LogManager.getLogger();
 
-    public static NetRevealDatabase initDatabase() {
-        netRevealDatabase = netRevealDatabase == null ? new NetRevealDatabase() : netRevealDatabase;
-        return netRevealDatabase;
+    private static NetRevealDatabase instance;
+
+    public static NetRevealDatabase getInstance() {
+        if (instance == null) {
+            instance = new NetRevealDatabase();
+        }
+        return instance;
+    }
+
+    public void loadDbDriver() {
+        try {
+            Class.forName(Config.getDBDriverName());
+        } catch (Exception e) {
+            System.out.println("Error loadDbDriver");
+            ErrHandler.handleErr(e);
+        }
     }
 
     public void executeSqlUpdateQuery(String[] a) {
         try {
-            setConnection();
+            Connection connection = getConnection();
             Statement statement = connection.createStatement();
             for (int i = 0; i < a.length; i++) {
                 statement.executeUpdate(a[i]);
@@ -29,22 +44,21 @@ public class NetRevealDatabase implements IDatabase {
         }
     }
 
-    public void setConnection() {
-        if (connection == null) {
-            try {
-                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
-                        Config.getDBPassword());
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-        }
+    public Connection getConnection() throws SQLException {
+        loadDbDriver();
+        return DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                Config.getDBPassword());
     }
 
-    public void closeConnection() {
+    public void setConnection() {
+        loadDbDriver();
         try {
-            connection.close();
+            if (connection == null || connection.isClosed()) {
+                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                        Config.getDBPassword());
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
@@ -53,9 +67,27 @@ public class NetRevealDatabase implements IDatabase {
             setConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
+            statement.setMaxRows(10000);
+            statement.setFetchSize(10000);
             resultSet = statement.executeQuery(query);
+            logger.info("loadQueryResultSet() -> LOADED QUERY: \n" + query);
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public void executeQueriesAndLoadLastResultSet(String queriesSeparatedWithSemicolon) {
+        try {
+            Connection connection = getConnection();
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            String[] queries = queriesSeparatedWithSemicolon.split(";");
+            for (String query : queries) {
+                resultSet = statement.execute(query) ? statement.getResultSet() : null;
+            }
+            connection.close();
+        } catch (Exception e) {
+            ErrHandler.handleErr(e);
         }
     }
 
@@ -69,7 +101,7 @@ public class NetRevealDatabase implements IDatabase {
                 resultList.add(resultSet.getString(columnName));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            ErrHandler.handleErr(e);
         }
         return resultList;
     }
