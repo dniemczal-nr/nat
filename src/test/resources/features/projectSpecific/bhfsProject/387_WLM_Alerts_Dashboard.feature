@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@386_WLMAlertsDashboard
+@387_WLMAlertsDashboard
 @BHFS-5216
 @screenshot
 
