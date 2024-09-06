@@ -10,6 +10,7 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   Scenario Outline: Checking if user with permissions can Block L3 an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu

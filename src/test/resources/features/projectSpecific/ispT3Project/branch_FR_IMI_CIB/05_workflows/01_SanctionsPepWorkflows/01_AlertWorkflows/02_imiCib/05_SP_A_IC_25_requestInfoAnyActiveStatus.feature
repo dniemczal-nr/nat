@@ -85,7 +85,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
+      | Active/Inactive | Inactive          |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page

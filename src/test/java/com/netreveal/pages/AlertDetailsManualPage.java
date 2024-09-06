@@ -2443,7 +2443,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
-        By by = By.xpath("//a[contains(@id,'%s')]".formatted(keyAction));
+        By by = By.xpath("//span[contains(text(),'%s')]".formatted(keyAction));
         List<WebElement> keyActions = driver.findElements(by);
         return keyActions.isEmpty();
     }

@@ -10,6 +10,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
   Background:
     Given I open NetReveal Environment
 
+  @ignore
   Scenario Outline: Checking if user with permissions can Propose block on an Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu

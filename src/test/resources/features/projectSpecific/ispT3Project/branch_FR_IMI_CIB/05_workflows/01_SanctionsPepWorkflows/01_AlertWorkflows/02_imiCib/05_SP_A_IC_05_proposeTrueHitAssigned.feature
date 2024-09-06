@@ -24,6 +24,11 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "<action>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
@@ -36,9 +41,9 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | lastBy                              | reason          | action           |
-      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2       | Suspected Match | Propose true hit |
-      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | Suspected Match | Propose true hit |
+      | user                          | lastBy                              | reason          | action            |
+      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2       | Suspected Match | Possible true hit |
+      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | Suspected Match | Possible true hit |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
     When I log into NetReveal as "<user>"
@@ -52,7 +57,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Possible true hit" action is absent or not clickable
+    And I assert that "Possible tr  ue hit" action is absent or not clickable
 
     Examples:
       | user                            |

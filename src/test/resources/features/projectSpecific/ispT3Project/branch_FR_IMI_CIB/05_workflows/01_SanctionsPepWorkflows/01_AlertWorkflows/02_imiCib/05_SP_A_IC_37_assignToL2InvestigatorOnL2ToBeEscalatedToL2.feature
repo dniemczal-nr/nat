@@ -25,7 +25,7 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L2"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "Further Investigation Required" and Comment screen
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Alert is assigned by the "<lastBy>"
     And I assert that the alert is assigned to a "<assignToUser>" if it was unassigned

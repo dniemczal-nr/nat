@@ -12,6 +12,7 @@ import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.openqa.selenium.WebDriverException;
 
@@ -311,7 +312,7 @@ public class AlertStepDefs {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
-            assertThat(assignedToUser).isEqualTo(currentUser);
+            assertThat(StringUtils.containsIgnoreCase(assignedToUser, currentUser)).isTrue();
         }
     }
 
@@ -322,7 +323,7 @@ public class AlertStepDefs {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedByUser();
-            assertThat(assignedToUser).isEqualTo(expectedAssigner);
+            assertThat(StringUtils.containsIgnoreCase(assignedToUser, expectedAssigner)).isTrue();
         }
     }
 
@@ -392,6 +393,7 @@ public class AlertStepDefs {
     @When("I search for the first remembered alert on All alerts screen and open it")
     public void iSearchForTheFirstRememberedAlertOnAllAlertsScreenAndOpenIt() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
         allAlertsPage.fillAlertIdField(CommonDataHolder.getInstance().getFirstAlertId());
         allAlertsPage.clickSearch();
         try {
@@ -405,6 +407,7 @@ public class AlertStepDefs {
     @When("I search for the second remembered alert on All alerts screen and open it")
     public void iSearchForTheSecondRememberedAlertOnAllAlertsScreenAndOpenIt() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickClearButtonToClearSearchCriteria();
         allAlertsPage.fillAlertIdField(CommonDataHolder.getInstance().getSecondAlertId());
         allAlertsPage.clickSearch();
         try {

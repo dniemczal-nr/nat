@@ -192,6 +192,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement mainCustomerNameInput;
     @FindBy(xpath = "//a[contains(@id,'QAReviewAlertButton')][1]")
     private List<WebElement> openForQa;
+    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')]")
+    private List<WebElement> linkToNewCase;
 
 
     public static AllAlertsPage initAllAlertsPage() {
@@ -635,7 +637,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseLinkAlertToNewCaseIcon() {
-        waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
+        Map<String, WebElement> buttons =
+                linkToNewCase.stream()
+                        .filter(FunctionalInterfacesNAT::filterMainAndSpLinkToNewCaseButtonsAllAlerts)
+                        .collect(Collectors.toMap(element -> element.getAttribute("title")
+                                .toLowerCase(), element -> element));
+        System.out.println(buttons);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(buttons.get("link alert(s) to a new case"))
+                .pause(Duration.ofSeconds(1))
+                .moveToElement(buttons.get("sanction & pep screening"))
+                .click(buttons.get("sanction & pep screening"))
+                .build()
+                .perform();
     }
 
     public boolean isCorrectIconPresent(String iconType) {

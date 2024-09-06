@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "True hit -escalate to L2"
+    And I select key action type: "True hit - escalate to L2"
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "To Be Escalated To L2"
     And I assert that the assigner did not change if the alert was assigned already
@@ -32,7 +32,7 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
-    And I assert that following action: "True hit -escalate to L2" is present on Alert Audit Log page
+    And I assert that following action: "True hit - escalate to L2" is present on Alert Audit Log page
 
     Examples:
       | user                            | lastBy                          |

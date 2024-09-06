@@ -47,7 +47,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | field           | value                         |
       | Alert ID        | WS%                           |
       | Active/Inactive | Active                        |
-      | Status          | To Be Escalated From L1 to L3 |
+      | Status          | To Be Escalated From L1 To L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Under Investigation L3" action is absent or not clickable

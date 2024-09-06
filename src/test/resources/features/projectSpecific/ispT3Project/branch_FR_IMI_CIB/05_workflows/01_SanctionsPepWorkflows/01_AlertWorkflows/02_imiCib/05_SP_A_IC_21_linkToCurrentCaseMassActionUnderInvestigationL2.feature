@@ -38,6 +38,7 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
@@ -49,6 +50,7 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
     And I assert that the second alert's assignee did not change if the alert was assigned already

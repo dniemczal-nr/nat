@@ -36,7 +36,7 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select and remember multiple available checkbox on All Alerts Page
     And I select Link to Existing Case mass action icon on All Alerts Page
-    And I am searching for all Cases in status "Under Investigation L2" and type "WLM" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
