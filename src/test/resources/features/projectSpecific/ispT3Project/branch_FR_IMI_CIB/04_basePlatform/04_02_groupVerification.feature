@@ -834,56 +834,56 @@ Feature: 04 Base platform - 02 - Groups configuration
   Scenario: I check the groups configuration for Shared specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | WLM Global Watchlists Write Access Group         | WLM             | Shared | Global Watchlists Access Role     |
-      | WLM Global Watchlists Write Access Group         | Sanctions & PEP | Shared | WLM Std Lists Write Access Role   |
-      | 0111536 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0111536 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0136865 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0136865 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108683 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108683 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0121644 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0121644 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108681 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108681 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108684 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108684 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0121222 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0121222 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0114334 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0114334 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0109035 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0109035 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0114336 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0114336 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0111537 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0111537 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0103706 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0103706 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100788 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100788 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100797 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100797 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100871 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100871 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0903296 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0903296 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0101800 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0101800 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 2403239 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 2403239 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 3503385 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 3503385 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0193100 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0193100 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 8037234 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 8037234 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108685 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0108685 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0109034 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0109034 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100791 WLM Global Watchlists Read Access Group  | WLM             | Shared | WLM Global Watchlists Access Role |
-      | 0100791 WLM Global Watchlists Write Access Group | WLM             | Shared | WLM Global Watchlists Access Role |
+      | WLM Global Watchlists Write Access Group         | WLM             | SHA | Global Watchlists Access Role     |
+      | WLM Global Watchlists Write Access Group         | Sanctions & PEP | SHA | WLM Std Lists Write Access Role   |
+      | 0111536 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0111536 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0136865 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0136865 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108683 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108683 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0121644 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0121644 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108681 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108681 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108684 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108684 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0121222 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0121222 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0114334 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0114334 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0109035 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0109035 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0114336 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0114336 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0111537 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0111537 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0103706 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0103706 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100788 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100788 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100797 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100797 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100871 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100871 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0903296 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0903296 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0101800 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0101800 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 2403239 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 2403239 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 3503385 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 3503385 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0193100 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0193100 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 8037234 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 8037234 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108685 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0108685 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0109034 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0109034 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100791 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
+      | 0100791 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
 
 #  Scenario: I check the groups configuration for 0306901595 specification
 #    When I fetch and store all of the groups, with underlying information
