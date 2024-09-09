@@ -26,8 +26,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0101800 AML Compliance Audit Group               | Sanctions & PEP | 0306900000 | AML Compliance Audit            |
       | 0101800 NM QA Team Group                         | Sanctions & PEP | 0306900000 | NM QA Team                      |
       | 0101800 NM Exclusion Approver Group              | Sanctions & PEP | 0306900000 | NM Exclusion Approver           |
-      | 0101800 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306900000 | WLM Std Lists Read Access Role  |
-      | 0101800 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306900000 | WLM Std Lists Write Access Role |
+      | 0101800 WLM Global Watchlists Read Access Group  | WLM             | 0306900000 | WLM Std Lists Read Access Role  |
+      | 0101800 WLM Global Watchlists Write Access Group | WLM             | 0306900000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0329600000 specification
@@ -50,8 +50,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0903296 AML Compliance Audit Group               | Sanctions & PEP | 0329600000 | AML Compliance Audit            |
       | 0903296 NM QA Team Group                         | Sanctions & PEP | 0329600000 | NM QA Team                      |
       | 0903296 NM Exclusion Approver Group              | Sanctions & PEP | 0329600000 | NM Exclusion Approver           |
-      | 0903296 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0329600000 | WLM Std Lists Read Access Role  |
-      | 0903296 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0329600000 | WLM Std Lists Write Access Role |
+      | 0903296 WLM Global Watchlists Read Access Group  | WLM             | 0329600000 | WLM Std Lists Read Access Role  |
+      | 0903296 WLM Global Watchlists Write Access Group | WLM             | 0329600000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0323900000 specification
@@ -74,8 +74,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 2403239 AML Compliance Audit Group               | Sanctions & PEP | 0323900000 | AML Compliance Audit            |
       | 2403239 NM QA Team Group                         | Sanctions & PEP | 0323900000 | NM QA Team                      |
       | 2403239 NM Exclusion Approver Group              | Sanctions & PEP | 0323900000 | NM Exclusion Approver           |
-      | 2403239 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0323900000 | WLM Std Lists Read Access Role  |
-      | 2403239 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0323900000 | WLM Std Lists Write Access Role |
+      | 2403239 WLM Global Watchlists Read Access Group  | WLM             | 0323900000 | WLM Std Lists Read Access Role  |
+      | 2403239 WLM Global Watchlists Write Access Group | WLM             | 0323900000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0338500000 specification
@@ -98,8 +98,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 3503385 AML Compliance Audit Group               | Sanctions & PEP | 0338500000 | AML Compliance Audit            |
       | 3503385 NM QA Team Group                         | Sanctions & PEP | 0338500000 | NM QA Team                      |
       | 3503385 NM Exclusion Approver Group              | Sanctions & PEP | 0338500000 | NM Exclusion Approver           |
-      | 3503385 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0338500000 | WLM Std Lists Read Access Role  |
-      | 3503385 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0338500000 | WLM Std Lists Write Access Role |
+      | 3503385 WLM Global Watchlists Read Access Group  | WLM             | 0338500000 | WLM Std Lists Read Access Role  |
+      | 3503385 WLM Global Watchlists Write Access Group | WLM             | 0338500000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 3233400000 specification
@@ -114,8 +114,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0193100 AML Compliance Audit Group               | Sanctions & PEP | 3233400000 | AML Compliance Audit            |
       | 0193100 NM QA Team Group                         | Sanctions & PEP | 3233400000 | NM QA Team                      |
       | 0193100 NM Exclusion Approver Group              | Sanctions & PEP | 3233400000 | NM Exclusion Approver           |
-      | 0193100 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 3233400000 | WLM Std Lists Read Access Role  |
-      | 0193100 WLM Global Watchlists Write Access Group | Sanctions & PEP | 3233400000 | WLM Std Lists Write Access Role |
+      | 0193100 WLM Global Watchlists Read Access Group  | WLM             | 3233400000 | WLM Std Lists Read Access Role  |
+      | 0193100 WLM Global Watchlists Write Access Group | WLM             | 3233400000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 7002000000 specification
@@ -130,8 +130,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 8037234 AML Compliance Audit Group               | Sanctions & PEP | 7002000000 | AML Compliance Audit            |
       | 8037234 NM QA Team Group                         | Sanctions & PEP | 7002000000 | NM QA Team                      |
       | 8037234 NM Exclusion Approver Group              | Sanctions & PEP | 7002000000 | NM Exclusion Approver           |
-      | 8037234 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 7002000000 | WLM Std Lists Read Access Role  |
-      | 8037234 WLM Global Watchlists Write Access Group | Sanctions & PEP | 7002000000 | WLM Std Lists Write Access Role |
+      | 8037234 WLM Global Watchlists Read Access Group  | WLM             | 7002000000 | WLM Std Lists Read Access Role  |
+      | 8037234 WLM Global Watchlists Write Access Group | WLM             | 7002000000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306908685 specification
@@ -158,8 +158,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108685 AML Compliance Audit Group               | Sanctions & PEP | 0306908685 | AML Compliance Audit            |
       | 0108685 NM QA Team Group                         | Sanctions & PEP | 0306908685 | NM QA Team                      |
       | 0108685 NM Exclusion Approver Group              | Sanctions & PEP | 0306908685 | NM Exclusion Approver           |
-      | 0108685 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306908685 | WLM Std Lists Read Access Role  |
-      | 0108685 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306908685 | WLM Std Lists Write Access Role |
+      | 0108685 WLM Global Watchlists Read Access Group  | WLM             | 0306908685 | WLM Std Lists Read Access Role  |
+      | 0108685 WLM Global Watchlists Write Access Group | WLM             | 0306908685 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306909034 specification
@@ -186,8 +186,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109034 AML Compliance Audit Group               | Sanctions & PEP | 0306909034 | AML Compliance Audit            |
       | 0109034 NM QA Team Group                         | Sanctions & PEP | 0306909034 | NM QA Team                      |
       | 0109034 NM Exclusion Approver Group              | Sanctions & PEP | 0306909034 | NM Exclusion Approver           |
-      | 0109034 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306909034 | WLM Std Lists Read Access Role  |
-      | 0109034 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306909034 | WLM Std Lists Write Access Role |
+      | 0109034 WLM Global Watchlists Read Access Group  | WLM             | 0306909034 | WLM Std Lists Read Access Role  |
+      | 0109034 WLM Global Watchlists Write Access Group | WLM             | 0306909034 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306900791 specification
@@ -214,8 +214,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100791 AML Compliance Audit Group               | Sanctions & PEP | 0306900791 | AML Compliance Audit            |
       | 0100791 NM QA Team Group                         | Sanctions & PEP | 0306900791 | NM QA Team                      |
       | 0100791 NM Exclusion Approver Group              | Sanctions & PEP | 0306900791 | NM Exclusion Approver           |
-      | 0100791 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306900791 | WLM Std Lists Read Access Role  |
-      | 0100791 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306900791 | WLM Std Lists Write Access Role |
+      | 0100791 WLM Global Watchlists Read Access Group  | WLM             | 0306900791 | WLM Std Lists Read Access Role  |
+      | 0100791 WLM Global Watchlists Write Access Group | WLM             | 0306900791 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306900871 specification
@@ -242,8 +242,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100871 AML Compliance Audit Group               | Sanctions & PEP | 0306900871 | AML Compliance Audit            |
       | 0100871 NM QA Team Group                         | Sanctions & PEP | 0306900871 | NM QA Team                      |
       | 0100871 NM Exclusion Approver Group              | Sanctions & PEP | 0306900871 | NM Exclusion Approver           |
-      | 0100871 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306900871 | WLM Std Lists Read Access Role  |
-      | 0100871 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306900871 | WLM Std Lists Write Access Role |
+      | 0100871 WLM Global Watchlists Read Access Group  | WLM             | 0306900871 | WLM Std Lists Read Access Role  |
+      | 0100871 WLM Global Watchlists Write Access Group | WLM             | 0306900871 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306900797 specification
@@ -272,8 +272,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100797 AML Compliance Audit Group               | Sanctions & PEP | 0306900797 | AML Compliance Audit            |
       | 0100797 NM QA Team Group                         | Sanctions & PEP | 0306900797 | NM QA Team                      |
       | 0100797 NM Exclusion Approver Group              | Sanctions & PEP | 0306900797 | NM Exclusion Approver           |
-      | 0100797 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306900797 | WLM Std Lists Read Access Role  |
-      | 0100797 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306900797 | WLM Std Lists Write Access Role |
+      | 0100797 WLM Global Watchlists Read Access Group  | WLM             | 0306900797 | WLM Std Lists Read Access Role  |
+      | 0100797 WLM Global Watchlists Write Access Group | WLM             | 0306900797 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306900788 specification
@@ -302,8 +302,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100788 AML Compliance Audit Group               | Sanctions & PEP | 0306900788 | AML Compliance Audit            |
       | 0100788 NM QA Team Group                         | Sanctions & PEP | 0306900788 | NM QA Team                      |
       | 0100788 NM Exclusion Approver Group              | Sanctions & PEP | 0306900788 | NM Exclusion Approver           |
-      | 0100788 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306900788 | WLM Std Lists Read Access Role  |
-      | 0100788 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306900788 | WLM Std Lists Write Access Role |
+      | 0100788 WLM Global Watchlists Read Access Group  | WLM             | 0306900788 | WLM Std Lists Read Access Role  |
+      | 0100788 WLM Global Watchlists Write Access Group | WLM             | 0306900788 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306903706 specification
@@ -325,8 +325,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0103706 AML Compliance Audit Group               | Sanctions & PEP | 0306903706 | AML Compliance Audit            |
       | 0103706 NM QA Team Group                         | Sanctions & PEP | 0306903706 | NM QA Team                      |
       | 0103706 NM Exclusion Approver Group              | Sanctions & PEP | 0306903706 | NM Exclusion Approver           |
-      | 0103706 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306903706 | WLM Std Lists Read Access Role  |
-      | 0103706 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306903706 | WLM Std Lists Write Access Role |
+      | 0103706 WLM Global Watchlists Read Access Group  | WLM             | 0306903706 | WLM Std Lists Read Access Role  |
+      | 0103706 WLM Global Watchlists Write Access Group | WLM             | 0306903706 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 1153700000 specification
@@ -348,8 +348,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111537 AML Compliance Audit Group               | Sanctions & PEP | 1153700000 | AML Compliance Audit            |
       | 0111537 NM QA Team Group                         | Sanctions & PEP | 1153700000 | NM QA Team                      |
       | 0111537 NM Exclusion Approver Group              | Sanctions & PEP | 1153700000 | NM Exclusion Approver           |
-      | 0111537 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 1153700000 | WLM Std Lists Read Access Role  |
-      | 0111537 WLM Global Watchlists Write Access Group | Sanctions & PEP | 1153700000 | WLM Std Lists Write Access Role |
+      | 0111537 WLM Global Watchlists Read Access Group  | WLM             | 1153700000 | WLM Std Lists Read Access Role  |
+      | 0111537 WLM Global Watchlists Write Access Group | WLM             | 1153700000 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306914336 specification
@@ -371,8 +371,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114336 AML Compliance Audit Group               | Sanctions & PEP | 0306914336 | AML Compliance Audit            |
       | 0114336 NM QA Team Group                         | Sanctions & PEP | 0306914336 | NM QA Team                      |
       | 0114336 NM Exclusion Approver Group              | Sanctions & PEP | 0306914336 | NM Exclusion Approver           |
-      | 0114336 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306914336 | WLM Std Lists Read Access Role  |
-      | 0114336 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306914336 | WLM Std Lists Write Access Role |
+      | 0114336 WLM Global Watchlists Read Access Group  | WLM             | 0306914336 | WLM Std Lists Read Access Role  |
+      | 0114336 WLM Global Watchlists Write Access Group | WLM             | 0306914336 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306909035 specification
@@ -394,8 +394,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0109035 AML Compliance Audit Group               | Sanctions & PEP | 0306909035 | AML Compliance Audit            |
       | 0109035 NM QA Team Group                         | Sanctions & PEP | 0306909035 | NM QA Team                      |
       | 0109035 NM Exclusion Approver Group              | Sanctions & PEP | 0306909035 | NM Exclusion Approver           |
-      | 0109035 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306909035 | WLM Std Lists Read Access Role  |
-      | 0109035 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306909035 | WLM Std Lists Write Access Role |
+      | 0109035 WLM Global Watchlists Read Access Group  | WLM             | 0306909035 | WLM Std Lists Read Access Role  |
+      | 0109035 WLM Global Watchlists Write Access Group | WLM             | 0306909035 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306914334 specification
@@ -417,8 +417,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0114334 AML Compliance Audit Group               | Sanctions & PEP | 0306914334 | AML Compliance Audit            |
       | 0114334 NM QA Team Group                         | Sanctions & PEP | 0306914334 | NM QA Team                      |
       | 0114334 NM Exclusion Approver Group              | Sanctions & PEP | 0306914334 | NM Exclusion Approver           |
-      | 0114334 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306914334 | WLM Std Lists Read Access Role  |
-      | 0114334 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306914334 | WLM Std Lists Write Access Role |
+      | 0114334 WLM Global Watchlists Read Access Group  | WLM             | 0306914334 | WLM Std Lists Read Access Role  |
+      | 0114334 WLM Global Watchlists Write Access Group | WLM             | 0306914334 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 306921222 specification
@@ -447,8 +447,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121222 AML Compliance Audit Group               | Sanctions & PEP | 0306921222 | AML Compliance Audit            |
       | 0121222 NM QA Team Group                         | Sanctions & PEP | 0306921222 | NM QA Team                      |
       | 0121222 NM Exclusion Approver Group              | Sanctions & PEP | 0306921222 | NM Exclusion Approver           |
-      | 0121222 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306921222 | WLM Std Lists Read Access Role  |
-      | 0121222 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306921222 | WLM Std Lists Write Access Role |
+      | 0121222 WLM Global Watchlists Read Access Group  | WLM             | 0306921222 | WLM Std Lists Read Access Role  |
+      | 0121222 WLM Global Watchlists Write Access Group | WLM             | 0306921222 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306908684 specification
@@ -477,8 +477,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108684 AML Compliance Audit Group               | Sanctions & PEP | 0306908684 | AML Compliance Audit            |
       | 0108684 NM QA Team Group                         | Sanctions & PEP | 0306908684 | NM QA Team                      |
       | 0108684 NM Exclusion Approver Group              | Sanctions & PEP | 0306908684 | NM Exclusion Approver           |
-      | 0108684 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306908684 | WLM Std Lists Read Access Role  |
-      | 0108684 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306908684 | WLM Std Lists Write Access Role |
+      | 0108684 WLM Global Watchlists Read Access Group  | WLM             | 0306908684 | WLM Std Lists Read Access Role  |
+      | 0108684 WLM Global Watchlists Write Access Group | WLM             | 0306908684 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306908681 specification
@@ -507,8 +507,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108681 AML Compliance Audit Group               | Sanctions & PEP | 0306908681 | AML Compliance Audit            |
       | 0108681 NM QA Team Group                         | Sanctions & PEP | 0306908681 | NM QA Team                      |
       | 0108681 NM Exclusion Approver Group              | Sanctions & PEP | 0306908681 | NM Exclusion Approver           |
-      | 0108681 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306908681 | WLM Std Lists Read Access Role  |
-      | 0108681 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306908681 | WLM Std Lists Write Access Role |
+      | 0108681 WLM Global Watchlists Read Access Group  | WLM             | 0306908681 | WLM Std Lists Read Access Role  |
+      | 0108681 WLM Global Watchlists Write Access Group | WLM             | 0306908681 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306921644 specification
@@ -537,8 +537,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121644 AML Compliance Audit Group               | Sanctions & PEP | 0306921644 | AML Compliance Audit            |
       | 0121644 NM QA Team Group                         | Sanctions & PEP | 0306921644 | NM QA Team                      |
       | 0121644 NM Exclusion Approver Group              | Sanctions & PEP | 0306921644 | NM Exclusion Approver           |
-      | 0121644 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306921644 | WLM Std Lists Read Access Role  |
-      | 0121644 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306921644 | WLM Std Lists Write Access Role |
+      | 0121644 WLM Global Watchlists Read Access Group  | WLM             | 0306921644 | WLM Std Lists Read Access Role  |
+      | 0121644 WLM Global Watchlists Write Access Group | WLM             | 0306921644 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306908683 specification
@@ -567,8 +567,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108683 AML Compliance Audit Group               | Sanctions & PEP | 0306908683 | AML Compliance Audit            |
       | 0108683 NM QA Team Group                         | Sanctions & PEP | 0306908683 | NM QA Team                      |
       | 0108683 NM Exclusion Approver Group              | Sanctions & PEP | 0306908683 | NM Exclusion Approver           |
-      | 0108683 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306908683 | WLM Std Lists Read Access Role  |
-      | 0108683 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306908683 | WLM Std Lists Write Access Role |
+      | 0108683 WLM Global Watchlists Read Access Group  | WLM             | 0306908683 | WLM Std Lists Read Access Role  |
+      | 0108683 WLM Global Watchlists Write Access Group | WLM             | 0306908683 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 0306936865 specification
@@ -595,8 +595,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0136865 AML Compliance Audit Group               | Sanctions & PEP | 0306936865 | AML Compliance Audit            |
       | 0136865 NM QA Team Group                         | Sanctions & PEP | 0306936865 | NM QA Team                      |
       | 0136865 NM Exclusion Approver Group              | Sanctions & PEP | 0306936865 | NM Exclusion Approver           |
-      | 0136865 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306936865 | WLM Std Lists Read Access Role  |
-      | 0136865 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306936865 | WLM Std Lists Write Access Role |
+      | 0136865 WLM Global Watchlists Read Access Group  | WLM             | 0306936865 | WLM Std Lists Read Access Role  |
+      | 0136865 WLM Global Watchlists Write Access Group | WLM             | 0306936865 | WLM Std Lists Write Access Role |
 
 
   Scenario: I check the groups configuration for 306911536 specification
@@ -623,8 +623,8 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0111536 AML Compliance Audit Group               | Sanctions & PEP | 0306911536 | AML Compliance Audit            |
       | 0111536 NM QA Team Group                         | Sanctions & PEP | 0306911536 | NM QA Team                      |
       | 0111536 NM Exclusion Approver Group              | Sanctions & PEP | 0306911536 | NM Exclusion Approver           |
-      | 0111536 WLM Global Watchlists Read Access Group  | Sanctions & PEP | 0306911536 | WLM Std Lists Read Access Role  |
-      | 0111536 WLM Global Watchlists Write Access Group | Sanctions & PEP | 0306911536 | WLM Std Lists Write Access Role |
+      | 0111536 WLM Global Watchlists Read Access Group  | WLM             | 0306911536 | WLM Std Lists Read Access Role  |
+      | 0111536 WLM Global Watchlists Write Access Group | WLM             | 0306911536 | WLM Std Lists Write Access Role |
 
 
 #  Scenario: I check the groups configuration for 0003800000 specification
@@ -834,56 +834,56 @@ Feature: 04 Base platform - 02 - Groups configuration
   Scenario: I check the groups configuration for Shared specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | WLM Global Watchlists Write Access Group         | WLM             | SHA | WLM Global Watchlists Access Role |
-      | WLM Global Watchlists Write Access Group         | Sanctions & PEP | SHA | WLM Std Lists Write Access Role   |
-      | 0111536 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0111536 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0136865 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0136865 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108683 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108683 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0121644 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0121644 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108681 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108681 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108684 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108684 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0121222 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0121222 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0114334 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0114334 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0109035 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0109035 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0114336 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0114336 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0111537 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0111537 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0103706 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0103706 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100788 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100788 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100797 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100797 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100871 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100871 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0903296 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0903296 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0101800 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0101800 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 2403239 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 2403239 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 3503385 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 3503385 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0193100 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0193100 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 8037234 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 8037234 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108685 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0108685 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0109034 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0109034 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100791 WLM Global Watchlists Read Access Group  | WLM             | SHA | WLM Global Watchlists Access Role |
-      | 0100791 WLM Global Watchlists Write Access Group | WLM             | SHA | WLM Global Watchlists Access Role |
+      | WLM Global Watchlists Write Access Group         | WLM | SHA | WLM Global Watchlists Access Role |
+      | WLM Global Watchlists Write Access Group         | WLM | SHA | WLM Std Lists Write Access Role   |
+      | 0111536 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0111536 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0136865 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0136865 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108683 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108683 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0121644 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0121644 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108681 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108681 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108684 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108684 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0121222 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0121222 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0114334 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0114334 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0109035 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0109035 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0114336 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0114336 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0111537 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0111537 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0103706 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0103706 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100788 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100788 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100797 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100797 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100871 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100871 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0903296 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0903296 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0101800 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0101800 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 2403239 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 2403239 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 3503385 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 3503385 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0193100 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0193100 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 8037234 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 8037234 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108685 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0108685 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0109034 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0109034 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100791 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
+      | 0100791 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
 
 #  Scenario: I check the groups configuration for 0306901595 specification
 #    When I fetch and store all of the groups, with underlying information
