@@ -319,11 +319,17 @@ public class AlertStepDefs {
     @Then("I assert that the assigner did not change if the alert was assigned already")
     public void iAssertThatTheAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedByUser = page.getAssignedByUser();
         if (!expectedAssigner.isBlank()) {
-            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
-            page.clickOnAlertManagementTabPage();
-            String assignedToUser = page.getAssignedByUser();
-            assertThat(StringUtils.containsIgnoreCase(assignedToUser, expectedAssigner)).isTrue();
+            assertThat(
+                    StringUtils.containsIgnoreCase(assignedByUser, expectedAssigner)
+            ).isTrue();
+        } else {
+            assertThat(
+                    StringUtils.isBlank(assignedByUser)
+            ).isTrue();
         }
     }
 
