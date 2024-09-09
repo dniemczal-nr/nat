@@ -77,12 +77,6 @@ Feature: Import WLM Configuration
     And I execute 3 SQL script via bash
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
-    And I click element by id: "popup_SYSWLMAP_ModelVersionsrow1__SYSWLMAP_BuildIndexes__SYSWLMAP_Bulid_Indexes"
-    And I click on Rebuild all indexes in model box
-    And I click element by id: "Build_spanicon"
-    And I wait for indexation to end
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Administration->Model Repository"
     And I click element by id: "SYSWLMAP_ModelVersionsSYSWLMAP_Create_Snapshot10_spanicon"
     And I enter value: "WLM Detection Model BEAST test" to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelName"
     And I enter value: "general test for WLM config BEAST" to text field with Id: "SYSWLMAP_Create_SnapshotPopUp__SYSWLMAP_NewModelDesc"
