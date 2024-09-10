@@ -1,15 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags=@T3_01_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Background
-@T3_01_01
-  @ignore
+@ISPT3_branch_FB_01_background
+@ISPT3_branch_FB_01_background_01_01
 
 Feature: 01 Background - 01 - Create Alerts
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
+  Scenario Outline: I put CUSTOMERS files into the acquisition directory to generate alerts by BATCH
     Given I increment endofday by one for orgUnit code: "0306900871"
     And I open NetReveal Environment
     Given I set connection with BATCH server

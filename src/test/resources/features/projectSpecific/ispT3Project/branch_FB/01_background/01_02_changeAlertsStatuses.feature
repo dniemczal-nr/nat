@@ -1,15 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags=@T3_01_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Background
-@T3_01_02
-  @ignore
+@ISPT3_branch_FB_01_background
+@ISPT3_branch_FB_01_background_01_02
 
-Feature: 01 Background - 02 - Update alerts
+Feature: 01 Background - 02 - Change alerts statuses for testing purposes
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: I update the alerts for workflow tests
+  Scenario Outline: I update the alerts statuses for workflow tests
     When I update workflow statuses to "<status>" for customers of "<orgunit>" orgunit
 
     Examples:
