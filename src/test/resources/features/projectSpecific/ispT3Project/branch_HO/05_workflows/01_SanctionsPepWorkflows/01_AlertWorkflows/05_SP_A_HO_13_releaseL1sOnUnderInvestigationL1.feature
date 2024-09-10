@@ -50,7 +50,7 @@ Feature: 05 SP Alert HO Workflows - 13 - Release L1 (S) on an Under Investigatio
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Release L1 (S)"
-    And I assert that following reason: "Confirmed false positive" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Confirmed false positive" and Comment screen
     Then I assert that Alert status is "Released L1 (S)"
 
     Examples:

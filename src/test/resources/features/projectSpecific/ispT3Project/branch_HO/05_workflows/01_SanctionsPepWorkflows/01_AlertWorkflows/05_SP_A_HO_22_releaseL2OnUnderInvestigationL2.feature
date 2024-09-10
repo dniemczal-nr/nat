@@ -61,7 +61,7 @@ Feature: 05 SP Alert HO Workflows - 22 - Release L2 on an Under Investigation L2
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Release L2"
-    And I assert that following reason: "Other" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "Released L2"
 
     Examples:

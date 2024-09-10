@@ -150,7 +150,7 @@ public class CommonDataHolder {
     }
 
     public String getAssignedByUser() {
-        logger.info("Setting alert assigner to: %s".formatted(firstAlertId));
+        logger.info("Fetching alert assigner as: %s".formatted(firstAlertId));
         return assignedByUser;
     }
 

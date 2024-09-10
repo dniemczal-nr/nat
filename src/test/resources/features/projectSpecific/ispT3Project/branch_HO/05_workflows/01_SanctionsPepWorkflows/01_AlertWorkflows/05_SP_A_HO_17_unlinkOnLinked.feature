@@ -23,6 +23,11 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Unlink"
     And I verify the reasons available
       | Irrelevant Re-groupment     |
@@ -49,6 +54,11 @@ Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key acti
       | Status          | Linked          |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Unlink"
     And I assert that following reason: "Irrelevant Re-groupment" is present on Alert Audit Log page
     Then I assert that Alert status is "Under Investigation L2"

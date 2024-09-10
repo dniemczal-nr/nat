@@ -73,6 +73,7 @@ Feature: 05 SP Alert HO Workflows - 16 - Link to Current Case on an Under Invest
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Link to Current Case"
+    And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     And I am going back to current Alert
     Then I assert that Alert status is "Linked"
 

@@ -23,6 +23,7 @@ Feature: 05 SP Alert HO Workflows - 24 - Send back to L1 on an Under Investigati
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Send back to L1"
     And I verify the reasons available
       | Additional Information Received From Other Source |
@@ -51,6 +52,7 @@ Feature: 05 SP Alert HO Workflows - 24 - Send back to L1 on an Under Investigati
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Send back to L1"
     And I assert that following reason: "Other" is present on Alert Audit Log page
     Then I assert that Alert status is "Under Investigation L1"

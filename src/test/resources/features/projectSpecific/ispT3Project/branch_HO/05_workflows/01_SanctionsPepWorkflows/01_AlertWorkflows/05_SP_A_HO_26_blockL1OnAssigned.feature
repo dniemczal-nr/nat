@@ -23,6 +23,11 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Block L1"
     And I verify the reasons available
       | Confirmed as relevant |
@@ -48,8 +53,13 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Block L1"
-    And I assert that following reason: "Confirmed as relevant" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L1 (M)"
 
     Examples:

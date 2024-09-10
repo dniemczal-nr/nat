@@ -50,7 +50,7 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Request Info"
-    And I assert that following reason: "Further Information Required" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
     And I save the alert ID in the file "<filename>"
 

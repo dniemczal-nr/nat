@@ -27,7 +27,7 @@ Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (L2) S&P
     And I verify the reasons available
       | Suspected Match |
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
-    Then I assert that Alert status is "To Be Escalated to L2 (S)"
+    Then I assert that Alert status is "To Be Escalated To L2 (S)"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_qa_team_1"
@@ -52,7 +52,7 @@ Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (L2) S&P
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Reopen"
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
-    Then I assert that Alert status is "To Be Escalated to L2 (S)"
+    Then I assert that Alert status is "To Be Escalated To L2 (S)"
 
     Examples:
       | user                 |

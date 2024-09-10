@@ -355,7 +355,7 @@ public class TestFilesStepDefs {
     @Then("^I save the case ID in the file \"([^\"]*)\"$")
     public void iSaveTheCaseIdInTheFile(String filename) {
         String content = CaseDetailsPage.initCaseDetailsPage().getCaseIdFromMainContent();
-        testDataHandler.createNewFile(".", filename, content);
+        testDataHandler.createNewFile("", filename, content);
     }
 
     @Then("^I save the alert ID and status in the file \"([^\"]*)\"$")
@@ -367,7 +367,7 @@ public class TestFilesStepDefs {
 
     @Then("^I read the alert ID from the file \"([^\"]*)\"$")
     public void iReadTheAlertIDFromTheFile(String filename) {
-        String alert = testDataHandler.readLocalFile("." + filename);
+        String alert = testDataHandler.readLocalFile(filename);
         CommonDataHolder.getInstance().setFirstAlertId(alert);
     }
 

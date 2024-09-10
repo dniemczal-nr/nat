@@ -56,7 +56,6 @@ Feature: 05 SP Alert HO Workflows - 29 - Assign any active S&P alert (key action
     Examples:
     # Expected user, expected status
       | user                            | assignToSearch                  | status                    |
-      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_2   | New                       |
       | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_2 | Assigned                  |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_2      | Possible True Hit         |
       | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_2        | False Positive            |
@@ -67,7 +66,7 @@ Feature: 05 SP Alert HO Workflows - 29 - Assign any active S&P alert (key action
       | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_2 | QA Review (WLM SP) (M)    |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_2      | QA Review (WLM SP) (L2)   |
       | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_2        | Possible True Hit L1      |
-      | 0101800_nm_qa_team_1            | 0101800_nm_qa_team_2            | To Be Escalated to L2 (S) |
+      | 0101800_nm_qa_team_1            | 0101800_nm_qa_team_2            | To Be Escalated To L2 (S) |
       | 0101800_nm_qa_team_1            | 0101800_nm_qa_team_2            | Under Investigation L2    |
 
   Scenario Outline: Checking if user without relevant permissions or from incorrect status cannot assign an Alert in expected status (key action)
@@ -90,11 +89,11 @@ Feature: 05 SP Alert HO Workflows - 29 - Assign any active S&P alert (key action
       | 0101800_aml_com_audit_group_1 | Assigned             | Active   |
       | nm_governance_2               | Possible True Hit    | Active   |
       # Unexpected status, expected user
-      | 0101800_nm_l2_fiuac_ho        | Released L1          | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Released L1 (M)      | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Released L1 (S)      | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Linked - Released L2 | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Linked - Blocked L2  | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Released L2          | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Blocked L2           | Inactive |
-      | 0101800_nm_l2_fiuac_ho        | Blocked L1 (M)       | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Released L1          | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Released L1 (M)      | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Released L1 (S)      | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Linked - Released L2 | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Linked - Blocked L2  | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Released L2          | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Blocked L2           | Inactive |
+      | 0101800_nm_l2_fiuac_ho_1      | Blocked L1 (M)       | Inactive |

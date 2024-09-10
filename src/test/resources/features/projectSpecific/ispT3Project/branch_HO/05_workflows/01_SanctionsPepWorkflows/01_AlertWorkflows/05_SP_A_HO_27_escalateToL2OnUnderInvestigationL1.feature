@@ -11,7 +11,6 @@ Feature: 05 SP Alert HO Workflows - 27 - Escalate to L2 on an Under Investigatio
     Given I open NetReveal Environment
 
   Scenario: Testing the Escalate to L2 on an Under Investigation L1 alert (key action) workflow as a user that has the access to it
-    #TODO - users!
     When I log into NetReveal as "0101800_nm_l1_supervisor_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -28,7 +27,7 @@ Feature: 05 SP Alert HO Workflows - 27 - Escalate to L2 on an Under Investigatio
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
-    Then I assert that Alert status is "To Be Escalated to L2 (S)"
+    Then I assert that Alert status is "To Be Escalated To L2 (S)"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_supervisor_1"
@@ -50,7 +49,7 @@ Feature: 05 SP Alert HO Workflows - 27 - Escalate to L2 on an Under Investigatio
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Escalate to L2"
-    And I assert that following reason: "To be investigated" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "To Be Escalated to L2 (S)"
 
     Examples:

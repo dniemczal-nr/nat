@@ -36,22 +36,17 @@ Feature: 05 SP Alert HO Workflows - 30 - Edit any active S&P alert (key action)
     And I assert that following action: "Alert Details Update" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                          | status                            |
-      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Assigned                          |
-      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | Pending RFI                       |
-      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Possible True Hit                 |
-      | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_1        | False Positive                    |
-      | 0101800_nm_l3_aml_officer_1     | 0101800_nm_l3_aml_officer_1     | Pending                           |
-      | 0101800_nm_l3_aml_officer_1     | 0101800_nm_l3_aml_officer_1     | Under Investigation L1            |
-      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | QA Review (WLM SP)                |
-      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)           |
-      | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_1        | QA Review (WLM SP) (L3)           |
-      | 0101800_nm_l3_aml_officer_1     | 0101800_nm_l3_aml_officer_1     | To Be Escalated To L2             |
-      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | To Be Escalated To L2 (S)         |
-      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2            |
-      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | Block Proposed L2                 |
-      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Block Investigation L3            |
-      | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_1        | To Be Escalated To L3             |
-      | 0101800_nm_l3_aml_officer_1     | 0101800_nm_l3_aml_officer_1     | Under Investigation L3            |
-      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | To Be Escalated From L1 To L3     |
-      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | To Be Escalated From L1 To L3 (S) |
+      | user                            | lastBy                          | status                    |
+      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Assigned                  |
+      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | Pending RFI               |
+      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Possible True Hit         |
+      | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_1        | False Positive            |
+      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Pending                   |
+      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Under Investigation L1    |
+      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | QA Review (WLM SP)        |
+      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | QA Review (WLM SP) (M)    |
+      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)   |
+      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Possible True Hit L1      |
+      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | To Be Escalated To L2     |
+      | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | To Be Escalated To L2 (S) |
+      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2    |

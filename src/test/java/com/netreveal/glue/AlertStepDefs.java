@@ -14,6 +14,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriverException;
 
 import java.time.LocalDate;
@@ -24,6 +25,7 @@ import java.util.stream.Collectors;
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
+    private static final Logger logger = LogManager.getLogger();
     private final Utils utils = new Utils();
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
@@ -312,7 +314,18 @@ public class AlertStepDefs {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
-            assertThat(StringUtils.containsIgnoreCase(assignedToUser, currentUser)).isTrue();
+            assertThat(assignedToUser.toLowerCase().trim()).contains(currentUser.toLowerCase().trim());
+        }
+    }
+
+    @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
+    public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
+        if (expectedAssigner.isBlank()) {
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedByUser = page.getAssignedByUser();
+            assertThat(assignedByUser.toLowerCase().trim()).contains(currentUser.toLowerCase().trim());
         }
     }
 
@@ -322,14 +335,23 @@ public class AlertStepDefs {
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickOnAlertManagementTabPage();
         String assignedByUser = page.getAssignedByUser();
-        if (!expectedAssigner.isBlank()) {
-            assertThat(
-                    StringUtils.containsIgnoreCase(assignedByUser, expectedAssigner)
-            ).isTrue();
-        } else {
-            assertThat(
-                    StringUtils.isBlank(assignedByUser)
-            ).isTrue();
+        try {
+            if (!expectedAssigner.isBlank()) {
+                assertThat(
+                        StringUtils.containsIgnoreCase(assignedByUser, expectedAssigner)
+                ).isTrue();
+            } else {
+                assertThat(
+                        StringUtils.isBlank(assignedByUser)
+                ).isTrue();
+            }
+        } catch (AssertionError e) {
+            String message = """
+                    assigned by was: %s
+                    expected: %s
+                    """.formatted(assignedByUser, expectedAssigner);
+            logger.error(message);
+            throw new AssertionError(message);
         }
     }
 
@@ -341,15 +363,6 @@ public class AlertStepDefs {
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
             assertThat(assignedToUser).isEqualTo(expectedAssignee);
-        }
-    }
-
-    @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
-    public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
-        String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
-        if (expectedAssigner.isBlank()) {
-            String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
-            assertThat(assignedByUser).isEqualTo(currentUser);
         }
     }
 

@@ -53,7 +53,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Regrouping of Alerts" is present on Alert Audit Log page
-    And I assert that following action: "Link to New Case" is present on Alert Audit Log page
+    And I assert that following action: "Link to Existing Case" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can Link to New Case on an Under Investigation L2 Alert (key action)
     When I log into NetReveal as "<user>"
@@ -70,6 +70,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
     And I select key action type: "Link to Existing Case"
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
+    And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
     Then I assert that Alert status is "Linked"

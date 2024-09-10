@@ -49,7 +49,7 @@ Feature: 05 SP Alert HO Workflows - 11 - Possible true hit on a False Positive S
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Possible true hit"
-    And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
 
     Examples:
