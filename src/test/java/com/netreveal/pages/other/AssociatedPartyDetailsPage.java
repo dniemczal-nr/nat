@@ -22,14 +22,29 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
     private WebElement arrestDetailsOption;
 
+    @FindBy(xpath = "//span[contains(@id,'AddPhoneNoItem')]")
+    private WebElement phoneNumberOption;
+
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
+
+    @FindBy(xpath = "//span[contains(text(),'Add Phone Number')]")
+    private WebElement addPhoneNumberHeader;
 
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_DateCharged')]")
     private WebElement dateChargedField;
 
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_CountryCode')]")
+    private WebElement countryCodePhoneNumber;
+
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_Number')]")
+    private WebElement numberPhoneNumber;
+
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_ChargeOffence')]")
     private WebElement chargedOffenceField;
+
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_AreaCode')]")
+    private WebElement areaCodePhoneNumber;
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyOccupation')]")
     private WebElement chargedOccupationField;
@@ -617,6 +632,19 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
+    }
+
+    public void addAssociatedInformationAboutPhoneNumber() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+        waits.waitForElementToBeClickableAndClick(phoneNumberOption);
+        waits.waitForElementVisibility(addPhoneNumberHeader);
+        waits.waitForElementVisibility(countryCodePhoneNumber);
+        waits.waitForElementVisibility(numberPhoneNumber);
+        waits.waitForElementVisibility(areaCodePhoneNumber);
+        countryCodePhoneNumber.sendKeys("44");
+        areaCodePhoneNumber.sendKeys("22");
+        numberPhoneNumber.sendKeys("123456789");
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 
     public void countNumberOfArrestDetailsInformation() {
