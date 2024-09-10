@@ -67,10 +67,10 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         return null;
     }
 
-    public Map<String, String> getRtMessageProcessInfoFromResponseBody(String xmlResponseBody) {
+    public LinkedHashMap<String, String> getRtMessageProcessInfoFromResponseBody(String xmlResponseBody) {
         String extractedWlmResult = testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "/results//function[@name='ADD-TO-RESPONSE']//value");
-        Map<String, String> wlmResultValues = new HashMap<>();
+        LinkedHashMap<String, String> wlmResultValues = new LinkedHashMap<>();
 
         wlmResultValues.put("atTransactionGroupId", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "/results//key[text()='trxId']//following-sibling::value"));
@@ -81,7 +81,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
-        Map<String, Map<String, String>> responseInfo = new HashMap<>();
+        LinkedHashMap<String, LinkedHashMap<String, String>> responseInfo = new LinkedHashMap<>();
         try {
             reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
                     + File.separator + xmlMessagesFileName));
@@ -97,6 +97,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        scenarioDataContainer.putMap("responseInfo", responseInfo);
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
     }
 }

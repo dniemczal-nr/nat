@@ -57,10 +57,8 @@ public class GroupWorkStepDefs {
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.fillAllAlertsFields(list);
         allAlertsPage.clickSearch();
         allAlertsPage.resetResultView();
     }
@@ -456,10 +454,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.manualAlertDetailsClick();
     }
 
-    @When("^I enter the comment on Action Comment Section on Alert Details Page$")
-    public void iEnterTheCommentOnActionCommentSectionOnAlertDetailsPage() {
+    @When("I enter and remember comment on Action Comment Section on Alert Details Page")
+    public void iEnterAndRememberCommentOnActionCommentSectionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillCommentField();
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("AutoTest");
+        alertDetailsManualPage.fillCommentField(comment);
+        scenarioDataContainer.putValue("Comment", comment);
         alertDetailsManualPage.clickSave();
     }
 
@@ -1891,6 +1892,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue unlinking action remembering a comment on AML Alert Details Page")
+    public void iContinueUnlinkingActionOnAMLAlertDetailsPage() {
+        alertDetailsManualPage.selectReason("Irrelevant Regroupment");
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("AutoTest");
+        alertDetailsManualPage.fillCommentField(comment);
+        scenarioDataContainer.putValue("Comment", comment);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I continue last action by clicking Save only on Alert Details Page")
     public void iContinueLastActionByClickingSaveOnlyOnAlertDetailsPage() {
         alertDetailsManualPage.clickSave();
@@ -2255,17 +2266,32 @@ public class GroupWorkStepDefs {
         assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
     }
 
-    @When("I store all entries from Audit Logs tab on Alert Details Page")
-    public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
+    @When("I store all entries from Audit Logs tab on WLM Alert Details Page")
+    public void iStoreAllEntriesFromAuditLogsTabOnWlmAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.storeAlertAuditLogEntries();
+        alertDetailsManualPage.storeWlmAlertAuditLogEntries();
     }
 
-    @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
-    public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
+    @When("I store all entries from Audit Logs tab on AML Alert Details Page")
+    public void iStoreAllEntriesFromAuditLogsTabOnAmlAlertAuditLogPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.storeAmlAlertAuditLogEntries();
+    }
+
+    @Then("^I assert that there is a row in Audit Logs tab with exact columns values on Alert Details Page:$")
+    public void iAssertThatThereIsARowInAuditLogsTabWithExactColumnsValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
-        assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
+        assertThat(alertDetailsManualPage.doesAuditLogsTabContainThisExactEntry(auditLogRowToFind)).isTrue();
+    }
+
+    @Then("I assert that there is a row in Audit Logs entry that contains following columns values "
+            + "on Alert Details Page:")
+    public void iAssertThatThereIsARowInAuditLogsThatContainsFollowingColumnValuesOnAlertDetailsPage(
+            DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsManualPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
     }
 
     @When("I select specific user: {string} from user result list on the User Search page")
@@ -2372,5 +2398,18 @@ public class GroupWorkStepDefs {
     public void iAssignAlertToUsingMassActionAssignOnTheCddAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.assignUserCddMassAction(user);
+    }
+
+    @When("I go to audit log on WLM alert")
+    public void iGoToAuditLogOnWlmAlert() {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickAuditLogWlmAlert();
+    }
+
+    @Then("^I assert that \"(.*)\" action is absent or not clickable$")
+    public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(
+                alertDetailsManualPage.isKeyActionAbsentOrNotClickable(keyAction)
+        ).isTrue();
     }
 }

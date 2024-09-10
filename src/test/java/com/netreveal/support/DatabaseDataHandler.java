@@ -1,23 +1,35 @@
 package com.netreveal.support;
 
-import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.pages.Alert;
+import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
+import com.netreveal.support.helperRecords.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.*;
 
-public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
-
-    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initDatabase();
-    private AutoTestDatabase autoTestDatabase = AutoTestDatabase.initDatabase();
+public class DatabaseDataHandler {
+    private static final Logger logger = LogManager.getLogger();
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private Utils utils = new Utils();
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
+    private static DatabaseDataHandler instance;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private HashSet<Orgunit> orgunits;
 
-    public static DatabaseDataHandler initDatabaseDataHandler() {
-        return new DatabaseDataHandler().get();
+
+    public static DatabaseDataHandler getInstance() {
+        if (instance == null) {
+            instance = new DatabaseDataHandler();
+        }
+        return instance;
+    }
+
+    private TestDataHandler getTestDataHandler() {
+        return TestDataHandler.getInstance();
     }
 
     public void storeAllUsersData() {
@@ -63,11 +75,12 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "alert_status");
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i), statusesList.get(i),
+                    numberOfMatchesList.get(i)));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
@@ -92,34 +105,35 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
-        Alert phantomAlert = simpleSupport.getPhantomAlert();
+        AlertCheckEntry phantomAlertCheckEntry = simpleSupport.getPhantomAlert();
 
         String withs = "";
-        withs = phantomAlert.getActionNotInAuditLog() != null ? withs
+        withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
                 + ", alerts_with_action_in_audit_log as(\n"
                 + "        select ah.alert_key from alert_header ah\n"
                 + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
                 + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
                 + "        where ww_domain_code = 'WLM_PEP'\n"
-                + "        and wal.entity_name = 'WL Alert'\n"
-                + "        and wa.name like '%ZIC%" + phantomAlert.getActionNotInAuditLog() + "%'\n"
+                + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
                 + "        )\n" : withs;
 
         String joins = "";
-        joins = phantomAlert.getActionInAuditLog() != null ? joins
+        joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
                 + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
                 + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
-        conditions = phantomAlert.getAlertId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlert.getAlertId() + "'\n" : conditions;
-        conditions = phantomAlert.getStatus() != null ? conditions + " and ws.name = '"
-                + phantomAlert.getStatus() + "'\n" : conditions;
-        conditions = phantomAlert.getNumberOfMatches() != null ? conditions + " and wl_counts = "
-                + phantomAlert.getNumberOfMatches() + "\n" : conditions;
-        conditions = phantomAlert.getActionInAuditLog() != null ? conditions + "and wal.entity_name = 'WL Alert'\n"
-                + "and wa.name like '%ZIC%" + phantomAlert.getActionInAuditLog() + "%'\n" : conditions;
-        conditions = phantomAlert.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
+        conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
+                + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
+                + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
+                + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
+        conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
+                + "and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
+        conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
                 + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
@@ -150,12 +164,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "alert_status");
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i), statusesList.get(i),
+                    numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
+        String alertId = alertCheckEntryList.size() > 0 ? alertCheckEntryList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
@@ -165,6 +180,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String inCondition = null;
 
         for (String atTransactionGroupId : aTTransactionGroupIdList) {
+            atTransactionGroupId = atTransactionGroupId.equals("") ? "0" : atTransactionGroupId;
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
                     + atTransactionGroupId + "'";
         }
@@ -172,12 +188,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
                 + "  AH.subject_name as subject_name,\n"
-                + "  AH.subject_id as subject_id,\n"
+                + "  AH.subject_source_ref_id as subject_id,\n"
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
                 + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -186,6 +203,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_score");
         ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -202,10 +220,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "source_system");
         ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
 
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i),
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
+                    autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
                     subjectIdList.get(i),
@@ -213,14 +234,103 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     checkNameList.get(i),
                     allMatchDataList.get(i),
                     sourceSystemDataList.get(i),
-                    watchlistIndexList.get(i)
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
-    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
-                                                                                  String alertsGenerationDate) {
+    public String getAndStoreCurrentTimeFromDb() {
+        String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
+        netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);
+        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("localtimestamp").get(0);
+        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm", "yyyy-MM-dd HH:mm");
+        scenarioDataContainer.putValue("currentDbTime", currentDbTime);
+        return currentDbTime;
+    }
+
+    public void iCheckAndStoreCurrentDayDateInDb() {
+        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
+        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
+        logger.info("CURRENTDAY: " + currentDay);
+        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
+                                                                            String alertsGenerationDate,
+                                                                            String fullOrDelta) {
+        logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
+        String inCondition = null;
+        fullOrDelta = fullOrDelta.equals("full") ? "fullsubject" : "deltasubject";
+        for (String subjectId : subjectIdSourceList) {
+            inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
+                    + subjectId + "'";
+        }
+        String query = "SELECT \n"
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and source_system = 'WLM BATCH'\n"
+                + "and lower(ah.batch_name) not like '%batchwatch%'\n"
+                + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
+
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
+        ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_score");
+        ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_name");
+        ArrayList<String> subjectIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_id");
+        ArrayList<String> listNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "list_name");
+        ArrayList<String> checkNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "check_name");
+        ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
+
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
+        for (int i = 0; i < alertIdList.size(); i++) {
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
+                    autoTestId.get(i),
+                    matchScoreList.get(i),
+                    subjectNameList.get(i),
+                    subjectIdList.get(i),
+                    listNameList.get(i),
+                    checkNameList.get(i),
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
+            ));
+        }
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
+    }
+
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
+                                                                                 String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;
 
@@ -237,18 +347,21 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
                 + "  AH.source_system as source_system,\n"
-                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index,\n"
+                + "  AR.reason_check_reason as match_reason\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
+                + "and lower(ah.batch_name) like '%batchwatch%'\n"
                 + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
+        ArrayList<String> autoTestId = utils.generateNumberList(1, alertIdList.size());
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "match_score");
         ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -265,10 +378,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "source_system");
         ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "watchlist_index");
+        ArrayList<String> matchReasonList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_reason");
 
-        List<Alert> alertList = new ArrayList<>();
+        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
-            alertList.add(new Alert(alertIdList.get(i),
+            alertCheckEntryList.add(new AlertCheckEntry(alertIdList.get(i),
+                    autoTestId.get(i),
                     matchScoreList.get(i),
                     subjectNameList.get(i),
                     subjectIdList.get(i),
@@ -276,14 +392,15 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     checkNameList.get(i),
                     allMatchDataList.get(i),
                     sourceSystemDataList.get(i),
-                    watchlistIndexList.get(i)
+                    watchlistIndexList.get(i),
+                    matchReasonList.get(i)
             ));
         }
-        scenarioDataContainer.putAlerts(alertList);
+        scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
+        String query = getTestDataHandler().readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
         netRevealDatabase.loadQueryResultSet(query);
     }
 
@@ -291,6 +408,22 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String query = "select max(last_updated_timestamp) from applications";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+    }
+
+    public String getCurrentlyUsedWlmModelId() {
+        String query = "select id from wlm_model wm \n"
+                + "where wm.status = '-4'";
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("id").get(0);
+    }
+
+    public String getLastDateTimeWorldcheckWatchlistWasPut() {
+        String query = "select wlr.import_completed_timestamp \n"
+                + "from wlm_list_report wlr \n"
+                + "where wlr.list_name = 'WORLDCHECK'\n"
+                + "order by wlr.import_completed_timestamp desc";
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
     }
 
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
@@ -308,20 +441,96 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
     }
 
-    public String getFromQueryResultFirstValueOfColumn(String query, String columnName) {
-        netRevealDatabase.loadQueryResultSet(query);
-        ArrayList<String> resultList = netRevealDatabase.getSingleColumnValuesFromResultSet(columnName);
-        if (resultList.size() == 0) {
-            return null;
-        } else {
-            return netRevealDatabase.getSingleColumnValuesFromResultSet(columnName).get(0);
+    public List<String> getListOfCustomersThatExistInDb(List<String> customerIdsToFindInDb) {
+        StringBuilder idQueryCondition = new StringBuilder("(");
+        for (String customerId : customerIdsToFindInDb) {
+            idQueryCondition.append("'").append(customerId).append("',");
         }
+        idQueryCondition.replace(idQueryCondition.lastIndexOf(","), idQueryCondition.lastIndexOf(",") + 1, "")
+                .append(")");
+        String query = "select c.CUSTOMER_SOURCE_REF_ID from CUSTOMERS c "
+                + "\n where c.customer_source_ref_id in " + idQueryCondition;
+        logger.info("I get CUSTOMERS ids from DB using the query:\n" + query);
+        netRevealDatabase.loadQueryResultSet(query);
+        List<String> customerIdsFoundInDb
+                = netRevealDatabase.getSingleColumnValuesFromResultSet("customer_source_ref_id");
+        if (customerIdsFoundInDb.size() == 0) {
+            String message = "getListOfCustomersThatExistInDb() -> List of CUSTOMER Ids from DB is empty.";
+            logger.warn(message);
+            scenarioDataContainer.appendToTestFinalMessage(message);
+        }
+        return customerIdsFoundInDb;
     }
 
-    public void updateCurrentdayInDb(String newCurrentday) {
-        String query = "UPDATE CALENDAR_STATE SET currentday = '" + newCurrentday + "'\n"
-                + "WHERE ROWNUM = 1";
+    public boolean doExpectedCustomersExistInDb(List<String> customerIdsToFindInDb) {
+        List<String> customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
+        boolean areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
+        int attempts = 500;
+        String message = "";
+        while (!areListsEqual && attempts > 0) {
+            utils.waitFor("1");
+            customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
+            areListsEqual = utils.compareListsAndShowDifferences(customerIdsToFindInDb, customerIdsFoundInDb);
+            if (!areListsEqual) {
+                message = "Waiting to find expected CUSTOMERs entries in DB. " + --attempts
+                        + " attempts left.";
+                logger.info(message);
+            }
+        }
+        if (attempts > 0) {
+            message += "Expected CUSTOMER entries exist in DB.";
+            logger.info(message);
+        } else {
+            message += "Expected CUSTOMER entries do not exist in DB.";
+            logger.error(message);
+        }
+        scenarioDataContainer.appendToTestFinalMessage(message);
+        return areListsEqual;
+    }
+
+    public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
         netRevealDatabase.loadQueryResultSet(query);
-        logger.info("CURRENTDAY updated in DB to '" + newCurrentday + "'");
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+    }
+
+    public void executeUpdateStatementAndCommit(String query) {
+        String[] queries = new String[1];
+        queries[0] = query;
+        netRevealDatabase.executeSqlUpdateQuery(queries);
+    }
+
+    public HashSet<Orgunit> getOrgunits() {
+        return orgunits;
+    }
+
+    public void setOrgunits(HashSet<Orgunit> orgunits) {
+        this.orgunits = orgunits;
+    }
+
+    public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
+        String query = String.format(
+                "select gr.name groupname, d.name domainname, org.orgunit_code orgname, rl.name rolename "
+                + "from grp_org_dom_role_relations rela, "
+                + "groups gr, "
+                + "roles rl, "
+                + "domains d, "
+                + "organization_units org "
+                + "where gr.id = rela.group_id "
+                + "and rl.id = rela.role_id "
+                + "and org.id = rela.organization_id "
+                + "and gr.deleted = 'N' "
+                + "and rl.deleted = 'N' "
+                + "and org.orgunit_code = '%s' "
+                + "and ldap_sync = 'Y' "
+                + "and d.id = rela.domain_id", orgunit);
+        HashSet<Group> configuredGroups = new HashSet<>();
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        while (resultSet.next()) {
+            configuredGroups.add(new Group(resultSet.getString(1), resultSet.getString(2), resultSet.getString(3),
+                    resultSet.getString(4)));
+        }
+        return configuredGroups;
     }
 }

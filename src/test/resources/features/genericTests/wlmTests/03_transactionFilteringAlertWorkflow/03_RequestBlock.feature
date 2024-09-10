@@ -24,7 +24,7 @@ Feature: WLM - TF - 003 - Alert - Request Block action
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request Block" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter and remember comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:

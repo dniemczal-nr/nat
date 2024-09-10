@@ -1,0 +1,61 @@
+#mvn clean verify -Dcucumber.filter.tags="@02_AmlEditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Allianz_AML
+@Allianz_AmlInsuranceCases
+@02_Insurance_AmlEditCase
+
+Feature: AML - Permissions - 02 - Case - Edit Case
+
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create case with following data and save:
+      | field             | value                 |
+      | Name              | Test Case Name        |
+      | Description       | Test Case Description |
+      | Type/Sub-Type     | AML - Insurance       |
+      | Organization Unit | Group                 |
+    Then I am logging out
+
+  Scenario Outline: Checking if user with permissions can edit case
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "Under Investigation" and type "AML - Insurance" on All Cases Page
+    And I select the first not locked Case on All Cases Page
+    And I edit case details with following data and update:
+      | field                  | value                      |
+      | Name                   | Case Name Update Test      |
+      | Description            | Test Case Name Update Test |
+      | Organization Unit      | Shared                     |
+      | Category               | Beneficiary                |
+      | Risk                   | Medium                     |
+      | Alternative Identifier | Alternative Id Update Test |
+      | Due Date               | 01/01/2030                 |
+    And I wait for end of the processing
+    Then I assert that case details have following data:
+      | field                  | value                      |
+      | Name                   | Case Name Update Test      |
+      | Description            | Test Case Name Update Test |
+      | Organization Unit      | Shared                     |
+      | Category               | Beneficiary                |
+      | Risk                   | Medium                     |
+      | Alternative Identifier | Alternative Id Update Test |
+      | Due Date               | 01/01/2030                 |
+    When I click on Audit button on Case Details Page
+    And I fill DateFrom filter field with datetime from 2 minutes before to gather newest log entry on Case Details Page
+    And I store all entries from Audit Logs on AML Case Details Page
+    Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
+      | field        | value               |
+      | Comment      | Update Case Details |
+      | Performed By | System User         |
+      | Action       | Edit Case           |
+      | From Status  | Under Investigation |
+      | To Status    | Under Investigation |
+      | Reason       | Update Required     |
+
+    Examples:
+      | user  |
+      | admin |

@@ -14,8 +14,8 @@ Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
       | field             | value                     |
-      | Name              | Test Case Name           |
-      | Description       | Test Case Description    |
+      | Name              | Test Case Name            |
+      | Description       | Test Case Description     |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     And I click key action type: "Close" on Case Details Page
@@ -43,7 +43,7 @@ Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
       | Other                                             | REASON_CODE         |
     When I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
-    
+
     Examples:
       | user  |
       | admin |

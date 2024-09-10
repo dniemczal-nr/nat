@@ -1,25 +1,23 @@
 package com.util;
 
 public class Constants {
-
-    public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
+    public static final String jenkinsBuildInfoKey = "jenkins.buildInfo";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
-
-    public static final String sAppHostName = "appHostName";
-    public static final String sAppPort = "appPort";
-    public static final String sDefaultTestEnvironment = "qa1";
+    public static final String sDefaultTestEnvironment = "qa";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
-    public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDefaultDBConnectionString = "DbConnectionString";
-    public static final String sDBUsername = "DbUsername";
-    public static final String sDBPassword = "DbPassword";
-    public static final String sDBDriverName = "DbDriverName";
+    public static final String sAppHostName = "appHostName";
+    public static final String sAppPort = "appPort";
 
+    public static final String sDefaultPropertyFilePath = "config/environment";
+    public static final String sDefaultDBConnectionString = "dbConnectionString";
+    public static final String sDBUsername = "dbUsername";
+    public static final String sDBPassword = "dbPassword";
+    public static final String sDBDriverName = "dbDriverName";
     public static final String sAutoTestDBConnectionString = "AutoTestDbConnectionString";
     public static final String sAutoTestDBUsername = "AutoTestDbUsername";
     public static final String sAutoTestDBPassword = "AutoTestDbPassword";
@@ -28,25 +26,29 @@ public class Constants {
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
+
+    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/allianz__allianzgc/testData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSVNMessageDirectory = "svnMessageDirectory";
-    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
-    public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-1296";
-    public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-    public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/automationTestsWorkspace";
+    public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
+    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
+            + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
+    public static final String sSvnWatchlistFileDirectory = sSvnTestDataDirectory + "/Worldcheck/Packages/Week/";
+    public static final String sSvnSqlFilesDirectory = sSvnTestDataDirectory + "/QA/WLM/DetectionUnitTest";
+    public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
+            + "/automationTestsWorkspace";
+    public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
+    public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
+    public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
+    public static final String sSvnScreenshotsFolder = "errorsScreenshots";
+    public static final String sSvnRunAmlScriptDirectory = sSvnTestDataDirectory + "/QA/AML_C4I/run_smbd_script/";
+
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
-    public static final String sProjectName = "ProjectName";
+    public static final String sProjectName = "projectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 
     public static final String sBatchServerUserName = "batchServerUserName";
@@ -54,20 +56,66 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
 
+    public static final String sBatchServerUserName1 = "batchServerUserName1";
+    public static final String sBatchServerHost1 = "batchServerHost1";
+    public static final String sBatchServerPrivateKeyLocalPath1 = "batchServerPrivateKeyLocalPath1";
+    public static final String sBatchServerPort1 = "batchServerPort1";
+
     public static final String sBatchServerUserName2 = "batchServerUserName2";
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
+
+    public static final String sBatchServerUserName3 = "batchServerUserName3";
+    public static final String sBatchServerHost3 = "batchServerHost3";
+    public static final String sBatchServerPrivateKeyLocalPath3 = "batchServerPrivateKeyLocalPath3";
+    public static final String sBatchServerPort3 = "batchServerPort3";
+
+    public static final String sSmbdServerUserName = "smbdServerUserName";
+    public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
+    public static final String sSmbdServerPort = "smbdServerPort";
+
+    public static final String sIgsServerUserName = "igsServerUserName";
+    public static final String sIgsServerHost = "igsServerHost";
+    public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
+    public static final String sIgsServerPort = "igsServerPort";
+
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge-CAT";
+
+    public static final String sFileSpecsOnBatchServerPath2 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
+            + "BatchBridge";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
+    public static final String sSmbdConfigOnSmbdServerPath = "/opt/NetReveal_SMBD_1/conf/";
+    public static final String sSmbdBinOnSmbdServerPath = "/opt/NetReveal_SMBD_1/bin/";
+    public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
+    public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
+    public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
+            + "acquisition/Compliance-ACQ/";
+    public static final String sCronScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
+            + "acquisition/WLM/";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
     public static final String sTestDataFolderPath = "./testFiles";
-    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sStandardListsFolderPath = "./testFiles/watchlist/standardLists";
+    public static final String sEnvironmentDependentDataFolderPath = sTestDataFolderPath + "/environmentDependentData";
+    public static final String sInsuranceAmlDetectionFolderPath = "/amlDetection/insuranceAmlDetection";
+
+    //CROSS ENVIRONMENT DATA
+    public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
+    public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
+    public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
+    public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
+    public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+
+    //ENVIRONMENT DEPENDENT DATA
+    public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
+    public static final String sStandardListsFolderPath = "/watchlist/standardLists";
+
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sAccountTestFilesPath = sTestDataAcquisitionFolderPath + "/ACCOUNTS";
@@ -75,9 +123,11 @@ public class Constants {
             + "/CUSTOMER_ACCOUNT_LINKS";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
-    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
-    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
-    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
-    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
-    public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+    public static final String sBatchAlertsHistoryFilesPath = "/batchAlertsHistory";
+    public static final String sBatchwatchAlertsHistoryFilesPath = "/batchwatchAlertsHistory";
+    public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
+    public static final String sScreenshotsFolderPath = "/errorsScreenshots";
+    public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
+    public static final String sTemporaryDataFolderPath = "/temporaryData";
+    public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
 }

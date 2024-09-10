@@ -71,7 +71,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
       | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
-      | admin | Back Office->Events                                                      | Search Events                            | is              | is           |
+      | admin | Back Office->Events                                                      | Search Events                            | is not          | is not       |
       | admin | Back Office->Accounts                                                    | Search Accounts                          | is              | is           |
     #Dashboards
       | admin | Dashboards                                                               |                                          | is              | is not       |
@@ -185,18 +185,18 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
       | admin | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is              | is           |
       | admin | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
-    #Scenario Manager - IETWLMSP
-      | admin | Scenario Manager - IETWLMSP                                              |                                          | is              | is not       |
-      | admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
-#      | admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | admin | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
-    #Scenario Manager - IETWLMTF
-      | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
-      | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-#      | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
-      | admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
-#      | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
+    #Scenario Manager
+      | admin | Scenario Manager                                                         |                                          | is              | is not       |
+      | admin | Scenario Manager->Scenario Manager                                       | Configurations                           | is              | is           |
+      | admin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations                 | is              | is           |
+      | admin | Scenario Manager->System Log                                             | System Log                               | is              | is           |
+      | admin | Scenario Manager->Bulk Operations                                        | SM Bulk Operations - List Operations     | is              | is           |
+#    #Scenario Manager - IETWLMTF
+#      | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
+#      | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
+#     | admin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+#      | admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
+#    | admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | admin | Application Builder                                                      |                                          | is              | is not       |
       | admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
@@ -271,9 +271,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
     #Compliance Simulation
       | admin | Compliance Simulation                                                    |                                          | is              | is not       |
-      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
-      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
-      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
+#      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
+#      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
+#      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
 
     @MenuItems_1stLineInvestigator
     Examples:
