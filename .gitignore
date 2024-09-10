@@ -26,6 +26,10 @@
 *.sql
 *.sqlite
 
+# Python stuff #
+######################
+external/chromedriver_update/utils/venv
+
 # OS generated files #
 ######################
 .DS_Store*
@@ -61,7 +65,7 @@ test-output/
 logs/
 screenshots/
 temp/
-chromedriver
+**/chromedriver
 chromedriver.exe
 ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt
 /LICENSE.chromedriver
@@ -87,3 +91,4 @@ chromedriver.exe
 **/superUInvL3
 **/fiuacescFrL1L3
 **/amltoescFrL1L3S
+/external/chromedriver_update/utils/chromedriver-mac-arm64/
