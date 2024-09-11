@@ -16,6 +16,7 @@ Feature: Remove Hyphen from Phone Number prefix
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
     And I add Associated Information about Phone Number on Associated Party Details Page
+    Then I assert that correct Associated Information about Phone number is present on Associated Party Details Page
 
     Examples:
       | user  |

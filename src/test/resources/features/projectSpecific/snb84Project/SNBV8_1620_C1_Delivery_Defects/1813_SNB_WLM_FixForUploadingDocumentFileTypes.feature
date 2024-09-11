@@ -30,8 +30,11 @@ Feature: Fix for uploading document file types
     # delete
     When I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on Alert Details Page
-    When I add Associated Information about Arrest Details if there is no added on Associated Party Details Page
+    Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
 
     Examples:
       | user  | fileName | docType |
       | admin | test     | pdf     |
+      | admin | test     | docx    |
+      | admin | test     | doc     |
+      | admin | test     | bmp     |
