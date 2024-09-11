@@ -1506,6 +1506,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I attach document with name \"(.*)\" on Alert Details Page$")
+    public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillRequiredToAttachFileWithNameFields(fileName);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I reset result view on Alert Details Page")
     public void iResetResultViewOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
