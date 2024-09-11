@@ -38,3 +38,13 @@ Feature: Fix for uploading document file types
       | admin | test     | docx    |
       | admin | test     | doc     |
       | admin | test     | bmp     |
+      | admin | TEST     | jpg     |
+      | admin | test     | png     |
+      | admin | test     | pptx    |
+      | admin | test     | xls     |
+      | admin | test     | xlsx    |
+      | admin | test     | dat     |
+      | admin | test     | gif     |
+      | admin | test     | ppt     |
+      | admin | test     | txt     |
+      | admin | test     | zip     |
