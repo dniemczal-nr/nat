@@ -38,3 +38,24 @@ Feature: 00 A WLM Import Internal lists
       | Internal List CFT              |
       | List_of_subjects_with_Note_18  |
       | Moodys Watchlist               |
+
+
+    @customer_prerequisites
+  Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
+    Given I increment endofday by one for orgUnit code: "0306900000"
+    And I open NetReveal Environment
+    Given I set connection with BATCH server
+    And I set SFTP Channel connection with BATCH server
+    And I check the number of full screening signals today and store it
+    When I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
+    And I insert file "<filename>" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
+
+    Examples:
+      | filename                       | filepath                                  | orgunit    |
+      | ACCOUNT_STATUS_YYYYMMDD.txt    | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | BRANCH_YYYYMMDD.txt            | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | COUNTRY_YYYYMMDD.txt           | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | CURRENCY_YYYYMMDD.txt          | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | CUSTOMER_CATEGORY_YYYYMMDD.txt | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | CUSTOMER_STATUS_YYYYMMDD.txt   | ./testFiles/ispt3/background/common/ | 0306900000 |
+      | CUSTOMER_TYPE_YYYYMMDD.txt     | ./testFiles/ispt3/background/common/ | 0306900000 |
