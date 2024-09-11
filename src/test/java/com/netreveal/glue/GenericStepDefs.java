@@ -668,7 +668,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iEnterValueToTextFieldWithId("rbi-admin","base_UserCreateSection__base_Users_Login");
             iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Password");
             iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_ConfirmPassword");
-            iEnterValueToTextFieldWithId("System","base_UserCreateSection__base_Users_FirstName");
+            iEnterValueToTextFieldWithId("RbiSystem","base_UserCreateSection__base_Users_FirstName");
             iEnterValueToTextFieldWithId("User","base_UserCreateSection__base_Users_LastName");
             iEnterValueToTextFieldWithId("0","base_UserCreateSection__base_Users_PwdExpiryPeriod");
             iEnterValueToTextFieldWithId(Config.getUserDataDefaultPassword(),"base_UserCreateSection__base_Users_Memo");
