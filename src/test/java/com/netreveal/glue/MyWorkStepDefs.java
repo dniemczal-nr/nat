@@ -158,6 +158,15 @@ public class MyWorkStepDefs {
         createCasePage.fillCreateCaseFieldsAml(simpleSupport.getCreateCase());
     }
 
+    @Then("^I create ODD case with following data and save:$")
+    public void iCreateOddCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsOdd(simpleSupport.getCreateCase());
+    }
+
     @Then("I create WLM case with following data and save:")
     public void iCreateWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

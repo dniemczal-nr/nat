@@ -17,6 +17,8 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
+    private String caseNameXPath;
+
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
     }
@@ -105,7 +107,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
+    @FindBy(xpath = "//div[contains(@id,'bottomButtons')]//span[contains(@id,'Update')]"
+            + " | //span[contains(@id,'UPDATE')]")
     private WebElement updateCaseDetailsButton;
 
     @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
@@ -1411,44 +1414,17 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
-        int i = 2;
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementVisibility(casesSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            return false;
-        } else {
-            String caseName = scenarioDataContainer.getValue("caseName");
-            if (caseName.length() > 25) {
-                caseName = caseName.substring(0, 24);
-            }
-            waits.waitForElementVisibility(firstEntitiesRow);
-            String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + caseName + "')]";
-            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-            if (!isNextPagePresent) {
-                return utils.isElementPresent(By.xpath(path));
-            } else {
-                while (isNextPagePresent) {
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return utils.isElementPresent(By.xpath(path));
-                    }
-                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        nextPageButton.click();
-                        try {
-                            Thread.sleep(2000);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    isNextPagePresent = utils.isElementPresent(nextPageButton);
-                }
-            }
-            return utils.isElementPresent(By.xpath(path));
+        String caseName = scenarioDataContainer.getValue("caseName");
+        if (caseName.length() > 25) {
+            caseName = caseName.substring(0, 24);
         }
+        String caseNameXPath = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + caseName + "')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(caseNameXPath));
+        while (!isPresent && goToNextPageIfExists()) {
+            waits.waitForElementVisibility(getHeader());
+            isPresent = utils.isElementPresent(By.xpath(caseNameXPath));
+        }
+        return isPresent;
     }
 
     public boolean isRememberedCaseNamePresent() {

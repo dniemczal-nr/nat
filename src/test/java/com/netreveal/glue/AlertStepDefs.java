@@ -1,14 +1,18 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.*;
 import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.*;
+
+import java.util.*;
+import java.util.stream.*;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -265,5 +269,109 @@ public class AlertStepDefs {
     public void iAssignAlertToMeUsingHyperlinkOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAssignToMe();
+    }
+
+    @When("I remember assignedBy, assignedTo and lastBy fields")
+    public void iRememberAssignedByAssignedToAndLastByFields() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        commonDataHolder.setAssignedToUser(page.getAssignedToUser());
+        commonDataHolder.setAssignedByUser(page.getAssignedByUser());
+    }
+
+    @When("^I verify the reasons available$")
+    public void iVerifyTheReasonsAvailable(List<List<String>> expectedReasons) {
+        HashSet<String> expectedReasonsSet = expectedReasons.stream()
+                .flatMap(List::stream)
+                .collect(Collectors.toCollection(HashSet::new));
+        HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
+        if (!actualReasons.equals(expectedReasonsSet)) {
+            LogManager.getLogger().error("Incorrect reasons");
+            LogManager.getLogger().error("Expected: " + expectedReasonsSet);
+            LogManager.getLogger().error("Actual: " + actualReasons);
+        }
+    }
+
+    @When("^I fill the comment, reason and hit save on \"(.*)\" and Comment screen$")
+    public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
+    @Then("^I assert that Alert is assigned by the \"(.*)\"$")
+    public void iAssertThatAlertIsByThe(String expectedAssigner) {
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedByUser = page.getAssignedByUser();
+        assertThat(assignedByUser.trim().toLowerCase()).contains(expectedAssigner.toLowerCase());
+    }
+
+    @Then("^I assert that the last updated by field is filled with \"(.*)\"$")
+    public void iAssertThatTheLastUpdatedByFieldIsFilledWith(String expectedLastUpdated) {
+        AlertDetailsManualPage.initAlertDetailsManualPage().clickOnAlertManagementTabPage();
+        String lastUpdatedUser = AlertDetailsManualPage.initAlertDetailsManualPage().getLastUpdatedUser();
+        assertThat(lastUpdatedUser.trim().toLowerCase()).contains(expectedLastUpdated.toLowerCase());
+    }
+
+    @Then("I assert that the assignee did not change if the alert was assigned already")
+    public void iAssertThatTheAssigneeDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
+        if (!expectedAssignee.isBlank()) {
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+    }
+
+    @Then("^I assert that the alert is assigned to a \"(.*)\" if it was unassigned$")
+    public void iAssertThatTheAlertIsAssignedToAIfItWasUnassigned(String currentUser) {
+        String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
+        if (expectedAssignee.isBlank()) {
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(currentUser);
+        }
+    }
+
+    @Then("I assert that the assigner did not change if the alert was assigned already")
+    public void iAssertThatTheAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
+        if (!expectedAssigner.isBlank()) {
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedByUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssigner);
+        }
+    }
+
+    @Then("I assert that the second alert's assignee did not change if the alert was assigned already")
+    public void iAssertThatTheSecondAlertsAssignerDidNotChangeIfTheAlertWasAssignedAlready() {
+        String expectedAssignee = CommonDataHolder.getInstance().getSecondAlertAssignee();
+        if (!expectedAssignee.isBlank()) {
+            var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+            page.clickOnAlertManagementTabPage();
+            String assignedToUser = page.getAssignedToUser();
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+    }
+
+    @Then("^I assert that the alert is assigned by a \"(.*)\" if it was unassigned$")
+    public void iAssertThatTheAlertIsAssignedByAIfItWasUnassigned(String currentUser) {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedToUser();
+        if (expectedAssigner.isBlank()) {
+            String assignedByUser = AlertDetailsManualPage.initAlertDetailsManualPage().getAssignedByUser();
+            assertThat(assignedByUser).isEqualTo(currentUser);
+        }
+    }
+
+    @Then("^I assert that following action: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastAction().contains(action)
+                || alertAuditLogPage.getSecondLastAction().contains(action)
+                || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
     }
 }

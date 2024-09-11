@@ -314,4 +314,28 @@ public class RemoteServerOperations {
                 return null;
         }
     }
+
+    public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
+        setConnection(username, host, port, privateKeyPath);
+        try {
+            ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel.setCommand(command);
+            execChannel.setPty(false);
+            execChannel.connect();
+            StringBuilder outputBuffer = new StringBuilder();
+            ((ChannelExec) execChannel).setCommand(command);
+            InputStream commandOutput = execChannel.getInputStream();
+            int readByte = commandOutput.read();
+            while (readByte != 0xffffffff) {
+                outputBuffer.append((char) readByte);
+                readByte = commandOutput.read();
+            }
+            execChannel.disconnect();
+            session.disconnect();
+            return outputBuffer.toString();
+        } catch (JSchException | IOException ex) {
+            ex.printStackTrace();
+            return null;
+        }
+    }
 }

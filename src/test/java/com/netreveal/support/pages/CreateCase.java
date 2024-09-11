@@ -5,6 +5,7 @@ public class CreateCase {
     private String description;
     private String domainType;
     private String orgUnit;
+    private String dueDate;
 
     public String getName() {
         return name;
@@ -22,6 +23,10 @@ public class CreateCase {
         return orgUnit;
     }
 
+    public String getDueDate() {
+        return dueDate;
+    }
+
     public void setValues(String field, String value) {
         switch (field) {
             case "Name":
@@ -35,6 +40,9 @@ public class CreateCase {
                 break;
             case "Organization Unit":
                 orgUnit = value;
+                break;
+            case "Due Date":
+                dueDate = value;
                 break;
             default:
                 break;

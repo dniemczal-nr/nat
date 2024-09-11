@@ -404,4 +404,17 @@ public class Config {
     public static String getJenkinsBuildInfo() {
         return jenkinsBuildInfo;
     }
+
+    public static String getCustomersTemplateBatch() {
+        return sCustomerTemplateBatch;
+    }
+
+    public static String getFullHostname(String host) {
+        switch (host) {
+            case "BATCH":
+                return getBatchServerHost(0);
+            default:
+                return null;
+        }
+    }
 }

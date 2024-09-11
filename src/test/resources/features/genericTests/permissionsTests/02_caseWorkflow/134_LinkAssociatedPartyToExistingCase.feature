@@ -22,6 +22,7 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
     And I get first Associated Party Name on Associated Parties Page
     And I select first Associated Party checkbox on Associated Parties Page
     And I link Associated Party to existing Case on Associated Parties Page (Mass Action)
+    And I am getting Case Name on Case Details Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
     And I select first entity checkbox on Case Details Page
