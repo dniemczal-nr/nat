@@ -1,0 +1,6 @@
+RETAIL|Retail
+RESPONDENT|Respondent
+SUBCUSTOMER|Sub-Customer
+CONDUCTOR|Conductor
+CONNECTED_PARTY|Connected Party
+PROSPECT|Prospect
