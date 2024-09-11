@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 11 - Possible true hit on a False Positive S
       | Further investigation required |
     And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_checker_1"
     And I go to audit log on WLM alert

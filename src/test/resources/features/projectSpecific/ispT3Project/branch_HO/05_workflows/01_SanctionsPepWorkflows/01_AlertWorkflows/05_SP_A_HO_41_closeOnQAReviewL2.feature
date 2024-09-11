@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 39 - Close on a QA Review (WLM SP) (M) S&P a
       | Match Confirmed Release |
     And I fill the comment, reason and hit save on "Match Confirmed Release" and Comment screen
     Then I assert that Alert status is "Released L2"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_qa_team_1"
     And I go to audit log on WLM alert

@@ -71,7 +71,7 @@ Feature: 05 SP Alert HO Workflows - 25 - Release L1 on an Assigned S&P alert (ke
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Release L1"
-    And I assert that following reason: "Other" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "Released L1 (M)"
 
     Examples:

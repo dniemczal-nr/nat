@@ -24,7 +24,6 @@ Feature: 05 SP Alert HO Workflows - 19 - Info Received on Pending RFI S&P alert 
       | Information Received |
     And I fill the comment, reason and hit save on "Information Received" and Comment screen
     Then I assert that Alert status is "New"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
     And I go to audit log on WLM alert

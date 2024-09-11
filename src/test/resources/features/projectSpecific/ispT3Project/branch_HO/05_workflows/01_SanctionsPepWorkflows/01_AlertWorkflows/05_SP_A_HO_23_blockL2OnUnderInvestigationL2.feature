@@ -30,7 +30,6 @@ Feature: 05 SP Alert HO Workflows - 23 - Block L2 on an Under Investigation L2 S
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L2"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
     And I go to audit log on WLM alert

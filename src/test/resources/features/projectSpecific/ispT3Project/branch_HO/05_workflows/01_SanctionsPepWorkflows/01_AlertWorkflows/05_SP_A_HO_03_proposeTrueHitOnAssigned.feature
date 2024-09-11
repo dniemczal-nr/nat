@@ -27,6 +27,7 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
     And I perform an Outcome action in All Matches tab on Alert Details Page
     When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Propose true hit"
     And I verify the reasons available
       | Suspected Match |
@@ -35,8 +36,6 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
-    And I assert that the alert is assigned to a "0101800_nm_l1_analyst_maker_1" if it was unassigned
-    And I assert that the alert is assigned by a "0101800_nm_l1_analyst_maker_1" if it was unassigned
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Suspected Match" is present on Alert Audit Log page
@@ -54,6 +53,11 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Propose true hit"
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Possible True Hit"

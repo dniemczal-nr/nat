@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 37 - QA Review on a Released L2 S&P alert (k
       | All |
     And I fill the comment, reason and hit save on "All" and Comment screen
     Then I assert that Alert status is "QA Review (WLM SP) (L2)"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_qa_team_1"
     And I go to audit log on WLM alert

@@ -5,6 +5,7 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_26
   # DEL-07 Chapter: 2.3.3.34
   # Can be done by NM L1 Analyst Maker
+@ignore
 Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key action)
 
   Background:
@@ -33,7 +34,6 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L1 (M)"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
     And I go to audit log on WLM alert

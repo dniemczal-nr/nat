@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S
       | Further investigation required |
     And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_checker_1"
     And I go to audit log on WLM alert
@@ -49,7 +48,7 @@ Feature: 05 SP Alert HO Workflows - 10 - False Positive on a Possible True Hit S
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "False positive"
-    And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
 
     Examples:

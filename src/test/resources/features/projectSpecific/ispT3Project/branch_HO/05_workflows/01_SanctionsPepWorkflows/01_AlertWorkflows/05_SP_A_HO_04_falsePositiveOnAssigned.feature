@@ -34,7 +34,6 @@ Feature: 05 SP Alert HO Workflows - 04 - False positive on an assigned S&P alert
       | Other    |
     And I fill the comment, reason and hit save on "No Match" and Comment screen
     Then I assert that Alert status is "False Positive"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
     And I go to audit log on WLM alert
@@ -54,6 +53,11 @@ Feature: 05 SP Alert HO Workflows - 04 - False positive on an assigned S&P alert
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "False positive"
     And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "False Positive"

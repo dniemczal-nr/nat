@@ -348,7 +348,9 @@ public class TestFilesStepDefs {
     @Then("^I save the alert ID in the file \"([^\"]*)\"$")
     public void iSaveTheAlertIDInTheFile(String filename) {
         String content;
-        content = AlertDetailsManualPage.initAlertDetailsManualPage().getAlertIdFromAlertManagement();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        content = page.getAlertIdFromAlertManagement();
         testDataHandler.createNewFile(".", filename, content);
     }
 

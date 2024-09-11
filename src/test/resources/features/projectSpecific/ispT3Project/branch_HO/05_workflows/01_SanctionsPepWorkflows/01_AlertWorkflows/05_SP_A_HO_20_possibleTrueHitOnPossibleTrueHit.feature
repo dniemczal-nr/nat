@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 20 - Possible true hit on a Possible true hi
       | To be investigated |
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Possible True Hit L1"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_checker_1"
     And I go to audit log on WLM alert

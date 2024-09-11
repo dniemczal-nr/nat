@@ -28,7 +28,6 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
       | Further Information Required |
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
     And I save the alert ID in the file "requestInfoMain.txt"

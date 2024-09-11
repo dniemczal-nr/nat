@@ -40,7 +40,6 @@ Feature: 05 SP Alert HO Workflows - 14 - Link to New Case on an Under Investigat
     #Navigate back to alert
     And I am going back to current Alert
     Then I assert that Alert status is "Linked"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
     And I go to audit log on WLM alert

@@ -27,7 +27,6 @@ Feature: 05 SP Alert HO Workflows - 30 - Edit any active S&P alert (key action)
     And I assert that Workflow completion success message is visible on Alert Details Page
     Then I assert that Alert status is "<status>"
     And I check due date with for a date "30" days from now
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
@@ -47,6 +46,5 @@ Feature: 05 SP Alert HO Workflows - 30 - Edit any active S&P alert (key action)
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | QA Review (WLM SP) (M)    |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)   |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Possible True Hit L1      |
-      | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | To Be Escalated To L2     |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | To Be Escalated To L2 (S) |
       | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2    |

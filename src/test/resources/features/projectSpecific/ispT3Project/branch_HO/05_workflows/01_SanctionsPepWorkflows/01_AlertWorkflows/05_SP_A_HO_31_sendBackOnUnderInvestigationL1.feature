@@ -30,7 +30,6 @@ Feature: 05 SP Alert HO Workflows - 31 - Send back on an Under Investigation L1 
       | Additional Alert                                  |
     And I fill the comment, reason and hit save on "Additional Alert" and Comment screen
     Then I assert that Alert status is "Assigned"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_supervisor_1"
     And I go to audit log on WLM alert

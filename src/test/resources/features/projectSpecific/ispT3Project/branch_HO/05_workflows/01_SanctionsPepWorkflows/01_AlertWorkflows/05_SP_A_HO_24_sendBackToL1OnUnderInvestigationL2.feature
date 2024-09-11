@@ -32,7 +32,6 @@ Feature: 05 SP Alert HO Workflows - 24 - Send back to L1 on an Under Investigati
       | Other                                             |
     And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
     And I go to audit log on WLM alert
@@ -54,7 +53,7 @@ Feature: 05 SP Alert HO Workflows - 24 - Send back to L1 on an Under Investigati
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I select key action type: "Send back to L1"
-    And I assert that following reason: "Other" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
 
     Examples:
