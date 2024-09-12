@@ -31,9 +31,9 @@
             <Zone></Zone>
             <City></City>
             <PostalCode></PostalCode>
-            <CountryOfResidence>AF</CountryOfResidence>
-            <CountryOfOrigin>AF</CountryOfOrigin>
-            <NationalityCode>AF</NationalityCode>
+            <CountryOfResidence>FR</CountryOfResidence>
+            <CountryOfOrigin>FR</CountryOfOrigin>
+            <NationalityCode>FR</NationalityCode>
             <PlaceofBirth></PlaceofBirth>
             <GenderCode></GenderCode>
             <PrimeBranchId></PrimeBranchId>
@@ -140,8 +140,8 @@
             <NoPrePaidCards></NoPrePaidCards>
             <NoSafeDepositBoxes></NoSafeDepositBoxes>
             <KycQuestionareFlag></KycQuestionareFlag>
-            <ActiveClientFlag></ActiveClientFlag>
-            <RealClientFlag></RealClientFlag>
+            <ActiveClientFlag>Y</ActiveClientFlag>
+            <RealClientFlag>Y</RealClientFlag>
             <FiscalCode></FiscalCode>
             <CashTurnover></CashTurnover>
             <NomineeShareholder></NomineeShareholder>
