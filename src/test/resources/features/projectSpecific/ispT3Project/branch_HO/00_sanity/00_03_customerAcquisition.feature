@@ -16,6 +16,7 @@ Feature: 00 Sanity - 03 - Batch customer acquisition
     When I increment endofday by one for orgUnit code: "0306900000"
     And I read and store date from endofday file from BATCH server for orgUnit code: "0306900000"
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into "0306900000" orgunit directory
+    And I check the number of delta screening signals from last 12 hours and store it
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
     When I create empty CCL file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" and save it
     And I increment endofday by one for orgUnit code: "0306900000"
