@@ -6,6 +6,7 @@
 
 Feature: 00 A WLM Import Internal lists
 
+  @wlm_list_uploads
   Scenario Outline: Internal lists upload - necessary to build indexes
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server

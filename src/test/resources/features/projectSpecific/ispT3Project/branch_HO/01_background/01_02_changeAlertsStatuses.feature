@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@T3_01_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Background
-@ISPT3_branch_HO_background
-@ISPT3_branch_HO_background_01_02
+@ISPT3_branch_HO_01_background
+@ISPT3_branch_HO_01_background_01_02
 
 Feature: 01 Background - 02 - Change alerts statuses for testing purposes
 
