@@ -17,5 +17,11 @@ Feature: 00 Sanity - 03 - Batch customer acquisition
     And I read and store date from endofday file from BATCH server for orgUnit code: "0306900871"
     And I insert file "CUSTOMERS_YYYYMMDD.txt" from "./" with correct end of day into "0306900871" orgunit directory
     And I delete the file "CUSTOMERS_YYYYMMDD.txt" from "./"
-    And I wait here for: "120" seconds
+    When I create empty CCL file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" and save it
+    And I increment endofday by one for orgUnit code: "0306900871"
+    And I read and store date from endofday file from BATCH server for orgUnit code: "0306900871"
+    And I insert file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./" with correct end of day into "0306900871" orgunit directory
+    And I delete the file "CUSTOMER_CUSTOMER_LINK_YYYYMMDD.txt" from "./"
+    Then I wait to have number of deleted delta signals increased by "1" than stored for "1800" seconds
     And The remembered customer is present in Customers table
+    And The remembered customer has an open alert

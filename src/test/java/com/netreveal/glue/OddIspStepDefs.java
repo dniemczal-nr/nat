@@ -35,6 +35,18 @@ public class OddIspStepDefs {
         }
     }
 
+    @Then("^The remembered customer has an open alert")
+    public void theRememberedCustomerHasAnOpenAlert() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'", customerId);
+        String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        int alert_count = Integer.parseInt(results);
+        if (alert_count < 1) {
+            throw (new AssertionError("Alerts not generated for the customer %s".formatted(CommonDataHolder.getInstance().getCustomerId())));
+        }
+    }
+
     @Given("The saved customer is present in Customers table")
     public void theSavedCustomerIsPresentInCustomersTable() throws Exception {
         theCustomerIsPresentInCustomersTable(CommonDataHolder.getInstance().getCustomerId());
