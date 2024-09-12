@@ -9,7 +9,7 @@ Feature: 05 SP Alert HO Workflows - 09 - Reopen on a QA Review S&P alert (key ac
 
   Background:
     Given I open NetReveal Environment
-
+@temp_09
   Scenario: Testing the Reopen a QA Review alert (key action) workflow as a user that has the access to it
     When I log into NetReveal as "0101800_nm_qa_team_1"
     And I am on Main Menu

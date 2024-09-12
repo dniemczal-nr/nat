@@ -67,7 +67,7 @@ Feature: 05 SP Alert HO Workflows - 28 - Assign to L2 a To Be Escalated to L2 (S
       | field           | value                     |
       | Alert ID        | WS%                       |
       | Active/Inactive | Active                    |
-      | Status          | To Be Escalated to L2 (S) |
+      | Status          | To Be Escalated To L2 (S) |
       | Type/Sub-Type   | Sanctions & PEP           |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L2" action is absent or not clickable

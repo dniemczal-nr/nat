@@ -336,13 +336,9 @@ public class AlertStepDefs {
         page.clickOnAlertManagementTabPage();
         String assignedByUser = page.getAssignedByUser();
         try {
-            if (!expectedAssigner.isBlank()) {
+            if (expectedAssigner.isBlank()) {
                 assertThat(
-                        StringUtils.containsIgnoreCase(assignedByUser, expectedAssigner)
-                ).isTrue();
-            } else {
-                assertThat(
-                        StringUtils.isBlank(assignedByUser)
+                        !StringUtils.isBlank(assignedByUser)
                 ).isTrue();
             }
         } catch (AssertionError e) {

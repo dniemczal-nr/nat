@@ -35,7 +35,7 @@ Feature: 05 SP Alert HO Workflows - 31 - Send back on an Under Investigation L1 
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Additional Alert" is present on Alert Audit Log page
-    And I assert that following action: "Send Back" is present on Alert Audit Log page
+    And I assert that following action: "Send back" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform Send back on an Under Investigation L1 Alert (key action)
     When I log into NetReveal as "<user>"
@@ -50,7 +50,7 @@ Feature: 05 SP Alert HO Workflows - 31 - Send back on an Under Investigation L1 
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Send back"
-    And I assert that following reason: "Additional Alert" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Additional Alert" and Comment screen
     Then I assert that Alert status is "Assigned"
 
     Examples:

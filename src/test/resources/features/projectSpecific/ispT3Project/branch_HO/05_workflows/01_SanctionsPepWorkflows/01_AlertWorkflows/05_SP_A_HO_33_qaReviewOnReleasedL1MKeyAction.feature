@@ -23,7 +23,6 @@ Feature: 05 SP Alert HO Workflows - 33 - QA Review on a Released L1 (M) S&P aler
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "QA Review"
     And I verify the reasons available
       | All |
     And I fill the comment, reason and hit save on "All" and Comment screen

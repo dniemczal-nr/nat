@@ -68,7 +68,7 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
       | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP) (M)    | QAReviewWLMSPM1.txt       |
       | 0101800_nm_l1_analyst_maker_1   | QA Review (WLM SP) (L2)   | QAReviewWLMSPL21.txt      |
       | 0101800_nm_l1_analyst_maker_1   | Possible True Hit L1      | PossibleTrueHitL1.txt     |
-      | 0101800_nm_l1_analyst_maker_1   | To Be Escalated to L2 (S) | ToBeEscalatedtoL2S1.txt   |
+      | 0101800_nm_l1_analyst_maker_1   | To Be Escalated To L2 (S) | ToBeEscalatedtoL2S1.txt   |
       | 0101800_nm_l1_analyst_maker_1   | Under Investigation L2    | UnderInvestigationL21.txt |
 
 

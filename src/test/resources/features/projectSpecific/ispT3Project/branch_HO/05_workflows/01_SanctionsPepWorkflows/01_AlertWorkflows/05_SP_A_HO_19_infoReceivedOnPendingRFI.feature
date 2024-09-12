@@ -40,7 +40,7 @@ Feature: 05 SP Alert HO Workflows - 19 - Info Received on Pending RFI S&P alert 
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I select key action type: "Info Received"
-    And I assert that following reason: "Information Received" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "Information Received" and Comment screen
     Then I assert that Alert status is "<status>"
 
     Examples:
