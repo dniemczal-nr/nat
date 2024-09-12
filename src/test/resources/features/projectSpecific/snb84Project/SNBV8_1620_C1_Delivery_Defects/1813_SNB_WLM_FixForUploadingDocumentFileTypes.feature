@@ -38,7 +38,7 @@ Feature: Fix for uploading document file types
       | admin | test     | doc     |
       | admin | test     | bmp     |
       | admin | TEST     | jpg     |
-      | admin | test     | png     |
+      | admin | TEST     | png     |
       | admin | test     | pptx    |
       | admin | test     | xls     |
       | admin | test     | xlsx    |
