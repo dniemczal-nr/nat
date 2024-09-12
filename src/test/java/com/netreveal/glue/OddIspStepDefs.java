@@ -41,8 +41,8 @@ public class OddIspStepDefs {
         String customerId = CommonDataHolder.getInstance().getCustomerId();
         String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'", customerId);
         String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
-        int alert_count = Integer.parseInt(results);
-        if (alert_count < 1) {
+        int alertCount = Integer.parseInt(results);
+        if (alertCount < 1) {
             throw (new AssertionError("Alerts not generated for the customer %s".formatted(CommonDataHolder.getInstance().getCustomerId())));
         }
     }
