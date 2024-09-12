@@ -63,7 +63,7 @@ eof_disp
 
 fi
 
-if [ "$2" = "5" ]; then
+if [ "$2" = "6" ]; then
 sqlplus -s $db_login << eof_disp > log_beast_file_$$.log
 
 @/home/ec2-user/IDC_39872_postimport_cleanup92_v1.sql
