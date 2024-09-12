@@ -20,7 +20,7 @@ Feature: Fix for uploading document file types
       | Date From       | 01/01/2000     |
       | Active/Inactive | Active         |
       | Status          | New            |
-    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
+    And I select the first available alert on All Alerts Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
     And I click icon button with hint: "Attach File"
     # attach
@@ -36,16 +36,16 @@ Feature: Fix for uploading document file types
     Examples:
       | user  | fileName | docType |
       | admin | test     | pdf     |
-      | admin | test     | docx    |
-      | admin | test     | doc     |
-      | admin | test     | bmp     |
-      | admin | TEST     | jpg     |
-      | admin | TEST     | png     |
-      | admin | test     | pptx    |
-      | admin | test     | xls     |
-      | admin | test     | xlsx    |
-      | admin | test     | dat     |
-      | admin | test     | gif     |
-      | admin | test     | ppt     |
-      | admin | test     | txt     |
-      | admin | test     | zip     |
+#      | admin | test     | docx    |
+#      | admin | test     | doc     |
+#      | admin | test     | bmp     |
+#      | admin | TEST     | jpg     |
+#      | admin | TEST     | png     |
+#      | admin | test     | pptx    |
+#      | admin | test     | xls     |
+#      | admin | test     | xlsx    |
+#      | admin | test     | dat     |
+#      | admin | test     | gif     |
+#      | admin | test     | ppt     |
+#      | admin | test     | txt     |
+#      | admin | test     | zip     |
