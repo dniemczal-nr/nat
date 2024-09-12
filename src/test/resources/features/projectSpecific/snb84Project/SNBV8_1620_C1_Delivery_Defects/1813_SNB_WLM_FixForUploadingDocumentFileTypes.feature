@@ -24,7 +24,9 @@ Feature: Fix for uploading document file types
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
     And I click icon button with hint: "Attach File"
     # attach
-    And I attach document with name "<fileName>.<docType>" on Alert Details Page
+    And I attach document with name "<fileName>.<docType>" without clicking Save button on Alert Details Page
+    Then I assert that Error message "There was an error uploading the file: <fileName>.<docType>" is not visible on Alert Details Page
+    When I click button with label: "Save"
     And I get first attached document name on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
     # delete
