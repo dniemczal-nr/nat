@@ -2144,7 +2144,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | My Work->Get Next SP Alert                                               | TRUE  | False |
       | My Work->My Cases                                                        | TRUE  | True  |
       | My Work->My Cases->My Active Cases                                       | TRUE  | False |
-      | My Work->My Cases->Create Case                                           | TRUE  | False |
+      | My Work->My Cases->Create Case                                           | FALSE | False |
       | My Work->My Minor Groups                                                 | TRUE  | True  |
       | My Work->My Minor Groups->My Minor Groups                                | TRUE  | False |
       | My Work->My Minor Groups->Create Minor Group                             | TRUE  | False |
