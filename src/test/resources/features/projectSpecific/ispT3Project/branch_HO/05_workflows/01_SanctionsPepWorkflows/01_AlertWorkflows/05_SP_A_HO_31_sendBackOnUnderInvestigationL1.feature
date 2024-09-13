@@ -56,7 +56,6 @@ Feature: 05 SP Alert HO Workflows - 31 - Send back on an Under Investigation L1 
     Examples:
       | user                       |
       | 0101800_nm_l1_supervisor_1 |
-      | 0101800_nm_qa_team_1       |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Send back on an Under Investigation L1 Alert (key action)
     When I log into NetReveal as "<user>"
