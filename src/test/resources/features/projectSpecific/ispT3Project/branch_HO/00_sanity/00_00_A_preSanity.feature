@@ -47,7 +47,6 @@ Feature: 00 A WLM Import Internal lists
     And I open NetReveal Environment
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
-    And I check the number of full screening signals today and store it
     When I read and store date from endofday file from BATCH server for orgUnit code: "<orgunit>"
     And I insert file "<filename>" from "<filepath>" with correct end of day into "<orgunit>" orgunit directory
 

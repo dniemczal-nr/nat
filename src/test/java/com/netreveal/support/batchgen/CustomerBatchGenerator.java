@@ -45,4 +45,13 @@ public final class CustomerBatchGenerator extends BaseBatchGenerator {
         editField(field3.getValue(), id);
         CommonDataHolder.getInstance().setCustomerId(id);
     }
+
+    public void randomizeIds(String prefix) {
+        CustomersFields field1 = CustomersFields.CUSTOMERSOURCEUNIQUEID;
+        CustomersFields field2 = CustomersFields.CUSTOMERSOURCEREFID;
+        String id = prefix + RandomStringUtils.randomAlphanumeric(16);
+        editField(field1.getValue(), id);
+        editField(field2.getValue(), id);
+        CommonDataHolder.getInstance().setCustomerId(id);
+    }
 }

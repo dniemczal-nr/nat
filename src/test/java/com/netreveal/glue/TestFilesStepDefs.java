@@ -322,7 +322,7 @@ public class TestFilesStepDefs {
                                                                               String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
-        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        batchGenerator.randomizeIds(prefix);
         batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
         CommonDataHolder.getInstance().setOrgUnit(orgunit);
         String row = batchGenerator.buildRow();
