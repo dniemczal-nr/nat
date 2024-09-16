@@ -25,7 +25,7 @@ Feature: Testing Country of incorporation risk scenario
       | 80007   | AF      | KAFKA-REQUEST | 1500  | C    |
       | 80031   | FR      | KAFKA-REQUEST | 0     | P    |
       | 80031   | AF      | KAFKA-REQUEST | 0     | P    |
-      | 80031   | AF      | KAFKA-REQUEST | 1500  | C    |
+      | 80031   | AF      | KAFKA-REQUEST | 55000 | C    |
       | 00038   | FR      | KAFKA-REQUEST | 0     | P    |
       | 00038   | AF      | KAFKA-REQUEST | 0     | P    |
       | 00038   | AF      | KAFKA-REQUEST | 1500  | C    |

@@ -27,5 +27,5 @@ Feature: Testing Offshore companies in the ownership structure risk scenario
       | 00038   | Y            | KAFKA-REQUEST | 0     | C    |
       | 00038   | N            | KAFKA-REQUEST | 0     | C    |
       | 80031   | Y            | KAFKA-REQUEST | 0     | P    |
-      | 80031   | Y            | KAFKA-REQUEST | 1     | C    |
+      | 80031   | Y            | KAFKA-REQUEST | 55000 | C    |
       | 80031   | N            | KAFKA-REQUEST | 0     | C    |

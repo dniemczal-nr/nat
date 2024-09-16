@@ -4,7 +4,7 @@
 @IspRtdeRt
 @35compliance3
 
-Feature: Testing Compliance risk 2 scenario
+Feature: Testing Compliance risk 3 scenario
 
   Scenario Outline: I send an OB message and verify Compliance risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -24,8 +24,8 @@ Feature: Testing Compliance risk 2 scenario
       | 80007   | Y          | KAFKA-REQUEST | 0     | C    |
       | 80007   | Y          | KAFKA-REQUEST | 0     | P    |
       | 80007   | N          | KAFKA-REQUEST | 0     | P    |
-      | 80031   | Y          | KAFKA-REQUEST | 55000 | C    |
-      | 80031   | Y          | KAFKA-REQUEST | 55000 | P    |
+      | 80031   | Y          | KAFKA-REQUEST | 0     | C    |
+      | 80031   | Y          | KAFKA-REQUEST | 0     | P    |
       | 80031   | N          | KAFKA-REQUEST | 0     | P    |
       | 00038   | Y          | KAFKA-REQUEST | 0     | C    |
       | 00038   | Y          | KAFKA-REQUEST | 0     | P    |

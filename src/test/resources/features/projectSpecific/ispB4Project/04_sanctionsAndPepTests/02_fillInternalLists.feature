@@ -15,7 +15,7 @@ Feature: 02 WLM Import Internal lists
       | ListFile                                                                    | RemoteDirectory                                                                          | FlagFile                                                                         |
       | ./testFiles/isp/wlmsp/internalLists/InternalCFT.txt                         | /opt/netreveal_batch/conf/wlm/listImport/Internal List CFT@default                       | ./testFiles/isp/wlmsp/internalLists/InternalCFT.txt.flag                         |
       | ./testFiles/isp/wlmsp/internalLists/ISPSLOBadGuys.txt                       | /opt/netreveal_batch/conf/wlm/listImport/ISP SLO Bad Guys@default                        | ./testFiles/isp/wlmsp/internalLists/ISPSLOBadGuys.txt.flag                       |
-      | ./testFiles/isp/wlmsp/internalLists/PBZGroupSAR.txt                         | /opt/netreveal_batch/conf/wlm/listImport/PBZ Group SAR@default                           | ./testFiles/isp/wlmsp/internalLists/PBZGroupSAR.txt.flag                         |
+      | ./testFiles/isp/wlmsp/internalLists/ISP SLO - PBZ Group SAR.txt             | /opt/netreveal_batch/conf/wlm/listImport/ISP SLO - PBZ Group SAR@default                 | ./testFiles/isp/wlmsp/internalLists/ISP SLO - PBZ Group SAR.txt.flag             |
       | ./testFiles/isp/wlmsp/internalLists/frozen.txt                              | /opt/netreveal_batch/conf/wlm/listImport/EU Frozen@default                               | ./testFiles/isp/wlmsp/internalLists/frozen.txt.flag                              |
       | ./testFiles/isp/wlmsp/internalLists/note18.txt                              | /opt/netreveal_batch/conf/wlm/listImport/List of subjects with Note 18@default           | ./testFiles/isp/wlmsp/internalLists/note18.txt.flag                              |
       | ./testFiles/isp/wlmsp/internalLists/BadGuysallIntesaSanpaoloFP.txt          | /opt/netreveal_batch/conf/wlm/listImport/Bad Guys all IntesaSanpaolo FP@default          | ./testFiles/isp/wlmsp/internalLists/BadGuysallIntesaSanpaoloFP.txt.flag          |
@@ -38,7 +38,7 @@ Feature: 02 WLM Import Internal lists
       | ListName                                |
       | Bad Guys all IntesaSanpaolo FP          |
       | Internal List CFT                       |
-      | PBZ Group SAR                           |
+      | ISP SLO - PBZ Group SAR                 |
       | List of subjects with Note 18           |
       | EU Frozen                               |
       | ISP SLO Bad Guys                        |
