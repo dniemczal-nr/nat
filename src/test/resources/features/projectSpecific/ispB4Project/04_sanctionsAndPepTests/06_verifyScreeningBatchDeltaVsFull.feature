@@ -234,21 +234,9 @@ Feature: 06 Verify if customer has relevant match against delta checks
       | NAT_6_5_2_1_P01_CIB    | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
       | NAT_6_5_2_1_P01_ISPRO  | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
       | NAT_6_5_2_1_P01_ISPSLO | Delta Subject Name against Bad guys all IntesaSanpaolo FP                                          |
-      | NAT_6_5_3_1_P01_BIB    | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_1_P01_CIB    | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_1_P01_ISPRO  | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
       | NAT_6_5_3_1_P01_ISPSLO | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_1_P02_BIB    | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_1_P02_CIB    | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_1_P02_ISPRO  | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
       | NAT_6_5_3_1_P02_ISPSLO | Delta Entity Subject Name matches against ISP SLO – PBZ Group SAR                                  |
-      | NAT_6_5_3_3_P01_BIB    | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
-      | NAT_6_5_3_3_P01_CIB    | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
-      | NAT_6_5_3_3_P01_ISPRO  | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
       | NAT_6_5_3_3_P01_ISPSLO | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
-      | NAT_6_5_3_3_P02_BIB    | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
-      | NAT_6_5_3_3_P02_CIB    | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
-      | NAT_6_5_3_3_P02_ISPRO  | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
       | NAT_6_5_3_3_P02_ISPSLO | Delta Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                     |
       | NAT_6_5_4_1_P01_BIB    | Delta Entity Subject Name against EU Frozen                                                        |
       | NAT_6_5_4_1_P01_CIB    | Delta Entity Subject Name against EU Frozen                                                        |

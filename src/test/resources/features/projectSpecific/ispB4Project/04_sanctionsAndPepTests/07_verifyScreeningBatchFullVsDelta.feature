@@ -232,21 +232,9 @@ Feature: 07 Verify if customer has relevant match against full checks
       | NAT_6_5_2_1_P01_CIB    | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
       | NAT_6_5_2_1_P01_ISPRO  | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
       | NAT_6_5_2_1_P01_ISPSLO | Full Subject Name against Bad guys all IntesaSanpaolo FP                                       |
-      | NAT_6_5_3_1_P01_BIB    | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_1_P01_CIB    | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_1_P01_ISPRO  | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
       | NAT_6_5_3_1_P01_ISPSLO | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_1_P02_BIB    | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_1_P02_CIB    | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_1_P02_ISPRO  | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
       | NAT_6_5_3_1_P02_ISPSLO | Full Entity Subject Name matches against ISP SLO – PBZ Group SAR                               |
-      | NAT_6_5_3_3_P01_BIB    | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
-      | NAT_6_5_3_3_P01_CIB    | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
-      | NAT_6_5_3_3_P01_ISPRO  | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
       | NAT_6_5_3_3_P01_ISPSLO | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
-      | NAT_6_5_3_3_P02_BIB    | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
-      | NAT_6_5_3_3_P02_CIB    | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
-      | NAT_6_5_3_3_P02_ISPRO  | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
       | NAT_6_5_3_3_P02_ISPSLO | Full Individual Subject Name with DOB matches against ISP SLO – PBZ Group SAR                  |
       | NAT_6_5_4_1_P01_BIB    | Full Entity Subject Name against EU Frozen                                                     |
       | NAT_6_5_4_1_P01_CIB    | Full Entity Subject Name against EU Frozen                                                     |
