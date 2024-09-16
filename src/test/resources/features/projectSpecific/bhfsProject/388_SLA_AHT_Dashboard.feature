@@ -12,7 +12,7 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: WLM Alerts Dashboard
+  Scenario Outline: WLM Alerts Dashboard Permission
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Dashboards->Alert Performance Dashboard"
@@ -21,3 +21,40 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     Examples:
       | user    |
       | admin   |
+
+  Scenario Outline: WLM Alerts Dashboard Elements Check
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Alert Performance Dashboard"
+    Then I assert that the title of the page contains: "Alert Performance Dashboard"
+    And I see text: "Created Between" in: ""
+    And I see text: "Closed Between" in: ""
+    And I see text: "Active/Inactive" in: ""
+    When I click element by text: "Clear"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    And I click element by text: "Search"
+    Then I see text: "Percentage of Alerts within SLA" in: ""
+    And I see text: "Average Handling Time by Orgunit" in: ""
+    And I see text: "Percentage of Alerts with 'Re-work' Performed" in: ""
+    And I see text: "Average Handling Time by Type/Sub-Type" in: ""
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: WLM Alerts Dashboard Filter Functionality
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Dashboards->Alert Performance Dashboard"
+    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I select value: "Active" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
+    And I click element by text: "Search"
+    And I click element with title: "Export to PNG"
+    And I click element by text: "Clear"
+    And I select value: "Inactive" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
+    And I click element by text: "Search"
+    And I click element with title: "Export to PNG"
+
+    Examples:
+      | user  |
+      | admin |
