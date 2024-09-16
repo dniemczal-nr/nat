@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
-@NetRevealSanity
+@NetRevealSanityZic
 @NetRevealLogin
 
 Feature: NetReveal login and logout test
