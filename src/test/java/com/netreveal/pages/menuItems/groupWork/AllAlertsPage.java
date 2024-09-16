@@ -76,7 +76,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Insurance')]")
     private WebElement selectInsuranceViewButton;
 
-    @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
+    @FindBy(xpath = "//span[contains(@class,'change-view')]")
     private WebElement changeOrResetViewDropdown;
 
     @FindBy(xpath = "//span[contains(text(), 'Reset to Default View')]")
@@ -148,7 +148,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
-    @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
+    @FindBy(xpath = "//a[contains(@title, 'Select to hide or show columns')]")
     private WebElement plusMinusColumns;
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
@@ -265,6 +265,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//img[contains(@alt, 'Go back to Alert')]")
     private WebElement goBackToAlertLink;
 
+    @FindBy(xpath = "//img[contains(@alt, 'Attach new Note to selected alert(s)')]")
+    private WebElement newNoteIcon;
+
+    @FindBy(xpath = "//img[contains(@alt, 'Export to CSV')]")
+    private WebElement exportToCsvIcon;
+
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
@@ -280,6 +286,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//span[contains(@id,'AlertSearchNotify')]/img")
     private WebElement sendNotificationIcon;
+
+    @FindBy(xpath = "//a[contains(@title,'Select to save a new view')]")
+    private WebElement selectToSaveANewViewIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateNewTask')]/img")
+    private WebElement createNewTaskIcon;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement nameField;
@@ -298,6 +310,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//img[contains(@alt,'Send Email')]")
     private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//a[contains(@title,'Select to clear or hide/show filters')]")
+    private WebElement hideShowFiltersIcon;
 
     @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
     private WebElement addresseeField;
@@ -841,6 +856,56 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 break;
             case "go back to alert":
                 if (utils.isElementPresent(goBackToAlertLink)) {
+                    return true;
+                }
+                break;
+            case "attach new note to selected alert(s)":
+                if (utils.isElementPresent(newNoteIcon)) {
+                    return true;
+                }
+                break;
+            case "send notification":
+                if (utils.isElementPresent(sendNotificationIcon)) {
+                    return true;
+                }
+                break;
+            case "send email":
+                if (utils.isElementPresent(sendEmailIcon)) {
+                    return true;
+                }
+                break;
+            case "create new task and associate with selected alert(s)":
+                if (utils.isElementPresent(createNewTaskIcon)) {
+                    return true;
+                }
+                break;
+            case "key actions":
+                if (utils.isElementPresent(massKeyActionDropdown)) {
+                    return true;
+                }
+                break;
+            case "select to save a new view":
+                if (utils.isElementPresent(selectToSaveANewViewIcon)) {
+                    return true;
+                }
+                break;
+            case "select to change a view or reset view to default":
+                if (utils.isElementPresent(resetResultViewButton)) {
+                    return true;
+                }
+                break;
+            case "select to clear or hide/show filters":
+                if (utils.isElementPresent(hideShowFiltersIcon)) {
+                    return true;
+                }
+                break;
+            case "select to hide or show columns":
+                if (utils.isElementPresent(plusMinusColumns)) {
+                    return true;
+                }
+                break;
+            case "export to csv":
+                if (utils.isElementPresent(exportToCsvIcon)) {
                     return true;
                 }
                 break;
