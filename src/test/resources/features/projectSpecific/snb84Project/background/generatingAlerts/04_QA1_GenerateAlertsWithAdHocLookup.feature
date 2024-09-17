@@ -1,6 +1,6 @@
 #mvn clean verify -Dtags="@SNBv8_GenerateAlertsWithAdHocLookup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 
-@SNBv8_GenerateAlertsWithAdHocLookup
+@SNBv8_QA1_GenerateAlertsWithAdHocLookup
 
 Feature: Check if Ad Hoc Lookup works properly
 
@@ -21,6 +21,7 @@ Feature: Check if Ad Hoc Lookup works properly
 
     Examples:
       | data source | fields:values                                            |
+      # Operations WLM
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
