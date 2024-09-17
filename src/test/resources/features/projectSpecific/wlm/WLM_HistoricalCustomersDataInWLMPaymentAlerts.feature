@@ -56,9 +56,9 @@ Feature: [DNBPLATMIG-4777][WLM] Historical Customers data in WLM Payment Alerts
     And I open section with text: "Linked To" if it is not opened
     And I enter value: "34567" to text field: "Alerts.CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I see "6" rows in table with ID: "EIM_AlertsSearchResults_interactiveListTable_wrapper"
-    And I enter value: "midoriya izuku%" to text field: "AllAlerts.CUSTOMER_NAME"
-    And I see "6" rows in table with ID: "EIM_AlertsSearchResults_interactiveListTable_wrapper"
+    Then I see "6" rows in table with ID: "EIM_AlertsSearchResults_interactiveListTable_wrapper"
+    When I enter value: "midoriya izuku%" to text field: "AllAlerts.CUSTOMER_NAME"
+    Then I see "6" rows in table with ID: "EIM_AlertsSearchResults_interactiveListTable_wrapper"
 
   @DNBPLATMIG-4777
   Scenario: Watch List Manager View
