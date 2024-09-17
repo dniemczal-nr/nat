@@ -16,6 +16,8 @@ Feature: Check if Ad Hoc Lookup works properly
     And I enter following values to datasource fields on Ad Hoc Lookup Page: "<fields:values>"
     And I process values "with" storing alerts on Ad Hoc Lookup Page
     Then I assert that at least one alert was created on Ad Hoc Lookup Page
+    When I click first Alert Icon in result table on Ad Hoc Lookup Page
+    Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
       | data source | fields:values                                            |
