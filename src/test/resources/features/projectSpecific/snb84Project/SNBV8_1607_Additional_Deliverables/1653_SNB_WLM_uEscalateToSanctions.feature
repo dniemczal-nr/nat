@@ -41,4 +41,9 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
 
     Examples:
       | user          |
+      # 5x times to provide Sanctions WLM alerts - temporary solution TO DO
+      | opssupervisor |
+      | opssupervisor |
+      | opssupervisor |
+      | opssupervisor |
       | opssupervisor |
