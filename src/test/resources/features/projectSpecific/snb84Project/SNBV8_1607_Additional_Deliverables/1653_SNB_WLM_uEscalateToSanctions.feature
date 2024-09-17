@@ -40,5 +40,5 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
-      | user             |
-      | ag_opssupervisor |
+      | user          |
+      | opssupervisor |

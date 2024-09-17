@@ -34,12 +34,12 @@ Feature: Check if Ad Hoc Lookup works properly
       | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
       | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
-      # Sanctions
+      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
       | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
       | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
       | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |

@@ -27,3 +27,17 @@ Feature: Check if Ad Hoc Lookup works properly
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      # SAMA
+      # No alerts - TO DO
+      # SSU
+      | Subject     | delta_record_flag:Y,company_registration:1               |
+      | Subject     | delta_record_flag:Y,company_registration:1               |
+      | Subject     | delta_record_flag:Y,company_registration:1               |
+      | Subject     | delta_record_flag:Y,company_registration:1               |
+      | Subject     | delta_record_flag:Y,company_registration:1               |
+      # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
