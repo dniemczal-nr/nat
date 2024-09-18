@@ -10,6 +10,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
@@ -410,6 +412,16 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isCorrectAssociatedInformationAboutPhoneNumberPresent() {
+        String path = "//div[contains(@id, 'Phones')]//a[contains(@class, 'node noLink')]";
+        waits.waitForElementVisibility(getHeader());
+        List<String> elements = new ArrayList<>();
+        for (WebElement e: driver.findElements(By.xpath(path))) {
+            elements.add(e.getText());
+        }
+        return elements.contains(scenarioDataContainer.getValue("phoneNumber"));
+    }
+
     public void updateRequiredFields() {
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
@@ -644,6 +656,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         countryCodePhoneNumber.sendKeys("44");
         areaCodePhoneNumber.sendKeys("22");
         numberPhoneNumber.sendKeys("123456789");
+        scenarioDataContainer.putValue("phoneNumber", "44-22-123456789");
         waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 

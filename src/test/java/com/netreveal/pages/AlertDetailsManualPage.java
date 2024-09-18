@@ -1061,8 +1061,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isErrorMsgPresent(String errorMessage) {
         waits.waitForProcessingToFinish(processingTable);
-        String messageText = notificationMessage.getText();
-        return messageText.contains(errorMessage);
+        String errorXpath = String.format("//p[contains(@id,'notification') and contains(text(), '%s')]",
+                errorMessage);
+        return utils.isElementPresent(By.xpath(errorXpath));
     }
 
     public boolean isExactStatusPresent(String status) {
