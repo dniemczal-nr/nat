@@ -55,23 +55,23 @@ Feature: NetReveal login permission procedure tests per user
       #| fincensarinvestigator     |
       #| fincensarreviewer         |
       | frmsupervisor             |
-      | ag_opsinvestigator        |
-      | ag_opssupervisor          |
+      | opsinvestigator           |
+      | opssupervisor             |
       | qareview                  |
-      | ag_samainvestigator       |
-      | ag_samasupervisor         |
-      | ag_sanctionivestigator    |
-      | ag_sanctionsupervisor     |
-      | ag_snbadmin               |
-      | ag_ssuadmin               |
+      | samainvestigator          |
+      | samasupervisor            |
+      | sanctionivestigator       |
+      | sanctionsupervisor        |
+      | snbadmin                  |
+      | ssuadmin                  |
       | sanpepinvestigator        |
       | sanpepseniorinvestigator  |
       | sanpepsupervisor          |
       | si                        |
-      | ag_ssuinvestigator        |
-      | ag_ssurecordmanager       |
-      | ag_recordmanager          |
-      | ag_ssusupervisor          |
+      | ssuinvestigator           |
+      | ssurecordmanager          |
+      | recordmanager             |
+      | ssusupervisor             |
       | tfinvestigator            |
       | tfseniorinvestigator      |
       | tfsupervisor              |

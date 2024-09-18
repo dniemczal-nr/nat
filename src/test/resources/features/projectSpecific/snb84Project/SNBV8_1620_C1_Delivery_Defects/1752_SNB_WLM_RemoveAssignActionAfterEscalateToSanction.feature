@@ -44,8 +44,8 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
 
     Examples:
-      | user           | assignedToUser            |
-      | psinvestigator | SNB Operations Supervisor |
+      | user            | assignedToUser             |
+      | opsinvestigator | SNB Operations Supervisor* |
 
   Scenario Outline: Escalating to sanctions
     When I log into NetReveal as "<user>"
@@ -55,7 +55,7 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate To Sanctions" on Alert Details Page
-    And I search and select for "SNB Sanctions Investigator" user in "Sanctions Investigation Group" group on the Search EIM User Page
+    And I search and select for "SNB Sanctions Investigator*" user in "Sanctions Investigation Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I am clearing search criteria on All Alerts Page
