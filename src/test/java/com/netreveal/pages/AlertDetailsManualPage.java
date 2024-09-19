@@ -1061,8 +1061,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isErrorMsgPresent(String errorMessage) {
         waits.waitForProcessingToFinish(processingTable);
-        String messageText = notificationMessage.getText();
-        return messageText.contains(errorMessage);
+        String errorXpath = String.format("//p[contains(@id,'notification') and contains(text(), '%s')]",
+                errorMessage);
+        return utils.isElementPresent(By.xpath(errorXpath));
     }
 
     public boolean isExactStatusPresent(String status) {
@@ -1361,6 +1362,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void navigateToSpecifiedTabInContentTab(String tabName) {
         String path = "//a[contains(text(),'" + tabName + "')]";
+        String contentXpath = "//span[contains(text(), 'Content')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(contentXpath));
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -2044,6 +2047,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
         String fileName = "Test.jpg";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentComment", uniqueText);
+        File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
+    }
+
+    public void fillRequiredToAttachFileWithNameFields(String fileName) {
+        waits.waitForProcessingToFinish(processingTable);
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);

@@ -31,8 +31,8 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
 
     Examples:
-      | user  | assignedToUsername  |
-      | admin | Aneta Opssupervisor |
+      | user  | assignedToUsername         |
+      | admin | SNB Operations Supervisor* |
 
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user>"
@@ -47,5 +47,5 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user             |
-      | ag_opssupervisor |
+      | user          |
+      | opssupervisor |

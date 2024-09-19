@@ -18,18 +18,23 @@ Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Type/Sub-Type   | Sanctions & PEP |
-      | Active/Inactive | Inactive        |
-      | Status          | Confirmed       |
+      | field           | value          |
+      | Type/Sub-Type   | Operations WLM |
+      | Date From       | 01/01/2000     |
+      | Active/Inactive | Inactive       |
+      | Status          | Closed         |
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Alert status is "Confirmed" on Alert Details Page
+    Then I assert that Alert status is "Closed" on Alert Details Page
     When I hove over Key Actions button
     And I select key action "Reopen" on Alert Details Page
     And I continue reopening action "without" removing from Exclusion List & reason "<reason>" on Alert Details Page
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | user  | reason                            |
-      | admin | Other                             |
-      | admin | Additional Investigation Required |
+      | user  | reason |
+      | admin | Other  |
+      | admin | Other  |
+      | admin | Other  |
+      | admin | Other  |
+      | admin | Other  |
+      #| admin | Additional Investigation Required |

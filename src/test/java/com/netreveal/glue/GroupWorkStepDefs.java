@@ -1506,6 +1506,19 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I attach document with name \"(.*)\" on Alert Details Page$")
+    public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillRequiredToAttachFileWithNameFields(fileName);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("^I attach document with name \"(.*)\" without clicking Save button on Alert Details Page$")
+    public void iAttachDocumentWithNameWithoutClickingSaveButtonOnAlertDetailsPage(String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillRequiredToAttachFileWithNameFields(fileName);
+    }
+
     @When("I reset result view on Alert Details Page")
     public void iResetResultViewOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2120,6 +2133,12 @@ public class GroupWorkStepDefs {
     public void iAssertThatErrorMessageIsVisibleOnAlertDetailsPage(String message) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isErrorMsgPresent(message)).isTrue();
+    }
+
+    @Then("I assert that Error message {string} is not visible on Alert Details Page")
+    public void iAssertThatErrorMessageIsNotVisibleOnAlertDetailsPage(String message) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isErrorMsgPresent(message)).isFalse();
     }
 
     @Then("I assert that user is assigned correctly on the Alert Details Page")

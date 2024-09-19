@@ -32,14 +32,14 @@ Feature: SNBV8-1143 Verifying Fields on All Alert Screen
     And I see value: "Detection Check" in field: "pairLeft captionspan_WLM_AlertsSearch_DetectionCheck"
     And I see value: "Alerted Watch List" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertedWatchList"
     And I see value: "Check Reason" in field: "pairLeft captionspan_WLM_AlertsSearch_CheckReason"
-    And I select value: "SAMA" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    When I select value: "SAMA" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "SSU" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "Sanctions" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
-    And I see value: "Source" in field: "pairLeft captionspan_WLM_AlertsSearch_Source"
+    Then I see value: "Source" in field: "pairLeft captionspan_WLM_AlertsSearch_Source"
     And I see value: "Batch Name" in field: "pairLeft captionspan_WLM_AlertsSearch_BatchName"
     And I see value: "Active/Inactive" in field: "pairLeft captionspan_WLM_AlertsSearch_ActiveInactive"
     And I see value: "Status" in field: "pairLeft captionspan_WLM_AlertsSearch_Status"
-    Then I see following values in dropdown field
+    And I see following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | Active   | ACTIVE_FLAG         |
       | Inactive | ACTIVE_FLAG         |
@@ -70,7 +70,7 @@ Feature: SNBV8-1143 Verifying Fields on All Alert Screen
       | Released               | STATUS_ID           |
       | Unlinked               | STATUS_ID           |
     And I see value: "Organization Unit" in field: "pairLeft captionspan_WLM_AlertsSearch_OrganizationUnit"
-    Then I see following values in dropdown field
+    And I see following values in dropdown field
       | VALUE      | DROPDOWN FIELD NAME |
       | SNBAMLMAIN | ORGUNIT_ID          |
     And I see value: "Alert Closed Between" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertClosedBetween"
@@ -108,22 +108,22 @@ Feature: SNBV8-1143 Verifying Fields on All Alert Screen
     And I see header with name: "Input Data" in field: "INPUT_DATA ui-state-default sorting_disabled"
     And I see value: "Number of Matches" in field: "DataTables_sort_wrapper"
     And I see header with name: "Related Alerts" in field: "RELATED_ALERTS ui-state-default sorting_disabled"
-    When I click icon button with hint: "Select to hide or show columns"
+    When I click element with label: "Select to hide or show columns"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_38"
-    And I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
-    And I click icon button with hint: "Select to hide or show columns"
+    Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
+    When I click element with label: "Select to hide or show columns"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_18"
-    And I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
+    Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
     And I see value: "Realtime Message ID" in field: "DataTables_sort_wrapper"
     And I see value: "Model Name" in field: "DataTables_sort_wrapper"
-    And I see icon button with hint: "Attach new Note to selected alert(s)"
-    And I see icon button with hint: "Send notification"
-    And I see icon button with hint: "Send Email"
-    And I see icon button with hint: "Create new task and associate with selected alert(s)"
-    And I see icon button with hint: "Assign"
-    And I see icon button with hint: "Key Actions"
-    And I see icon button with hint: "Select to save a new view"
-    And I see icon button with hint: "Select to change a view or reset view to default"
-    And I see icon button with hint: "Select to clear or hide/show filters"
-    And I see icon button with hint: "Select to hide or show columns"
-    And I see icon button with hint: "Export to CSV"
+    And I assert that icon "Attach new Note to selected alert(s)" is displayed on All Alerts Page
+    And I assert that icon "Send notification" is displayed on All Alerts Page
+    And I assert that icon "Send Email" is displayed on All Alerts Page
+    And I assert that icon "Create new task and associate with selected alert(s)" is displayed on All Alerts Page
+    And I assert that icon "Assign" is displayed on All Alerts Page
+    And I assert that icon "Key Actions" is displayed on All Alerts Page
+    And I assert that icon "Select to save a new view" is displayed on All Alerts Page
+    And I assert that icon "Select to change a view or reset view to default" is displayed on All Alerts Page
+    And I assert that icon "Select to clear or hide/show filters" is displayed on All Alerts Page
+    And I assert that icon "Select to hide or show columns" is displayed on All Alerts Page
+    And I assert that icon "Export to CSV" is displayed on All Alerts Page

@@ -10,6 +10,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
@@ -22,14 +24,29 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
     private WebElement arrestDetailsOption;
 
+    @FindBy(xpath = "//span[contains(@id,'AddPhoneNoItem')]")
+    private WebElement phoneNumberOption;
+
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
+
+    @FindBy(xpath = "//span[contains(text(),'Add Phone Number')]")
+    private WebElement addPhoneNumberHeader;
 
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_DateCharged')]")
     private WebElement dateChargedField;
 
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_CountryCode')]")
+    private WebElement countryCodePhoneNumber;
+
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_Number')]")
+    private WebElement numberPhoneNumber;
+
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_ChargeOffence')]")
     private WebElement chargedOffenceField;
+
+    @FindBy(xpath = "//input[contains(@id,'AddPhoneNumber_AreaCode')]")
+    private WebElement areaCodePhoneNumber;
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyOccupation')]")
     private WebElement chargedOccupationField;
@@ -395,6 +412,16 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isCorrectAssociatedInformationAboutPhoneNumberPresent() {
+        String path = "//div[contains(@id, 'Phones')]//a[contains(@class, 'node noLink')]";
+        waits.waitForElementVisibility(getHeader());
+        List<String> elements = new ArrayList<>();
+        for (WebElement e: driver.findElements(By.xpath(path))) {
+            elements.add(e.getText());
+        }
+        return elements.contains(scenarioDataContainer.getValue("phoneNumber"));
+    }
+
     public void updateRequiredFields() {
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
@@ -617,6 +644,20 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
+    }
+
+    public void addAssociatedInformationAboutPhoneNumber() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+        waits.waitForElementToBeClickableAndClick(phoneNumberOption);
+        waits.waitForElementVisibility(addPhoneNumberHeader);
+        waits.waitForElementVisibility(countryCodePhoneNumber);
+        waits.waitForElementVisibility(numberPhoneNumber);
+        waits.waitForElementVisibility(areaCodePhoneNumber);
+        countryCodePhoneNumber.sendKeys("44");
+        areaCodePhoneNumber.sendKeys("22");
+        numberPhoneNumber.sendKeys("123456789");
+        scenarioDataContainer.putValue("phoneNumber", "44-22-123456789");
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 
     public void countNumberOfArrestDetailsInformation() {

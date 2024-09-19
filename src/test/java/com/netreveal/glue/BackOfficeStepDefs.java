@@ -509,6 +509,13 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedInformationAboutArrestDetailsPresent()).isTrue();
     }
 
+    @Then("^I assert that correct Associated Information about Phone number is present "
+            + "on Associated Party Details Page$")
+    public void iAssertThatCorrectAssociatedInformationAboutPhoneNumberIsPresentOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isCorrectAssociatedInformationAboutPhoneNumberPresent()).isTrue();
+    }
+
     @When("^I update Associated Information about Arrest Details on Associated Party Details Page$")
     public void iUpdateAssociatedInformationAboutArrestDetailsOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -1297,6 +1304,12 @@ public class BackOfficeStepDefs {
     public void iAddAssociatedInformationAboutArrestDetailsIfThereIsNoAddedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.addAssociatedInformationAboutArrestDetailsIfThereIsNoAdded();
+    }
+
+    @When("^I add Associated Information about Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutPhoneNumber();
     }
 
     @When("^I add Associated Information about Arrest Details if there is no added on Customer Details Page$")

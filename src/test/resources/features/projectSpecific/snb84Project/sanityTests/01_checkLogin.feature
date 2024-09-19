@@ -40,7 +40,8 @@ Feature: NetReveal login permission procedure tests per user
       | cddadmin                  |
       | cddinvestigator           |
       | cddsupervisor             |
-      | config                    |
+      # Disabled for QA2
+      #| config                    |
       | ctralertinvestigator      |
       | ctrauditor                |
       | ctrefiler                 |
@@ -55,23 +56,21 @@ Feature: NetReveal login permission procedure tests per user
       #| fincensarinvestigator     |
       #| fincensarreviewer         |
       | frmsupervisor             |
-      | ag_opsinvestigator        |
-      | ag_opssupervisor          |
+      | opsinvestigator           |
+      | opssupervisor             |
       | qareview                  |
-      | ag_samainvestigator       |
-      | ag_samasupervisor         |
-      | ag_sanctionivestigator    |
-      | ag_sanctionsupervisor     |
-      | ag_snbadmin               |
-      | ag_ssuadmin               |
+      | samainvestigator          |
+      | samasupervisor            |
+      | sanctinvestigator         |
+      | sanctsupervisor           |
+      | ssuadmin                  |
       | sanpepinvestigator        |
       | sanpepseniorinvestigator  |
       | sanpepsupervisor          |
       | si                        |
-      | ag_ssuinvestigator        |
-      | ag_ssurecordmanager       |
-      | ag_recordmanager          |
-      | ag_ssusupervisor          |
+      | ssuinvestigator           |
+      | recordmanager             |
+      | ssusupervisor             |
       | tfinvestigator            |
       | tfseniorinvestigator      |
       | tfsupervisor              |

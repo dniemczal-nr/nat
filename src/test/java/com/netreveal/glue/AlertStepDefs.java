@@ -63,6 +63,12 @@ public class AlertStepDefs {
         assertThat(allAlertsPage.isCorrectIconPresent(iconName)).isFalse();
     }
 
+    @Then("^I assert that icon \"(.*)\" is displayed on All Alerts Page$")
+    public void iAssertThatIconIsDisplayedOnCaseDetailsPage(String iconName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.isCorrectIconPresent(iconName)).isTrue();
+    }
+
     @Then("^I assert that Alert with correct ID is displayed on All Alert Page$")
     public void iAssertThatAlertWithCorrectIdIsDisplayedOnAllAlertPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
