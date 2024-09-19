@@ -13,7 +13,7 @@ Feature: SNBV8-390 - WLM S&P Screen Changes - Subject submmary section
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I wait here for: "3" seconds
-    And I click element with label: "elect to change a view or reset view to default"
+    And I click element with label: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I click element by id: "correlation.EIM_AlertingSubjects_SubjectSummary.EIM_AlertingSubjectsrow0"
     Then I see value: "Client ID" in field: "pairLeft captionspan_EIM_SubjectsSummary_TaxNumber"

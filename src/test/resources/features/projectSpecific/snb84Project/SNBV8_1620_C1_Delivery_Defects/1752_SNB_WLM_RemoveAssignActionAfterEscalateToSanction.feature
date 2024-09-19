@@ -44,8 +44,8 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
 
     Examples:
-      | user            | assignedToUser             |
-      | opsinvestigator | SNB Operations Supervisor* |
+      | user            | assignedToUser                      |
+      | opsinvestigator | SNB Operations Supervisor Test User |
 
   Scenario Outline: Escalating to sanctions
     When I log into NetReveal as "<user>"

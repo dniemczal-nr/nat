@@ -60,16 +60,14 @@ Feature: NetReveal login permission procedure tests per user
       | qareview                  |
       | samainvestigator          |
       | samasupervisor            |
-      | sanctionivestigator       |
-      | sanctionsupervisor        |
-      | snbadmin                  |
+      | sanctinvestigator         |
+      | sanctsupervisor           |
       | ssuadmin                  |
       | sanpepinvestigator        |
       | sanpepseniorinvestigator  |
       | sanpepsupervisor          |
       | si                        |
       | ssuinvestigator           |
-      | ssurecordmanager          |
       | recordmanager             |
       | ssusupervisor             |
       | tfinvestigator            |

@@ -37,7 +37,6 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Escalate to Sanctions" on Alert Details Page
-    And I click save on Alert Details Page
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
