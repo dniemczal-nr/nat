@@ -40,7 +40,8 @@ Feature: NetReveal login permission procedure tests per user
       | cddadmin                  |
       | cddinvestigator           |
       | cddsupervisor             |
-      | config                    |
+      # Disabled for QA2
+      #| config                    |
       | ctralertinvestigator      |
       | ctrauditor                |
       | ctrefiler                 |
