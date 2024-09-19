@@ -40,12 +40,12 @@ Feature: Fix for uploading document file types
       | admin | test     | doc     |
       | admin | test     | bmp     |
       | admin | TEST     | jpg     |
-      | admin | TEST     | png     |
+      | admin | testNew  | png     |
       | admin | test     | pptx    |
       | admin | test     | xls     |
       | admin | test     | xlsx    |
-      | admin | test     | dat     |
-      | admin | test     | gif     |
+      | admin | eeg      | dat     |
+      | admin | testNew  | gif     |
       | admin | test     | ppt     |
       | admin | test     | txt     |
       | admin | test     | zip     |
