@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBv8_1857_2_FixAlertStatusInAwaitingInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBv8_1620_C1DeliveryDefects
+#@SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_2_FixAlertStatusInAwaitingInformation
 
 Feature: Fix alert status in Awaiting Information

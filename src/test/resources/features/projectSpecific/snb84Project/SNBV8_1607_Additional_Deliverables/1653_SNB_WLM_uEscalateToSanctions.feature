@@ -1,8 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealLogin" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBv8_1607_AdditionalDeliverables
-@SNBv8_1637_OperationsSupervisorPermissions
-@SNBv8_1637_SNB_WLM_uEscalateToSanctions
+  # covered by @SNBv8_1752 - irrelevant
 
 Feature: Check if Operation Supervisor is able to perform workflow action SNB_WLM_uEscalateToSanctions
 
@@ -36,14 +34,16 @@ Feature: Check if Operation Supervisor is able to perform workflow action SNB_WL
     And I assign alert to user "SNB Operations Supervisor*" from user group "Operations Supervisory Group" using Mass Action Assign on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Escalate to Sanctions" on Alert Details Page
+    And I select key action "Escalate To Sanctions" on Alert Details Page
+    And I search and select for "SNB Sanctions Investigator*" user in "Sanctions Investigation Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "New" on Alert Details Page
 
     Examples:
       | user          |
       # 5x times to provide Sanctions WLM alerts - temporary solution TO DO
       | opssupervisor |
-      | opssupervisor |
-      | opssupervisor |
-      | opssupervisor |
-      | opssupervisor |
+#      | opssupervisor |
+#      | opssupervisor |
+#      | opssupervisor |
+#      | opssupervisor |

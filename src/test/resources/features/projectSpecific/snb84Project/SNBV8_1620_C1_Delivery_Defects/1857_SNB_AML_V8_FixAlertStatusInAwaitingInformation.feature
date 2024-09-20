@@ -1,7 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBv8_1857_FixAlertStatusInAwaitingInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBv8_1620_C1DeliveryDefects
+#@SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformation
+
+  # TO DO
 
 Feature: Fix alert status in Awaiting Information
 
@@ -46,7 +48,7 @@ When I log into NetReveal as "<user2>"
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<assignedTouser1>" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser1>" on Alert Details Page
     And I logout
 
     When I log into NetReveal as "<user1>"

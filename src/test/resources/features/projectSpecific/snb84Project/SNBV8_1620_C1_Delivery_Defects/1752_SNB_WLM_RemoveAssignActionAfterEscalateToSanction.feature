@@ -56,3 +56,17 @@ Feature: Remove Assign action after Escalate to Sanction is performed by Ops sup
       | user          |
       | opssupervisor |
 
+  Scenario Outline: Veryfing the alert status
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I navigate to Alert Management on Alert Details Page
+    Then I assert that Alert status is "New" on Alert Details Page
+
+    Examples:
+      | user              |
+      | sanctinvestigator |
+
