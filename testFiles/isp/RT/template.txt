@@ -4,7 +4,7 @@
     <Sequence>CDDSI_ApplicationRequestProcessor_SLO</Sequence>
     <Data>
         <txn>
-            <LinkedAccountTypes></LinkedAccountTypes>
+            <LinkedAccountTypes>1</LinkedAccountTypes>
             <RequestType>OB</RequestType>
             <SourceSystem>80026</SourceSystem>
             <RunTimestamp>20220701000000</RunTimestamp>
