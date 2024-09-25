@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBv8_1857_2_FixAlertStatusInAwaitingInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@SNBv8_1620_C1DeliveryDefects
-@SNBv8_1857_2_FixAlertStatusInAwaitingInformation
+@SNBv8_1620_C1DeliveryDefects
+@SNBv8_1857_FixAlertStatusInAwaitingInformationFromReopened
 
 Feature: Fix alert status in Awaiting Information
 
@@ -14,11 +14,10 @@ Feature: Fix alert status in Awaiting Information
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Date From       | 01/01/2000     |
-      | Active/Inactive | Active         |
-      | Status          | Reopened       |
-    #And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
+      | field           | value      |
+      | Date From       | 01/01/2000 |
+      | Active/Inactive | Active     |
+      | Status          | Reopened   |
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Assign" on Alert Details Page
@@ -62,8 +61,8 @@ Feature: Fix alert status in Awaiting Information
     And I logout
 
     Examples:
-      | user1              | user2           | username1                             | username2                           | group1                         | group2                |
-      #| ssuinvestigator    | ssusupervisor   | SNB SSU Investigator Test User        | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
-      | samainvestigator   | samasupervisor  | SNB SAMA Investigator Test User       | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
-      #| sanctinvestigator  | sanctsupervisor | SNB Sanctions Investigator Test Users | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
-      #| opsinvestigator    | opssupervisor   | SNB Ops Investigator Test User        | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | user1             | user2           | username1                             | username2                           | group1                         | group2                       |
+      | ssuinvestigator   | ssusupervisor   | SNB SSU Investigator Test User        | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group        |
+      | samainvestigator  | samasupervisor  | SNB SAMA Investigator Test User       | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group       |
+      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test Users | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group  |
+      | opsinvestigator   | opssupervisor   | SNB Ops Investigator Test User        | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
