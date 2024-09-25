@@ -34,6 +34,7 @@ Feature: Fix alert status in Awaiting Information
 When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
@@ -41,12 +42,12 @@ When I log into NetReveal as "<user2>"
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<assignedTouser2>" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<assignedTouser1>" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser1>" on Alert Details Page
     And I logout
 
     When I log into NetReveal as "<user1>"
@@ -65,5 +66,5 @@ When I log into NetReveal as "<user2>"
       | user1              | user2             | username1                      | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                |
       #| ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
       #| samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
-      | sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
-      #| opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      #| sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
+      | opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |

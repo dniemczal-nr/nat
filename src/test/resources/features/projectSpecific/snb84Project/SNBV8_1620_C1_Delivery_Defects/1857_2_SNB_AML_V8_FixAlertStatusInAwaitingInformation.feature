@@ -41,12 +41,12 @@ Feature: Fix alert status in Awaiting Information
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<username2>" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<username1>" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser1>" on Alert Details Page
     And I logout
 
     When I log into NetReveal as "<user1>"
@@ -62,8 +62,8 @@ Feature: Fix alert status in Awaiting Information
     And I logout
 
     Examples:
-      | user1              | user2           | username1                             | username2                           | group1                         | group2                |
-      #| ssuinvestigator    | ssusupervisor   | SNB SSU Investigator Test User        | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
-      | samainvestigator   | samasupervisor  | SNB SAMA Investigator Test User       | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
-      #| sanctinvestigator  | sanctsupervisor | SNB Sanctions Investigator Test Users | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
-      #| opsinvestigator    | opssupervisor   | SNB Ops Investigator Test User        | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | user1              | user2             | username1                      | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                |
+      | ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
+      #| samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
+      #| sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
+      #| opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
