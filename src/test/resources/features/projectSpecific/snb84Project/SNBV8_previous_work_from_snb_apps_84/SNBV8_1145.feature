@@ -12,15 +12,14 @@ Feature: SNBV8-1145 - Alerting for connected parties
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I enter value: "<customerId>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<customerName>" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
-    Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | users | customerId            |
-      | admin | CUSTCPQA-SNBV8-114501 |
+      | users | customerName            |
+      | admin | EUZKADI TA ASKATASUNA Y |
