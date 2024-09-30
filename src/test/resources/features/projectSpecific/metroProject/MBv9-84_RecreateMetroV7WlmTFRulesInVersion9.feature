@@ -13,7 +13,6 @@ Feature: Recreate Metro v7 WLM TF rules in Version 9
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @OOTB_Sanity
     Examples:
       | user  |
       | admin |
