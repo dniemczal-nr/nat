@@ -148,6 +148,8 @@
             <HeadOfficeProvider></HeadOfficeProvider>
             <OffshoreCompanies></OffshoreCompanies>
             <OffshoreLegalPerson></OffshoreLegalPerson>
+            <MultipleCashTransactions></MultipleCashTransactions>
+            <SecondLevelSARDate></SecondLevelSARDate>
         </txn>
     </Data>
 </Message>

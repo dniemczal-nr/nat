@@ -2,7 +2,7 @@
 
 @IspCdd
 @IspRtdeRt
-@63natonalityAndResidenceRisk
+@55natonalityAndResidenceRisk
 @ResidenceTest
 
 

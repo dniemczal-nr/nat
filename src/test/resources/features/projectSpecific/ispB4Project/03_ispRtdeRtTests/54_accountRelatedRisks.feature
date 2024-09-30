@@ -4,7 +4,7 @@
 @IspRtdeRt
 @54accountRelatedRisks
 
-Feature: Testing Offshore legal person risk scenario
+Feature: Product Risk, Relationship Nature Risk, Relationship Scope Risk
 
   Scenario Outline: I send an OB message and verify that product risks do not contribute in RT
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
