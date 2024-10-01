@@ -5,7 +5,7 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_17
   # DEL-07 Chapter: 2.3.3.25
   # Can be done by NM L2 FIUAC HO
-Feature: 05 SP Alert HO Workflows - 25 - Unlink on an Linked S&P alert (key action)
+Feature: 05 SP Alert HO Workflows - 17 - Unlink on an Linked S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment

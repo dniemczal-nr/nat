@@ -2,10 +2,10 @@
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_38
+@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_40
   # DEL-07 Chapter: 2.3.3.48
   # Can be done by NM L1 Analyst Maker???
-Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (L2) S&P alert (key action)
+Feature: 05 SP Alert HO Workflows - 40 - Reopen on a QA Review (WLM SP) (L2) S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment

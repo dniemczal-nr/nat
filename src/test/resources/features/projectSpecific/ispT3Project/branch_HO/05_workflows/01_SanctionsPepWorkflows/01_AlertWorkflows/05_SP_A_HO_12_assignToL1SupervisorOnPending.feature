@@ -50,7 +50,7 @@ Feature: 05 SP Alert HO Workflows - 12 - Assign to L1 supervisor on a Pending S&
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L1 supervisor"
     And I search for "0101800_nm_l1_supervisor_1" user and select it in group on the Search EIM User Page
-    And I assert that following reason: "To be reviewed by supervisor" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
 
     Examples:

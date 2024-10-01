@@ -2,10 +2,10 @@
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_35
+@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_39
   # DEL-07 Chapter: 2.3.3.44
   # Can be done by NM QA Team
-Feature: 05 SP Alert HO Workflows - 35 - Close on a QA Review (WLM SP) (M) S&P alert (key action)
+Feature: 05 SP Alert HO Workflows - 39 - Close on a QA Review (WLM SP) (M) S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -49,7 +49,7 @@ Feature: 05 SP Alert HO Workflows - 35 - Close on a QA Review (WLM SP) (M) S&P a
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close"
     And I fill the comment, reason and hit save on "Match Confirmed Release" and Comment screen
-    Then I assert that Alert status is "Released L1"
+    Then I assert that Alert status is "Released L1 (M)"
 
     Examples:
       | user                 |

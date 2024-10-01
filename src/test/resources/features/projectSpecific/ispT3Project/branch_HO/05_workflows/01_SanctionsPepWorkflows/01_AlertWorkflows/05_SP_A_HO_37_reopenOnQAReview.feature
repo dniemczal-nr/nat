@@ -2,10 +2,10 @@
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_09
+@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_37
   # DEL-07 Chapter: 2.3.3.14
   # Can be done by NM QA Team
-Feature: 05 SP Alert HO Workflows - 09 - Reopen on a QA Review S&P alert (key action)
+Feature: 05 SP Alert HO Workflows - 37 - Reopen on a QA Review S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment

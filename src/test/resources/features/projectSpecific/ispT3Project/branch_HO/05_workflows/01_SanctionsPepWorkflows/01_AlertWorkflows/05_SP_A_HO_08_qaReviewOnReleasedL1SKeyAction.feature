@@ -2,10 +2,10 @@
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_42
+@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_08
   # DEL-07 Chapter: 2.3.3.52
   # Can be done by NM QA Team
-Feature: 05 SP Alert HO Workflows - 42 - QA Review on a Released L1 (S) S&P alert (key action)
+Feature: 05 SP Alert HO Workflows - 08 - QA Review on a Released L1 (S) S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment

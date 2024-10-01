@@ -2,10 +2,10 @@
 
 @T3Workflows
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_41
+@ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_09
   # DEL-07 Chapter: 2.3.3.51
   # Can be done by NM QA Team
-Feature: 05 SP Alert HO Workflows - 41 - QA Review on a Released L1 (S) S&P alert (mass action)
+Feature: 05 SP Alert HO Workflows - 09 - QA Review on a Released L1 (S) S&P alert (mass action)
 
   Background:
     Given I open NetReveal Environment
@@ -23,7 +23,6 @@ Feature: 05 SP Alert HO Workflows - 41 - QA Review on a Released L1 (S) S&P aler
       | Type/Sub-Type   | Sanctions & PEP |
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on Open for QA (S&P) mass action
-    And I select key action type: "QA Review"
     And I verify the reasons available
       | All |
     And I fill the comment, reason and hit save on "All" and Comment screen

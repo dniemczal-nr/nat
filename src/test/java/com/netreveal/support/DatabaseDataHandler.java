@@ -204,7 +204,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 where list_definition_name = '%s'
                 and import_state <> '-5'
                 """.formatted(listName);
-        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
+        logger.info("is imported without errors: " + isImportedWithErrors);
+        return isImportedWithErrors;
     }
 
     public boolean isListImportedLately(String listName) {
@@ -216,7 +218,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_start_timestamp > current_timestamp - 0.15
                 and import_completed_timestamp > import_start_timestamp
                 """.formatted(listName);
-        return Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, "IS_IMPORTED"));
+        logger.info("is imported lately: " + isImportedLately);
+        return isImportedLately;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {

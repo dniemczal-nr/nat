@@ -110,5 +110,5 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
       | nm_governance_2                 | QA Review (WLM SP) (M)    | Active   |
       | nm_governance_2                 | QA Review (WLM SP) (L2)   | Active   |
       | nm_governance_2                 | Possible True Hit L1      | Active   |
-      | nm_governance_2                 | To Be Escalated to L2 (S) | Active   |
+      | nm_governance_2                 | To Be Escalated To L2 (S) | Active   |
       | nm_governance_2                 | Under Investigation L2    | Active   |
