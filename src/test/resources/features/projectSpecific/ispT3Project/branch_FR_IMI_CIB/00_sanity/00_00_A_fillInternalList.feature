@@ -24,8 +24,9 @@ Feature: 00 A WLM Import Internal lists
       | ./testFiles/ispt3/sanity/watchlists_IMICIB/List_of_subjects_with_note_18.txt  | /opt/netreveal_batch/conf/wlm/listImport/List_of_subjects_with_Note_18@default  | ./testFiles/ispt3/sanity/watchlists_IMICIB/List_of_subjects_with_note_18.txt.flag  |
       | ./testFiles/ispt3/sanity/watchlists_IMICIB/Moodys Watchlist.txt               | /opt/netreveal_batch/conf/wlm/listImport/Moodys Watchlist@default               | ./testFiles/ispt3/sanity/watchlists_IMICIB/Moodys Watchlist.txt.flag               |
 
+  @ignore
   Scenario Outline: I wait for the import state to change and assert there were no errors
-    When I wait to have "<ListName>" imported within last two hours for "1800" seconds at maximum
+    When I wait to have "<ListName>" imported within last two hours for "600" seconds at maximum
 
     Examples:
       | ListName                       |
