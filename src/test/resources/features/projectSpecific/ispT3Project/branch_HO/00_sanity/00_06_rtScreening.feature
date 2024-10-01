@@ -9,15 +9,9 @@ Feature: 00 Sanity - 06 - Realtime screening
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Send the onboarding message and verify that response content contains expected information
+  Scenario: Send the onboarding message and verify that response content contains expected information
     When I prepare a WLM screening message for orgunit "0306900000" and save customer id
-    And I send the prepared WLM Screening message for IMI CIB
-    And I save the WLM response on queue "IMI CIB" for saved customer
+    And I send the prepared WLM Screening message for HO
+    And I save the WLM response on queue "HO" for saved customer
     And I assert that the WLM response contains "WLM-PROCESS"
-#    Then I save the response for saved customer
-#    And I assert that the Realtime response contains "<expected>"
-
-    Examples:
-      | orgUnit | expected      |
-      | 80026   | KAFKA-REQUEST |
-
+    And I assert that the WLM response contains ">HIT<"

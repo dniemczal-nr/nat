@@ -72,7 +72,9 @@ public class Constants {
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
     public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sWlmHoInputQueueName = "wlmHoInputQueueName";
     public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
     public static final String sWlmImiCibOutputTwoQueueName = "wlmImiCibOutputTwoQueueName";
     public static final String sCusSloOneQueueName = "cusSloOneQueueName";
     public static final String sCustomerTemplateBatch = "20220701000000|NAT_W_sanity_001|0306900000|NAT_W_sanity_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";

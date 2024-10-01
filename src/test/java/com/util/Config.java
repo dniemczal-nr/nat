@@ -40,6 +40,7 @@ public class Config {
             } catch (MalformedURLException e) {
                 e.printStackTrace();
             }
+            assert loader != null;
             return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
         }
     }
@@ -307,12 +308,20 @@ public class Config {
         return getProperty(sWlmImiCibInputQueueName, false);
     }
 
+    public static String getWlmHoInputQueueName() {
+        return getProperty(sWlmHoInputQueueName, false);
+    }
+
     public static String getCusSloOneQueueName() {
         return getProperty(sCusSloOneQueueName, false);
     }
 
     public static String getWlmImiCibOutputOneQueueName() {
         return getProperty(sWlmImiCibOutputOneQueueName, false);
+    }
+
+    public static String getWlmHoOutputOneQueueName() {
+        return getProperty(sWlmHoOutputOneQueueName, false);
     }
 
     public static String getWlmImiCibOutputTwoQueueName() {
