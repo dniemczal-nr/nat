@@ -205,7 +205,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 and import_state <> '-5'
                 """.formatted(listName);
         boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError, "ERROR"));
-        logger.info("is imported without errors: " + isImportedWithErrors);
+        logger.info("is imported with errors: " + isImportedWithErrors);
         return isImportedWithErrors;
     }
 
