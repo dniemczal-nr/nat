@@ -11,24 +11,25 @@ Feature: 00 Sanity - 08 - Application logs check for errors
 
     Examples:
       | applicationHost | command                                                    |
-      | UI              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-      | UI              | grep ERROR $UI_HOME/logs/application.log                   |
       | UI              | grep ERROR $UI_HOME/logs/importexport.log                  |
-      | UI              | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
       | UI              | grep ERROR $UI_HOME/logs/wlm/applicationWLM.log            |
-      | UI2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
-      | UI2             | grep ERROR $UI_HOME/logs/application.log                   |
       | UI2             | grep ERROR $UI_HOME/logs/importexport.log                  |
-      | UI2             | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
       | UI2             | grep ERROR $UI_HOME/logs/wlm/applicationWLM.log            |
-      | RT              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
+      # Moved to other scenario outline
+#      | UI              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
+#      | UI              | grep ERROR $UI_HOME/logs/application.log                   |
+#      | UI              | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
+#      | UI2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
+#      | UI2             | grep ERROR $UI_HOME/logs/application.log                   |
+#      | UI2             | grep ERROR $UI_HOME/logs/acquisition/applicationACQ.log    |
+#      | RT              | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
+#      | RT2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
       | RT              | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log  |
       | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
       | RT              | grep ERROR $RT_HOME/logs/application.log                   |
       | RT              | grep ERROR $RT_HOME/logs/importexport.log                  |
       | RT              | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
       | RT              | grep ERROR $RT_HOME/logs/wlm/applicationWLM.log            |
-      | RT2             | grep ERROR $JBOSS_HOME/standalone/log/server.log           |
       | RT2             | grep ERROR $PROC_HOME/logs/acquisition/applicationACQ.log  |
       | RT2             | grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log    |
       | RT2             | grep ERROR $RT_HOME/logs/application.log                   |
@@ -47,3 +48,19 @@ Feature: 00 Sanity - 08 - Application logs check for errors
       | BATCH           | grep ERROR $IGS_HOME/logs/importexport.log                 |
       | BATCH           | grep ERROR $IGS_HOME/logs/acquisition/applicationACQ.log   |
       | BATCH           | grep ERROR $IGS_HOME/logs/wlm/applicationWLM.log           |
+
+
+  Scenario Outline: Checking the status of "<applicationHost>"
+    When I open connection with the "<applicationHost>" and send the command from file "<filePath>"
+    Then I assert that the response is empty
+
+    Examples:
+      | applicationHost | filePath                                                      |
+      | UI              | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |
+      | UI              | ./testFiles/ispt3/sanity/application_checks/ui_applicationlog |
+      | UI              | ./testFiles/ispt3/sanity/application_checks/ui_applicationacq |
+      | UI2             | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |
+      | UI2             | ./testFiles/ispt3/sanity/application_checks/ui_applicationlog |
+      | UI2             | ./testFiles/ispt3/sanity/application_checks/ui_applicationacq |
+      | RT              | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |
+      | RT2             | ./testFiles/ispt3/sanity/application_checks/jboss_serverlog   |

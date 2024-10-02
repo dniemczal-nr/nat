@@ -1,0 +1,1 @@
+grep ERROR $JBOSS_HOME/standalone/log/server.log | grep -v WFLYCTL0013 | grep -v "config is: /opt/netreveal_ui/conf/log4j2.xml"
