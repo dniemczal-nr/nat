@@ -10,8 +10,8 @@ Feature: NetReveal login permission procedure tests per user
 
   Scenario Outline: NetReveal login and logout test for user: "<user>"
     When I log into NetReveal as "<user>"
-    Then I assert that Home header is available
-    When I am logging out
+    And I assert that Home header is available
+    Then I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
     @SNBv8_Sanity

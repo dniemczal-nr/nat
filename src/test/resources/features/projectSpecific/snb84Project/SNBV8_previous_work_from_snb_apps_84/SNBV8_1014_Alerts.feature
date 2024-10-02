@@ -14,6 +14,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
@@ -43,6 +44,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
@@ -66,6 +68,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
@@ -89,6 +92,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click button with label: "Search"
