@@ -595,6 +595,12 @@ public class TestDataHandler {
         }
     }
 
+    public String[] getLineAndRemoveItFromString(String input, int lineNumber) {
+        List<String> lines = new ArrayList<>(Arrays.asList(input.split("\n")));
+        String removedLine = lines.remove(lineNumber);
+        String updatedString = String.join("\n", lines);
+        return new String[] {removedLine, updatedString};
+    }
 
     public List<String> getListOfCustomerIdsFromCustomerFile() {
         return null; // TODO
