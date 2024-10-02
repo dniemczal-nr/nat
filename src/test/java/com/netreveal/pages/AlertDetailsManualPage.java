@@ -2391,113 +2391,113 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyWlmAlertKeyActionButton).perform();
-        switch (action) {
-            case "Assign":
+        switch (action.toLowerCase()) {
+            case "assign":
                 keyAction(assignKeyActionButton);
                 break;
-            case "Disprove":
+            case "disprove":
                 keyAction(disproveKeyActionButton);
                 break;
-            case "Match":
+            case "match":
                 keyAction(matchKeyActionButton);
                 break;
-            case "Refer":
+            case "refer":
                 keyAction(referKeyActionButton);
                 break;
-            case "Request Info":
+            case "request info":
                 keyAction(requestInfoKeyActionButton);
                 break;
-            case "Info Received":
+            case "info received":
                 keyAction(infoReceivedKeyActionButton);
                 break;
-            case "Confirm":
+            case "confirm":
                 keyAction(confirmKeyActionButton);
                 break;
-            case "Unlink":
+            case "unlink":
                 keyAction(unlinkKeyActionButton);
                 break;
-            case "Link to Current Case":
+            case "link to current case":
                 keyAction(linkToCurrentCaseKeyActionButton);
                 break;
-            case "Link to Existing Case":
+            case "link to existing case":
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
-            case "Link to New Case":
+            case "link to new case":
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
-            case "Close as Suspicious":
+            case "close as suspicious":
                 keyAction(closeAsSuspiciousKeyActionButton);
                 break;
-            case "Close as Non Suspicious":
+            case "close as non suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
-            case "Release":
+            case "release":
                 keyAction(releaseKeyActionButton);
                 break;
-            case "Request Block":
+            case "request block":
                 keyAction(requestBlockKeyAction);
                 break;
-            case "Block":
+            case "block":
                 keyAction(blockButtonKeyAction);
                 break;
-            case "Request Review":
+            case "request review":
                 keyAction(requestReviewKeyAction);
                 break;
-            case "Review Complete":
+            case "review complete":
                 keyAction(reviewCompleteKeyAction);
                 break;
-            case "Confirm Release":
+            case "confirm release":
                 keyAction(confirmReleaseKeyAction);
                 break;
-            case "Confirm Block":
+            case "confirm block":
                 keyAction(confirmBlockKeyAction);
                 break;
-            case "Request Transaction Information":
+            case "request transaction information":
                 keyAction(requestTxnInfoKeyAction);
                 break;
-            case "Confirm not to report":
+            case "confirm not to report":
                 keyAction(confirmNotToReportKeyAction);
                 break;
-            case "Close":
+            case "close":
                 keyAction(closeKeyActionButton);
                 break;
-            case "Reopen":
+            case "reopen":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "False":
+            case "false":
                 keyAction(falseKeyActionButton);
                 break;
-            case "Passed":
+            case "passed":
                 keyAction(passedKeyActionButton);
                 break;
-            case "ReWork":
+            case "rework":
                 keyAction(reopenKeyActionButton);
                 break;
-            case "Recommend to Accept":
+            case "recommend to accept":
                 keyAction(recommendToAccept);
                 break;
-            case "Recommend to Reject":
+            case "recommend to reject":
                 keyAction(recommendToReject);
                 break;
-            case "Close Accept":
+            case "close accept":
                 keyAction(closeAcceptButton);
                 break;
-            case "Close Reject":
+            case "close reject":
                 keyAction(closeRejectButton);
                 break;
-            case "Request to Close":
+            case "request to close":
                 keyAction(requestToCloseButton);
                 break;
-            case "Close Without Exclusion":
+            case "close without exclusion":
                 keyAction(closeWithoutExclusionButton);
                 break;
-            case "Request to Match":
+            case "request to match":
                 keyAction(requestToMatchKeyActionButton);
                 break;
-            case "Investigation Required":
+            case "investigation required":
                 keyAction(investigationRequiredKeyActionButton);
                 break;
-            case "Escalate To Sanctions":
+            case "escalate to sanctions":
                 keyAction(escalateToSanctionsKeyActionButton);
                 break;
             default:
