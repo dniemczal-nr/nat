@@ -10,6 +10,7 @@ Feature: Testing Second level SAR risk scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
     And I adjust "SecondLevelSAR" factor with "<secondLvlSar>"
     And I adjust "CustomerTypeCode" factor with "<Type>"
+    And I adjust "SecondLevelSARDate" factor with "20240930"
     And I send the prepared onboarding message
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
@@ -29,6 +30,12 @@ Feature: Testing Second level SAR risk scenario
       | 00038   | 01           | KAFKA-REQUEST | 5000  | P    |
       | 00038   | 01           | KAFKA-REQUEST | 5000  | C    |
       | 00038   | 99           | KAFKA-REQUEST | 0     | P    |
+      | 80030   | 01           | KAFKA-REQUEST | 5000  | P    |
+      | 80030   | 01           | KAFKA-REQUEST | 5000  | C    |
+      | 80030   | 99           | KAFKA-REQUEST | 0     | P    |
+      | 00037   | 01           | KAFKA-REQUEST | 5000  | P    |
+      | 00037   | 01           | KAFKA-REQUEST | 5000  | C    |
+      | 00037   | 99           | KAFKA-REQUEST | 0     | P    |
 
 
 

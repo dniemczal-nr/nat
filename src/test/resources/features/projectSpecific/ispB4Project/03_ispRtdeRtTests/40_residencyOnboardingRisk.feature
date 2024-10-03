@@ -23,6 +23,12 @@ Feature: Testing Residency flag - onboarding risk scenario
       | 80007   | N             | KAFKA-REQUEST | 0     | C    |
       | 80007   | N             | KAFKA-REQUEST | 5000  | P    |
       | 80007   | Y             | KAFKA-REQUEST | 0     | P    |
+      | 00037   | N             | KAFKA-REQUEST | 0     | C    |
+      | 00037   | N             | KAFKA-REQUEST | 5000  | P    |
+      | 00037   | Y             | KAFKA-REQUEST | 0     | P    |
+      | 80030   | N             | KAFKA-REQUEST | 0     | C    |
+      | 80030   | N             | KAFKA-REQUEST | 5000  | P    |
+      | 80030   | Y             | KAFKA-REQUEST | 0     | P    |
 
 
 

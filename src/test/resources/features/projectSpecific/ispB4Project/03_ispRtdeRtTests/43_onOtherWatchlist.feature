@@ -42,6 +42,14 @@ Feature: Testing On other watchlist risk scenario
       | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 00038   | KAFKA-REQUEST | 0     | C    | No      |
       | 00038   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80030   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 80030   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80030   | KAFKA-REQUEST | 0     | C    | No      |
+      | 80030   | KAFKA-REQUEST | 0     | P    | No      |
+      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+      | 00037   | KAFKA-REQUEST | 0     | P    | No      |
 
   Scenario Outline: I send an OB message and verify On other watchlist scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -78,3 +86,11 @@ Feature: Testing On other watchlist risk scenario
       | 00038   | KAFKA-REQUEST | 55000 | P    | Yes     |
       | 00038   | KAFKA-REQUEST | 0     | C    | No      |
       | 00038   | KAFKA-REQUEST | 0     | P    | No      |
+      | 80030   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 80030   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 80030   | KAFKA-REQUEST | 0     | C    | No      |
+      | 80030   | KAFKA-REQUEST | 0     | P    | No      |
+      | 00037   | KAFKA-REQUEST | 55000 | C    | Yes     |
+      | 00037   | KAFKA-REQUEST | 55000 | P    | Yes     |
+      | 00037   | KAFKA-REQUEST | 0     | C    | No      |
+      | 00037   | KAFKA-REQUEST | 0     | P    | No      |

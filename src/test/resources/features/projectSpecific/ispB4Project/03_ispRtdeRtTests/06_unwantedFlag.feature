@@ -33,6 +33,14 @@ Feature: Testing Unwanted flag risk scenario
       | 00038   | Y            | KAFKA-REQUEST | 1000000 | C    |
       | 00038   | N            | KAFKA-REQUEST | 0       | P    |
       | 00038   | N            | KAFKA-REQUEST | 0       | C    |
+      | 80030   | Y            | KAFKA-REQUEST | 1000000 | P    |
+      | 80030   | Y            | KAFKA-REQUEST | 1000000 | C    |
+      | 80030   | N            | KAFKA-REQUEST | 0       | P    |
+      | 80030   | N            | KAFKA-REQUEST | 0       | C    |
+      | 00037   | Y            | KAFKA-REQUEST | 1000000 | P    |
+      | 00037   | Y            | KAFKA-REQUEST | 1000000 | C    |
+      | 00037   | N            | KAFKA-REQUEST | 0       | P    |
+      | 00037   | N            | KAFKA-REQUEST | 0       | C    |
 
 
 
