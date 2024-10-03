@@ -193,8 +193,8 @@ public class TestDataHandler {
         }
     }
 
-    public void createNewFile(String outputFileName, String content) {
-        createNewFile(".", outputFileName, content);
+    public void createNewFile(String outputFilePath, String content) {
+        createNewFile(".", outputFilePath, content);
     }
 
     public void createNewFile(String outputFilePath, String outputFileName, String content) {
