@@ -18,7 +18,10 @@ Feature: 00 Importing customers for testing CDD Scenarios via Batch
 
     Examples:
       | filepath                   | orgunit |
+      | ./testFiles/isp/cdd/00037/ | 00037   |
       | ./testFiles/isp/cdd/00038/ | 00038   |
+      | ./testFiles/isp/cdd/80030/ | 80030   |
+
 #      | ./testFiles/isp/cdd/80007/ | 80007   |
 #      | ./testFiles/isp/cdd/80026/ | 80026   |
 #      | ./testFiles/isp/cdd/80031/ | 80031   |

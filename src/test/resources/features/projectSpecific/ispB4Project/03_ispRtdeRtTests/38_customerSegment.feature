@@ -33,6 +33,14 @@ Feature: Testing Customer segment risk scenario
       | 00038   | PUBLIC   | KAFKA-REQUEST | 1     | C    |
       | 00038   | PRIVBANK | KAFKA-REQUEST | 3     | P    |
       | 00038   | PUBLIC   | KAFKA-REQUEST | 1     | P    |
+      | 80030   | PRIVBANK | KAFKA-REQUEST | 5000  | C    |
+      | 80030   | PUBLIC   | KAFKA-REQUEST | 1     | C    |
+      | 80030   | PRIVBANK | KAFKA-REQUEST | 5000  | P    |
+      | 80030   | PUBLIC   | KAFKA-REQUEST | 1     | P    |
+      | 00037   | PRIVBANK | KAFKA-REQUEST | 5000  | C    |
+      | 00037   | PUBLIC   | KAFKA-REQUEST | 1     | C    |
+      | 00037   | PRIVBANK | KAFKA-REQUEST | 5000  | P    |
+      | 00037   | PUBLIC   | KAFKA-REQUEST | 1     | P    |
 
 
 

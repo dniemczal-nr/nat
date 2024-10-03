@@ -34,6 +34,10 @@ Feature: Testing Manual risk  risk scenario
       | 80031   | KAFKA-REQUEST | 150   | P    |
       | 00038   | KAFKA-REQUEST | 150   | C    |
       | 00038   | KAFKA-REQUEST | 150   | P    |
+      | 80030   | KAFKA-REQUEST | 150   | C    |
+      | 80030   | KAFKA-REQUEST | 150   | P    |
+      | 00037   | KAFKA-REQUEST | 150   | C    |
+      | 00037   | KAFKA-REQUEST | 150   | P    |
 
   Scenario Outline: I send an OB message and verify Manual risk adjustment scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -62,6 +66,10 @@ Feature: Testing Manual risk  risk scenario
       | 80031   | KAFKA-REQUEST | 150   | P    |
       | 00038   | KAFKA-REQUEST | 150   | C    |
       | 00038   | KAFKA-REQUEST | 150   | P    |
+      | 80030   | KAFKA-REQUEST | 150   | C    |
+      | 80030   | KAFKA-REQUEST | 150   | P    |
+      | 00037   | KAFKA-REQUEST | 150   | C    |
+      | 00037   | KAFKA-REQUEST | 150   | P    |
 
   Scenario Outline: Negative - I send an OB message and verify Manual risk adjustment scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
@@ -81,3 +89,7 @@ Feature: Testing Manual risk  risk scenario
       | 80031   | KAFKA-REQUEST | 0     | P    |
       | 00038   | KAFKA-REQUEST | 0     | C    |
       | 00038   | KAFKA-REQUEST | 0     | P    |
+      | 80030   | KAFKA-REQUEST | 0     | C    |
+      | 80030   | KAFKA-REQUEST | 0     | P    |
+      | 00037   | KAFKA-REQUEST | 0     | C    |
+      | 00037   | KAFKA-REQUEST | 0     | P    |

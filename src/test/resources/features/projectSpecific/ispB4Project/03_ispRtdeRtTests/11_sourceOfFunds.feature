@@ -29,6 +29,12 @@ Feature: Testing Source of funds risk scenario
       | 00038   | 001      | KAFKA-REQUEST | 1     | P    |
       | 00038   | 001      | KAFKA-REQUEST | 1     | C    |
       | 00038   | 003      | KAFKA-REQUEST | 0     | P    |
+      | 80030   | 001      | KAFKA-REQUEST | 1     | P    |
+      | 80030   | 001      | KAFKA-REQUEST | 1     | C    |
+      | 80030   | 003      | KAFKA-REQUEST | 0     | P    |
+      | 00037   | 001      | KAFKA-REQUEST | 1     | P    |
+      | 00037   | 001      | KAFKA-REQUEST | 1     | C    |
+      | 00037   | 003      | KAFKA-REQUEST | 0     | P    |
 
 
 

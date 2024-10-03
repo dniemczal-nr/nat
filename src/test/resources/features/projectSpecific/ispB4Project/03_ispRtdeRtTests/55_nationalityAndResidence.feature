@@ -26,6 +26,12 @@ Feature: Testing Nationality and Residence risk scenario
       | 00038   | AG              | AF            | KAFKA-REQUEST | 0     | C    |
       | 00038   | AG              | AF            | KAFKA-REQUEST | 55000 | P    |
       | 00038   | FR              | FR            | KAFKA-REQUEST | 0     | P    |
+      | 80030   | AG              | AF            | KAFKA-REQUEST | 0     | C    |
+      | 80030   | AG              | AF            | KAFKA-REQUEST | 55000 | P    |
+      | 80030   | FR              | FR            | KAFKA-REQUEST | 0     | P    |
+      | 00037   | AG              | AF            | KAFKA-REQUEST | 0     | C    |
+      | 00037   | AG              | AF            | KAFKA-REQUEST | 55000 | P    |
+      | 00037   | FR              | FR            | KAFKA-REQUEST | 0     | P    |
 
 
 

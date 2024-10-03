@@ -33,3 +33,11 @@ Feature: Testing Active WLM alert risk scenario
       | 00038   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
       | 00038   | KAFKA-REQUEST | 0     | P    | John Doe         |
       | 00038   | KAFKA-REQUEST | 0     | C    | John Doe         |
+      | 80030   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
+      | 80030   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 80030   | KAFKA-REQUEST | 0     | P    | John Doe         |
+      | 80030   | KAFKA-REQUEST | 0     | C    | John Doe         |
+      | 00037   | KAFKA-REQUEST | 55000 | P    | BIN MARWAN BILAL |
+      | 00037   | KAFKA-REQUEST | 55000 | C    | BIN MARWAN BILAL |
+      | 00037   | KAFKA-REQUEST | 0     | P    | John Doe         |
+      | 00037   | KAFKA-REQUEST | 0     | C    | John Doe         |
