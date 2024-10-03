@@ -18,7 +18,9 @@ Feature: Importing customers for full checks
 
     Examples:
       | filepath                                           | orgunit |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/00037/ | 00037   |
       | ./testFiles/isp/wlmsp/customers/fullChecks/00038/ | 00038   |
       | ./testFiles/isp/wlmsp/customers/fullChecks/80007/ | 80007   |
       | ./testFiles/isp/wlmsp/customers/fullChecks/80026/ | 80026   |
+      | ./testFiles/isp/wlmsp/customers/fullChecks/80030/ | 80030   |
       | ./testFiles/isp/wlmsp/customers/fullChecks/80031/ | 80031   |
