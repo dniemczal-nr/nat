@@ -49,19 +49,24 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'delete')]")
     private WebElement fridayTrash;
 
-    @FindBy(xpath = "(//tr[contains(@id,'Monday')]/td[contains(@class,'Link')]/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Monday')]//td[contains(@class, 'unlockedIcon')]"
+            + "//following-sibling::td[contains(@class,'Link')]/a)[1]")
     private WebElement firstMondayTaskDescription;
 
-    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]/td[contains(@class,'Link')]/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]//td[contains(@class, 'unlockedIcon')]"
+            + "//following-sibling::td[contains(@class,'Link')]/a)[1]")
     private WebElement firstTuesdayTaskDescription;
 
-    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]/td[contains(@class,'Link')]/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]//td[contains(@class, 'unlockedIcon')]"
+            + "//following-sibling::td[contains(@class,'Link')]/a)[1]")
     private WebElement firstWednesdayTaskDescription;
 
-    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]/td[contains(@class,'Link')]/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]//td[contains(@class, 'unlockedIcon')]"
+            + "//following-sibling::td[contains(@class,'Link')]/a)[1]")
     private WebElement firstThursdayTaskDescription;
 
-    @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td[contains(@class,'Link')]/a)[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'Friday')]//td[contains(@class, 'unlockedIcon')]"
+            + "//following-sibling::td[contains(@class,'Link')]/a)[1]")
     private WebElement firstFridayTaskDescription;
 
     @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'Done')]")

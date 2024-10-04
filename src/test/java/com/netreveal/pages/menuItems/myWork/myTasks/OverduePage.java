@@ -39,7 +39,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
             + "| //div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
-    @FindBy(xpath = "(//td[contains(@class,'overdueUrlLink')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'unlockedIcon')]//following-sibling::td"
+            + "[contains(@class,'overdueUrlLink')]/a)[1]")
     private WebElement firstAvailableOverdueTask;
 
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]/option[contains(@selected,'selected')][contains(text(),"

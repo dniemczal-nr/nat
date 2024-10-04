@@ -30,7 +30,10 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     private WebElement firstAvailableMinorGroupNameCheckbox;
 
     @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody/tr[not(td/img[@alt='Row locked'])]/td/a)[1]")
-    private WebElement firstAvailableMinorGroupName;
+    private WebElement firstNotLockedMinorGroupName;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody/tr/td/a)[1]")
+    private WebElement firstMinorGroupName;
 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(following-sibling::td[contains(@class, 'NumCases')]"
             + "/span[text()='0'])][preceding-sibling::td[contains(@class, 'unlocked')]]/a)[1]")
@@ -42,7 +45,8 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
     private WebElement groupNameButton;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]//td[contains(@class, "
+            + "'unlockedIcon')]//preceding-sibling::td//label)[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "//a[contains(@title,'Assign Minor Group')]")
@@ -107,7 +111,11 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     }
 
     public void selectFirstAvailableMinorGroup() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
+        waits.waitForElementToBeClickableAndClick(firstNotLockedMinorGroupName);
+    }
+
+    public void selectFirstMinorGroup() {
+        waits.waitForElementToBeClickableAndClick(firstMinorGroupName);
     }
 
     public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {

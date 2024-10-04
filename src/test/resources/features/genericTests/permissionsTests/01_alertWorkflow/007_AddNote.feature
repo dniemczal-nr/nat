@@ -15,6 +15,8 @@ Feature: Permissions - 007 - Alert - Add Note
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    # WLM alerts do not have Content tab
+    And I change search view to "Generic" on All Alerts Page
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page

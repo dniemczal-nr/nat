@@ -22,7 +22,8 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//span[contains(@id,'DeleteTask')]")
     private WebElement trashIcon;
 
-    @FindBy(xpath = "(//td[contains(@class,'TaskDaily')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'unlockedIcon')]//following-sibling::td[contains(@class,'TaskDaily')]"
+            + "/a)[1]")
     private WebElement firstTaskDescription;
 
     @FindBy(xpath = "//span[contains(@id,'CaseTaskDone')]")

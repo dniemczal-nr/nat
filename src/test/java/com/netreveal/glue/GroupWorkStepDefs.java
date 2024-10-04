@@ -498,6 +498,12 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.selectFirstAvailableMinorGroup();
     }
 
+    @When("^I select first Minor Group$")
+    public void iSelectFirstMinorGroup() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstMinorGroup();
+    }
+
     @When("^I select first not locked Minor Group that has at least one case linked$")
     public void iSelectFirstNotLockedMinorGroupThatHasAtLeastOneCaseLinked() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
@@ -575,9 +581,15 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I am getting Minor Group Name on Minor Group Details Page$")
-    public void iAmGettingMinorGroupNameFromMainContentOnMinorGroupDetailsPage() {
+    public void iAmGettingMinorGroupNameOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.getMinorGroupName();
+    }
+
+    @When("^I am getting Minor Group locked entity id if it is locked on Minor Group Details Page$")
+    public void iAmGettingMinorGroupLockedEntityIdIfItIsLockedOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.getEntityIdOfLockedMinorGroup();
     }
 
     @When("^I select first Minor Group checkbox and choose Assign icon \\(Mass Action\\)$")
@@ -991,6 +1003,12 @@ public class GroupWorkStepDefs {
     public void iGetFirstAvailableCaseIdOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.getFirstCaseId();
+    }
+
+    @When("^I click first link on Cases List table on Minor Group Details Page$")
+    public void iClickFirstLinkOnCasesListTableOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickFirstLinkWithLinkedCase();
     }
 
     @When("^I unlink first available Case from Minor Group on Minor Group Details Page$")
@@ -1596,6 +1614,12 @@ public class GroupWorkStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.fillRequiredToAttachFileFields();
         caseDetailsPage.clickSave();
+    }
+
+    @When("^I am getting Case locked entity id if it is locked on Case Details Page$")
+    public void iAmGettingCaseLockedEntityIdIfItIsLockedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getEntityIdOfLockedCase();
     }
 
     @Then("^I assert that remembered document is present on Case Details Page$")

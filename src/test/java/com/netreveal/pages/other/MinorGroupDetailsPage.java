@@ -2,8 +2,12 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetailsPage> {
     public static MinorGroupDetailsPage initMinorGroupDetailsPage() {
@@ -95,6 +99,12 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_AssignedTo')]")
     private WebElement caseAssignToFieldInSubSearcher;
 
+    @FindBy(xpath = "//p[contains(@id, 'ab-notification-description')]")
+    private WebElement lockedEntityLabel;
+
+    @FindBy(xpath = "(//table[contains(@id, 'LinkedCases')]//td[contains(@class, 'NAME')]//a)[1]")
+    private WebElement firstLinkedCaseLink;
+
     public void getMinorGroupName() {
         waits.waitForElementVisibility(getHeader());
         String minorGroupName = minorGroupNameFromHeader.getAttribute("value");
@@ -123,6 +133,26 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
             default:
                 System.out.println("Action not found");
                 break;
+        }
+    }
+
+    public void clickFirstLinkWithLinkedCase() {
+        waits.waitForElementToBeClickableAndClick(firstLinkedCaseLink);
+    }
+
+    public void getEntityIdOfLockedMinorGroup() {
+        try {
+            waits.waitForElementVisibility(lockedEntityLabel);
+            String regex = "'(\\d+)'";
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(lockedEntityLabel.getText());
+            if (matcher.find()) {
+                scenarioDataContainer.putValue("lockedEntityIdMinorGroup", matcher.group(1));
+            } else {
+                scenarioDataContainer.putValue("lockedEntityIdMinorGroup", "null");
+            }
+        } catch (TimeoutException e) {
+            System.out.println("Entity is not locked");
         }
     }
 

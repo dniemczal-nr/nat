@@ -4,6 +4,7 @@ import com.netreveal.pages.*;
 import com.netreveal.pages.menuItems.administration.authentication.*;
 import com.netreveal.pages.menuItems.administration.authorisation.*;
 import com.netreveal.pages.menuItems.administration.configManagement.*;
+import com.netreveal.pages.menuItems.administration.operations.LockManagerPage;
 import com.netreveal.pages.menuItems.administration.scheduler.*;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
@@ -29,6 +30,18 @@ public class AdministrationStepDefs {
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.searchGroupWithName(expectedGroupName);
+    }
+
+    @When("^I search for locked Minor Group and unlock it if it is needed on Lock Manager Page$")
+    public void iSearchForLockedMinorGroupAndUnlockItIfItIsNeededOnLockManagerPage() {
+        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForLockedMinorGroupAndDeleteIt();
+    }
+
+    @When("^I search for locked Case and unlock it if it is needed on Lock Manager Page$")
+    public void iSearchForLockedCaseAndUnlockItIfItIsNeededOnLockManagerPage() {
+        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForLockedCaseAndDeleteIt();
     }
 
     @Then("I assert that group {string} is present in the Groups table on Groups Page")
