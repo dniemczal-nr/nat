@@ -5,11 +5,14 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
@@ -353,6 +356,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
+
+    @FindBy(xpath = "//p[contains(@id, 'ab-notification-description')]")
+    private WebElement lockedEntityLabel;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
@@ -756,8 +762,28 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
     }
 
-    public void removeFirstLinkLinkInSubjectsTab() {
+    public void removeFirstLinkInSubjectsTab() {
         waits.waitForElementToBeClickableAndClick(unlinkFirstCustomerButton);
+    }
+
+    public void getEntityIdOfLockedAssociatedParty() {
+        try {
+            waits.waitForElementInvisibility(lockedEntityLabel);
+            String regex = "'(\\d+)'";
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(lockedEntityLabel.getText());
+            if (matcher.find()) {
+                scenarioDataContainer.putValue("lockedEntityIdAssParty", matcher.group(1));
+            } else {
+                System.out.println("No entity id found");
+            }
+        } catch (TimeoutException e) {
+            System.out.println("Entity is not locked");
+        }
+    }
+
+    public void removeFirstLinkInOtherAssociatedPartiesTab() {
+        waits.waitForElementToBeClickableAndClick(unlinkFirstAssociatedPartyButton);
     }
 
     public void clickOnFirstRelatedAsIconInSubjectCustomersTab(String tab) {

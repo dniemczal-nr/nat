@@ -16,8 +16,9 @@ Feature: Permissions - 139 - Case - Unlink a Card
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
+      | field     | value               |
+      | Date From | 01/01/2000          |
+      | Status    | Under Investigation |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page

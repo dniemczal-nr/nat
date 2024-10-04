@@ -4,10 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.pages.CaseDetails;
 import com.util.Config;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -15,6 +12,8 @@ import org.openqa.selenium.support.ui.Select;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private String caseNameXPath;
@@ -549,6 +548,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
     private WebElement idFilterOfCustomersView;
 
+    @FindBy(xpath = "//p[contains(@id, 'ab-notification-description')]")
+    private WebElement lockedEntityLabel;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -568,6 +570,22 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillCommentField(String commentText) {
         commentField.sendKeys(commentText);
+    }
+
+    public void getEntityIdOfLockedCase() {
+        try {
+            waits.waitForElementVisibility(lockedEntityLabel);
+            String regex = "'(\\d+)'";
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(lockedEntityLabel.getText());
+            if (matcher.find()) {
+                scenarioDataContainer.putValue("lockedEntityIdCase", matcher.group(1));
+            } else {
+                scenarioDataContainer.putValue("lockedEntityIdCase", "null");
+            }
+        } catch (TimeoutException e) {
+            System.out.println("Entity is not locked");
+        }
     }
 
     public boolean isCorrectStatusPresent(String status) {

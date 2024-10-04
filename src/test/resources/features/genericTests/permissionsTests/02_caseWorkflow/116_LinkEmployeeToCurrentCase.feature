@@ -3,7 +3,7 @@
 #No employee
 
 @NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissionsCase
 @All
 @OOTB_EIM
 @GEN_116_LinkEmployeeToCurrentCase

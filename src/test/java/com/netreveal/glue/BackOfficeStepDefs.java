@@ -1403,7 +1403,19 @@ public class BackOfficeStepDefs {
     @When("^I remove first link in Subjects tab on Associated Party Details Page$")
     public void iRemoveFirstLinkInSubjectsTabOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.removeFirstLinkLinkInSubjectsTab();
+        associatedPartyDetailsPage.removeFirstLinkInSubjectsTab();
+    }
+
+    @When("^I get entity id of locked associated party on Associated Party Details Page$")
+    public void iGetEntityIdOfLockedAssociatedPartyOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.getEntityIdOfLockedAssociatedParty();
+    }
+
+    @When("^I remove first link in Other Associated Party tab on Associated Party Details Page$")
+    public void iRemoveFirstLinkInOtherAssociatedPartyTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.removeFirstLinkInOtherAssociatedPartiesTab();
     }
 
     @When("^I change first relationship type in Subject \"(.*)\" tab on Associated Party Details Page$")
@@ -1535,6 +1547,16 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);
+        associatedPartiesPage.clickSearch();
+    }
+
+    @When("^I search Associated Party from \"(.*)\" source and type \"(.*)\" on Associated Parties Page$")
+    public void iSearchAssociatedPartyFromSourceAndTypeOnAssociatedPartiesPage(String source, String type) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.openSupplementaryAttributesSection();
+        associatedPartiesPage.fillSourceAssociatedPartyField(source);
+        associatedPartiesPage.selectType(type);
         associatedPartiesPage.clickSearch();
     }
 

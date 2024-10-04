@@ -19,6 +19,7 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     And I select first available Minor Group
     And I select key action type: "Close" on Minor Groups Details Page
     Then I assert that Minor Group status is "Closed"
+    When I wait for case to be unlocked on Minor Group Details Page
 
     Examples:
       | user  |

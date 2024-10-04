@@ -1,9 +1,49 @@
 package com.netreveal.pages.menuItems.administration.operations;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
+
+    @FindBy(xpath = "//input[contains(@id, 'LockedEntityId')]")
+    private WebElement lockedEntityIdFilterField;
+
+    @FindBy(xpath = "//div[contains(text(),'Showing 1 to 1 records')]")
+    private WebElement recordFoundInfoText;
+
+    @FindBy(xpath = "//table[contains(@id, 'lock_manager')]//td[contains(@class, 'check')]//label")
+    private WebElement firstEntityCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id, 'delete')]")
+    private WebElement deleteLockButton;
+
     public static LockManagerPage initLockManagerPage() {
         return new LockManagerPage().get();
+    }
+
+    public void searchForLockedMinorGroupAndDeleteIt() {
+        waits.waitForElementVisibility(lockedEntityIdFilterField);
+        lockedEntityIdFilterField.sendKeys(scenarioDataContainer.getValue("lockedEntityIdMinorGroup"));
+        try {
+            waits.waitForElementVisibility(recordFoundInfoText);
+            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
+            waits.waitForElementToBeClickableAndClick(deleteLockButton);
+        } catch (TimeoutException e) {
+            System.out.println("No entity found");
+        }
+    }
+
+    public void searchForLockedCaseAndDeleteIt() {
+        waits.waitForElementVisibility(lockedEntityIdFilterField);
+        lockedEntityIdFilterField.sendKeys(scenarioDataContainer.getValue("lockedEntityIdCase"));
+        try {
+            waits.waitForElementVisibility(recordFoundInfoText);
+            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
+            waits.waitForElementToBeClickableAndClick(deleteLockButton);
+        } catch (TimeoutException e) {
+            System.out.println("No entity found");
+        }
     }
 }

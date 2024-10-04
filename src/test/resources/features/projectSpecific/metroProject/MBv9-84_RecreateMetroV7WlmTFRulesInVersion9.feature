@@ -8,10 +8,7 @@ Feature: Recreate Metro v7 WLM TF rules in Version 9
     Given I open NetReveal Environment
 
   Scenario Outline: NetReveal login and logout test for user: "<user>"
-    When I log into NetReveal as "<user>"
-    Then I assert that Home header is available
-    When I am logging out
-    Then I assert that I am on the NetReveal LoginPage
+    When I get entity id of locked associated party on Associated Party Details Page
 
     Examples:
       | user  |

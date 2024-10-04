@@ -5,7 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_117_LinkAnEmployeeToCurrentCase
 @ignore
 
@@ -19,8 +19,9 @@ Feature:  Permissions - 117 - Case - Link An Employee to Current Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
+      | field     | value               |
+      | Date From | 01/01/2000          |
+      | Status    | Under Investigation |
     And I select the first not locked Case on All Cases Page
     And I am getting Case Name on Case Details Page
     And I am on Main Menu

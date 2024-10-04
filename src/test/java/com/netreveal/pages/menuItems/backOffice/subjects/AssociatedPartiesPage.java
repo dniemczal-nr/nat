@@ -279,6 +279,12 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void selectType(String type) {
+        String path = "//select[contains(@name,'PARTY_TYPE_CODE')]/option[contains(text(),'" + type + "')]";
+        waits.waitForElementToBeClickableAndClick(associatedPartyTypeField);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public boolean isRememberedAssociatedPartyPresent() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("associatedPartyName") + "')]";
@@ -326,15 +332,15 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillTheAssociatedPersonNameLastname() {
         newPersonalPartyFirstName.clear();
-        newPersonalPartyFirstName.sendKeys("Auto Person First Name");
+        newPersonalPartyFirstName.sendKeys("Auto Person First Name" + (Math.random() * 1000000 + 1));
         newPersonalPartyLastName.clear();
-        newPersonalPartyLastName.sendKeys("Auto Person Last Name");
+        newPersonalPartyLastName.sendKeys("Auto Person Last Name" + (Math.random() * 1000000 + 1));
     }
 
     public void fillTheCorporateAssociationPartyPopUp() {
         corporateNameInput.click();
         corporateNameInput.clear();
-        corporateNameInput.sendKeys("Auto Test Corp");
+        corporateNameInput.sendKeys("Auto Test Corp" + (Math.random() * 1000000 + 1));
     }
 
     public void selectPersonAssociationPartyNationality() {
