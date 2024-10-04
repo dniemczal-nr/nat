@@ -18,11 +18,27 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
-public class GenAiRealTimeChat extends CommonNetRevealPage<GenAiRealTimeChat> {
+public class GenAiRealTimeChat {
 
-    public static GenAiRealTimeChat initGenAiChatAssistant() {
-        return new GenAiRealTimeChat().get();
+    private static final ConcurrentHashMap<String, GenAiRealTimeChat> instances = new ConcurrentHashMap<>();
+    private static final AtomicInteger idCounter = new AtomicInteger();
+    private final String id;
+
+    private GenAiRealTimeChat(String id) {
+        this.id = id;
+    }
+
+    public static GenAiRealTimeChat initGenAiRealTimeChat() {
+        String newId = "instance-" + idCounter.incrementAndGet();
+        GenAiRealTimeChat instance = new GenAiRealTimeChat(newId);
+        instances.put(newId, instance);
+        return instance;
+    }
+    public static GenAiRealTimeChat getInstanceById(String id) {
+        return instances.get(id);
     }
 
     private static TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -68,61 +84,58 @@ public class GenAiRealTimeChat extends CommonNetRevealPage<GenAiRealTimeChat> {
         do {
             userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
-                userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
-                if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
-                    System.out.println("You: " + userMessage);
-                    chatMessages.add(new ChatRequestUserMessage(userMessage));
+                System.out.println("You: " + userMessage);
+                chatMessages.add(new ChatRequestUserMessage(userMessage));
 
-                    ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
+                ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
 
-                    double temperature = config.getDouble("temperature", 0.7);
-                    logParameter("temperature", Double.toString(temperature), "0.7");
-                    options.setTemperature(temperature);
+                double temperature = config.getDouble("temperature", 0.7);
+                logParameter("temperature", Double.toString(temperature), "0.7");
+                options.setTemperature(temperature);
 
-                    int maxTokens = config.getInt("max_tokens", -1);
-                    logParameter("max_tokens", maxTokens != -1 ? Integer.toString(maxTokens) : "DEFAULT", "DEFAULT");
-                    if (maxTokens != -1) {
-                        options.setMaxTokens(maxTokens);
-                    }
-
-                    double topP = config.getDouble("top_p", -1);
-                    logParameter("top_p", topP != -1 ? Double.toString(topP) : "DEFAULT", "DEFAULT");
-                    if (topP != -1) {
-                        options.setTopP(topP);
-                    }
-
-                    double frequencyPenalty = config.getDouble("frequency_penalty", -1);
-                    logParameter("frequency_penalty", frequencyPenalty != -1 ? Double.toString(frequencyPenalty) : "DEFAULT", "DEFAULT");
-                    if (frequencyPenalty != -1) {
-                        options.setFrequencyPenalty(frequencyPenalty);
-                    }
-
-                    double presencePenalty = config.getDouble("presence_penalty", -1);
-                    logParameter("presence_penalty", presencePenalty != -1 ? Double.toString(presencePenalty) : "DEFAULT", "DEFAULT");
-                    if (presencePenalty != -1) {
-                        options.setPresencePenalty(presencePenalty);
-                    }
-
-                    // Wysłanie wiadomości do modelu i odebranie odpowiedzi
-                    ChatCompletions chatCompletions = client.getChatCompletions(model, options);
-                    StringBuilder responseBuilder = new StringBuilder();
-
-                    for (ChatChoice choice : chatCompletions.getChoices()) {
-                        ChatResponseMessage message = choice.getMessage();
-                        responseBuilder.append(message.getContent());
-                        responseBuilder.append(System.lineSeparator());
-                    }
-                    String gptReply = responseBuilder.toString();
-                    System.out.println("GPT: " + gptReply);
-
-                    chatMessages.add(new ChatRequestAssistantMessage(gptReply));
-
-                    removeMessageFromFile(filePath);
-                } else {
-                    saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
-                    logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
-                    break;
+                int maxTokens = config.getInt("maxTokens", -1);
+                logParameter("maxTokens", maxTokens != -1 ? Integer.toString(maxTokens) : "DEFAULT", "DEFAULT");
+                if (maxTokens != -1) {
+                    options.setMaxTokens(maxTokens);
                 }
+
+                double topP = config.getDouble("topP", -1);
+                logParameter("topP", topP != -1 ? Double.toString(topP) : "DEFAULT", "DEFAULT");
+                if (topP != -1) {
+                    options.setTopP(topP);
+                }
+
+                double frequencyPenalty = config.getDouble("frequencyPenalty", -1);
+                logParameter("frequencyPenalty", frequencyPenalty != -1 ? Double.toString(frequencyPenalty) : "DEFAULT", "DEFAULT");
+                if (frequencyPenalty != -1) {
+                    options.setFrequencyPenalty(frequencyPenalty);
+                }
+
+                double presencePenalty = config.getDouble("presencePenalty", -1);
+                logParameter("presencePenalty", presencePenalty != -1 ? Double.toString(presencePenalty) : "DEFAULT", "DEFAULT");
+                if (presencePenalty != -1) {
+                    options.setPresencePenalty(presencePenalty);
+                }
+
+                // Wysłanie wiadomości do modelu i odebranie odpowiedzi
+                ChatCompletions chatCompletions = client.getChatCompletions(model, options);
+                StringBuilder responseBuilder = new StringBuilder();
+
+                for (ChatChoice choice : chatCompletions.getChoices()) {
+                    ChatResponseMessage message = choice.getMessage();
+                    responseBuilder.append(message.getContent());
+                    responseBuilder.append(System.lineSeparator());
+                }
+                String gptReply = responseBuilder.toString();
+                System.out.println("GPT: " + gptReply);
+
+                chatMessages.add(new ChatRequestAssistantMessage(gptReply));
+
+                removeMessageFromFile(filePath);
+            } else {
+                saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
+                logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
+                break;
             }
         } while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
     }

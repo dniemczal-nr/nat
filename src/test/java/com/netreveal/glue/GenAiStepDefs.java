@@ -17,7 +17,7 @@ public class GenAiStepDefs {
     @When("I test genAI")
     public void iSetSessionWithGenAi() throws IOException {
         genAiOperations = GenAiOperations.initGenAiOperations();
-        genAiRealTimeChat = GenAiRealTimeChat.initGenAiChatAssistant();
+        genAiRealTimeChat = GenAiRealTimeChat.initGenAiRealTimeChat();
         String contextMessage = "You are a helpful assistant.";
         genAiRealTimeChat.chatWithGenAi(contextMessage, );
         genAiOperations.createContextForGenAiToMakeItWorkflowScenariosGenerator();
