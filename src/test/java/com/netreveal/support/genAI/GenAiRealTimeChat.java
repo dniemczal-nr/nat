@@ -1,0 +1,276 @@
+package com.netreveal.support.genAI;
+
+import com.azure.ai.openai.OpenAIClient;
+import com.azure.ai.openai.OpenAIClientBuilder;
+import com.azure.ai.openai.models.*;
+import com.azure.core.credential.AzureKeyCredential;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.TestDataHandler;
+
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+
+public class GenAiRealTimeChat extends CommonNetRevealPage<GenAiRealTimeChat> {
+
+    public static GenAiRealTimeChat initGenAiChatAssistant() {
+        return new GenAiRealTimeChat().get();
+    }
+
+    private static TestDataHandler testDataHandler = TestDataHandler.getInstance();
+
+    public void chatWithGenAi(String contextMessage,
+                              String startMessage,
+                              String chatHistoryFileName,
+                              String configFilePath) {
+        String userMessageForChatIsReadyFlag = "ss\n";
+        String filePath = "./saySomethingToGenAI.txt";
+        createFileIfNotExists(filePath);
+        testDataHandler.createNewFile(filePath, startMessage);
+
+        // Wczytaj konfigurację
+        Configuration config = loadConfig(configFilePath);
+
+        // Wyciągnij i zaloguj model
+        String model = config.getString("model", "gpt-4o");
+        logParameter("model", model, "gpt-4o");
+
+        // Inicjalizacja klienta OpenAI
+        OpenAIClient client = new OpenAIClientBuilder()
+                .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
+                .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
+                .buildClient();
+        File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
+                + File.separator + chatHistoryFileName);
+        List<ChatRequestMessage> chatMessages;
+        if (chatHistoryFile.exists()) {
+            chatMessages = loadChatMessagesFromFile(chatHistoryFile.getPath());
+            logger.info(
+                    "You've resumed the conversation from chat history file '"
+                            + chatHistoryFile.getPath()
+                            + "', so the context you provided is ignored.");
+        } else {
+            chatMessages = new ArrayList<>();
+            chatMessages.add(new ChatRequestSystemMessage(contextMessage));
+        }
+
+        logger.info("Start your chat with genAI. Type 'exit' to finish.");
+
+        String userMessage;
+        do {
+            userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
+            if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
+                userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
+                if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
+                    System.out.println("You: " + userMessage);
+                    chatMessages.add(new ChatRequestUserMessage(userMessage));
+
+                    ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
+
+                    double temperature = config.getDouble("temperature", 0.7);
+                    logParameter("temperature", Double.toString(temperature), "0.7");
+                    options.setTemperature(temperature);
+
+                    int maxTokens = config.getInt("max_tokens", -1);
+                    logParameter("max_tokens", maxTokens != -1 ? Integer.toString(maxTokens) : "DEFAULT", "DEFAULT");
+                    if (maxTokens != -1) {
+                        options.setMaxTokens(maxTokens);
+                    }
+
+                    double topP = config.getDouble("top_p", -1);
+                    logParameter("top_p", topP != -1 ? Double.toString(topP) : "DEFAULT", "DEFAULT");
+                    if (topP != -1) {
+                        options.setTopP(topP);
+                    }
+
+                    double frequencyPenalty = config.getDouble("frequency_penalty", -1);
+                    logParameter("frequency_penalty", frequencyPenalty != -1 ? Double.toString(frequencyPenalty) : "DEFAULT", "DEFAULT");
+                    if (frequencyPenalty != -1) {
+                        options.setFrequencyPenalty(frequencyPenalty);
+                    }
+
+                    double presencePenalty = config.getDouble("presence_penalty", -1);
+                    logParameter("presence_penalty", presencePenalty != -1 ? Double.toString(presencePenalty) : "DEFAULT", "DEFAULT");
+                    if (presencePenalty != -1) {
+                        options.setPresencePenalty(presencePenalty);
+                    }
+
+                    // Wysłanie wiadomości do modelu i odebranie odpowiedzi
+                    ChatCompletions chatCompletions = client.getChatCompletions(model, options);
+                    StringBuilder responseBuilder = new StringBuilder();
+
+                    for (ChatChoice choice : chatCompletions.getChoices()) {
+                        ChatResponseMessage message = choice.getMessage();
+                        responseBuilder.append(message.getContent());
+                        responseBuilder.append(System.lineSeparator());
+                    }
+                    String gptReply = responseBuilder.toString();
+                    System.out.println("GPT: " + gptReply);
+
+                    chatMessages.add(new ChatRequestAssistantMessage(gptReply));
+
+                    removeMessageFromFile(filePath);
+                } else {
+                    saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
+                    logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
+                    break;
+                }
+            }
+        } while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
+    }
+
+    private void logParameter(String paramName, String value, String defaultVal) {
+        if (value != null && !value.equals(defaultVal)) {
+            logger.info("Parameter " + paramName + " set to: " + value);
+        } else {
+            logger.info("Parameter " + paramName + " set to: DEFAULT value: " + value);
+        }
+    }
+
+    public Configuration loadConfig(String fileName) {
+        Configurations configs = new Configurations();
+        try {
+            return configs.properties(new File(fileName));
+        } catch (ConfigurationException cex) {
+            logger.error("Error reading configuration file: " + fileName, cex);
+            throw new RuntimeException(cex);
+        }
+    }
+
+    public void chatWithGenAiOld(String contextMessage,
+                                 double temperature,
+                                 String startMessage,
+                                 String chatHistoryFileName) {
+        String userMessageForChatIsReadyFlag = "ss\n";
+        String filePath = "./saySomethingToGenAI.txt";
+        createFileIfNotExists(filePath);
+        testDataHandler.createNewFile(filePath, startMessage);
+        // Inicjalizacja klienta OpenAI
+        OpenAIClient client = new OpenAIClientBuilder()
+                .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
+                .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
+                .buildClient();
+        File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
+                + File.separator + chatHistoryFileName);
+        List<ChatRequestMessage> chatMessages;
+        if (chatHistoryFile.exists()) {
+            chatMessages = loadChatMessagesFromFile(chatHistoryFile.getPath());
+            logger.info(
+                    "You've resumed the conversation from chat history file '"
+                            + chatHistoryFile.getPath()
+                            + "', so the context you provided is ignored.");
+        } else {
+            chatMessages = new ArrayList<>();
+            chatMessages.add(new ChatRequestSystemMessage(contextMessage));
+        }
+
+        System.out.println("Start your chat with genAI. Type 'exit' to finish.");
+
+        while (true) {
+            // Odczytaj wiadomość z pliku
+            String userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
+            if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
+                System.out.println("You: " + userMessage);
+
+                // Dodaj wiadomość użytkownika do listy
+                chatMessages.add(new ChatRequestUserMessage(userMessage));
+                // Tworzenie opcji do wysłania zapytania
+                ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
+                options.setTemperature(temperature);
+                // Wysłanie wiadomości do modelu i odebranie odpowiedzi
+                ChatCompletions chatCompletions = client.getChatCompletions("gpt-4o", options);
+                // Wyświetlenie odpowiedzi modelu
+                StringBuilder responseBuilder = new StringBuilder();
+                for (ChatChoice choice : chatCompletions.getChoices()) {
+                    ChatResponseMessage message = choice.getMessage();
+                    responseBuilder.append(message.getContent());
+                    responseBuilder.append(System.lineSeparator());
+                }
+                String gptReply = responseBuilder.toString();
+                System.out.println("GPT: " + gptReply);
+
+                // Dodaj odpowiedź GPT do listy wiadomości
+                chatMessages.add(new ChatRequestAssistantMessage(gptReply));
+
+                // Usuń wiadomość z pliku po przetworzeniu
+                removeMessageFromFile(filePath);
+            } else {
+                saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
+                System.out.println("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
+                break;
+            }
+        }
+    }
+
+    public static String scanForContentAndFlushFileWhenReady(String filePath, String contentReadyToGetAndFlushFlag) {
+        String content = null;
+        while (true) {
+            content = testDataHandler.readLocalFile(filePath);
+            if (content != null && content.length() > 3) {
+                contentReadyToGetAndFlushFlag = content.substring(content.length() - 3);
+                if (contentReadyToGetAndFlushFlag.equalsIgnoreCase("ss\n")) {
+                    content = content.replace(contentReadyToGetAndFlushFlag, "");
+                    removeMessageFromFile(filePath);
+                    break;
+                }
+            }
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return content;
+    }
+
+    private static void createFileIfNotExists(String filePath) {
+        File file = new File(filePath);
+        try {
+            if (file.createNewFile()) {
+                System.out.println("Plik " + filePath + " został utworzony.");
+            }
+        } catch (IOException e) {
+            System.err.println("Błąd podczas tworzenia pliku: " + e.getMessage());
+        }
+    }
+
+    private static void removeMessageFromFile(String filePath) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, false))) { // Ustaw false, aby nadpisać plik
+            // Nic nie zapisujemy, aby usunąć wiadomość
+        } catch (IOException e) {
+            System.err.println("Błąd usuwania wiadomości: " + e.getMessage());
+        }
+    }
+
+    public List<ChatRequestMessage> loadChatMessagesFromFile(String filePath) {
+        Gson gson = new Gson();
+        Type chatMessagesType = new TypeToken<List<ChatRequestMessage>>() {
+        }.getType();
+
+        try (FileReader reader = new FileReader(filePath)) {
+            return gson.fromJson(reader, chatMessagesType);
+        } catch (IOException e) {
+            System.err.println("Błąd podczas odczytu z pliku: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public void saveChatMessagesToFile(List<ChatRequestMessage> chatMessages, String filePath) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+        try (FileWriter writer = new FileWriter(filePath)) {
+            gson.toJson(chatMessages, writer);
+            System.out.println("Zapisano chatMessages do pliku: " + filePath);
+        } catch (IOException e) {
+            System.err.println("Błąd podczas zapisywania do pliku: " + e.getMessage());
+        }
+    }
+}

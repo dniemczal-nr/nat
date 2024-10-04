@@ -1,23 +1,25 @@
-package com.netreveal.support;
+package com.netreveal.support.genAI;
 
 import com.azure.ai.openai.OpenAIClient;
 import com.azure.ai.openai.OpenAIClientBuilder;
 import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.TestDataHandler;
 
 import java.io.*;
-import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
+
+    public GenAiOperations(GenAiRealTimeChat chatAssistant) {
+        super();
+    }
+    public GenAiOperations(){}
 
     public static GenAiOperations initGenAiOperations() {
         return new GenAiOperations().get();
@@ -28,9 +30,29 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
     private static final String API_URL = "https://test-apim-eastus2.azure-api.net/openai-test/";
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";
 
-    public static void createContextForGenAiToMakeItWorkflowScenariosGenerator(String pdfChapterDocumentationPath,
-                                                                               String referenceFeatureFilesPath,
-                                                                               String pathToSaveGeneratedFeatureFiles
+    private ResponseProcessingStrategy strategy;
+    // Konstruktor, w którym możemy ustawić domyślną strategię
+    public GenAiOperations(ResponseProcessingStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    // Ustawianie nowej strategii w trakcie działania programu
+    public void setStrategy(ResponseProcessingStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    // Przetwarzanie odpowiedzi przy użyciu aktualnej strategii
+    public void processResponse(String response) {
+        if (strategy != null) {
+            strategy.processResponse(response);
+        } else {
+            System.out.println("No strategy set for processing the response.");
+        }
+    }
+
+    public static void create3ContextForGenAiToMakeItWorkflowScenariosGenerator(String pdfChapterDocumentationPath,
+                                                                                String referenceFeatureFilesPath,
+                                                                                String pathToSaveGeneratedFeatureFiles
     ) throws IOException {
         List<String> fileNamesToIgnore = new ArrayList<>();
         fileNamesToIgnore.add("SshStepDefs.java");
@@ -128,118 +150,50 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
         }
     }
 
+    public String createContextForGenAiToMakeItWorkflowScenariosGenerator(
+            String pdfChapterDocumentationPath,
+            String referenceFeatureFilesPath) throws IOException {
+        List<String> fileNamesToIgnore = new ArrayList<>();
+        fileNamesToIgnore.add("SshStepDefs.java");
+        fileNamesToIgnore.add("MqStepDefs.java");
+        fileNamesToIgnore.add("BackOfficeStepDefs.java");
+        fileNamesToIgnore.add("CddStepDefs.java");
+        fileNamesToIgnore.add("ScenarioManagerStepDefs.java");
+        fileNamesToIgnore.add("WorkflowConfiguratorStepDefs.java");
+        fileNamesToIgnore.add("ApplicationBuilderStepDefs.java");
+        //szukam wszystkich stepow jakie istnieją
+        String outputStepsFilesPath =
+                "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
+        String outputReferenceFeatureFilesPath =
+                "./testFiles/forGenAiPurposes/featureFilesCreation/exampleFeatureFilesConcatenated.txt";
+        scanToFindAndConcatenateFilesWithExtension(
+                "./src/test/java/com/netreveal/glue",
+                ".java",
+                outputStepsFilesPath, fileNamesToIgnore);
+        //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
+        scanToFindAndConcatenateFilesWithExtension(
+                referenceFeatureFilesPath,
+                ".feature",
+                outputReferenceFeatureFilesPath, fileNamesToIgnore);
 
-    public void realTimeGenAIChat(String contextMessage,
-                                  double temperature,
-                                  String startMessage,
-                                  String chatHistoryFileName) {
-        String userMessageForChatIsReadyFlag = "ss\n";
-        String filePath = "./saySomethingToGenAI.txt";
-        createFileIfNotExists(filePath);
-        testDataHandler.createNewFile(filePath, startMessage);
-        // Inicjalizacja klienta OpenAI
-        OpenAIClient client = new OpenAIClientBuilder()
-                .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
-                .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
-                .buildClient();
-        File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
-                + File.separator + chatHistoryFileName);
-        List<ChatRequestMessage> chatMessages;
-        if (chatHistoryFile.exists()) {
-            chatMessages = loadChatMessagesFromFile(chatHistoryFile.getPath());
-        } else {
-            chatMessages = new ArrayList<>();
-            chatMessages.add(new ChatRequestSystemMessage(contextMessage));
-        }
-
-        System.out.println("Start your chat with genAI. Type 'exit' to finish.");
-
-        while (true) {
-            // Odczytaj wiadomość z pliku
-            String userMessage = getContentAndFlushFile(filePath, userMessageForChatIsReadyFlag);
-            if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
-                System.out.println("You: " + userMessage);
-
-                // Dodaj wiadomość użytkownika do listy
-                chatMessages.add(new ChatRequestUserMessage(userMessage));
-                // Tworzenie opcji do wysłania zapytania
-                ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
-                options.setTemperature(temperature);
-                // Wysłanie wiadomości do modelu i odebranie odpowiedzi
-                ChatCompletions chatCompletions = client.getChatCompletions("gpt-4o", options);
-                // Wyświetlenie odpowiedzi modelu
-                StringBuilder responseBuilder = new StringBuilder();
-                for (ChatChoice choice : chatCompletions.getChoices()) {
-                    ChatResponseMessage message = choice.getMessage();
-                    responseBuilder.append(message.getContent());
-                    responseBuilder.append(System.lineSeparator());
-                }
-                String gptReply = responseBuilder.toString();
-                System.out.println("GPT: " + gptReply);
-
-                // Dodaj odpowiedź GPT do listy wiadomości
-                chatMessages.add(new ChatRequestAssistantMessage(gptReply));
-
-                // Usuń wiadomość z pliku po przetworzeniu
-                removeMessageFromFile(filePath);
-            } else {
-                saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
-                System.out.println("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
-                break;
-            }
-        }
+        String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
+        String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputReferenceFeatureFilesPath);
+        String docContent = testDataHandler.extractTextFromPDF(pdfChapterDocumentationPath);
+        String contextMessage = " You are assistant that helps me create new "
+                + " cucumber feature files based on documentation that I will give you. This is documentation:"
+                + docContent
+                + ". Additionally I give you all steps definitions. You can use only them! "
+                + " The steps definitions are here: " + concatenatedSteps
+                + " Here you have other scenarios that already exist. Please use them as reference. "
+                + " You can find them here: " + concatenatedExampleFeatureFiles
+                + " Please try to use only steps that ends with 'on <pagename> Page' "
+                + " - use other ones only if necessary. Notice there are manual and automated actions. "
+                + " Automated actions are described as 'An automated action' in 'Action description' column in the doc."
+                + " Please use the existing names you see in the example scenarios instead of coming up with your own names."
+                + " E.g. if you see ISP-Madrid, do not try to use ISP-Milan if it does not exist anywhere in the data that I have given you. "
+                + " Please, take into account User Permissions which you can see in the doc.";
+        return contextMessage;
     }
-
-    public static String getContentAndFlushFile(String filePath, String contentReadyToGetAndFlushFlag) {
-        String content = null;
-        while (true) {
-            content = testDataHandler.readLocalFile(filePath);
-            if (content != null && content.length() > 3) {
-                contentReadyToGetAndFlushFlag = content.substring(content.length() - 3);
-                if (contentReadyToGetAndFlushFlag.equalsIgnoreCase("ss\n")) {
-                    content = content.replace(contentReadyToGetAndFlushFlag, "");
-                    removeMessageFromFile(filePath);
-                    break;
-                }
-            }
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }
-        return content;
-    }
-
-    private static void createFileIfNotExists(String filePath) {
-        File file = new File(filePath);
-        try {
-            if (file.createNewFile()) {
-                System.out.println("Plik " + filePath + " został utworzony.");
-            }
-        } catch (IOException e) {
-            System.err.println("Błąd podczas tworzenia pliku: " + e.getMessage());
-        }
-    }
-
-    private static String readMessageFromFile(String filePath) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line = reader.readLine();
-            return line; // Zwraca pierwszą wiadomość, jeśli istnieje
-        } catch (IOException e) {
-            System.err.println("Błąd odczytu pliku: " + e.getMessage());
-        }
-        return null; // Zwraca null, jeśli plik jest pusty lub wystąpił błąd
-    }
-
-    private static void removeMessageFromFile(String filePath) {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath, false))) { // Ustaw false, aby nadpisać plik
-            // Nic nie zapisujemy, aby usunąć wiadomość
-        } catch (IOException e) {
-            System.err.println("Błąd usuwania wiadomości: " + e.getMessage());
-        }
-    }
-
 
     public static String sendMessageToGenAIAndGetResponse(String contextMessage, String userMessage) {
         List<ChatRequestMessage> chatMessages = new ArrayList<>();
@@ -306,27 +260,5 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
         System.out.println("Files with extension " + fileExtension + " found and concatenated to: " + outputFilePath);
     }
 
-    public List<ChatRequestMessage> loadChatMessagesFromFile(String filePath) {
-        Gson gson = new Gson();
-        Type chatMessagesType = new TypeToken<List<ChatRequestMessage>>() {
-        }.getType();
 
-        try (FileReader reader = new FileReader(filePath)) {
-            return gson.fromJson(reader, chatMessagesType);
-        } catch (IOException e) {
-            System.err.println("Błąd podczas odczytu z pliku: " + e.getMessage());
-            return null;
-        }
-    }
-
-    public void saveChatMessagesToFile(List<ChatRequestMessage> chatMessages, String filePath) {
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-
-        try (FileWriter writer = new FileWriter(filePath)) {
-            gson.toJson(chatMessages, writer);
-            System.out.println("Zapisano chatMessages do pliku: " + filePath);
-        } catch (IOException e) {
-            System.err.println("Błąd podczas zapisywania do pliku: " + e.getMessage());
-        }
-    }
 }
