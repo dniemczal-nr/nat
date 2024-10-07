@@ -130,4 +130,13 @@ public class Constants {
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
     public static final String sCustomerTemplateBatch = "20220701000000|0306900871-NAT_W_QA3_001|0306900791|NAT_W_QA3_001||||||JOINT STOCK COMPANY ALFA-BANK||||||||||||||||FR|FR|FR||||||||||||C|ACTIVE||||||||||||||||||||||||123456789||||||||||||||||||||||||||||||||||||||||||||||BdT|||||||||||||||||||||||||||||||\n";
+    public static final String sMqPort = "mqPort";
+    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
+    public static final String sMqChannel = "mqChannel";
+    public static final String sQManager = "qManager";
+    public static final String sMqUserId = "mqUserId";
+    public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sMqServerHost = "mqServerHost";
 }
