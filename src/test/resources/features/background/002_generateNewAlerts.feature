@@ -33,6 +33,9 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+
 
   @GenerateTfAlerts
   Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
@@ -56,6 +59,12 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
+      | rbi-admin | AL MAZIDIH       |
+      | rbi-admin | AL MAZIDIH       |
+      | rbi-admin | AL MAZIDIH       |
+      | rbi-admin | AL MAZIDIH       |
+      | rbi-admin | HASSAN ALIYANI   |
+      | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |

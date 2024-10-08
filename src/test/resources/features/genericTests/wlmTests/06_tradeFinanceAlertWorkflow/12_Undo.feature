@@ -23,6 +23,7 @@ Feature: WLM - TF - 012 - Alert - Undo key action
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolid. Status"
     And I click link with title: "Linked Alerts: ∇"
+    And I wait for end of the processing
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Undo" and reason "Not mentioned" on RBI Alert Details Page

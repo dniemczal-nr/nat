@@ -22,12 +22,11 @@ Feature: WLM - TS - 021 - Alert - Add Note
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
-    And I enter value: "<status>" to text field with Id: "WLMRB_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_Response_filterCell_0"
-    And I select the first not locked alert on Alerted RT Transactions
+    And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I navigate to "Notes" tab on TF Alert Details Page
     And I add a note on Alert Details Page
     Then I assert that new Note is created on Alert Details Page
 
     Examples:
-      | user      |
-      | rbi-admin |
+      | user      | status |
+      | rbi-admin | Hit    |
