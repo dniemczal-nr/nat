@@ -29,6 +29,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Then I assert that the title of the page contains: "WLM Alerts Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     Then I see text: "Count of Alerts" in: ""
     And I see text: "Count of Confirmed Alerts" in: ""
     And I see text: "Count of Disproved Alerts" in: ""
@@ -69,6 +70,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Then I assert that the title of the page contains: "WLM Alerts Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     Then I see text: "Booking Partner Type" in: ""
     And I see text: "Alerts by Open/Closed Status" in: ""
     And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
@@ -87,6 +89,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I select value: "Confirmed" from dropdown list with name: "ALERT_STATUS"
     And I select value: "Open" from dropdown list with name: "ALERT_OPEN_STATUS"
     And I click element by text: "Search"
+    And I wait for end of the processing
 
   Scenario: Verify Export to CSV Functionality
     Given I log into NetReveal as "admin"
@@ -94,6 +97,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     When I click button with label: "Export to CSV"
 
   Scenario: Verify Reset All Functionality

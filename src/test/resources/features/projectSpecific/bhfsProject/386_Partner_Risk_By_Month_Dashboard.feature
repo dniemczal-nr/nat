@@ -22,6 +22,7 @@ Feature: Project Specific - 386 - Partner Risk By Month Dashboard
     And I see text: "Customer Category Code" in: ""
     When I click element by text: "Clear"
     And I click element by text: "Search"
+    And I wait for end of the processing
     Then I see text: "Partner Risk by Month" in: ""
     And I see text: "Partner Risk by Month Search List" in: ""
 
@@ -40,6 +41,7 @@ Feature: Project Specific - 386 - Partner Risk By Month Dashboard
     And I select value: "Prospect" from multi-choice dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I select value: "Retail" from multi-choice dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I click element by text: "Search"
+    And I wait for end of the processing
     And I click element with title: "Export to PNG"
     And I click element by text: "Clear"
     And I click element by text: "Search"

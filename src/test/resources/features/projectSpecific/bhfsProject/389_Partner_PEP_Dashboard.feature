@@ -29,6 +29,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     Then I assert that the title of the page contains: "Partner PEP Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     And I see text: "Count of Matches" in: ""
     And I see text: "Count of PEPs" in: ""
     And I see text: "Matches by Outcome" in: ""
@@ -74,6 +75,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I select today date for field: "CLOSURE_TIMESTAMP_FROM"
     And I select today date for field: "CLOSURE_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
 #    Then I see filtered results in the data table
 
   Scenario: Verify Export to CSV Functionality
@@ -82,6 +84,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I open menu item: "Dashboards->Partner PEP Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     And I click button with label: "Export to CSV"
 #    Then I verify that the CSV file is downloaded
 

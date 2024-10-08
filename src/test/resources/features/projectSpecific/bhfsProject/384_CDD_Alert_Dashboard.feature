@@ -23,6 +23,7 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     When I click element by text: "Clear"
     And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
     Then I see text: "Count of Alerts" in: ""
     And I see text: "Open Alerts" in: ""
     And I see text: "Closed Alerts" in: ""
@@ -44,6 +45,7 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     And I select value: "Open" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click element by text: "Search"
+    And I wait for end of the processing
 
     Examples:
       | user    |
@@ -58,6 +60,7 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     When I select value: "Closed" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
+    And I wait for end of the processing
     Then I see text: "0" in: ""
 
     Examples:
