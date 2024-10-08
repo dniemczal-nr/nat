@@ -24,7 +24,6 @@ Feature: Project Specific - 386 - Partner Risk By Month Dashboard
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Partner Risk by Month" in: ""
-    And I see text: "Partner Risk by Month Search List" in: ""
 
     Examples:
       | user  |

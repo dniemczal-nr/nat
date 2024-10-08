@@ -106,3 +106,5 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I click button with label: "Reset All"
+    And I click element by text: "Search"
+    And I wait for end of the processing

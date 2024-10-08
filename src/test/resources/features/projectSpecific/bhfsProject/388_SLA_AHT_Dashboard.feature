@@ -55,6 +55,7 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     And I click element by text: "Clear"
     And I select value: "Inactive" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I click element by text: "Search"
+    And I wait for end of the processing
     And I click element with title: "Export to PNG"
 
     Examples:
