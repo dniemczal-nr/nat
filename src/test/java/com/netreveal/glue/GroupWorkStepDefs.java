@@ -277,14 +277,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedTradeFinanceAlert();
     }
 
-    @When("^I select the first not locked alert on Alerted RT Transactions$")
-    public void iSelectTheFirstNotLockedAlertOnAlertedRTTransactions() {
+    @When("^I select the first not locked \"([^\"]*)\" alert on Alerted RT Transactions$")
+    public void iSelectTheFirstNotLockedAlertOnAlertedRTTransactions(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlertedRTTransactionsAlert();
+        allAlertsPage.openFirstNotLockedAlertedRTTransactionsAlert(status);
     }
 
     @When("^I select the first not locked Transaction on Alerted RT Transactions$")
-    public void iSelectTheFirstNotLockedTransactionOnAlertedRTTransactions() {
+    public void iSelectTheFirstNotLockedTransactionOnAlertedRTTransactions() throws InterruptedException {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlertedTransactionAlert();
     }

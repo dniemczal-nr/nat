@@ -7,7 +7,7 @@
 @WlmTfAlerts
 @04_Pass
 
-Feature: WLM - TF - 004 - Alert - Request Pass key action
+Feature: WLM - TF - 004 - Alert - Pass key action
 
   Background:
     Given I open NetReveal Environment
@@ -25,6 +25,7 @@ Feature: WLM - TF - 004 - Alert - Request Pass key action
     And I enter value: "1" to text field with title: "No. of Alerts From"
     And I enter value: "1" to text field with title: "No. of Alerts To"
     And I click link with title: "Linked Alerts: ∇"
+    And I wait for end of the processing
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Pass" and reason "Not mentioned" on RBI Alert Details Page
@@ -33,4 +34,7 @@ Feature: WLM - TF - 004 - Alert - Request Pass key action
 
     Examples:
       | user      | status |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
       | rbi-admin | Hit    |

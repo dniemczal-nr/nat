@@ -21,12 +21,14 @@ Feature: WLM - TS - 002 - Alert - Fail key action
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
-    And I enter value: "<status>" to text field with Id: "WLMRB_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_Response_filterCell_0"
-    And I select the first not locked alert on Alerted RT Transactions
+    And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I select key action "Fail" and reason "Not mentioned" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Failed" on Alert Details Page
 
     Examples:
       | user      | status |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
       | rbi-admin | Hit    |

@@ -22,12 +22,15 @@ Feature: WLM - TF - 018 - Alert - Add Document
     And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I enter value: "01/06/2024" to text field with Id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I click element by id: "Search_spanicon"
+    And I enter value: "<status>" to text field with title: "Consolid. Status"
     And I click link with title: "Linked Alerts: ∇"
+    And I wait for end of the processing
+    And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I navigate to "Attached Files" tab on TF Alert Details Page
     And I attach document on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
 
     Examples:
-      | user      |
-      | rbi-admin |
+      | user      | status  |
+      | rbi-admin | Hit     |

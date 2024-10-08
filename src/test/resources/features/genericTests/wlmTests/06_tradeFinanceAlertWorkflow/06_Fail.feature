@@ -5,7 +5,7 @@
 @WlmAlerts
 @WlmTf
 @WlmTfAlerts
-@05_RequestFail
+@06_Fail
 
 Feature: WLM - TF - 006 - Alert - Fail key action
 
@@ -22,7 +22,10 @@ Feature: WLM - TF - 006 - Alert - Fail key action
     And I enter value: "01/06/2024" to text field with Id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolid. Status"
+    And I enter value: "1" to text field with title: "No. of Alerts From"
+    And I enter value: "1" to text field with title: "No. of Alerts To"
     And I click link with title: "Linked Alerts: ∇"
+    And I wait for end of the processing
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Fail" and reason "Not mentioned" on RBI Alert Details Page
@@ -31,4 +34,7 @@ Feature: WLM - TF - 006 - Alert - Fail key action
 
     Examples:
       | user      | status |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
       | rbi-admin | Hit    |

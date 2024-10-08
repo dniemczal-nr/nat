@@ -21,9 +21,11 @@ Feature: WLM - TS - 005 - Alert - Request Transaction Information action
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
-    And I enter value: "<status>" to text field with Id: "WLMRB_TransactionWorklist_SelectedTransactions_interactiveListTable_WLM_SelectedTransactions_Response_filterCell_0"
-    And I select the first not locked alert on Alerted RT Transactions
+    And I select the first not locked "<status>" alert on Alerted RT Transactions
     And I select key action "Request Transaction Information" and reason "Not mentioned" on RBI Alert Details Page
+    And I enter value: "test@baesystems.com" to text field with Id: "WLM_ComposeAlertEmail_RequestTxnInfo__WLM_EmailToUser_ReqTxnInfo"
+    And I enter value: "BEAST" to text field with Id: "WLM_ComposeAlertEmail_RequestTxnInfo__WLM_EmailMessageBody_ReqTxnInfo"
+    And I click element by id: "Save"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Pending" on Alert Details Page
 

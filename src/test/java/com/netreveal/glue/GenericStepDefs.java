@@ -2447,6 +2447,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
+    @When("^I see text in \"(.*)\" and \"(.*)\" on Alert Details Page$")
+    public void iSeeAnyStatusOnAlertDetailsPage(String sectionName,String secondSectionName) throws Throwable {
+        String xpath = "//span[contains(@class,'" + sectionName + "')]"
+                + "/span[contains(@class,'" + secondSectionName + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
     @When("^I see any text in section: \"(.*)\"$")
     public void iSeeAnyTextInSection(String sectionName) throws Throwable {
         String xpath = " //table/tbody//tr/td[@class='" + sectionName + "']//span[string-length(text()) > 0]  |"

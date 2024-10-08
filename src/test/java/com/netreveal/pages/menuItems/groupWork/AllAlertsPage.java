@@ -770,8 +770,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstNotLockedTradeFinanceAlert);
     }
 
-    public void openFirstNotLockedAlertedRTTransactionsAlert() {
-        waits.waitForElementToBeClickableAndClick(firstNotLockedRtTransactionsAlert);
+    public void openFirstNotLockedAlertedRTTransactionsAlert(String status) {
+        String xpath = "(//table[contains(@id, 'WLMRB_AlertsForSelectedTransaction_listTable')]//tbody//tr"
+                + "[not(child::td/child::img)][(child::td/span[text()='" + status + "'])]//td"
+                + "[contains(@class,'cell_WLM_AlertsForSelectedTransaction_AlertId')]/a) [1]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
     }
 
     public void openFirstNotLockedAlertedTransactionAlert() {
