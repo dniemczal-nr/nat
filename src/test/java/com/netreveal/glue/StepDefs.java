@@ -6949,14 +6949,18 @@ public class StepDefs {
     }
 
     @When("^I open Zeppelin auto test section$")
-    public void iOpenZeppelinAutoTestSection() {
+    public void iOpenZeppelinAutoTestSection() throws InterruptedException {
         zeppelinPage = ZeppelinPage.initZeppelinPage();
         zeppelinPage.openNote(" AT ");
     }
 
     @When("^I run all Zeppelin paragraphs$")
-    public void iRunAllZeppelinParagraphs() throws InterruptedException {
+    public void iRunAllZeppelinParagraphs(DataTable dataTable) throws InterruptedException {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         zeppelinPage = ZeppelinPage.initZeppelinPage();
+        for (Map<String, String> row : list) {
+            zeppelinPage.updateIteration(row.get("Profile Key"), row.get("Profile Key Short"));
+        }
         zeppelinPage.runAll();
     }
 
@@ -6964,7 +6968,6 @@ public class StepDefs {
     public void iAssertThatZeppelinTableRowIsCorrect(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         zeppelinPage = ZeppelinPage.initZeppelinPage();
-        System.out.println("entering for");
         for (Map<String, String> row : list) {
             zeppelinPage.isRowCorrect(row.get("Profile Key"), row.get("col1"),row.get("col2"));
             System.out.println((row.get("Profile Key") + "," + row.get("col1") + "," + row.get("col2") + " Correct" ));
