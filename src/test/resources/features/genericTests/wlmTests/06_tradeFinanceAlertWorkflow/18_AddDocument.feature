@@ -19,6 +19,7 @@ Feature: WLM - TF - 018 - Alert - Add Document
     And I open menu item: "Group Work->Trade Finance Alerted Transactions"
     And I enter value: "All Active" to trade finance status text field
     And I enter value: "AVAL" to trade finance organization unit text field
+    And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_ReferenceNumber_E_TEXT_2"
     And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I enter value: "01/06/2024" to text field with Id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I click element by id: "Search_spanicon"
