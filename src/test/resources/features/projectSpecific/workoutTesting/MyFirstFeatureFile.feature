@@ -2,6 +2,7 @@
 @Background
 
 @MyFirstFeature
+@screenshot
 
 Feature: FirstTrial
     Background:
@@ -9,8 +10,7 @@ Feature: FirstTrial
       Scenario Outline: Verify if after logging in as admin the user is on a home page
         When I log into NetReveal as "<users>"
         And I am on Main Menu
-        And I logout
 
         Examples:
-          | users | values |
-          | admin | password |
+          | users |
+          | admin |
