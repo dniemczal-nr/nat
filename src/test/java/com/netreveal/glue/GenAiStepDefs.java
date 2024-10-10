@@ -1,8 +1,9 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.*;
-import com.netreveal.support.genAI.GenAiRealTimeChat;
-import com.netreveal.support.genAI.GenAiOperations;
+//import com.netreveal.support.*;
+//import com.netreveal.support.genAI.GenAiRealTimeChat;
+//import com.netreveal.support.genAI.GenAiOperations;
+
 import io.cucumber.java.en.When;
 
 import java.io.IOException;
@@ -10,7 +11,6 @@ import java.io.IOException;
 public class GenAiStepDefs {
     //private ScenarioDataContainer scenarioDataContainer;
     //private TerminalCommandExecutor terminalCommandExecutor;
-
     //private GenAiOperations genAiOperations;
     //private GenAiRealTimeChat genAiRealTimeChat;
 
@@ -21,6 +21,5 @@ public class GenAiStepDefs {
         //genAiRealTimeChat = GenAiRealTimeChat.initGenAiRealTimeChat();
         //String contextMessage = "You are a helpful assistant.";
         //genAiRealTimeChat.chatWithGenAi(contextMessage, );
-
     }
 }
