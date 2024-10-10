@@ -7,12 +7,13 @@ import com.azure.core.credential.AzureKeyCredential;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.TestDataHandler;
 
 import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.configuration2.builder.fluent.Configurations;
 import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -21,7 +22,25 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class GenAiRealTimeChat {
+public class GenAiRealTimeChat implements ChatCommunicationInterface {
+
+    ChatResponseProcessingStrategy strategy;
+
+    @Override
+    public void sendToChat(String message) {
+    }
+
+    @Override
+    public String receiveFromChat() {
+        return null;
+    }
+
+    @Override
+    public void setStrategy(ChatResponseProcessingStrategy strategy) {
+
+    }
+
+    private static final Logger logger = LogManager.getLogger();
 
     private static final ConcurrentHashMap<String, GenAiRealTimeChat> instances = new ConcurrentHashMap<>();
     private static final AtomicInteger idCounter = new AtomicInteger();
@@ -37,6 +56,7 @@ public class GenAiRealTimeChat {
         instances.put(newId, instance);
         return instance;
     }
+
     public static GenAiRealTimeChat getInstanceById(String id) {
         return instances.get(id);
     }
@@ -52,14 +72,11 @@ public class GenAiRealTimeChat {
         createFileIfNotExists(filePath);
         testDataHandler.createNewFile(filePath, startMessage);
 
-        // Wczytaj konfigurację
         Configuration config = loadConfig(configFilePath);
 
-        // Wyciągnij i zaloguj model
         String model = config.getString("model", "gpt-4o");
         logParameter("model", model, "gpt-4o");
 
-        // Inicjalizacja klienta OpenAI
         OpenAIClient client = new OpenAIClientBuilder()
                 .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
                 .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
@@ -137,7 +154,8 @@ public class GenAiRealTimeChat {
                 logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
                 break;
             }
-        } while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
+        }
+        while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
     }
 
     private void logParameter(String paramName, String value, String defaultVal) {
