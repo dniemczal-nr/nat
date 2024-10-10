@@ -19,7 +19,9 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
     public GenAiOperations(GenAiRealTimeChat chatAssistant) {
         super();
     }
-    public GenAiOperations(){}
+
+    public GenAiOperations() {
+    }
 
     public static GenAiOperations initGenAiOperations() {
         return new GenAiOperations().get();
@@ -31,6 +33,7 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";
 
     private ResponseProcessingStrategy strategy;
+
     // Konstruktor, w którym możemy ustawić domyślną strategię
     public GenAiOperations(ResponseProcessingStrategy strategy) {
         this.strategy = strategy;
@@ -50,10 +53,7 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
         }
     }
 
-    public static void create3ContextForGenAiToMakeItWorkflowScenariosGenerator(String pdfChapterDocumentationPath,
-                                                                                String referenceFeatureFilesPath,
-                                                                                String pathToSaveGeneratedFeatureFiles
-    ) throws IOException {
+    public void genAiWriteScenarioTest() throws IOException {
         List<String> fileNamesToIgnore = new ArrayList<>();
         fileNamesToIgnore.add("SshStepDefs.java");
         fileNamesToIgnore.add("MqStepDefs.java");
@@ -65,7 +65,7 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
         //szukam wszystkich jakie istnieją stepow
         String outputStepsFilesPath =
                 "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
-        String outputReferenceFeatureFilesPath =
+        String outputExampleFeatureFilesPath =
                 "./testFiles/forGenAiPurposes/featureFilesCreation/exampleFeatureFilesConcatenated.txt";
         scanToFindAndConcatenateFilesWithExtension(
                 "./src/test/java/com/netreveal/glue",
@@ -74,15 +74,18 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
 
         //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
         scanToFindAndConcatenateFilesWithExtension(
-                referenceFeatureFilesPath,
+                "./src/test/resources/features/projectSpecific/ispT3Project/branch_FR_IMI_CIB/"
+                        + "05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows/02_imiCib",
                 ".feature",
-                outputReferenceFeatureFilesPath, fileNamesToIgnore);
+                outputExampleFeatureFilesPath, fileNamesToIgnore);
 
 
         String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
-        String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputReferenceFeatureFilesPath);
-        String docContent = testDataHandler.extractTextFromPDF(pdfChapterDocumentationPath);
-        String contextMessage = "You are assistant that helps me create new "
+        String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputExampleFeatureFilesPath);
+        String docContent = testDataHandler.extractTextFromPDF(
+                "/Users/bartosz.galazka/Library/CloudStorage/OneDrive-SymphonyAI/repos/GenAIspace"
+                        + "/DEL-07 Workflow Specification  48-54 2.4 HO CASES.pdf");
+        String contextMessage = "You are an assistant who helps me create new "
                 + " cucumber feature files based on documentation that I will give you. This is documentation:"
                 + docContent
                 + ". Additionally I give you all steps definitions. You can use only them! "
@@ -90,28 +93,24 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
                 + " Here you have other scenarios that already exist. Please use them as reference. "
                 + " You can find them here: " + concatenatedExampleFeatureFiles
                 + " Please try to use only steps that ends with 'on <pagename> Page' "
-                + " - use other ones only if necessary. Notice there are manual and automated actions. "
-                + " Automated actions are described as 'An automated action' in 'Action description' column in the doc."
-                + " Please use the existing names you see in the example scenarios instead of coming up with your own names."
-                + " E.g. if you see ISP-Madrid, do not try to use ISP-Milan if it does not exist anywhere in the data that I have given you. "
-                + " Please, take into account User Permissions which you can see in the doc.";
+                + " - use other ones only if necessary. Ignore actions desribed as 'automated' in doc "
+                + "- just remember them - I will ask you for them in due time.";
+        System.out.println(docContent);
 
         String messageToGetListOfWorkflowActionsFromDoc =
-                "Please, give me all Workflow action names from the table"
+                "Please, give me all Case Workflow action names from the table"
                         + "in this format: "
                         + "name1,name2,name3,name4. "
                         + " I need raw data without your comments or introduction to catch your response "
-                        + " and put it in variable. "
-                        + " Find these names carefully. They are in the table. Ignore automated actions! ";
+                        + " and put it in variable. Ignore automated actions. ";
 
         String messageToGetListOfAutomatedWorkflowActionsFromDoc =
-                "Please, give me all Workflow automated action names from the table as an raw outcome "
+                "Please, give me all Case Workflow automated action names from the table as an raw outcome "
                         + "(any additional comments) in this format: "
-                        + " AUTOMATED ACTIONS: <name1>(Page: <documentationPageNumber>), <name2>(Page: <documentationPageNumber>) etc."
+                        + "AUTOMATED ACTIONS: <name1>(Page: <documentationPageNumber>),<name2>(Page: <documentationPageNumber>) etc."
                         + " I need raw data without your comments or introduction to catch your response "
                         + " and put it in variable. "
-                        + " If you find automated action, do not take into account its NOT automated version. "
-                        + " Once you see automated action, type it just once.";
+                        + " If you find automated action, do not take into account its not automated version.";
 
         String namesResponse = sendMessageToGenAIAndGetResponse(contextMessage,
                 messageToGetListOfWorkflowActionsFromDoc);
@@ -124,21 +123,20 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
                 "ignoredAutomatedWorkflowActions.txt", namesResponse);
 
         for (String actionName : returnedNamesList) {
-            String userMessageToGenerateWorkflowScenario =
+            String userMessageToGenerateCaseWorkflowScenario =
                     "Please create for me feature file with '" + actionName + "' action according to doc. "
                             + " Please do not provide any additional info in your response. I want to catch your response and save to new "
                             + " feature file directly. "
                             + " In 1 line, please add file name accoriding to this schema: "
-                            + " <Number of action in the column named #>_<actionName>.feature"
+                            + " <Number of action in doc table>_<actionName>.feature"
                             + " If the number is a single digit, add '0' as a prefix."
                             + "E.g. '1 Action Name' should appear as '01_ActionName'"
                             + " In 2 line in file is just mvn command and it should be commented. "
                             + " In 3 line, please add commented information: 'Generated by GenAI integrated with AutoTest Framework (B.Galazka - Poznan)'"
-                            + " Do not mark your response as code block etc. I do not need additional chars in your response."
-                            + "Keep the Gherkin code organized so that when it's pasted into a file, the columns remain aligned without the need for formatting.";
+                            + " Do not mark your response as code block etc. I do not need additional chars in your response.";
 
             String fullGenAiResponse = sendMessageToGenAIAndGetResponse(contextMessage,
-                    userMessageToGenerateWorkflowScenario);
+                    userMessageToGenerateCaseWorkflowScenario);
             System.out.println(" ----- THIS IS GenAI Response: -----\n" + fullGenAiResponse);
             System.out.println(" ----- END OF GenAI Response: -----\n");
 
@@ -146,7 +144,10 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
                     testDataHandler.getLineAndRemoveItFromString(fullGenAiResponse, 0);
             String actionFeatureName = actionFeatureNameLineAndRemainingResponse[0];
             String remainingGenAiResponse = actionFeatureNameLineAndRemainingResponse[1];
-            testDataHandler.createNewFile(pathToSaveGeneratedFeatureFiles, actionFeatureName, remainingGenAiResponse);
+            String pathToSaveFeatureFile = "./src/test/resources/features/projectSpecific/ispT3Project/"
+                    + "branch_HO/05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows";
+
+            testDataHandler.createNewFile(pathToSaveFeatureFile, actionFeatureName, remainingGenAiResponse);
         }
     }
 
@@ -204,7 +205,7 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
                 .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
                 .buildClient();
         ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
-        options.setTemperature(0.2);
+        options.setTemperature(0.7);
         ChatCompletions chatCompletions = client.getChatCompletions("gpt-4o", options);
 
         System.out.printf("Model ID=%s is created at %s.%n", chatCompletions.getId(), chatCompletions.getCreatedAt());

@@ -8,18 +8,19 @@ import io.cucumber.java.en.When;
 import java.io.IOException;
 
 public class GenAiStepDefs {
-    private ScenarioDataContainer scenarioDataContainer;
-    private TerminalCommandExecutor terminalCommandExecutor;
+    //private ScenarioDataContainer scenarioDataContainer;
+    //private TerminalCommandExecutor terminalCommandExecutor;
 
-    private GenAiOperations genAiOperations;
-    private GenAiRealTimeChat genAiRealTimeChat;
+    //private GenAiOperations genAiOperations;
+    //private GenAiRealTimeChat genAiRealTimeChat;
 
-    @When("I test genAI")
+    @When("I test genAI to generate Case Workflow auto test scenarios from chapter 2.4")
     public void iSetSessionWithGenAi() throws IOException {
-        genAiOperations = GenAiOperations.initGenAiOperations();
-        genAiRealTimeChat = GenAiRealTimeChat.initGenAiRealTimeChat();
-        String contextMessage = "You are a helpful assistant.";
-        genAiRealTimeChat.chatWithGenAi(contextMessage, );
-        genAiOperations.createContextForGenAiToMakeItWorkflowScenariosGenerator();
+        //genAiOperations = GenAiOperations.initGenAiOperations();
+        //genAiOperations.genAiWriteScenarioTest();
+        //genAiRealTimeChat = GenAiRealTimeChat.initGenAiRealTimeChat();
+        //String contextMessage = "You are a helpful assistant.";
+        //genAiRealTimeChat.chatWithGenAi(contextMessage, );
+
     }
 }
