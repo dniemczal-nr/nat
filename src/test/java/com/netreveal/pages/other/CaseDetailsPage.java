@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.netreveal.support.pages.CaseDetails;
 import com.util.Config;
@@ -62,6 +63,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement nowButtonInDateFilterPopup;
     @FindBy(xpath = "//input[contains(@title, 'Date From')]")
     private WebElement dateFrom;
+
+    @FindBy(xpath = "(//td[contains(@class,'ACTION_DATE')])[1]")
+    private WebElement firstCaseActionDateInAuditLog;
+
     @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
     private WebElement caseIdentifier;
     @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
@@ -357,6 +362,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
     }
+
+    TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -1811,11 +1818,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
         Date today = Calendar.getInstance().getTime();
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy, hh:mm:ss a");
         waits.waitForElementToBeClickableAndClick(dateFrom);
+        String dateFormat = testDataHandler.guessDateFormat(firstCaseActionDateInAuditLog.getText());
+        SimpleDateFormat sdf = new SimpleDateFormat(dateFormat);
         try {
             String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
-                    "dd/MM/yyyy, hh:mm:ss a", minutes);
+                    dateFormat, minutes);
             dateFrom.clear();
             dateFrom.sendKeys(twoMinutesBeforeDate);
             doneButtonInDateFilterPopup.click();

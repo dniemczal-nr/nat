@@ -22,6 +22,8 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class TestDataHandler {
@@ -56,6 +58,25 @@ public class TestDataHandler {
             throw new RuntimeException(e);
         }
     }
+
+    public String guessDateFormat(String dateString) {
+        SimpleDateFormat format12Hour = new SimpleDateFormat("MM/dd/yyyy, hh:mm:ss a");
+        SimpleDateFormat format24Hour = new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+        try {
+            boolean containsAmPm = dateString.toLowerCase().contains("am") || dateString.toLowerCase().contains("pm");
+            if (containsAmPm) {
+                format12Hour.parse(dateString);
+                return "MM/dd/yyyy, hh:mm:ss a";
+            } else {
+                format24Hour.parse(dateString);
+                return "dd/MM/yyyy, HH:mm:ss";
+            }
+        } catch (ParseException e) {
+            logger.error("Cannot recognize date format for: " + dateString);
+            return null;
+        }
+    }
+
 
     public LinkedHashMap<String, String[]> readEntityTypeTestFile(EntityType entityType, String fileName) {
         File file = getEntityTypeTestFile(entityType, fileName);
@@ -599,7 +620,7 @@ public class TestDataHandler {
         List<String> lines = new ArrayList<>(Arrays.asList(input.split("\n")));
         String removedLine = lines.remove(lineNumber);
         String updatedString = String.join("\n", lines);
-        return new String[] {removedLine, updatedString};
+        return new String[]{removedLine, updatedString};
     }
 
     public List<String> getListOfCustomerIdsFromCustomerFile() {
