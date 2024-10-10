@@ -27,7 +27,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I am on Main Menu
     And I open menu item: "Dashboards->Partner PEP Dashboard"
     Then I assert that the title of the page contains: "Partner PEP Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     And I see text: "Count of Matches" in: ""
@@ -70,10 +70,10 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->Partner PEP Dashboard"
-    When I select today date for field: "CREATION_TIMESTAMP_FROM"
-    And I select today date for field: "CREATION_TIMESTAMP_TO"
-    And I select today date for field: "CLOSURE_TIMESTAMP_FROM"
-    And I select today date for field: "CLOSURE_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    And I select today date for field: "CLOSED_ON_TIMESTAMP_FROM"
+    And I select today date for field: "CLOSED_ON_TIMESTAMP_TO"
     And I click element by text: "Search"
     And I wait for end of the processing
 #    Then I see filtered results in the data table
@@ -82,7 +82,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->Partner PEP Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     And I click button with label: "Export to CSV"

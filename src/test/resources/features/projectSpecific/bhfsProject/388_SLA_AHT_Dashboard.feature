@@ -31,7 +31,7 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     And I see text: "Closed Between" in: ""
     And I see text: "Active/Inactive" in: ""
     When I click element by text: "Clear"
-    And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Percentage of Alerts within SLA" in: ""

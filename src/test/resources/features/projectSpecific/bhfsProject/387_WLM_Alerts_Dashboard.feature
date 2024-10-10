@@ -27,7 +27,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
     Then I assert that the title of the page contains: "WLM Alerts Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Count of Alerts" in: ""
@@ -68,7 +68,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
     Then I assert that the title of the page contains: "WLM Alerts Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Booking Partner Type" in: ""
@@ -82,10 +82,10 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
-    When I select today date for field: "CREATION_TIMESTAMP_FROM"
-    And I select today date for field: "CREATION_TIMESTAMP_TO"
-    And I select today date for field: "CLOSURE_TIMESTAMP_FROM"
-    And I select today date for field: "CLOSURE_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    And I select today date for field: "CLOSED_ON_TIMESTAMP_FROM"
+    And I select today date for field: "CLOSED_ON_TIMESTAMP_TO"
     And I select value: "Confirmed" from dropdown list with name: "ALERT_STATUS"
     And I select value: "Open" from dropdown list with name: "ALERT_OPEN_STATUS"
     And I click element by text: "Search"
@@ -95,7 +95,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     When I click button with label: "Export to CSV"
@@ -104,7 +104,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
-    When I select today date for field: "WW_CREATION_TIMESTAMP_TO"
+    When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click button with label: "Reset All"
     And I click element by text: "Search"
     And I wait for end of the processing
