@@ -4,11 +4,14 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.concurrent.TimeUnit;
 
+import static com.util.Config.getCurrentIterationNumber;
 import static org.awaitility.Awaitility.await;
 
 public class ZeppelinPage extends BasePage<ZeppelinPage> {
@@ -26,8 +29,9 @@ public class ZeppelinPage extends BasePage<ZeppelinPage> {
         return new ZeppelinPage().get();
     }
 
-    public void openNote(String name) {
+    public void openNote(String name) throws InterruptedException {
         waits.waitForElementToBeClickableAndClick(By.xpath("//div[@class='ng-scope']//a[text()='" + name + "']"));
+        Thread.sleep(5000);
     }
 
     public Boolean isRowCorrect(String col1, String col2, String col3) {
@@ -38,7 +42,25 @@ public class ZeppelinPage extends BasePage<ZeppelinPage> {
         return utils.isElementPresent(driver.findElement(By.xpath(xpath)));
     }
 
+    public void updateIteration(String profileKey, String profileKeyShort) throws InterruptedException {
+        String xpath = "//*[contains(text(),"
+                + "'" + profileKey + "')]";
+        waits.waitForElementVisibility(driver.findElement(By.xpath(xpath)));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor)driver).executeScript("arguments[0].innerText = 'test123'", element);
+        Actions action = new Actions(driver);
+        action.moveToElement(driver.findElement(By.xpath("//*[contains(text(),'test123')]")))
+                .doubleClick()
+                .sendKeys(getCurrentIterationNumber()
+                        + "_" + profileKeyShort)
+                .build()
+                .perform();
+        Thread.sleep(1000);
+    }
+
     public void runAll() throws InterruptedException {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", runAllButton);
+        Thread.sleep(1000);
         waits.waitForElementToBeClickableAndClick(runAllButton);
         waits.waitForElementToBeClickableAndClick(okButton);
         String xpath = "//span[text()=' FINISHED ']";
