@@ -57,7 +57,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Group Work
       | rbi-admin | Group Work                                                               |                                          | is              | is not       |
       | rbi-admin | Group Work->All Alerts                                                   | Search Alerts                            | is              | is           |
-      | rbi-admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is              | is           |
+      | rbi-admin | Group Work->Alerting Subjects                                            | Alerting Subjects                        | is not          | is not       |
       | rbi-admin | Group Work->All Screening Batches                                        | All Screening Batches                    | is              | is           |
       | rbi-admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | is not          | is not       |
       | rbi-admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
@@ -226,6 +226,7 @@ Feature: Test of accessibility of NetReveal menu items for users
              # Administration
       | rbi-admin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | rbi-admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
+
       | rbi-admin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | rbi-admin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
       | rbi-admin | Watchlist Manager->Administration->Data Source Manager                   | DataSource Manager                       | is              | is           |
@@ -274,6 +275,16 @@ Feature: Test of accessibility of NetReveal menu items for users
       | rbi-admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
       | rbi-admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
       | rbi-admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
+    #Project Specific
+      | rbi-admin | Group Work->Alerted RT Transactions                                      |                                          | is              | is not       |
+      | rbi-admin | Group Work->Trade Finance Manual Transaction Screening                   |                                          | is              | is not       |
+      | rbi-admin | Group Work->Trade Finance All Transactions                               |                                          | is              | is not       |
+      | rbi-admin | Group Work->Trade Finance Alerted Transactions                           |                                          | is              | is not       |
+      | rbi-admin | Group Work->Historical WLM TS, TF and ES Alerts                          |                                          | is              | is not       |
+      | rbi-admin | WLM->Alerted RT Transactions                                             |                                          | is              | is not       |
+      | rbi-admin | WLM->Transaction RT Emergency Handling                                   |                                          | is              | is not       |
+      | rbi-admin | WLM->Email Admin Table                                                   |                                          | is              | is not       |
+      | rbi-admin | WLM->Historical WLM TS, TF and ES Alerts                                 |                                          | is              | is not       |
 
     @MenuItems_1stLineInvestigator
     Examples:

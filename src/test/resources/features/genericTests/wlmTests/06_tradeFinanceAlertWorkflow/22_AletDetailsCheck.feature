@@ -7,7 +7,7 @@
 @WlmTfAlerts
 @22_AletDetailsCheck
 
-Feature: WLM - TF - 001 - Alert - Request Customer Information key action
+Feature: WLM - TF - 022 - Alert - Alert Details check
 
   Background:
     Given I open NetReveal Environment
@@ -38,7 +38,7 @@ Feature: WLM - TF - 001 - Alert - Request Customer Information key action
     And I see any text in section: "pairRight fieldspan_WLM_AlertDetails_OpenedFor"
     And I see any text in section: "ab-percentage-field-bar"
     And I see text in "fieldspan_WLM_AlertDetails_LastUpdatedOn_1" and "ab-value ab-read-only" on Alert Details Page
-    And I see text in "pairLeft captionspan_WLM_AlertDetails_MessageID_1" and "ab-value ab-read-only ab-text-field" on Alert Details Page
+    And I see text in "WLM_AlertDetails_MessageID_1" and "ab-value ab-read-only ab-text-field" on Alert Details Page
 
     Examples:
       | user      | status |
