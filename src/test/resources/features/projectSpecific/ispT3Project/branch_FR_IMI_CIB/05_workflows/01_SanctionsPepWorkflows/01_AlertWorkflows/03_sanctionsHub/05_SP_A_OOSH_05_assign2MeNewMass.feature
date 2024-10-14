@@ -9,7 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 05 - Assign to me a new S&P alert (mass ac
     Given I open NetReveal Environment
 
   Scenario: Testing the assign to me (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -21,9 +21,9 @@ Feature: 05 SP Alert OOSH Workflows - 05 - Assign to me a new S&P alert (mass ac
       | Type/Sub-Type   | Sanctions & PEP |
     And I click on Assign To Me link on the All Alerts Page
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "0108684_nm_l1_analyst_maker_1"
-    And I assert that Alert is assigned by the "0108684_nm_l1_analyst_maker_1"
-    And I assert that the last updated by field is filled with "0108684_nm_l1_analyst_maker_1"
+    And I assert that Alert is assigned to "0108684_nm_l1_local_analyst_maker_1"
+    And I assert that Alert is assigned by the "0108684_nm_l1_local_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following reason: "Investigation Needed" is present on Alert Audit Log page
     And I assert that following action: "Assign to me" is present on Alert Audit Log page

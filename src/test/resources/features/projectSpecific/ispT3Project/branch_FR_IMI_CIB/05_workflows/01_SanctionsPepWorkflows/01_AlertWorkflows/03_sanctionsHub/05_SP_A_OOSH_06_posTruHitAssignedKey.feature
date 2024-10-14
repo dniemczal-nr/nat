@@ -9,7 +9,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
     Given I open NetReveal Environment
 
   Scenario: Testing the Possible true hit (key action) workflow as NM L1 Analyst Maker user
-    When I log into NetReveal as "0108684_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -27,7 +27,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
     And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the last updated by field is filled with "0108684_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Suspected Match" is present on Alert Audit Log page
@@ -51,7 +51,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
 
     Examples:
       | user                          |
-      | 0108684_nm_l1_analyst_maker_1 |
+      | 0108684_nm_l1_local_a_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Possible true hit on an Assigned Alert (key action)
     When I log into NetReveal as "<user>"
@@ -70,7 +70,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
     Examples:
       | user                             |
       | 0108684_nm_l1_analyst_checker_1  |
-      | 0108684_nm_l1_local_a_maker_1    |
+      | 0108684_nm_l1_analyst_maker_1    |
       | 0108684_nm_l1_local_a_checker_1  |
       | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |

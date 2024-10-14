@@ -9,7 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     Given I open NetReveal Environment
 
   Scenario: Testing the assign to me (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -22,9 +22,9 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to me"
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "0108684_nm_l1_analyst_maker_1"
-    And I assert that Alert is assigned by the "0108684_nm_l1_analyst_maker_1"
-    And I assert that the last updated by field is filled with "0108684_nm_l1_analyst_maker_1"
+    And I assert that Alert is assigned to "0108684_nm_l1_local_analyst_maker_1"
+    And I assert that Alert is assigned by the "0108684_nm_l1_local_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following reason: "Investigation Needed" is present on Alert Audit Log page
     And I assert that following action: "Assign to me" is present on Alert Audit Log page
@@ -46,7 +46,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
 
     Examples:
       | user                          |
-      | 0108684_nm_l1_analyst_maker_1 |
+      | 0108684_nm_l1_local_a_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform 'assign to me' (key action) on an alert 
     When I log into NetReveal as "<user>"
@@ -65,7 +65,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     Examples:
       | user                            |
       | 0108684_nm_l1_analyst_checker_1  |
-      | 0108684_nm_l1_local_a_maker_1    |
+      | 0108684_nm_l1_analyst_maker_1    |
       | 0108684_nm_l1_local_a_checker_1  |
       | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |

@@ -28,7 +28,7 @@ Feature: OOSH Sanctions and PEP Alert Workflows - Action 7 False Positive
     And I fill the comment, reason and hit save on "No Match" and Comment screen
     Then I assert that Alert status is "False Positive"
     And I assert that the assignee did not change if the alert was assigned already
-    And I assert that the last updated by field is filled with "0108684_nm_l1_analyst_maker_1"
+    And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "No Match" is present on Alert Audit Log page

@@ -9,7 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
     Given I open NetReveal Environment
 
   Scenario: Testing the assign (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l1_analyst_maker_1"
+    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -21,14 +21,14 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
-    And I search for "0108684_nm_l1_analyst_maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_nm_l1_local%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
-    And I assert that Alert is assigned to "0108684_nm_l1_analyst_maker_2"
-    And I assert that Alert is assigned by the "0108684_nm_l1_analyst_maker_1"
-    And I assert that the last updated by field is filled with "0108684_nm_l1_analyst_maker_1"
+    And I assert that Alert is assigned to "0108684_nm_l1_local_analyst_maker_2"
+    And I assert that Alert is assigned by the "0108684_nm_l1_local_a_maker_1"
+    And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Investigation Needed" is present on Alert Audit Log page
@@ -52,8 +52,8 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
     Then I assert that Alert status is "Assigned"
 
     Examples:
-      | user                          | assignToSearch                |
-      | 0108684_nm_l1_analyst_maker_1 | 0108684_nm_l1_analyst_maker_2 |
+      | user                          | assignToSearch              |
+      | 0108684_nm_l1_local_a_maker_1 | 0108684_nm_l1_local%maker_2 |
 
   Scenario Outline: Checking if user without relevant permissions cannot assign a new alert (key action)
     When I log into NetReveal as "<user>"
@@ -72,7 +72,7 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
     Examples:
       | user                             |
       | 0108684_nm_l1_analyst_checker_1  |
-      | 0108684_nm_l1_local_a_maker_1    |
+      | 0108684_nm_l1_analyst_maker_1    |
       | 0108684_nm_l1_local_a_checker_1  |
       | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |
