@@ -47,7 +47,7 @@ Feature: Assign to L1 supervisor on a Pending S&P alert (key action)
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign to L1 supervisor"
     And I search for "<assignToSearch>" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "To be reviewed by supervisor" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L1"
 
     Examples:

@@ -45,7 +45,7 @@ Feature: 05 SP Alert OOSH Workflows - 16 - Possible true hit on a False Positive
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Possible true hit"
-    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending"
 
     Examples:

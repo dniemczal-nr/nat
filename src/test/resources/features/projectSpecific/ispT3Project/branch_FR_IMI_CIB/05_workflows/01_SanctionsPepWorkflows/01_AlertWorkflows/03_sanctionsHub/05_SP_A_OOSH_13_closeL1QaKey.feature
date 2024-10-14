@@ -46,7 +46,7 @@ Feature: 05 SP Alert OOSH Workflows - 13 - Close L1 on a QA Review S&P alert (ke
       | Type/Sub-Type   | Sanctions & PEP    |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close L1"
-    And I fill the comment, reason and hit save on "Match Confirmed Release" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L1"
 
     Examples:

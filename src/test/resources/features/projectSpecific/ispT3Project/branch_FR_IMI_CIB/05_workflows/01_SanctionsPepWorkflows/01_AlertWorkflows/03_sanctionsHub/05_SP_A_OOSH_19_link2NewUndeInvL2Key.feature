@@ -56,7 +56,7 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Link to New Case"
-    And I fill the comment, reason and hit save on "Doubt Present" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     And I create a new WLM case with following data and save
       | field             | value              |
       | Name              | NewCaseName        |

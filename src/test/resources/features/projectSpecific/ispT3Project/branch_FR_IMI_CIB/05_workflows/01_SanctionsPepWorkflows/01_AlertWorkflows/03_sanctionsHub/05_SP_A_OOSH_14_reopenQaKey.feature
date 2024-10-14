@@ -49,7 +49,7 @@ Feature: 05 SP Alert OOSH Workflows - 14 - Reopen on a QA Review S&P alert (key 
       | Type/Sub-Type   | Sanctions & PEP    |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Reopen"
-    And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending"
 
   Scenario Outline: Checking if user without relevant permissions cannot Reopen a QA Review Alert (key action)
