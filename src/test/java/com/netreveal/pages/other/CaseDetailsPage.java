@@ -1818,12 +1818,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
         Date today = Calendar.getInstance().getTime();
-        waits.waitForElementToBeClickableAndClick(dateFrom);
+        waits.waitForProcessingToFinish(processingTable);
         String dateFormat = testDataHandler.guessDateFormat(firstCaseActionDateInAuditLog.getText());
         SimpleDateFormat sdf = new SimpleDateFormat(dateFormat);
         try {
             String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
                     dateFormat, minutes);
+            waits.waitForElementToBeClickableAndClick(dateFrom);
             dateFrom.clear();
             dateFrom.sendKeys(twoMinutesBeforeDate);
             doneButtonInDateFilterPopup.click();
