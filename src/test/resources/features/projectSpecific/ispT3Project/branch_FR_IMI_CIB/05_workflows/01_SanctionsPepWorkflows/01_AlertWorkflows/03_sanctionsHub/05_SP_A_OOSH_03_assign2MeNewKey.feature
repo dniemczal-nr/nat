@@ -3,7 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_03
-  # DEL-07 Chapter: 2.7.3.3
 Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key action)
 
   Background:
