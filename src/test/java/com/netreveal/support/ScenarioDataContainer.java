@@ -1,6 +1,6 @@
 package com.netreveal.support;
 
-import com.netreveal.support.pages.Alert;
+import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 
 import java.util.*;
@@ -19,10 +19,12 @@ public class ScenarioDataContainer {
     }
 
     private HashMap<String, String> valueContainer = new HashMap<>();
-    private HashMap<String, Map<String, Map<String, String>>> mapsContainer = new HashMap<>();
+    private Map<String, String> map = new LinkedHashMap<>();
+    private HashMap<String, Map<String, String>> oneLevelMapsContainer = new HashMap<>();
+    private HashMap<String, Map<String, Map<String, String>>> twoLevelMapsContainer = new HashMap<>();
     private HashMap<String, List<String>> listContainer = new HashMap<>();
     private List<User> userList = new ArrayList<>();
-    private List<Alert> alertList = new ArrayList<>();
+    private List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
     private Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
@@ -51,12 +53,12 @@ public class ScenarioDataContainer {
                 .findFirst();
     }
 
-    public void putAlerts(List<Alert> alertList) {
-        this.alertList = alertList;
+    public void putAlertCheckEntries(List<AlertCheckEntry> alertCheckEntryList) {
+        this.alertCheckEntryList = alertCheckEntryList;
     }
 
-    public List<Alert> getAlerts() {
-        return alertList;
+    public List<AlertCheckEntry> getAlertCheckEntries() {
+        return alertCheckEntryList;
     }
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {
@@ -67,12 +69,16 @@ public class ScenarioDataContainer {
         return listOfMaps;
     }
 
-    public void putMap(String mapName, Map map) {
-        mapsContainer.put(mapName, map);
+    public void putMapInMapContainer(String mapName, Map map) {
+        twoLevelMapsContainer.put(mapName, map);
     }
 
-    public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
-        return mapsContainer.get(mapName);
+    public Map<String, Map<String, String>> getMapFromTwoLevelMapsContainer(String mapName) {
+        return twoLevelMapsContainer.get(mapName);
+    }
+
+    public Map<String, String> getMapFromOneLevelMapsContainer(String mapName) {
+        return oneLevelMapsContainer.get(mapName);
     }
 
     public void putList(String listName, List<String> list) {

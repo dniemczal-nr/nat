@@ -6,6 +6,7 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
+    public static final String jenkinsBuildInfoKey = "jenkins.buildInfo";
     public static final String sAppHostname = "ui-lb.qa3.ispfb.fs.caws.local";
     public static final String sDefaultTestEnvironment = "qa3";
     public static final String sDefaultAppPort = "24200";
@@ -28,10 +29,28 @@ public class Constants {
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSVNMessageDirectory = "svnMessageDirectory";
-    public static final String sSvnTestUsersDirectory = "http://svn.someProjectDirectory";
-    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.someProjectDirectory";
-    public static final String sSvnCustomersFileDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/TestUsers";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
+    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
+    public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
+    public static final String sSvnWatchlistFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
+    public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
+
+    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData";
+    public static final String sSvnAutomationTestsWorkspaceDirectory = sSvnTestDataDirectory
+            + "/automationTestsWorkspace";
+    public static final String sSvnBatchAlertsHistoryFilesFolder = "batchAlertsHistory";
+    public static final String sSvnBatchwatchAlertsHistoryFilesFolder = "batchwatchAlertsHistory";
+    public static final String sSvnRtAlertsHistoryFilesFolder = "rtAlertsHistory";
+
+    public static final String sSvnScreenshotsFolder = "errorsScreenshots";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";

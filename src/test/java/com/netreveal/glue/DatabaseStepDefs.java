@@ -9,11 +9,14 @@ import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.File;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private final Logger logger = LogManager.getLogger(this);
@@ -41,11 +44,19 @@ public class DatabaseStepDefs {
         databaseDataHandler.storeExampleWlmAlertsData();
     }
 
-    @When("I search in DB and store an Alert Id that meets the following conditions:")
+    @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
+    }
+
+    @Then("I verify data in DB for generated Batch alerts and store results")
+    public void iVerifyDataInDbForGeneratedBatchAlertsAndStoreResults()
+            throws Exception {
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        scenarioDataContainer.putMapInMapContainer("batchAlertsVerificationResult", result);
     }
 
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
@@ -77,7 +88,7 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
-    @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
+    @Then("I assert that data for generated Batch alertCheckEntry in DB is consistent with values below:")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
@@ -250,7 +261,7 @@ public class DatabaseStepDefs {
                                     SUBJECT_ID like '%%NAT_W%%%2$s'
                             )
                     )
-                    and entity_name = 'WL Alert'""".formatted(statusCode, statusPrefix);
+                    and entity_name = 'WL AlertCheckEntry'""".formatted(statusCode, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
         String query3 = """
                 update
@@ -438,7 +449,7 @@ public class DatabaseStepDefs {
         databaseDataHandler.closeDatabaseConnection();
     }
 
-    @When("I get and store all {string} WLM Alert Check Definition Ids from DB")
+    @When("I get and store all {string} WLM AlertCheckEntry Check Definition Ids from DB")
     public void iGetAndStoreAllCheckDefinitionIdsFromDb(String deltaOrFull) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         if (deltaOrFull.equalsIgnoreCase("delta")) {
@@ -449,7 +460,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get and store in {string} local folder with name {string} "
-            + "all {string} WLM Alert Check Conditions Ids from DB")
+            + "all {string} WLM AlertCheckEntry Check Conditions Ids from DB")
     public void iGetAndStoreAllCheckDefinitionIdsFromDb(String destination, String fileName, String deltaOrFull) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();
@@ -466,5 +477,26 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
+    }
+
+    @When("I get from DB and store {string} alerts generated from remembered CUSTOMERS file after date from {string} "
+            + "file located in {string} test files directory")
+    public void iGetFromDbAndStoreAlertsGeneratedFromRememberedCustomerFileAfterDateFromFileLocatedInTestFilesDirectory(
+            String fullOrDelta,
+            String saveDateFileName,
+            String saveDateFileSource) {
+        String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
+                        saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
+    }
+
+    @Then("I assert that data for generated Batch alerts in DB is correct")
+    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect() {
+        Map<String, String> result =
+                scenarioDataContainer.getMapFromOneLevelMapsContainer("batchAlertsVerificationResult");
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
     }
 }

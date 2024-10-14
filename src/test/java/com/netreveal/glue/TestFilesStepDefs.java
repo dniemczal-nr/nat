@@ -25,6 +25,7 @@ public class TestFilesStepDefs {
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private AllAlertsPage allAlertsPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
 
     @Given("I set connection with BATCH server")
@@ -212,7 +213,7 @@ public class TestFilesStepDefs {
                 rememberedName, "RunTimestamp", utils.getVariable("endofday") + "111111");
     }
 
-    @When("I search for an Alert related with stored {string} value in {int} attempts")
+    @When("I search for an AlertCheckEntry related with stored {string} value in {int} attempts")
     public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.expandAllSearchFilters();
@@ -231,19 +232,19 @@ public class TestFilesStepDefs {
                 if (count == attempts) {
                     throw new RuntimeException(e.getMessage());
                 } else {
-                    System.out.println("Searching an alert: - attempt No: " + count);
+                    System.out.println("Searching an alertCheckEntry: - attempt No: " + count);
                 }
             }
         }
     }
 
-    @Then("I assert that I can click searched alert")
+    @Then("I assert that I can click searched alertCheckEntry")
     public void iAssertThatICanClickSearchedAlert() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
     }
 
-    @Then("I assert that the alert has {string} status")
+    @Then("I assert that the alertCheckEntry has {string} status")
     public void iAssertThatAlertHasStatus(String status) {
         AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.isCorrectStatusPresent(status);
@@ -284,13 +285,13 @@ public class TestFilesStepDefs {
         testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile();
     }
 
-    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
+    @Then("I assert that selected data for generated RT alertCheckEntry in DB is the same as that in XML RT message sent")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() throws Exception {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 
-    @Then("I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file {string}")
+    @Then("I assert that selected data for generated Batch alertCheckEntry in the DB is the same as that in the XML CUSTOMER file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(String customerFileName) {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName)).isTrue();
@@ -385,5 +386,26 @@ public class TestFilesStepDefs {
                     received: %s
                     """.formatted(filename, Arrays.toString(alertAttributes)));
         }
+    }
+
+    @When("I save stored alerts in csv file with {string} name, put it locally in {string} test files and "
+            + "remember as {string}")
+    public void iSaveStoredAlertsInFileWithForHistoricalPurposesArrangeItsColumnsAndRememberAs(String fileName,
+                                                                                               String destination,
+                                                                                               String rememberAs) {
+        String separator = ";";
+        String finalFileName = utils.getTextWithUniqueTimestamp(fileName) + "v00" + ".csv";
+        String finalFileContent = testDataHandler.getAlertListAsCsvContent(
+                scenarioDataContainer.getAlertCheckEntries(), separator);
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        if (finalFileContent == null) {
+            testDataHandler.createNewFile(path, finalFileName, "ALERTS NOT FOUND IN DB");
+        } else {
+            testDataHandler.createNewFile(path, finalFileName, finalFileContent);
+            String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
+                    "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
+            testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+        }
+        scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
 }

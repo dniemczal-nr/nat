@@ -100,6 +100,16 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public ArrayList<String> generateNumberList(int start, int end) {
+        ArrayList<String> numberList = new ArrayList<>();
+
+        for (int i = start; i <= end; i++) {
+            numberList.add(Integer.toString(i));
+        }
+
+        return numberList;
+    }
+
     public String getDateWithMinutesChanged(String date, String pattern, int minutes) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
@@ -768,6 +778,17 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return content.toString();
+    }
+
+    public String removeLastSequenceOccurrence(String str, String sequence) {
+        return str.replaceFirst("(?s)(.*)" + sequence, "$1");
+    }
+
+    public <K, V> Map.Entry<K, V> getFirstMapEntry(LinkedHashMap<K, V> linkedHashMap) {
+        for (Map.Entry<K, V> entry : linkedHashMap.entrySet()) {
+            return entry;
+        }
+        return null;
     }
 
     public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {

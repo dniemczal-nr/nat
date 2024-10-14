@@ -3,13 +3,112 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.File;
 
 public class SvnStepDefs {
 
+    private static final Logger logger = LogManager.getLogger();
     private SvnClient svnClient = new SvnClient();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+
+    @When("I get Test Users xml file from SVN and put it locally")
+    public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
+                Config.getUsersTestFilesFolderPath());
+    }
+
+    @When("I put file {string} from {string} local test files to SVN {string} folder replacing it if exists")
+    public void iPutFileFromLocalTestFilesToSvnFolderReplacingItIfExists(String fileName, String source,
+                                                                         String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        if (fileName.contains("remembered:")) {
+            fileName = scenarioDataContainer.getValue(fileName.replace("remembered:", ""));
+        }
+        if (destination.contains("inJenkinsBuildFolder:")) {
+            destination = destination.replace("inJenkinsBuildFolder:", "");
+            destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                    + Config.getJenkinsBuildInfo();
+        }
+
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
+                sourcePath, "File put by AutoTestFramework");
+    }
+
+    @When("I put folder {string} from {string} local test files to SVN {string} folder replacing it if exists")
+    public void iPutFolderFromLocalTestFilesToSvnFolderReplacingItIfExists(String folderName, String source,
+                                                                           String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        if (folderName.contains("remembered:")) {
+            folderName = scenarioDataContainer.getValue(folderName.replace("remembered:", ""));
+        }
+        if (destination.contains("inJenkinsBuildFolder:")) {
+            destination = destination.replace("inJenkinsBuildFolder:", "");
+            destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination) + File.separator
+                    + Config.getJenkinsBuildInfo();
+        }
+
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        svnClient.putLocalFolderOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, folderName,
+                sourcePath, "Folder put by AutoTestFramework");
+    }
+
+    @When("I put file {string} from {string} local test files to SVN {string} folder "
+            + "if it does not exist there")
+    public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName,
+                                                                                                  String source,
+                                                                                                  String destination) {
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        String svnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
+            svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
+                    sourcePath, "File put by AutoTestFramework");
+        } else {
+            logger.info("File '" + fileName + "' already exists in destination SVN directory. "
+                    + "File have not been put in SVN destination.");
+        }
+    }
+
+    @When("I create new directory with {string} as name in SVN {string} folder replacing it if exists")
+    public void iCreateNewDirectoryWithAsNameInSvnFolder(String folderName, String destination) {
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
+    }
+
+    @When("I create new directory with {string} as name in SVN {string} folder if it does not exist")
+    public void iCreateNewDirectoryWithAsNameInSvnFolderIfItDoesNotExist(String folderName, String destination) {
+        if (folderName.equals("environment_name")) {
+            folderName = Config.getAppTestEnvironment();
+        }
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        if (!svnClient.doesEntryExistInSvnRepository(destinationSvnDirectory, folderName)) {
+            svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                    "Directory created by AutoTestFramework");
+        } else {
+            logger.info("Directory '" + folderName + "' already exists in destination SVN directory. "
+                    + "New folder have not been created. ");
+        }
+    }
+
+    @When("I delete {string} file or folder from SVN {string} folder")
+    public void iDeleteFileOrFolderFromSvnFolder(String nameToDelete, String fromDestination) {
+        svnClient.deleteFileFromSvnRepository(svnClient.getSpecifiedTestFilesSvnPath(fromDestination), nameToDelete,
+                "Deleted by AutoTestFramework");
+    }
+
+    @When("I get and store CUSTOMERS file name for orgUnit {string} from SVN {string} folder")
+    public void iGetCustomersFileNameForOrgUnitFromSvnFolder(String orgUnitCode, String source) {
+        String svnDirectory = svnClient.getSpecifiedTestFilesSvnPath(source);
+        String fileName = svnClient.getFileNameThatContainsStringFromSvnRepo("CUSTOMERS_" + orgUnitCode,
+                svnDirectory);
+        scenarioDataContainer.putValue(orgUnitCode, fileName);
+    }
 
     @When("I get Test Users xml file from SVN and put it locally")
     public void iGetTestUsersXmlFileFromSvnAndPutItLocally() {
@@ -52,7 +151,7 @@ public class SvnStepDefs {
     @When("I get file {string} from SVN {string} folder and put it locally in {string} test files")
     public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocallyInTestFiles(String fileName,
                                                                                        String svnSource,
-                                                                            String destination) {
+                                                                                       String destination) {
         String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(svnSource);
         String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
@@ -63,18 +162,6 @@ public class SvnStepDefs {
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 sourcePath, "File put by AutoTestFramework");
-    }
-
-    @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder "
-            + "if it does not exist there")
-    public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName,
-                                                                                                  String source) {
-        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
-        String svnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
-        if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
-            svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
-                    sourcePath, "File put by AutoTestFramework");
-        }
     }
 
     @When("I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder")
@@ -101,5 +188,13 @@ public class SvnStepDefs {
                     "Deleted by AutoTestFramework");
             fileName = svnClient.getFileNameThatContainsStringFromSvnRepo("CUSTOMERS_", svnRepoDirectory);
         }
+    }
+
+    @When("I create new directory with current Jenkins Build Info as name in SVN {string} folder")
+    public void iCreateNewDirectoryWithCurrentJenkinsBuildInfoAsNameInSvnFolder(String destination) {
+        String folderName = Config.getJenkinsBuildInfo();
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.createDirectoryOnSvnRepository(destinationSvnDirectory, folderName,
+                "Directory created by AutoTestFramework");
     }
 }

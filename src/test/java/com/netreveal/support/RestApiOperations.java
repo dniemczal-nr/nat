@@ -97,6 +97,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        scenarioDataContainer.putMap("responseInfo", responseInfo);
+        scenarioDataContainer.putMapInMapContainer("responseInfo", responseInfo);
     }
 }
