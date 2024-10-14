@@ -11,7 +11,6 @@ Feature: 05 SP Alert HO Workflows - 14 - Link to New Case on an Under Investigat
     Given I open NetReveal Environment
 
   Scenario: Testing the Link to New Case on an Under Investigation L2 alert (key action) workflow as a user that has the access to it
-    #TODO - users!
     When I log into NetReveal as "0101800_nm_l2_fiuac_ho_1"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

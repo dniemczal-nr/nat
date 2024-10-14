@@ -307,6 +307,35 @@ public class AlertStepDefs {
         }
     }
 
+    @Then("I assert that the assignee did not change")
+    public void iAssertThatTheAssigneeDidNotChange() {
+        String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedToUser = page.getAssignedToUser();
+        if (!expectedAssignee.isBlank()) {
+            assertThat(assignedToUser).isEqualTo(expectedAssignee);
+        }
+        else {
+            assertThat(assignedToUser.isBlank());
+        }
+    }
+
+    @Then("I assert that the assigner did not change")
+    public void iAssertThatTheAssignerDidNotChange() {
+        String expectedAssigner = CommonDataHolder.getInstance().getAssignedByUser();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String assignedByUser = page.getAssignedToUser();
+        if (!expectedAssigner.isBlank()) {
+            assertThat(assignedByUser).isEqualTo(expectedAssigner);
+        }
+        else {
+            assertThat(assignedByUser.isBlank());
+        }
+    }
+
+
     @Then("^I assert that the alert is assigned to a \"(.*)\" if it was unassigned$")
     public void iAssertThatTheAlertIsAssignedToAIfItWasUnassigned(String currentUser) {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
@@ -371,6 +400,12 @@ public class AlertStepDefs {
     public void iFillTheCommentReasonAndHitSaveOnReasonAndCommentScreen(String reason) {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+
+    @When("^I fill the comment, reason and hit save on Reason and Comment screen not providing reason$")
+    public void iFillTheCommentReasonAndHitSaveReasonAndCommentScreenNotProvidingReason() {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.writeComment().submitWorkflow();
     }
 
     @When("^I verify the reasons available$")
