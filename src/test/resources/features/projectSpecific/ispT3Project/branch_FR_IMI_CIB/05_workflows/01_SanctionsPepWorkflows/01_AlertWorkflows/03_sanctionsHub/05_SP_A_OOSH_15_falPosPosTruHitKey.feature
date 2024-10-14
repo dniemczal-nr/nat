@@ -50,7 +50,7 @@ Feature: 05 SP Alert OOSH Workflows - 15 - False positive on a Possible True Hit
     Then I assert that Alert status is "Pending"
 
     Examples:
-      | user                                  |
+      | user                            |
       | 0108684_nm_l1_local_a_checker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform False positive on a Possible True Hit Alert (key action)
@@ -68,7 +68,7 @@ Feature: 05 SP Alert OOSH Workflows - 15 - False positive on a Possible True Hit
     And I assert that "False positive" action is absent or not clickable
 
     Examples:
-      | user                                |
+      | user                             |
       | 0108684_nm_l1_analyst_maker_1    |
       | 0108684_nm_l1_analyst_checker_1  |
       | 0108684_nm_l1_local_a_maker_1    |
