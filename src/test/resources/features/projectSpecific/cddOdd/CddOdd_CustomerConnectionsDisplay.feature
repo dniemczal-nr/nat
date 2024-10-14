@@ -18,7 +18,6 @@ Feature: [DNBPLATMIG-5757] Connected persons is not removed from customers secti
   Scenario: Create additional relation
     When I run DB update: "insert into customer_customer_link (customer1_id, customer2_id, Link_Type, DNB_DELETED_FLAG) values ('SMNODN201211510005922X', 'PMNODN230913510033739A', 'FAMPEP', 'N')"
 
-
   @DNBPLATMIG-5757
   Scenario: Secondary verification
     When I go to Customer with id: "8000066666"
