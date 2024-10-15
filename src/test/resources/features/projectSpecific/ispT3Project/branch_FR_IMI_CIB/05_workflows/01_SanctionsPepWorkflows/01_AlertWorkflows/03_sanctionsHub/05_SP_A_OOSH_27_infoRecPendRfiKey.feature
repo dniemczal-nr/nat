@@ -36,7 +36,7 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I select key action type: "Info Received"
-    And I fill the comment, reason and hit save on "Information Received" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "<status>"
 
     Examples:
