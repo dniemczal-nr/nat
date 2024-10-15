@@ -252,7 +252,7 @@ public class Utils extends BasePage<Utils> {
         try {
             File newFile = new File(destinationPath);
             Files.copy(file.toPath(), newFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            logger.info("SCREENSHOT '" + file.getName() + "' have been saved TO: ");
+            logger.info("SCREENSHOT '" + destinationPath + "' have been saved TO: ");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
