@@ -16,12 +16,6 @@ public class SvnStepDefs {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
 
-    @When("I get Test Users xml file from SVN and put it locally")
-    public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
-        svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
-                Config.getUsersTestFilesFolderPath());
-    }
-
     @When("I put file {string} from {string} local test files to SVN {string} folder replacing it if exists")
     public void iPutFileFromLocalTestFilesToSvnFolderReplacingItIfExists(String fileName, String source,
                                                                          String destination) {
