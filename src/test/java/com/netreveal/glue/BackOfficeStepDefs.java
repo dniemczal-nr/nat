@@ -1312,6 +1312,24 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.addAssociatedInformationAboutPhoneNumber();
     }
 
+    @When("^I add Associated Information about only Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutOnlyPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutOnlyPhoneNumber();
+    }
+
+    @When("^I add Associated Information about Country Code and Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutCountrycodeAndPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutCountrycodeAndPhoneNumber();
+    }
+
+    @When("^I add Associated Information about Area Code and Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutAreacodeAndPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutAreacodeAndPhoneNumber();
+    }
+
     @When("^I add Associated Information about Arrest Details if there is no added on Customer Details Page$")
     public void iAddAssociatedInformationAboutArrestDetailsIfThereIsNoAddedOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();

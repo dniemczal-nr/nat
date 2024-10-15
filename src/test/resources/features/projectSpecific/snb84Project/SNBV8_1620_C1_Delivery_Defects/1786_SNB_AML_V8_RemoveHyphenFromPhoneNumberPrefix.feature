@@ -15,10 +15,54 @@ Feature: Remove Hyphen from Phone Number prefix
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
-    And I add Associated Information about Phone Number on Associated Party Details Page
     Then I assert that correct Associated Information about Phone number is present on Associated Party Details Page
+    And I logout
 
     Examples:
       | user  |
       | admin |
 
+  @SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix_AddOnlyPhoneNumber
+  Scenario Outline: Remove Hyphen from Phone Number prefix test for user: "<user>"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I search any Associated Party on Associated Parties Page
+    And I select the first available Associated Party on Associated Parties Page
+    And I navigate to "Associated Information" tab on Associated Party Details Page
+    Then I add Associated Information about only Phone Number on Associated Party Details Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+  @SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix_AddCountryCodeAndPhoneNumber
+  Scenario Outline: Remove Hyphen from Phone Number prefix test for user: "<user>"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I search any Associated Party on Associated Parties Page
+    And I select the first available Associated Party on Associated Parties Page
+    And I navigate to "Associated Information" tab on Associated Party Details Page
+    Then I add Associated Information about Country Code and Phone Number on Associated Party Details Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+  @SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix_AddAreaCodeAndPhoneNumber
+  Scenario Outline: Remove Hyphen from Phone Number prefix test for user: "<user>"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Associated Parties"
+    And I search any Associated Party on Associated Parties Page
+    And I select the first available Associated Party on Associated Parties Page
+    And I navigate to "Associated Information" tab on Associated Party Details Page
+    Then I add Associated Information about Area Code and Phone Number on Associated Party Details Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |

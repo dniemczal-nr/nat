@@ -660,6 +660,48 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 
+    public void addAssociatedInformationAboutOnlyPhoneNumber() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+        waits.waitForElementToBeClickableAndClick(phoneNumberOption);
+        waits.waitForElementVisibility(addPhoneNumberHeader);
+        waits.waitForElementVisibility(countryCodePhoneNumber);
+        waits.waitForElementVisibility(numberPhoneNumber);
+        waits.waitForElementVisibility(areaCodePhoneNumber);
+        countryCodePhoneNumber.sendKeys("");
+        areaCodePhoneNumber.sendKeys("");
+        numberPhoneNumber.sendKeys("123456789");
+        scenarioDataContainer.putValue("phoneNumber", "123456789");
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+    }
+
+    public void addAssociatedInformationAboutCountrycodeAndPhoneNumber() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+        waits.waitForElementToBeClickableAndClick(phoneNumberOption);
+        waits.waitForElementVisibility(addPhoneNumberHeader);
+        waits.waitForElementVisibility(countryCodePhoneNumber);
+        waits.waitForElementVisibility(numberPhoneNumber);
+        waits.waitForElementVisibility(areaCodePhoneNumber);
+        countryCodePhoneNumber.sendKeys("44");
+        areaCodePhoneNumber.sendKeys("");
+        numberPhoneNumber.sendKeys("123456789");
+        scenarioDataContainer.putValue("phoneNumber", "44-123456789");
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+    }
+
+    public void addAssociatedInformationAboutAreacodeAndPhoneNumber() {
+        waits.waitForElementToBeClickableAndClick(addItemButton);
+        waits.waitForElementToBeClickableAndClick(phoneNumberOption);
+        waits.waitForElementVisibility(addPhoneNumberHeader);
+        waits.waitForElementVisibility(countryCodePhoneNumber);
+        waits.waitForElementVisibility(numberPhoneNumber);
+        waits.waitForElementVisibility(areaCodePhoneNumber);
+        countryCodePhoneNumber.sendKeys("");
+        areaCodePhoneNumber.sendKeys("22");
+        numberPhoneNumber.sendKeys("123456789");
+        scenarioDataContainer.putValue("phoneNumber", "22-123456789");
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+    }
+
     public void countNumberOfArrestDetailsInformation() {
         Integer counter = 0;
         Integer row = 1;
