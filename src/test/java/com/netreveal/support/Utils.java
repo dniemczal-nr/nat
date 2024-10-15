@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.util.Config;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -22,7 +23,9 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -232,6 +235,26 @@ public class Utils extends BasePage<Utils> {
         Actions action = new Actions(driver);
         action.moveToElement(element).perform();
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
+    }
+
+    public File takeScreenshotAndReturnFile() {
+        return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+    }
+
+    public void takeScreenshotAndSaveToDefaultPath(String screenshotFileName) {
+        String screenshotPath = Config.getScreenshotsFilesPath()
+                + File.separator + screenshotFileName + "_"
+                + getTextWithUniqueTimestamp("") + ".png";
+        saveFile(takeScreenshotAndReturnFile(), screenshotPath);
+    }
+
+    public void saveFile(File file, String destinationPath) {
+        try {
+            Files.copy(file.toPath(), new File(destinationPath).toPath(), StandardCopyOption.REPLACE_EXISTING);
+            logger.info("SCREENSHOT '" + file.getName() + "' have been saved TO: ");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void callScreen(String menuOption) {

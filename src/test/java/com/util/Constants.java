@@ -52,6 +52,8 @@ public class Constants {
 
     public static final String sSvnScreenshotsFolder = "errorsScreenshots";
 
+    public static final String sScreenshotsFolderPath = "./testFiles/screenshots";
+
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 

@@ -1819,6 +1819,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
         Date today = Calendar.getInstance().getTime();
         waits.waitForProcessingToFinish(processingTable);
+        utils.takeScreenshotAndSaveToDefaultPath("beforeFillDate");
         String dateFormat = testDataHandler.guessDateFormat(firstCaseActionDateInAuditLog.getText());
         SimpleDateFormat sdf = new SimpleDateFormat(dateFormat);
         try {

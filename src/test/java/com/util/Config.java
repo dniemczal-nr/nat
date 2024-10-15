@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sScreenshotsFolderPath;
 
 public class Config {
 
@@ -386,6 +387,10 @@ public class Config {
 
     public static String getApplicationHostName() {
         return getProperty(sApplicationHostName, false);
+    }
+
+    public static String getScreenshotsFilesPath() {
+        return sScreenshotsFolderPath;
     }
 
     public static String getCustomersTemplateBatch() {
