@@ -83,7 +83,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
 
     public void goToMainMenuSection() {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
-        waits.waitForElementInvisibility(By.xpath("//span[contains(@id,'screenId')]"));
+        waits.waitForElementVisibility(By.xpath("//img[@title = 'SymphonyAI: NetReveal']"));
     }
 
     public LoginPage clickOnLogout() {
