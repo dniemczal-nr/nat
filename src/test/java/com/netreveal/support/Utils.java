@@ -258,6 +258,8 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+
+
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
         String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";

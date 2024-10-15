@@ -43,6 +43,12 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putUsers(usersList);
     }
 
+    public String getUserTimeZone(String userLogin) {
+        netRevealDatabase.loadQueryResultSet("select TIME_ZONE from USERS where login = '" + userLogin + "' ");
+        ArrayList<String> timeZoneList = netRevealDatabase.getSingleColumnValuesFromResultSet("TIME_ZONE");
+        return timeZoneList.get(0);
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("""
                 with mrcte as(

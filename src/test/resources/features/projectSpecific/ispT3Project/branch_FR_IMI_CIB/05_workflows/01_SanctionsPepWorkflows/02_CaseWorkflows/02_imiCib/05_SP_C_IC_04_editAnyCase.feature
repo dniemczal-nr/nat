@@ -31,7 +31,7 @@ Feature: 05 SP Case IC Workflows - 04 - Edit a S&P Case functionality
     Then I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<status>" on Case Details Page
     When I click on Audit button on Case Details Page
-    And I fill DateFrom filter field with datetime from 1 minute before to gather newest log entry on Case Details Page
+    And I fill DateFrom filter field with datetime from 1 minute before for user "<userLogin>" to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
       | field       | value               |

@@ -24,6 +24,8 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -82,6 +84,29 @@ public class TestDataHandler {
         }
     }
 
+    public Date getDateForUser(String userLogin) {
+        String userTimeZone = databaseDataHandler.getUserTimeZone(userLogin);
+        return getCurrentDateTimeInTimeZone(userTimeZone);
+    }
+
+    public Date getCurrentDateTimeInTimeZone(String timeZoneString) {
+        try {
+            ZoneId zoneId = ZoneId.of(timeZoneString);
+            ZonedDateTime zonedDateTime = ZonedDateTime.now(zoneId);
+            Calendar calendar = Calendar.getInstance();
+            calendar.set(Calendar.YEAR, zonedDateTime.getYear());
+            calendar.set(Calendar.MONTH, zonedDateTime.getMonthValue() - 1); // Calendar używa 0-based miesięcy
+            calendar.set(Calendar.DAY_OF_MONTH, zonedDateTime.getDayOfMonth());
+            calendar.set(Calendar.HOUR_OF_DAY, zonedDateTime.getHour());
+            calendar.set(Calendar.MINUTE, zonedDateTime.getMinute());
+            calendar.set(Calendar.SECOND, zonedDateTime.getSecond());
+            calendar.set(Calendar.MILLISECOND, zonedDateTime.getNano() / 1_000_000);
+            return calendar.getTime();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
     public LinkedHashMap<String, String[]> readEntityTypeTestFile(EntityType entityType, String fileName) {
         File file = getEntityTypeTestFile(entityType, fileName);

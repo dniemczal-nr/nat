@@ -1816,18 +1816,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         scenarioDataContainer.putListOfMaps(listOfMaps);
     }
 
-    public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes) {
-        Date today = Calendar.getInstance().getTime();
+    public void fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(int minutes, String userLogin) {
+        Date today = testDataHandler.getDateForUser(userLogin);
         waits.waitForProcessingToFinish(processingTable);
         utils.takeScreenshotAndSaveToDefaultPath("beforeFillDate");
         String dateFormat = testDataHandler.guessDateFormat(firstCaseActionDateInAuditLog.getText());
         SimpleDateFormat sdf = new SimpleDateFormat(dateFormat);
         try {
-            String twoMinutesBeforeDate = utils.getDateWithMinutesChanged(sdf.format(today),
+            String changedDate = utils.getDateWithMinutesChanged(sdf.format(today),
                     dateFormat, minutes);
             waits.waitForElementToBeClickableAndClick(dateFrom);
             dateFrom.clear();
-            dateFrom.sendKeys(twoMinutesBeforeDate);
+            dateFrom.sendKeys(changedDate);
             doneButtonInDateFilterPopup.click();
         } catch (Exception ex) {
             nowButtonInDateFilterPopup.click();

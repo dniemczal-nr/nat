@@ -72,11 +72,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.doesAuditLogsContainEntryWithSuchColumnsValues(auditLogRowToFind)).isTrue();
     }
 
-    @When("I fill DateFrom filter field with datetime from 1 minute before "
+    @When("I fill DateFrom filter field with datetime from 1 minute before for user {string} "
             + "to gather newest log entry on Case Details Page")
-    public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage() {
+    public void iFillDateFromFilterFieldWithDatetimeFromMinBeforeToGatherNewestLogEntryOnAlertAuditLogPage(
+            String userLogin) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-1);
+        caseDetailsPage.fillDateFromFilterFieldWithCurrentDatetimeWithMinutesSubtracted(-1, userLogin);
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
