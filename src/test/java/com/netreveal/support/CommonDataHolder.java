@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import com.netreveal.support.helperRecords.*;
+import com.util.*;
 import org.apache.logging.log4j.*;
 
 import java.util.*;
@@ -169,4 +170,13 @@ public class CommonDataHolder {
     public void appendToCustomers(String customerRow) {
         this.customers += customerRow;
     }
+
+    public String getFirstLevelResponseWlmOutputQueueImiCib() {
+        return Config.getWlmImiCibOutputOneQueueName();
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueHo() {
+        return Config.getWlmHoOutputOneQueueName();
+    }
+
 }
