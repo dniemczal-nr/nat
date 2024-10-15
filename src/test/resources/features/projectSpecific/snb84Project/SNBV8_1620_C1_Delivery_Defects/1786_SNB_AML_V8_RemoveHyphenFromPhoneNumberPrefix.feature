@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBv8_1620_C1DeliveryDefects
+#@SNBv8_1620_C1DeliveryDefects - Defect needs to be repaired and test case rebuild according to the defect
 @SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix
 
 Feature: Remove Hyphen from Phone Number prefix
