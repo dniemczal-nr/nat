@@ -10,6 +10,7 @@ Feature: FirstTrial
       Scenario Outline: Verify if after logging in as admin the user is on a home page
         When I log into NetReveal as "<users>"
         And I am on Main Menu
+        And I am logging out
 
         Examples:
           | users |
