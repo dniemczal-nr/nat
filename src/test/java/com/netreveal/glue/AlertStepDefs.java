@@ -315,8 +315,7 @@ public class AlertStepDefs {
         String assignedToUser = page.getAssignedToUser();
         if (!expectedAssignee.isBlank()) {
             assertThat(assignedToUser).isEqualTo(expectedAssignee);
-        }
-        else {
+        } else {
             assertThat(assignedToUser.isBlank());
         }
     }
@@ -329,8 +328,7 @@ public class AlertStepDefs {
         String assignedByUser = page.getAssignedToUser();
         if (!expectedAssigner.isBlank()) {
             assertThat(assignedByUser).isEqualTo(expectedAssigner);
-        }
-        else {
+        } else {
             assertThat(assignedByUser.isBlank());
         }
     }

@@ -66,6 +66,7 @@ logs/
 screenshots/
 temp/
 **/chromedriver
+chromedriver
 chromedriver.exe
 ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt
 /LICENSE.chromedriver
