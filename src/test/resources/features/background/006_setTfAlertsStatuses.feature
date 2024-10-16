@@ -34,23 +34,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertBlocked
   Scenario Outline: Switching Transaction Filtering Alert from Status "Block Requested" to "Blocked"
@@ -76,17 +59,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
 
   @AlertReviewRequested
@@ -114,17 +86,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertReviewCompleted
   Scenario Outline: Switching Transaction Filtering Alert from Status "Review Requested" to "Review Completed"
@@ -151,11 +112,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertReleased
   Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Released"
@@ -181,44 +137,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
 
   @AlertLinked
@@ -251,20 +169,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertUnlinked
   Scenario Outline: Switching Transaction Filtering Alert from Status "Linked" to "Unlinked"
@@ -289,11 +193,6 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
 
   @AlertLinkedClosed
@@ -331,35 +230,3 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-
-

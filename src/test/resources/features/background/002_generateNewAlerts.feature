@@ -26,79 +26,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users | values         | accountType |
       | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Kaitlyn Heaphy | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
-      | admin | Adam Kowalski  | P           |
       | admin | Adam Kowalski  | P           |
 
   @GenerateSanPepAlerts
@@ -119,75 +46,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users | values         |
       | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Ubi Lipae      |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
-      | admin | Kurt Yeansford |
 
   @GenerateAMLAlerts
   Scenario Outline: Generate AML Alerts for QA environment
@@ -207,41 +65,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users |
       | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
 
   @GenerateCddAlerts
   Scenario Outline: Generate AML Alerts for QA environment
@@ -260,39 +83,4 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
       | admin |
