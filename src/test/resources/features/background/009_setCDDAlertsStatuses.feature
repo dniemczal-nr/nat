@@ -36,20 +36,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type  |
       | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
 
   @AlertRecommendToReject
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Reject"
@@ -70,13 +56,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
 
     Examples:
       | Sub-type  |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
       | CDD - ODD |
 
   @RecommendToAccept
@@ -100,11 +79,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type  |
       | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
 
   @AlertClosedRejected
   Scenario Outline: Switching CDD Alert from Status "Recommend to Reject" to "Closed-Rejected"
@@ -126,9 +100,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type  |
       | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
-      | CDD - ODD |
 
   @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked"
@@ -149,6 +120,4 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
 
     Examples:
       | Sub-type  |
-      | CDD - ODD |
-      | CDD - ODD |
       | CDD - ODD |

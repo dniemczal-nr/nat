@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@createAssociatedParties" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@MyFirstFeature -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.rt.1.fs.caws.local -Dapplication.port=9080
 
 @012CreateAssociatedParties
 @CreateAssociatedParties
@@ -19,14 +19,6 @@ Feature: 012 - Create a set of the Associated Parties
     Examples:
       | user  | type     |
       | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
-      | admin | Personal |
 
   @CreateCorporateAssociatedParties
   Scenario Outline: 010 - Corporate Associated Parties are created
@@ -38,13 +30,4 @@ Feature: 012 - Create a set of the Associated Parties
 
     Examples:
       | user  | type      |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
-      | admin | Corporate |
       | admin | Corporate |
