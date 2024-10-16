@@ -5,8 +5,8 @@
 
 Feature: 01 Verifying specific CDD contributions for scored customers (ODD) customers
 
-  Background:
-    Given I wait here for: "600" seconds
+#  Background:
+#    Given I wait here for: "600" seconds
 
   Scenario Outline: Verify customer's contributor in the expected value based on CUSTOMERS feed
     Given The "<customer>" is present in Customers table
