@@ -86,6 +86,7 @@ public class TestDataHandler {
 
     public Date getDateForUser(String userLogin) {
         String userTimeZone = databaseDataHandler.getUserTimeZone(userLogin);
+        logger.info(">>> Logged user timezone: " + userTimeZone);
         return getCurrentDateTimeInTimeZone(userTimeZone);
     }
 
