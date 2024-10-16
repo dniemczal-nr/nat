@@ -1,4 +1,4 @@
 package com.netreveal.support.genAI;
 
-public class DataGenerationAssistant {
+public class ChatAssistant {
 }

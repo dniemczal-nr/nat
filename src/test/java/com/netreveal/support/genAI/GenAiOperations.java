@@ -5,7 +5,6 @@ import com.azure.ai.openai.OpenAIClientBuilder;
 import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.TestDataHandler;
 
 import java.io.*;
@@ -14,17 +13,36 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
+public class GenAiOperations {
+    private static GenAiOperations instance;
 
-    public GenAiOperations(GenAiRealTimeChat chatAssistant) {
+    private ChatAssistant chatAssistant;
+
+    public GenAiOperations(ChatAssistant chatAssistant) {
         super();
+        setChatAssistant(chatAssistant);
     }
 
     public GenAiOperations() {
     }
 
-    public static GenAiOperations initGenAiOperations() {
-        return new GenAiOperations().get();
+    public static GenAiOperations getInstance() {
+        if (instance == null) {
+            instance = new GenAiOperations();
+        }
+        return instance;
+    }
+
+    public void setChatAssistant(ChatAssistant chatAssistant) {
+        this.chatAssistant = chatAssistant;
+    }
+
+    public void justTest() {
+        GenAiRealTimeChat genAiRealTimeChat = GenAiRealTimeChat.getNewInstance();
+        genAiRealTimeChat.chatWithGenAi("testuje cie", "jak sie masz",
+                "tescik.txt",
+                "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
+
     }
 
     private static TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -50,104 +68,6 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
             strategy.processResponse(response);
         } else {
             System.out.println("No strategy set for processing the response.");
-        }
-    }
-
-    public void genAiWriteScenarioTest() throws IOException {
-        List<String> fileNamesToIgnore = new ArrayList<>();
-        fileNamesToIgnore.add("SshStepDefs.java");
-        fileNamesToIgnore.add("MqStepDefs.java");
-        fileNamesToIgnore.add("BackOfficeStepDefs.java");
-        fileNamesToIgnore.add("CddStepDefs.java");
-        fileNamesToIgnore.add("ScenarioManagerStepDefs.java");
-        fileNamesToIgnore.add("WorkflowConfiguratorStepDefs.java");
-        fileNamesToIgnore.add("ApplicationBuilderStepDefs.java");
-        //szukam wszystkich jakie istnieją stepow
-        String outputStepsFilesPath =
-                "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
-        String outputExampleFeatureFilesPath =
-                "./testFiles/forGenAiPurposes/featureFilesCreation/exampleFeatureFilesConcatenated.txt";
-        scanToFindAndConcatenateFilesWithExtension(
-                "./src/test/java/com/netreveal/glue",
-                ".java",
-                outputStepsFilesPath, fileNamesToIgnore);
-
-        //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
-        scanToFindAndConcatenateFilesWithExtension(
-                "./src/test/resources/features/projectSpecific/ispT3Project/branch_FR_IMI_CIB/"
-                        + "05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows/02_imiCib",
-                ".feature",
-                outputExampleFeatureFilesPath, fileNamesToIgnore);
-
-
-        String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
-        String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputExampleFeatureFilesPath);
-        String docContent = testDataHandler.extractTextFromPDF(
-                "/Users/bartosz.galazka/Library/CloudStorage/OneDrive-SymphonyAI/repos/GenAIspace"
-                        + "/DEL-07 Workflow Specification  48-54 2.4 HO CASES.pdf");
-        String contextMessage = "You are an assistant who helps me create new "
-                + " cucumber feature files based on documentation that I will give you. This is documentation:"
-                + docContent
-                + ". Additionally I give you all steps definitions. You can use only them! "
-                + " The steps definitions are here: " + concatenatedSteps
-                + " Here you have other scenarios that already exist. Please use them as reference. "
-                + " You can find them here: " + concatenatedExampleFeatureFiles
-                + " Please try to use only steps that ends with 'on <pagename> Page' "
-                + " - use other ones only if necessary. Ignore actions desribed as 'automated' in doc "
-                + "- just remember them - I will ask you for them in due time.";
-        System.out.println(docContent);
-
-        String messageToGetListOfWorkflowActionsFromDoc =
-                "Please, give me all Case Workflow action names from the table"
-                        + "in this format: "
-                        + "name1,name2,name3,name4. "
-                        + " I need raw data without your comments or introduction to catch your response "
-                        + " and put it in variable. Ignore automated actions. ";
-
-        String messageToGetListOfAutomatedWorkflowActionsFromDoc =
-                "Please, give me all Case Workflow automated action names from the table as an raw outcome "
-                        + "(any additional comments) in this format: "
-                        + "AUTOMATED ACTIONS: <name1>(Page: <documentationPageNumber>),<name2>(Page: <documentationPageNumber>) etc."
-                        + " I need raw data without your comments or introduction to catch your response "
-                        + " and put it in variable. "
-                        + " If you find automated action, do not take into account its not automated version.";
-
-        String namesResponse = sendMessageToGenAIAndGetResponse(contextMessage,
-                messageToGetListOfWorkflowActionsFromDoc);
-        String[] returnedNamesList = namesResponse.split(",");
-
-        namesResponse = sendMessageToGenAIAndGetResponse(contextMessage,
-                messageToGetListOfAutomatedWorkflowActionsFromDoc);
-        String outputPathForAutomatedActionNames = "./testFiles/forGenAiPurposes/featureFilesCreation";
-        testDataHandler.createNewFile(outputPathForAutomatedActionNames,
-                "ignoredAutomatedWorkflowActions.txt", namesResponse);
-
-        for (String actionName : returnedNamesList) {
-            String userMessageToGenerateCaseWorkflowScenario =
-                    "Please create for me feature file with '" + actionName + "' action according to doc. "
-                            + " Please do not provide any additional info in your response. I want to catch your response and save to new "
-                            + " feature file directly. "
-                            + " In 1 line, please add file name accoriding to this schema: "
-                            + " <Number of action in doc table>_<actionName>.feature"
-                            + " If the number is a single digit, add '0' as a prefix."
-                            + "E.g. '1 Action Name' should appear as '01_ActionName'"
-                            + " In 2 line in file is just mvn command and it should be commented. "
-                            + " In 3 line, please add commented information: 'Generated by GenAI integrated with AutoTest Framework (B.Galazka - Poznan)'"
-                            + " Do not mark your response as code block etc. I do not need additional chars in your response.";
-
-            String fullGenAiResponse = sendMessageToGenAIAndGetResponse(contextMessage,
-                    userMessageToGenerateCaseWorkflowScenario);
-            System.out.println(" ----- THIS IS GenAI Response: -----\n" + fullGenAiResponse);
-            System.out.println(" ----- END OF GenAI Response: -----\n");
-
-            String[] actionFeatureNameLineAndRemainingResponse =
-                    testDataHandler.getLineAndRemoveItFromString(fullGenAiResponse, 0);
-            String actionFeatureName = actionFeatureNameLineAndRemainingResponse[0];
-            String remainingGenAiResponse = actionFeatureNameLineAndRemainingResponse[1];
-            String pathToSaveFeatureFile = "./src/test/resources/features/projectSpecific/ispT3Project/"
-                    + "branch_HO/05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows";
-
-            testDataHandler.createNewFile(pathToSaveFeatureFile, actionFeatureName, remainingGenAiResponse);
         }
     }
 
@@ -261,5 +181,102 @@ public class GenAiOperations extends CommonNetRevealPage<GenAiOperations> {
         System.out.println("Files with extension " + fileExtension + " found and concatenated to: " + outputFilePath);
     }
 
+    public void genAiWriteScenarioTest() throws IOException {
+        List<String> fileNamesToIgnore = new ArrayList<>();
+        fileNamesToIgnore.add("SshStepDefs.java");
+        fileNamesToIgnore.add("MqStepDefs.java");
+        fileNamesToIgnore.add("BackOfficeStepDefs.java");
+        fileNamesToIgnore.add("CddStepDefs.java");
+        fileNamesToIgnore.add("ScenarioManagerStepDefs.java");
+        fileNamesToIgnore.add("WorkflowConfiguratorStepDefs.java");
+        fileNamesToIgnore.add("ApplicationBuilderStepDefs.java");
+        //szukam wszystkich jakie istnieją stepow
+        String outputStepsFilesPath =
+                "./testFiles/forGenAiPurposes/featureFilesCreation/stepDefinitionsFilesConcatenated.txt";
+        String outputExampleFeatureFilesPath =
+                "./testFiles/forGenAiPurposes/featureFilesCreation/exampleFeatureFilesConcatenated.txt";
+        scanToFindAndConcatenateFilesWithExtension(
+                "./src/test/java/com/netreveal/glue",
+                ".java",
+                outputStepsFilesPath, fileNamesToIgnore);
+
+        //szukam przykladowych scenariuszy aby pokazac jak sie je tworzy i co jest istotne
+        scanToFindAndConcatenateFilesWithExtension(
+                "./src/test/resources/features/projectSpecific/ispT3Project/branch_FR_IMI_CIB/"
+                        + "05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows/02_imiCib",
+                ".feature",
+                outputExampleFeatureFilesPath, fileNamesToIgnore);
+
+
+        String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
+        String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputExampleFeatureFilesPath);
+        String docContent = testDataHandler.extractTextFromPDF(
+                "/Users/bartosz.galazka/Library/CloudStorage/OneDrive-SymphonyAI/repos/GenAIspace"
+                        + "/DEL-07 Workflow Specification  48-54 2.4 HO CASES.pdf");
+        String contextMessage = "You are an assistant who helps me create new "
+                + " cucumber feature files based on documentation that I will give you. This is documentation:"
+                + docContent
+                + ". Additionally I give you all steps definitions. You can use only them! "
+                + " The steps definitions are here: " + concatenatedSteps
+                + " Here you have other scenarios that already exist. Please use them as reference. "
+                + " You can find them here: " + concatenatedExampleFeatureFiles
+                + " Please try to use only steps that ends with 'on <pagename> Page' "
+                + " - use other ones only if necessary. Ignore actions desribed as 'automated' in doc "
+                + "- just remember them - I will ask you for them in due time.";
+        System.out.println(docContent);
+
+        String messageToGetListOfWorkflowActionsFromDoc =
+                "Please, give me all Case Workflow action names from the table"
+                        + "in this format: "
+                        + "name1,name2,name3,name4. "
+                        + " I need raw data without your comments or introduction to catch your response "
+                        + " and put it in variable. Ignore automated actions. ";
+
+        String messageToGetListOfAutomatedWorkflowActionsFromDoc =
+                "Please, give me all Case Workflow automated action names from the table as an raw outcome "
+                        + "(any additional comments) in this format: "
+                        + "AUTOMATED ACTIONS: <name1>(Page: <documentationPageNumber>),<name2>(Page: <documentationPageNumber>) etc."
+                        + " I need raw data without your comments or introduction to catch your response "
+                        + " and put it in variable. "
+                        + " If you find automated action, do not take into account its not automated version.";
+
+        String namesResponse = sendMessageToGenAIAndGetResponse(contextMessage,
+                messageToGetListOfWorkflowActionsFromDoc);
+        String[] returnedNamesList = namesResponse.split(",");
+
+        namesResponse = sendMessageToGenAIAndGetResponse(contextMessage,
+                messageToGetListOfAutomatedWorkflowActionsFromDoc);
+        String outputPathForAutomatedActionNames = "./testFiles/forGenAiPurposes/featureFilesCreation";
+        testDataHandler.createNewFile(outputPathForAutomatedActionNames,
+                "ignoredAutomatedWorkflowActions.txt", namesResponse);
+
+        for (String actionName : returnedNamesList) {
+            String userMessageToGenerateCaseWorkflowScenario =
+                    "Please create for me feature file with '" + actionName + "' action according to doc. "
+                            + " Please do not provide any additional info in your response. I want to catch your response and save to new "
+                            + " feature file directly. "
+                            + " In 1 line, please add file name accoriding to this schema: "
+                            + " <Number of action in doc table>_<actionName>.feature"
+                            + " If the number is a single digit, add '0' as a prefix."
+                            + "E.g. '1 Action Name' should appear as '01_ActionName'"
+                            + " In 2 line in file is just mvn command and it should be commented. "
+                            + " In 3 line, please add commented information: 'Generated by GenAI integrated with AutoTest Framework (B.Galazka - Poznan)'"
+                            + " Do not mark your response as code block etc. I do not need additional chars in your response.";
+
+            String fullGenAiResponse = sendMessageToGenAIAndGetResponse(contextMessage,
+                    userMessageToGenerateCaseWorkflowScenario);
+            System.out.println(" ----- THIS IS GenAI Response: -----\n" + fullGenAiResponse);
+            System.out.println(" ----- END OF GenAI Response: -----\n");
+
+            String[] actionFeatureNameLineAndRemainingResponse =
+                    testDataHandler.getLineAndRemoveItFromString(fullGenAiResponse, 0);
+            String actionFeatureName = actionFeatureNameLineAndRemainingResponse[0];
+            String remainingGenAiResponse = actionFeatureNameLineAndRemainingResponse[1];
+            String pathToSaveFeatureFile = "./src/test/resources/features/projectSpecific/ispT3Project/"
+                    + "branch_HO/05_workflows/01_SanctionsPepWorkflows/02_CaseWorkflows";
+
+            testDataHandler.createNewFile(pathToSaveFeatureFile, actionFeatureName, remainingGenAiResponse);
+        }
+    }
 
 }

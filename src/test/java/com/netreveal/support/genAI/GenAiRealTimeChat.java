@@ -8,10 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.netreveal.support.TestDataHandler;
-
-import org.apache.commons.configuration2.Configuration;
-import org.apache.commons.configuration2.builder.fluent.Configurations;
-import org.apache.commons.configuration2.ex.ConfigurationException;
+import com.netreveal.support.genAI.chatConfig.GenAiConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -28,6 +25,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
     @Override
     public void sendToChat(String message) {
+
     }
 
     @Override
@@ -37,7 +35,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
     @Override
     public void setStrategy(ChatResponseProcessingStrategy strategy) {
-
+        this.strategy = strategy;
     }
 
     private static final Logger logger = LogManager.getLogger();
@@ -50,7 +48,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         this.id = id;
     }
 
-    public static GenAiRealTimeChat initGenAiRealTimeChat() {
+    public static GenAiRealTimeChat getNewInstance() {
         String newId = "instance-" + idCounter.incrementAndGet();
         GenAiRealTimeChat instance = new GenAiRealTimeChat(newId);
         instances.put(newId, instance);
@@ -68,14 +66,13 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                               String chatHistoryFileName,
                               String configFilePath) {
         String userMessageForChatIsReadyFlag = "ss\n";
-        String filePath = "./saySomethingToGenAI.txt";
-        createFileIfNotExists(filePath);
-        testDataHandler.createNewFile(filePath, startMessage);
+        String communicationFilePath = "./saySomethingToGenAI.txt";
+        createFileIfNotExists(communicationFilePath);
+        testDataHandler.createNewFile(communicationFilePath, startMessage);
+        GenAiConfig genAiConfig = GenAiConfig.getGenAiConfig(configFilePath);
 
-        Configuration config = loadConfig(configFilePath);
 
-        String model = config.getString("model", "gpt-4o");
-        logParameter("model", model, "gpt-4o");
+        String model = genAiConfig.getModel("claude-3-5-sonnet");
 
         OpenAIClient client = new OpenAIClientBuilder()
                 .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
@@ -99,40 +96,24 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
         String userMessage;
         do {
-            userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
+            userMessage = scanForContentAndFlushFileWhenReady(communicationFilePath, userMessageForChatIsReadyFlag);
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
                 System.out.println("You: " + userMessage);
                 chatMessages.add(new ChatRequestUserMessage(userMessage));
 
                 ChatCompletionsOptions options = new ChatCompletionsOptions(chatMessages);
 
-                double temperature = config.getDouble("temperature", 0.7);
-                logParameter("temperature", Double.toString(temperature), "0.7");
+                double temperature = genAiConfig.getTemperature(0.7);
                 options.setTemperature(temperature);
+                int maxTokens = genAiConfig.getMaxTokens(10000);
+                options.setMaxTokens(maxTokens);
+                double topP = genAiConfig.getTopP(1);
+                options.setTopP(topP);
+                double frequencyPenalty = genAiConfig.getFrequencyPenalty(0);
+                options.setFrequencyPenalty(frequencyPenalty);
+                double presencePenalty = genAiConfig.getPresencePenalty(0);
+                options.setPresencePenalty(presencePenalty);
 
-                int maxTokens = config.getInt("maxTokens", -1);
-                logParameter("maxTokens", maxTokens != -1 ? Integer.toString(maxTokens) : "DEFAULT", "DEFAULT");
-                if (maxTokens != -1) {
-                    options.setMaxTokens(maxTokens);
-                }
-
-                double topP = config.getDouble("topP", -1);
-                logParameter("topP", topP != -1 ? Double.toString(topP) : "DEFAULT", "DEFAULT");
-                if (topP != -1) {
-                    options.setTopP(topP);
-                }
-
-                double frequencyPenalty = config.getDouble("frequencyPenalty", -1);
-                logParameter("frequencyPenalty", frequencyPenalty != -1 ? Double.toString(frequencyPenalty) : "DEFAULT", "DEFAULT");
-                if (frequencyPenalty != -1) {
-                    options.setFrequencyPenalty(frequencyPenalty);
-                }
-
-                double presencePenalty = config.getDouble("presencePenalty", -1);
-                logParameter("presencePenalty", presencePenalty != -1 ? Double.toString(presencePenalty) : "DEFAULT", "DEFAULT");
-                if (presencePenalty != -1) {
-                    options.setPresencePenalty(presencePenalty);
-                }
 
                 // Wysłanie wiadomości do modelu i odebranie odpowiedzi
                 ChatCompletions chatCompletions = client.getChatCompletions(model, options);
@@ -143,12 +124,10 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                     responseBuilder.append(message.getContent());
                     responseBuilder.append(System.lineSeparator());
                 }
-                String gptReply = responseBuilder.toString();
-                System.out.println("GPT: " + gptReply);
-
-                chatMessages.add(new ChatRequestAssistantMessage(gptReply));
-
-                removeMessageFromFile(filePath);
+                String chatResponse = responseBuilder.toString();
+                chatMessages.add(new ChatRequestAssistantMessage(chatResponse));
+                strategy.processResponse(chatResponse);
+                removeMessageFromFile(communicationFilePath);
             } else {
                 saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
                 logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
@@ -158,23 +137,6 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
     }
 
-    private void logParameter(String paramName, String value, String defaultVal) {
-        if (value != null && !value.equals(defaultVal)) {
-            logger.info("Parameter " + paramName + " set to: " + value);
-        } else {
-            logger.info("Parameter " + paramName + " set to: DEFAULT value: " + value);
-        }
-    }
-
-    public Configuration loadConfig(String fileName) {
-        Configurations configs = new Configurations();
-        try {
-            return configs.properties(new File(fileName));
-        } catch (ConfigurationException cex) {
-            logger.error("Error reading configuration file: " + fileName, cex);
-            throw new RuntimeException(cex);
-        }
-    }
 
     public void chatWithGenAiOld(String contextMessage,
                                  double temperature,
@@ -207,7 +169,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
         while (true) {
             // Odczytaj wiadomość z pliku
-            String userMessage = scanForContentAndFlushFileWhenReady(filePath, userMessageForChatIsReadyFlag);
+            String userMessage = scanForContentAndFlushFileWhenReady(filePath, "ss\n");
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
                 System.out.println("You: " + userMessage);
 
@@ -241,13 +203,13 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         }
     }
 
-    public static String scanForContentAndFlushFileWhenReady(String filePath, String contentReadyToGetAndFlushFlag) {
+    public static String scanForContentAndFlushFileWhenReady(String filePath, String threeCharReadyFlag) {
         String content = null;
         while (true) {
             content = testDataHandler.readLocalFile(filePath);
             if (content != null && content.length() > 3) {
-                contentReadyToGetAndFlushFlag = content.substring(content.length() - 3);
-                if (contentReadyToGetAndFlushFlag.equalsIgnoreCase("ss\n")) {
+                String contentReadyToGetAndFlushFlag = content.substring(content.length() - 3);
+                if (contentReadyToGetAndFlushFlag.equalsIgnoreCase(threeCharReadyFlag)) {
                     content = content.replace(contentReadyToGetAndFlushFlag, "");
                     removeMessageFromFile(filePath);
                     break;

@@ -1,6 +1,10 @@
 package com.netreveal.support.genAI;
 
 public class SaveAsFeatureStrategy implements ChatResponseProcessingStrategy {
+    @Override
+    public void processResponse(String chatResponse) {
+
+    }
     //mechanizm sprawdzenia czy response zgadza sie z formatem oczekiwanym,
     //jak tak to dopiero zapisz, chodzi o mechanizm automatyczny - zabezpieczenie
     // ze kiedy juz ja nie sprawdzam to niech chociaz automat tu odbije ostatnią odpowiedz
@@ -8,7 +12,7 @@ public class SaveAsFeatureStrategy implements ChatResponseProcessingStrategy {
     //prosbe do czata i automatycznie ją ponowic z dopiskiem typu prosiłem o to: "xyx."
     //zachowaj ten format. I np jak 10 razy sproboje i sie nie uda to moge blad rzucic
     //albo przelaczyc sie na strategie z LetMeCheck gdzie wejde w chat przez plik na nowo.
-     // po tych 10 np probach ta strategia bedzie wystawiala komunikat o potrzebie przelaczenia sie na
+    // po tych 10 np probach ta strategia bedzie wystawiala komunikat o potrzebie przelaczenia sie na
     //let me check - albo zdecydowania czy odpuszczam czy jeszcz probuje negocjowac w trybie letme check
     //
     //PA TO - multiplikacja malych inteligencji aby robily prostsze rzeczy naprawiajac dzialanie ich braci
