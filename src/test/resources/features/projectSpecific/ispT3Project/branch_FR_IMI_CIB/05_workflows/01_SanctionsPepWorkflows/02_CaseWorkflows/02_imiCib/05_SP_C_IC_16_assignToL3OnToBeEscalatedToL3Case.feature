@@ -10,8 +10,8 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Checking if user "<userLogin>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
-    When I log into NetReveal as "<userLogin>"
+  Scenario Outline: Checking if user "<user>" can perform 'Assign to L3 investigator' action changing status from "<fromStatus>" to "<toStatus>"
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -26,9 +26,9 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
     And I assert that Workflow completion success message is visible on Case Details Page
     And I assert that Case status is "<toStatus>" on Case Details Page
     And I assert that Case is Assigned to "<assignToUserLogin>" on Case Details Page
-    And I assert that Case is Assigned by "<userLogin>" on Case Details Page
+    And I assert that Case is Assigned by "<user>" on Case Details Page
     When I click on Audit button on Case Details Page
-    And I fill DateFrom filter field with datetime from 1 minute before for user "<userLogin>" to gather newest log entry on Case Details Page
+    And I fill DateFrom filter field with datetime from 1 minute before for user "<user>" to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
       | field       | value        |
@@ -37,7 +37,7 @@ Feature: 05 SP Case IC Workflows - 16 - Assign to L3 a S&P Case functionality (o
       | Reason      | <reason>     |
 
     Examples:
-      | userLogin                   | assignToUserLogin           | fromStatus            | toStatus               | reason                            |
+      | user                        | assignToUserLogin           | fromStatus            | toStatus               | reason                            |
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | To Be Escalated To L3 | Under Investigation L3 | Additional Investigation Required |
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 | To Be Escalated To L3 | Under Investigation L3 | Other                             |
 

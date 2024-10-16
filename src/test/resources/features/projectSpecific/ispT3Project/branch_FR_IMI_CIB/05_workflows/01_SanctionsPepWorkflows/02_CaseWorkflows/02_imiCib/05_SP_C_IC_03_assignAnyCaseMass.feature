@@ -11,8 +11,8 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
     Given I open NetReveal Environment
     And I get and store NetReveal users data from DB
 
-  Scenario Outline: Checking if user "<userLogin>" can perform 'Assign' action (mass action)
-    When I log into NetReveal as "<userLogin>"
+  Scenario Outline: Checking if user "<user>" can perform 'Assign' action (mass action)
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
@@ -25,18 +25,18 @@ Feature: 05 SP Case IC Workflows - 03 - Assign S&P Cases functionality
     Then I click on first Case Name to see Case Details on all Cases Page
     And I assert that Case status is "<status>" on Case Details Page
     And I assert that Case is Assigned to "<assignToUserLogin>" on Case Details Page
-    And I assert that Case is Assigned by "<userLogin>" on Case Details Page
+    And I assert that Case is Assigned by "<user>" on Case Details Page
     When I click on Audit button on Case Details Page
-    And I fill DateFrom filter field with datetime from 1 minute before for user "<userLogin>" to gather newest log entry on Case Details Page
+    And I fill DateFrom filter field with datetime from 1 minute before for user "<user>" to gather newest log entry on Case Details Page
     And I store all entries from Audit Logs on WLM Case Details Page
     Then I assert that there is Audit Logs entry that contains following columns values on Case Details Page:
-      | field       | value        |
-      | From Status | <status>     |
-      | To Status   | <status>     |
-      | Reason      | <reason>     |
+      | field       | value    |
+      | From Status | <status> |
+      | To Status   | <status> |
+      | Reason      | <reason> |
 
     Examples:
-      | userLogin                   | status                 | assignToUserLogin           | reason                           |
+      | user                        | status                 | assignToUserLogin           | reason                           |
       | 0100871_nm_l2_fiuac_ho_1    | Under Investigation L2 | 0100871_nm_l2_fiuac_ho_2    | Case Officer absent              |
       | 0100871_nm_l3_aml_officer_1 | Pending RFI            | 0100871_nm_l3_aml_officer_2 | Case officer left                |
       | 0100871_nm_qa_team_1        | Block Proposed L2      | 0100871_nm_qa_team_2        | Case officer return from absence |
