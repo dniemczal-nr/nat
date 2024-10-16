@@ -11,11 +11,14 @@ Feature: SecondTrial
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
-        And I am searching for alert with ID "WGR241016000000001010" on all alerts page
-        And I open alert in status "Under Investigation" on All Alerts Page
+        And I am searching for alert with ID "<alerts>" on all alerts page
+        And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
+        And I open alert in status "New" on All Alerts Page
+        And I select key action type: "Assign"
+        And I add and save comment on the Reason and Comment page
         And I select key action type: "Request Release"
         And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page staying on the current Alert
         Examples:
-          | users |
-          | admin |
+          | users |alerts|
+          | admin |W%    |
