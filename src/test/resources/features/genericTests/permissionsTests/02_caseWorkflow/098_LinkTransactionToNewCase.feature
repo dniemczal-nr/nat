@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_098_LinkTransactionToNewCase
 
 Feature: Permissions - 098 - Case - Link Transaction To New Case

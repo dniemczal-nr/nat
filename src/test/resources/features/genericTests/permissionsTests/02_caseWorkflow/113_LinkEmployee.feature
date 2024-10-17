@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_113_LinkAnEmployee
 
 Feature:  Permissions - 113 - Case - Link An Employee

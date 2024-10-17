@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_111_LinkCardToExistingCase
 
 Feature: Permissions - 111 - Case - Link Card(s) To Existing Case

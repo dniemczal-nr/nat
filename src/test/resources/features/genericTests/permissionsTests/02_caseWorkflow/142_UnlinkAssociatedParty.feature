@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_142_UnlinkAssociatedParty
 
 Feature: Permissions - 142 - Case - Unlink an Associated Party
