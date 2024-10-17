@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_215_AddNote
 @ignore
 

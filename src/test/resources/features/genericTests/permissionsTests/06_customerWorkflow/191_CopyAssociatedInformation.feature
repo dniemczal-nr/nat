@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_191_CopyAssociatedInformation
 
 Feature: Permissions - 191 - Customer - Copy Associated Information

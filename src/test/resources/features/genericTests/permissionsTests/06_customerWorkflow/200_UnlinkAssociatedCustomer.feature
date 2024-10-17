@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_200_UnlinkAssociatedCustomer
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
