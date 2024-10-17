@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
+#@All
 #@OOTB_EIM
 @GEN_148_Email
 

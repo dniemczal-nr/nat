@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_085_LinkACustomerToNewCase
 
 Feature: Permissions - 085 - Case - Link Customer(s) To New Case

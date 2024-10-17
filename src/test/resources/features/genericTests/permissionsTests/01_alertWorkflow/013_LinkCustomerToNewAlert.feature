@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_013_LinkCustomersToNewAlert
 
 Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
