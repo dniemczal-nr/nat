@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_051_UnlinkCustomerFromAlert
 
 Feature: Permissions - 051 - Alert - Unlink Customer from Alert

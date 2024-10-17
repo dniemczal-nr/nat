@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_214_UpdateAssociatedParty
 
 Feature: Permissions - 214 - Associated Party - Update Associated Party

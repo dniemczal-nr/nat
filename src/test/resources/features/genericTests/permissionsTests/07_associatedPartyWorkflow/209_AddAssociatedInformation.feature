@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_209_AddAssociatedInformation
 
 Feature: Permissions - 209 - Associated Party - Add Associated Information

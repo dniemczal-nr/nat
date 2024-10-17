@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_216_AttachDocument
 
 Feature: Permissions - 216 - Associated Party - Attach Document

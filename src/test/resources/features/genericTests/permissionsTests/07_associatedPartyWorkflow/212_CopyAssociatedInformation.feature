@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_212_CopyAssociatedInformation
 
 Feature: Permissions - 212 - Associated Party - Copy Associated Information

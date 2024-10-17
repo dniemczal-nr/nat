@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_054_UnlinkCardFromAlert
 
 Feature: Permissions - 054 - Alert - Unlink Card from Alert

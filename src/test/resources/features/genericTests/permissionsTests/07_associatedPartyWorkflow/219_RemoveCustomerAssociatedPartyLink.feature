@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_219_RemoveCustomerAssociatedPartyLink
 
 Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party Link
