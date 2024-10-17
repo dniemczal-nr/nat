@@ -39,9 +39,9 @@ public class GenAiOperations {
 
     public void justTest() {
         GenAiRealTimeChat genAiRealTimeChat = GenAiRealTimeChat.getNewInstance();
-        genAiRealTimeChat.setStrategy(new JustLogFullResponseStrategy());
-        genAiRealTimeChat.chatWithGenAi("testuje cie", "jak sie masz",
-                "tescik.txt",
+        genAiRealTimeChat.setResponseStrategy(new JustLogFullResponseStrategy());
+        genAiRealTimeChat.chatABit("testuje cie badz najmilszy jak potrafisz", "jak sie masz",
+                "tescik22.txt",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
 
     }

@@ -52,4 +52,6 @@ public abstract class GenAiChatProvider {
     public abstract void setHistoryFile(String chatHistoryFilePath);
 
     public abstract void saveChatMessagesToFile(String outputFilePath);
+
+    public abstract void switchToOtherModel(String modelName);
 }

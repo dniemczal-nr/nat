@@ -40,7 +40,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     }
 
     @Override
-    public void setStrategy(ChatResponseProcessingStrategy strategy) {
+    public void setResponseStrategy(ChatResponseProcessingStrategy strategy) {
         this.strategy = strategy;
     }
 
@@ -158,6 +158,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                 + File.separator + chatHistoryFileName);
         GenAiChatProvider.setFactory(new OpenAiProvider.Factory());
         GenAiChatProvider provider = GenAiChatProvider.getNewInstance(configFilePath);
+        provider.setHistoryFile(chatHistoryFile.getPath());
 
         logger.info("Start your chat with genAI. Type 'exit' to finish.");
 
@@ -166,8 +167,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
             userMessage = scanForContentAndFlushFileWhenReady(communicationFilePath, userMessageForChatIsReadyFlag);
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
                 System.out.println("You: " + userMessage);
-                String chatResponse = provider.sendMessageAndGetResponse(userMessage, "jesteś bardzo miły");
-
+                String chatResponse = provider.sendMessageAndGetResponse(userMessage, contextMessage);
                 strategy.processResponse(chatResponse);
                 removeMessageFromFile(communicationFilePath);
             } else {

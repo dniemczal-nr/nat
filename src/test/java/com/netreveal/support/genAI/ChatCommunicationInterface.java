@@ -5,7 +5,7 @@ public interface ChatCommunicationInterface {
 
     String receiveFromChat();
 
-    public void setStrategy(ChatResponseProcessingStrategy strategy);
+    public void setResponseStrategy(ChatResponseProcessingStrategy strategy);
 
 
 }

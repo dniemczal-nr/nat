@@ -36,6 +36,13 @@ public class AwsProvider extends GenAiChatProvider {
         System.out.println(responseText);
     }
 
+    public static class Factory implements GenAiChatProviderFactory {
+        @Override
+        public AwsProvider getNewInstance(String configFilePath, String id) {
+            return new AwsProvider(configFilePath, id);
+        }
+    }
+
     @Override
     public String sendMessageAndGetResponse(String userMessage, String contextMessage) {
         logger.warn("method not implemented");
@@ -49,6 +56,11 @@ public class AwsProvider extends GenAiChatProvider {
 
     @Override
     public void saveChatMessagesToFile(String outputFilePath) {
+
+    }
+
+    @Override
+    public void switchToOtherModel(String modelName) {
 
     }
 }
