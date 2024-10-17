@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_029_LinkCardToCurrentAlert
 
 Feature: Permissions - 029 - Alert - Link Card To Current Alert

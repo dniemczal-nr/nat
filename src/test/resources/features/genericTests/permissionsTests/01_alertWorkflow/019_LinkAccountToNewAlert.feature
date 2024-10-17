@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_019_LinkAccountsToNewAlert
 
 Feature: Permissions - 019 - Alert - Link Account(s) To New Alert

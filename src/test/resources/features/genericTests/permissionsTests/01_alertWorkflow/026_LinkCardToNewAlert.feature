@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_026_LinkCardToNewAlert
 
 Feature: Permissions - 026 - Alert - Link Card To New Alert

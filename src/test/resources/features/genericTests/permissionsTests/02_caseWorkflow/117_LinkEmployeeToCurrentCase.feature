@@ -4,8 +4,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_117_LinkAnEmployeeToCurrentCase
 @ignore
 

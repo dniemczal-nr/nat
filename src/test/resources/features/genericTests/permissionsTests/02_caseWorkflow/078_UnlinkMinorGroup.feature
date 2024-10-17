@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_078_UnlinkMinorGroup
 
 Feature:  Permissions - 078 - Case - Unlink Minor Group

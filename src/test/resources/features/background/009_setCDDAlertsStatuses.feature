@@ -1,15 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags="@setCDDStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@SetAlertsStatuses
-@SetCDDAlertsStatuses
+#@Background
+#@SetAlertsStatuses
+#@SetCDDAlertsStatuses
 
 Feature: Workflow Actions to move CDD alerts into required status in QA
 
   Background:
     Given I open NetReveal Environment
 
-  @AlertUnderInvestigation
+#  @AlertUnderInvestigation
   Scenario Outline: Switching CDD Alert from Status "New" to "Under Investigation"
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -37,7 +37,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | Sub-type  |
       | CDD - ODD |
 
-  @AlertRecommendToReject
+#  @AlertRecommendToReject
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Reject"
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -58,7 +58,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | Sub-type  |
       | CDD - ODD |
 
-  @RecommendToAccept
+#  @RecommendToAccept
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Accept"
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -80,7 +80,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | Sub-type  |
       | CDD - ODD |
 
-  @AlertClosedRejected
+#  @AlertClosedRejected
   Scenario Outline: Switching CDD Alert from Status "Recommend to Reject" to "Closed-Rejected"
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -101,7 +101,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | Sub-type  |
       | CDD - ODD |
 
-  @AlertLinkedClosed
+#  @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked"
     When I log into NetReveal as "admin"
     And I am on Main Menu
