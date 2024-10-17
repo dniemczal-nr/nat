@@ -9,6 +9,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.genAI.chatConfig.GenAiConfig;
+import com.netreveal.support.genAI.chatProviders.GenAiChatProvider;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -21,11 +22,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
-    ChatResponseProcessingStrategy strategy;
+    private ChatResponseProcessingStrategy strategy;
+    private GenAiChatProvider genAiChatProvider;
 
     @Override
     public void sendToChat(String message) {
-
     }
 
     @Override
@@ -38,8 +39,11 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         this.strategy = strategy;
     }
 
-    private static final Logger logger = LogManager.getLogger();
+    public void setGenAiChatProvider(GenAiChatProvider genAiChatProvider) {
+        this.genAiChatProvider = genAiChatProvider;
+    }
 
+    private static final Logger logger = LogManager.getLogger();
     private static final ConcurrentHashMap<String, GenAiRealTimeChat> instances = new ConcurrentHashMap<>();
     private static final AtomicInteger idCounter = new AtomicInteger();
     private final String id;
@@ -71,12 +75,16 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         testDataHandler.createNewFile(communicationFilePath, startMessage);
         GenAiConfig genAiConfig = GenAiConfig.getGenAiConfig(configFilePath);
 
-
         String model = genAiConfig.getModel("claude-3-5-sonnet");
 
+        //OpenAIClient client = new OpenAIClientBuilder()
+        //        .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
+        //        .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
+        //        .buildClient();
+
         OpenAIClient client = new OpenAIClientBuilder()
-                .credential(new AzureKeyCredential("370616a41f1647a18eda5ab763b0d1da"))
-                .endpoint("https://sail-prod-wb-cd-apim.azure-api.net")
+                .credential(new AzureKeyCredential("8130bb9a0b73466ab2c4e03d4c8e5901"))
+                .endpoint("https://test-apim-eastus2.azure-api.net/openai-test/")
                 .buildClient();
         File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
                 + File.separator + chatHistoryFileName);
@@ -134,7 +142,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                 break;
             }
         }
-        while (userMessage != null && !"exit".equalsIgnoreCase(userMessage));
+        while (!"exit".equalsIgnoreCase(userMessage));
     }
 
 
@@ -251,7 +259,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         try (FileReader reader = new FileReader(filePath)) {
             return gson.fromJson(reader, chatMessagesType);
         } catch (IOException e) {
-            System.err.println("Błąd podczas odczytu z pliku: " + e.getMessage());
+            logger.error("File reading ERROR: " + e.getMessage());
             return null;
         }
     }

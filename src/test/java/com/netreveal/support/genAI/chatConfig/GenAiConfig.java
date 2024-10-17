@@ -32,6 +32,50 @@ public class GenAiConfig {
         }
     }
 
+    private String getAzureKeyCredentialName(String modelName) {
+        switch (modelName) {
+            case "gpt-35-turbo", "gpt-35-turbo-16k", "gpt-4-32k", "gpt-4" -> {
+                return "azureKeyCredential2";
+            }
+            case "gpt-4o" -> {
+                return "azureKeyCredential1";
+            }
+        }
+        return null;
+    }
+
+    private String getAzureEndpointCredentialName(String modelName) {
+        switch (modelName) {
+            case "gpt-35-turbo", "gpt-35-turbo-16k", "gpt-4-32k", "gpt-4" -> {
+                return "azureEndpoint2";
+            }
+            case "gpt-4o" -> {
+                return "azureEndpoint1";
+            }
+        }
+        return null;
+    }
+
+    public String getAzureApiKeyCredential(String modelName) {
+        String keyCredentialName = getAzureKeyCredentialName(modelName);
+        String keyCredential = config.getString(keyCredentialName, "");
+        if (keyCredential == null || keyCredential.trim().isEmpty() || keyCredential.trim().equalsIgnoreCase("notset")) {
+            throw new RuntimeException("apiKeyCredential NOT PASSED");
+        }
+        logParameter(keyCredentialName, keyCredential, "n/a");
+        return keyCredential.trim();
+    }
+
+    public String getAzureApiEndpointCredential(String modelName) {
+        String endpointCredentialName = getAzureEndpointCredentialName(modelName);
+        String endpointCredential = config.getString(endpointCredentialName, "");
+        if (endpointCredential == null || endpointCredential.trim().isEmpty() || endpointCredential.trim().equalsIgnoreCase("notset")) {
+            throw new RuntimeException("endpointCredential NOT PASSED");
+        }
+        logParameter(endpointCredentialName, endpointCredential, "n/a");
+        return endpointCredential.trim();
+    }
+
     public String getModel(String defaultValue) {
         String model = config.getString("model", defaultValue);
         if (model == null || model.trim().isEmpty() || model.trim().equalsIgnoreCase("notset")) {
