@@ -10,6 +10,10 @@ import software.amazon.awssdk.services.bedrockruntime.model.Message;
 
 public class AwsProvider extends GenAiChatProvider {
 
+    public AwsProvider(String configFilePath, String id) {
+        super(configFilePath, id);
+    }
+
     public void test() {
         BedrockRuntimeClient client = BedrockRuntimeClient.builder()
                 .credentialsProvider(DefaultCredentialsProvider.create())
@@ -30,5 +34,21 @@ public class AwsProvider extends GenAiChatProvider {
 
         String responseText = response.output().message().content().get(0).text();
         System.out.println(responseText);
+    }
+
+    @Override
+    public String sendMessageAndGetResponse(String userMessage, String contextMessage) {
+        logger.warn("method not implemented");
+        return null;
+    }
+
+    @Override
+    public void setHistoryFile(String chatHistoryFilePath) {
+
+    }
+
+    @Override
+    public void saveChatMessagesToFile(String outputFilePath) {
+
     }
 }

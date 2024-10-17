@@ -40,8 +40,10 @@ public class GenAiConfig {
             case "gpt-4o" -> {
                 return "azureKeyCredential1";
             }
+            default -> {
+                return null;
+            }
         }
-        return null;
     }
 
     private String getAzureEndpointCredentialName(String modelName) {
@@ -52,8 +54,10 @@ public class GenAiConfig {
             case "gpt-4o" -> {
                 return "azureEndpoint1";
             }
+            default -> {
+                return null;
+            }
         }
-        return null;
     }
 
     public String getAzureApiKeyCredential(String modelName) {

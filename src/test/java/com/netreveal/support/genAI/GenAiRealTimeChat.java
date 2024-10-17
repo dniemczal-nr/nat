@@ -10,6 +10,7 @@ import com.google.gson.reflect.TypeToken;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.genAI.chatConfig.GenAiConfig;
 import com.netreveal.support.genAI.chatProviders.GenAiChatProvider;
+import com.netreveal.support.genAI.chatProviders.OpenAiProvider;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -21,6 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class GenAiRealTimeChat implements ChatCommunicationInterface {
+    private static final Logger logger = LogManager.getLogger();
+    private static final ConcurrentHashMap<String, GenAiRealTimeChat> instances = new ConcurrentHashMap<>();
+    private static final AtomicInteger idCounter = new AtomicInteger();
+    private final String id;
 
     private ChatResponseProcessingStrategy strategy;
     private GenAiChatProvider genAiChatProvider;
@@ -42,11 +47,6 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     public void setGenAiChatProvider(GenAiChatProvider genAiChatProvider) {
         this.genAiChatProvider = genAiChatProvider;
     }
-
-    private static final Logger logger = LogManager.getLogger();
-    private static final ConcurrentHashMap<String, GenAiRealTimeChat> instances = new ConcurrentHashMap<>();
-    private static final AtomicInteger idCounter = new AtomicInteger();
-    private final String id;
 
     private GenAiRealTimeChat(String id) {
         this.id = id;
@@ -138,6 +138,40 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                 removeMessageFromFile(communicationFilePath);
             } else {
                 saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
+                logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
+                break;
+            }
+        }
+        while (!"exit".equalsIgnoreCase(userMessage));
+    }
+
+    public void chatABit(String contextMessage,
+                              String startMessage,
+                              String chatHistoryFileName,
+                              String configFilePath) {
+        String userMessageForChatIsReadyFlag = "ss\n";
+        String communicationFilePath = "./saySomethingToGenAI.txt";
+        createFileIfNotExists(communicationFilePath);
+        testDataHandler.createNewFile(communicationFilePath, startMessage);
+
+        File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
+                + File.separator + chatHistoryFileName);
+        GenAiChatProvider.setFactory(new OpenAiProvider.Factory());
+        GenAiChatProvider provider = GenAiChatProvider.getNewInstance(configFilePath);
+
+        logger.info("Start your chat with genAI. Type 'exit' to finish.");
+
+        String userMessage;
+        do {
+            userMessage = scanForContentAndFlushFileWhenReady(communicationFilePath, userMessageForChatIsReadyFlag);
+            if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
+                System.out.println("You: " + userMessage);
+                String chatResponse = provider.sendMessageAndGetResponse(userMessage, "jesteś bardzo miły");
+
+                strategy.processResponse(chatResponse);
+                removeMessageFromFile(communicationFilePath);
+            } else {
+                provider.saveChatMessagesToFile(chatHistoryFile.getPath());
                 logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
                 break;
             }

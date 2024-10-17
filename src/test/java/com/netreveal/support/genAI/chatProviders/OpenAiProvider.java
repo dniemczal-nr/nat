@@ -7,9 +7,6 @@ import com.azure.core.credential.AzureKeyCredential;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
-import com.netreveal.support.genAI.chatConfig.GenAiConfig;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.FileReader;
@@ -18,32 +15,31 @@ import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class OpenAiProvider extends GenAiChatProvider {
-    private static final Logger logger = LogManager.getLogger();
     private ChatCompletionsOptions options;
     private List<ChatRequestMessage> chatMessages;
-    private String contextMessage;
-    private GenAiConfig genAiConfig;
+    private static final AtomicInteger idCounter = new AtomicInteger();
 
-    private String model;
+    private OpenAiProvider(String configFilePath, String id) {
+        super(configFilePath, id);
+    }
 
-
-    public OpenAiProvider(String configFilePath) {
-        genAiConfig = GenAiConfig.getGenAiConfig(configFilePath);
-        model = genAiConfig.getModel("gpt-4o");
+    public static class Factory implements GenAiChatProviderFactory {
+        @Override
+        public OpenAiProvider getNewInstance(String configFilePath, String id) {
+            return new OpenAiProvider(configFilePath, id);
+        }
     }
 
     public void switchToOtherModel(String modelName) {
         this.model = modelName;
     }
 
-    public void setUserMessage() {
-    }
-
-    public void sendMessageAndGetResponse(String userMessage) {
-        // Wysłanie wiadomości do modelu i odebranie odpowiedzi
+    @Override
+    public String sendMessageAndGetResponse(String userMessage, String contextMessage) {
+        this.contextMessage = contextMessage;
         setChatOptions();
         OpenAIClient client = getOpenAIClient();
         ChatCompletions chatCompletions = client.getChatCompletions(model, options);
@@ -55,6 +51,7 @@ public class OpenAiProvider extends GenAiChatProvider {
         }
         String chatResponse = responseBuilder.toString();
         chatMessages.add(new ChatRequestAssistantMessage(chatResponse));
+        return chatResponse;
     }
 
     private void setChatOptions() {
@@ -91,21 +88,23 @@ public class OpenAiProvider extends GenAiChatProvider {
         }
     }
 
-    public void saveChatMessagesToFile(List<ChatRequestMessage> chatMessages, String filePath) {
+    @Override
+    public void saveChatMessagesToFile(String outputFilePath) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-
-        try (FileWriter writer = new FileWriter(filePath)) {
+        try (FileWriter writer = new FileWriter(outputFilePath)) {
             gson.toJson(chatMessages, writer);
-            System.out.println("Zapisano chatMessages do pliku: " + filePath);
+            System.out.println("ChatMessages saved to the file: " + outputFilePath);
         } catch (IOException e) {
-            System.err.println("Błąd podczas zapisywania do pliku: " + e.getMessage());
+            System.err.println("Saving ChatMessages to file ERROR : " + e.getMessage());
         }
     }
 
-    private void setHistoryFile(String chatHistoryFileName) {
+    /**
+     * @param chatHistoryFilePath - if such file exists the chat will use this history to continue the conversation
+     */
+    public void setHistoryFile(String chatHistoryFilePath) {
         File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
-                + File.separator + chatHistoryFileName);
-        List<ChatRequestMessage> chatMessages;
+                + File.separator + chatHistoryFilePath);
         if (chatHistoryFile.exists()) {
             chatMessages = loadChatMessagesFromFile(chatHistoryFile.getPath());
             logger.info(
