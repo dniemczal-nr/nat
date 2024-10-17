@@ -11,7 +11,7 @@ Feature: Testing Length of customer relationship Risk scenario
 
   Scenario Outline: I send an OB message and verify Length of customer relationship Risk cdd scenario
     When I prepare a message an onboarding message for orgUnit "<orgUnit>" and save customer id
-    And I adjust "Length of customer relationship" factor with "<lengthCustRelationship>"
+    And I adjust "AcquisitionDate" factor with "<lengthCustRelationship>"
     And I adjust "CustomerTypeCode" factor with "<Type>"
     And I send the prepared onboarding message
     Then I save the response for saved customer
@@ -20,18 +20,18 @@ Feature: Testing Length of customer relationship Risk scenario
 
     Examples:
       | orgUnit | lengthCustRelationship | expected      | value | Type |
-      | 80031   | 1                      | KAFKA-REQUEST | 0     | P    |
-      | 80031   | 1                      | KAFKA-REQUEST | 0     | C    |
-      | 80026   | 1                      | KAFKA-REQUEST | 0     | P    |
-      | 80026   | 1                      | KAFKA-REQUEST | 0     | C    |
-      | 00038   | 1                      | KAFKA-REQUEST | 0     | P    |
-      | 00038   | 1                      | KAFKA-REQUEST | 0     | C    |
-      | 80007   | 1                      | KAFKA-REQUEST | 0     | P    |
-      | 80007   | 1                      | KAFKA-REQUEST | 0     | C    |
-      | 00037   | 1                      | KAFKA-REQUEST | 2     | P    |
-      | 00037   | 1                      | KAFKA-REQUEST | 2     | C    |
-      | 80030   | 1                      | KAFKA-REQUEST | 2     | P    |
-      | 80030   | 1                      | KAFKA-REQUEST | 2     | C    |
+      | 80031   | 20241016               | KAFKA-REQUEST | 0     | P    |
+      | 80031   | 20241016               | KAFKA-REQUEST | 0     | C    |
+      | 80026   | 20241016               | KAFKA-REQUEST | 0     | P    |
+      | 80026   | 20241016               | KAFKA-REQUEST | 0     | C    |
+      | 00038   | 20241016               | KAFKA-REQUEST | 0     | P    |
+      | 00038   | 20241016               | KAFKA-REQUEST | 0     | C    |
+      | 80007   | 20241016               | KAFKA-REQUEST | 0     | P    |
+      | 80007   | 20241016               | KAFKA-REQUEST | 0     | C    |
+      | 00037   | 20241016               | KAFKA-REQUEST | 3     | P    |
+      | 00037   | 20241016               | KAFKA-REQUEST | 3     | C    |
+      | 80030   | 20241016               | KAFKA-REQUEST | 3     | P    |
+      | 80030   | 20241016               | KAFKA-REQUEST | 3     | C    |
 
 
 

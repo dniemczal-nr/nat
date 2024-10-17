@@ -30,8 +30,8 @@ Feature: Testing Adverse Media Risk scenario
       | 80007   | NM                | KAFKA-REQUEST | 0     | C    |
       | 00037   | Y                 | KAFKA-REQUEST | 55000 | P    |
       | 00037   | NM                | KAFKA-REQUEST | 0     | C    |
-      | 80030   | Y                 | KAFKA-REQUEST | 2     | P    |
-      | 80030   | NM                | KAFKA-REQUEST | 2     | C    |
+      | 80030   | Y                 | KAFKA-REQUEST | 0     | P    |
+      | 80030   | NM                | KAFKA-REQUEST | 0     | C    |
 
 
 
