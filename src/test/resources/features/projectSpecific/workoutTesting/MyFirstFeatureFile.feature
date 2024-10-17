@@ -15,3 +15,5 @@ Feature: FirstTrial
         Examples:
           | users |
           | admin |
+          |rl_user|
+
