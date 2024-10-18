@@ -39,7 +39,7 @@ public class GenAiOperations {
 
     public void justTest() {
         GenAiRealTimeChat genAiRealTimeChat = GenAiRealTimeChat.getNewInstance();
-        genAiRealTimeChat.setResponseStrategy(new JustLogFullResponseStrategy());
+        genAiRealTimeChat.setResponseStrategy(new JustLogFullMessageStrategy());
         genAiRealTimeChat.chatABit("testuje cie badz najmilszy jak potrafisz", "jak sie masz",
                 "tescik22.txt",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
@@ -51,25 +51,16 @@ public class GenAiOperations {
     private static final String API_URL = "https://test-apim-eastus2.azure-api.net/openai-test/";
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";
 
-    private ResponseProcessingStrategy strategy;
+    private ChatMessageProcessingStrategy strategy;
 
     // Konstruktor, w którym możemy ustawić domyślną strategię
-    public GenAiOperations(ResponseProcessingStrategy strategy) {
+    public GenAiOperations(ChatMessageProcessingStrategy strategy) {
         this.strategy = strategy;
     }
 
     // Ustawianie nowej strategii w trakcie działania programu
-    public void setStrategy(ResponseProcessingStrategy strategy) {
+    public void setStrategy(ChatMessageProcessingStrategy strategy) {
         this.strategy = strategy;
-    }
-
-    // Przetwarzanie odpowiedzi przy użyciu aktualnej strategii
-    public void processResponse(String response) {
-        if (strategy != null) {
-            strategy.processResponse(response);
-        } else {
-            System.out.println("No strategy set for processing the response.");
-        }
     }
 
     public String createContextForGenAiToMakeItWorkflowScenariosGenerator(

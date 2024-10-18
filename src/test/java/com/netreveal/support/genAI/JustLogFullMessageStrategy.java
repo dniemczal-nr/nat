@@ -1,7 +1,6 @@
 package com.netreveal.support.genAI;
 
-public class JustLogFullResponseStrategy implements ChatResponseProcessingStrategy {
-
+public class JustLogFullMessageStrategy implements ChatMessageProcessingStrategy {
 
     public static String wrapTextProperly(String input, int maxLineLength) {
         if (input == null || input.isEmpty()) {
@@ -54,16 +53,16 @@ public class JustLogFullResponseStrategy implements ChatResponseProcessingStrate
     }
 
     @Override
-    public void processResponse(String chatResponse) {
+    public void processMessage(String chatMessage, String role) {
         String manyTabs = "                         ";
-        chatResponse = wrapTextProperly(chatResponse, 123);
-        chatResponse = addCharacterBeforeNewline(chatResponse, manyTabs + "   ");
+        chatMessage = wrapTextProperly(chatMessage, 123);
+        chatMessage = addCharacterBeforeNewline(chatMessage, manyTabs + "   ");
         System.out.println("\n" + manyTabs + "(())   GenAI:   (())"
                 + "                                                                                            "
                 + "... "
                 + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
                 + "\n\n          (o_o)^\n    "
-                + chatResponse
+                + chatMessage
                 + "\n\n"
                 + "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t    "
                 + "\n"

@@ -1,8 +1,8 @@
 package com.netreveal.support.genAI;
 
-public class LetMeCheckAndSaveAsFeatureStrategy implements ChatResponseProcessingStrategy {
+public class LetMeCheckAndSaveAsFeatureStrategy implements ChatMessageProcessingStrategy {
     @Override
-    public void processResponse(String chatResponse) {
+    public void processMessage(String chatResponse, String role) {
 
     }
 }

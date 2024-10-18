@@ -29,7 +29,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     private final String id;
     Utils utils = new Utils();
 
-    private ChatResponseProcessingStrategy strategy;
+    private ChatMessageProcessingStrategy strategy;
     private GenAiChatProvider genAiChatProvider;
 
     @Override
@@ -42,7 +42,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     }
 
     @Override
-    public void setResponseStrategy(ChatResponseProcessingStrategy strategy) {
+    public void setResponseStrategy(ChatMessageProcessingStrategy strategy) {
         this.strategy = strategy;
     }
 
@@ -136,7 +136,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                 }
                 String chatResponse = responseBuilder.toString();
                 chatMessages.add(new ChatRequestAssistantMessage(chatResponse));
-                strategy.processResponse(chatResponse);
+                strategy.processMessage(chatResponse, "assistant");
                 removeMessageFromFile(communicationFilePath);
             } else {
                 saveChatMessagesToFile(chatMessages, chatHistoryFile.getPath());
@@ -165,6 +165,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
 
 
         logger.info("Start your chat with genAI. Type 'exit' to finish.");
+        JustLogFullMessageStrategy strategyToLogUserMessage = new JustLogFullMessageStrategy();
 
         String userMessage;
         do {
@@ -177,7 +178,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
                         + "\n\n--- MESSAGE END --- \n"
                 );
                 String chatResponse = genAiChatProvider.sendMessageAndGetResponse(userMessage);
-                strategy.processResponse(chatResponse);
+                strategy.processMessage(chatResponse, "assistant");
                 removeMessageFromFile(communicationFilePath);
             } else {
                 genAiChatProvider.saveChatMessagesToFile(chatHistoryFile.getPath());

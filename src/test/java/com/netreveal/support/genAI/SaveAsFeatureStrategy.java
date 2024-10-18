@@ -1,8 +1,8 @@
 package com.netreveal.support.genAI;
 
-public class SaveAsFeatureStrategy implements ChatResponseProcessingStrategy {
+public class SaveAsFeatureStrategy implements ChatMessageProcessingStrategy {
     @Override
-    public void processResponse(String chatResponse) {
+    public void processMessage(String chatResponse, String role) {
 
     }
     //mechanizm sprawdzenia czy response zgadza sie z formatem oczekiwanym,
