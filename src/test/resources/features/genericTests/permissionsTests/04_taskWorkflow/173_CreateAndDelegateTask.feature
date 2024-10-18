@@ -4,8 +4,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_173_CreateAndDelegateTask
 @ignore
 
