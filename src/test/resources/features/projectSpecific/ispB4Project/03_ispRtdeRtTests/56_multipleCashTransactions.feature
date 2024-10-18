@@ -4,9 +4,6 @@
 @IspRtdeRt
 @56multipleCashTransactions
 @tranche2Scenarios
-
-
-
 Feature: Testing Multiple Cash Transactions Risk scenario
 
   Scenario Outline: I send an OB message and verify Multiple Cash Transactions Risk cdd scenario
@@ -17,7 +14,6 @@ Feature: Testing Multiple Cash Transactions Risk scenario
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
     And I assert that "Multiple Cash Transactions Risk" is contributing for saved customer with "<value>"
-
     Examples:
       | orgUnit | multipleCashValue | expected      | value | Type |
       | 80031   | H                 | KAFKA-REQUEST | 0     | P    |

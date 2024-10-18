@@ -4,9 +4,6 @@
 @IspRtdeRt
 @57lengthOfCustomerRelationship
 @tranche2Scenarios
-
-
-
 Feature: Testing Length of customer relationship Risk scenario
 
   Scenario Outline: I send an OB message and verify Length of customer relationship Risk cdd scenario
@@ -17,7 +14,6 @@ Feature: Testing Length of customer relationship Risk scenario
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
     And I assert that "Length of customer relationship Risk" is contributing for saved customer with "<value>"
-
     Examples:
       | orgUnit | lengthCustRelationship | expected      | value | Type |
       | 80031   | 20241016               | KAFKA-REQUEST | 0     | P    |

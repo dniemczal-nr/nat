@@ -4,9 +4,6 @@
 @IspRtdeRt
 @58adverseMedia
 @tranche2Scenarios
-
-
-
 Feature: Testing Adverse Media Risk scenario
 
   Scenario Outline: I send an OB message and verify Adverse Media Risk cdd scenario
@@ -17,7 +14,6 @@ Feature: Testing Adverse Media Risk scenario
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
     And I assert that "Adverse Media Risk" is contributing for saved customer with "<value>"
-
     Examples:
       | orgUnit | adverseMediaValue | expected      | value | Type |
       | 80031   | Y                 | KAFKA-REQUEST | 0     | P    |
