@@ -34,7 +34,7 @@ public class GenAiConfig {
 
     private String getAzureKeyCredentialName(String modelName) {
         switch (modelName) {
-            case "gpt-35-turbo", "gpt-35-turbo-16k", "gpt-4-32k", "gpt-4" -> {
+            case "gpt-4", "gpt-4-32k" -> {
                 return "azureKeyCredential2";
             }
             case "gpt-4o" -> {
@@ -48,7 +48,7 @@ public class GenAiConfig {
 
     private String getAzureEndpointCredentialName(String modelName) {
         switch (modelName) {
-            case "gpt-35-turbo", "gpt-35-turbo-16k", "gpt-4-32k", "gpt-4" -> {
+            case "gpt-4", "gpt-4-32k" -> {
                 return "azureEndpoint2";
             }
             case "gpt-4o" -> {

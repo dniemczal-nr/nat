@@ -47,9 +47,13 @@ public abstract class GenAiChatProvider {
         return id;
     }
 
-    public abstract String sendMessageAndGetResponse(String userMessage, String contextMessage);
+    public abstract String sendMessageAndGetResponse(String userMessage);
 
-    public abstract void setHistoryFile(String chatHistoryFilePath);
+    /**
+     * @param chatHistoryFilePath if such file exists the chat will use this history to continue the conversation
+     * @param contextMessage context to use if such file does not exist. New history file will be created.
+     */
+    public abstract void setHistoryFileOrUseNewContext(String chatHistoryFilePath, String contextMessage);
 
     public abstract void saveChatMessagesToFile(String outputFilePath);
 

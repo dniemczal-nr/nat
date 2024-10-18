@@ -39,10 +39,11 @@ public class OpenAiProvider extends GenAiChatProvider {
     }
 
     @Override
-    public String sendMessageAndGetResponse(String userMessage, String contextMessage) {
-        this.contextMessage = contextMessage;
+    public String sendMessageAndGetResponse(String userMessage) {
         chatMessages.add(new ChatRequestUserMessage(userMessage));
-        setChatOptions();
+        if (options == null) {
+            setChatOptions();
+        }
         OpenAIClient client = getOpenAIClient();
         ChatCompletions chatCompletions = client.getChatCompletions(model, options);
         StringBuilder responseBuilder = new StringBuilder();
@@ -101,10 +102,7 @@ public class OpenAiProvider extends GenAiChatProvider {
         }
     }
 
-    /**
-     * @param chatHistoryFilePath - if such file exists the chat will use this history to continue the conversation
-     */
-    public void setHistoryFile(String chatHistoryFilePath) {
+    public void setHistoryFileOrUseNewContext(String chatHistoryFilePath, String newContextMessage) {
         File chatHistoryFile = new File(chatHistoryFilePath);
         if (chatHistoryFile.exists()) {
             chatMessages = loadChatMessagesFromFile(chatHistoryFile.getPath());
@@ -114,7 +112,7 @@ public class OpenAiProvider extends GenAiChatProvider {
                             + "', so the context you provided is ignored.");
         } else {
             chatMessages = new ArrayList<>();
-            chatMessages.add(new ChatRequestSystemMessage(contextMessage));
+            chatMessages.add(new ChatRequestSystemMessage(newContextMessage));
         }
     }
 

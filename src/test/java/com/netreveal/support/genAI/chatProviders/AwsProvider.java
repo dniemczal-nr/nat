@@ -44,13 +44,13 @@ public class AwsProvider extends GenAiChatProvider {
     }
 
     @Override
-    public String sendMessageAndGetResponse(String userMessage, String contextMessage) {
+    public String sendMessageAndGetResponse(String userMessage) {
         logger.warn("method not implemented");
         return null;
     }
 
     @Override
-    public void setHistoryFile(String chatHistoryFilePath) {
+    public void setHistoryFileOrUseNewContext(String chatHistoryFilePath, String contextMessage) {
 
     }
 
