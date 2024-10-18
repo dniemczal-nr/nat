@@ -68,6 +68,12 @@ public class ObXmlHandler {
             case "80007":
                 sequence = "CDDSI_ApplicationRequestProcessor_ROM";
                 break;
+            case "00037":
+                sequence = "CDDSI_ApplicationRequestProcessor_PBZ";
+                break;
+            case "80030":
+                sequence = "CDDSI_ApplicationRequestProcessor_BIH";
+                break;
             default:
                 sequence = "CDDSI_ApplicationRequestProcessor_SLO";
         }
