@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@setTfAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@SetAlertsStatuses
-@SetTfAlertsStatuses
+#@Background
+#@SetAlertsStatuses
+#@SetTfAlertsStatuses
 
 Feature: Workflow Actions to move Transaction Filtering alerts into required status in QA
 
