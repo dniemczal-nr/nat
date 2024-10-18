@@ -316,10 +316,12 @@ public class Config {
     public static String getCusBibOneQueueName() {
         return getProperty(sCusBibOneQueueName, false);
     }
-   public static String getCusBihOneQueueName() {
+
+    public static String getCusBihOneQueueName() {
         return getProperty(sCusBihOneQueueName, false);
     }
-   public static String getCusPbzOneQueueName() {
+
+    public static String getCusPbzOneQueueName() {
         return getProperty(sCusPbzOneQueueName, false);
     }
 
