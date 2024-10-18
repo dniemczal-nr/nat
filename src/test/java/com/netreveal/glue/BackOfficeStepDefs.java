@@ -5,7 +5,6 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.menuItems.cdd.riskModelAdministration.RiskModelManagerCddPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.java.en.Then;
