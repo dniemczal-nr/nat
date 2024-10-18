@@ -171,12 +171,13 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         do {
             userMessage = scanForContentAndFlushFileWhenReady(communicationFilePath, userMessageForChatIsReadyFlag);
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
-                System.out.println("\n--- YOUR MESSAGE: --- "
-                        + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
-                        + "\n\n "
-                        + userMessage
-                        + "\n\n--- MESSAGE END --- \n"
-                );
+                //System.out.println("\n--- YOUR MESSAGE: --- "
+                //        + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
+                //        + "\n\n "
+                //        + userMessage
+                //        + "\n\n--- MESSAGE END --- \n"
+                //);
+                strategyToLogUserMessage.processMessage(userMessage, "user");
                 String chatResponse = genAiChatProvider.sendMessageAndGetResponse(userMessage);
                 strategy.processMessage(chatResponse, "assistant");
                 removeMessageFromFile(communicationFilePath);

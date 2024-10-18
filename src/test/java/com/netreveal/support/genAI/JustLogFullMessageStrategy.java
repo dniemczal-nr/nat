@@ -54,21 +54,39 @@ public class JustLogFullMessageStrategy implements ChatMessageProcessingStrategy
 
     @Override
     public void processMessage(String chatMessage, String role) {
-        String manyTabs = "                         ";
-        chatMessage = wrapTextProperly(chatMessage, 123);
-        chatMessage = addCharacterBeforeNewline(chatMessage, manyTabs + "   ");
-        System.out.println("\n" + manyTabs + "(())   GenAI:   (())"
-                + "                                                                                            "
-                + "... "
-                + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
-                + "\n\n          (o_o)^\n    "
-                + chatMessage
-                + "\n\n"
-                + "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t    "
-                + "\n"
-                + manyTabs + "(())  GenAI END  (())               "
-                + "                                                                                             ##"
-                + "\n"
-        );
+        if (role.equalsIgnoreCase("assistant")) {
+            String manyTabs = "                         ";
+            chatMessage = wrapTextProperly(chatMessage, 123);
+            chatMessage = addCharacterBeforeNewline(chatMessage, manyTabs + "   ");
+            System.out.println("\n" + manyTabs + "(())    GenAI    (())"
+                    + "                                           ...                                           "
+                    + "    "
+                    + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
+                    + "\n\n          (o_o)^\n    "
+                    + chatMessage
+                    + "\n\n"
+                    + "\n"
+                    + manyTabs + "(())  GenAI END  (())               "
+                    + "                           ...                                                           ##"
+                    + "\n"
+            );
+        }
+        if (role.equalsIgnoreCase("user")) {
+            String manyTabs = "";
+            chatMessage = wrapTextProperly(chatMessage, 123);
+            chatMessage = addCharacterBeforeNewline(chatMessage, manyTabs + "   ");
+            System.out.println("\n" + manyTabs + " ---   User   ---    :)     "
+                    //+ "                                                                                            "
+                    //+ "... "
+                    + utils.getCurrentDateFormatted("dd/MM HH:mm:ss")
+                    + "\n\n" + "                                  :)\n\n"
+                    + chatMessage
+                    + "\n\n"
+                    + "\n\n"
+                    + manyTabs + " ---  User END  ---               "
+                    //+ "                                                                                             ##"
+                    + "\n"
+            );
+        }
     }
 }
