@@ -14,5 +14,5 @@ Feature: FirstTrial
 
         Examples:
           | users |
-          | admin |
+          | RL |
 
