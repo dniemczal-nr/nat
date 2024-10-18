@@ -13,10 +13,11 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Processing Group to "WLM Processing Group" on Ad Hoc Lookup Page
     And I select value: "GenericTransaction" from dropdown list with name: "DS_ID"
     And I click button with label: "Change"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_name_mvf_0"
-    And I enter value: "<accountType>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_type_mvf_0"
+#    And I enter value: "<accountType>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_type_mvf_0"
     And I click button with label: "Perform"
     And I wait here for: "2" seconds
     And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
@@ -26,7 +27,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users | values         | accountType |
 #      | admin | Kaitlyn Heaphy | P           |
-      | admin | RMOZAFFAR Hossei  | P           |
+      | admin | RUSSIA  | P           |
 
 #  @GenerateSanPepAlerts
 #  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
