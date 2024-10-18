@@ -5,6 +5,7 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
+import com.netreveal.pages.menuItems.cdd.riskModelAdministration.RiskModelManagerCddPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.java.en.Then;
@@ -31,6 +32,13 @@ public class BackOfficeStepDefs {
     public void iAmSearchingForAllCustomersOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.findCustomerById("%C%");
+    }
+
+    @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")
+    public void iMakeSureThatCustomerHasDifferentRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerRiskModelId().equals(scenarioDataContainer
+                .getValue("riskModelCurrentlyInProduction"))).isFalse();
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")

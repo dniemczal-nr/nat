@@ -243,10 +243,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'LinkedAs')]")
     private WebElement filterRelatedAsType;
 
+    @FindBy(xpath = "(//td[contains(@class, 'RiskModel_Id')]//span)[1]")
+    private WebElement riskModelId;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
 
+    public String getCustomerRiskModelId() {
+        waits.waitForElementVisibility(riskModelId);
+        return riskModelId.getText();
+    }
     public void clickAddItemButton() {
         waits.waitForElementToBeClickableAndClick(addItemButton);
     }

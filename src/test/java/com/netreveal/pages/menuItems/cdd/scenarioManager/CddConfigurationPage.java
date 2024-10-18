@@ -1,17 +1,21 @@
-package com.netreveal.pages.menuItems.scenarioManager;
+package com.netreveal.pages.menuItems.cdd.scenarioManager;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.junit.Assert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class ConfigurationPage extends CommonNetRevealPage<ConfigurationPage> {
-    public static ConfigurationPage initConfigurationPage() {
-        return new ConfigurationPage().get();
+import java.util.List;
+import java.util.Map;
+
+public class CddConfigurationPage extends CommonNetRevealPage<CddConfigurationPage> {
+    public static CddConfigurationPage initCddConfigurationPage() {
+        return new CddConfigurationPage().get();
     }
 
     //tabs
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Data Labels')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Data Labels')]")
     private WebElement dataLabelsTab;
 
     @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Profiling')]"))
@@ -55,16 +59,19 @@ public class ConfigurationPage extends CommonNetRevealPage<ConfigurationPage> {
         }
     }
 
-    //    @Then("^I assert that scenario with name: \"([^\"]*)\" is \"([on|off]*)\" on Configuration Page$")
-    //    public void iAssertThatScenarioWithNameIsOnOffOnConfigurationPage(String scenarioName, String status) {
-    //        String ariaChecked;
-    //        if (status.equals("on")) {
-    //            ariaChecked = "true";
-    //        } else {
-    //            ariaChecked = "false";
-    //        }
-    //        String xpath = String.format("//span[contains(text(), '%s')]//following-sibling::input[@aria-checked='%s']",
-    //                scenarioName, ariaChecked);
-    //        utils.waitForElementVisibility(By.xpath(xpath));
-    //    }
+    public void checkIfScenariosAreOnOrOff(List<Map<String, String>> mapList) {
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            String ariaChecked;
+            if (value.equals("on")) {
+                ariaChecked = "true";
+            } else {
+                ariaChecked = "false";
+            }
+            String xpath = String.format("//span[contains(text(), '%s')]//following-sibling::input[@aria-checked='%s']",
+                    field, ariaChecked);
+            waits.waitForElementVisibility(By.xpath(xpath));
+        }
+    }
 }
