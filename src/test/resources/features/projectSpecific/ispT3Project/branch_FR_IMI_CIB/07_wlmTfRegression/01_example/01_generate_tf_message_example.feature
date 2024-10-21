@@ -18,7 +18,9 @@ Feature: Generate messages based on xpaths and tempaltes
 
   Scenario Outline: Generating xpaths based on regex and xpath template
     When I read "<xpath>" and "<regex>" and generate the "<xpaths>"
+    And I generate message from "<xpaths>" and "<template>" and save it to "<output>"
+    And I send the message from file "<output>" for "<orgunit>"
 
     Examples:
-      | xpath                                              | regex                                     | xpaths      |
-      | testFiles/mxpaths/example/xpath_regex_template.txt | testFiles/mxpaths/example/xpath_regex.txt | output2.txt |
+      | xpath                                              | regex                                     | xpaths      | template                               | output      | orgunit |
+      | testFiles/mxpaths/example/xpath_regex_template.txt | testFiles/mxpaths/example/xpath_regex.txt | output2.txt | testFiles/mxpaths/example/template.txt | output2.txt | newyork |

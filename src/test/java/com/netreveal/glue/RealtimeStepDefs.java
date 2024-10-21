@@ -163,4 +163,16 @@ public class RealtimeStepDefs {
     public void iAssertThatTheResponseDoesNotContain(String notContain) {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").doesNotContainIgnoringCase(notContain).doesNotContainIgnoringCase("response timeout");
     }
+
+    @When("^I send the message from file \"(.*)\" for \"(.*)\"$")
+    public void iSendTheMessageFromFileFor(String inputFile, String orgunit) {
+        // to change queue later based on orgunit
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputQueueName(), userId, userPwd);
+        String message = FileReaderSupport.read(inputFile);
+        try {
+            mqHandler.send(message);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
