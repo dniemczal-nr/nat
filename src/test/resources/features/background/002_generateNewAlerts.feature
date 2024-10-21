@@ -76,6 +76,28 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
   Scenario Outline: Generate RT Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
+    And I open menu item: "Services Manager->Send Test Message"
+    And I enter test file: "testFiles/templates/template.txt" to text field with Id: "acq_send_realtime_message_section__acq_message_text"
+    And I click element by id: "acq_send_realtime_message_sectionacq_send_realtime_jms_message_button1_spanicon"
+
+    Examples:
+      | users     |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+
+  Scenario Outline: Generate RT Transaction Screening Alert
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
     Then I send xml RT MT messages via REST API from file "SWIFT_MT_message.xml" and store Response Info
 
     Examples:

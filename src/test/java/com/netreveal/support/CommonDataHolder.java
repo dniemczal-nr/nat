@@ -1,0 +1,183 @@
+package com.netreveal.support;
+
+import com.netreveal.support.helperRecords.*;
+import com.util.Config;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.util.HashSet;
+
+public class CommonDataHolder {
+    private static final Logger logger = LogManager.getLogger();
+    private static CommonDataHolder dataHolderInstance;
+    private String customerId;
+    private String orgUnit;
+    private String accounts;
+    private String accountId;
+    private String cusAccLink;
+    private int numberOfSignals;
+    private int numberOfMatchingReasons;
+    private String secondAlertId;
+    private String firstAlertId;
+    private String assignedToUser;
+    private String assignedByUser;
+    private String alertStatus;
+    private String secondAlertAssignee;
+    private HashSet<Orgunit> orgunits;
+    private String customers;
+
+
+    private CommonDataHolder() {
+        customerId = "";
+        orgUnit = "";
+        accounts = "";
+        cusAccLink = "";
+        numberOfMatchingReasons = 0;
+        customers = "";
+    }
+
+    public static CommonDataHolder getInstance() {
+        if (dataHolderInstance == null) {
+            dataHolderInstance = new CommonDataHolder();
+        }
+        return dataHolderInstance;
+    }
+
+    public String getCustomerId() {
+        return this.customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public String getOrgUnit() {
+        return orgUnit;
+    }
+
+    public void setOrgUnit(String orgUnit) {
+        this.orgUnit = orgUnit;
+    }
+
+    public void setCustomers(String customers) {
+    }
+
+
+    public String getAccounts() {
+        return accounts;
+    }
+
+    public void appendToAccounts(String account) {
+        accounts += account;
+        cusAccLink += String.format("%s|%s|||\n", accountId, customerId);
+    }
+
+    public void setAccountId(String accountId) {
+        this.accountId = accountId;
+    }
+
+    public String getCusAccLink() {
+        return this.cusAccLink;
+    }
+
+    public int getNumberOfSignals() {
+        return numberOfSignals;
+    }
+
+    public void setNumberOfSignals(int numberOfSignals) {
+        this.numberOfSignals = numberOfSignals;
+    }
+
+    public int getNumberOfMatchingReasons() {
+        return numberOfMatchingReasons;
+    }
+
+    public void setNumberOfMatchingReasons(int numberOfMatchingReasons) {
+        logger.info(String.format(
+                "Number of reasons related to this customer for specified check found: %d", numberOfMatchingReasons));
+        this.numberOfMatchingReasons = numberOfMatchingReasons;
+    }
+
+    public void setSecondAlertId(String secondAlertId) {
+        logger.info(String.format("Setting second alert id to: %s", secondAlertId));
+        this.secondAlertId = secondAlertId;
+    }
+
+    public void setFirstAlertId(String firstAlertId) {
+        logger.info(String.format("Setting first alert id to: %s", firstAlertId));
+        this.firstAlertId = firstAlertId;
+    }
+
+    public String getSecondAlertId() {
+        logger.info(String.format("Fetching second alert id as: %s", secondAlertId));
+        return secondAlertId;
+    }
+
+    public String getFirstAlertId() {
+        logger.info(String.format("Fetching first alert id as: %s", firstAlertId));
+        return firstAlertId;
+    }
+
+    public void setAssignedToUser(String assignedToUser) {
+        this.assignedToUser = assignedToUser == null ? "" : assignedToUser;
+    }
+
+    public void setAssignedByUser(String assignedByUser) {
+        this.assignedByUser = assignedByUser == null ? "" : assignedByUser;
+    }
+
+    public String getAssignedToUser() {
+        logger.info(String.format("Fetching alert assignee to: %s", firstAlertId));
+        return assignedToUser;
+    }
+
+    public String getAssignedByUser() {
+        logger.info(String.format("Setting alert assigner to: %s", firstAlertId));
+        return assignedByUser;
+    }
+
+    public void setAlertStatus(String alertStatus) {
+        logger.info(String.format("Setting alert status to: %s", firstAlertId));
+        this.alertStatus = alertStatus;
+    }
+
+    public String getAlertStatus() {
+        logger.info(String.format("Fetching alert status: %s", alertStatus));
+        return alertStatus;
+    }
+
+    public void setSecondAlertAssignee(String text) {
+        logger.info(String.format("Setting second alert assignee to: %s", firstAlertId));
+        this.secondAlertAssignee = text;
+    }
+
+    public String getSecondAlertAssignee() {
+        logger.info(String.format("Fetching second alert assignee to: %s", firstAlertId));
+        return secondAlertAssignee;
+    }
+
+    public HashSet<Orgunit> getOrgunits() {
+        return orgunits;
+    }
+
+    public void setOrgunits(HashSet<Orgunit> orgunits) {
+        this.orgunits = orgunits;
+    }
+
+    public String getCustomersBatch() {
+        return customers;
+    }
+
+    public void appendToCustomers(String customerRow) {
+        this.customers += customerRow;
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueImiCib() {
+        return Config.getWlmImiCibOutputOneQueueName();
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueHo() {
+        return Config.getWlmHoOutputOneQueueName();
+    }
+
+}

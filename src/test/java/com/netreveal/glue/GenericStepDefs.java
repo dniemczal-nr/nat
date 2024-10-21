@@ -263,6 +263,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter test file: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
+    public void iEnterTestFileToTextFieldWithId(String file, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        String template = new TestDataHandler().readLocalFile(file);
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(WlmXmlHandler.loadXmlAndReturn(template)));
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter value: \"([^\"]*)\" to trade finance status text field")
     public void iEnterValueToTradeFinanceStatusTextField(String value) throws Throwable {
         By elementXpath = By.xpath("//div[contains(@id,'WLMRB_Work_AlertStatus_E_COMBO_1_tokenised_dropdown_WLMRB_TFBOLookupTransactionsWorklist_1')]/ul/li/input");
