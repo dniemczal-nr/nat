@@ -168,10 +168,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Command And Control->Metric Jobs                                         | Metric Populator Jobs                    | is              | is           |
     #Workflow Configurator
       | admin | Workflow Configurator                                                    |                                          | is              | is not       |
-      | admin | Workflow Configurator->Workflows                                         | Workflow List                            | is              | is           |
+      | admin | Workflow Configurator->Workflows                                         | Workflow Configurator                    | is              | is           |
       | admin | Workflow Configurator->Import Workflows                                  | Workflow Import/Export                   | is              | is           |
       | admin | Workflow Configurator->Export Workflows                                  | Workflow Export                          | is              | is           |
-      | admin | Workflow Configurator->Merge Workflows                                   | Workflow Merge                           | is              | is           |
+      | admin | Workflow Configurator->Merge Workflows                                   | Workflow Configurator                    | is              | is           |
       | admin | Workflow Configurator->Reload Workflows                                  |                                          | is              | is           |
       | admin | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools               | is              | is           |
     #Services Manager
@@ -190,7 +190,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Scenario Manager->Scenario Manager                                       | Configurations                           | is              | is           |
       | admin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations                 | is              | is           |
       | admin | Scenario Manager->System Log                                             | System Log                               | is              | is           |
-      | admin | Scenario Manager->Bulk Operations                                        | SM Bulk Operations - List Operations     | is              | is           |
+      | admin | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations       | is              | is           |
 #    #Scenario Manager - IETWLMTF
 #      | admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
 #      | admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
@@ -230,7 +230,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
       | admin | Watchlist Manager->Administration->Data Source Manager                   | DataSource Manager                       | is              | is           |
       | admin | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is              | is           |
-      | admin | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is              | is           |
+      | admin | Watchlist Manager->Administration->Data Labels                           | Detection Manager                        | is              | is           |
       | admin | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
       | admin | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
       | admin | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
@@ -241,7 +241,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is              | is           |
       | admin | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                    | is              | is           |
       | admin | Watchlist Manager->Administration->View Coverage Report                  | WLM Coverage Report                      | is              | is           |
-      | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate BO WLM Screening Flag          | is              | is           |
+      | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate WLM BO Screening Flag          | is              | is           |
                   # Match Exclusion
       | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                    | is              | is           |
       | admin | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions                | is              | is           |
