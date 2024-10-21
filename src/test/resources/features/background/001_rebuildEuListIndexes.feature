@@ -2,7 +2,7 @@
 
 @Background
 @RebuildEuListIndexes
-@QuickRegresionAlerts
+@QuickRegressionAlerts
 
 Feature: Watchlist Manager Standard List Rebuild indexes
 

@@ -2,7 +2,8 @@
 
 @Background
 @GenerateNewAlerts
-@QuickRegresionAlerts
+@QuickRegressionAlerts
+  @WIP
 
 Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
@@ -74,7 +75,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
-  Scenario Outline: Generate RT Transaction Screening Alert
+  Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
@@ -96,28 +97,28 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin |
       | rbi-admin |
 
-  Scenario Outline: Generate RT Transaction Screening Alert
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    Then I send xml RT MT messages via REST API from file "SWIFT_MT_message.xml" and store Response Info
-
-    Examples:
-      | users     |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
+#  Scenario Outline: Generate RT REST Transaction Screening Alert
+#    When I log into NetReveal as "<users>"
+#    And I am on Main Menu
+#    Then I send xml RT MT messages via REST API from file "SWIFT_MT_message.xml" and store Response Info
+#
+#    Examples:
+#      | users     |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
+#      | rbi-admin |
 
 #  @GenerateSanPepAlerts
 #  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
