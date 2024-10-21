@@ -1,0 +1,6 @@
+Additional_Information	/AddtlInf$
+Additional_Entry_Information	 /AddtlEntryInf$
+Additional_Notification_Information	/AddtlNtfcnInf$
+Additional_Transaction_Information	/AddtlTrstnInf$
+Additional_Remittance_Information	/AddtlRmtInf$
+address_line	/StrtNm$
