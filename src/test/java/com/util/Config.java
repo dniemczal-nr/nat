@@ -317,6 +317,14 @@ public class Config {
         return getProperty(sCusBibOneQueueName, false);
     }
 
+    public static String getCusBihOneQueueName() {
+        return getProperty(sCusBihOneQueueName, false);
+    }
+
+    public static String getCusPbzOneQueueName() {
+        return getProperty(sCusPbzOneQueueName, false);
+    }
+
     public static String getCusCibOneQueueName() {
         return getProperty(sCusCibOneQueueName, false);
     }

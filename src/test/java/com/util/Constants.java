@@ -74,6 +74,8 @@ public class Constants {
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sCusBibOneQueueName = "cusBibOneQueueName";
     public static final String sCusCibOneQueueName = "cusCibOneQueueName";
+    public static final String sCusPbzOneQueueName = "cusPbzOneQueueName";
+    public static final String sCusBihOneQueueName = "cusBihOneQueueName";
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
     public static final String sMqPort = "mqPort";
