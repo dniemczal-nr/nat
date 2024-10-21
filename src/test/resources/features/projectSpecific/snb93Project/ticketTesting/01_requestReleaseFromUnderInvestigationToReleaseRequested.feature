@@ -7,7 +7,7 @@
 Feature: SecondTrial
     Background:
       Given I open NetReveal Environment
-      Scenario Outline: Verify if after logging in as admin the user open My Work-> Home Screen
+      Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Under Investigation" status and then select "Request Release" from key actions menu
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
