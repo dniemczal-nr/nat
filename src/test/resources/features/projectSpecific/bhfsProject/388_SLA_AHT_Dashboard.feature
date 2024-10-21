@@ -47,7 +47,7 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Dashboards->Alert Performance Dashboard"
-    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I select value: "Active" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I click element by text: "Search"
     And I wait for end of the processing
