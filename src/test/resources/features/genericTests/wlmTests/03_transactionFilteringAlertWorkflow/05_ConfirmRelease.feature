@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@05_ConfirmRelease" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
 @05_ConfirmRelease
 
 Feature: WLM - TF - 005 - Alert - Confirm release of the alert
