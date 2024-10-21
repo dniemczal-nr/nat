@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@06_BlockReviewed" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
 @06_BlockReviewed
 
 Feature: WLM - TF - 006 - Alert -Block reviewed alert

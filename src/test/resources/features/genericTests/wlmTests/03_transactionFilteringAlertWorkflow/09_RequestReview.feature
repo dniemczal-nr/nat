@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_RequestReview" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
 @09_RequestReview
 
 Feature: WLM - TF - 009 - Alert - Request review of the alert

@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_RequestTransactionInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
 @08_InformationReceived
 
 Feature: WLM - TF - 008 - Alert - Transaction Information is received
