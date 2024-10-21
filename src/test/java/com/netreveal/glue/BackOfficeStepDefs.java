@@ -33,6 +33,13 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById("%C%");
     }
 
+    @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")
+    public void iMakeSureThatCustomerHasDifferentRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerRiskModelId().equals(scenarioDataContainer
+                .getValue("riskModelCurrentlyInProduction"))).isFalse();
+    }
+
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")
     public void iAmSearchingForAllCustomersWithTypeAndCategory(String customerType, String customerCategory) {
         customersPage = CustomersPage.initCustomersPage();
