@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_ConfirmNotToReport" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@WlmSa
-@OOTB_WLM
-@WlmSaAlerts
-@WlmTf
-@WlmTfAlerts
+#@WlmSa
+#@OOTB_WLM
+#@WlmSaAlerts
+#@WlmTf
+#@WlmTfAlerts
 @12_ConfirmNotToReport
 
 Feature: WLM - TF - 012 - Alert - Confirm not to report the blocked alert

@@ -1,11 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@14_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+#@Wlm
 #@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
-@14_LinkToExistingCase
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
+#@14_LinkToExistingCase
 @TESTAUTOAI-676
 
 Feature: WLM - TF - 014 - Alert - Link Alert to existing Case

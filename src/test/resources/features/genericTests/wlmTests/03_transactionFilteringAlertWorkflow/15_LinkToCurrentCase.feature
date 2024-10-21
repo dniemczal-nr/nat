@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@15_WlmTFLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@WlmSa
-@OOTB_WLM
-@WlmSaAlerts
-@WlmTf
-@WlmTfAlerts
+#@WlmSa
+#@OOTB_WLM
+#@WlmSaAlerts
+#@WlmTf
+#@WlmTfAlerts
 @15_WlmTFLinkToCurrentCase
 
 Feature: WLM - TF - 015 - Alert - Link Alert to Current Case

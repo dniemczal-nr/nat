@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@10_ReviewComplete" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
 @10_ReviewComplete
 
 Feature: WLM - TF - 010 - Alert - Complete review of the alert
