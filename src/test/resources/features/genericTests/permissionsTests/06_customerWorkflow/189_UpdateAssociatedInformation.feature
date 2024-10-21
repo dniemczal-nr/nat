@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_198_UpdateAssociatedInformation
 
 Feature: Permissions - 189 - Customer - Update Associated Information

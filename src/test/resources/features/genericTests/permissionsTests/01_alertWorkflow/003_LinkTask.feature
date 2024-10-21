@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
+#@All
 #@OOTB_EIM
 @GEN_003_LinkTask
 

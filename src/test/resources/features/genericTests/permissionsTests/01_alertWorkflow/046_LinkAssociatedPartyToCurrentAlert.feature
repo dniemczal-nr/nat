@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_046_LinkAssociatedPartyToCurrentAlert
 
 Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert

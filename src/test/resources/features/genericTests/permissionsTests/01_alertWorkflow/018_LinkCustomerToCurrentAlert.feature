@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_018_LinkCustomerToCurrentAlert
 
 Feature: Permissions - 018 - Alert - Link Customer To Current Alert

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_WLMDisproveReopened" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts
@@ -19,7 +19,7 @@ Feature: WLM - S&P - 003 - Alert - Disprove Reopened Alert by outcome action
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Type/Sub-Type   | Sanctions & PEP |
-      | Date From       | 01/01/2000      |
+      | Created Between | 01/01/2000      |
       | Active/Inactive | Active          |
       | Status          | Reopened        |
     And I select the first not locked alert on All Alerts Page

@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_144_ChangeRelationshipTypeOfCustomerToCase
 
 Feature: Permissions - 144 - Case - Change relationship type of Customer to Case

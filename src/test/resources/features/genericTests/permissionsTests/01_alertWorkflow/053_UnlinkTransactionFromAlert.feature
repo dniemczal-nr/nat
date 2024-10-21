@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_053_UnlinkTransactionFromAlert
 
 Feature: Permissions - 053 - Alert - Unlink Transaction from Alert

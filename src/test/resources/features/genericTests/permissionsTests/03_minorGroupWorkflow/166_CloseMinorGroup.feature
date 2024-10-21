@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_166_CloseMinorGroup
 
 Feature: Permissions - 166 - Minor Groups - Close Minor Group

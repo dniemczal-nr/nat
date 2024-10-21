@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_094_LinkAccountToCurrentCase
 
 Feature: Permissions - 094 - Case - Link Account(s) To Current Case

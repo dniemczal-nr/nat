@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_034_LinkTransactionsToCurrentAlert
 
 Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert

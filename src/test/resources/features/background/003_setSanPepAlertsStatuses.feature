@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@setSanPepAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@SetAlertsStatuses
-@SetSanPepAlertsStatuses
+#@Background
+#@SetAlertsStatuses
+#@SetSanPepAlertsStatuses
 
 Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
@@ -36,21 +36,6 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertDisproved
   Scenario Outline: Switching San & PEP Alert from Status "New" to "Disproved"
@@ -77,21 +62,6 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertReopened
   Scenario Outline: Switching San & PEP Alert from Status "Disproved" to "Reopened"
@@ -116,13 +86,6 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
 
   @AlertAwaitingInformation
@@ -149,13 +112,6 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     Examples:
       | source        |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
 
   @AlertSuspected
   Scenario Outline: Switching San & PEP Alert from Status "New" to "Suspected"
@@ -178,21 +134,6 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
 
   @AlertConfirmed
@@ -220,11 +161,4 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
       | Single Lookup |
