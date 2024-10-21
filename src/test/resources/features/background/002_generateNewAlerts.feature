@@ -2,6 +2,7 @@
 
 @Background
 @GenerateNewAlerts
+@QuickRegresionAlerts
 
 Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
