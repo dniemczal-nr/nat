@@ -58,7 +58,7 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     And I open menu item: "Dashboards->CDD Alerts Dashboard"
     Then I assert that the title of the page contains: "CDD Alerts Dashboard"
     When I select value: "Closed" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
-    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "0" in: ""
