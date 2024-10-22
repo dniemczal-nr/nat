@@ -43,7 +43,7 @@ Feature: Make Reported, Matched and Closed status of WLM alert Inactive
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    When I am getting Alert ID from main content on Alert Details Page
     When I select key action "Close without Exclusion" on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Closed" on Alert Details Page

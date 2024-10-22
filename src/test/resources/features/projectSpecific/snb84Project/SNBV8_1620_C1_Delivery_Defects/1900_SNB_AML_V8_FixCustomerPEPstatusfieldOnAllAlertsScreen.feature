@@ -20,10 +20,10 @@ Feature: Fix Customer PEP status field on All Alerts Screen
     And I click element by id: "SNB_WLM_AlertsSearch__PEP_FLAG"
     And I select value: "Yes" from dropdown list with name: "PEP_FLAG"
     Then I see at least: "1" rows in All Alerts section
-    And I wait for end of the processing
+    When I wait for end of the processing
     And I select value: "No" from dropdown list with name: "PEP_FLAG"
     And I click element by id: "Search"
-    And I see at least: "1" rows in All Alerts section
+    Then I see at least: "1" rows in All Alerts section
     Then I logout
 
     Examples:
