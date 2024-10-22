@@ -112,4 +112,8 @@ public class MqHandler {
         }
         return latestMessageContaining;
     }
+
+    public String getAlertId(String response) {
+        return response.substring(response.indexOf("<identifier>") + 12, response.indexOf("</identifier>"));
+    }
 }
