@@ -83,4 +83,13 @@ public class Constants {
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
     public static final String sWlmConfigFolderPath = "./testFiles/preConfig";
     public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
+    public static final String sMqPort = "mqPort";
+    public static final String sWlmImiCibOutputOneQueueName = "wlmImiCibOutputOneQueueName";
+    public static final String sWlmHoOutputOneQueueName = "wlmHoOutputOneQueueName";
+    public static final String sMqChannel = "mqChannel";
+    public static final String sQManager = "qManager";
+    public static final String sMqUserId = "mqUserId";
+    public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
+    public static final String sMqServerHost = "mqServerHost";
 }
