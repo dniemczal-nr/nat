@@ -757,6 +757,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'RTAlertReviewComplete')]")
     private WebElement reviewCompleteKeyAction;
 
+    @FindBy(xpath = "//a[contains(@id, 'SNB_WLM_uAlertReport')]")
+    private WebElement reportKeyActionButton;
+
     @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmRelease')]")
     private WebElement confirmReleaseKeyAction;
 
@@ -2499,6 +2502,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "escalate to sanctions":
                 keyAction(escalateToSanctionsKeyActionButton);
+                break;
+            case "report":
+                keyAction(reportKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");

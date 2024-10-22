@@ -477,7 +477,7 @@ public class BackOfficeStepDefs {
     @When("^I search any Associated Party on Associated Parties Page$")
     public void iSearchAnyAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%D%");
         associatedPartiesPage.clickSearch();
     }
 

@@ -61,16 +61,9 @@ Feature: Fix alert status in Awaiting Information
     And I logout
 
     Examples:
-<<<<<<< HEAD:src/test/resources/features/projectSpecific/snb84Project/SNBV8_1620_C1_Delivery_Defects/1857_2_SNB_AML_V8_FixAlertStatusInAwaitingInformation.feature
+
       | user1              | user2             | username1                      | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                |
       | ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
-      #| samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
-      #| sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
-      #| opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
-=======
-      | user1             | user2           | username1                             | username2                           | group1                         | group2                       |
-      | ssuinvestigator   | ssusupervisor   | SNB SSU Investigator Test User        | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group        |
-      | samainvestigator  | samasupervisor  | SNB SAMA Investigator Test User       | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group       |
-      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator Test Users | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group  |
-      | opsinvestigator   | opssupervisor   | SNB Ops Investigator Test User        | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
->>>>>>> 64bcb53ac1d212b0738e813842bed9d435b21e4b:src/test/resources/features/projectSpecific/snb84Project/SNBV8_1620_C1_Delivery_Defects/1857_SNB_AML_V8_FixAlertStatusInAwaitingInformationFromReopened.feature
+      | samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
+      | sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
+      | opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |

@@ -667,7 +667,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(countryCodePhoneNumber);
         waits.waitForElementVisibility(numberPhoneNumber);
         waits.waitForElementVisibility(areaCodePhoneNumber);
-        countryCodePhoneNumber.sendKeys("");
+        countryCodePhoneNumber.sendKeys( "");
         areaCodePhoneNumber.sendKeys("");
         numberPhoneNumber.sendKeys("123456789");
         scenarioDataContainer.putValue("phoneNumber", "123456789");
@@ -682,7 +682,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(numberPhoneNumber);
         waits.waitForElementVisibility(areaCodePhoneNumber);
         countryCodePhoneNumber.sendKeys("44");
-        areaCodePhoneNumber.sendKeys("");
+        areaCodePhoneNumber.sendKeys( "");
         numberPhoneNumber.sendKeys("123456789");
         scenarioDataContainer.putValue("phoneNumber", "44-123456789");
         waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
@@ -695,7 +695,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementVisibility(countryCodePhoneNumber);
         waits.waitForElementVisibility(numberPhoneNumber);
         waits.waitForElementVisibility(areaCodePhoneNumber);
-        countryCodePhoneNumber.sendKeys("");
+        countryCodePhoneNumber.sendKeys( "");
         areaCodePhoneNumber.sendKeys("22");
         numberPhoneNumber.sendKeys("123456789");
         scenarioDataContainer.putValue("phoneNumber", "22-123456789");
