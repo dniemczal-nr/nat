@@ -6,6 +6,7 @@
 @WlmTs
 @WlmTsAlerts
 @03_RequestPass
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 003 - Alert - Request Pass action
 

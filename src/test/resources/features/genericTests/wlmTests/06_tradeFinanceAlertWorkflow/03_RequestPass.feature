@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @03_RequestPass
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 003 - Alert - Request Pass key action
 

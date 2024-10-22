@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @19_RemoveDocumentDisabled
 @TESTAUTOAI-626
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 019 - Alert - Remove Document Disabled
 

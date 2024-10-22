@@ -6,6 +6,7 @@
 @WlmTs
 @WlmTsAlerts
 @01_Pass
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 001 - Alert - Pass key action
 

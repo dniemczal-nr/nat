@@ -7,6 +7,7 @@
 @WlmTsAlerts
 @22_AletDetailsCheck
 @screenshot
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 022 - Alert - Alert Details check
 

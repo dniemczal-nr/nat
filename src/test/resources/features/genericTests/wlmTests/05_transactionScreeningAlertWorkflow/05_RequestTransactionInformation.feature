@@ -6,6 +6,7 @@
 @WlmTs
 @WlmTsAlerts
 @05_RequestTransactionInformation
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 005 - Alert - Request Transaction Information action
 

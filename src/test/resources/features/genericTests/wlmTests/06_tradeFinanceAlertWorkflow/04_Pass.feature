@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @04_Pass
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 004 - Alert - Pass key action
 

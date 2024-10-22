@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @18_AddDocument
 @TESTAUTOAI-625
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 018 - Alert - Add Document
 

@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @07_UndoPass
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 007 - Alert - Undo Pass key action
 

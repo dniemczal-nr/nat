@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @22_AletDetailsCheck
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 022 - Alert - Alert Details check
 

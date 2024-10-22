@@ -6,6 +6,7 @@
 @WlmTs
 @WlmTsAlerts
 @07_ConfirmToCorrect
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 007 - Alert - Confirm to Correct action
 

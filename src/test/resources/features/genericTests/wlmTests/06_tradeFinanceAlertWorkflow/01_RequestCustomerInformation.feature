@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @01_RequestCustomerInformation
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 001 - Alert - Request Customer Information key action
 

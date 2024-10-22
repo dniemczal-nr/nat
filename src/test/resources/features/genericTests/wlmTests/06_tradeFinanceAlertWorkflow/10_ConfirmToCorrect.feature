@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @10_ConfirmToCorrect
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 010 - Alert - Confirm to Correct key action
 

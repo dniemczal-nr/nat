@@ -6,6 +6,7 @@
 @WlmTf
 @WlmTfAlerts
 @12_Undo
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 012 - Alert - Undo key action
 
