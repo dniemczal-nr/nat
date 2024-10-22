@@ -90,6 +90,7 @@ public class RealtimeStepDefs {
         }
     }
 
+    @SuppressWarnings("BusyWait")
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Thread.sleep(2500);
@@ -165,7 +166,7 @@ public class RealtimeStepDefs {
     }
 
     @When("^I send the message from file \"(.*)\" for \"(.*)\"$")
-    public void iSendTheMessageFromFileFor(String inputFile, String orgunit) {
+    public void iSendTheMessageFromFileFor(String inputFile, String ignoredOrgunit) {
         // to change queue later based on orgunit
         mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputQueueName(), userId, userPwd);
         String message = FileReaderSupport.read(inputFile);

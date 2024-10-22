@@ -42,27 +42,7 @@ public class MqHandler {
         session.close();
         connection.close();
     }
-
-    //    public Enumeration<?> getMessages(String queueNm) throws JMSException {
-    //        MQConnectionFactory connectionFactory = new MQConnectionFactory();
-    //        connectionFactory.setHostName(hostname);
-    //        connectionFactory.setPort(port);
-    //        connectionFactory.setChannel(channel);
-    //        connectionFactory.setQueueManager(queueManager);
-    //        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-    //        Session session;
-    //        Connection connection = connectionFactory.createConnection(userId, userPwd);
-    //        connection.start();
-    //        session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE);
-    //        Queue queue = session.createQueue(queueNm);
-    //        QueueBrowser browser = session.createBrowser(queue);
-    //        final var enumer = browser.getEnumeration();
-    //        browser.close();
-    //        session.close();
-    //        connection.close();
-    //        return enumer;
-    //    }
-
+    
     public MessageEnumerationWrapper getMessages(String queueNm) throws JMSException {
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
@@ -80,20 +60,6 @@ public class MqHandler {
 
         // Wrap and return without closing resources
         return new MessageEnumerationWrapper(enumer, browser, session, connection);
-    }
-
-    public String getMsgContaining(Enumeration<?> enumeration, String contained) throws JMSException {
-        String latestMessageContaining = "";
-        while (enumeration.hasMoreElements()) {
-            Message message = (Message) enumeration.nextElement();
-            if (message instanceof TextMessage) {
-                String payload = ((TextMessage) message).getText();
-                if (payload.contains(contained) && Math.abs(System.currentTimeMillis() - message.getJMSTimestamp()) < 86400000) {
-                    latestMessageContaining = payload;
-                }
-            }
-        }
-        return latestMessageContaining;
     }
 
     public String getMsgContaining(MessageEnumerationWrapper wrapper, String contained) throws JMSException {
