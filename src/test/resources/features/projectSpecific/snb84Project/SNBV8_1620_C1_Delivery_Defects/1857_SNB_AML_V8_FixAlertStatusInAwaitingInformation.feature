@@ -3,8 +3,6 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformation
 
-  # TO DO
-
 Feature: Fix alert status in Awaiting Information
 
   Background:
@@ -20,7 +18,6 @@ Feature: Fix alert status in Awaiting Information
       | Date From       | 01/01/2000 |
       | Active/Inactive | Active     |
       | Status          | New        |
-    #And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
@@ -30,12 +27,12 @@ Feature: Fix alert status in Awaiting Information
     And I select key action "Request Info" on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
-    And I navigate to Alert Management on Alert Details Page
+    When I navigate to Alert Management on Alert Details Page
     And I logout
-
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
@@ -43,8 +40,8 @@ Feature: Fix alert status in Awaiting Information
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
-    Then I assert that Alert is assigned to user "<assignedTouser2>" on Alert Details Page
-    And I select key action "Assign" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
+    When I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
@@ -60,12 +57,12 @@ Feature: Fix alert status in Awaiting Information
     And I select key action "Info Received" on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "New" on Alert Details Page
-    And I navigate to Alert Management on Alert Details Page
+    When I navigate to Alert Management on Alert Details Page
     And I logout
 
     Examples:
-      | user1             | user2           | username1                       | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                       |
-      | ssuinvestigator   | ssusupervisor   | SNB SSU Investigator Test User  | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group        |
-      | samainvestigator  | samasupervisor  | SNB SAMA Investigator Test User | SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group       |
-      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator*     | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group  |
-      | opsinvestigator   | opssupervisor   | SNB Ops Investigator*           | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | user1              | user2             | username1                      | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                |
+      | ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
+      | samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
+      | sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
+      | opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |

@@ -15,7 +15,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Subject Worldcheck Exclusion list" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -29,7 +28,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
+    #And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -40,7 +39,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC NON APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -59,7 +57,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "AML Internal List" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -72,7 +69,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I click element by id: "back"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Sanctions Internal List" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -85,7 +81,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I click element by id: "back"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Subject Sanctions Exclusion List" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -108,7 +103,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I click element by id: "back"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Subject Worldcheck Exclusion list" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -122,7 +116,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "5" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -133,7 +126,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC NON APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -152,7 +144,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "SSU Internal List" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -165,7 +156,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I click element by id: "back"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Subject SSU Exclusion List" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -178,7 +168,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I click element by id: "back"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "Subject Worldcheck Exclusion list" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -192,7 +181,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
@@ -203,7 +191,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I wait here for: "3" seconds
-    And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I enter value: "WC NON APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
