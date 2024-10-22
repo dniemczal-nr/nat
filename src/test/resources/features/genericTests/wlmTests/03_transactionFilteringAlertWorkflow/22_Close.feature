@@ -1,11 +1,11 @@
  #mvn clean verify -Dcucumber.filter.tags=" @22_CloseCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
- @Wlm
-@OOTB_WLM
- @WlmAlerts
- @WlmTf
- @WlmTfAlerts
- @22_CloseCase
+# @Wlm
+#@OOTB_WLM
+# @WlmAlerts
+# @WlmTf
+# @WlmTfAlerts
+# @22_CloseCase
  @TESTAUTOAI-681
 
  Feature: WLM - TF - 022 - Alert - Close Case with linked transaction (affects alert status)

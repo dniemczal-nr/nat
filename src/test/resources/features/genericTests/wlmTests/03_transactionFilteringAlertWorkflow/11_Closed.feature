@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@11_Closed" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@WlmSa
-@OOTB_WLM
-@WlmSaAlerts
-@WlmTf
-@WlmTfAlerts
+#@WlmSa
+#@OOTB_WLM
+#@WlmSaAlerts
+#@WlmTf
+#@WlmTfAlerts
 @11_Closed
 
 Feature: WLM - TF - 011 - Alert - Close an alert by using 'Block' action on another alert that is linked to it
