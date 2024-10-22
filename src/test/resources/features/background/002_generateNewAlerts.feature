@@ -3,7 +3,6 @@
 @Background
 @GenerateNewAlerts
 @QuickRegressionAlerts
-  @WIP
 
 Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
