@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_084_LinkACustomerToNewCase
 
 Feature: Permissions - 084 - Case - Link Customer To New Case

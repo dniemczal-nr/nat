@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_213_CreateAssociatedParty
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party

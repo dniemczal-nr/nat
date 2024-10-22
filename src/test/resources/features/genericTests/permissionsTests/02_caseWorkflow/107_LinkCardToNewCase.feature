@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_107_LinkCardToNewCase
 
 

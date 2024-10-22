@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_228_UpdateSanctioned
 
 Feature: Permissions - 228 - Associated Party - Update Sanctioned

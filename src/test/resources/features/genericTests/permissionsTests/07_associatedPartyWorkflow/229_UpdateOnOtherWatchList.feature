@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_229_UpdateOnOtherWatchList
 
 Feature: Permissions - 229 - Associated Party - Update On Other Watch List

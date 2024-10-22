@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_129_LinkAssociatedPartyToNewCase
 
 Feature: Permissions - 129 - Case - Link Associated Party To New Case

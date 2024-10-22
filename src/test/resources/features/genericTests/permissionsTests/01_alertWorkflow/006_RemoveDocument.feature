@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_006_RemoveDocument
 
 Feature: Permissions - 006 - Alert - Remove Document

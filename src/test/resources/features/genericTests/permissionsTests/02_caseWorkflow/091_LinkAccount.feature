@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_091_LinkAnAccount
 
 Feature: Permissions - 091 - Case - Link An Account

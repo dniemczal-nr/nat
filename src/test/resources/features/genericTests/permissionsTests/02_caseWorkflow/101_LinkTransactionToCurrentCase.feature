@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_101_LinkTransactionToCurrentCase
 
 Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case

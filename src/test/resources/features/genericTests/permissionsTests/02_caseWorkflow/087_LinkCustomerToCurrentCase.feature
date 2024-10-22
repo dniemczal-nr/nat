@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_087_LinkCustomerToCurrentCase
 
 Feature: Permissions - 087 - Case - Link Customer(s) To Current Case

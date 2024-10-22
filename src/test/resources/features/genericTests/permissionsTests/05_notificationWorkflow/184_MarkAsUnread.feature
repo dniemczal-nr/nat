@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_184_MarkNotificationAsUnread
 
 Feature:  Permissions - 184 - Notifications - Mark As Unread

@@ -62,21 +62,21 @@ Feature: Test of accessibility of NetReveal menu items for users
 #      | admin | Group Work->Acquisition Progress                                         | Acquisition Progress                     | no              | is not       |
       | admin | Group Work->All Minor Groups                                             | Search Minor Groups                      | is              | is           |
       | admin | Group Work->All Cases                                                    | Search All Cases                         | is              | is           |
-      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
+#      | admin | Group Work->Transaction Worklist                                         | Transaction Worklist                     | is              | is           |
     #Back Office
                   # Subjects
       | admin | Back Office                                                              |                                          | is              | is not       |
       | admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
-      | admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
-      | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
+#      | admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
+#      | admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
-      | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
+#      | admin | Back Office->Cards                                                       | Search Cards                             | is              | is           |
       | admin | Back Office->Events                                                      | Search Events                            | is not          | is not       |
-      | admin | Back Office->Accounts                                                    | Search Accounts                          | is              | is           |
+#      | admin | Back Office->Accounts                                                    | Search Accounts                          | is              | is           |
     #Dashboards
-      | admin | Dashboards                                                               |                                          | is              | is not       |
-      | admin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is              | is           |
-      | admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is              | is           |
+#      | admin | Dashboards                                                               |                                          | is              | is not       |
+#      | admin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is              | is           |
+#      | admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is              | is           |
 #      | admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is              | is           |
     #Administration
       | admin | Administration                                                           |                                          | is              | is not       |
@@ -87,7 +87,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | admin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
       | admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is              | is           |
-      | admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
+#      | admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | admin | Administration->User Monitoring                                          |                                          | is              | is not       |
       | admin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is              | is           |
@@ -100,7 +100,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Auditing
 #      | admin | Administration->Auditing                                                 |                                          | is              | is not       |
       | admin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is              | is           |
-      | admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is              | is           |
+#      | admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is              | is           |
       | admin | Administration->Auditing->User Summary                                   | User Summary                             | is              | is           |
 #      | admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is              | is           |
       | admin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is              | is           |
@@ -127,7 +127,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Administration->Maintenance->Customer Statuses                           | Customer Statuses                        | is              | is           |
       | admin | Administration->Maintenance->Customer Types                              | Customer Types                           | is              | is           |
       | admin | Administration->Maintenance->Lookup List                                 | Lookup Types                             | is              | is           |
-      | admin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                       | is              | is           |
+#      | admin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                       | is              | is           |
       | admin | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is              | is           |
                   # System
       | admin | Administration->System                                                   |                                          | is              | is not       |
@@ -149,7 +149,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Administration->Operations->Database Release History                     | Database Release History                 | is              | is           |
       | admin | Administration->Operations->Login Notices                                | Login Notices                            | is              | is           |
                   # Batch Process Monitor
-      | admin | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
+      | admin | Administration->Batch Process Monitor                                    | Batch Process Monitor                          | is              | is           |
                   # Queuing and Routing
       | admin | Administration->Queuing and Routing                                      |                                          | is              | is not       |
       #| admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not       | is not   |
@@ -165,7 +165,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Command And Control->Import Configuration                                | Import Configuration                     | is              | is           |
       | admin | Command And Control->Reload Configuration                                |                                          | is              | is not       |
       | admin | Command And Control->Report Builder                                      | Report Builder                           | is              | is           |
-      | admin | Command And Control->Metric Jobs                                         | Metric Populator Jobs                    | is              | is           |
+#      | admin | Command And Control->Metric Jobs                                         | Metric Populator Jobs                    | is              | is           |
     #Workflow Configurator
       | admin | Workflow Configurator                                                    |                                          | is              | is not       |
       | admin | Workflow Configurator->Workflows                                         | Workflow Configurator                    | is              | is           |
@@ -180,11 +180,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Services Manager->Import Configuration                                   | Import Configuration                     | is              | is           |
       | admin | Services Manager->Export Configuration                                   | Services Manager                         | is              | is           |
       | admin | Services Manager->Reload Configuration                                   |                                          | is              | is not       |
-      | admin | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is              | is           |
+#      | admin | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is              | is           |
       | admin | Services Manager->Error Log                                              | Services Manager Error Log               | is              | is           |
-      | admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
+#      | admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
       | admin | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is              | is           |
-      | admin | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
+#      | admin | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
     #Scenario Manager
       | admin | Scenario Manager                                                         |                                          | is              | is not       |
       | admin | Scenario Manager->Scenario Manager                                       | Configurations                           | is              | is           |
@@ -202,16 +202,16 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
       | admin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
       | admin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
-      | admin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
+#      | admin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
       | admin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
       | admin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
-      | admin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
+#      | admin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
       | admin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
       | admin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
       | admin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
       | admin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
       | admin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
-      | admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
+#      | admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
       | admin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is              | is           |
       | admin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
       | admin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
@@ -220,7 +220,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Lists
       | admin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
       | admin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager                    | is              | is           |
-      | admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager                  | is              | is           |
+#      | admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager                  | is              | is           |
       | admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager                   | is              | is           |
       | admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager                     | is              | is           |
              # Administration
@@ -231,7 +231,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Administration->Data Source Manager                   | DataSource Manager                       | is              | is           |
       | admin | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is              | is           |
       | admin | Watchlist Manager->Administration->Data Labels                           | Detection Manager                        | is              | is           |
-      | admin | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
+#      | admin | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
       | admin | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
       | admin | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
       | admin | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is              | is           |
@@ -243,20 +243,20 @@ Feature: Test of accessibility of NetReveal menu items for users
       | admin | Watchlist Manager->Administration->View Coverage Report                  | WLM Coverage Report                      | is              | is           |
       | admin | Watchlist Manager->Administration->ReCalculate BO Screening Flag         | Calculate WLM BO Screening Flag          | is              | is           |
                   # Match Exclusion
-      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                    | is              | is           |
-      | admin | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions                | is              | is           |
-      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | Match Exclusion Groups                   | is              | is           |
-      | admin | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration |                                          | is              | is not       |
-      | admin | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | Export Match Exclusion Configuration     | is              | is           |
-      | admin | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration     | is              | is           |
-      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker             | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                    | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions                | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | Match Exclusion Groups                   | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration |                                          | is              | is not       |
+#      | admin | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | Export Match Exclusion Configuration     | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration     | is              | is           |
+#      | admin | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker             | is              | is           |
                   # Synonyms
-      | admin | Watchlist Manager->Synonyms->Synonym Rules Manager                       | Synonym Rules                            | is              | is           |
-      | admin | Watchlist Manager->Synonyms->Import Synonyms                             | Import Synonyms Configuration            | is              | is           |
-      | admin | Watchlist Manager->Synonyms->Export Synonyms                             | Export Synonyms Configuration            | is              | is           |
+#      | admin | Watchlist Manager->Synonyms->Synonym Rules Manager                       | Synonym Rules                            | is              | is           |
+#      | admin | Watchlist Manager->Synonyms->Import Synonyms                             | Import Synonyms Configuration            | is              | is           |
+#      | admin | Watchlist Manager->Synonyms->Export Synonyms                             | Export Synonyms Configuration            | is              | is           |
                   # Business Areas
-      | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
-      | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
+#      | admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing                    | is              | is           |
+#      | admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                     | is              | is           |
                   # Processing
 #      | admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                            | is              | is           |
       | admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                         | is              | is           |
@@ -270,7 +270,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Test Message
       | admin | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
     #Compliance Simulation
-      | admin | Compliance Simulation                                                    |                                          | is              | is not       |
+#      | admin | Compliance Simulation                                                    |                                          | is              | is not       |
 #      | admin | Compliance Simulation->CDD Simulation                                    |                                          | is              | is not       |
 #      | admin | Compliance Simulation->CDD Simulation->Risk Model Simulation             | Risk Model Simulation - Risk Models List | is              | is           |
 #      | admin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |

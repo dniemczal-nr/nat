@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_211_DeleteAssociatedInformation
 
 Feature: Permissions - 211 - Associated Party - Delete Associated Information

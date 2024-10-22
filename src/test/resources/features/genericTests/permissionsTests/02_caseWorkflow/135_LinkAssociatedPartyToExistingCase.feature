@@ -5,7 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_135_LinkAssociatedPartyToExistingCase
 @ignore
 

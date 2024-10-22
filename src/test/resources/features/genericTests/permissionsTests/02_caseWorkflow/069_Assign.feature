@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_069_Assign
 
 Feature:  Permissions - 069 - Case - Assign (Mass Action)

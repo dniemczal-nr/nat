@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_143_ChangeRelationshipTypeOfAssociatedPartyToCase
 
 Feature: Permissions - 143 - Case - Change relationship type of Associated Party to Case

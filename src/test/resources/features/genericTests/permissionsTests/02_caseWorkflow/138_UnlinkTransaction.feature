@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_138_UnlinkTransaction
 
 Feature: Permissions - 138 - Case - Unlink a Transaction

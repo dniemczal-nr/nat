@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_110_LinkCardToCurrentCase
 
 Feature:  Permissions - 110 - Case - Link Card to Current Case

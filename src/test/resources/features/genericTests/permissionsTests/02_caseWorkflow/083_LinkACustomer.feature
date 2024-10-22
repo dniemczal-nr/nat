@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_083_LinkACustomer
 
 Feature: Permissions - 083 - Case - Link a Customer

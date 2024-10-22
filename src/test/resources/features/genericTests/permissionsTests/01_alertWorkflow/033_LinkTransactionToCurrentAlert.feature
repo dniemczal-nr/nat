@@ -5,7 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_033_LinkTransactionToCurrentAlert
 @ignore
 

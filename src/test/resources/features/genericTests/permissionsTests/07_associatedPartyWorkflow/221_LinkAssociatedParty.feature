@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_221_LinkAssociatedParty
 
 Feature: Permissions - 221 - Associated Party - Link Associated Party

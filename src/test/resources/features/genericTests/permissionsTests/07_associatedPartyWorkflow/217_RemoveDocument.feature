@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
-@OOTB_EIM
+#@OOTB_EIM
 @GEN_217_RemoveDocument
 
 Feature: Permissions - 217 - Associated Party - Remove Document
