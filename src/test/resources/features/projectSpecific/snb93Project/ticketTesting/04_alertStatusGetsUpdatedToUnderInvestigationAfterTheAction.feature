@@ -16,6 +16,7 @@ Feature: ThirdTrial
     And I open alert in status "New" on All Alerts Page
     And I select key action type: "Assign"
     And I add and save comment on the Reason and Comment page
+    And I select the Alert Details subpage on the Alert Details page
     And I assert that Alert status is "Under Investigation"
 
     Examples:
