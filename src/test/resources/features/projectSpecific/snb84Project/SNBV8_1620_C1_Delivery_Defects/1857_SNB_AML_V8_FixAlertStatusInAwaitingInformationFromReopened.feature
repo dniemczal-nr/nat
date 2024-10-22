@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1857_2_FixAlertStatusInAwaitingInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1857_FixAlertStatusInAwaitingInformationFromReopened" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformationFromReopened
@@ -41,7 +41,7 @@ Feature: Fix alert status in Awaiting Information
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
-    And I select key action "Assign" on Alert Details Page
+    When I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
@@ -57,7 +57,7 @@ Feature: Fix alert status in Awaiting Information
     And I select key action "Info Received" on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Reopened" on Alert Details Page
-    And I navigate to Alert Management on Alert Details Page
+    When I navigate to Alert Management on Alert Details Page
     And I logout
 
     Examples:

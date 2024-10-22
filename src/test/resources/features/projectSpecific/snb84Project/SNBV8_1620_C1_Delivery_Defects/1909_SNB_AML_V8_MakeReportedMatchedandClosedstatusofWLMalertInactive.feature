@@ -29,7 +29,6 @@ Feature: Make Reported, Matched and Closed status of WLM alert Inactive
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Close Requested" on Alert Details Page
-    And I navigate to Alert Management on Alert Details Page
     And I logout
 
     When I log into NetReveal as "<user2>"
@@ -45,7 +44,7 @@ Feature: Make Reported, Matched and Closed status of WLM alert Inactive
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
-    And I select key action "Close without Exclusion" on Alert Details Page
+    When I select key action "Close without Exclusion" on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Closed" on Alert Details Page
     And I logout
@@ -88,9 +87,9 @@ Feature: Make Reported, Matched and Closed status of WLM alert Inactive
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    When I am getting Alert ID from main content on Alert Details Page
     And I select key action "Match" on Alert Details Page
-    When I click radio button with label: "Stay on this alert"
+    And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
     And I logout
@@ -133,9 +132,9 @@ Feature: Make Reported, Matched and Closed status of WLM alert Inactive
     And I add and save comment on the Reason and Comment page
     And I navigate to Alert Management on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser2>" on Alert Details Page
-    And I am getting Alert ID from main content on Alert Details Page
+    When I am getting Alert ID from main content on Alert Details Page
     And I select key action "Report" on Alert Details Page
-    When I click radio button with label: "Stay on this alert"
+    And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Reported" on Alert Details Page
     And I logout

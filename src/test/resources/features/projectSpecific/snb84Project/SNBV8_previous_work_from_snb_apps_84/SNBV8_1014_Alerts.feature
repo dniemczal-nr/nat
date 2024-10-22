@@ -11,7 +11,6 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
 
   @SNBV8_1014_Alerts1
   Scenario Outline: Performing Exclusion workflow action on SSU WLM Alert and Sanctions WLM Alert
-
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -27,7 +26,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click radio button with label: "Stay on this alert"
     And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I logout
+    And I logout
 
     Examples:
       | users           | values        |
@@ -45,16 +44,12 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Search"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
-    #And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    When I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    #When I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
     When I enter value: "SSU WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    #When I enter value: "SAMA WLM" to filter select field with title: "Type/Sub-Type"
     When I enter value: "SAMA WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    #When I enter value: "Operations WLM" to filter select field with title: "Type/Sub-Type"
     When I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
     Then I see at least: "1" rows in section name: "Matching Alerts"
     And I logout

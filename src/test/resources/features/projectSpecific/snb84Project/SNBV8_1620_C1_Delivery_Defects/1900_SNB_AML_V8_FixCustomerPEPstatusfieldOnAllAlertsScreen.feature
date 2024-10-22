@@ -18,14 +18,13 @@ Feature: Fix Customer PEP status field on All Alerts Screen
       | Date From           | 01/01/2000 |
       | Type/Sub Type       | WLM        |
     And I click element by id: "SNB_WLM_AlertsSearch__PEP_FLAG"
-    When I select value: "Yes" from dropdown list with name: "PEP_FLAG"
-    And I see at least: "1" rows in All Alerts section
+    And I select value: "Yes" from dropdown list with name: "PEP_FLAG"
+    Then I see at least: "1" rows in All Alerts section
     And I wait for end of the processing
-    When I select value: "No" from dropdown list with name: "PEP_FLAG"
+    And I select value: "No" from dropdown list with name: "PEP_FLAG"
     And I click element by id: "Search"
-    #Then I see no rows in section name: "SNB_WLM_AlertsSearchResultstab"
     And I see at least: "1" rows in All Alerts section
-    And I logout
+    Then I logout
 
     Examples:
       | user  |

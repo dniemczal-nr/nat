@@ -15,7 +15,7 @@ Feature: Remove Hyphen from Phone Number prefix
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
-    Then I add Associated Information about Phone Number on Associated Party Details Page
+    And I add Associated Information about Phone Number on Associated Party Details Page
     And I logout
 
     Examples:
@@ -30,7 +30,7 @@ Feature: Remove Hyphen from Phone Number prefix
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
-    Then I add Associated Information about only Phone Number on Associated Party Details Page
+    And I add Associated Information about only Phone Number on Associated Party Details Page
     And I logout
 
     Examples:
@@ -45,7 +45,7 @@ Feature: Remove Hyphen from Phone Number prefix
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
-    Then I add Associated Information about Country Code and Phone Number on Associated Party Details Page
+    And I add Associated Information about Country Code and Phone Number on Associated Party Details Page
     And I logout
 
     Examples:
@@ -60,7 +60,7 @@ Feature: Remove Hyphen from Phone Number prefix
     And I search any Associated Party on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Associated Information" tab on Associated Party Details Page
-    Then I add Associated Information about Area Code and Phone Number on Associated Party Details Page
+    And I add Associated Information about Area Code and Phone Number on Associated Party Details Page
     And I logout
 
     Examples:
