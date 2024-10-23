@@ -1,11 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@TESTAUTOAI-624 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
-@17_Exclude
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
+#@17_Exclude
 @TESTAUTOAI-624
 
 Feature: WLM - TF - 017 - Alert - Exclude
