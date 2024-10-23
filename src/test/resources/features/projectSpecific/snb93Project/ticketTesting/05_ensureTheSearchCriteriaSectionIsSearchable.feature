@@ -4,7 +4,7 @@
 @MySixthFeature
 @screenshot
 
-Feature: 04_ensureTheSearchAlertScreenisProper
+Feature: 04_ensureTheSearchAlertScreenIsProper
   Background:
     Given I open NetReveal Environment
   Scenario Outline: SNB Attributes test
