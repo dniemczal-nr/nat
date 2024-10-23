@@ -23,7 +23,10 @@ Feature: 06_verifyIfEmailMessageIsSentForAlertWithInformationRequestedStatus
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Workflow completion success message is visible on Alert Details Page
-    And I send Email to "test@mail.ai" on Alert Details Page
+    And I send Email to "test@netreveal.ai" on Alert Details Page
+    And I assert that following action: "Email" is present on Alert Audit Log page
+    And I assert that remembered email is present on Alert Details Page
+    And I send Email to "test@netreveal.ai" on All Alerts Page
 
     Examples:
       | users |alerts|

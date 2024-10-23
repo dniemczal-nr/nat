@@ -22,7 +22,7 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Error message "CFG-10021 - To is mandatory" is visible on Alert Details Page
-    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "test@netreveal.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter test file: "testFiles/templates/test2001.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Error message "CFG-10027 - Body exceeds maximum length of 2,000" is visible on Alert Details Page
