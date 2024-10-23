@@ -72,6 +72,25 @@ public class WlmXmlHandler {
         editTag("subject_name", name);
     }
 
+    public static String loadTxtAndReturn(String xmlString) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.parse(new InputSource(new StringReader(xmlString)));
+
+            StringWriter writer = new StringWriter();
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.transform(new DOMSource(document), new StreamResult(writer));
+
+            String temp = writer.toString().replace("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>", "");
+            System.out.println(temp);
+            return temp;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return xmlString;
+    }
+
     public String getCustomerId() {
         return customerId;
     }
@@ -91,4 +110,6 @@ public class WlmXmlHandler {
             return root;
         }
     }
+
+
 }

@@ -242,6 +242,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter test file: \"([^\"]*)\" to text field with Id: \"([^\"]*)\"$")
+    public void enterTestFileToTextField(String file, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        String template = new TestDataHandler().readLocalFile(file);
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(WlmXmlHandler.loadTxtAndReturn(template)));
+        iWaitForProcessingEnd();
+    }
+
+
+
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
         waits.waitForElementVisibility(By.id(elementId));
@@ -573,6 +584,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         List<WebElement> elements = driver.findElements(By.className("ui-dialog-titlebar-close"));
         elements.get(0).click();
     }
+
 
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
