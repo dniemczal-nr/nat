@@ -4,7 +4,7 @@
 @MyFifthFeature
 @screenshot
 
-Feature: alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
+Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if after logging in as admin the user can set the alert in "Under Investigation" status

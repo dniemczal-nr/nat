@@ -4,7 +4,7 @@
 @MyThirdFeature
 @screenshot
 
-Feature: investigationRequiredFromEscalationRequested
+Feature: 02_investigationRequiredFromEscalationRequested
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Escalation Requested" status and then select Investigation Required from key actions menu

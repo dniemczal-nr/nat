@@ -4,7 +4,7 @@
 @MySixthFeature
 @screenshot
 
-Feature: ensureTheSearchCriteriaSectionIsSearchable
+Feature: 04_ensureTheSearchAlertScreenisProper
   Background:
     Given I open NetReveal Environment
   Scenario Outline: SNB Attributes test
