@@ -33,3 +33,8 @@ Feature: WLM - TS - 002 - Alert - Fail key action
       | rbi-admin | Hit    |
       | rbi-admin | Hit    |
       | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
+      | rbi-admin | Hit    |
