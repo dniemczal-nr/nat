@@ -1,7 +1,7 @@
 #clean verify -Dcucumber.filter.tags=@MyFourthFeature -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@MyFourthFeature
+@SNBFeature3
 @screenshot
 
 Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWithoutRecipient

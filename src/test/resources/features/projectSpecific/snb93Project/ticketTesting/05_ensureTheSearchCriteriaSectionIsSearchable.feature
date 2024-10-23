@@ -1,7 +1,7 @@
 #clean verify -Dcucumber.filter.tags=@MySixthFeature -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@MySixthFeature
+@SNBFeature5
 @screenshot
 
 Feature: 04_ensureTheSearchAlertScreenIsProper
