@@ -4,10 +4,10 @@
 @MyFifthFeature
 @screenshot
 
-Feature: ThirdTrial
+Feature: alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
   Background:
     Given I open NetReveal Environment
-  Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Escalation Requested" status and then select Investigation Required from key actions menu
+  Scenario Outline: Verify if after logging in as admin the user can set the alert in "Under Investigation" status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

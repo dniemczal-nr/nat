@@ -4,7 +4,7 @@
 @MySecondFeature
 @screenshot
 
-Feature: SecondTrial
+Feature: 01_requestReleaseFromUnderInvestigationToReleaseRequested
     Background:
       Given I open NetReveal Environment
       Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Under Investigation" status and then select "Request Release" from key actions menu
