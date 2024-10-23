@@ -29,9 +29,6 @@ Feature: WLM - TF - 001 - Alert - Request Customer Information key action
     And I enter value: "<status>" to text field with Id: "WLMRB_TFBOLookupAssociatedAlerts_1_interactiveListTable_WLMRB_StatusName_E_TEXT_1_filterCell_0"
     And I select the first not locked alert on Trade Finance All Alerts Page
     And I select key action "Request Customer Information" and reason "Not mentioned" on RBI Alert Details Page
-    And I enter value: "test@baesystems.com" to text field with Id: "WLM_ComposeAlertEmail_RequestTxnInfo__WLM_EmailToUser_ReqTxnInfo"
-    And I enter value: "BEAST" to text field with Id: "WLM_ComposeAlertEmail_RequestTxnInfo__WLM_EmailMessageBody_ReqTxnInfo"
-    And I click element by id: "Save"
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Pending" on Alert Details Page
 
