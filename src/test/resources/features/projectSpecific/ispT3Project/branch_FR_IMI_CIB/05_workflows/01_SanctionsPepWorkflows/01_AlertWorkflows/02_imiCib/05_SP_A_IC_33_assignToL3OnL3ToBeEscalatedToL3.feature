@@ -62,7 +62,6 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
       | 0100871_nm_l1_analyst_checker_1 |
       | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
-      | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |
       | 0100871_aml_com_audit_group_1   |
       | 0100871_nm_qa_team_1            |
