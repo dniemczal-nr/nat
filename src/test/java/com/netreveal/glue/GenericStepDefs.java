@@ -567,6 +567,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
     }
 
+    @When("I click CLOSE button$")
+
+    public void iClickCloseButton() {
+        List<WebElement> elements = driver.findElements(By.className("ui-dialog-titlebar-close"));
+        elements.get(0).click();
+    }
+
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
