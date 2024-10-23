@@ -38,6 +38,8 @@ Feature: 05 SP Alert IC Workflows - 33 - Assign to L3 a to be escalated to l3 S&
     Examples:
       | user                        | lastBy                      | assignToUser                |
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
+      | 0100871_nm_l2_fiuac_ho_1    | 0100871_nm_l2_fiuac_ho_1    | 0100871_nm_l3_aml_officer_2 |
+
 
   Scenario Outline: Checking if user without enough permissions cannot assign to l3 investigator
     When I log into NetReveal as "<user>"
