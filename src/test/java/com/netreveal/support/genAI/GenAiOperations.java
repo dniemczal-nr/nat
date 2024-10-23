@@ -6,6 +6,7 @@ import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.genAI.support.DocOperations;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -46,7 +47,9 @@ public class GenAiOperations {
 
     }
 
-    private static TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+
+    private DocOperations docOperations = new DocOperations();
 
     private static final String API_URL = "https://test-apim-eastus2.azure-api.net/openai-test/";
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";
@@ -91,7 +94,7 @@ public class GenAiOperations {
 
         String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
         String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputReferenceFeatureFilesPath);
-        String docContent = testDataHandler.extractTextFromPDF(pdfChapterDocumentationPath);
+        String docContent = docOperations.extractFullTextFromPDF(pdfChapterDocumentationPath);
         String contextMessage = " You are assistant that helps me create new "
                 + " cucumber feature files based on documentation that I will give you. This is documentation:"
                 + docContent
@@ -202,7 +205,7 @@ public class GenAiOperations {
 
         String concatenatedSteps = testDataHandler.readLocalFile(outputStepsFilesPath);
         String concatenatedExampleFeatureFiles = testDataHandler.readLocalFile(outputExampleFeatureFilesPath);
-        String docContent = testDataHandler.extractTextFromPDF(
+        String docContent = docOperations.extractFullTextFromPDF(
                 "/Users/bartosz.galazka/Library/CloudStorage/OneDrive-SymphonyAI/repos/GenAIspace"
                         + "/DEL-07 Workflow Specification  48-54 2.4 HO CASES.pdf");
         String contextMessage = "You are an assistant who helps me create new "
