@@ -27,6 +27,7 @@ Feature: 06_verifyIfEmailMessageIsSentForAlertWithInformationRequestedStatus
     And I assert that following action: "Email" is present on Alert Audit Log page
     And I assert that remembered email is present on Alert Details Page
     And I send Email to "test@netreveal.ai" on All Alerts Page
+    Then I assert that "Workflow action completed" label is present on All Alerts Page
 
     Examples:
       | users |alerts|
