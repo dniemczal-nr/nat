@@ -17,6 +17,7 @@ Feature: SNBV8-1145 - Alerting for connected parties
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
+    And I wait for end of the processing
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 

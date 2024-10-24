@@ -18,22 +18,27 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I wait for end of the processing
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
     But I do not see field: "Subject ID"
     When I click element with label: "Select to hide or show columns"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_18"
-    And I wait here for: "3" seconds
     Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
     But I do not see field: "Customer ID"
     When I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I wait for end of the processing
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I click element with label: "Select to hide or show columns"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_38"
-    Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_39"
+    And I wait for end of the processing
+    Then I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
     But I do not see field: "Subject ID"
-    And I wait here for: "5" seconds
-    When I click icon button with hint: "Other Details"
+    #And I wait here for: "5" seconds
+    And I wait for end of the processing
+    #When I click icon button with hint: "Other Details"
+    When I hove over element with title: "Other Details"
+    And I wait for end of the processing
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 
   @SNBV8_380b

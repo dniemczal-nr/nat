@@ -477,7 +477,7 @@ public class BackOfficeStepDefs {
     @When("^I search any Associated Party on Associated Parties Page$")
     public void iSearchAnyAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%D%");
         associatedPartiesPage.clickSearch();
     }
 
@@ -1310,6 +1310,24 @@ public class BackOfficeStepDefs {
     public void iAddAssociatedInformationAboutPhoneNumberOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.addAssociatedInformationAboutPhoneNumber();
+    }
+
+    @When("^I add Associated Information about only Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutOnlyPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutOnlyPhoneNumber();
+    }
+
+    @When("^I add Associated Information about Country Code and Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutCountrycodeAndPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutCountrycodeAndPhoneNumber();
+    }
+
+    @When("^I add Associated Information about Area Code and Phone Number on Associated Party Details Page$")
+    public void iAddAssociatedInformationAboutAreacodeAndPhoneNumberOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.addAssociatedInformationAboutAreacodeAndPhoneNumber();
     }
 
     @When("^I add Associated Information about Arrest Details if there is no added on Customer Details Page$")

@@ -796,6 +796,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForProcessingToFinish(processingTable);
         utils.scrollPageDown();
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
         int counter = 0;
         while (isEntityLockedNotificationPresent() && counter < 5) {
