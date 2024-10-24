@@ -23,27 +23,24 @@ Feature: Check if Ad Hoc Lookup works properly
       | data source | fields:values                                            |
       # Operations WLM
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,company_registration:12125252        |
       | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
       # SAMA
-      # No alerts - TO DO
       | Subject     | delta_record_flag:Y,company_registration:123456          |
+      | Subject     | delta_record_flag:Y,company_registration:SAMA-30092022   |
+      | Subject     | delta_record_flag:Y,company_registration:SAN-JSTEST-34345423 |
       | Subject     | delta_record_flag:Y,subject_name:Arthur Stewardson     Y |
+      | Subject     | delta_record_flag:Y,subject_name:Steven Alexson        Y |
+      | Subject     | delta_record_flag:Y,subject_name:Tom Alexson           Y |
       # SSU
       | Subject     | delta_record_flag:Y,company_registration:1               |
-      | Subject     | delta_record_flag:Y,company_registration:1               |
-      | Subject     | delta_record_flag:Y,company_registration:1               |
-      | Subject     | delta_record_flag:Y,company_registration:1               |
-      | Subject     | delta_record_flag:Y,company_registration:1               |
+      | Subject     | delta_record_flag:Y,company_registration:SSU-30092022    |
       | Subject     | delta_record_flag:Y,company_registration:23535745        |
       | Subject     | delta_record_flag:Y,subject_name:Mary White            Y |
+      | Subject     | delta_record_flag:Y,subject_name:Henry Adamson         Y |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,company_registration:1234567         |
+      | Subject     | delta_record_flag:Y,subject_name:David Copperfield     Y |
+      | Subject     | delta_record_flag:Y,subject_name:Alfred Mayers         Y |
+      | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
