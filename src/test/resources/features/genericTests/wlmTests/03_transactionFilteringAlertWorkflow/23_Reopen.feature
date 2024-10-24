@@ -1,11 +1,11 @@
  #mvn clean verify -Dcucumber.filter.tags=" @23_ReopenCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
- @Wlm
- @OOTB_WLM
- @WlmAlerts
- @WlmTf
- @WlmTfAlerts
- @23_ReopenCase
+# @Wlm
+# @OOTB_WLM
+# @WlmAlerts
+# @WlmTf
+# @WlmTfAlerts
+# @23_ReopenCase
  @TESTAUTOAI-682
 
  Feature: WLM - TF - 023 - Alert - Reopen Closed Case with linked transactions

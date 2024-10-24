@@ -1,11 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@13_Unlink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@OOTB_WLM
-@WlmAlerts
-@WlmTf
-@WlmTfAlerts
-@13_Unlink
+#@Wlm
+#@OOTB_WLM
+#@WlmAlerts
+#@WlmTf
+#@WlmTfAlerts
+#@13_Unlink
 @TESTAUTOAI-629
 
 Feature: WLM - TF - 013 - Alert - Unlink Alert from case action

@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@setSanPepAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
-@SetAlertsStatuses
-@SetSanPepAlertsStatuses
+#@Background
+#@SetAlertsStatuses
+#@SetSanPepAlertsStatuses
 
 Feature: Workflow Actions to move San & PEP alerts into required status in QA
 

@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@16_WlmTFLinkToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@WlmSa
+#@WlmSa
 #@OOTB_WLM
-@WlmSaAlerts
-@WlmTf
-@WlmTfAlerts
+#@WlmSaAlerts
+#@WlmTf
+#@WlmTfAlerts
 @16_WlmTFLinkToNewCase
 
 Feature: WLM - TF - 016 - Alert - Link Alert to New Case

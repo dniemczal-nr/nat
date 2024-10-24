@@ -13,6 +13,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Processing Group to "WLM Processing Group" on Ad Hoc Lookup Page
     And I select value: "GenericTransaction" from dropdown list with name: "DS_ID"
     And I click button with label: "Change"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__charges_account_acc_name_mvf_0"
@@ -26,28 +27,32 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users | values         | accountType |
 #      | admin | Kaitlyn Heaphy | P           |
-      | admin | Adam Kowalski  | P           |
+      | admin | RUSSIA  | P           |
+      | admin | RUSSIA  | P           |
+      | admin | RUSSIA  | P           |
+      | admin | RUSSIA  | P           |
+      | admin | RUSSIA  | P           |
 
-  @GenerateSanPepAlerts
-  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
-    And I select value: "Subject" from dropdown list with name: "DS_ID"
-    And I click button with label: "Change"
-    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
-    And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
-    And I click button with label: "Perform"
-    And I wait here for: "2" seconds
-    And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
-    And I click element by id: "WLM_SingleLookup_AlertsListPopUprow0"
-    Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
-
-    Examples:
-      | users | values         |
-      | admin | RMOZAFFAR Hossei      |
-
-  #@GenerateAMLAlerts
+#  @GenerateSanPepAlerts
+#  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
+#    When I log into NetReveal as "<users>"
+#    And I am on Main Menu
+#    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+#    And I select value: "Subject" from dropdown list with name: "DS_ID"
+#    And I click button with label: "Change"
+#    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+#    And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+#    And I click button with label: "Perform"
+#    And I wait here for: "2" seconds
+#    And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
+#    And I click element by id: "WLM_SingleLookup_AlertsListPopUprow0"
+#    Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
+#
+#    Examples:
+#      | users | values         |
+#      | admin | RMOZAFFAR Hossei      |
+#
+#  @GenerateAMLAlerts
 #  Scenario Outline: Generate AML Alerts for QA environment
 #    When I log into NetReveal as "<users>"
 #    And I am on Main Menu

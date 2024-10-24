@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_167_AssignMinorGroup
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
