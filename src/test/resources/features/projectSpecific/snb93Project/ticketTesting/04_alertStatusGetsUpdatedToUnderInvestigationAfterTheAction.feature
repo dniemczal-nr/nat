@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBFeature4 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SNBFeature4 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa.ui.2.fs.caws.local -Dapplication.port=9080
 @Background
 
 @SNBFeature4
@@ -13,6 +13,7 @@ Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
+    And I filter results by "Status" column with "New" value
     And I open alert in status "New" on All Alerts Page
     And I select key action type: "Assign"
     And I add and save comment on the Reason and Comment page
