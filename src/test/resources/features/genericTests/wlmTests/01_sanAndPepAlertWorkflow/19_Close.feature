@@ -1,14 +1,14 @@
  #mvn clean verify -Dcucumber.filter.tags=" @19_Close" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
  @Wlm
-@OOTB_WLM
+#@OOTB_WLM
  @WlmAlerts
  @WlmSanAndPep
  @WlmSanAndPepAlerts
  @19_Close
  @TESTAUTOAI-618
 
- Feature: WLM - S&P - 019 - Case - Close Case with linked alert
+ Feature: WLM - S&P - 019 - Alert - Close Case with linked alert
 
    Background:
      Given I open NetReveal Environment

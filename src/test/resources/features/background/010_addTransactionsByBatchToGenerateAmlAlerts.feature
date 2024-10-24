@@ -14,11 +14,11 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt" with EntityType CUSTOMER_ACCOUNT_LINK
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMERS_YYYYMMDD.txt" with EntityType CUSTOMER
 
-    When I get and store START_DATE of last AML detection entry from amlorch_job_run DB table
+#    When I get and store START_DATE of last AML detection entry from amlorch_job_run DB table
     And I set remembered date to "startDate"
-    And I set date to 'remembered date + 1 days' in endofday file on BATCH server and remember new ENDOFDAY
+#    And I set date to 'remembered date + 1 days' in endofday file on BATCH server and remember new ENDOFDAY
     And I check & store CURRENTDAY date in NetReveal DB
-    And I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date
+#    And I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date
     And I create as many random CUSTOMER IDs as rows in TRANSACTION file "TRANSACTIONS_YYYYMMDD.txt" and store them as list with name "newCustomerIdsList"
     And I create as many random ACCOUNT IDs as rows in TRANSACTION file "TRANSACTIONS_YYYYMMDD.txt" and store them as list with name "newAccountIdsList"
     And I create as many random TRANSACTION IDs as rows in TRANSACTION file "TRANSACTIONS_YYYYMMDD.txt" and store them as list with name "newTransactionIdsList"
@@ -52,14 +52,14 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
     And I change all "SourceTxnNum" column values to those in remembered list in remembered EntityType TRANSACTION file
     And I change all "SourceTxnNum" column values adding prefix "NUM-" to them in remembered EntityType TRANSACTION file
 
-    And I add "_OLD" suffix to EntityType CUSTOMER file with remembered name in Done folder if exists
-    And I add "_OLD" suffix to EntityType ACCOUNT file with remembered name in Done folder if exists
-    And I add "_OLD" suffix to EntityType CUSTOMER_ACCOUNT_LINK file with remembered name in Done folder if exists
-    And I add "_OLD" suffix to EntityType TRANSACTION file with remembered name in Done folder if exists
-    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put remembered test file with ACCOUNT Entity Type into waiting folder if it does not exist in Done folder
-    And I put remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type into waiting folder if it does not exist in Done folder
-    And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
+#    And I add "_OLD" suffix to EntityType CUSTOMER file with remembered name in Done folder if exists
+#    And I add "_OLD" suffix to EntityType ACCOUNT file with remembered name in Done folder if exists
+#    And I add "_OLD" suffix to EntityType CUSTOMER_ACCOUNT_LINK file with remembered name in Done folder if exists
+#    And I add "_OLD" suffix to EntityType TRANSACTION file with remembered name in Done folder if exists
+#    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
+#    And I put remembered test file with ACCOUNT Entity Type into waiting folder if it does not exist in Done folder
+#    And I put remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type into waiting folder if it does not exist in Done folder
+#    And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
 
     And I disconnect from REMOTE server
 

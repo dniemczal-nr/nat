@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AmlCreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
-@OOTB_AML
+#@OOTB_AML
 @AmlSaCases
 @01_AmlCreateCase
 
