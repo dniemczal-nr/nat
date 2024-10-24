@@ -23,7 +23,7 @@ Feature: WLM - TS - 007 - Alert - Confirm to Report action
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
-    And I select key action "Confirm to Report" and reason "See comment" on RBI Alert Details Page
+    And I select key action "Confirm to Report" and reason "See Comment" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Failed Reported" on Alert Details Page
 
