@@ -39,6 +39,10 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
 
 
   @GenerateTfAlerts
