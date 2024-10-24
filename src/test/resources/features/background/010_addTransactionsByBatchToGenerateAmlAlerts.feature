@@ -9,7 +9,7 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
 
   Scenario Outline: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server
-    And I set SFTP Channel connection with just connected server
+    And I set SFTP Channel connection with connected REMOTE server
     And I assert that file "TRANSACTIONS_YYYYMMDD.txt" with EntityType TRANSACTION has as many not empty rows as file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt" with EntityType CUSTOMER_ACCOUNT_LINK
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMERS_YYYYMMDD.txt" with EntityType CUSTOMER
@@ -61,7 +61,7 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
     And I put remembered test file with CUSTOMER_ACCOUNT_LINK Entity Type into waiting folder if it does not exist in Done folder
     And I put remembered test file with TRANSACTION Entity Type into waiting folder if it does not exist in Done folder
 
-    And I disconnect from remote server
+    And I disconnect from REMOTE server
 
     Examples:
       | user  |
