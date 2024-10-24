@@ -36,6 +36,9 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
       | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
+      | rbi-admin | Hans Bring Meflammenwerfer     |
 
 
   @GenerateTfAlerts
@@ -58,21 +61,10 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
       | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
-      | rbi-admin | AL MAZIDIH       |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
-      | rbi-admin | HASSAN ALIYANI   |
+
 
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"

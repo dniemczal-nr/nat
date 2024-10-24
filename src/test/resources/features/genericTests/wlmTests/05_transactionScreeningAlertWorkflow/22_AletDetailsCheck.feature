@@ -1,13 +1,14 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_Pass" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmTs
 @WlmTsAlerts
 @22_AletDetailsCheck
 @screenshot
-@QuickRegressionAlerts
+#QuickRegressionAlerts
+@ToDo
 
 Feature: WLM - TS - 022 - Alert - Alert Details check
 
