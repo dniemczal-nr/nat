@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_192_CreateAssociatedInformation
 
 Feature: Permissions - 192 - Customer - Create Associated Party

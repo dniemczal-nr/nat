@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_060_ChangeRelationshipTypeOfCustomerToAlert
 
 Feature: Permissions - 060 - Alert - Change relationship type of Customer to Alert

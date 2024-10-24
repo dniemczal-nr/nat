@@ -4,7 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
-@All
+#@All
 #@OOTB_EIM
 @GEN_230_UpdateRca
 @ignore

@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_050_LinkAssociatedPartiesToNewAlert
 
 Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert

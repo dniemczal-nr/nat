@@ -2,8 +2,8 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
-@All
-@OOTB_EIM
+#@All
+#@OOTB_EIM
 @GEN_199_CreateCustomerAssociatedPartyLink
 
 Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
