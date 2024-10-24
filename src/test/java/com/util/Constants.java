@@ -27,7 +27,7 @@ public class Constants {
     public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
     public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
-    public static final String sSvnTestDataDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/allianz__allianzgc/testData";
+    public static final String sSvnTestDataDirectory = "svnRepositoryTestData";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
