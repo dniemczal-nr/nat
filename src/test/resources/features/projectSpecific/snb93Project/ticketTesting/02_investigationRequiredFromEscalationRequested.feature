@@ -17,6 +17,7 @@ Feature: 02_investigationRequiredFromEscalationRequested
     And I open alert in status "New" on All Alerts Page
     And I select key action type: "Assign"
     And I add and save comment on the Reason and Comment page
+    And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
