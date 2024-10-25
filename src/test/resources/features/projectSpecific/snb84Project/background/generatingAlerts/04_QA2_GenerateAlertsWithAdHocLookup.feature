@@ -22,26 +22,25 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:Viktor MEDVEDCHUK       |
+      | Subject     | delta_record_flag:Y,subject_name:Nikola GRUEVSKI         |
+      | Subject     | delta_record_flag:Y,subject_national_id:11175183236729   |
+      | Subject     | delta_record_flag:Y,subject_national_id:79417611273540   |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
-      | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
-      | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
-      | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
-      | Subject     | delta_record_flag:Y,subject_name:Anaïs Gomes             |
+      | Subject     | delta_record_flag:Y,subject_name:Sig.ra Sandra Pausini   |
+      | Subject     | delta_record_flag:Y,subject_name:Samaqa Trail            |
+      | Subject     | delta_record_flag:Y,subject_name:Miłosz Elias          Y |
+      | Subject     | delta_record_flag:Y,subject_national_id:42856419192963   |
+      | Subject     | delta_record_flag:Y,subject_national_id:33762836274750   |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
-      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
-      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
-      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
-      | Subject     | delta_record_flag:Y,subject_national_id:43115083304749   |
+      | Subject     | delta_record_flag:Y,subject_name:Sergei SHOIGU           |
+      | Subject     | delta_record_flag:Y,subject_name:pani Nela Pachla        |
+      | Subject     | delta_record_flag:Y,subject_name:Eric Kambs-Tröst      Y |
+      | Subject     | delta_record_flag:Y,subject_national_id:57243559678517   |
+      | Subject     | delta_record_flag:Y,subject_national_id:CUSTQA-SNBV8-782007 |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
       | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
-      | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
-      | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
-      | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
-      | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
+      | Subject     | delta_record_flag:Y,subject_name:Viktor MEDVEDCHUK     Y |
+      | Subject     | delta_record_flag:Y,subject_name:	Nikola GRUEVSKI        |
+      | Subject     | delta_record_flag:Y,subject_national_id:6278001588865    |
