@@ -217,4 +217,10 @@ public class DatabaseStepDefs {
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
+
+    @When("I make database query for Country List")
+    public void iMakeDatabaseQuery() {
+        databaseDataHandler.getCountryList();
+    }
+
 }

@@ -6,6 +6,9 @@ import com.netreveal.support.helperRecords.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -255,6 +258,37 @@ public class DatabaseDataHandler {
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         logger.info("CURRENTDAY: " + currentDay);
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
+    public void getCountryList() {
+        netRevealDatabase.loadQueryResultSet("select * from COUNTRY");
+        ArrayList<String> countryCode = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_CODE");
+        ArrayList<String> countryName = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_NAME");
+
+        for (int i = 0; i < countryCode.size(); i++) {
+            System.out.println(countryCode.get(i) + "," + countryName.get(i));
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader("testFiles/templates/countrylist.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                List<String> fileData = Arrays.asList(line.split(","));
+
+                boolean matchFound = false;
+                for (int i = 0; i < countryCode.size(); i++) {
+                    if (countryCode.get(i).equals(fileData.get(0)) && countryName.get(i).equals(fileData.get(1))) {
+                        System.out.println("Match found: " + countryCode.get(i) + " " + countryName.get(i));
+                        matchFound = true;
+                        break;
+                    }
+                }
+                if (!matchFound) {
+                    System.out.println("No match found for this condition");
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
