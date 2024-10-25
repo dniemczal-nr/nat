@@ -227,7 +227,7 @@ Feature: 141 CSS Workflow Sanity actions
       | Type/Sub-Type          | Sanctions & PEP |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
+      | Check Reason           | css_g_pep_name_low  |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -279,7 +279,7 @@ Feature: 141 CSS Workflow Sanity actions
       | Type/Sub-Type          | Sanctions & PEP |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
+      | Check Reason           | css_g_pep_name_low  |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -331,7 +331,7 @@ Feature: 141 CSS Workflow Sanity actions
       | Type/Sub-Type          | Sanctions & PEP |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name  |
+      | Check Reason           | css_g_pep_name_low  |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
