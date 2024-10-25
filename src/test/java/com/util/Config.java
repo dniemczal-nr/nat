@@ -138,6 +138,10 @@ public class Config {
         return getEnvironmentFolderPath() + sRtAlertsHistoryFilesPath;
     }
 
+    public static String getRealTimeMessagesFolderPath() {
+        return getEnvironmentFolderPath() + sRealTimeMessagesFolderPath;
+    }
+
     public static String getStandardListsFolderPath() {
         return getEnvironmentFolderPath() + sStandardListsFolderPath;
     }
@@ -192,10 +196,6 @@ public class Config {
 
     public static String getAttachmentsTestFilesFolderPath() {
         return sAttachmentsTestFilesFolderPath;
-    }
-
-    public static String getRealTimeMessagesFolderPath() {
-        return sRealTimeMessagesFolderPath;
     }
 
     public static String getProjectName() {
