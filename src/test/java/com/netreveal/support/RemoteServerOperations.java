@@ -34,11 +34,11 @@ public class RemoteServerOperations {
         return instance;
     }
 
-    public void setConnection(String username, String host, int port, String privKeyPath) {
+    public void setConnection(String username, String host, int port, String password) {
         try {
-            jsch.addIdentity(privKeyPath);
             session = jsch.getSession(username, host, port);
-            session.setConfig("PreferredAuthentications", "publickey");
+            session.setConfig("PreferredAuthentications", "password");
+            session.setPassword(password);
             java.util.Properties config = new java.util.Properties();
             config.put("StrictHostKeyChecking", "no");
             session.setConfig(config);

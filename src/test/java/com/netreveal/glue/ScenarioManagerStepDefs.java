@@ -28,6 +28,12 @@ public class ScenarioManagerStepDefs {
         cddConfigurationPage.clickTabWithName(tabName);
     }
 
+    @When("I get number of configuration currently in Production on CDD Configuration Page")
+    public void iGetNumberOfConfigurationCurrentlyInProductionOnConfigurationPage() {
+        CddConfigurationPage cddConfigurationPage = CddConfigurationPage.initCddConfigurationPage();
+        cddConfigurationPage.getConfigurationNumber();
+    }
+
     @Then("I assert that scenarios are on or off on CDD Configuration Page")
     public void iAssertThatScenariosAreOnOrOffOnConfigurationPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

@@ -183,6 +183,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         }
     }
 
+    public boolean openCddKycAlertsTabHasAtLeastOneRecord() {
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(firstMatchingAlertIdentifier);
+    }
+
     public void addAlertToOpenAmlAlertsTab() {
         waits.waitForElementToBeClickableAndClick(addAlertIconInOpenAmlAlertsTab);
         waits.waitForElementVisibility(descriptionField);

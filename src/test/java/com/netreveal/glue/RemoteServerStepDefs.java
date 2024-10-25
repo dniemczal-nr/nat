@@ -29,7 +29,7 @@ public class RemoteServerStepDefs {
     public void iSetConnectionWithBatchServer(int batchServerNo) {
         remoteServerOperations.setConnection(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
-                Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+                Config.getBatchServerPassword());
     }
 
     @Given("I set connection with SMBD server")
@@ -66,6 +66,13 @@ public class RemoteServerStepDefs {
     public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) throws
             SftpException {
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entity, fileName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put test file {string} into a waiting folder")
+    public void iPutTestFileIntoWaitingFolder(String fileName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }

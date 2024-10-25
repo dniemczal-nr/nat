@@ -18,20 +18,23 @@ public class CddConfigurationPage extends CommonNetRevealPage<CddConfigurationPa
     @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Data Labels')]")
     private WebElement dataLabelsTab;
 
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Profiling')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Profiling')]")
     private WebElement profilingTab;
 
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Models')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Models')]")
     private WebElement modelsTab;
 
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Detection')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Detection')]")
     private WebElement detectionTab;
 
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Parameters')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Parameters')]")
     private WebElement parametersTab;
 
-    @FindBy(xpath = ("//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Overview')]"))
+    @FindBy(xpath = "//div[contains(@class, 'cs-combi-tabs')]//a[contains(@title, 'Overview')]")
     private WebElement overviewTab;
+
+    @FindBy(xpath = "//h1")
+    private WebElement configurationHeader;
 
     public void clickTabWithName(String tabName) {
         switch (tabName.toLowerCase()) {
@@ -57,6 +60,16 @@ public class CddConfigurationPage extends CommonNetRevealPage<CddConfigurationPa
                 Assert.fail("Tab not found");
                 break;
         }
+    }
+
+    public void getConfigurationNumber() {
+        //Configuration header is visible from the previous page as well, so waiting for that element causing
+        //choosing wrong header. dataLabelsTab is characteristic for this page only.
+        waits.waitForElementVisibility(dataLabelsTab);
+        String headerText = configurationHeader.getText();
+        String[] headerTextArray = headerText.split(" ");
+        String configurationNumber = headerTextArray[headerTextArray.length - 1];
+        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", configurationNumber);
     }
 
     public void checkIfScenariosAreOnOrOff(List<Map<String, String>> mapList) {

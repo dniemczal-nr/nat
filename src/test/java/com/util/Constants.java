@@ -56,6 +56,8 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
 
+    public static final String sBatchServerPassword = "batchServerPassword";
+
     public static final String sBatchServerUserName1 = "batchServerUserName1";
     public static final String sBatchServerHost1 = "batchServerHost1";
     public static final String sBatchServerPrivateKeyLocalPath1 = "batchServerPrivateKeyLocalPath1";
@@ -81,7 +83,7 @@ public class Constants {
     public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
     public static final String sIgsServerPort = "igsServerPort";
 
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/public-bucket/landing/acquisition/";
     public static final String sFileSpecsOnBatchServerPath1 = "/opt/netreveal/ZURICH_BATCH/conf/acquisition/"
             + "BatchBridge-CAT";
 
@@ -111,9 +113,10 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
+    public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
 
     //ENVIRONMENT DEPENDENT DATA
-    public static final String sTestDataAcquisitionFolderPath = "/testDataAcquisition";
+    public static final String sTestDataAcquisitionFolderPath = "/public-bucket/landing/acquisition/";
     public static final String sStandardListsFolderPath = "/watchlist/standardLists";
 
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";

@@ -5,11 +5,6 @@
 @MBv9-886
 @MBv9-937
 
-  # Remaining Steps:
-  # counting risk model
-#running RT message with High risk PROSPECT data - score created, alert created
-#Batch re-score
-
 Feature: Regression testing CDD
 
   Background:
@@ -20,6 +15,7 @@ Feature: Regression testing CDD
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Scenario Manager"
     And I click on the Configuration in Production on CDD Scenario Manager Page
+    And I get number of configuration currently in Production on CDD Configuration Page
     And I click on the "Overview" tab on CDD Configuration Page
     Then I assert that scenarios are on or off on CDD Configuration Page
       | field                       | value |
@@ -63,12 +59,51 @@ Feature: Regression testing CDD
       | user  |
       | admin |
 
-    Scenario Outline: On-demand run confirming that customers are scored correctly
-      When I log into NetReveal as "<user>"
-      And I am on Main Menu
-      And I open menu item: "Back Office->Subjects->Customers"
-      And I am searching for all customers on Customers Page
-      And I submit customer for rescore with "tests" reason on Customer Details Page
-      # TO FINISH
-      Examples:
-        | user |
+  Scenario Outline: On-demand run confirming that customers are scored correctly
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for all customers on Customers Page
+    And I select the first available Customer on Customers Page
+    And I navigate to "CDD Risk" tab on Customer Details Page
+    And I submit customer for rescore with "Customer data modified" reason and "Test auto MBv9-937" comment on Customer Details Page
+    Then I assert that last rescore appeared on Customer Details Page
+    And I make sure that customer has the same risk model than currently in production on Customer Details Page
+    And I make sure that customer has the same configuration than currently in production on Customer Details Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Running RT message with High risk PROSPECT data
+    When I send xml RT messages via REST API from file "<messageName>" and store Response Info
+    And I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for customer with id "<customerId>" on Customers Page
+    And I select the first available Customer on Customers Page
+     # Is correct risk model and correct configuration id?
+    And I navigate to "CDD Risk" tab on Customer Details Page
+    Then I make sure that customer has the same risk model than currently in production on Customer Details Page
+    And I make sure that customer has the same configuration than currently in production on Customer Details Page
+    # Is alert generated?
+    When I navigate to "Alerts" tab on Customer Details Page
+    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page
+    When I select the first available alert on Customer Page
+    Then I assert that score dashboard is present on Cdd Alert Details Page
+    And I logout
+
+    Examples:
+      | user  | messageName           | customerId  |
+      | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
+
+  Scenario Outline: Batch Rescore
+    When I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    And I put test file "<directory>/<fileName>" into a waiting folder
+
+    Examples:
+      | directory | fileName              |
+      | MBv9-937  | envelope_20161025.zip |
