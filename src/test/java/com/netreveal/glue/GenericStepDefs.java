@@ -559,6 +559,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I check if Workflow Action Name Hidden Attribute is marked as: \"([^\"]*)\"$")
+
+    public void isElementValueN(String expectedValue) {
+        String value = driver.findElement(By.xpath("//*[@id=\"sys_workflow_action_link_list_section__sys_workflow_link_deleted_field__0\"]")).getAttribute("value");
+        Assert.assertEquals(expectedValue, value);
+    }
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
