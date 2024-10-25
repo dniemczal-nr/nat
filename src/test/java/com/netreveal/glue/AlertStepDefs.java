@@ -24,7 +24,6 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
-
     private CddAlertDetailsPage cddAlertDetailsPage;
     private Utils utils = new Utils();
 
@@ -60,7 +59,7 @@ public class AlertStepDefs {
 
     @Then("^I assert that score dashboard is present on Cdd Alert Details Page$")
     public void iAssertThatScoreDashboardIsPresentOnCddAlertDetailsPage() {
-        CddAlertDetailsPage cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
         cddAlertDetailsPage.checkIfScoreDashboardIsPresent();
     }
 
