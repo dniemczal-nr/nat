@@ -27,11 +27,10 @@ Feature: Check if Ad Hoc Lookup works properly
       | Subject     | delta_record_flag:Y,company_registration:12125252        |
       | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:	Ismail Haniyeh       Y |
+      | Subject     | delta_record_flag:Y,subject_name:Ismail Haniyeh          |
       | Subject     | delta_record_flag:Y,company_registration:123456          |
       | Subject     | delta_record_flag:Y,company_registration:SAMA-30092022   |
       | Subject     | delta_record_flag:Y,subject_name:Arthur Stewardson       |
-      | Subject     | delta_record_flag:Y,subject_name:Steven Alexson          |
       | Subject     | delta_record_flag:Y,subject_name:Tom Alexson           Y |
       # SSU
       | Subject     | delta_record_flag:Y,subject_name:Hassan Nasrallah        |
