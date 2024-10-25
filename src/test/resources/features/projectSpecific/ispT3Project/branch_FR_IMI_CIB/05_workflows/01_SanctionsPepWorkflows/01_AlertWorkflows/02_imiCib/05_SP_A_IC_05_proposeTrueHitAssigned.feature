@@ -57,7 +57,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Possible tr  ue hit" action is absent or not clickable
+    And I assert that "Possible true hit" action is absent or not clickable
 
     Examples:
       | user                            |

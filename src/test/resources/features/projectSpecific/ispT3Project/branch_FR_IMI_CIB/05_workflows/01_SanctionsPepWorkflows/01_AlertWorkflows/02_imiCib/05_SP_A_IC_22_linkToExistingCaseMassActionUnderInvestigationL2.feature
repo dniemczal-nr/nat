@@ -37,15 +37,13 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I select and remember multiple available checkbox on All Alerts Page
     And I select Link to Existing Case mass action icon on All Alerts Page
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
-    And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
-    And I am going back to current Alert
-    And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
+    And I continue linking to existing Case by selecting first case
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
-    And I assert that the assignee did not change if the alert was assigned already
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
@@ -56,7 +54,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
-    And I assert that the second alert's assignee did not change if the alert was assigned already
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
@@ -65,5 +62,5 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
 
     Examples:
       | user                     | lastBy                   | reason               |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present        |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |

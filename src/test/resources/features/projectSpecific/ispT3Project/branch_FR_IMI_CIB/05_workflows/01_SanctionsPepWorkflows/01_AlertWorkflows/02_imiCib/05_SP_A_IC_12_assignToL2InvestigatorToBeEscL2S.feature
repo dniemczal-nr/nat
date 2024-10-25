@@ -37,6 +37,7 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
     Examples:
       | user                     | lastBy                   | assignToUser             |
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_2 |
+      | 0100871_nm_l1_supervisor_1 | 0100871_nm_l1_supervisor_1 | 0100871_nm_l1_supervisor_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L2 investigator
     When I log into NetReveal as "<user>"
@@ -58,7 +59,6 @@ Feature: 05 SP Alert IC Workflows - 46 - Assign to L2 Investigator a to be escal
       | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
       | 0100871_nm_l1_local_a_checker_1 |
-      | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |
       | 0100871_aml_com_audit_group_1   |

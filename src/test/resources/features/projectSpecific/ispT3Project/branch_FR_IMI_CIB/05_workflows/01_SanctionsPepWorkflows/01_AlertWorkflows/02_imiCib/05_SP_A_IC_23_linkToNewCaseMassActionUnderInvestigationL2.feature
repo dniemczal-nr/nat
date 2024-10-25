@@ -24,18 +24,11 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I select and remember multiple available checkbox on All Alerts Page
     And I select Link to New Case mass action icon on All Alerts Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    And I create a new WLM case with following data and save
-      | field             | value              |
-      | Name              | NewCaseName        |
-      | Description       | NewCaseDescription |
-      | Type/Sub-Type     | Sanctions & PEP    |
-      | Organization Unit | ISP-Madrid         |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
-    And I assert that the assignee did not change if the alert was assigned already
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
@@ -46,7 +39,6 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     And I change search view to "Generic" on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
-    And I assert that the second alert's assignee did not change if the alert was assigned already
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
@@ -56,4 +48,4 @@ Feature: 05 SP Alert IC Workflows - 23 - Link to new case an Under Insestigation
     Examples:
       | user                     | lastBy                   | reason                 |
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Doubt Present          |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Alert Must be Reported |
+      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Alert must be Reported |

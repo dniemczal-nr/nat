@@ -4,7 +4,6 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_10
   #  DEL-07 Chapter: 2.5.3.48
-  #TODO check for other users, check for inactive statuses (negative)
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 AML Officer
 Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
 

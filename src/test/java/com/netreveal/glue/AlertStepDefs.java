@@ -299,7 +299,7 @@ public class AlertStepDefs {
     @Then("I assert that the assignee did not change if the alert was assigned already")
     public void iAssertThatTheAssigneeDidNotChangeIfTheAlertWasAssignedAlready() {
         String expectedAssignee = CommonDataHolder.getInstance().getAssignedToUser();
-        if (!expectedAssignee.isBlank()) {
+        if (StringUtils.isNotBlank(expectedAssignee)) {
             var page = AlertDetailsManualPage.initAlertDetailsManualPage();
             page.clickOnAlertManagementTabPage();
             String assignedToUser = page.getAssignedToUser();
@@ -363,7 +363,7 @@ public class AlertStepDefs {
         page.clickOnAlertManagementTabPage();
         String assignedByUser = page.getAssignedByUser();
         try {
-            if (expectedAssigner.isBlank()) {
+            if (!expectedAssigner.isBlank()) {
                 assertThat(
                         !StringUtils.isBlank(assignedByUser)
                 ).isTrue();

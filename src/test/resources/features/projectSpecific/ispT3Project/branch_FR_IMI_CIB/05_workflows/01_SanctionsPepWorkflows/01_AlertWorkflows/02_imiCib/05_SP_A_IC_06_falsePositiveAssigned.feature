@@ -38,7 +38,7 @@ Feature: 05 SP Alert IC Workflows - 06 - False positive on an Assigned S&P alert
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "False Positive" is present on Alert Audit Log page
+    And I assert that following action: "False positive" is present on Alert Audit Log page
 
     Examples:
       | user                          | lastBy                              | reason   |

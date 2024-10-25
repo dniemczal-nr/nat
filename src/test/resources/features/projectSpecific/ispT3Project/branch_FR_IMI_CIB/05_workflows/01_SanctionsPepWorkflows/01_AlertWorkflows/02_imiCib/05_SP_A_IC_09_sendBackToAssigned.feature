@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 09 - Send back an Under Investigation L1 S&P
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Send Back"
+    And I select key action type: "Send back"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that the assigner did not change if the alert was assigned already
@@ -32,7 +32,7 @@ Feature: 05 SP Alert IC Workflows - 09 - Send back an Under Investigation L1 S&P
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
-    And I assert that following action: "Send Back" is present on Alert Audit Log page
+    And I assert that following action: "Send back" is present on Alert Audit Log page
 
     Examples:
       | user                       | lastBy                     | reason                                            |
@@ -52,7 +52,7 @@ Feature: 05 SP Alert IC Workflows - 09 - Send back an Under Investigation L1 S&P
       | Status          | Under Investigation L1 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Send Back" action is absent or not clickable
+    And I assert that "Send back" action is absent or not clickable
 
     Examples:
       | user                            |

@@ -1950,6 +1950,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.selectFirstNotLockedCase();
     }
+    
+    @When("I continue linking to existing Case by selecting first case")
+    public void iContinueLinkingToExistingCaseBySelectingFirstCase() {
+        if (alertDetailsManualPage == null) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        }
+        alertDetailsManualPage.selectFirstNotLockedCase();
+    }
 
     @When("I continue linking to existing Case with {string} reason on Alert Details Page")
     public void iContinueLinkToExistingCaseWithReasonOnAlertDetPage(String reason) {

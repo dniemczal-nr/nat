@@ -32,7 +32,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further investigation required" is present on Alert Audit Log page
-    And I assert that following action: "False Positive" is present on Alert Audit Log page
+    And I assert that following action: "False positive" is present on Alert Audit Log page
 
     Examples:
       | user                            | lastBy                                |
@@ -51,7 +51,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
       | Status          | Possible True Hit |
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "False Positive" action is absent or not clickable
+    And I assert that "False positive" action is absent or not clickable
 
     Examples:
       | user                          |

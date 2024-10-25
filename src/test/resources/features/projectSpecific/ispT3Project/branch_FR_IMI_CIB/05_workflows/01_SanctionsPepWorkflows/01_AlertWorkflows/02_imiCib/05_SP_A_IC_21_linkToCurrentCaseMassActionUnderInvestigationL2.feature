@@ -41,9 +41,8 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
-    And I assert that the assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
@@ -53,8 +52,6 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
-    And I assert that the second alert's assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page

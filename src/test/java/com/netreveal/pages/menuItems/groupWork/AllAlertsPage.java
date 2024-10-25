@@ -637,17 +637,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void chooseLinkAlertToNewCaseIcon() {
-        Map<String, WebElement> buttons =
-                linkToNewCase.stream()
-                        .filter(FunctionalInterfacesNAT::filterMainAndSpLinkToNewCaseButtonsAllAlerts)
-                        .collect(Collectors.toMap(element -> element.getAttribute("title")
-                                .toLowerCase(), element -> element));
-        System.out.println(buttons);
-        Actions actions = new Actions(driver);
-        actions.moveToElement(buttons.get("link alert(s) to a new case"))
+        WebElement masterButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35\"]"));
+        WebElement slaveButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsWLM_PEP_MyAlertCreateNewCaseLinkAlert_3OneClickEIM_Nutto_MyAlertCreateNewCaseLinkAlert_3140\"]"));
+        Utils.scrollBy(-400, driver); 
+        new Actions(driver)
+                .moveToElement(masterButton)
                 .pause(Duration.ofSeconds(1))
-                .moveToElement(buttons.get("sanction & pep screening"))
-                .click(buttons.get("sanction & pep screening"))
+                .moveToElement(slaveButton)
+                .click(slaveButton)
                 .build()
                 .perform();
     }

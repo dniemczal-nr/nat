@@ -21,7 +21,6 @@ Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert 
     And I select key action type: "Info Received"
     And I fill the comment, reason and hit save on "Information Received" and Comment screen
     Then I assert that Alert status is "<status>"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert

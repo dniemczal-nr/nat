@@ -23,7 +23,7 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
       | Type/Sub-Type   | Sanctions & PEP    |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "Close"
+    And I select key action type: "Close L1"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L1"
     And I assert that the assignee did not change if the alert was assigned already
@@ -36,8 +36,8 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                 | lastBy               | reason                  | action |
-      | 0100871_nm_qa_team_2 | 0100871_nm_qa_team_2 | Match Confirmed Release | Close  |
+      | user                 | lastBy               | reason                  | action   |
+      | 0100871_nm_qa_team_2 | 0100871_nm_qa_team_2 | Match Confirmed Release | Close L1 |
 
   Scenario Outline: Checking if user without enough permissions cannot close an alert
     When I log into NetReveal as "<user>"
@@ -51,7 +51,7 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
       | Status          | QA Review (WLM SP) |
       | Type/Sub-Type   | Sanctions & PEP    |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Close" action is absent or not clickable
+    And I assert that "Close L1" action is absent or not clickable
 
     Examples:
       | user                            |
