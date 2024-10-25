@@ -19,6 +19,8 @@ import javax.xml.xpath.XPathFactory;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -631,8 +633,19 @@ public class TestDataHandler {
         }
     }
 
-
-
+    public static void createFolderIfNotExists(String folderPath) {
+        Path path = Paths.get(folderPath);
+        try {
+            if (Files.notExists(path)) {
+                Files.createDirectories(path);
+                logger.info("Folder created: " + folderPath);
+            } else {
+                logger.info("Folder already exists: " + folderPath);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
 
     public String[] getLineAndRemoveItFromString(String input, int lineNumber) {

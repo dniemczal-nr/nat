@@ -3,35 +3,83 @@ package com.netreveal.support.genAI.support;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.*;
-import org.apache.http.HttpEntity;
-import org.apache.http.client.methods.CloseableHttpResponse;
-import org.apache.http.client.methods.HttpPost;
-import org.apache.http.entity.mime.MultipartEntityBuilder;
-import org.apache.http.entity.ContentType;
-import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
-import org.apache.http.util.EntityUtils;
+//import org.apache.http.HttpEntity;
+//import org.apache.http.client.methods.CloseableHttpResponse;
+//import org.apache.http.client.methods.HttpPost;
+//import org.apache.http.entity.mime.MultipartEntityBuilder;
+//import org.apache.http.entity.ContentType;
+//import org.apache.http.impl.client.CloseableHttpClient;
+//import org.apache.http.impl.client.HttpClients;
+//import org.apache.http.util.EntityUtils;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
-import org.fit.pdfdom.PDFDomTree;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.*;
+import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
 import org.w3c.dom.NodeList;
 
+import javax.xml.namespace.NamespaceContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.*;
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.List;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-
+@Component
 public class DocOperations {
+
+    private String currentSrcFullDocPath;
+    private String currentTocPath;
+    private String documentAbbreviation;
+
+    private static final ConcurrentHashMap<String, DocOperations> instances = new ConcurrentHashMap<>();
+    private static final AtomicInteger idCounter = new AtomicInteger();
+    private final String id;
+
+    private DocOperations(String id) {
+        this.id = id;
+    }
+
+    public void setDocOperationsParameters(String documentAbbreviation) {
+        this.documentAbbreviation = documentAbbreviation;
+        switch (documentAbbreviation) {
+            case "DEL-04":
+                currentSrcFullDocPath = "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/Full DEL-04 html/"
+                        + "DEL-04 WLM Sanctions and PEP Screening Detection Specification.html";
+                currentTocPath = "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/libreoffice_toc_updated_del-04.html";
+                extractDivFromHtmlAndSaveToNewHtml("Table of Contents1", currentSrcFullDocPath, currentTocPath);
+                break;
+            default:
+                throw new IllegalArgumentException("Unexpected documentAbbreviation: " + documentAbbreviation);
+        }
+    }
+
+    public static DocOperations getNewInstance(String docShortName) {
+        String newId = "docOperationsInstance-" + docShortName + "_" + idCounter.incrementAndGet();
+        DocOperations instance = new DocOperations(newId);
+        instances.put(newId, instance);
+        return instance;
+    }
+
+    public static DocOperations getInstanceById(String id) {
+        return instances.get(id);
+    }
+
     public String extractFullTextFromPDF(String filePath) throws IOException {
         PDDocument document = null;
         try {
@@ -72,35 +120,81 @@ public class DocOperations {
         }
     }
 
-
-    public void generateTocHtml(List<String> tocLinks, String outputPath) {
-        StringBuilder html = new StringBuilder();
-        html.append("<html><body><h1>Table of Contents</h1><ul>");
-
-        for (String link : tocLinks) {
-            html.append("<li><a href='").append(link).append("' target='_blank'>").append(link).append("</a></li>");
+    public static String getChapterTitleByTocId(String tocId, Map<String, String> tocMap) {
+        if (tocMap == null || tocId == null) {
+            return null;
         }
+        return tocMap.get(tocId);
+    }
 
-        html.append("</ul></body></html>");
+    public Map<String, String> extractTocIdsFromTocHtml() {
+        try {
+            String tocLibreOfficePrefix = "#__RefHeading___";
+            File inputFile = new File(currentTocPath);
+            org.jsoup.nodes.Document doc = Jsoup.parse(inputFile, "UTF-8");
 
-        try (FileWriter fileWriter = new FileWriter(outputPath)) {
-            fileWriter.write(html.toString());
+            Elements paragraphs = doc.select("p");
+
+            Map<String, String> tocMap = new LinkedHashMap<>();
+
+            for (Element paragraph : paragraphs) {
+                Elements links = paragraph.select("a");
+
+                for (Element link : links) {
+                    String href = link.attr("href");
+                    if (href.contains(tocLibreOfficePrefix)) {
+                        String text = paragraph.text();
+                        href = href.replace(tocLibreOfficePrefix, "");
+                        tocMap.put(href, text);
+                    }
+                }
+            }
+            tocMap.forEach((key, value) -> System.out.println(key + ": " + value));
+            return tocMap;
         } catch (IOException e) {
             e.printStackTrace();
         }
+        return null;
     }
 
-    public static String generateHtmlFromPdf(String pdfFilePath) throws IOException {
-        InputStream inputStream = new FileInputStream(pdfFilePath);
-        PDDocument pdf = PDDocument.load(inputStream);
-        PDFDomTree parser = new PDFDomTree();
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        Writer output = new PrintWriter(baos, true, StandardCharsets.UTF_8);
-        parser.writeText(pdf, output);
-        output.close();
-        pdf.close();
-        String htmlContent = new String(baos.toByteArray(), StandardCharsets.UTF_8);
-        return addHyperlinks(htmlContent);
+    public void replaceAllTocUrlsInHtml(String currentTocPath, String documentAbbreviation, String baseUrl)
+            throws IOException {
+        File input = new File(currentTocPath);
+        org.jsoup.nodes.Document doc = Jsoup.parse(input, "UTF-8");
+        Elements links = doc.select("a[href*='#__RefHeading']");
+
+        for (Element link : links) {
+            String originalHref = link.attr("href");
+            String newHref = baseUrl + "/extract-chapter?documentAbbreviation="
+                    + documentAbbreviation + "&startTocId=" + originalHref;
+            link.attr("href", newHref);
+        }
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(input))) {
+            writer.write(doc.outerHtml());
+        }
+    }
+
+    public String findNextEquivalentChapterTocId(Map<String, String> tocMap, String startChapterTocId) {
+        boolean weFoundStartTocId = false;
+        String startHierarchy = "";
+
+        for (Map.Entry<String, String> entry : tocMap.entrySet()) {
+            String tocId = entry.getKey();
+            String tocText = entry.getValue();
+            if (tocId.equals(startChapterTocId)) {
+                weFoundStartTocId = true;
+                startHierarchy = tocText.split(" ")[0];
+                continue;
+            }
+            if (weFoundStartTocId) {
+                String currentHierarchy = tocText.split(" ")[0];
+                if (!currentHierarchy.startsWith(startHierarchy) || currentHierarchy.equals(startHierarchy)) {
+                    System.out.println(tocId);
+                    return tocId;
+                }
+            }
+        }
+        return null;
     }
 
     public void extractDivFromHtmlAndSaveToNewHtml(String divId, String inputFilePath, String outputFilePath) {
@@ -120,25 +214,40 @@ public class DocOperations {
         }
     }
 
-    public NodeList getNodeListByXpath(org.w3c.dom.Document xmlDoc, String xpathExpression) {
+    public void extractElementFromHtmlAndSaveToNewHtml(
+            String tagName, String attributeName, String attributeValue, String inputFilePath, String outputFilePath) {
         try {
-            XPath xPath = XPathFactory.newInstance().newXPath();
-            return (NodeList) xPath.compile(xpathExpression).evaluate(xmlDoc, XPathConstants.NODESET);
-        } catch (XPathExpressionException e) {
+            org.jsoup.nodes.Document doc = Jsoup.parse(new File(inputFilePath), "UTF-8");
+
+            Elements elements = doc.select(tagName + "[" + attributeName + "=\"" + attributeValue + "\"]");
+
+            if (!elements.isEmpty()) {
+                org.jsoup.nodes.Document outputDoc = org.jsoup.nodes.Document.createShell(doc.baseUri());
+                outputDoc.head().append(doc.head().html());
+
+                for (Element element : elements) {
+                    outputDoc.body().append(element.outerHtml());
+                }
+
+                Files.write(Paths.get(outputFilePath), outputDoc.outerHtml().getBytes());
+                System.out.println("Plik został zapisany.");
+            } else {
+                System.out.println("Nie znaleziono elementów spełniających kryteria.");
+            }
+        } catch (IOException e) {
             e.printStackTrace();
         }
-        return null;
     }
 
-    public void copyPartHtmlDocByTocId(
-            String inputFilePath, String outputFilePath, String startTocId, String endTocId) {
+    public void copyPartOfFullHtmlDocByTocId(
+            String outputFilePath, String startChapterTocId, String endChapterTocId) {
         try {
 
-            org.jsoup.nodes.Document doc = Jsoup.parse(new File(inputFilePath), "UTF-8");
+            org.jsoup.nodes.Document doc = Jsoup.parse(new File(currentSrcFullDocPath), "UTF-8");
             Element startElement = doc.selectXpath(
-                    String.format("//a[contains(@name,'%s')]//ancestor::ol[not(ancestor::ol)]", startTocId)).first();
+                    String.format("//a[contains(@name,'%s')]//ancestor::ol[not(ancestor::ol)]", startChapterTocId)).first();
             Element endElement = doc.selectXpath(
-                    String.format("//a[contains(@name,'%s')]//ancestor::ol[not(ancestor::ol)]", endTocId)).first();
+                    String.format("//a[contains(@name,'%s')]//ancestor::ol[not(ancestor::ol)]", endChapterTocId)).first();
 
             if (startElement == null || endElement == null) {
                 throw new IllegalArgumentException("Nie znaleziono elementów o podanych ID.");
@@ -152,11 +261,11 @@ public class DocOperations {
                 if (element.equals(startElement)) {
                     inRange = true;
                 }
-                if (inRange) {
-                    contentToCopy.append(element.outerHtml());
-                }
                 if (element.equals(endElement)) {
                     break;
+                }
+                if (inRange) {
+                    contentToCopy.append(element.outerHtml());
                 }
             }
 
@@ -169,11 +278,24 @@ public class DocOperations {
             }
 
             newDocument.append("<body>\n");
-            newDocument.append(contentToCopy);
+            if (contentToCopy.toString().trim().isEmpty()) {
+                newDocument.append("<p style='color:red;'>The chapter was not created - check the original DOCX file "
+                        + "to see if the table of contents link correctly directs you to the specified chapter. "
+                        + " If it does not, try to update Table Of Contents in DOCX."
+                        + "\n\nHow to make a 'Table of Contents' update:"
+                        + "\n- open full DOCX documentation in LibreOffice"
+                        + "\n- right click on the 'Table Of Contents' header -> click 'Update Index'"
+                        + "\n- re-save the file as 'HTML Document (Writer) (.html) in a location under the name "
+                        + "\n'<short_document>HtmlFiles' e.g. 'DEL-04HtmlFiles'"
+                        + "\nIf the problem persists - manually check in the original DOCX where clicking on the chapter "
+                        + "\nyou are interested in leads."
+                        + "</p>\n");
+            } else {
+                newDocument.append(contentToCopy);
+            }
             newDocument.append("\n</body>\n");
             newDocument.append("</html>");
 
-            // Zapisz zawartość do nowego pliku
             try (FileWriter writer = new FileWriter(outputFilePath)) {
                 writer.write(newDocument.toString());
             }
@@ -185,24 +307,14 @@ public class DocOperations {
         }
     }
 
-
-    private static org.w3c.dom.Document convertStringToXMLDocument(String xmlString) {
+    public NodeList getNodeListByXpath(org.w3c.dom.Document xmlDoc, String xpathExpression) {
         try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            DocumentBuilder builder = factory.newDocumentBuilder();
-            return builder.parse(new java.io.ByteArrayInputStream(xmlString.getBytes()));
-        } catch (Exception e) {
+            XPath xPath = XPathFactory.newInstance().newXPath();
+            return (NodeList) xPath.compile(xpathExpression).evaluate(xmlDoc, XPathConstants.NODESET);
+        } catch (XPathExpressionException e) {
             e.printStackTrace();
-            return null;
         }
-    }
-
-
-    private static NodeList findNodesByXPath(org.w3c.dom.Document doc, String xpathExpression) throws XPathExpressionException {
-        XPathFactory xpathFactory = XPathFactory.newInstance();
-        XPath xpath = xpathFactory.newXPath();
-        XPathExpression expr = xpath.compile(xpathExpression);
-        return (NodeList) expr.evaluate(doc, XPathConstants.NODESET);
+        return null;
     }
 
     private static String addHyperlinks(String htmlContent) {
@@ -224,38 +336,111 @@ public class DocOperations {
         return result.toString();
     }
 
-    public void createTocInHtml() {
-        String srcFilePath = "./testFiles/forGenAiPurposes/docReadingAssistant"
-                + "/originalDocFiles/DEL-04 WLM Sanctions and PEP Screening Detection Specification.pdf";
-        String descFilePath = "./testFiles/forGenAiPurposes/docReadingAssistant/modifiedDocFiles/DEL-04 WLM test_1.pdf";
-        String tocOutputFilePath = "./testFiles/forGenAiPurposes/docReadingAssistant/modifiedDocFiles/toc.html";
-        extractPagesFromPdf(srcFilePath, descFilePath, 7, 13, 0);
-        start(descFilePath);
+    //public void start(String srcFilePath) {
+    //    String url = "http://localhost:8080/convert-html";
+    //    File pdfFile = new File(srcFilePath);
 
+    //    CloseableHttpClient httpClient = HttpClients.createDefault();
+    //    HttpPost uploadFile = new HttpPost(url);
 
-        System.out.println("HTML file generated.");
+    //    MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+    //    ContentType pdfContentType = ContentType.create("application/pdf");
+    //    builder.addBinaryBody("file", pdfFile, pdfContentType, pdfFile.getName());
+
+    //    HttpEntity multipart = builder.build();
+    //    uploadFile.setEntity(multipart);
+
+    //    try (CloseableHttpResponse response = httpClient.execute(uploadFile)) {
+    //        HttpEntity responseEntity = response.getEntity();
+    //        String responseString = EntityUtils.toString(responseEntity, "UTF-8");
+    //        System.out.println("HTML Content: " + responseString);
+    //    } catch (IOException e) {
+    //        throw new RuntimeException(e);
+    //    }
+    //}
+
+    private static NodeList searchElements(org.w3c.dom.Document doc, String expression) throws Exception {
+        XPathFactory xPathFactory = XPathFactory.newInstance();
+        XPath xpath = xPathFactory.newXPath();
+        xpath.setNamespaceContext(new CustomNamespaceContext());
+
+        XPathExpression expr = xpath.compile(expression);
+        return (NodeList) expr.evaluate(doc, XPathConstants.NODESET);
     }
 
-    public void start(String srcFilePath) {
-        String url = "http://localhost:8080/convert-html";
-        File pdfFile = new File(srcFilePath);
+    public org.w3c.dom.Element findElementWithChildren(org.w3c.dom.Document doc, String expression) throws Exception {
+        NodeList nodes = searchElements(doc, expression);
+        if (nodes.getLength() > 0) {
+            return (org.w3c.dom.Element) nodes.item(0);
+        }
+        return null;
+    }
 
-        CloseableHttpClient httpClient = HttpClients.createDefault();
-        HttpPost uploadFile = new HttpPost(url);
+    public void saveElementToNewFile(String inputFilePath, String outputFilePath, String expression) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            org.w3c.dom.Document doc = builder.parse(new File(inputFilePath));
 
-        MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-        ContentType pdfContentType = ContentType.create("application/pdf");
-        builder.addBinaryBody("file", pdfFile, pdfContentType, pdfFile.getName());
+            org.w3c.dom.Element foundElement = findElementWithChildren(doc, expression);
 
-        HttpEntity multipart = builder.build();
-        uploadFile.setEntity(multipart);
+            if (foundElement != null) {
+                org.w3c.dom.Document newDoc = builder.newDocument();
+                org.w3c.dom.Element newHtml = newDoc.createElement("html");
+                newDoc.appendChild(newHtml);
 
-        try (CloseableHttpResponse response = httpClient.execute(uploadFile)) {
-            HttpEntity responseEntity = response.getEntity();
-            String responseString = EntityUtils.toString(responseEntity, "UTF-8");
-            System.out.println("HTML Content: " + responseString);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+                org.w3c.dom.Element newBody = newDoc.createElement("body");
+                newHtml.appendChild(newBody);
+
+                newBody.appendChild(newDoc.importNode(foundElement, true));
+
+                TransformerFactory transformerFactory = TransformerFactory.newInstance();
+                Transformer transformer = transformerFactory.newTransformer();
+                transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+                transformer.setOutputProperty(OutputKeys.METHOD, "html");
+                DOMSource source = new DOMSource(newDoc);
+                StreamResult result = new StreamResult(new FileOutputStream(outputFilePath));
+                transformer.transform(source, result);
+
+                System.out.println("Output saved to: " + outputFilePath);
+            } else {
+                System.out.println("Element not found.");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static class CustomNamespaceContext implements NamespaceContext {
+        @Override
+        public String getNamespaceURI(String prefix) {
+            switch (prefix) {
+                case "v":
+                    return "urn:schemas-microsoft-com:vml";
+                case "o":
+                    return "urn:schemas-microsoft-com:office:office";
+                case "w":
+                    return "urn:schemas-microsoft-com:office:word";
+                case "dt":
+                    return "uuid:C2F41010-65B3-11d1-A29F-00AA00C14882";
+                case "m":
+                    return "http://schemas.microsoft.com/office/2004/12/omml";
+                default:
+                    return "http://www.w3.org/TR/REC-html40";
+            }
+        }
+
+        @Override
+        public String getPrefix(String namespaceURI) {
+            return null;
+        }
+
+        @Override
+        public Iterator<String> getPrefixes(String namespaceURI) {
+            return null;
         }
     }
 }
+

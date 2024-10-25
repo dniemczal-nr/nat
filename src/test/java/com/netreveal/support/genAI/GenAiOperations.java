@@ -49,7 +49,7 @@ public class GenAiOperations {
 
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
-    private DocOperations docOperations = new DocOperations();
+    private DocOperations docOperations = DocOperations.getNewInstance("");
 
     private static final String API_URL = "https://test-apim-eastus2.azure-api.net/openai-test/";
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";

@@ -13,6 +13,7 @@ import com.netreveal.support.genAI.chatConfig.GenAiConfig;
 import com.netreveal.support.genAI.chatProviders.GenAiChatProvider;
 import com.netreveal.support.genAI.chatProviders.OpenAiProvider;
 import com.netreveal.support.genAI.support.DocOperations;
+import com.netreveal.support.genAI.support.DocsOperationsServer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -163,16 +164,8 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         GenAiChatProvider.setFactory(new OpenAiProvider.Factory());
         genAiChatProvider = GenAiChatProvider.getNewInstance(configFilePath);
         genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFile.getPath(), contextMessage);
-        DocOperations docOperations = new DocOperations();
-        docOperations.copyPartHtmlDocByTocId("./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/"
-                        + "DEL-04 WLM Sanctions and PEP Screening Detection Specification.html",
-                "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/chapterjakis.html",
-                "Toc178951894", "Toc178951895");
-        //docOperations.extractDivFromHtmlAndSaveToNewHtml("Table of Contents1",
-        //        "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/"
-        //        + "DEL-04 WLM Sanctions and PEP Screening Detection Specification.html",
-        //        "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/toc del-04.html");
-
+        DocsOperationsServer docsOperationsServer = new DocsOperationsServer();
+        docsOperationsServer.runServer();
         logger.info("Start your chat with genAI. Type 'exit' to finish.");
         JustLogFullMessageStrategy strategyToLogUserMessage = new JustLogFullMessageStrategy();
 
@@ -192,7 +185,6 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         }
         while (!"exit".equalsIgnoreCase(userMessage));
     }
-
 
     public void chatWithGenAiOld(String contextMessage,
                                  double temperature,
