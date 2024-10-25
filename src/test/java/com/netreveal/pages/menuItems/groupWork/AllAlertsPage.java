@@ -332,9 +332,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             switch (viewName) {
                 case "Generic":
                     waits.waitForElementToBeClickableAndClick(genericViewButton);
+                    utils.waitForTableProcessingToFinish();
                     break;
                 case "Watch List Manager":
                     waits.waitForElementToBeClickableAndClick(watchListManagerViewButton);
+                    utils.waitForTableProcessingToFinish();
                     break;
                 case "Watch List Manager Sanctions":
                     waits.waitForElementToBeClickableAndClick(sanctionsViewButton);
@@ -344,6 +346,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     break;
                 case "CSS Watchlist manager":
                     waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
+                    utils.waitForTableProcessingToFinish();
                     break;
                 default:
                     System.out.println("Available views: Generic, Watch List Manager, Watch List Manager Sanctions, "
