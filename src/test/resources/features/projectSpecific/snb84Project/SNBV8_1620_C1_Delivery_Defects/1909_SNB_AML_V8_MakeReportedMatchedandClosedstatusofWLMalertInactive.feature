@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1909_MakeReportedMatchedAndClosedStatusOfWLMAlertInactive
 
-Feature: Make Reported, Matched and Closed status of WLM alert Inactive
+Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inactive
 
   Background:
     Given I open NetReveal Environment

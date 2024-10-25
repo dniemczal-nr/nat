@@ -4,7 +4,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1813_FixForUploadingDocumentFileTypes
 
-Feature: Fix for uploading document file types
+Feature: SNBV8-1813 - Fix for uploading document file types
 
   Background:
     Given I open NetReveal Environment
