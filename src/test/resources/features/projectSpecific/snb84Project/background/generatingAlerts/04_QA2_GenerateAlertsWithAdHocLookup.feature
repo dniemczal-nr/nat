@@ -42,5 +42,5 @@ Feature: Check if Ad Hoc Lookup works properly
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
       | Subject     | delta_record_flag:Y,subject_name:Sean Williams           |
       | Subject     | delta_record_flag:Y,subject_name:Viktor MEDVEDCHUK     Y |
-      | Subject     | delta_record_flag:Y,subject_name:	Nikola GRUEVSKI        |
-      | Subject     | delta_record_flag:Y,subject_national_id:6278001588865    |
+      | Subject     | delta_record_flag:Y,subject_name:Ioan MURESAN            |
+      | Subject     | delta_record_flag:Y,subject_national_id:16278001588865    |
