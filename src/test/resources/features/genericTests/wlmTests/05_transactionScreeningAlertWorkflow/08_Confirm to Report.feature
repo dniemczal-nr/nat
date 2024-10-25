@@ -6,6 +6,7 @@
 @WlmTs
 @WlmTsAlerts
 @08_ConfirmToReport
+@QuickRegressionAlerts
 
 Feature: WLM - TS - 007 - Alert - Confirm to Report action
 
@@ -17,12 +18,12 @@ Feature: WLM - TS - 007 - Alert - Confirm to Report action
     And I am on Main Menu
     And I open menu item: "WLM->Alerted RT Transactions"
     And I click element by id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
-    And I enter value: "01/06/2024" to text field with Id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
+    And I select today date for field: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
-    And I select key action "Confirm to Report" and reason "See comment" on RBI Alert Details Page
+    And I select key action "Confirm to Report" and reason "See Comment" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Failed Reported" on Alert Details Page
 

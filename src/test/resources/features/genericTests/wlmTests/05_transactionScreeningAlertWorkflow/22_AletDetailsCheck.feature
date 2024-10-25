@@ -1,12 +1,14 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_Pass" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@OOTB_WLM
+#@OOTB_WLM
 @WlmAlerts
 @WlmTs
 @WlmTsAlerts
 @22_AletDetailsCheck
 @screenshot
+#QuickRegressionAlerts
+@ToDo
 
 Feature: WLM - TS - 022 - Alert - Alert Details check
 
@@ -18,7 +20,7 @@ Feature: WLM - TS - 022 - Alert - Alert Details check
     And I am on Main Menu
     And I open menu item: "WLM->Alerted RT Transactions"
     And I click element by id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
-    And I enter value: "01/06/2024" to text field with Id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
+    And I select today date for field: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions

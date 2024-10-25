@@ -7,6 +7,7 @@
 @WlmTfAlerts
 @21_AddNote
 @TESTAUTOAI-628
+@QuickRegressionAlerts
 
 Feature: WLM - TF - 021 - Alert - Add Note
 
@@ -21,7 +22,7 @@ Feature: WLM - TF - 021 - Alert - Add Note
     And I enter value: "AVAL" to trade finance organization unit text field
     And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_ReferenceNumber_E_TEXT_2"
     And I click element by id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
-    And I enter value: "01/06/2024" to text field with Id: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
+    And I select today date for field: "WLMRB_TFBOLookupTransactionsWorklist_1__WLMRB_Work_AlertDateBetween_E_DATE_1__FROM"
     And I click element by id: "Search_spanicon"
     And I enter value: "<status>" to text field with title: "Consolid. Status"
     And I click link with title: "Linked Alerts: ∇"
