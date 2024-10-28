@@ -19,6 +19,7 @@ Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert 
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I select key action type: "Info Received"
+    And I remember assignedBy, assignedTo and lastBy fields
     And I fill the comment, reason and hit save on "Information Received" and Comment screen
     Then I assert that Alert status is "<status>"
     And I assert that the assignee did not change if the alert was assigned already

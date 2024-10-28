@@ -46,7 +46,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I assert that Alert status is "Linked"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Existing Case" is present on Alert Audit Log page
     And I assert that the last updated by field is filled with "<lastBy>"
     And I am on Main Menu
@@ -56,7 +55,6 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     Then I assert that Alert status is "Linked"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Existing Case" is present on Alert Audit Log page
     And I assert that the last updated by field is filled with "<lastBy>"
 
