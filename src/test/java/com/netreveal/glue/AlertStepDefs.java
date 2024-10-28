@@ -6,6 +6,7 @@ import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.pages.other.CddAlertDetailsPage;
 import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -23,6 +24,7 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
+    private CddAlertDetailsPage cddAlertDetailsPage;
     private Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
@@ -53,6 +55,12 @@ public class AlertStepDefs {
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.isAlertIdentifierClickable()).isFalse();
+    }
+
+    @Then("^I assert that score dashboard is present on Cdd Alert Details Page$")
+    public void iAssertThatScoreDashboardIsPresentOnCddAlertDetailsPage() {
+        cddAlertDetailsPage = CddAlertDetailsPage.initCddAlertDetailsPage();
+        cddAlertDetailsPage.checkIfScoreDashboardIsPresent();
     }
 
     @When("^I open AML Alerts Tab on Alert Details Page$")

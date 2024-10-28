@@ -122,6 +122,10 @@ public class Config {
         return getEnvironmentFolderPath() + sAccountTestFilesPath;
     }
 
+    public static String getBatchTestFilesPath() {
+        return sBatchTestFilesFolderPath;
+    }
+
     public static String getCustomerAccountLinkTestFilesPath() {
         return getEnvironmentFolderPath() + sCustomerAccountLinkTestFilesPath;
     }
@@ -381,6 +385,10 @@ public class Config {
             default:
                 return getProperty(sBatchServerPrivateKeyLocalPath, false);
         }
+    }
+
+    public static String getBatchServerPassword() {
+        return getProperty(sBatchServerPassword, false);
     }
 
     public static String getSmbdServerPrivateKeyLocalPath() {

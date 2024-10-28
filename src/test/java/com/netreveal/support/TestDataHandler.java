@@ -281,6 +281,10 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
+    public File getBatchTestFile(String fileName) {
+        return new File(Config.getBatchTestFilesPath() + "/" + fileName);
+    }
+
     public void replaceSequenceInLocalFile(String localFilePath, String localFileName, String oldSequence,
                                            String newSequence) {
         String localTestFilePath = localFilePath + File.separator + localFileName;

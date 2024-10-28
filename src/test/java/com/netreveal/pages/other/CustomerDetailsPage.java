@@ -204,6 +204,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@name,'SCORE')]")
     private WebElement scoreField;
 
+    @FindBy(xpath = "//span[contains(@class, 'refresh')]")
+    private WebElement refreshButton;
+
     @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
     private WebElement dueDate;
 
@@ -246,6 +249,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "(//td[contains(@class, 'RiskModel_Id')]//span)[1]")
     private WebElement riskModelId;
 
+    @FindBy(xpath = "(//td[contains(@class, 'SMConfigurationId')]//span)[1]")
+    private WebElement configurationId;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -254,6 +260,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(riskModelId);
         return riskModelId.getText();
     }
+
+    public String getCustomerConfigurationId() {
+        waits.waitForElementVisibility(configurationId);
+        return configurationId.getText();
+    }
+
     public void clickAddItemButton() {
         waits.waitForElementToBeClickableAndClick(addItemButton);
     }
@@ -822,6 +834,29 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
+    }
+
+    public void rescoreCustomerCddRiskWithReasonAndComment(String reason, String comment) {
+        waits.waitForElementToBeClickableAndClick(rescoreButton);
+        utils.chooseValueFromSelectDropdown(cddRescoringReasonDropdown, reason);
+        scenarioDataContainer.putValue("testComment", utils.getTextWithUniqueTimestamp(comment));
+        cddRescoringCommentFiled.sendKeys(utils.getTextWithUniqueTimestamp(comment));
+        waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
+        cddRescoringSubmitButton.click();
+    }
+
+    public void checkIfLastRescoreAppearedOnCustomerDetailsPage() throws InterruptedException {
+        String rescoreCommentXpath = String.format("//textarea[contains(text(), '%s')]",
+                scenarioDataContainer.getValue("testComment"));
+        for (int i = 0; i < 10; i++) {
+            waits.waitForElementToBeClickableAndClick(refreshButton);
+            waits.waitForSeconds("10");
+            boolean isPresent = utils.isElementPresent(By.xpath(rescoreCommentXpath));
+            if (isPresent) {
+                break;
+            }
+        }
+        waits.waitForElementVisibility(By.xpath(rescoreCommentXpath));
     }
 
     public void adjustCustomerCddRiskWithReason(String reason) {

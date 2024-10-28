@@ -33,11 +33,31 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById("%C%");
     }
 
+    @When("I am searching for customer with id {string} on Customers Page")
+    public void iAmSearchingForCustomerWithIdOnCustomersPage(String customerId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId);
+    }
+
     @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")
     public void iMakeSureThatCustomerHasDifferentRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.getCustomerRiskModelId().equals(scenarioDataContainer
                 .getValue("riskModelCurrentlyInProduction"))).isFalse();
+    }
+
+    @Then("I make sure that customer has the same risk model than currently in production on Customer Details Page")
+    public void iMakeSureThatCustomerHasTheSameRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerRiskModelId().equals(scenarioDataContainer
+                .getValue("riskModelCurrentlyInProduction"))).isTrue();
+    }
+
+    @Then("I make sure that customer has the same configuration than currently in production on Customer Details Page")
+    public void iMakeSureThatCustomerHasTheSameConfigurationThanCurrentlyInProductionOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerConfigurationId().equals(scenarioDataContainer
+                .getValue("cddConfCurrentlyInProdNum"))).isTrue();
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")
@@ -77,6 +97,12 @@ public class BackOfficeStepDefs {
     public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.assureThatInOpenAMLAlertsTabHasAtLeastOneRecord();
+    }
+
+    @When("^I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenCddKycAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openCddKycAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
     @When("^I select alert and choose icon Assign To Me \\(Mass Action\\) on Customers Page$")
@@ -131,6 +157,19 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.rescoreCustomerCddRiskWithReason(reason);
         customerDetailsPage.waitForActionSuccess();
+    }
+
+    @When("I submit customer for rescore with {string} reason and {string} comment on Customer Details Page")
+    public void iSubmitCustomerForRescoreWithReasonAndCommentOnCustomerDetailsPage(String reason, String comment) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.rescoreCustomerCddRiskWithReasonAndComment(reason, comment);
+        customerDetailsPage.waitForActionSuccess();
+    }
+
+    @Then("I assert that last rescore appeared on Customer Details Page")
+    public void iAssertThatLastRescoreAppearedOnCustomerDetailsPage() throws InterruptedException {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.checkIfLastRescoreAppearedOnCustomerDetailsPage();
     }
 
     @When("I adjust the CDD Risk level for Customer with {string} reason on Customer Details Page")
