@@ -31,7 +31,7 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory;
+    public static final String sSvnRealTimeTestMessagesDirectory = "svnRepositoryTestData";
     public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
     public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
             + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";

@@ -296,7 +296,7 @@ public class Config {
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {
-        return sSvnRealTimeTestMessagesDirectory;
+        return getProperty(sSvnRealTimeTestMessagesDirectory,false);
     }
 
     public static String getSvnWatchlistFileDirectory() {
