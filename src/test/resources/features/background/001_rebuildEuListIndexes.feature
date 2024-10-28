@@ -69,4 +69,18 @@ Feature: Watchlist Manager Standard List Rebuild indexes
       | user      |
       | rbi-admin |
 
+  Scenario Outline: Check if User has default Alert Status filter "All Status"
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "WLM->Alerted RT Transactions"
+    And I click element by id: "42146"
+    And I select value: "All Active" from dropdown list with name: "ALERT_STATUS"
+    And I select value: "" from dropdown list with name: "ALERT_SOURCE"
+    And I click element by id: "Save and Perform_spanicon"
+
+    Examples:
+      | user      |
+      | rbi-admin |
+
+
 

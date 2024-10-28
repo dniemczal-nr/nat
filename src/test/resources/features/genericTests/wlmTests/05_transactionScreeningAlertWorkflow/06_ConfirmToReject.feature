@@ -7,7 +7,6 @@
 @WlmTsAlerts
 @06_ConfirmToReject
 @QuickRegressionAlerts
-  @WIP
 
 Feature: WLM - TS - 006 - Alert - Confirm to Reject action
 
