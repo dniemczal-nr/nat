@@ -12,9 +12,7 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -41,9 +39,7 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
       | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | 0100871_nm_l1_local%maker_2   | Investigation Needed | Assign |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
