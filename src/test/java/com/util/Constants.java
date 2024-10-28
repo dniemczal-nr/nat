@@ -31,7 +31,7 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSvnTestUsersDirectory = sSvnTestDataDirectory + "/QA/TestUsers";
-    public static final String sSvnRealTimeTestMessagesDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
+    public static final String sSvnRealTimeTestMessagesDirectory = "svnRepositoryTestData";
     public static final String sSvnCustomersFileDirectory = sSvnTestDataDirectory + "/QA/WLM/ZIC-329";
     public static final String sSvnBatchwatchCustomersFileDirectory = sSvnTestDataDirectory
             + "/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
@@ -109,7 +109,6 @@ public class Constants {
     public static final String sGroupsTestFilesFolderPath = sTestDataFolderPath + "/userGroups";
     public static final String sUsersTestFilesFolderPath = sTestDataFolderPath + "/users";
     public static final String sAttachmentsTestFilesFolderPath = sTestDataFolderPath + "/attachments";
-    public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
 
     //ENVIRONMENT DEPENDENT DATA
@@ -126,6 +125,7 @@ public class Constants {
     public static final String sBatchAlertsHistoryFilesPath = "/batchAlertsHistory";
     public static final String sBatchwatchAlertsHistoryFilesPath = "/batchwatchAlertsHistory";
     public static final String sRtAlertsHistoryFilesPath = "/rtAlertsHistory";
+    public static final String sRealTimeMessagesFolderPath = "/realTimeMessages";
     public static final String sScreenshotsFolderPath = "/errorsScreenshots";
     public static final String sWatchlistTestFilesPath = "/watchlist/worldcheck";
     public static final String sTemporaryDataFolderPath = "/temporaryData";
