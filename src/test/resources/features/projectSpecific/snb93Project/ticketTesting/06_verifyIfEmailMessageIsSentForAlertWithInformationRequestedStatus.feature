@@ -12,12 +12,12 @@ Feature: 06_verifyIfEmailMessageIsSentForAlertWithInformationRequestedStatus
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
-    And I filter results by "Status" column with "New" value
+    And I filter results by "Type/Sub-Type" column with "<typeSubType>" value
+    And I filter results by "Status" column with "<Status>" value
     And I open alert in status "New" on All Alerts Page
-    And I select key action type: "Assign"
+    And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page
-    And I select key action type: "Request Information"
+    And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
@@ -30,5 +30,5 @@ Feature: 06_verifyIfEmailMessageIsSentForAlertWithInformationRequestedStatus
     Then I assert that "Workflow action completed" label is present on All Alerts Page
 
     Examples:
-      | users |alerts|
-      | admin |W%    |
+      | users |alerts| typeSubType           | Status | Action  | Action1             |
+      | admin |W%    | Transaction filtering | New    | Assign  | Request Information |

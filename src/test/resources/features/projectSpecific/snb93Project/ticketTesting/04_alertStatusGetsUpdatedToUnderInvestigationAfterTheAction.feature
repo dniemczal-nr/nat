@@ -12,14 +12,15 @@ Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
+    And I filter results by "Type/Sub-Type" column with "<typeSubType>" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
-    And I select key action type: "Assign"
+    And I open alert in status "<Status>" on All Alerts Page
+    And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page
+    Then I assert that "Workflow action completed" label is present on All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
-    And I assert that Alert status is "Under Investigation"
+    And I assert that Alert status is "<Status1>"
 
     Examples:
-      | users |alerts|
-      | admin |W%    |
+      | users |alerts| typeSubType           | Status | Action  | Status1             |
+      | admin |W%    | Transaction filtering | New    | Assign  | Request Information |
