@@ -11,12 +11,14 @@ Feature: 02_investigationRequiredFromEscalationRequested
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<typeSubType>" value
-    And I filter results by "Status" column with "<Status>" value
-    And I open alert in status "<Status>" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field            | value           |
+      | Date From        | 01/05/2009      |
+      | Alert ID         | %W%             |
+      | Active/Inactive  | Active          |
+      | Status           | New             |
+    And I select the first not locked not assigned alert on All Alert Page
     And I select key action "<Action>" on Alert Details Page
-    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     And I assert that I can see any element with text "Alert ready for treatment"
     And I assert that I can see any element with text "Reassign in absence"
@@ -44,7 +46,7 @@ Feature: 02_investigationRequiredFromEscalationRequested
     And I assert that following domain: "<Domain1>" is present on Alert Audit Log page
     And I select key action type: "<Action2>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I add and save comment on the Reason and Comment page
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page

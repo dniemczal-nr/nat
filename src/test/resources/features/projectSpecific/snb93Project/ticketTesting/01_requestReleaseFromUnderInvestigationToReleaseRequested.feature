@@ -11,10 +11,13 @@ Feature: 01_requestReleaseFromUnderInvestigationToReleaseRequested
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
-        And I am searching for alert with ID "<alerts>" on all alerts page
-        And I filter results by "Type/Sub-Type" column with "<typeSubType>" value
-        And I filter results by "Status" column with "<Status>" value
-        And I open alert in status "New" on All Alerts Page
+        And I am providing and submitting a search criteria on All Alerts:
+          | field            | value           |
+          | Date From        | 01/05/2009      |
+          | Alert ID         | %W%             |
+          | Active/Inactive  | Active          |
+          | Status           | New             |
+        And I select the first not locked not assigned alert on All Alert Page
         And I select key action type: "<Action>"
         And I add and save comment on the Reason and Comment page
         And I select key action type: "<Action1>"
