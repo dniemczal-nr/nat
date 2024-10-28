@@ -247,6 +247,25 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastComment().contains(message)).isTrue();
     }
 
+    @Then("^I assert that following from status: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingFromStatusIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastFromAlertStatus().contains(message)).isTrue();
+    }
+
+    @Then("^I assert that following to status: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingToStatusIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+    }
+
+    @Then("^I assert that following domain: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingDomainIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getDomainAlertStatus().contains(message)).isTrue();
+    }
+
+
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
