@@ -11,9 +11,7 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
     Given I open NetReveal Environment
 
   Scenario: Testing the assign (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0101800_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -37,9 +35,7 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
     And I assert that following action: "Assign" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can assign an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -58,9 +54,7 @@ Feature: 05 SP Alert HO Workflows - 01 - Assign a new S&P alert (key action)
       | 0101800_nm_l1_analyst_maker_1 | 0101800_nm_l1_analyst_maker_2 |
 
   Scenario Outline: Checking if user without relevant permissions cannot assign an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
