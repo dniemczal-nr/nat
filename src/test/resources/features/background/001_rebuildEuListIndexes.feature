@@ -75,7 +75,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I open menu item: "WLM->Alerted RT Transactions"
     And I click element by id: "42146"
     And I select value: "All Active" from dropdown list with name: "ALERT_STATUS"
-    And I select value: "" from dropdown list with name: "ALERT_SOURCE"
+    And I select first value from dropdown list with name: "ALERT_SOURCE"
     And I click element by id: "Save and Perform_spanicon"
 
     Examples:

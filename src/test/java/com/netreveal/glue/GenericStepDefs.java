@@ -375,7 +375,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.name(listName));
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
         Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
-        ddList.selectByIndex(1);
+        ddList.selectByIndex(0);
         iWaitForProcessingEnd();
     }
 
