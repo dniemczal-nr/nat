@@ -192,8 +192,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement mainCustomerNameInput;
     @FindBy(xpath = "//a[contains(@id,'QAReviewAlertButton')][1]")
     private List<WebElement> openForQa;
-    @FindBy(xpath = "//a[contains(@id,'CreateNewCaseLinkAlert')]")
-    private List<WebElement> linkToNewCase;
 
 
     public static AllAlertsPage initAllAlertsPage() {
