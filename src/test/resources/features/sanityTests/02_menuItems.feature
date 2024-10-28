@@ -66,7 +66,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Back Office
                   # Subjects
       | rbi-admin | Back Office                                                              |                                          | is              | is not       |
-      | rbi-admin | Back Office->Subjects->Customers                                         | Search Subjects                          | is              | is           |
+      | rbi-admin | Back Office->Subjects->Customers                                         | Search Entities                          | is              | is           |
       | rbi-admin | Back Office->Subjects->Associated Parties                                | Search Subjects                          | is              | is           |
       | rbi-admin | Back Office->Subjects->Counterparties                                    | Search Subjects                          | is              | is           |
       | rbi-admin | Back Office->Transactions                                                | Search Transactions                      | is              | is           |
