@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can false positive an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value             |
@@ -40,9 +38,7 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
       | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot false positive an alert
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value             |

@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert function
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can close an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                   |
@@ -39,9 +37,7 @@ Feature: 05 SP Alert IC Workflows - 59 - Close a QA Review L2 S&P alert function
       | 0100871_nm_qa_team_1 | 0100871_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot close
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                   |

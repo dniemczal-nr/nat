@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can Release L3 an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -52,9 +50,7 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Other                               |
 
   Scenario Outline: Checking if user without enough permissions cannot release L3
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

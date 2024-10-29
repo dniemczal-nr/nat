@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can send back to L1 an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -43,9 +41,7 @@ Feature: 05 SP Alert IC Workflows - 36 - Send back to L1 an Under Investigation 
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Other                                             |
 
   Scenario Outline: Checking if user without enough permissions cannot send back to L1
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

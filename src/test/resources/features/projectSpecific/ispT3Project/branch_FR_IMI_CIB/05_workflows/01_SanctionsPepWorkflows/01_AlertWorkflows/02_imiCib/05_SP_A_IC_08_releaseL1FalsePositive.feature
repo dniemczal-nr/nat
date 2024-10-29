@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can release l1 an Alert from false positive status (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -41,9 +39,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
       | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | Match Closed as False Positive              |
 
   Scenario Outline: Checking if user without enough permissions cannot perform release L1
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

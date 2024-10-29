@@ -24,9 +24,7 @@ Feature: 05 SP Alert IC Workflows - 22 - Link to existing case mass action on an
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
   Scenario Outline: Checking if user with permissions can link to existing case an Alert (mass action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

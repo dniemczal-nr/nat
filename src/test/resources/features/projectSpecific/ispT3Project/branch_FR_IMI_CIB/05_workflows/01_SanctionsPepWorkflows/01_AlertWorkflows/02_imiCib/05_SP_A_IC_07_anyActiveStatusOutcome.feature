@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 07 - Outcome on any S&P alert functionality
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can perform outcome on match on Assigned Alert
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

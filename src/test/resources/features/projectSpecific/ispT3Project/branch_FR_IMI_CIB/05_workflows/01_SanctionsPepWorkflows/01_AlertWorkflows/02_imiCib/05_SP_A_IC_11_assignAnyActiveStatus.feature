@@ -14,9 +14,7 @@ Feature: 05 SP Alert IC Workflows - 11 - Assign on Any active status S&P alert f
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -45,7 +43,6 @@ Feature: 05 SP Alert IC Workflows - 11 - Assign on Any active status S&P alert f
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        | 0100871_nm_l2_fiuac_ho_1              | False Positive                    | 0100871_nm_l2_fiuac_ho_2              |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_2     | 0100871_nm_l3_aml_officer_1           | Pending                           | 0100871_nm_l3_aml_officer_2           |
       | 0100871_nm_qa_team_1            | 0100871_nm_qa_team_2            | 0100871_nm_qa_team_1                  | Under Investigation L1            | 0100871_nm_qa_team_2                  |
-#      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_2   | 0100871_nm_l1_analyst_maker_1         | Linked                            | 0100871_nm_l1_analyst_maker_2         |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_2 | 0100871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                | 0100871_nm_l1_analyst_checker_2       |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_2      | 0100871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           | 0100871_nm_l1_supervisor_2            |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        | 0100871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           | 0100871_nm_l2_fiuac_ho_2              |

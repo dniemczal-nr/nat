@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign to L3 investigator an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                             |
@@ -39,9 +37,7 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to l3 investigator
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                             |

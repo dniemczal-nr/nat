@@ -12,9 +12,7 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can 'Assign to me' an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -38,9 +36,7 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
       | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

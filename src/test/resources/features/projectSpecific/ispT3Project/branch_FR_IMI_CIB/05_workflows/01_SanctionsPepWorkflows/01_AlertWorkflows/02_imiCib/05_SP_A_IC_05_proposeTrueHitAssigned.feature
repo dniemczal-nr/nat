@@ -12,9 +12,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
 
   Scenario Outline: Checking if user with permissions can propose true hit on S&P Alert (key action)
     # Log in as NM L1 Analyst Maker2 (just to be sure that the first user is different than current)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -46,9 +44,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | Suspected Match | Possible true hit |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

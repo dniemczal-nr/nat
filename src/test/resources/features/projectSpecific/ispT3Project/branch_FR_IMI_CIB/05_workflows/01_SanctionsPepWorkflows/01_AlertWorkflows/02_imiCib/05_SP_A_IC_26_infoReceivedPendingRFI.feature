@@ -12,14 +12,12 @@ Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert 
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can perform Info received on an Alert (key action)
-    When I log into NetReveal as "<user>"
+    When I log in as "<user>" and navigate to All alerts page
     And I read the alert ID from the file "<filename>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
-    And I select key action type: "Info Received"
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select key action type: "Info Received"
     And I fill the comment, reason and hit save on "Information Received" and Comment screen
     Then I assert that Alert status is "<status>"
     And I assert that the assignee did not change if the alert was assigned already
@@ -54,9 +52,7 @@ Feature: 05 SP Alert IC Workflows - 26 - Info received on Pending RFI S&P alert 
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amltoescFrL1L3S      | To Be Escalated From L1 To L3 (S) |
 
   Scenario Outline: Checking if user without enough permissions cannot receive information on an alert
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
