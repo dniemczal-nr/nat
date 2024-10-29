@@ -6,7 +6,7 @@
 @screenshot
 
 Feature: 10_orgUnitTesting
-  Background:
+  Background: I check org units
     Given I open NetReveal Environment
 
   Scenario Outline: Check if a given user can sign in to netreveal
