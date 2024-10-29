@@ -18,7 +18,9 @@ Feature: 02_investigationRequiredFromEscalationRequested
       | Active/Inactive  | Active          |
       | Status           | New             |
     And I select the first not locked not assigned alert on All Alert Page
+      #MAKING ASSIGN ACTION ON ALERT
     And I select key action "<Action>" on Alert Details Page
+    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     And I assert that I can see any element with text "Alert ready for treatment"
     And I assert that I can see any element with text "Reassign in absence"
@@ -32,6 +34,7 @@ Feature: 02_investigationRequiredFromEscalationRequested
     Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    #MAKING REQUEST ESCALATION ACTION ON ALERT
     When I hove over Key Actions button
     And I select key action type: "<Action1>"
     And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
@@ -44,6 +47,7 @@ Feature: 02_investigationRequiredFromEscalationRequested
     Then I assert that following from status: "<AuditFromStatus1>" is present on Alert Audit Log page
     Then I assert that following to status: "<AuditToStatus1>" is present on Alert Audit Log page
     And I assert that following domain: "<Domain1>" is present on Alert Audit Log page
+    #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
     And I select key action type: "<Action2>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page

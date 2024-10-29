@@ -18,8 +18,11 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
       | Active/Inactive  | Active          |
       | Status           | New             |
     And I select the first not locked not assigned alert on All Alert Page
+    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "<Action>"
+    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
+    #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"

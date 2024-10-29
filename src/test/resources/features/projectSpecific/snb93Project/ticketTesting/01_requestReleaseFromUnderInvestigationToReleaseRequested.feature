@@ -18,8 +18,11 @@ Feature: 01_requestReleaseFromUnderInvestigationToReleaseRequested
           | Active/Inactive  | Active          |
           | Status           | New             |
         And I select the first not locked not assigned alert on All Alert Page
+        #MAKING ASSIGN ACTION ON ALERT
         And I select key action type: "<Action>"
+        And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page
+        #MAKING REQUEST RELEASE ACTION ON ALERT
         And I select key action type: "<Action1>"
         And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
         And I add and save comment on the Reason and Comment page staying on the current Alert
