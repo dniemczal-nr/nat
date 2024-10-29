@@ -25,3 +25,5 @@ Feature: 10_orgUnitTesting
       | SNBM  | SNB SSS Main       |Main SNB SSS Group                                                  |N|
       | SNBSSS| SNB SSS            |Customized SNB Top level Group                                      |N|
       | SNBDUB| Dubai              |Dubai                                                               |N|
+
+    Examples:
