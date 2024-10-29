@@ -26,5 +26,5 @@ Feature: 01_requestReleaseFromUnderInvestigationToReleaseRequested
         And I assert that Workflow completion success message is visible on Confirmation page
 
         Examples:
-          | users |alerts| typeSubType           | Status | Action  | Action1         |
-          | admin |W%    | Transaction filtering | New    | Assign  | Request Release |
+          | users | Action  | Action1         |
+          | admin | Assign  | Request Release |

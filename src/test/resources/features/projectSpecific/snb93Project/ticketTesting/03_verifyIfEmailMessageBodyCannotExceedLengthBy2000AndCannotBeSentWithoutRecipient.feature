@@ -34,5 +34,5 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | users |alerts| typeSubType           | Status | Action  | Action1             |
-      | admin |W%    | Transaction filtering | New    | Assign  | Request Information |
+      | users | Action  | Action1             |
+      | admin | Assign  | Request Information |

@@ -1,7 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature8 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-#http://snb93nds.dev.ui.1.fs.caws.local:9080/netreveal/login.do
-
 @Background
 @TestOnDemand102
 @SNBFeature8

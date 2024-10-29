@@ -25,5 +25,5 @@ Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
     And I assert that Alert status is "<Status1>"
 
     Examples:
-      | users |alerts| typeSubType           | Status | Action  | Status1             |
-      | admin |W%    | Transaction filtering | New    | Assign  | Under Investigation |
+      | users | Action  | Status1             |
+      | admin | Assign  | Under Investigation |

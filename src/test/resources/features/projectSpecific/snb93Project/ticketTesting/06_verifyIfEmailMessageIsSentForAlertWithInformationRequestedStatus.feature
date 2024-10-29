@@ -33,5 +33,5 @@ Feature: 06_verifyIfEmailMessageIsSentForAlertWithInformationRequestedStatus
     Then I assert that "Workflow action completed" label is present on All Alerts Page
 
     Examples:
-      | users |alerts| typeSubType           | Status | Action  | Action1             |
-      | admin |W%    | Transaction filtering | New    | Assign  | Request Information |
+      | users | Action  | Action1             |
+      | admin | Assign  | Request Information |
