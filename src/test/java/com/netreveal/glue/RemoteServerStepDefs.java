@@ -175,6 +175,18 @@ public class RemoteServerStepDefs {
         scenarioDataContainer.putValue("endofday", endOfday.trim());
     }
 
+    @When("I read and store the latest endofday from envelope log files from BATCH server")
+    public void iReadAndStoreTheLatestEndofdayFromEnvelopeLogFilesFromBatchServer() throws SftpException {
+        String endOfDay = remoteServerOperations.getLatestEndofdayFromEnvelopeLogFiles();
+        scenarioDataContainer.putValue("envelopeEndofday", endOfDay);
+    }
+
+    @When("I increment the latest endofday from envelope log files by one")
+    public void iIncrementTheLatestEndofdayFromEnvelopeLogFilesByOne() {
+        String endOfDayPlusOne = remoteServerOperations.incrementDateByOne();
+        scenarioDataContainer.putValue("envelopEndofdayPlusOne", endOfDayPlusOne);
+    }
+
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "
             + "files directory")
     public void iGetFileFromRemoteServerDirectoryAndSaveItInLocalTestFilesDirectory(String filename,

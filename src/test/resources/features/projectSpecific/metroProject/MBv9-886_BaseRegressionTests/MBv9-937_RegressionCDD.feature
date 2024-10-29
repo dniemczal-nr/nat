@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_CDD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-@MetroBaseRegression_CDD
+#@MetroBaseRegression_CDD
 @MBv9-886
 @MBv9-937
 
@@ -99,10 +99,17 @@ Feature: Regression testing CDD
       | user  | messageName           | customerId  |
       | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
 
+  @MetroBaseRegression_CDD
   Scenario Outline: Batch Rescore
     When I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    And I put test file "<directory>/<fileName>" into a waiting folder
+    #And I put test file "<directory>/<fileName>" into a waiting folder
+    And I read and store the latest endofday from envelope log files from BATCH server
+    And I increment the latest endofday from envelope log files by one
+    # adding this date on the beggining of the file?
+    And I rename all files in "MBv9-937" local batch directory by adding incremented endofday
+    And I pack all files in "MBv9-937" local batch directory into Envelope Zip File
+
 
     Examples:
       | directory | fileName              |

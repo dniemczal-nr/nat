@@ -13,10 +13,13 @@ import java.io.*;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
 import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -63,6 +66,62 @@ public class TestDataHandler {
             return getXmlNodesListByTagName("rfrecordspec", rootElement);
         } catch (ParserConfigurationException | IOException | SAXException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public void renameAllFilesInDirectory(String directoryName) {
+        String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File directory = new File(path);
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile()) {
+                    String fileName = file.getName();
+                    int underscoreIndex = fileName.indexOf('_');
+
+                    if (underscoreIndex != -1) {
+                        String newFileName = fileName.substring(0, underscoreIndex + 1)
+                                + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                                + fileName.substring(underscoreIndex + 1);
+
+                        Path source = file.toPath();
+                        Path destination = new File(directory, newFileName).toPath();
+
+                        try {
+                            // Rename the file
+                            Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void packAllFilesInTheDirectory(String directoryName) throws IOException {
+        String zipFileName = "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip";
+        String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File directory = new File(path);
+        File zipFile = new File(path, zipFileName);
+        FileOutputStream fos = new FileOutputStream(zipFile);
+        ZipOutputStream zos = new ZipOutputStream(fos);
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile() && !file.getName().equals(zipFileName)) {
+                    FileInputStream fis = new FileInputStream(file);
+                    ZipEntry zipEntry = new ZipEntry(file.getName());
+                    zos.putNextEntry(zipEntry);
+
+                    byte[] bytes = new byte[1024];
+                    int length;
+                    while ((length = fis.read(bytes)) >= 0) {
+                        zos.write(bytes, 0, length);
+                    }
+                    zos.closeEntry();
+                }
+            }
         }
     }
 

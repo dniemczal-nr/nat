@@ -13,6 +13,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -37,6 +38,16 @@ public class TestFilesStepDefs {
                 scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         scenarioDataContainer.putValue(EntityType.CUSTOMER.getGenericFileDescription(), newFileName);
+    }
+
+    @When("I pack all files in {string} local batch directory into Envelope Zip File")
+    public void iPackAllFilesInLocalBatchDirectoryIntoEnvelopeZipFile(String directoryName) throws IOException {
+        testDataHandler.packAllFilesInTheDirectory(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by adding incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByAddingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectory(directoryName);
     }
 
     @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
