@@ -9,6 +9,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -212,9 +213,9 @@ public class DatabaseStepDefs {
     }
 
     @When("I fetch orgunits from the database")
-    public void iFetchOrgunitsFromTheDatabase() {
+    public void iFetchOrgunitsFromTheDatabase() throws SQLException {
         databaseDataHandler = DatabaseDataHandler.getInstance();
-        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
+        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.setOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 

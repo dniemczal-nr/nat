@@ -537,8 +537,22 @@ public class DatabaseDataHandler {
         return orgunits;
     }
 
-    public void setOrgunits(HashSet<Orgunit> orgunits) {
-        this.orgunits = orgunits;
+    public HashSet<Orgunit> setOrgunits() throws SQLException {
+        String query = "select ORGUNIT_CODE,NAME,DESCRIPTION,DELETED from organization_units";
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        HashSet<Orgunit> orgunits = new HashSet<Orgunit>();
+        while (resultSet.next()) {
+            orgunits.add(new Orgunit(
+                            resultSet.getString("ORGUNIT_CODE"),
+                            resultSet.getString("NAME"),
+                            resultSet.getString("DESCRIPTION"),
+                            resultSet.getString("DELETED")
+                    )
+            );
+        }
+        return orgunits;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
