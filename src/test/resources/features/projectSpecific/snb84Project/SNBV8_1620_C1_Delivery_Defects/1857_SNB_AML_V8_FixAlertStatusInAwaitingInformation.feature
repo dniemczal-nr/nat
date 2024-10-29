@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformation
 
-Feature: Fix alert status in Awaiting Information
+Feature: SNBV8-1857 - Fix alert status in Awaiting Information
 
   Background:
     Given I open NetReveal Environment
