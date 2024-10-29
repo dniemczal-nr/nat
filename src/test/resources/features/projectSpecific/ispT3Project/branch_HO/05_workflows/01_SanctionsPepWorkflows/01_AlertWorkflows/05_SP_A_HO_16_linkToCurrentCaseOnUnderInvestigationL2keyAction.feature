@@ -11,8 +11,7 @@ Feature: 05 SP Alert HO Workflows - 16 - Link to Current Case on an Under Invest
     Given I open NetReveal Environment
 
   Scenario: Testing the Link to Current Case on an Under Investigation L2 alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_l2_fiuac_ho_1"
-    And I am on Main Menu
+    When I log in as "0101800_nm_l2_fiuac_ho_1" and navigate to All alerts page
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new WLM case with following data and save
       | field             | value              |
@@ -81,9 +80,7 @@ Feature: 05 SP Alert HO Workflows - 16 - Link to Current Case on an Under Invest
       | 0101800_nm_l2_fiuac_ho_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Link to New Case on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

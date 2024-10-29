@@ -11,9 +11,7 @@ Feature: 05 SP Alert HO Workflows - 22 - Release L2 on an Under Investigation L2
     Given I open NetReveal Environment
 
   Scenario: Testing the Release L2 on an Under Investigation L2 alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_l2_fiuac_ho_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0101800_nm_l2_fiuac_ho_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -49,9 +47,7 @@ Feature: 05 SP Alert HO Workflows - 22 - Release L2 on an Under Investigation L2
     And I assert that following action: "Release L2" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform Release L2 on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -69,9 +65,7 @@ Feature: 05 SP Alert HO Workflows - 22 - Release L2 on an Under Investigation L2
       | 0101800_nm_l2_fiuac_ho_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Release L2 on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

@@ -11,9 +11,7 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
     Given I open NetReveal Environment
 
   Scenario: Testing the Request info on an active alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0101800_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -37,9 +35,7 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
     And I assert that following action: "Request Info" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform Request info on an active Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -73,9 +69,7 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
 
 
   Scenario Outline: Checking if user without relevant permissions or from the incorrect status cannot perform Unlink on a Linked Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
