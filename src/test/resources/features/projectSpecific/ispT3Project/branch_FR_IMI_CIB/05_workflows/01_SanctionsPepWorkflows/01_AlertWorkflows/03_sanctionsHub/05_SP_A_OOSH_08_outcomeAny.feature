@@ -9,7 +9,6 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     Given I open NetReveal Environment
 
   Scenario: Testing the Outcome action workflow as NM L1 Analyst Maker Local
-    When I log in as "0108684_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

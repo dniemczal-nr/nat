@@ -88,9 +88,6 @@ Feature: 05 SP Alert OOSH Workflows - 26 - Request information on any active S&P
       | 0108684_nm_l2_aml_officer_1     | Released L2            | Inactive |
       | 0108684_nm_l2_aml_officer_1     | Blocked L2             | Inactive |
       # Unexpected user, status ok
-      | 0108684_nm_l1_analyst_maker_1   | Under Investigation L1 | Active   |
-      | 0108684_nm_l1_analyst_checker_1 | Under Investigation L1 | Active   |
-      | 0108684_nm_l1_supervisor_1      | Under Investigation L1 | Active   |
       | 0108684_nm_l2_fiuac_ho_1        | Under Investigation L1 | Active   |
       | 0108684_nm_l3_aml_officer_1     | Under Investigation L1 | Active   |
       

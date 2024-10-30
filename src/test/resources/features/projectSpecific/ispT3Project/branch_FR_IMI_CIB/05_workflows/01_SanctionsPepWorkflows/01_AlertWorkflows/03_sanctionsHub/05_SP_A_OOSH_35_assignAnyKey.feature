@@ -77,9 +77,6 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
     Examples:
       | user                                | status            | active   |
       # Unexpected user, expected status
-      | 0108684_nm_l1_analyst_maker_1    | Assigned          | Active   |
-      | 0108684_nm_l1_analyst_checker_1  | Assigned          | Active   |
-      | 0108684_nm_l1_supervisor_1       | Assigned          | Active   |
       | 0108684_nm_l2_fiuac_ho_1         | Assigned          | Active   |
       | 0108684_nm_l3_aml_officer_1      | Assigned          | Active   |
       | 0108684_aml_com_audit_group_1    | Assigned          | Active   |

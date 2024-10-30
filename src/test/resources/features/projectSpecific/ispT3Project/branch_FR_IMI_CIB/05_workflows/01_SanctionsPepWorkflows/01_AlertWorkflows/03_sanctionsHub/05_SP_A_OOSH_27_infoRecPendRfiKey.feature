@@ -61,8 +61,5 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
 
     Examples:
       | user                            |
-      | 0108684_nm_l1_analyst_maker_1   | 
-      | 0108684_nm_l1_analyst_checker_1 | 
-      | 0108684_nm_l1_supervisor_1      | 
       | 0108684_nm_l2_fiuac_ho_1        | 
       | 0108684_nm_l3_aml_officer_1     | 

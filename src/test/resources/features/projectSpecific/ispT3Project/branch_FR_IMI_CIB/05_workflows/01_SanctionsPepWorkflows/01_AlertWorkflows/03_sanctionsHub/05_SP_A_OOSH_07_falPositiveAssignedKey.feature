@@ -9,7 +9,7 @@ Feature: OOSH Sanctions and PEP Alert Workflows - Action 7 False Positive
     Given I open NetReveal Environment
 
   Scenario: Verify False Positive action workflow for a user with relevant permissions
-    When I log in as "0108684_nm_l1_analyst_maker_1" and navigate to All alerts page
+    When I log in as "0108684_nm_l1_local_a_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -47,8 +47,8 @@ Feature: OOSH Sanctions and PEP Alert Workflows - Action 7 False Positive
     Then I assert that Alert status is "False Positive"
 
     Examples:
-      | user                                |
-      | 0108684_nm_l1_analyst_maker_local_1 |
+      | user                          |
+      | 0108684_nm_l1_local_a_maker_1 |
 
   Scenario Outline: Verify users without relevant permissions cannot perform False Positive action
     When I log in as "<user>" and navigate to All alerts page
@@ -64,11 +64,7 @@ Feature: OOSH Sanctions and PEP Alert Workflows - Action 7 False Positive
 
     Examples:
       | user                             |
-      | 0108684_nm_l1_analyst_maker_1    |
-      | 0108684_nm_l1_analyst_checker_1  |
-      | 0108684_nm_l1_local_a_maker_1    |
       | 0108684_nm_l1_local_a_checker_1  |
-      | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |

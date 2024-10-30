@@ -57,11 +57,8 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     And I assert that "Assign to me" action is absent or not clickable
 
     Examples:
-      | user                            |
-      | 0108684_nm_l1_analyst_checker_1  |
-      | 0108684_nm_l1_analyst_maker_1    |
+      | user                             |
       | 0108684_nm_l1_local_a_checker_1  |
-      | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |

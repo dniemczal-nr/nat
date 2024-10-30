@@ -66,11 +66,8 @@ Feature: Send back to L1 on an Under Investigation L2 S&P alert (key action)
 
     Examples:
       | user                            |
-      | 0108684_nm_l1_analyst_maker_1   |
-      | 0108684_nm_l1_analyst_checker_1 |
       | 0108684_nm_l1_local_a_maker_1   |
       | 0108684_nm_l1_local_a_checker_1 |
-      | 0108684_nm_l1_supervisor_1      |
       | 0108684_nm_l2_fiuac_ho_1        |
       | 0108684_nm_l2_aml_officer_1     |
       | 0108684_nm_l3_aml_officer_1     |

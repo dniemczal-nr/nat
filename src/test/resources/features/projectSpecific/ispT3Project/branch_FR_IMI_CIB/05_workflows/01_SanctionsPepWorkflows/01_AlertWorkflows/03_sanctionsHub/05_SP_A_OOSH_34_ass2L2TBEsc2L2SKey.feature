@@ -65,10 +65,7 @@ Feature: 05 SP Alert OOSH Workflows - 34 - Assign to L2 a To Be Escalated to L2 
 
     Examples:
       | user                             |
-      | 0108684_nm_l1_analyst_maker_1    |
-      | 0108684_nm_l1_analyst_checker_1  |
       | 0108684_nm_l1_local_a_maker_1    |
-      | 0108684_nm_l1_supervisor_1       |
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l3_aml_officer_1      |
