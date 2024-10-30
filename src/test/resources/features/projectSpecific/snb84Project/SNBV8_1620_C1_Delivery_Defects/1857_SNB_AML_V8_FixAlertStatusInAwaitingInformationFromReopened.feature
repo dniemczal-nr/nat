@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformationFromReopened
 
-Feature: Fix alert status in Reopened
+Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
 
   Background:
     Given I open NetReveal Environment

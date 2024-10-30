@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1786_RemoveHyphenFromPhoneNumberPrefix
 
-Feature: Remove Hyphen from Phone Number prefix
+Feature: SNBV8-1786 - Remove Hyphen from Phone Number prefix
 
   Background:
     Given I open NetReveal Environment
