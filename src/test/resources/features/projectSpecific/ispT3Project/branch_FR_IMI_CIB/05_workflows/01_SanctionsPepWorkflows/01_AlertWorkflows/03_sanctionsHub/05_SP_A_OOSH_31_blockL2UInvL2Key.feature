@@ -8,9 +8,7 @@ Feature: Block L2 on an Under Investigation L2 S&P alert (key action)
     Given I open NetReveal Environment
 
   Scenario: Testing the Block L2 on an Under Investigation L2 alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l2_aml_officer_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_l2_aml_officer_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -34,9 +32,7 @@ Feature: Block L2 on an Under Investigation L2 S&P alert (key action)
     And I assert that following action: "Block L2" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform Block L2 on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -54,9 +50,7 @@ Feature: Block L2 on an Under Investigation L2 S&P alert (key action)
       | 0108684_nm_l2_aml_officer_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Block L2 on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

@@ -9,9 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 10 - QA Review on a Released L1 S&P alert 
     Given I open NetReveal Environment
 
   Scenario: Testing the QA Review (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_qa_team_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -34,9 +32,7 @@ Feature: 05 SP Alert OOSH Workflows - 10 - QA Review on a Released L1 S&P alert 
     And I assert that following action: "QA Review" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can QA Review a Released L1 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -54,9 +50,7 @@ Feature: 05 SP Alert OOSH Workflows - 10 - QA Review on a Released L1 S&P alert 
       | 0108684_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot QA Review a Released L1 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

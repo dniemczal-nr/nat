@@ -9,9 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     Given I open NetReveal Environment
 
   Scenario: Testing the assign to me (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_l1_local_a_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -30,9 +28,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
     And I assert that following action: "Assign to me" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform 'assign to me' (key action) on an Alert 
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -49,9 +45,7 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
       | 0108684_nm_l1_local_a_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform 'assign to me' (key action) on an alert 
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

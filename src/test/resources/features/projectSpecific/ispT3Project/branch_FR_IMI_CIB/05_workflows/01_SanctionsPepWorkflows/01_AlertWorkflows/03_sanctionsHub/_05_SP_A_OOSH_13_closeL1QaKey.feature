@@ -9,9 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 13 - Close L1 on a QA Review S&P alert (ke
     Given I open NetReveal Environment
 
   Scenario: Testing the Close L1 workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_qa_team_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value              |
@@ -34,9 +32,7 @@ Feature: 05 SP Alert OOSH Workflows - 13 - Close L1 on a QA Review S&P alert (ke
     And I assert that following action: "Close L1" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can Close L1 a QA Review Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value              |
@@ -54,9 +50,7 @@ Feature: 05 SP Alert OOSH Workflows - 13 - Close L1 on a QA Review S&P alert (ke
       | 0108684_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot Close L1 a QA Review Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value              |

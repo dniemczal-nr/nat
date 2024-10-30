@@ -8,10 +8,8 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
     Given I open NetReveal Environment
 
   Scenario: Testing the Info Received on a Pending RFI (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0108684_nm_l2_aml_officer_1"
+    When I log in as "0108684_nm_l2_aml_officer_1" and navigate to All alerts page
     And I read the alert ID from the file "requestInfoMain.txt"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I remember assignedBy, assignedTo and lastBy fields
@@ -29,10 +27,8 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
 
 
   Scenario Outline: Checking if user with relevant permissions can perform Info Received on a Pending RFI Alert (key action)
-    When I log into NetReveal as "<user>"
+    When I log in as "<user>" and navigate to All alerts page
     And I read the alert ID from the file "<filename>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I select key action type: "Info Received"
@@ -57,10 +53,8 @@ Feature: 05 SP Alert OOSH Workflows - 27 - Info Received on Pending RFI S&P aler
       | 0108684_nm_l1_local_a_maker_1    | Under Investigation L2    | UnderInvestigationL21.txt |
   
   Scenario Outline: Checking if user without relevant permissions cannot perform Info Received on a Linked Alert (key action)
-    When I log into NetReveal as "<user>"
+    When I log in as "<user>" and navigate to All alerts page
     And I read the alert ID from the file "New2.txt"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that "Info Received" action is absent or not clickable

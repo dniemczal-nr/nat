@@ -78,9 +78,7 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
       | 0108684_nm_l2_aml_officer_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Link to New Case on an Under Investigation L2 Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -89,7 +87,7 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Link to Existing Case" action is absent or not clickable
+    And I assert that "Link to Current Case" action is absent or not clickable
 
     Examples:
       | user                             |

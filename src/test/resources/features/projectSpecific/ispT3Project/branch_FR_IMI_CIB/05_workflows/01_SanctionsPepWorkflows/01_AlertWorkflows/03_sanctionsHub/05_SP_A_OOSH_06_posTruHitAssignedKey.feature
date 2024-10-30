@@ -9,9 +9,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
     Given I open NetReveal Environment
 
   Scenario: Testing the Possible true hit (key action) workflow as NM L1 Analyst Maker user
-    When I log into NetReveal as "0108684_nm_l1_local_a_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_l1_local_a_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -34,9 +32,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
     And I assert that following action: "Possible true hit" is present on Alert Audit Log page
 
   Scenario Outline: Checking if NM L1 Analyst Maker user can perform Possible true hit on an Assigned Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -54,9 +50,7 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
       | 0108684_nm_l1_local_a_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Possible true hit on an Assigned Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

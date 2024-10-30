@@ -9,9 +9,7 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     Given I open NetReveal Environment
 
   Scenario: Testing the Outcome action workflow as NM L1 Analyst Maker Local
-    When I log into NetReveal as "0108684_nm_l1_analyst_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0108684_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -33,9 +31,7 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     And I assert that following action: "Outcome" is present on Alert Audit Log page
 
   Scenario Outline: Testing the Outcome action workflow for users with permissions on various active statuses
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
