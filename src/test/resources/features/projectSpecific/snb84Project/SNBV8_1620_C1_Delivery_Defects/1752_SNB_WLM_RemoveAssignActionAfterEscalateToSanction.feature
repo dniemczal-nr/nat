@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1752_SNB_WLM_RemoveAssignActionAfterEscalateToSanction
 
-Feature: Remove Assign action after Escalate to Sanction is performed by Ops supervisor
+Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is performed by Ops supervisor
 
   Background:
     Given I open NetReveal Environment

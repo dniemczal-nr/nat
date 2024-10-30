@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1857_FixAlertStatusInAwaitingInformation
 
-Feature: Fix alert status in Awaiting Information
+Feature: SNBV8-1857 - Fix alert status in Awaiting Information
 
   Background:
     Given I open NetReveal Environment
@@ -29,6 +29,7 @@ Feature: Fix alert status in Awaiting Information
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
     When I navigate to Alert Management on Alert Details Page
     And I logout
+
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

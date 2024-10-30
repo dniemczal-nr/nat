@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1900_FixCustomerPEPStatusFieldOnAllAlertsScreen
 
-Feature: Fix Customer PEP status field on All Alerts Screen
+Feature: SNBV8-1900 - Fix Customer PEP status field on All Alerts Screen
 
   Background:
     Given I open NetReveal Environment

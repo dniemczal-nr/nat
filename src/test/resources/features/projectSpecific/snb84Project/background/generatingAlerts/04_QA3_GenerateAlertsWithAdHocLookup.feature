@@ -22,23 +22,24 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
+      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.      |
+      | Subject     | delta_record_flag:Y,subject_name:Marie Jones-Bull      Y |
+      | Subject     | delta_record_flag:Y,subject_name:Artur Ditschlerin B.Eng. |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_national_id:02921353655920 |
+      | Subject     | delta_record_flag:Y,subject_national_id:18984849451035   |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:Adam Hilton             |
-      | Subject     | delta_record_flag:Y,subject_name:Adam Hilton             |
-      | Subject     | delta_record_flag:Y,subject_name:Adam Hilton             |
-      | Subject     | delta_record_flag:Y,subject_name:Adam Hilton             |
-      | Subject     | delta_record_flag:Y,subject_name:Adam Hilton             |
+      | Subject     | delta_record_flag:Y,subject_name:Bethan Kent-Byrne       |
+      | Subject     | delta_record_flag:Y,subject_name:Mandy Davies-Shaw       |
+      | Subject     | delta_record_flag:Y,subject_name:Terence Saunders	       |
+      | Subject     | delta_record_flag:Y,subject_national_id:56435            |
+      | Subject     | delta_record_flag:Y,subject_national_id:56446            |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:George Chambers         |
-      | Subject     | delta_record_flag:Y,subject_name:George Chambers         |
-      | Subject     | delta_record_flag:Y,subject_name:George Chambers         |
-      | Subject     | delta_record_flag:Y,subject_name:George Chambers         |
-      | Subject     | delta_record_flag:Y,subject_name:George Chambers         |
+      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
+      | Subject     | delta_record_flag:Y,subject_name:Eric Kambs-Tröst        |
+      | Subject     | delta_record_flag:Y,subject_name:pani Nela Pachla        |
+      | Subject     | delta_record_flag:Y,subject_national_id:09752484788943   |
+      | Subject     | delta_record_flag:Y,subject_national_id:57243559678517   |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
       | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
