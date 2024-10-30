@@ -6,10 +6,9 @@
 @screenshot
 
 Feature: 10_orgUnitTesting
-  Background: I check org units
+  Background:
     Given I open NetReveal Environment
-
-  Scenario Outline: Check if a given user can sign in to netreveal
+  Scenario Outline: Verify orgunits config is set properly
 
     When I fetch orgunits from the database
 
@@ -27,3 +26,6 @@ Feature: 10_orgUnitTesting
       | SNBDUB| Dubai              |Dubai                                                               |N|
 
     Examples:
+
+    |user |
+    |admin|
