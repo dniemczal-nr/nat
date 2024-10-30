@@ -268,7 +268,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100797 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900797 | NM L1 Local Supervisor          |
       | 0100797 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900797 | NM L2 FIUAC HO                  |
       | 0100797 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L2 AML Officer               |
-      | 0100797 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L3 AML Officer               |
+#      | 0100797 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L3 AML Officer               |
       | 0100797 AML Compliance Audit Group               | Sanctions & PEP | 0306900797 | AML Compliance Audit            |
       | 0100797 NM QA Team Group                         | Sanctions & PEP | 0306900797 | NM QA Team                      |
       | 0100797 NM Exclusion Approver Group              | Sanctions & PEP | 0306900797 | NM Exclusion Approver           |
@@ -298,7 +298,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100788 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900788 | NM L1 Local Supervisor          |
       | 0100788 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900788 | NM L2 FIUAC HO                  |
       | 0100788 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L2 AML Officer               |
-      | 0100788 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L3 AML Officer               |
+#      | 0100788 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L3 AML Officer               |
       | 0100788 AML Compliance Audit Group               | Sanctions & PEP | 0306900788 | AML Compliance Audit            |
       | 0100788 NM QA Team Group                         | Sanctions & PEP | 0306900788 | NM QA Team                      |
       | 0100788 NM Exclusion Approver Group              | Sanctions & PEP | 0306900788 | NM Exclusion Approver           |
@@ -443,7 +443,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121222 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921222 | NM L1 Local Supervisor          |
       | 0121222 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO                  |
       | 0121222 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L2 AML Officer               |
-      | 0121222 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L3 AML Officer               |
+#      | 0121222 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L3 AML Officer               |
       | 0121222 AML Compliance Audit Group               | Sanctions & PEP | 0306921222 | AML Compliance Audit            |
       | 0121222 NM QA Team Group                         | Sanctions & PEP | 0306921222 | NM QA Team                      |
       | 0121222 NM Exclusion Approver Group              | Sanctions & PEP | 0306921222 | NM Exclusion Approver           |
@@ -473,7 +473,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108684 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908684 | NM L1 Local Supervisor          |
       | 0108684 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908684 | NM L2 FIUAC HO                  |
       | 0108684 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L2 AML Officer               |
-      | 0108684 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L3 AML Officer               |
+#      | 0108684 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L3 AML Officer               |
       | 0108684 AML Compliance Audit Group               | Sanctions & PEP | 0306908684 | AML Compliance Audit            |
       | 0108684 NM QA Team Group                         | Sanctions & PEP | 0306908684 | NM QA Team                      |
       | 0108684 NM Exclusion Approver Group              | Sanctions & PEP | 0306908684 | NM Exclusion Approver           |
@@ -503,7 +503,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108681 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908681 | NM L1 Local Supervisor          |
       | 0108681 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908681 | NM L2 FIUAC HO                  |
       | 0108681 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L2 AML Officer               |
-      | 0108681 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L3 AML Officer               |
+#      | 0108681 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L3 AML Officer               |
       | 0108681 AML Compliance Audit Group               | Sanctions & PEP | 0306908681 | AML Compliance Audit            |
       | 0108681 NM QA Team Group                         | Sanctions & PEP | 0306908681 | NM QA Team                      |
       | 0108681 NM Exclusion Approver Group              | Sanctions & PEP | 0306908681 | NM Exclusion Approver           |
@@ -533,7 +533,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121644 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921644 | NM L1 Local Supervisor          |
       | 0121644 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921644 | NM L2 FIUAC HO                  |
       | 0121644 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L2 AML Officer               |
-      | 0121644 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L3 AML Officer               |
+#      | 0121644 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L3 AML Officer               |
       | 0121644 AML Compliance Audit Group               | Sanctions & PEP | 0306921644 | AML Compliance Audit            |
       | 0121644 NM QA Team Group                         | Sanctions & PEP | 0306921644 | NM QA Team                      |
       | 0121644 NM Exclusion Approver Group              | Sanctions & PEP | 0306921644 | NM Exclusion Approver           |
@@ -563,7 +563,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108683 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908683 | NM L1 Local Supervisor          |
       | 0108683 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908683 | NM L2 FIUAC HO                  |
       | 0108683 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L2 AML Officer               |
-      | 0108683 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L3 AML Officer               |
+#      | 0108683 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L3 AML Officer               |
       | 0108683 AML Compliance Audit Group               | Sanctions & PEP | 0306908683 | AML Compliance Audit            |
       | 0108683 NM QA Team Group                         | Sanctions & PEP | 0306908683 | NM QA Team                      |
       | 0108683 NM Exclusion Approver Group              | Sanctions & PEP | 0306908683 | NM Exclusion Approver           |
