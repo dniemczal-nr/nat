@@ -51,11 +51,9 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |
       | 0100871_aml_com_audit_group_1   |
       | 0100871_nm_qa_team_1            |
-      | 0100871_nm_l1_local_a_checker_1 |

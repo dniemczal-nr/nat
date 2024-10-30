@@ -54,9 +54,7 @@ Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P 
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |

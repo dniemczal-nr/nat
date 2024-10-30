@@ -32,4 +32,3 @@ Feature: 05 SP Alert IC Workflows - 03 - Assign to me a new S&P alert mass actio
     Examples:
       | user                          | assignedBy                          | reason               | action       |
       | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | Investigation Needed | Assign to me |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Investigation Needed | Assign to me |

@@ -93,3 +93,4 @@ chromedriver.exe
 **/fiuacescFrL1L3
 **/amltoescFrL1L3S
 /external/chromedriver_update/utils/chromedriver-mac-arm64/
+*.txt

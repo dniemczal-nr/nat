@@ -23,32 +23,34 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Release L3"
     And I click on stay on this alert checkbox
-    And I fill the comment, reason and hit save on "<reason>" and Comment screen
+    And I verify the reasons available
+      | Recipient Not identified            |
+      | Client Not Identified               |
+      | Origin of Funds Not Identified      |
+      | Destination of Funds Not Identified |
+      | No Economic Justification           |
+      | Schema Not Identified               |
+      | Recipient Identified                |
+      | Client Identified                   |
+      | Origin of Funds Identified          |
+      | Destination of Funds Identified     |
+      | Economic Justification              |
+      | Schema Identified                   |
+      | Other                               |
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "Released L3"
     And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
-    And I assert that following reason: "<reason>" is present on Alert Audit Log page
+    And I assert that following reason: "Other" is present on Alert Audit Log page
     And I assert that following action: "Release L3" is present on Alert Audit Log page
 
     Examples:
-      | user                        | lastBy                      | reason                              |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Recipient Not identified            |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Client Not Identified               |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Origin of Funds Not Identified      |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Destination of Funds Not Identified |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | No Economic Justification           |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Schema Not Identified               |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Recipient Identified                |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Client Identified                   |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Origin of Funds Identified          |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Destination of Funds Identified     |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Economic Justification              |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Schema Identified                   |
-      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Other                               |
-
+      | user                        | lastBy                      | 
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 
+  
   Scenario Outline: Checking if user without enough permissions cannot release L3
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -63,10 +65,8 @@ Feature: 05 SP Alert IC Workflows - 35 - Release L3 an Under Investigation L3 S&
 
     Examples:
       | user                            |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |

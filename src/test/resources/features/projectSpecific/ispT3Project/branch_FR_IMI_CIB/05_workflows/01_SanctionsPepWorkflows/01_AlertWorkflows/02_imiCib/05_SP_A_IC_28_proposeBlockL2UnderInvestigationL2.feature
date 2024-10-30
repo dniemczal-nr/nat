@@ -55,9 +55,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |

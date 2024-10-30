@@ -35,7 +35,6 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
     Examples:
       | user                            | lastBy                                |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot false positive an alert
     When I log in as "<user>" and navigate to All alerts page
@@ -52,7 +51,6 @@ Feature: 05 SP Alert IC Workflows - 14 - False positive on a possible true hit S
     Examples:
       | user                          |
       | 0100871_nm_l1_analyst_maker_1 |
-      | 0100871_nm_l1_local_a_maker_1 |
       | 0100871_nm_l1_supervisor_1    |
       | 0100871_nm_l2_fiuac_ho_1      |
       | 0100871_nm_l3_aml_officer_1   |

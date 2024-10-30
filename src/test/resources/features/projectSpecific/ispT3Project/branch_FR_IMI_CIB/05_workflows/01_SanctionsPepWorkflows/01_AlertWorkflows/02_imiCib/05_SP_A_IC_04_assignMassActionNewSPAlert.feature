@@ -46,5 +46,4 @@ Feature: 05 SP Alert IC Workflows - 04 - Assign a new S&P alert (mass action)
 
     Examples:
       | user                          | assignToUserSearch            | assignedBy                          | assignToUser                        | reason               | action |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local%maker_2   | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
       | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |

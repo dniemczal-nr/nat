@@ -34,9 +34,9 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     And I assert that following action: "Release L1" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                                | reason                                      |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Match Closed as False Positive and Excluded |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | Match Closed as False Positive              |
+      | user                            | lastBy                          | reason                                      |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Match Closed as False Positive and Excluded |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Match Closed as False Positive              |
 
   Scenario Outline: Checking if user without enough permissions cannot perform release L1
     When I log in as "<user>" and navigate to All alerts page

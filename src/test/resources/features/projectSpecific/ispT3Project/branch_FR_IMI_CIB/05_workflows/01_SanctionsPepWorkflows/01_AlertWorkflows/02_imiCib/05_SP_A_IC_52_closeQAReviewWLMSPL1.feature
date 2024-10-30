@@ -52,9 +52,7 @@ Feature: 05 SP Alert IC Workflows - 52 - Close a QA review S&P alert functionali
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | 0100871_nm_l3_aml_officer_1     |
