@@ -3,15 +3,14 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.genai.GenAiApiOperations;
 import io.cucumber.datatable.DataTable;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.*;
+import java.util.NoSuchElementException;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
@@ -81,8 +80,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return new MainMenuPage().get();
     }
 
-    public void goToMainMenuSection() {
+    public MainMenuPage goToMainMenuSection() {
         new Actions(driver).sendKeys(Keys.chord(Keys.F9)).build().perform();
+        return this;
     }
 
     public LoginPage clickOnLogout() {

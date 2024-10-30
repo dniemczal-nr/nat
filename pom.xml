@@ -269,6 +269,7 @@
                     </dependency>
                 </dependencies>
                 <configuration>
+                    <forkCount>0</forkCount>
                     <properties>
                         <property>
                             <!-- Used to run scenarios in parallel -->
