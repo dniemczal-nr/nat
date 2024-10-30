@@ -41,7 +41,6 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    #And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
     And I assert that the assignee did not change if the alert was assigned already

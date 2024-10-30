@@ -34,9 +34,9 @@ Feature: 05 SP Alert IC Workflows - 37 - Assign to L2 investigator a to be escal
     And I assert that following action: "Assign to L2" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                          | assignToUser                    |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_2 |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2        |
+      | user                            | lastBy                          | assignToUser             |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l2_fiuac_ho_1 |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L2 investigator
     When I log in as "<user>" and navigate to All alerts page
