@@ -11,9 +11,7 @@ Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (M) S&P 
     Given I open NetReveal Environment
 
   Scenario: Testing the Reopen a QA Review (WLM SP) (M) alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_qa_team_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0101800_nm_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -39,9 +37,7 @@ Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (M) S&P 
     And I assert that following action: "Reopen" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can Reopen a QA Review (WLM SP) (M) Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -59,9 +55,7 @@ Feature: 05 SP Alert HO Workflows - 38 - Reopen on a QA Review (WLM SP) (M) S&P 
       | 0101800_nm_qa_team_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot Reopen a QA Review (WLM SP) (M) Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |

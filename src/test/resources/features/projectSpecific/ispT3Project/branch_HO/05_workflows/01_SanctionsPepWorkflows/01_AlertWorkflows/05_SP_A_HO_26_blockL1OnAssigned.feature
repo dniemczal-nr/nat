@@ -5,16 +5,14 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_26
   # DEL-07 Chapter: 2.3.3.34
   # Can be done by NM L1 Analyst Maker
-@ignore
+
 Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
 
   Scenario: Testing the Block L1 on an Assigned alert (key action) workflow as a user that has the access to it
-    When I log into NetReveal as "0101800_nm_l1_analyst_maker_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0101800_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -42,9 +40,7 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
     And I assert that following action: "Block L1" is present on Alert Audit Log page
 
   Scenario Outline: Checking if user with relevant permissions can perform Block L1 on an Assigned Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -67,9 +63,7 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
       | 0101800_nm_l1_analyst_maker_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Block L1 on an Assigned Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

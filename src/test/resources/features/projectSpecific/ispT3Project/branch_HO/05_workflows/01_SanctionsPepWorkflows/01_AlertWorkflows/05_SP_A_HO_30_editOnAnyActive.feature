@@ -11,9 +11,7 @@ Feature: 05 SP Alert HO Workflows - 30 - Edit any active S&P alert (key action)
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can edit an Active Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
