@@ -25,7 +25,7 @@ Feature: CDD - 006 - Customer - Reassign alert
       | Type/Sub-Type        | CDD - ODD           |
       | Status               | Under Investigation |
     Then I select first not locked Alert checkbox on All Alerts Page
-    Then I assign alert to "Cdd Supervisor*" using Mass Action Assign on the CDD All Alerts Page
+    Then I assign alert to "Supervisor*" using Mass Action Assign on the CDD All Alerts Page
     And I add and save comment on the Reason and Comment page
     And I select the first not locked CDD Alert on the All Alerts Page
     When I select Audit button on the CDD Alert Details screen
