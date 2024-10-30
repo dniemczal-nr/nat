@@ -2955,7 +2955,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(eimCommentField);
         eimCommentField.clear();
         eimCommentField.sendKeys("Autotest Comment");
-//        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
         universalSaveButton.click();
     }
 
