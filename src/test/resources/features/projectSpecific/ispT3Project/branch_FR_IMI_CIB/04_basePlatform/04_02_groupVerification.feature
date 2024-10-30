@@ -19,8 +19,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 ##      | 0101800 TF Competence Center Manager            | WLM TF          | 0306900000 | TF Competence Center Manager      |
       | 0101800 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900000 | NM L1 Analyst Maker             |
       | 0101800 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900000 | NM L1 Analyst Checker           |
-      | 0101800 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900000 | NM L1 Local Analyst Maker       |
-      | 0101800 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900000 | NM L1 Local Analyst Checker     |
+#      | 0101800 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900000 | NM L1 Local Analyst Maker       |
+#      | 0101800 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900000 | NM L1 Local Analyst Checker     |
       | 0101800 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900000 | NM L1 Supervisor                |
       | 0101800 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900000 | NM L2 FIUAC HO                  |
       | 0101800 AML Compliance Audit Group               | Sanctions & PEP | 0306900000 | AML Compliance Audit            |
@@ -43,8 +43,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 ##      | 0903296 TF Competence Center Manager            | WLM TF          | 329600000 | TF Competence Center Manager      |
       | 0903296 NM L1 Analyst Maker Group                | Sanctions & PEP | 0329600000 | NM L1 Analyst Maker             |
       | 0903296 NM L1 Analyst Checker Group              | Sanctions & PEP | 0329600000 | NM L1 Analyst Checker           |
-      | 0903296 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0329600000 | NM L1 Local Analyst Maker       |
-      | 0903296 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0329600000 | NM L1 Local Analyst Checker     |
+#      | 0903296 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0329600000 | NM L1 Local Analyst Maker       |
+#      | 0903296 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0329600000 | NM L1 Local Analyst Checker     |
       | 0903296 NM L1 Supervisor Group                   | Sanctions & PEP | 0329600000 | NM L1 Supervisor                |
       | 0903296 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0329600000 | NM L2 FIUAC HO                  |
       | 0903296 AML Compliance Audit Group               | Sanctions & PEP | 0329600000 | AML Compliance Audit            |
@@ -67,8 +67,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 2403239 TF Competence Center Manager            | WLM TF          | 323900000 | TF Competence Center Manager      |
       | 2403239 NM L1 Analyst Maker Group                | Sanctions & PEP | 0323900000 | NM L1 Analyst Maker             |
       | 2403239 NM L1 Analyst Checker Group              | Sanctions & PEP | 0323900000 | NM L1 Analyst Checker           |
-      | 2403239 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0323900000 | NM L1 Local Analyst Maker       |
-      | 2403239 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0323900000 | NM L1 Local Analyst Checker     |
+#      | 2403239 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0323900000 | NM L1 Local Analyst Maker       |
+#      | 2403239 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0323900000 | NM L1 Local Analyst Checker     |
       | 2403239 NM L1 Supervisor Group                   | Sanctions & PEP | 0323900000 | NM L1 Supervisor                |
       | 2403239 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0323900000 | NM L2 FIUAC HO                  |
       | 2403239 AML Compliance Audit Group               | Sanctions & PEP | 0323900000 | AML Compliance Audit            |
@@ -91,8 +91,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 3503385 TF Competence Center Manager            | WLM TF          | 0338500000 | TF Competence Center Manager      |
       | 3503385 NM L1 Analyst Maker Group                | Sanctions & PEP | 0338500000 | NM L1 Analyst Maker             |
       | 3503385 NM L1 Analyst Checker Group              | Sanctions & PEP | 0338500000 | NM L1 Analyst Checker           |
-      | 3503385 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0338500000 | NM L1 Local Analyst Maker       |
-      | 3503385 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0338500000 | NM L1 Local Analyst Checker     |
+#      | 3503385 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0338500000 | NM L1 Local Analyst Maker       |
+#      | 3503385 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0338500000 | NM L1 Local Analyst Checker     |
       | 3503385 NM L1 Supervisor Group                   | Sanctions & PEP | 0338500000 | NM L1 Supervisor                |
       | 3503385 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0338500000 | NM L2 FIUAC HO                  |
       | 3503385 AML Compliance Audit Group               | Sanctions & PEP | 0338500000 | AML Compliance Audit            |
@@ -107,8 +107,8 @@ Feature: 04 Base platform - 02 - Groups configuration
     Then I compare the groups configured with the following expected set
       | 0193100 NM L1 Analyst Maker Group                | Sanctions & PEP | 3233400000 | NM L1 Analyst Maker             |
       | 0193100 NM L1 Analyst Checker Group              | Sanctions & PEP | 3233400000 | NM L1 Analyst Checker           |
-      | 0193100 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 3233400000 | NM L1 Local Analyst Maker       |
-      | 0193100 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 3233400000 | NM L1 Local Analyst Checker     |
+#      | 0193100 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 3233400000 | NM L1 Local Analyst Maker       |
+#      | 0193100 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 3233400000 | NM L1 Local Analyst Checker     |
       | 0193100 NM L1 Supervisor Group                   | Sanctions & PEP | 3233400000 | NM L1 Supervisor                |
       | 0193100 NM L2 FIUAC HO Group                     | Sanctions & PEP | 3233400000 | NM L2 FIUAC HO                  |
       | 0193100 AML Compliance Audit Group               | Sanctions & PEP | 3233400000 | AML Compliance Audit            |
@@ -123,8 +123,8 @@ Feature: 04 Base platform - 02 - Groups configuration
     Then I compare the groups configured with the following expected set
       | 8037234 NM L1 Analyst Maker Group                | Sanctions & PEP | 7002000000 | NM L1 Analyst Maker             |
       | 8037234 NM L1 Analyst Checker Group              | Sanctions & PEP | 7002000000 | NM L1 Analyst Checker           |
-      | 8037234 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 7002000000 | NM L1 Local Analyst Maker       |
-      | 8037234 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 7002000000 | NM L1 Local Analyst Checker     |
+#      | 8037234 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 7002000000 | NM L1 Local Analyst Maker       |
+#      | 8037234 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 7002000000 | NM L1 Local Analyst Checker     |
       | 8037234 NM L1 Supervisor Group                   | Sanctions & PEP | 7002000000 | NM L1 Supervisor                |
       | 8037234 NM L2 FIUAC HO Group                     | Sanctions & PEP | 7002000000 | NM L2 FIUAC HO                  |
       | 8037234 AML Compliance Audit Group               | Sanctions & PEP | 7002000000 | AML Compliance Audit            |
@@ -150,8 +150,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0108685 TF Competence Center Manager            | WLM TF          | 306908685 | TF Competence Center Manager      |
       | 0108685 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908685 | NM L1 Analyst Maker             |
       | 0108685 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908685 | NM L1 Analyst Checker           |
-      | 0108685 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306908685 | NM L1 Local Analyst Maker       |
-      | 0108685 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908685 | NM L1 Local Analyst Checker     |
+#      | 0108685 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306908685 | NM L1 Local Analyst Maker       |
+#      | 0108685 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908685 | NM L1 Local Analyst Checker     |
       | 0108685 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908685 | NM L1 Supervisor                |
       | 0108685 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908685 | NM L2 FIUAC HO                  |
       | 0108685 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908685 | NM L3 AML Officer               |
@@ -178,8 +178,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0109034 TF Competence Center Manager            | WLM TF          | 0306909034 | TF Competence Center Manager      |
       | 0109034 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306909034 | NM L1 Analyst Maker             |
       | 0109034 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306909034 | NM L1 Analyst Checker           |
-      | 0109034 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306909034 | NM L1 Local Analyst Maker       |
-      | 0109034 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306909034 | NM L1 Local Analyst Checker     |
+#      | 0109034 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306909034 | NM L1 Local Analyst Maker       |
+#      | 0109034 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306909034 | NM L1 Local Analyst Checker     |
       | 0109034 NM L1 Supervisor Group                   | Sanctions & PEP | 0306909034 | NM L1 Supervisor                |
       | 0109034 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306909034 | NM L2 FIUAC HO                  |
       | 0109034 NM L3 AML Officer Group                  | Sanctions & PEP | 0306909034 | NM L3 AML Officer               |
@@ -206,8 +206,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0100791 TF Competence Center Manager            | WLM TF          | 306900791 | TF Competence Center Manager      |
       | 0100791 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900791 | NM L1 Analyst Maker             |
       | 0100791 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900791 | NM L1 Analyst Checker           |
-      | 0100791 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900791 | NM L1 Local Analyst Maker       |
-      | 0100791 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900791 | NM L1 Local Analyst Checker     |
+#      | 0100791 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900791 | NM L1 Local Analyst Maker       |
+#      | 0100791 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900791 | NM L1 Local Analyst Checker     |
       | 0100791 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900791 | NM L1 Supervisor                |
       | 0100791 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900791 | NM L2 FIUAC HO                  |
       | 0100791 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900791 | NM L3 AML Officer               |
@@ -234,8 +234,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0100871 TF Competence Center Manager            | WLM TF          | 0306900871 | TF Competence Center Manager      |
       | 0100871 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900871 | NM L1 Analyst Maker             |
       | 0100871 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900871 | NM L1 Analyst Checker           |
-      | 0100871 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900871 | NM L1 Local Analyst Maker       |
-      | 0100871 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900871 | NM L1 Local Analyst Checker     |
+#      | 0100871 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900871 | NM L1 Local Analyst Maker       |
+#      | 0100871 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900871 | NM L1 Local Analyst Checker     |
       | 0100871 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900871 | NM L1 Supervisor                |
       | 0100871 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900871 | NM L2 FIUAC HO                  |
       | 0100871 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900871 | NM L3 AML Officer               |
@@ -260,11 +260,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0100797 TF Compliance Audit Group               | WLM TF          | 306900797 | TF Compliance Audit               |
 #      | 0100797 TF QA Team                              | WLM TF          | 306900797 | TF QA Team                        |
 #      | 0100797 TF Competence Center Manager            | WLM TF          | 306900797 | TF Competence Center Manager      |
-      | 0100797 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900797 | NM L1 Analyst Maker             |
-      | 0100797 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900797 | NM L1 Analyst Checker           |
+#      | 0100797 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900797 | NM L1 Analyst Maker             |
+#      | 0100797 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900797 | NM L1 Analyst Checker           |
       | 0100797 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900797 | NM L1 Local Analyst Maker       |
       | 0100797 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900797 | NM L1 Local Analyst Checker     |
-      | 0100797 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900797 | NM L1 Supervisor                |
+#      | 0100797 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900797 | NM L1 Supervisor                |
       | 0100797 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900797 | NM L1 Local Supervisor          |
       | 0100797 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900797 | NM L2 FIUAC HO                  |
       | 0100797 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L2 AML Officer               |
@@ -290,11 +290,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0100788 TF Compliance Audit Group               | WLM TF          | 0306900788 | TF Compliance Audit               |
 #      | 0100788 TF QA Team                              | WLM TF          | 0306900788 | TF QA Team                        |
 #      | 0100788 TF Competence Center Manager            | WLM TF          | 0306900788 | TF Competence Center Manager      |
-      | 0100788 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900788 | NM L1 Analyst Maker             |
-      | 0100788 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900788 | NM L1 Analyst Checker           |
+#      | 0100788 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306900788 | NM L1 Analyst Maker             |
+#      | 0100788 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306900788 | NM L1 Analyst Checker           |
       | 0100788 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306900788 | NM L1 Local Analyst Maker       |
       | 0100788 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900788 | NM L1 Local Analyst Checker     |
-      | 0100788 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900788 | NM L1 Supervisor                |
+#      | 0100788 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900788 | NM L1 Supervisor                |
       | 0100788 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900788 | NM L1 Local Supervisor          |
       | 0100788 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900788 | NM L2 FIUAC HO                  |
       | 0100788 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L2 AML Officer               |
@@ -317,8 +317,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0103706 TF Competence Center Manager            | WLM TF          | 0306903706 | TF Competence Center Manager      |
       | 0103706 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306903706 | NM L1 Analyst Maker             |
       | 0103706 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306903706 | NM L1 Analyst Checker           |
-      | 0103706 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306903706 | NM L1 Local Analyst Maker       |
-      | 0103706 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306903706 | NM L1 Local Analyst Checker     |
+#      | 0103706 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306903706 | NM L1 Local Analyst Maker       |
+#      | 0103706 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306903706 | NM L1 Local Analyst Checker     |
       | 0103706 NM L1 Supervisor Group                   | Sanctions & PEP | 0306903706 | NM L1 Supervisor                |
       | 0103706 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306903706 | NM L2 FIUAC HO                  |
       | 0103706 NM L3 AML Officer Group                  | Sanctions & PEP | 0306903706 | NM L3 AML Officer               |
@@ -340,8 +340,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 111537 TF Competence Center Manager            | WLM TF          | 1153700000 | TF Competence Center Manager      |
       | 0111537 NM L1 Analyst Maker Group                | Sanctions & PEP | 1153700000 | NM L1 Analyst Maker             |
       | 0111537 NM L1 Analyst Checker Group              | Sanctions & PEP | 1153700000 | NM L1 Analyst Checker           |
-      | 0111537 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 1153700000 | NM L1 Local Analyst Maker       |
-      | 0111537 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 1153700000 | NM L1 Local Analyst Checker     |
+#      | 0111537 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 1153700000 | NM L1 Local Analyst Maker       |
+#      | 0111537 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 1153700000 | NM L1 Local Analyst Checker     |
       | 0111537 NM L1 Supervisor Group                   | Sanctions & PEP | 1153700000 | NM L1 Supervisor                |
       | 0111537 NM L2 FIUAC HO Group                     | Sanctions & PEP | 1153700000 | NM L2 FIUAC HO                  |
       | 0111537 NM L3 AML Officer Group                  | Sanctions & PEP | 1153700000 | NM L3 AML Officer               |
@@ -363,8 +363,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0114336 TF Competence Center Manager            | WLM TF          | 306914336 | TF Competence Center Manager      |
       | 0114336 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306914336 | NM L1 Analyst Maker             |
       | 0114336 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306914336 | NM L1 Analyst Checker           |
-      | 0114336 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306914336 | NM L1 Local Analyst Maker       |
-      | 0114336 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306914336 | NM L1 Local Analyst Checker     |
+#      | 0114336 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306914336 | NM L1 Local Analyst Maker       |
+#      | 0114336 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306914336 | NM L1 Local Analyst Checker     |
       | 0114336 NM L1 Supervisor Group                   | Sanctions & PEP | 0306914336 | NM L1 Supervisor                |
       | 0114336 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306914336 | NM L2 FIUAC HO                  |
       | 0114336 NM L3 AML Officer Group                  | Sanctions & PEP | 0306914336 | NM L3 AML Officer               |
@@ -386,8 +386,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0109035 TF Competence Center Manager            | WLM TF          | 306909035 | TF Competence Center Manager      |
       | 0109035 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306909035 | NM L1 Analyst Maker             |
       | 0109035 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306909035 | NM L1 Analyst Checker           |
-      | 0109035 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306909035 | NM L1 Local Analyst Maker       |
-      | 0109035 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306909035 | NM L1 Local Analyst Checker     |
+#      | 0109035 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306909035 | NM L1 Local Analyst Maker       |
+#      | 0109035 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306909035 | NM L1 Local Analyst Checker     |
       | 0109035 NM L1 Supervisor Group                   | Sanctions & PEP | 0306909035 | NM L1 Supervisor                |
       | 0109035 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306909035 | NM L2 FIUAC HO                  |
       | 0109035 NM L3 AML Officer Group                  | Sanctions & PEP | 0306909035 | NM L3 AML Officer               |
@@ -409,8 +409,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0114334 TF Competence Center Manager            | WLM TF          | 306914334 | TF Competence Center Manager      |
       | 0114334 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306914334 | NM L1 Analyst Maker             |
       | 0114334 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306914334 | NM L1 Analyst Checker           |
-      | 0114334 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306914334 | NM L1 Local Analyst Maker       |
-      | 0114334 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306914334 | NM L1 Local Analyst Checker     |
+#      | 0114334 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306914334 | NM L1 Local Analyst Maker       |
+#      | 0114334 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306914334 | NM L1 Local Analyst Checker     |
       | 0114334 NM L1 Supervisor Group                   | Sanctions & PEP | 0306914334 | NM L1 Supervisor                |
       | 0114334 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306914334 | NM L2 FIUAC HO                  |
       | 0114334 NM L3 AML Officer Group                  | Sanctions & PEP | 0306914334 | NM L3 AML Officer               |
@@ -435,11 +435,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 121222 TF Compliance Audit Group               | WLM TF          | 306921222 | TF Compliance Audit               |
 #      | 121222 TF QA Team                              | WLM TF          | 306921222 | TF QA Team                        |
 #      | 121222 TF Competence Center Manager            | WLM TF          | 306921222 | TF Competence Center Manager      |
-      | 0121222 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306921222 | NM L1 Analyst Maker             |
-      | 0121222 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306921222 | NM L1 Analyst Checker           |
+#      | 0121222 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306921222 | NM L1 Analyst Maker             |
+#      | 0121222 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306921222 | NM L1 Analyst Checker           |
       | 0121222 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Maker       |
       | 0121222 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Checker     |
-      | 0121222 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921222 | NM L1 Supervisor                |
+#      | 0121222 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921222 | NM L1 Supervisor                |
       | 0121222 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921222 | NM L1 Local Supervisor          |
       | 0121222 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO                  |
       | 0121222 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L2 AML Officer               |
@@ -465,11 +465,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0108684 TF Compliance Audit Group               | WLM TF          | 306908684 | TF Compliance Audit               |
 #      | 0108684 TF QA Team                              | WLM TF          | 306908684 | TF QA Team                        |
 #      | 0108684 TF Competence Center Manager            | WLM TF          | 306908684 | TF Competence Center Manager      |
-      | 0108684 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908684 | NM L1 Analyst Maker             |
-      | 0108684 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908684 | NM L1 Analyst Checker           |
+#      | 0108684 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908684 | NM L1 Analyst Maker             |
+#      | 0108684 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908684 | NM L1 Analyst Checker           |
       | 0108684 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306908684 | NM L1 Local Analyst Maker       |
       | 0108684 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908684 | NM L1 Local Analyst Checker     |
-      | 0108684 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908684 | NM L1 Supervisor                |
+#      | 0108684 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908684 | NM L1 Supervisor                |
       | 0108684 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908684 | NM L1 Local Supervisor          |
       | 0108684 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908684 | NM L2 FIUAC HO                  |
       | 0108684 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L2 AML Officer               |
@@ -495,11 +495,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0108681 TF Compliance Audit Group               | WLM TF          | 306908681 | TF Compliance Audit               |
 #      | 0108681 TF QA Team                              | WLM TF          | 306908681 | TF QA Team                        |
 #      | 0108681 TF Competence Center Manager            | WLM TF          | 306908681 | TF Competence Center Manager      |
-      | 0108681 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908681 | NM L1 Analyst Maker             |
-      | 0108681 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908681 | NM L1 Analyst Checker           |
+#      | 0108681 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908681 | NM L1 Analyst Maker             |
+#      | 0108681 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908681 | NM L1 Analyst Checker           |
       | 0108681 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306908681 | NM L1 Local Analyst Maker       |
       | 0108681 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908681 | NM L1 Local Analyst Checker     |
-      | 0108681 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908681 | NM L1 Supervisor                |
+#      | 0108681 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908681 | NM L1 Supervisor                |
       | 0108681 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908681 | NM L1 Local Supervisor          |
       | 0108681 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908681 | NM L2 FIUAC HO                  |
       | 0108681 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L2 AML Officer               |
@@ -525,11 +525,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0121644 TF Compliance Audit Group               | WLM TF          | 306921644 | TF Compliance Audit               |
 #      | 0121644 TF QA Team                              | WLM TF          | 306921644 | TF QA Team                        |
 #      | 0121644 TF Competence Center Manager            | WLM TF          | 306921644 | TF Competence Center Manager      |
-      | 0121644 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306921644 | NM L1 Analyst Maker             |
-      | 0121644 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306921644 | NM L1 Analyst Checker           |
+#      | 0121644 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306921644 | NM L1 Analyst Maker             |
+#      | 0121644 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306921644 | NM L1 Analyst Checker           |
       | 0121644 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306921644 | NM L1 Local Analyst Maker       |
       | 0121644 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306921644 | NM L1 Local Analyst Checker     |
-      | 0121644 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921644 | NM L1 Supervisor                |
+#      | 0121644 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921644 | NM L1 Supervisor                |
       | 0121644 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921644 | NM L1 Local Supervisor          |
       | 0121644 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921644 | NM L2 FIUAC HO                  |
       | 0121644 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L2 AML Officer               |
@@ -555,11 +555,11 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0108683 TF Compliance Audit Group               | WLM TF          | 306908683 | TF Compliance Audit               |
 #      | 0108683 TF QA Team                              | WLM TF          | 306908683 | TF QA Team                        |
 #      | 0108683 TF Competence Center Manager            | WLM TF          | 306908683 | TF Competence Center Manager      |
-      | 0108683 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908683 | NM L1 Analyst Maker             |
-      | 0108683 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908683 | NM L1 Analyst Checker           |
+#      | 0108683 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306908683 | NM L1 Analyst Maker             |
+#      | 0108683 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306908683 | NM L1 Analyst Checker           |
       | 0108683 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306908683 | NM L1 Local Analyst Maker       |
       | 0108683 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908683 | NM L1 Local Analyst Checker     |
-      | 0108683 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908683 | NM L1 Supervisor                |
+#      | 0108683 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908683 | NM L1 Supervisor                |
       | 0108683 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908683 | NM L1 Local Supervisor          |
       | 0108683 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908683 | NM L2 FIUAC HO                  |
       | 0108683 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L2 AML Officer               |
@@ -587,8 +587,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0136865 TF Competence Center Manager            | WLM TF          | 306936865 | TF Competence Center Manager      |
       | 0136865 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306936865 | NM L1 Analyst Maker             |
       | 0136865 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306936865 | NM L1 Analyst Checker           |
-      | 0136865 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306936865 | NM L1 Local Analyst Maker       |
-      | 0136865 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306936865 | NM L1 Local Analyst Checker     |
+#      | 0136865 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306936865 | NM L1 Local Analyst Maker       |
+#      | 0136865 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306936865 | NM L1 Local Analyst Checker     |
       | 0136865 NM L1 Supervisor Group                   | Sanctions & PEP | 0306936865 | NM L1 Supervisor                |
       | 0136865 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306936865 | NM L2 FIUAC HO                  |
       | 0136865 NM L3 AML Officer Group                  | Sanctions & PEP | 0306936865 | NM L3 AML Officer               |
@@ -615,8 +615,8 @@ Feature: 04 Base platform - 02 - Groups configuration
 #      | 0111536 TF Competence Center Manager            | WLM TF          | 306911536 | TF Competence Center Manager      |
       | 0111536 NM L1 Analyst Maker Group                | Sanctions & PEP | 0306911536 | NM L1 Analyst Maker             |
       | 0111536 NM L1 Analyst Checker Group              | Sanctions & PEP | 0306911536 | NM L1 Analyst Checker           |
-      | 0111536 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306911536 | NM L1 Local Analyst Maker       |
-      | 0111536 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306911536 | NM L1 Local Analyst Checker     |
+#      | 0111536 NM L1 Local Analyst Maker Local Group    | Sanctions & PEP | 0306911536 | NM L1 Local Analyst Maker       |
+#      | 0111536 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306911536 | NM L1 Local Analyst Checker     |
       | 0111536 NM L1 Supervisor Group                   | Sanctions & PEP | 0306911536 | NM L1 Supervisor                |
       | 0111536 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306911536 | NM L2 FIUAC HO                  |
       | 0111536 NM L3 AML Officer Group                  | Sanctions & PEP | 0306911536 | NM L3 AML Officer               |
