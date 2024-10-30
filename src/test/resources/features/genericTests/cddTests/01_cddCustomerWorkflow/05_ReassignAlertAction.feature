@@ -27,7 +27,7 @@ Feature: CDD - 005 - Customer - Reassign alert
     When I select the first not locked CDD Alert on the All Alerts Page
     And I select key action "Assign" on CDD Alert Details Page
     Then I assert that the title of the page contains: "Search EIM User"
-    When I search and select for "Cdd Supervisor*" user in group on the Search EIM User Page
+    When I search and select for "Supervisor*" user in group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:

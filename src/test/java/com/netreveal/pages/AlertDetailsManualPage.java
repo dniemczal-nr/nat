@@ -2851,6 +2851,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOnSortingButton() {
         waits.waitForElementToBeClickable(sortingButton);
         sortingButton.click();
+        sortingButton.click();
     }
 
     public void selectOutcomeInOutcomeWindow(String outcome) {
@@ -2954,7 +2955,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(eimCommentField);
         eimCommentField.clear();
         eimCommentField.sendKeys("Autotest Comment");
-        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+//        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
         universalSaveButton.click();
     }
 
