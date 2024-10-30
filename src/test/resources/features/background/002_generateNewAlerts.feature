@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@generateNewAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Background
+#@Background
 @GenerateNewAlerts
 
 Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
