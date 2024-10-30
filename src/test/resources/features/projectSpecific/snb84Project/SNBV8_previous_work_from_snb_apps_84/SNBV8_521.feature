@@ -18,8 +18,6 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I click button with label: "Search"
     And I click element by id: "popup_EIM_ListCustomersMatchingrow0__EIM_CustomerActiveAlerts__EIM_Customers_ActiveAlertsonCustomers"
     And I click button with label: "Customer Alerts Screen"
-    #And I click first link in field title: "Alert Identifier"
-    #And I click first link in field id: "cell_EIM_AlertId_v48"
     And I select the first available alert on Customer Page
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsSubjectID"
     And I see value: "Client ID" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsTaxNumber"
