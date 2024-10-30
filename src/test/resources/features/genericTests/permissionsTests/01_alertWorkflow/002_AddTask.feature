@@ -19,7 +19,6 @@ Feature: Permissions - 002 - Alert - Add Task
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
     And I create a new Task on Alert Details Page
-    And I wait for end of the processing
     Then I assert that selected Task is linked on Alert Details Page
 
     Examples:
