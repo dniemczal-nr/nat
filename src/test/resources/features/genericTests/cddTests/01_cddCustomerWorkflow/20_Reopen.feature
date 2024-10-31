@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @20_Reopen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB_CDD
+#@OOTB_CDD
 @20_ReopenCdd
 @TESTAUTOAI-577
 

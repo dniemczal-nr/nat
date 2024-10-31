@@ -5,7 +5,7 @@
 @11_CloseRejectToReject
 @CloseRejectRecommendToReject
 @TESTAUTOAI_577
-@OOTB_CDD
+#@OOTB_CDD
 
 Feature: CDD - 011 - Customer - Close Reject the CDD Alert with Recommended To Reject status
 

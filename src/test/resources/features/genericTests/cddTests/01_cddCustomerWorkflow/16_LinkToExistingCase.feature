@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @16_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB_CDD
+#@OOTB_CDD
 @16_LinkToExistingCaseCdd
 @TESTAUTOAI-577
 

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @18_Unlink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB_CDD
+#@OOTB_CDD
 @18_Unlink
 @TESTAUTOAI-577
 

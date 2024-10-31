@@ -3,7 +3,7 @@
 @Odd
 @OddCase
 @04_OddReopenCase
-@OOTB_ODD
+@OOTB_CDD
 
 Feature: ODD - 04 - Case - Reopen Case
 

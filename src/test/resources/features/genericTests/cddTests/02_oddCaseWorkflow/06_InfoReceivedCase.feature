@@ -3,7 +3,7 @@
 @Odd
 @OddCase
 @06_OddInfoReceivedCase
-@OOTB_ODD
+@OOTB_CDD
 
 Feature: ODD - 06 - Case - Info Received Case
 

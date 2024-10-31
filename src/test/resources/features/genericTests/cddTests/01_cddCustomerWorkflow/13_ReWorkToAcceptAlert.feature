@@ -5,7 +5,7 @@
 @13_ReworkToAcceptAlert
 @ReworkRecommendToAccept
 @TESTAUTOAI_577
-@OOTB_CDD
+#@OOTB_CDD
 
 Feature: CDD - 013 - Customer - Re-work the CDD Alert with Recommended To Accept status
 

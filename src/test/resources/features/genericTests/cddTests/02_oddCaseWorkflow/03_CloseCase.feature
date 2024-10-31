@@ -3,7 +3,7 @@
 @Odd
 @OddCase
 @03_OddCloseCase
-@OOTB_ODD
+@OOTB_CDD
 
 Feature: ODD - 03 - Case - Close Case
 

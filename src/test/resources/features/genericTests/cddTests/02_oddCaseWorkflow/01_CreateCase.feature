@@ -3,7 +3,7 @@
 @Odd
 @OddCase
 @01_OddCreateCase
-@OOTB_ODD
+@OOTB_CDD
 
 Feature: ODD - 01 - Case - Create Case
 

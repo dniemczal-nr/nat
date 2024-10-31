@@ -3,7 +3,7 @@
 @Odd
 @OddCase
 @05_OddRequestInfoCase
-@OOTB_ODD
+@OOTB_CDD
 
 Feature: ODD - 05 - Case - Request Info Case
 
