@@ -13,6 +13,7 @@ Feature: 12_DataComparatorFromTable
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click link with title: "List Name: SSU Block List"
+    And I wait here for: "2" seconds
     And I compare data from table and it contains
       | ssu_block_city           |
       | ssu_block_account_number |
@@ -23,6 +24,7 @@ Feature: 12_DataComparatorFromTable
       | ssu_block_nationality   |
       | ssu_block_passport      |
     And I click element by id: "sys_wlm_section_ListData_StdListsys_wlm_button_EditColumns3_spanicon"
+    And I wait here for: "2" seconds
     And I compare data from table and it contains
       | SAMA REFERENCE NUMBER |
       | CUSTOMER NAME         |
