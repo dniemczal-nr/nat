@@ -24,7 +24,7 @@ Feature: SNBV8-1900 - Fix Customer PEP status field on All Alerts Screen
     And I select value: "No" from dropdown list with name: "PEP_FLAG"
     And I click element by id: "Search"
     Then I see at least: "1" rows in All Alerts section
-    Then I logout
+    And I logout
 
     Examples:
       | user  |
