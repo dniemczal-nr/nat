@@ -17,6 +17,7 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -635,6 +636,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
         fileElement.sendKeys(canonicalFileName);
+    }
+    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
+    public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
+
+        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
+
+        WebElement fileElement = driver.findElement(By.id(id));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
+
+        fileElement.sendKeys(absoluteFilePath);
     }
 
     @When("^I clear filters on interactive section$")

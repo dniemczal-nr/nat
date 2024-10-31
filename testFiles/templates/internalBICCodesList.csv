@@ -1,0 +1,201 @@
+BIC,CORRESPONDENT BANK NAME,CITY NAME,COUNTRY,COMMENTS
+SWFT01,Bank AA,New York,USA,Transaction 123
+SWFT02,Bank BB,London,UK,Transaction 456
+SWFT03,Bank CC,Tokyo,Japan,Transaction 789
+SWFT04,Bank DD,Paris,France,Transaction 101
+SWFT05,Bank EE,Berlin,Germany,Transaction 112
+SWFT06,Bank FF,Sydney,Australia,Transaction 134
+SWFT07,Bank GG,Toronto,Canada,Transaction 145
+SWFT08,Bank HH,Zurich,Switzerland,Transaction 167
+SWFT09,Bank II,Dubai,UAE,Transaction 178
+SWFT10,Bank JJ,Hong Kong,China,Transaction 190
+SWFT11,Bank KK,Los Angeles,USA,Transaction 201
+SWFT12,Bank LL,Madrid,Spain,Transaction 234
+SWFT13,Bank MM,Beijing,China,Transaction 255
+SWFT14,Bank NN,Rome,Italy,Transaction 276
+SWFT15,Bank OO,Singapore,Singapore,Transaction 298
+SWFT16,Bank PP,Bangkok,Thailand,Transaction 310
+SWFT17,Bank QQ,Moscow,Russia,Transaction 321
+SWFT18,Bank RR,Dublin,Ireland,Transaction 343
+SWFT19,Bank SS,Brussels,Belgium,Transaction 367
+SWFT20,Bank TT,Amsterdam,Netherlands,Transaction 389
+SWFT21,Bank jV,City 21,Country 21,Transaction 121
+SWFT22,Bank kW,City 22,Country 22,Transaction 122
+SWFT23,Bank lX,City 23,Country 23,Transaction 123
+SWFT24,Bank mY,City 24,Country 24,Transaction 124
+SWFT25,Bank nZ,City 25,Country 25,Transaction 125
+SWFT26,Bank UA,City 26,Country 26,Transaction 126
+SWFT27,Bank VB,City 27,Country 27,Transaction 127
+SWFT28,Bank WC,City 28,Country 28,Transaction 128
+SWFT29,Bank XD,City 29,Country 29,Transaction 129
+SWFT30,Bank YE,City 30,Country 30,Transaction 130
+SWFT31,Bank ZF,City 31,Country 31,Transaction 131
+SWFT32,Bank [G,City 32,Country 32,Transaction 132
+SWFT33,Bank \H,City 33,Country 33,Transaction 133
+SWFT34,Bank ]I,City 34,Country 34,Transaction 134
+SWFT35,Bank ^J,City 35,Country 35,Transaction 135
+SWFT36,Bank _K,City 36,Country 36,Transaction 136
+SWFT37,Bank `L,City 37,Country 37,Transaction 137
+SWFT38,Bank aM,City 38,Country 38,Transaction 138
+SWFT39,Bank bN,City 39,Country 39,Transaction 139
+SWFT40,Bank cO,City 40,Country 40,Transaction 140
+SWFT41,Bank dP,City 41,Country 41,Transaction 141
+SWFT42,Bank eQ,City 42,Country 42,Transaction 142
+SWFT43,Bank fR,City 43,Country 43,Transaction 143
+SWFT44,Bank gS,City 44,Country 44,Transaction 144
+SWFT45,Bank hT,City 45,Country 45,Transaction 145
+SWFT46,Bank iU,City 46,Country 46,Transaction 146
+SWFT47,Bank jV,City 47,Country 47,Transaction 147
+SWFT48,Bank kW,City 48,Country 48,Transaction 148
+SWFT49,Bank lX,City 49,Country 49,Transaction 149
+SWFT50,Bank mY,City 50,Country 50,Transaction 150
+SWFT51,Bank nZ,City 51,Country 51,Transaction 151
+SWFT52,Bank UA,City 52,Country 52,Transaction 152
+SWFT53,Bank VB,City 53,Country 53,Transaction 153
+SWFT54,Bank WC,City 54,Country 54,Transaction 154
+SWFT55,Bank XD,City 55,Country 55,Transaction 155
+SWFT56,Bank YE,City 56,Country 56,Transaction 156
+SWFT57,Bank ZF,City 57,Country 57,Transaction 157
+SWFT58,Bank [G,City 58,Country 58,Transaction 158
+SWFT59,Bank \H,City 59,Country 59,Transaction 159
+SWFT60,Bank ]I,City 60,Country 60,Transaction 160
+SWFT61,Bank ^J,City 61,Country 61,Transaction 161
+SWFT62,Bank _K,City 62,Country 62,Transaction 162
+SWFT63,Bank `L,City 63,Country 63,Transaction 163
+SWFT64,Bank aM,City 64,Country 64,Transaction 164
+SWFT65,Bank bN,City 65,Country 65,Transaction 165
+SWFT66,Bank cO,City 66,Country 66,Transaction 166
+SWFT67,Bank dP,City 67,Country 67,Transaction 167
+SWFT68,Bank eQ,City 68,Country 68,Transaction 168
+SWFT69,Bank fR,City 69,Country 69,Transaction 169
+SWFT70,Bank gS,City 70,Country 70,Transaction 170
+SWFT71,Bank hT,City 71,Country 71,Transaction 171
+SWFT72,Bank iU,City 72,Country 72,Transaction 172
+SWFT73,Bank jV,City 73,Country 73,Transaction 173
+SWFT74,Bank kW,City 74,Country 74,Transaction 174
+SWFT75,Bank lX,City 75,Country 75,Transaction 175
+SWFT76,Bank mY,City 76,Country 76,Transaction 176
+SWFT77,Bank nZ,City 77,Country 77,Transaction 177
+SWFT78,Bank UA,City 78,Country 78,Transaction 178
+SWFT79,Bank VB,City 79,Country 79,Transaction 179
+SWFT80,Bank WC,City 80,Country 80,Transaction 180
+SWFT81,Bank XD,City 81,Country 81,Transaction 181
+SWFT82,Bank YE,City 82,Country 82,Transaction 182
+SWFT83,Bank ZF,City 83,Country 83,Transaction 183
+SWFT84,Bank [G,City 84,Country 84,Transaction 184
+SWFT85,Bank \H,City 85,Country 85,Transaction 185
+SWFT86,Bank ]I,City 86,Country 86,Transaction 186
+SWFT87,Bank ^J,City 87,Country 87,Transaction 187
+SWFT88,Bank _K,City 88,Country 88,Transaction 188
+SWFT89,Bank `L,City 89,Country 89,Transaction 189
+SWFT90,Bank aM,City 90,Country 90,Transaction 190
+SWFT91,Bank bN,City 91,Country 91,Transaction 191
+SWFT92,Bank cO,City 92,Country 92,Transaction 192
+SWFT93,Bank dP,City 93,Country 93,Transaction 193
+SWFT94,Bank eQ,City 94,Country 94,Transaction 194
+SWFT95,Bank fR,City 95,Country 95,Transaction 195
+SWFT96,Bank gS,City 96,Country 96,Transaction 196
+SWFT97,Bank hT,City 97,Country 97,Transaction 197
+SWFT98,Bank iU,City 98,Country 98,Transaction 198
+SWFT99,Bank jV,City 99,Country 99,Transaction 199
+SWFT100,Bank kW,City 100,Country 100,Transaction 200
+SWFT101,Bank lX,City 101,Country 101,Transaction 201
+SWFT102,Bank mY,City 102,Country 102,Transaction 202
+SWFT103,Bank nZ,City 103,Country 103,Transaction 203
+SWFT104,Bank UA,City 104,Country 104,Transaction 204
+SWFT105,Bank VB,City 105,Country 105,Transaction 205
+SWFT106,Bank WC,City 106,Country 106,Transaction 206
+SWFT107,Bank XD,City 107,Country 107,Transaction 207
+SWFT108,Bank YE,City 108,Country 108,Transaction 208
+SWFT109,Bank ZF,City 109,Country 109,Transaction 209
+SWFT110,Bank [G,City 110,Country 110,Transaction 210
+SWFT111,Bank \H,City 111,Country 111,Transaction 211
+SWFT112,Bank ]I,City 112,Country 112,Transaction 212
+SWFT113,Bank ^J,City 113,Country 113,Transaction 213
+SWFT114,Bank _K,City 114,Country 114,Transaction 214
+SWFT115,Bank `L,City 115,Country 115,Transaction 215
+SWFT116,Bank aM,City 116,Country 116,Transaction 216
+SWFT117,Bank bN,City 117,Country 117,Transaction 217
+SWFT118,Bank cO,City 118,Country 118,Transaction 218
+SWFT119,Bank dP,City 119,Country 119,Transaction 219
+SWFT120,Bank eQ,City 120,Country 120,Transaction 220
+SWFT121,Bank fR,City 121,Country 121,Transaction 221
+SWFT122,Bank gS,City 122,Country 122,Transaction 222
+SWFT123,Bank hT,City 123,Country 123,Transaction 223
+SWFT124,Bank iU,City 124,Country 124,Transaction 224
+SWFT125,Bank jV,City 125,Country 125,Transaction 225
+SWFT126,Bank kW,City 126,Country 126,Transaction 226
+SWFT127,Bank lX,City 127,Country 127,Transaction 227
+SWFT128,Bank mY,City 128,Country 128,Transaction 228
+SWFT129,Bank nZ,City 129,Country 129,Transaction 229
+SWFT130,Bank UA,City 130,Country 130,Transaction 230
+SWFT131,Bank VB,City 131,Country 131,Transaction 231
+SWFT132,Bank WC,City 132,Country 132,Transaction 232
+SWFT133,Bank XD,City 133,Country 133,Transaction 233
+SWFT134,Bank YE,City 134,Country 134,Transaction 234
+SWFT135,Bank ZF,City 135,Country 135,Transaction 235
+SWFT136,Bank [G,City 136,Country 136,Transaction 236
+SWFT137,Bank \H,City 137,Country 137,Transaction 237
+SWFT138,Bank ]I,City 138,Country 138,Transaction 238
+SWFT139,Bank ^J,City 139,Country 139,Transaction 239
+SWFT140,Bank _K,City 140,Country 140,Transaction 240
+SWFT141,Bank `L,City 141,Country 141,Transaction 241
+SWFT142,Bank aM,City 142,Country 142,Transaction 242
+SWFT143,Bank bN,City 143,Country 143,Transaction 243
+SWFT144,Bank cO,City 144,Country 144,Transaction 244
+SWFT145,Bank dP,City 145,Country 145,Transaction 245
+SWFT146,Bank eQ,City 146,Country 146,Transaction 246
+SWFT147,Bank fR,City 147,Country 147,Transaction 247
+SWFT148,Bank gS,City 148,Country 148,Transaction 248
+SWFT149,Bank hT,City 149,Country 149,Transaction 249
+SWFT150,Bank iU,City 150,Country 150,Transaction 250
+SWFT151,Bank jV,City 151,Country 151,Transaction 251
+SWFT152,Bank kW,City 152,Country 152,Transaction 252
+SWFT153,Bank lX,City 153,Country 153,Transaction 253
+SWFT154,Bank mY,City 154,Country 154,Transaction 254
+SWFT155,Bank nZ,City 155,Country 155,Transaction 255
+SWFT156,Bank UA,City 156,Country 156,Transaction 256
+SWFT157,Bank VB,City 157,Country 157,Transaction 257
+SWFT158,Bank WC,City 158,Country 158,Transaction 258
+SWFT159,Bank XD,City 159,Country 159,Transaction 259
+SWFT160,Bank YE,City 160,Country 160,Transaction 260
+SWFT161,Bank ZF,City 161,Country 161,Transaction 261
+SWFT162,Bank [G,City 162,Country 162,Transaction 262
+SWFT163,Bank \H,City 163,Country 163,Transaction 263
+SWFT164,Bank ]I,City 164,Country 164,Transaction 264
+SWFT165,Bank ^J,City 165,Country 165,Transaction 265
+SWFT166,Bank _K,City 166,Country 166,Transaction 266
+SWFT167,Bank `L,City 167,Country 167,Transaction 267
+SWFT168,Bank aM,City 168,Country 168,Transaction 268
+SWFT169,Bank bN,City 169,Country 169,Transaction 269
+SWFT170,Bank cO,City 170,Country 170,Transaction 270
+SWFT171,Bank dP,City 171,Country 171,Transaction 271
+SWFT172,Bank eQ,City 172,Country 172,Transaction 272
+SWFT173,Bank fR,City 173,Country 173,Transaction 273
+SWFT174,Bank gS,City 174,Country 174,Transaction 274
+SWFT175,Bank hT,City 175,Country 175,Transaction 275
+SWFT176,Bank iU,City 176,Country 176,Transaction 276
+SWFT177,Bank jV,City 177,Country 177,Transaction 277
+SWFT178,Bank kW,City 178,Country 178,Transaction 278
+SWFT179,Bank lX,City 179,Country 179,Transaction 279
+SWFT180,Bank mY,City 180,Country 180,Transaction 280
+SWFT181,Bank nZ,City 181,Country 181,Transaction 281
+SWFT182,Bank UA,City 182,Country 182,Transaction 282
+SWFT183,Bank VB,City 183,Country 183,Transaction 283
+SWFT184,Bank WC,City 184,Country 184,Transaction 284
+SWFT185,Bank XD,City 185,Country 185,Transaction 285
+SWFT186,Bank YE,City 186,Country 186,Transaction 286
+SWFT187,Bank ZF,City 187,Country 187,Transaction 287
+SWFT188,Bank [G,City 188,Country 188,Transaction 288
+SWFT189,Bank \H,City 189,Country 189,Transaction 289
+SWFT190,Bank ]I,City 190,Country 190,Transaction 290
+SWFT191,Bank ^J,City 191,Country 191,Transaction 291
+SWFT192,Bank _K,City 192,Country 192,Transaction 292
+SWFT193,Bank `L,City 193,Country 193,Transaction 293
+SWFT194,Bank aM,City 194,Country 194,Transaction 294
+SWFT195,Bank bN,City 195,Country 195,Transaction 295
+SWFT196,Bank cO,City 196,Country 196,Transaction 296
+SWFT197,Bank dP,City 197,Country 197,Transaction 297
+SWFT198,Bank eQ,City 198,Country 198,Transaction 298
+SWFT199,Bank fR,City 199,Country 199,Transaction 299
+SWFT200,Bank gS,City 200,Country 200,Transaction 300
