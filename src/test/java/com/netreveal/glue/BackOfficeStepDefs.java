@@ -292,6 +292,24 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToTab(tabName);
     }
 
+    @When("^I select alert type \"(.*)\" from filter dropdown on Customer Details Page$")
+    public void iSelectAlertTypeFromFilterDropdownOnCustomerDetailsPage(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectAlertTypeFromFilterDropdown(alertType);
+    }
+
+    @Then("I assert that customer category is {string} on Customer Details Page")
+    public void iAssertThatCustomerCategoryIsOnCustomerDetailsPage(String category) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerCategory()).isEqualTo(category);
+    }
+
+    @Then("I assert there are at least {int} rows in Customer CDD Risk History table on Customer Details Page")
+    public void iAssertThereAreAtLeastRowsInCustomerCddRiskHistoryTableOnCustomerDetailsPage(int rows) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getNumberOfRowsInCustomerCddRiskHistoryTable()).isAtLeast(rows);
+    }
+
     @When("^I navigate to \"(.*)\" tab in Subject tab on Customer Details Page$")
     public void iNavigateToTabInSubjectTabOnCustomerDetailsPage(String tabName) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();

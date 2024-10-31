@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 
+import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RemoteServerStepDefs {
@@ -70,11 +71,27 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
-    @When("I put test file {string} into a waiting folder")
-    public void iPutTestFileIntoWaitingFolder(String fileName) throws SftpException {
+    @When("I put test file from directory {string} into a waiting folder")
+    public void iPutTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
         String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put test file from directory {string} into a waiting folder if if there is no records in database "
+            + "table {string} using condition {string}")
+    public void iPutTestFileFromDirectoryIntoWaitingFolderIfThereIsNoRecordsInDatabaseTableUsingCondition(
+            String fileName, String tableName, String condition) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
+        if (databaseDataHandler.getNumberOfRowsInTable(tableName, condition) == 0) {
+            remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        }
+    }
+
+    @Then("I assert that envelope_.zip.flag.log file is created on waiting folder")
+    public void iAssertThatEnvelopeZipFlagLogFileIsCreatedOnWaitingFolder() throws SftpException {
+        assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();
     }
 
     @When("I put new created EntityType {} test file into a waiting folder")

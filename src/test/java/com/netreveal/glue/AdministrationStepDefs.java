@@ -44,6 +44,12 @@ public class AdministrationStepDefs {
         lockManagerPage.searchForLockedCaseAndDeleteIt();
     }
 
+    @When("I search for locked customerId {string} and unlock it if it is needed on Lock Manager Page")
+    public void iSearchForLockedCustomerIdAndUnlockItIfItIsNeededOnLockManagerPage(String customerId) {
+        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForCustomerIdAndDeleteIt(customerId);
+    }
+
     @Then("I assert that group {string} is present in the Groups table on Groups Page")
     public void iAssertThatGroupIsPresentInTheGroupsTableOnGroupsPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();

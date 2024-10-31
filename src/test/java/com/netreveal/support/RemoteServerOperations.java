@@ -70,9 +70,22 @@ public class RemoteServerOperations {
         }
     }
 
+    public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
+        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        ChannelSftp.LsEntry[] fileArray = files.stream()
+                .filter(entry -> entry.getFilename().equals("envelope_" + scenarioDataContainer
+                        .getValue("envelopEndofdayPlusOne") + ".zip.flag.log")).toArray(ChannelSftp.LsEntry[]::new);
+
+        if (fileArray.length > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public String getLatestEndofdayFromEnvelopeLogFiles() throws SftpException {
         sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
-        File directory = new File(Config.getAcquisitionWaitingFolderOnBatchServerPath());
         Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
         ChannelSftp.LsEntry[] fileArray = files.stream()
                 .filter(entry -> entry.getFilename().startsWith("envelope_") && entry.getFilename().contains(".flag"))

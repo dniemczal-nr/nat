@@ -47,7 +47,22 @@ public class TestFilesStepDefs {
 
     @When("I rename all files in {string} local batch directory by adding incremented endofday")
     public void iRenameAllFilesInLocalBatchDirectoryByAddingIncrementedEndofday(String directoryName) {
-        testDataHandler.renameAllFilesInDirectory(directoryName);
+        testDataHandler.renameAllFilesInDirectoryByAddingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by removing incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByRemovingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I remove envelope file from {string} local batch directory")
+    public void iRemoveEnvelopeFileFromLocalBatchDirectory(String directoryName) {
+        testDataHandler.deleteEnvelopeFileFromLocalBatchDirectory(directoryName);
+    }
+
+    @When("I change timestamp in CUSTOMER file  in {string} local batch directory for endofday plus one")
+    public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
+        testDataHandler.changeTimestampInCustomerFile(directoryName);
     }
 
     @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
