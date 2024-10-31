@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_CDD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-#@MetroBaseRegression_CDD
+@MetroBaseRegression_CDD
 @MBv9-886
 @MBv9-937
 
@@ -133,13 +133,14 @@ Feature: Regression testing CDD
     And I am searching for customer with id "<customerId>" on Customers Page
     And I select the first available Customer on Customers Page
     # Expected: new rescore
-    #And I navigate to "CDD Risk" tab on Customer Details Page
-    #Then I assert there are at least 2 rows in Customer CDD Risk History table on Customer Details Page
+    And I navigate to "CDD Risk" tab on Customer Details Page
+    Then I assert there are at least 2 rows in Customer CDD Risk History table on Customer Details Page
     # Expected: category: Retail
-   # When I navigate to "Summary" tab on Customer Details Page
-    #Then I assert that customer category is "Retail" on Customer Details Page
+    When I navigate to "Summary" tab on Customer Details Page
+    Then I assert that customer category is "Retail" on Customer Details Page
     # Expected: no ODD alerts
     When I navigate to "Alerts" tab on Customer Details Page
+    # not working - to do!
     And I select alert type "CDD - ODD" from filter dropdown on Customer Details Page
     Then I see no rows in section name: "All Alerts"
     And I logout
