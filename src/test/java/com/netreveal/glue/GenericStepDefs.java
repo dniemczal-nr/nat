@@ -2423,4 +2423,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 
+    @Then("I compare data from table and it contains")
+    public void iCompareDataFromTableAndItContains(List<String> expectedDataList) {
+        WebElement tableBody = driver.findElement(By.tagName("tbody"));
+        List<WebElement> rows = tableBody.findElements(By.tagName("tr"));
+        List<String> actualDataList = new ArrayList<>();
+
+        for (WebElement row : rows) {
+            List<WebElement> cols = row.findElements(By.tagName("td"));
+            if (!cols.isEmpty()) {
+                WebElement indexNameCol = cols.get(0);
+                actualDataList.add(indexNameCol.getText());
+            }
+        }
+
+        for (String expectedData : expectedDataList) {
+            Assert.assertTrue(actualDataList.contains(expectedData));
+        }
+    }
 }
