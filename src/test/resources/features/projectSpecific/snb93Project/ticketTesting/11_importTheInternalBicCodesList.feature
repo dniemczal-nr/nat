@@ -1,5 +1,4 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature11 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
 @Background
 @TestOnDemand102
 @SNBFeature11

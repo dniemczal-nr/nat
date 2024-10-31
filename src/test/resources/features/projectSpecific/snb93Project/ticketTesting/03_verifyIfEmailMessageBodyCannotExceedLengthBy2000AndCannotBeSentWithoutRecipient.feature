@@ -24,6 +24,7 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     And I add and save comment on the Reason and Comment page
     #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
+    And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -35,6 +36,8 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Workflow completion success message is visible on Alert Details Page
+    And I click element by id: "WLM_AddEmail_EimInttab"
+    And I assert that I can see the element in email preview "From: System UserTo:"
 
     Examples:
       | users | Action  | Action1             |

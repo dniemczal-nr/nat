@@ -248,7 +248,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         String template = new TestDataHandler().readLocalFile(file);
-        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(WlmXmlHandler.loadTxtAndReturn(template)));
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(template));
         iWaitForProcessingEnd();
     }
 
@@ -637,6 +637,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement fileElement = driver.findElement(By.xpath(xpath));
         fileElement.sendKeys(canonicalFileName);
     }
+
     @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 30);
@@ -2415,4 +2416,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
     }
+
+    @Then("I assert that I can see the element in email preview {string}")
+    public void iAssertThatICanSeeElementInXpath(String text) {
+        By xpath = By.xpath("//*[@id=\"WLM_AddEmail_EimIntrow0\"]/td[4]/textarea[contains(text(),'" + text + "')]");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
 }
