@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1980_ExportingReportSummaryView
 
-Feature: SNBV8-1980 Fix exporting report from C&C Reports Builder Summary View
+Feature: SNBV8-1980 - Fix exporting report from C&C Reports Builder Summary View
 
   Background:
     Given I open NetReveal Environment
