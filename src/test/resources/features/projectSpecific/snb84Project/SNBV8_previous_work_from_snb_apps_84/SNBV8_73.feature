@@ -13,7 +13,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
-    And I wait here for: "3" seconds
+    And I wait here for: "10" seconds
     And I click icon button with hint: "Select to change a view or reset view to default"
     And I click element with label: "Reset to Default View"
     And I click element by id: "popup_EIM_AlertingSubjectsrow0__EIM_AlertingSubjects_TaxNumber__EIM_CustomerTaxNumbersRO"
