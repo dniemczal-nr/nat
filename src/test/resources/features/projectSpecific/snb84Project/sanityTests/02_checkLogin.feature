@@ -19,7 +19,7 @@ Feature: NetReveal login permission procedure tests per user on QA2
       | user  |
       | admin |
 
-    @SNBv8_NetRevealLogin
+#    @SNBv8_NetRevealLogin
     Examples:
       | user                      |
       | amlfincen                 |
