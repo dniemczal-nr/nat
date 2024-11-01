@@ -78,7 +78,7 @@ Feature: SNBV8-758 - Base Platform Configuration - Validating WLM Domain Structu
     And I click button with label: "Search"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
-    When I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     Then I see value: "Sanctions WLM" in field: " DOMAIN_CODE"
     When I enter value: "Operations WLM" to filter select field with title: "Type/Sub-Type"
     Then I see value: "Operations WLM" in field: " DOMAIN_CODE"
