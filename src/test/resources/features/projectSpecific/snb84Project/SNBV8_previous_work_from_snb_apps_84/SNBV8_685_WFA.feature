@@ -24,6 +24,7 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    Then I see at least: "1" rows in All Alerts section
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
