@@ -26,71 +26,9 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | users | values          |
       | admin | George Chambers |
       | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | George Chambers |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
-      | admin | Ronald Frost    |
       | admin | Ronald Frost    |
       | admin | Ronald Frost    |
       | admin | Ricky Davies    |
       | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Ricky Davies    |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
-      | admin | Julia Barrett   |
       | admin | Julia Barrett   |
       | admin | Julia Barrett   |
