@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_CDD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-#@MetroBaseRegression_CDD
+@MetroBaseRegression_CDD
 @MBv9-886
 @MBv9-937
 
