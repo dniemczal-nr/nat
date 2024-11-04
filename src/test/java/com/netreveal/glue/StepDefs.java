@@ -5,7 +5,6 @@ import com.netreveal.pages.HomePage;
 import com.netreveal.pages.LoginPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.glue.LoginHelper;
 import com.netreveal.support.helperRecords.NrMenuItem;
 import com.netreveal.support.pages.MenuItemHelper;
 import io.cucumber.java.en.Given;
@@ -33,8 +32,9 @@ public class StepDefs {
     
     @When("^I log in as \"(.*)\" and navigate to All alerts page$")
     public void iLogInAsAndNavigateToAllAlertsPage(String uname) {
-        new LoginHelper().iLogIntoNetRevealAs(uname, loginPage);
-        MainMenuPage.initMainMenuPage().goToMainMenuSection().goToPage("Group Work->All Alerts");
+        iLogIntoNetRevealAs(uname);
+        iAmOnMainMenu();
+        iOpenMenuItem("Group Work->All Alerts");
     }
     
     @Then("^I assert that I am on the NetReveal LoginPage$")
