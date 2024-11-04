@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1937_AddAlertIdentifierColumnToReportBuilderDetailedView
 
-Feature: SNBV8-1937 Add Alert Identifier column to Report Builder Detailed View
+Feature: SNBV8-1937 - Add Alert Identifier column to Report Builder Detailed View
 
   Background:
     Given I open NetReveal Environment
