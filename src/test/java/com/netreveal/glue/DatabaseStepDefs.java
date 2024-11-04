@@ -7,13 +7,11 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.testng.Assert;
 
 import java.io.File;
 import java.sql.SQLException;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.google.common.truth.Truth.*;
 
@@ -222,6 +220,19 @@ public class DatabaseStepDefs {
     @When("I make database query for Country List")
     public void iMakeDatabaseQuery() {
         databaseDataHandler.getCountryList();
+    }
+
+    @When("I assert if all alerts are assigned to SNBM org unit")
+    public void iMakeDatabaseQuerySNBM() {
+        ArrayList<String> results = databaseDataHandler.getAlertHeaderSNBM();
+
+        // Fails if results is null
+        Assert.assertNotNull(results, "The database results were null.");
+
+        Boolean allDataValid = results.stream().allMatch(result ->
+                result instanceof String && result.equals("1011"));
+
+        Assert.assertTrue(allDataValid, "Not all values from the database query equal '1011'");
     }
 
 }

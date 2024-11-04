@@ -291,6 +291,12 @@ public class DatabaseDataHandler {
         }
     }
 
+    public ArrayList<String> getAlertHeaderSNBM() {
+        netRevealDatabase.loadQueryResultSet("select * from ALERT_HEADER");
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_ORGUNIT_ID");
+    }
+
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {
