@@ -5,7 +5,7 @@
 @SNBFeature14
 @screenshot
 
-Feature: 13_verifyThatDomainIsOnPlaceAndCorrespondsToTypeSubtype
+Feature: 14_verifyThatDomainIsOnPlaceAndCorrespondsToTypeSubtype
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if Domain is visible with certain Alert Workflow Status
