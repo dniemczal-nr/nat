@@ -261,9 +261,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class, 'CustomerCategory')]//span")
     private WebElement customerCategory;
 
-    @FindBy(xpath = "//td[contains(@class, 'DOMAIN_CODE')]")
-    private List<WebElement> alertTypeElements;
-
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
