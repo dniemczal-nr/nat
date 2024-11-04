@@ -38,7 +38,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1    | makerNew             | New                               |
       | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1    | makerLocalNew        | New                               |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1  | checkerAssigned      | Assigned                          |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1__analyst_checker_1 | checkerLocalAssigned | Assigned                          |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | checkerLocalAssigned | Assigned                          |
       | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superFalPos          | False Positive                    |
       | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1         | fiuacPosTruHit       | Possible True Hit                 |
       | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amlLinked            | Linked                            |
