@@ -63,6 +63,7 @@ Feature: NetReveal login permission procedure tests per user
       | samasupervisor            |
       | sanctinvestigator         |
       | sanctsupervisor           |
+      | ssuadmin                  |
       | sanpepinvestigator        |
       | sanpepseniorinvestigator  |
       | sanpepsupervisor          |
