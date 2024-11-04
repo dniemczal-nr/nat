@@ -830,13 +830,14 @@ Feature: 04 Base platform - 02 - Groups configuration
       | AML Optimization Supervisor Group         | Top Level                   | GRO | AML Optimization Supervisor         |
       | EIM Development Group                     | Top Level                   | GRO | Case Management Role                |
       | WLM Global Watchlists Write Access Group  | WLM                         | GRO | WLM Std Lists Write Access Role     |
+      | WLM Global Watchlists Read Access Group   | WLM                         | GRO | WLM Std Lists Read Access Role      |
 
 
   Scenario: I check the groups configuration for Shared specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
       | WLM Global Watchlists Write Access Group         | WLM | SHA | WLM Global Watchlists Access Role |
-      | WLM Global Watchlists Write Access Group         | WLM | SHA | WLM Std Lists Write Access Role   |
+      | WLM Global Watchlists Read Access Group          | WLM | SHA | WLM Global Watchlists Access Role |
       | 0111536 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
       | 0111536 WLM Global Watchlists Write Access Group | WLM | SHA | WLM Global Watchlists Access Role |
       | 0136865 WLM Global Watchlists Read Access Group  | WLM | SHA | WLM Global Watchlists Access Role |
