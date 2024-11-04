@@ -1,9 +1,9 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
-import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -261,8 +261,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class, 'CustomerCategory')]//span")
     private WebElement customerCategory;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertTypeSubType')]//following-sibling::span//button")
-    private WebElement alertTypeFilterDropdownArrow;
+    @FindBy(xpath = "//td[contains(@class, 'DOMAIN_CODE')]")
+    private List<WebElement> alertTypeElements;
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -307,6 +307,31 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public boolean isAlertTypePresentInAlertsTab(String alertType) {
+        String xpath = String.format("//td[contains(@class, 'DOMAIN_CODE')][contains(text(), '%s')]", alertType);
+        // 1 page
+        if (!utils.isElementPresent(goToNextPage) && !utils.isElementPresent(By.xpath(xpath))) {
+            return false;
+        }
+
+        // Middle
+        while (utils.isElementPresent(goToNextPage)) {
+            goToNextPage.click();
+            try {
+                driver.findElement(By.xpath(xpath));
+                return true;
+            } catch (NoSuchElementException e) {
+                return false;
+            }
+        }
+
+        // last page
+        if (!utils.isElementPresent(goToNextPage) && !utils.isElementPresent(By.xpath(xpath))) {
+            return false;
+        }
+        return utils.isElementPresent(By.xpath(xpath));
     }
 
     public void clickSaveInformationButton() {
@@ -391,42 +416,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
-    }
-
-    public void selectAlertTypeFromFilterDropdown(String alertType) {
-        String value = "";
-        waits.waitForElementToBeClickableAndClick(alertTypeFilterDropdownArrow);
-        switch (alertType.toLowerCase()) {
-            case "aml":
-                value = "AML";
-                break;
-            case "aml - suspicious activity":
-                value = "SUSPICIOUS_ACTIVITY";
-                break;
-            case "cdd":
-                value = "CDD_TL";
-                break;
-            case "cdd - customer acceptance":
-                value = "CDD";
-                break;
-            case "cdd - odd":
-                value = "ODD";
-                break;
-            case "sanctions & pep":
-                value = "WLM_PEP";
-                break;
-            case "transaction filtering":
-                value = "WLM_TRA";
-                break;
-            case "wlm":
-                value = "WLM";
-                break;
-            default:
-                Assert.fail("No such alert type found in the dropdown list");
-        }
-        // has to be '=' due to the similar names e.g. more > 1 results for CDD
-        String xpath = String.format("//input[@value='%s']//preceding-sibling::a", value);
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {

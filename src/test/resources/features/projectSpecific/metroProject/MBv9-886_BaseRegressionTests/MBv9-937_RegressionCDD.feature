@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_CDD" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-@MetroBaseRegression_CDD
+#@MetroBaseRegression_CDD
 @MBv9-886
 @MBv9-937
 
@@ -125,7 +125,6 @@ Feature: Regression testing CDD
       | directory |
       | MBv9-937  |
 
-  @MetroBaseRegression_CDD
   Scenario Outline: Checking batch rescore on UI
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -140,9 +139,8 @@ Feature: Regression testing CDD
     Then I assert that customer category is "Retail" on Customer Details Page
     # Expected: no ODD alerts
     When I navigate to "Alerts" tab on Customer Details Page
-    # not working - to do!
-    And I select alert type "CDD - ODD" from filter dropdown on Customer Details Page
-    Then I see no rows in section name: "All Alerts"
+    When I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that there is no alert type "CDD - ODD" in Alerts tab on Customer Details Page
     And I logout
 
     Examples:

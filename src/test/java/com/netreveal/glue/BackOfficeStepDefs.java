@@ -292,12 +292,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToTab(tabName);
     }
 
-    @When("^I select alert type \"(.*)\" from filter dropdown on Customer Details Page$")
-    public void iSelectAlertTypeFromFilterDropdownOnCustomerDetailsPage(String alertType) {
-        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.selectAlertTypeFromFilterDropdown(alertType);
-    }
-
     @Then("I assert that customer category is {string} on Customer Details Page")
     public void iAssertThatCustomerCategoryIsOnCustomerDetailsPage(String category) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -725,6 +719,12 @@ public class BackOfficeStepDefs {
     public void iNavigateToTabInAlertsTabOnCustomerDetailsPage(String tabName) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.navigateToTab(tabName);
+    }
+
+    @Then("^I assert that there is no alert type \"(.*)\" in Alerts tab on Customer Details Page$")
+    public void iAssertThatThereIsNoAlertTypeInAlertsTabOnCustomerDetailsPage(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isAlertTypePresentInAlertsTab(alertType)).isFalse();
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
