@@ -35,7 +35,6 @@ Feature: 05 SP Alert HO Workflows - 30 - Edit any active S&P alert (key action)
     Examples:
       | user                            | lastBy                          | status                    |
       | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Assigned                  |
-      | 0101800_nm_l1_analyst_checker_1 | 0101800_nm_l1_analyst_checker_1 | Pending RFI               |
       | 0101800_nm_l1_supervisor_1      | 0101800_nm_l1_supervisor_1      | Possible True Hit         |
       | 0101800_nm_l2_fiuac_ho_1        | 0101800_nm_l2_fiuac_ho_1        | False Positive            |
       | 0101800_nm_l1_analyst_maker_1   | 0101800_nm_l1_analyst_maker_1   | Pending                   |

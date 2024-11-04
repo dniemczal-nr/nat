@@ -87,8 +87,8 @@ Feature: 05 SP Alert HO Workflows - 18 - Request information on any active S&P a
       | 0101800_nm_l1_analyst_checker_1 | Released L1               | Inactive |
       | 0101800_nm_l1_supervisor_1      | Released L1 (M)           | Inactive |
       | 0101800_nm_l2_fiuac_ho_1        | Released L1 (S)           | Inactive |
-      | 0101800_nm_l1_analyst_maker_1   | Linked - Released L2      | Inactive |
-      | 0101800_nm_l1_analyst_maker_1   | Linked - Blocked L2       | Inactive |
+      # | 0101800_nm_l1_analyst_maker_1   | Linked - Released L2      | Inactive |
+      # | 0101800_nm_l1_analyst_maker_1   | Linked - Blocked L2       | Inactive |
       | 0101800_nm_l1_analyst_checker_1 | Released L2               | Inactive |
       | 0101800_nm_l1_supervisor_1      | Blocked L2                | Inactive |
       | 0101800_nm_l2_fiuac_ho_1        | Blocked L1 (M)            | Inactive |

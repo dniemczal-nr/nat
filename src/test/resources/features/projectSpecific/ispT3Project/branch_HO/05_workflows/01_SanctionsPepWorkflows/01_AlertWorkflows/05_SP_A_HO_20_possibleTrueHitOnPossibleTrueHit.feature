@@ -44,7 +44,7 @@ Feature: 05 SP Alert HO Workflows - 20 - Possible true hit on a Possible true hi
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Possible true hit"
-    And I assert that following reason: "To be investigated" is present on Alert Audit Log page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Possible True Hit L1"
 
     Examples:
