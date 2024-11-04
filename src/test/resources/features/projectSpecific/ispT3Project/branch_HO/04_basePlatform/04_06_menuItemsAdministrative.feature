@@ -13,8 +13,8 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
     #    | path to menu item | is path expected | is submenu |
-      | My Work                                                                  | TRUE  | True  |
-      | My Work->Home                                                            | TRUE  | False |
+      | My Work                                                                  | FALSE | True  |
+      | My Work->Home                                                            | FALSE | False |
       | My Work->My Alerts                                                       | FALSE | True  |
       | My Work->My Alerts->My Active Alerts                                     | FALSE | False |
       | My Work->Get Next TF Alert                                               | FALSE | False |
@@ -126,6 +126,7 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Watchlist Manager->Lists                                                 | FALSE | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
       | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
+      | Watchlist Manager->Lists->DowJonesPFA                                    | FALSE | False |
       | Watchlist Manager->Administration                                        | TRUE  | True  |
       | Watchlist Manager->Administration->Model Repository                      | TRUE  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |

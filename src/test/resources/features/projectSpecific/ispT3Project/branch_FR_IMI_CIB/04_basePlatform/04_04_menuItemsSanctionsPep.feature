@@ -182,6 +182,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | True  | True  |
       | Compliance Simulation->WLM Simulation                                    | True  | False |
 
+  
   Scenario: A test for asserting that the NM L1 Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"
@@ -358,7 +359,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  
   Scenario: A test for asserting that the NM L1 Local Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_local_a_maker_1"
@@ -535,7 +536,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  
   Scenario: A test for asserting that the NM L1 Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
@@ -712,7 +713,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  
   Scenario: A test for asserting that the NM L1 Local Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_local_a_checker_1"
@@ -889,7 +890,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  
   Scenario: A test for asserting that the NM L1 Supervisor can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_supervisor_1"
@@ -1773,7 +1774,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
+  
   Scenario: A test for asserting that the NM Governance 2 can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "nm_governance_2"
