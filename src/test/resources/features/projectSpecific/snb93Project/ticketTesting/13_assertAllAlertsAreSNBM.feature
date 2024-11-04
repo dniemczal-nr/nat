@@ -9,7 +9,7 @@ Feature: 13_assertAllAlertsAreSNBM
     Given I open NetReveal Environment
   Scenario Outline: Verify if all Alerts are assigned to SNBM
 
-    When I assert if all alerts are assigned to SNBM org unit
+    When I assert if all alerts are assigned to SNB SSS Main org unit
 
     Examples:
     |dbUsername         |dbPassword     |

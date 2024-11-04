@@ -222,7 +222,7 @@ public class DatabaseStepDefs {
         databaseDataHandler.getCountryList();
     }
 
-    @When("I assert if all alerts are assigned to SNBM org unit")
+    @When("I assert if all alerts are assigned to SNB SSS Main org unit")
     public void iMakeDatabaseQuerySNBM() {
         ArrayList<String> results = databaseDataHandler.getAlertHeaderSNBM();
 
