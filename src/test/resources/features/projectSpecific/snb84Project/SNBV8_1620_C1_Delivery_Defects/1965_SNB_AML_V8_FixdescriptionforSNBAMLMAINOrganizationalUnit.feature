@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1965_FixdescriptionforSNBAMLMAINOrganisationalUnit
 
-Feature: Fix description for SNBAMLMAIN Organisational Unit
+Feature: SNBV8-1965 - Fix description for SNBAMLMAIN Organisational Unit
 
   Background:
     Given I open NetReveal Environment
