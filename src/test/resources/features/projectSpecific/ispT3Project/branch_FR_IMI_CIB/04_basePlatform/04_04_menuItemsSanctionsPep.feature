@@ -2602,7 +2602,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Lists                                                 | TRUE  | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
       | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
-      | Watchlist Manager->Lists->DowJonesPFA                                    | TRUE  | False |
+      | Watchlist Manager->Lists->DowJones PFA                                   | TRUE  | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -2779,7 +2779,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Lists                                                 | TRUE  | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
       | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
-      | Watchlist Manager->Lists->DowJonesPFA                                    | TRUE  | False |
+      | Watchlist Manager->Lists->DowJones PFA                                   | TRUE  | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -2956,7 +2956,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Lists                                                 | TRUE  | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
       | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
-      | Watchlist Manager->Lists->DowJonesPFA                                    | TRUE  | False |
+      | Watchlist Manager->Lists->DowJones PFA                                   | TRUE  | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
@@ -3133,7 +3133,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Watchlist Manager->Lists                                                 | TRUE  | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | TRUE  | False |
       | Watchlist Manager->Lists->Worldcheck                                     | TRUE  | False |
-      | Watchlist Manager->Lists->DowJonesPFA                                    | TRUE  | False |
+      | Watchlist Manager->Lists->DowJones PFA                                   | TRUE  | False |
       | Watchlist Manager->Administration                                        | FALSE | True  |
       | Watchlist Manager->Administration->Model Repository                      | FALSE | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |

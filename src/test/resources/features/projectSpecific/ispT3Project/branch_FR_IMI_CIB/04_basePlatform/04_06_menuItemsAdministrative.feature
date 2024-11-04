@@ -126,7 +126,7 @@ Feature: 04 Base platform - 06 - Menu item accessibility for Administrative role
       | Watchlist Manager->Lists                                                 | FALSE | True  |
       | Watchlist Manager->Lists->Standard Lists                                 | FALSE | False |
       | Watchlist Manager->Lists->Worldcheck                                     | FALSE | False |
-      | Watchlist Manager->Lists->DowJonesPFA                                    | FALSE | False |
+      | Watchlist Manager->Lists->DowJones PFA                                   | FALSE | False |
       | Watchlist Manager->Administration                                        | TRUE  | True  |
       | Watchlist Manager->Administration->Model Repository                      | TRUE  | False |
       | Watchlist Manager->Administration->Data Source Manager                   | FALSE | False |
