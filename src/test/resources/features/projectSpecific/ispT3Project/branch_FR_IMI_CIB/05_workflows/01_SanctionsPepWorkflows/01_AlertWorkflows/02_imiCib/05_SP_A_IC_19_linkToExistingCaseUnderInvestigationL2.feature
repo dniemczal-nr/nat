@@ -24,7 +24,6 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
 
-
   Scenario Outline: Checking if user with permissions can 'Link to Existing Case' 'Under Investigation L2' Alerts as key action
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -36,13 +35,14 @@ Feature: 05 SP Alert IC Workflows - 19 - Link to existing case an Under Investig
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I remember alert Id
     And I hove over Key Actions button
     And I select key action "Link to Existing Case" on Alert Details Page
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
-    And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
+    And I am going back to remembered Alert
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert

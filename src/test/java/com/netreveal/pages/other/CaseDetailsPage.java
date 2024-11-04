@@ -452,6 +452,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         Utils.scrollBy(1500, driver);
         waits.waitForElementToBeClickableAndClick(currentAlertButton);
     }
+    
+    public void clickOnCurrentAlertEditableButton(String alertId) {
+        Utils.scrollBy(1500, driver);
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + alertId + "')]"));
+    }
 
     public void clickLinkAlertToTheCaseButton() {
         waits.waitForElementToBeClickableAndClick(linkAlertToTheCaseButton);

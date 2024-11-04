@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
@@ -126,7 +127,15 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickCurrentAlertButton();
     }
-
+    
+    @When("^I am going back to remembered Alert$")
+    public void iAmGoingBackToRememberedAlert() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickOnCurrentAlertEditableButton(
+                CommonDataHolder.getInstance().getFirstAlertId()
+        );
+    }
+    
     @When("^I link a specific Alert to Current Case on Case Details Page - Mass Action$")
     public void iLinkASpecificAlertToCurrentCaseOnCaseDetailsPageMassAction() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

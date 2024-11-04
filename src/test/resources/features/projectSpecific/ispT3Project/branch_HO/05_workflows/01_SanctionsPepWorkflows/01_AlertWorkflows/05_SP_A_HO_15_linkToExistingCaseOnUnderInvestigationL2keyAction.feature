@@ -9,7 +9,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
 
   Background:
     Given I open NetReveal Environment
-
+  
   Scenario: Prepare the case to be linked
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,7 +22,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
       | Organization Unit | Shared             |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
-
+    
   Scenario: Testing the Link to Existing Case on an Under Investigation L2 alert (key action) workflow as a user that has the access to it
     When I log in as "0101800_nm_l2_fiuac_ho_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -34,6 +34,7 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I remember alert Id
     And I hove over Key Actions button
     And I select key action type: "Link to Existing Case"
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
@@ -43,7 +44,8 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
-    And I am going back to current Alert
+    # And I am going back to current Alert ## OLD ONE
+    And I am going back to remembered Alert
     Then I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l2_fiuac_ho_1"
@@ -62,12 +64,13 @@ Feature: 05 SP Alert HO Workflows - 15 - Link to Existing Case on an Under Inves
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I remember alert Id
     And I select key action type: "Link to Existing Case"
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
-    And I am going back to current Alert
+    And I am going back to remembered Alert
     Then I assert that Alert status is "Linked"
 
     Examples:

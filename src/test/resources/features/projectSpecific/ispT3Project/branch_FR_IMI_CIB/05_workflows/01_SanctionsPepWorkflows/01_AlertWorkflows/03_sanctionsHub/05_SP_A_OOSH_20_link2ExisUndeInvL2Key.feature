@@ -31,6 +31,7 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I remember alert Id
     And I hove over Key Actions button
     And I select key action type: "Link to Existing Case"
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
@@ -40,7 +41,7 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
     And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
-    And I am going back to current Alert
+    And I am going back to remembered Alert
     Then I assert that Alert status is "Linked"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0108684_nm_l2_aml_officer_1"
@@ -59,12 +60,13 @@ Feature: Link to New Case on an Under Investigation L1 S&P alert (key action)
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I remember alert Id
     And I select key action type: "Link to Existing Case"
     And I am searching for all Cases in status "Under Investigation L2" and type "Sanctions & PEP" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
-    And I am going back to current Alert
+    And I am going back to remembered Alert
     Then I assert that Alert status is "Linked"
 
     Examples:
