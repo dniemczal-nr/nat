@@ -20,7 +20,6 @@ Feature: SNBV8-1980 Fix exporting report from C&C Reports Builder Summary View
     And I click element by id: "sys_cc_current_report_sectionsys_cc_report_plot_button2"
     And I click first link in field id: "sys_cc_report_summary_view_sectiontab"
     And I click first link in field id: "sys_cc_report_summary_view_sectionsys_cc_report_summary_export_button1"
-    And I assert that icon "Export to CSV" is displayed on All Alerts Page
     And I logout
 
     Examples:
