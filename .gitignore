@@ -94,3 +94,4 @@ chromedriver.exe
 **/amltoescFrL1L3S
 /external/chromedriver_update/utils/chromedriver-mac-arm64/
 *.txt
+output*.txt
