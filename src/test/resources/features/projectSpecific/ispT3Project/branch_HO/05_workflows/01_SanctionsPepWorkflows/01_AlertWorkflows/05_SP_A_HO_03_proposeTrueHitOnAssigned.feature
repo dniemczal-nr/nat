@@ -11,7 +11,7 @@ Feature: 05 SP Alert HO Workflows - 03 - Propose true hit on an assigned S&P ale
     Given I open NetReveal Environment
 
   Scenario: Testing the propose true hit (key action) workflow as a user that has the access to it
-    When I log in as "0101800_nm_l1_analyst_maker_1"" and navigate to All alerts page
+    When I log in as "0101800_nm_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

@@ -11,7 +11,7 @@ Feature: 05 SP Alert HO Workflows - 12 - Assign to L1 supervisor on a Pending S&
     Given I open NetReveal Environment
 
   Scenario: Testing the Assign to L1 supervisor on a Pending alert (key action) workflow as a user that has the access to it
-    When I log in as "0100800_nm_l1_analyst_checker" and navigate to All alerts page
+    When I log in as "0100800_nm_l1_analyst_checker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |

@@ -5,8 +5,7 @@
 @ISPT3_branch_HO_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_23
   # DEL-07 Chapter: 2.3.3.31
   # Can be done by NM L2 FIUAC HO
-#test ignored due to replacement container issue on chromedriver tests
-@ignore
+
 Feature: 05 SP Alert HO Workflows - 23 - Block L2 on an Under Investigation L2 S&P alert (key action)
 
   Background:
@@ -46,7 +45,7 @@ Feature: 05 SP Alert HO Workflows - 23 - Block L2 on an Under Investigation L2 S
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Block L2"
-    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+    And I fill the comment, reason, flag "RCA" and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L2"
 
     Examples:
