@@ -38,8 +38,8 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
     And I assert that following action: "Send back to L2" is present on Alert Audit Log page
 
     Examples:
-      | user                     | lastBy                   | reason                                            |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Other                                             |
+      | user                        | lastBy                      | reason |
+      | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Other  |
 
   Scenario Outline: Checking if user without enough permissions cannot send back to l2
     When I log in as "<user>" and navigate to All alerts page
@@ -58,7 +58,7 @@ Feature: 05 SP Alert IC Workflows - 38 - Send back to L2 an Under Investigation 
       | 0100871_nm_l1_analyst_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
-      | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |
       | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_l2_fiuac_ho_1        | 
       | 0100871_nm_qa_team_1            |
