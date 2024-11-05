@@ -56,7 +56,8 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Block L1"
-    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+    # And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+    And I fill the comment, reason, flag "RCA" and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L1 (M)"
 
     Examples:
