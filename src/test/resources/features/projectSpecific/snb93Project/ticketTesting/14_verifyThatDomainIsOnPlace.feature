@@ -19,7 +19,7 @@ Feature: 14_verifyThatDomainIsOnPlaceAndCorrespondsToTypeSubtype
       | Active/Inactive  | Active          |
       | Status           | <Status>        |
       | Type/Sub-Type    | <TypeSubType>   |
-    And I select the first not locked alert on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait for end of the processing
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
