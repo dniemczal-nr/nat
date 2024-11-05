@@ -30,7 +30,8 @@ Feature: 05 SP Alert HO Workflows - 26 - Block L1 on an Assigned S&P alert (key 
     And I select key action type: "Block L1"
     And I verify the reasons available
       | Confirmed as relevant |
-    And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+      #And I fill the comment, reason and hit save on "Confirmed as relevant" and Comment screen
+    And I fill the comment, reason, flag "RCA" and hit save on "Confirmed as relevant" and Comment screen
     Then I assert that Alert status is "Blocked L1 (M)"
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "0101800_nm_l1_analyst_maker_1"
