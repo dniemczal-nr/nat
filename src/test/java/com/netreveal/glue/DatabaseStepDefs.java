@@ -226,7 +226,6 @@ public class DatabaseStepDefs {
     public void iMakeDatabaseQuerySNBM() {
         ArrayList<String> results = databaseDataHandler.getAlertHeaderSNBM();
 
-        // Fails if results is null
         Assert.assertNotNull(results, "The database results were null.");
 
         Boolean allDataValid = results.stream().allMatch(result ->

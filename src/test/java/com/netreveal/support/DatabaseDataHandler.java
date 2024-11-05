@@ -293,7 +293,7 @@ public class DatabaseDataHandler {
 
     public ArrayList<String> getAlertHeaderSNBM() {
         netRevealDatabase.loadQueryResultSet("select * from ALERT_HEADER");
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_ORGUNIT_ID");
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("WW_ORGUNIT_ID");
     }
 
 
