@@ -6,6 +6,9 @@ import com.netreveal.support.helperRecords.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -257,6 +260,43 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
+    public void getCountryList() {
+        netRevealDatabase.loadQueryResultSet("select * from COUNTRY");
+        ArrayList<String> countryCode = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_CODE");
+        ArrayList<String> countryName = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_NAME");
+
+        for (int i = 0; i < countryCode.size(); i++) {
+            System.out.println(countryCode.get(i) + "," + countryName.get(i));
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader("testFiles/templates/countrylist.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                List<String> fileData = Arrays.asList(line.split(","));
+
+                boolean matchFound = false;
+                for (int i = 0; i < countryCode.size(); i++) {
+                    if (countryCode.get(i).equals(fileData.get(0)) && countryName.get(i).equals(fileData.get(1))) {
+                        System.out.println("Match found: " + countryCode.get(i) + " " + countryName.get(i));
+                        matchFound = true;
+                        break;
+                    }
+                }
+                if (!matchFound) {
+                    System.out.println("No match found for this condition");
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public ArrayList<String> getAlertHeaderSNBM() {
+        netRevealDatabase.loadQueryResultSet("select * from ALERT_HEADER");
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("WW_ORGUNIT_ID");
+    }
+
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {
@@ -503,8 +543,22 @@ public class DatabaseDataHandler {
         return orgunits;
     }
 
-    public void setOrgunits(HashSet<Orgunit> orgunits) {
-        this.orgunits = orgunits;
+    public HashSet<Orgunit> setOrgunits() throws SQLException {
+        String query = "select ORGUNIT_CODE,NAME,DESCRIPTION,DELETED from organization_units";
+        netRevealDatabase.loadQueryResultSet(query);
+        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
+        resultSet.beforeFirst();
+        HashSet<Orgunit> orgunits = new HashSet<Orgunit>();
+        while (resultSet.next()) {
+            orgunits.add(new Orgunit(
+                            resultSet.getString("ORGUNIT_CODE"),
+                            resultSet.getString("NAME"),
+                            resultSet.getString("DESCRIPTION"),
+                            resultSet.getString("DELETED")
+                    )
+            );
+        }
+        return orgunits;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {

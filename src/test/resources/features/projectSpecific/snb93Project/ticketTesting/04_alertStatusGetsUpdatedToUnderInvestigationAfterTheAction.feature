@@ -1,6 +1,8 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature4 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
-@TestOnDemand102
+@snb_apps_93
+@SSSMP1VUIO-668
+@snb_apps_93_1.1.0
 @SNBFeature4
 @screenshot
 
@@ -11,15 +13,21 @@ Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
-    And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
-    And I select key action type: "Assign"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field            | value           |
+      | Date From        | 01/05/2009      |
+      | Alert ID         | %W%             |
+      | Active/Inactive  | Active          |
+      | Status           | New             |
+    And I select the first not locked not assigned alert on All Alert Page
+    #MAKING ASSIGN ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
+    Then I assert that "Workflow action completed" label is present on All Alerts Page
     And I select the Alert Details subpage on the Alert Details page
-    And I assert that Alert status is "Under Investigation"
+    And I assert that Alert status is "<Status1>"
 
     Examples:
-      | users |alerts|
-      | admin |W%    |
+      | users | Action  | Status1             |
+      | admin | Assign  | Under Investigation |

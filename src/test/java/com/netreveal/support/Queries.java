@@ -35,4 +35,6 @@ public class Queries {
         return getQueries().getProperty(query);
     }
 
+
+
 }

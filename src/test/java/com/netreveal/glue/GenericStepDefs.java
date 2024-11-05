@@ -17,6 +17,7 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -247,7 +248,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         String template = new TestDataHandler().readLocalFile(file);
-        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(WlmXmlHandler.loadTxtAndReturn(template)));
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(template));
         iWaitForProcessingEnd();
     }
 
@@ -559,6 +560,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I check if Workflow Action Name Hidden Attribute is marked as: \"([^\"]*)\"$")
+
+    public void isElementValueN(String expectedValue) {
+        String value = driver.findElement(By.xpath("//*[@id=\"sys_workflow_action_link_list_section__sys_workflow_link_deleted_field__0\"]")).getAttribute("value");
+        Assert.assertEquals(expectedValue, value);
+    }
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
@@ -628,6 +636,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
         fileElement.sendKeys(canonicalFileName);
+    }
+
+    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
+    public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
+
+        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
+
+        WebElement fileElement = driver.findElement(By.id(id));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
+
+        fileElement.sendKeys(absoluteFilePath);
     }
 
     @When("^I clear filters on interactive section$")
@@ -2392,5 +2415,30 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatICanSeeAnyElementWithText(String text) {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("I assert that I can see the element in email preview {string}")
+    public void iAssertThatICanSeeElementInXpath(String text) {
+        By xpath = By.xpath("//*[@id=\"WLM_AddEmail_EimIntrow0\"]/td[4]/textarea[contains(text(),'" + text + "')]");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("I compare data from table and it contains")
+    public void iCompareDataFromTableAndItContains(List<String> expectedDataList) {
+        WebElement tableBody = driver.findElement(By.tagName("tbody"));
+        List<WebElement> rows = tableBody.findElements(By.tagName("tr"));
+        List<String> actualDataList = new ArrayList<>();
+
+        for (WebElement row : rows) {
+            List<WebElement> cols = row.findElements(By.tagName("td"));
+            if (!cols.isEmpty()) {
+                WebElement indexNameCol = cols.get(0);
+                actualDataList.add(indexNameCol.getText());
+            }
+        }
+
+        for (String expectedData : expectedDataList) {
+            Assert.assertTrue(actualDataList.contains(expectedData));
+        }
     }
 }

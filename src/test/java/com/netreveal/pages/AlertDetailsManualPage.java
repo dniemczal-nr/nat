@@ -871,7 +871,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'assignedBy_Name') and contains(@class,'Right')]")
     private WebElement assignedByUser;
 
-    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'WLM_Audit_Logstab')]")
+    @FindBy(xpath = "//*[@id=\"SNB_WLM_AlertAuditLog_EimInt_v46tab\"]")
     private WebElement auditLogsTabWlmAlert;
 
     @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
