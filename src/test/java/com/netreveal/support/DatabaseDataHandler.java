@@ -329,6 +329,14 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
+    public int getNumberOfRowsInTable(String tableName, String condition) {
+        String query = String.format("SELECT COUNT(*) FROM %s WHERE %s", tableName, condition);
+        netRevealDatabase.loadQueryResultSet(query);
+        System.out.println(Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
+                .get(0)));
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                                  String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);

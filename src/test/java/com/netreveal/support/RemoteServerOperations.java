@@ -9,9 +9,12 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Vector;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RemoteServerOperations {
 
@@ -24,6 +27,7 @@ public class RemoteServerOperations {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private Utils utils = new Utils();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     private static RemoteServerOperations instance;
 
@@ -63,6 +67,55 @@ public class RemoteServerOperations {
             logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
         } catch (JSchException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
+        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        ChannelSftp.LsEntry[] fileArray = files.stream()
+                .filter(entry -> entry.getFilename().equals("envelope_" + scenarioDataContainer
+                        .getValue("envelopEndofdayPlusOne") + ".zip.flag.log")).toArray(ChannelSftp.LsEntry[]::new);
+
+        if (fileArray.length > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public String getLatestEndofdayFromEnvelopeLogFiles() throws SftpException {
+        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        ChannelSftp.LsEntry[] fileArray = files.stream()
+                .filter(entry -> entry.getFilename().startsWith("envelope_") && entry.getFilename().contains(".flag"))
+                .sorted(Comparator.comparing(entry -> entry.getFilename()
+                        .replaceAll(".*_(\\d{8})\\..*", "$1"))).toArray(ChannelSftp.LsEntry[]::new);
+
+        if (fileArray.length == 0) {
+            throw new RuntimeException("No files found with the given pattern.");
+        }
+
+        String latestFilename = fileArray[fileArray.length - 1].getFilename();
+        String regex = "envelope_(\\d{8})";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(latestFilename);
+        if (matcher.find()) {
+            return matcher.group(1);
+        } else {
+            return null;
+        }
+    }
+
+    public String incrementDateByOne() {
+        String date = scenarioDataContainer.getValue("envelopeEndofday");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        try {
+            LocalDate localDate = LocalDate.parse(date, formatter);
+            LocalDate incrementedDate = localDate.plusDays(1);
+            return incrementedDate.format(formatter);
+        } catch (DateTimeParseException e) {
+            throw new DateTimeParseException("Invalid date format: " + date, date, 0);
         }
     }
 

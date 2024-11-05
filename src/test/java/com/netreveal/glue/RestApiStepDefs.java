@@ -9,6 +9,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
+    DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
@@ -24,6 +25,16 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+    }
+
+    @When("I send xml RT message via REST API from file {string} and store Response Info if there is no records "
+            + "in database table {string} using condition {string}")
+    public void iSendXmlRtMessageViaRestApiFromFileAndStoreResponseInfoIfThereIsNoRecordsInDatabaseTableUsingCondition(
+            String messagesFileName, String tableName, String condition) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        if (databaseDataHandler.getNumberOfRowsInTable(tableName, condition) == 0) {
+            restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+        }
     }
 
     @Then("I assert that response to RT messages sent is as expected")

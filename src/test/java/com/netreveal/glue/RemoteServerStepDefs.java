@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 
+import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RemoteServerStepDefs {
@@ -70,11 +71,27 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
-    @When("I put test file {string} into a waiting folder")
-    public void iPutTestFileIntoWaitingFolder(String fileName) throws SftpException {
+    @When("I put test file from directory {string} into a waiting folder")
+    public void iPutTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
         String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put test file from directory {string} into a waiting folder if if there is no records in database "
+            + "table {string} using condition {string}")
+    public void iPutTestFileFromDirectoryIntoWaitingFolderIfThereIsNoRecordsInDatabaseTableUsingCondition(
+            String fileName, String tableName, String condition) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
+        if (databaseDataHandler.getNumberOfRowsInTable(tableName, condition) == 0) {
+            remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        }
+    }
+
+    @Then("I assert that envelope_.zip.flag.log file is created on waiting folder")
+    public void iAssertThatEnvelopeZipFlagLogFileIsCreatedOnWaitingFolder() throws SftpException {
+        assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();
     }
 
     @When("I put new created EntityType {} test file into a waiting folder")
@@ -173,6 +190,18 @@ public class RemoteServerStepDefs {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", endOfday.trim());
+    }
+
+    @When("I read and store the latest endofday from envelope log files from BATCH server")
+    public void iReadAndStoreTheLatestEndofdayFromEnvelopeLogFilesFromBatchServer() throws SftpException {
+        String endOfDay = remoteServerOperations.getLatestEndofdayFromEnvelopeLogFiles();
+        scenarioDataContainer.putValue("envelopeEndofday", endOfDay);
+    }
+
+    @When("I increment the latest endofday from envelope log files by one")
+    public void iIncrementTheLatestEndofdayFromEnvelopeLogFilesByOne() {
+        String endOfDayPlusOne = remoteServerOperations.incrementDateByOne();
+        scenarioDataContainer.putValue("envelopEndofdayPlusOne", endOfDayPlusOne);
     }
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "

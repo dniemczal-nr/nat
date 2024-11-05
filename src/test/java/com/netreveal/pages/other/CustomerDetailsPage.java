@@ -3,9 +3,12 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
@@ -252,8 +255,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "(//td[contains(@class, 'SMConfigurationId')]//span)[1]")
     private WebElement configurationId;
 
+    @FindBy(xpath = "//tr[contains(@id, 'CDDScoreHistoryrow')]")
+    private List<WebElement> customerCddRiskHistoryRows;
+
+    @FindBy(xpath = "//span[contains(@class, 'CustomerCategory')]//span")
+    private WebElement customerCategory;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
+    }
+
+    public String getCustomerCategory() {
+        waits.waitForElementVisibility(customerCategory);
+        return customerCategory.getText();
     }
 
     public String getCustomerRiskModelId() {
@@ -264,6 +278,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public String getCustomerConfigurationId() {
         waits.waitForElementVisibility(configurationId);
         return configurationId.getText();
+    }
+
+    public int getNumberOfRowsInCustomerCddRiskHistoryTable() {
+        return customerCddRiskHistoryRows.size();
     }
 
     public void clickAddItemButton() {
@@ -286,6 +304,31 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public boolean isAlertTypePresentInAlertsTab(String alertType) {
+        String xpath = String.format("//td[contains(@class, 'DOMAIN_CODE')][contains(text(), '%s')]", alertType);
+        // 1 page
+        if (!utils.isElementPresent(goToNextPage) && !utils.isElementPresent(By.xpath(xpath))) {
+            return false;
+        }
+
+        // Middle
+        while (utils.isElementPresent(goToNextPage)) {
+            goToNextPage.click();
+            try {
+                driver.findElement(By.xpath(xpath));
+                return true;
+            } catch (NoSuchElementException e) {
+                return false;
+            }
+        }
+
+        // last page
+        if (!utils.isElementPresent(goToNextPage) && !utils.isElementPresent(By.xpath(xpath))) {
+            return false;
+        }
+        return utils.isElementPresent(By.xpath(xpath));
     }
 
     public void clickSaveInformationButton() {

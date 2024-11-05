@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.administration.operations;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -30,7 +31,7 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
             waits.waitForElementVisibility(recordFoundInfoText);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
             waits.waitForElementToBeClickableAndClick(deleteLockButton);
-        } catch (TimeoutException e) {
+        } catch (TimeoutException | ElementClickInterceptedException e) {
             System.out.println("No entity found");
         }
     }
@@ -42,7 +43,19 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
             waits.waitForElementVisibility(recordFoundInfoText);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
             waits.waitForElementToBeClickableAndClick(deleteLockButton);
-        } catch (TimeoutException e) {
+        } catch (TimeoutException | ElementClickInterceptedException e) {
+            System.out.println("No entity found");
+        }
+    }
+
+    public void searchForCustomerIdAndDeleteIt(String customerId) {
+        waits.waitForElementVisibility(lockedEntityIdFilterField);
+        lockedEntityIdFilterField.sendKeys(customerId);
+        try {
+            waits.waitForElementVisibility(recordFoundInfoText);
+            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
+            waits.waitForElementToBeClickableAndClick(deleteLockButton);
+        } catch (TimeoutException | ElementClickInterceptedException e) {
             System.out.println("No entity found");
         }
     }

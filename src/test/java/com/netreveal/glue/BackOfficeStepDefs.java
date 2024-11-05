@@ -292,6 +292,18 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToTab(tabName);
     }
 
+    @Then("I assert that customer category is {string} on Customer Details Page")
+    public void iAssertThatCustomerCategoryIsOnCustomerDetailsPage(String category) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerCategory()).isEqualTo(category);
+    }
+
+    @Then("I assert there are at least {int} rows in Customer CDD Risk History table on Customer Details Page")
+    public void iAssertThereAreAtLeastRowsInCustomerCddRiskHistoryTableOnCustomerDetailsPage(int rows) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getNumberOfRowsInCustomerCddRiskHistoryTable()).isAtLeast(rows);
+    }
+
     @When("^I navigate to \"(.*)\" tab in Subject tab on Customer Details Page$")
     public void iNavigateToTabInSubjectTabOnCustomerDetailsPage(String tabName) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -707,6 +719,12 @@ public class BackOfficeStepDefs {
     public void iNavigateToTabInAlertsTabOnCustomerDetailsPage(String tabName) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.navigateToTab(tabName);
+    }
+
+    @Then("^I assert that there is no alert type \"(.*)\" in Alerts tab on Customer Details Page$")
+    public void iAssertThatThereIsNoAlertTypeInAlertsTabOnCustomerDetailsPage(String alertType) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isAlertTypePresentInAlertsTab(alertType)).isFalse();
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")

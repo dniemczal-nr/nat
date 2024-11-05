@@ -13,6 +13,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -37,6 +38,31 @@ public class TestFilesStepDefs {
                 scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         scenarioDataContainer.putValue(EntityType.CUSTOMER.getGenericFileDescription(), newFileName);
+    }
+
+    @When("I pack all files in {string} local batch directory into Envelope Zip File")
+    public void iPackAllFilesInLocalBatchDirectoryIntoEnvelopeZipFile(String directoryName) throws IOException {
+        testDataHandler.packAllFilesInTheDirectory(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by adding incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByAddingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectoryByAddingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I rename all files in {string} local batch directory by removing incremented endofday")
+    public void iRenameAllFilesInLocalBatchDirectoryByRemovingIncrementedEndofday(String directoryName) {
+        testDataHandler.renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(directoryName);
+    }
+
+    @When("I remove envelope file from {string} local batch directory")
+    public void iRemoveEnvelopeFileFromLocalBatchDirectory(String directoryName) {
+        testDataHandler.deleteEnvelopeFileFromLocalBatchDirectory(directoryName);
+    }
+
+    @When("I change timestamp in CUSTOMER file  in {string} local batch directory for endofday plus one")
+    public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
+        testDataHandler.changeTimestampInCustomerFile(directoryName);
     }
 
     @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")

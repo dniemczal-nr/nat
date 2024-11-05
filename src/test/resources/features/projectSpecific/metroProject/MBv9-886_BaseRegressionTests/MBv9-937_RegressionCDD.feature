@@ -77,7 +77,7 @@ Feature: Regression testing CDD
       | admin |
 
   Scenario Outline: Running RT message with High risk PROSPECT data
-    When I send xml RT messages via REST API from file "<messageName>" and store Response Info
+    When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -99,11 +99,58 @@ Feature: Regression testing CDD
       | user  | messageName           | customerId  |
       | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
 
+  Scenario Outline: Unlocking customer when needed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked customerId "<customerId>" and unlock it if it is needed on Lock Manager Page
+    And I logout
+
+    Examples:
+      | user  | customerId  |
+      | admin | TA_MBv9_937 |
+
   Scenario Outline: Batch Rescore
     When I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    And I put test file "<directory>/<fileName>" into a waiting folder
+    And I read and store the latest endofday from envelope log files from BATCH server
+    And I increment the latest endofday from envelope log files by one
+    And I change timestamp in CUSTOMER file  in "<directory>" local batch directory for endofday plus one
+    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+    And I put test file from directory "<directory>" into a waiting folder
+    Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
-      | directory | fileName              |
-      | MBv9-937  | envelope_20161025.zip |
+      | directory |
+      | MBv9-937  |
+
+  Scenario Outline: Checking batch rescore on UI
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for customer with id "<customerId>" on Customers Page
+    And I select the first available Customer on Customers Page
+    # Expected: new rescore
+    And I navigate to "CDD Risk" tab on Customer Details Page
+    Then I assert there are at least 2 rows in Customer CDD Risk History table on Customer Details Page
+    # Expected: category: Retail
+    When I navigate to "Summary" tab on Customer Details Page
+    Then I assert that customer category is "Retail" on Customer Details Page
+    # Expected: no ODD alerts
+    When I navigate to "Alerts" tab on Customer Details Page
+    When I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that there is no alert type "CDD - ODD" in Alerts tab on Customer Details Page
+    And I logout
+
+    Examples:
+      | user  | customerId  |
+      | admin | TA_MBv9_937 |
+
+  Scenario Outline: Cleaning local batch directory
+    When I rename all files in "<directory>" local batch directory by removing incremented endofday
+    And I remove envelope file from "<directory>" local batch directory
+
+    Examples:
+      | directory |
+      | MBv9-937  |
