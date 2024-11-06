@@ -1,13 +1,16 @@
 #clean verify -Dcucumber.filter.tags=@SNBWFANoResponseFromInformationRequested -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
+
 @TestOnDemand102
 @SNBWFANoResponseFromInformationRequested
 @screenshot
 
-Feature: 343_workflowActionNoResponseFromInformationRequested
+Feature: 343-Workflow Action No-Response From Information-Requested
     Background:
+
       Given I open NetReveal Environment
       Scenario Outline: Verify if after logging in as admin the user can perform No Response from Information Requested Alert
+
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"

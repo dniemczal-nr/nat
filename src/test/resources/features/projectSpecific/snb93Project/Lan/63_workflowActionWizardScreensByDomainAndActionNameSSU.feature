@@ -1,13 +1,16 @@
 #clean verify -Dcucumber.filter.tags=@SNBWFAWizardScreenSSU -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
+
 @TestOnDemand102
 @SNBWFAWizardScreenSSU
 @screenshot
 
-Feature: 63_workflowActionWizardScreensByDomainAndActionNameSSU
+Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-SSU domain
     Background:
+
       Given I open NetReveal Environment
       Scenario Outline: Verify if after logging in as admin the user can see different wizard screens depends on workflow actions on SSU Alert
+
         When I log into NetReveal as "<users>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
