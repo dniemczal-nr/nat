@@ -362,7 +362,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
   
   Scenario: A test for asserting that the NM L1 Local Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_nm_l1_local_a_maker_1"
+    When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
@@ -539,7 +539,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
   
   Scenario: A test for asserting that the NM L1 Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
+    And I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
@@ -716,7 +716,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
   
   Scenario: A test for asserting that the NM L1 Local Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
-    When I log into NetReveal as "0100871_nm_l1_local_a_checker_1"
+    And I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
     And I am on Main Menu
     And I fetch and store all of the menu items available
     Then I compare the actual menu items with expected
