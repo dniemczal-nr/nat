@@ -2,7 +2,7 @@
 
 
 @snb_apps_93
-@snb_apps_93_1.0.0
+@snb_apps_93_1.1.0
 
 Feature: Send RT messages and check if alerts are generated as expected
 

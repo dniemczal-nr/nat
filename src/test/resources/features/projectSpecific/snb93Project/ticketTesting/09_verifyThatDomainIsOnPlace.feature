@@ -2,7 +2,7 @@
 
 @Background
 @snb_apps_93
-@SSSMP1VUIO-669
+@SSSMP1VUIO-66900
 @snb_apps_93_1.0.0
 @SNBFeature9
 @screenshot

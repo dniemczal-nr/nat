@@ -31,6 +31,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.storeExampleWlmAlertsData();
     }
 
+    @Given("I get and store snbInformationRequestedFlag")
+    public void iGetAndStoreSnbInformationRequestedFlag() {
+        databaseDataHandler.takeValueFromDbForStoredAlertId();
+    }
+
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
@@ -50,7 +55,7 @@ public class DatabaseStepDefs {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile(), testDataHandler.readLocalFile(
                         Config.getBatchwatchCustomerTestFilesPath() + File.separator
-                                + "lastBatchwatchCustomersPutDate.txt"));
+                        + "lastBatchwatchCustomersPutDate.txt"));
     }
 
     @When("I get from DB and store {string} alerts generated from remembered CUSTOMERS file after date from {string} "
@@ -170,43 +175,43 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query1 = String.format(
                 "UPDATE alert_header "
-                        + "SET ww_status_id = ("
-                        + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
-                        + "), ww_status_code = '%1$s', "
-                        + "ww_latest_action_reason_id = ("
-                        + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
-                        + "), WW_STATUS_ACTIVE_FLAG = '%3$s' "
-                        + "where alert_key in ("
-                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                        + ")", status, statusPrefix, statusActive);
+                + "SET ww_status_id = ("
+                + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
+                + "), ww_status_code = '%1$s', "
+                + "ww_latest_action_reason_id = ("
+                + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
+                + "), WW_STATUS_ACTIVE_FLAG = '%3$s' "
+                + "where alert_key in ("
+                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                + ")", status, statusPrefix, statusActive);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query2 = String.format(
                 "UPDATE WORKFLOW_WORKITEM "
-                        + "SET status_id = ("
-                        + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
-                        + "), status_code = '%1$s', "
-                        + "latest_action_reason_id = ("
-                        + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
-                        + ") where entity_key_num in ("
-                        + "select w.entity_key_num from workflow_workitem w "
-                        + "join alert_header ah on w.entity_key_num = ah.alert_key "
-                        + "where ah.alert_key in ("
-                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                        + ")"
-                        + ") and entity_name = 'WL Alert'", status, statusPrefix);
+                + "SET status_id = ("
+                + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
+                + "), status_code = '%1$s', "
+                + "latest_action_reason_id = ("
+                + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
+                + ") where entity_key_num in ("
+                + "select w.entity_key_num from workflow_workitem w "
+                + "join alert_header ah on w.entity_key_num = ah.alert_key "
+                + "where ah.alert_key in ("
+                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                + ")"
+                + ") and entity_name = 'WL Alert'", status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query3 = String.format(
                 "update alert_reasons SET reason_outcome_id = 'R_WLM_WL_089' where alert_key in ("
-                        + "select ar.alert_key from alert_reasons ar "
-                        + "join alert_header ah on ar.alert_key = ah.alert_key "
-                        + "where ah.alert_key in ("
-                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                        + ")"
-                        + ")", status, statusPrefix);
+                + "select ar.alert_key from alert_reasons ar "
+                + "join alert_header ah on ar.alert_key = ah.alert_key "
+                + "where ah.alert_key in ("
+                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                + ")"
+                + ")", status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
