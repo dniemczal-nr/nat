@@ -7,7 +7,7 @@
 @SNBFeature13
 @screenshot
 
-Feature: 13_assertAllAlertsAreSNBM
+Feature: 13 Confirm that all alerts are SNBM
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if all Alerts are assigned to SNBM

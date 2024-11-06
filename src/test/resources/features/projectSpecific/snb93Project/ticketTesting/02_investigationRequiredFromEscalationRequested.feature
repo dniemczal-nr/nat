@@ -1,4 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature2 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
 @Background
 @snb_apps_93
 @SSSMP1VUIO-637
@@ -6,7 +7,7 @@
 @SNBFeature2
 @screenshot
 
-Feature: 02_investigationRequiredFromEscalationRequested
+Feature: 02 Request to change status from 'Escalation Requested' to 'Investigation Required
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Escalation Requested" status and then select Investigation Required from key actions menu

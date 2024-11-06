@@ -1,4 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature1 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
 @Background
 @snb_apps_93
 @SSSMP1VUIO-672
@@ -6,7 +7,7 @@
 @SNBFeature1
 @screenshot
 
-Feature: 01_requestReleaseFromUnderInvestigationToReleaseRequested
+Feature: 01 Request to change status from 'Under Investigation' to 'Release Requested
     Background:
       Given I open NetReveal Environment
       Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Under Investigation" status and then select "Request Release" from key actions menu

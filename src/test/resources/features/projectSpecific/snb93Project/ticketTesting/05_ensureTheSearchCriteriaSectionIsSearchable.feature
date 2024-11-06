@@ -1,4 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature5 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
 @Background
 @snb_apps_93
 @SSSMP1VUIO-667
@@ -6,7 +7,7 @@
 @SNBFeature5
 @screenshot
 
-Feature: 04_ensureTheSearchAlertScreenIsProper
+Feature: 04 Ensure that the 'Search Alert' screen is proper
   Background:
     Given I open NetReveal Environment
   Scenario Outline: SNB Attributes test

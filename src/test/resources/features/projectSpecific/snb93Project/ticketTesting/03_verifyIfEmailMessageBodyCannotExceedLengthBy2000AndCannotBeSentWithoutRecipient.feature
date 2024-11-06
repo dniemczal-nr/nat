@@ -1,4 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature3 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
 @Background
 @snb_apps_93
 @SSSMP1VUIO-664
@@ -6,7 +7,7 @@
 @SNBFeature3
 @screenshot
 
-Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWithoutRecipient
+Feature: 03 Confirm if the email message body cannot exceed a length of 2000 and cannot be sent without a recipient
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if email message body cannot cannot exceed length by 2000 and cannot be sent without recipient

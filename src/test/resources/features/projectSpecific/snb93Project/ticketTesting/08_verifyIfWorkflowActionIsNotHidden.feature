@@ -7,7 +7,7 @@
 @SNBFeature8
 @screenshot
 
-Feature: 08_workflowAction
+Feature: 08 Confirm if the workflow action is not hidden
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if WorkflowAction is Not Hidden

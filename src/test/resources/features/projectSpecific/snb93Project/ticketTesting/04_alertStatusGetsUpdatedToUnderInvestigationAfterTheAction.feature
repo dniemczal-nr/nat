@@ -1,4 +1,5 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature4 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
 @Background
 @snb_apps_93
 @SSSMP1VUIO-668
@@ -6,7 +7,7 @@
 @SNBFeature4
 @screenshot
 
-Feature: 04_alertStatusGetsUpdatedToUnderInvestigationAfterTheAction
+Feature: 04 The alert status is updated to 'Under Investigation' after the action
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if after logging in as admin the user can set the alert in "Under Investigation" status

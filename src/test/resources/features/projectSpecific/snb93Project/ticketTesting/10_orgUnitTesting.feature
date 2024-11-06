@@ -7,7 +7,7 @@
 @SNBFeature10
 @screenshot
 
-Feature: 10_orgUnitTesting
+Feature: 10 Test the organization unit
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify orgunits config is set properly

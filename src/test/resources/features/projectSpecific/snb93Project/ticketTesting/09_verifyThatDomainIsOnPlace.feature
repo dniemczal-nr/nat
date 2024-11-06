@@ -4,7 +4,7 @@
 @SNBFeature9
 @screenshot
 
-Feature: 09_verifyThatDomainIsOnPlace
+Feature: 09 Verify that the domain is in place
   Background:
     Given I open NetReveal Environment
   Scenario Outline: Verify if Domain is visible with certain Alert Workflow Status
