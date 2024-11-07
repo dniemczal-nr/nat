@@ -7,9 +7,11 @@
 @SNBFeature8
 @screenshot
 
-Feature: 08_workflowAction
+Feature: 08 Confirm if the workflow action is not hidden
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: Verify if WorkflowAction is Not Hidden
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -20,20 +22,20 @@ Feature: 08_workflowAction
     And I check if Workflow Action Name Hidden Attribute is marked as: "<Hidden>"
 
     Examples:
-      | users |Code              |Hidden |
-      | admin | A_WLM_WL_533E    |N      |
-      | admin | A_WLM_WL_533E    |N      |
-      | admin | A_WLM_WL_486E    |N      |
-      | admin | A_WLM_WL_604E    |N      |
-      | admin | A_WLM_WL_603E    |N      |
-      | admin | A_WLM_WL_525E    |N      |
-      | admin | A_WLM_WL_602E    |N      |
-      | admin | A_WLM_WL_530E    |N      |
-      | admin | A_WLM_WL_544E    |N      |
-      | admin | A_WLM_WL_548E    |N      |
-      | admin | A_WLM_WL_553E    |N      |
-      | admin | A_WLM_WL_491E    |N      |
-      | admin | A_WLM_WL_605E    |N      |
-      | admin | A_WLM_WL_601E    |N      |
-      | admin | A_WLM_WL_531E    |N      |
+      | users | Code          | Hidden |
+      | admin | A_WLM_WL_533E | N      |
+      | admin | A_WLM_WL_533E | N      |
+      | admin | A_WLM_WL_486E | N      |
+      | admin | A_WLM_WL_604E | N      |
+      | admin | A_WLM_WL_603E | N      |
+      | admin | A_WLM_WL_525E | N      |
+      | admin | A_WLM_WL_602E | N      |
+      | admin | A_WLM_WL_530E | N      |
+      | admin | A_WLM_WL_544E | N      |
+      | admin | A_WLM_WL_548E | N      |
+      | admin | A_WLM_WL_553E | N      |
+      | admin | A_WLM_WL_491E | N      |
+      | admin | A_WLM_WL_605E | N      |
+      | admin | A_WLM_WL_601E | N      |
+      | admin | A_WLM_WL_531E | N      |
 

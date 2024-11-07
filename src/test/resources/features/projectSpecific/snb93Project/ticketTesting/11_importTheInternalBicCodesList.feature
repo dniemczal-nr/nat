@@ -1,12 +1,16 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature11 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+
 @Background
 @TestOnDemand102
 @SNBFeature11
 @screenshot
 
-Feature: 11_importTheInternalBicCodesList
+Feature: 11 Import the list of internal BIC codes
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: Import the Internal BIC Codes List
 
     When I log into NetReveal as "<user>"
@@ -28,5 +32,5 @@ Feature: 11_importTheInternalBicCodesList
 
     Examples:
 
-      |user |
-      |admin|
+      | user  |
+      | admin |
