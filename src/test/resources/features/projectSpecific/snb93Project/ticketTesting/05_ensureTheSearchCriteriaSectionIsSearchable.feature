@@ -8,23 +8,25 @@
 @screenshot
 
 Feature: 04 Ensure that the 'Search Alert' screen is proper
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: SNB Attributes test
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field            | value           |
-      | Date From        | 01/05/2009      |
-      | Alert ID         | %W%             |
-      | Assigned By      | %t%             |
-      | Assigned To      | %t%             |
+      | field       | value      |
+      | Date From   | 01/05/2009 |
+      | Alert ID    | %W%        |
+      | Assigned By | %t%        |
+      | Assigned To | %t%        |
     And I wait for end of the processing
     And I see following values in dropdown field
-      | VALUE    | DROPDOWN FIELD NAME              |
-      | Yes      | SNB_INFORMATION_REQUESTED_FLAG   |
-      | No       | SNB_INFORMATION_REQUESTED_FLAG   |
+      | VALUE | DROPDOWN FIELD NAME            |
+      | Yes   | SNB_INFORMATION_REQUESTED_FLAG |
+      | No    | SNB_INFORMATION_REQUESTED_FLAG |
     And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_AlertShortDescription__WLM_Description_PopupInfo"
     And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__EIM_AlertRelatedCase__EIM_AlertListAlertMayRelatedCases"
     And I wait here for: "2" seconds

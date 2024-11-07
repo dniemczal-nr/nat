@@ -5,18 +5,20 @@
 @screenshot
 
 Feature: 09 Verify that the domain is in place
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: Verify if Domain is visible with certain Alert Workflow Status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field            | value           |
-      | Date From        | 01/05/2009      |
-      | Alert ID         | %W%             |
-      | Active/Inactive  | Active          |
-      | Status           | <Status>        |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | %W%        |
+      | Active/Inactive | Active     |
+      | Status          | <Status>   |
     And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
     When I go to audit log on WLM alert
@@ -24,6 +26,6 @@ Feature: 09 Verify that the domain is in place
     Examples:
 
 
-      | users | Status                    | Domain                      |
-      | admin |  New                      |                             |
-      | admin |  Under Investigation      | Transaction Filtering       |
+      | users | Status              | Domain                |
+      | admin | New                 |                       |
+      | admin | Under Investigation | Transaction Filtering |

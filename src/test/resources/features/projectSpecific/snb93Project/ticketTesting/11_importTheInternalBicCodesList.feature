@@ -7,8 +7,10 @@
 @screenshot
 
 Feature: 11 Import the list of internal BIC codes
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: Import the Internal BIC Codes List
 
     When I log into NetReveal as "<user>"
@@ -30,5 +32,5 @@ Feature: 11 Import the list of internal BIC codes
 
     Examples:
 
-      |user |
-      |admin|
+      | user  |
+      | admin |

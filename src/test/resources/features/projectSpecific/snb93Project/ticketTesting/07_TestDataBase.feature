@@ -6,11 +6,13 @@
 @screenshot
 
 Feature: 07 I verify the country code
+
   Background:
     Given I open NetReveal Environment
+
   Scenario Outline: Verify Country Codes are in place
     When I make database query for Country List
 
     Examples:
-    |dbUsername         |dbPassword     |
-    |snb93nds_qa2_1     |snb93nds_qa2_1 |
+      | dbUsername     | dbPassword     |
+      | snb93nds_qa2_1 | snb93nds_qa2_1 |
