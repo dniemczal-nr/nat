@@ -2,9 +2,9 @@
 
 
 @snb_apps_93
-@snb_apps_93_1.0.0
+@snb_apps_93_1.1.0
 
-Feature: Send RT messages and check if alerts are generated as expected
+Feature: 001_sendRtMessagesAndCheckIfHitAsExpected
 
   Scenario Outline: A test to check if RT messages sent from file: "<file>" are properly processed to generate alerts
     When I get Real Time messages file "<file>" from SVN and put it locally
