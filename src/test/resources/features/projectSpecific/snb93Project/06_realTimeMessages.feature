@@ -1,8 +1,8 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa293 -Dcucumber.filter.tags=@snb_apps_93_RT
 
-@Background
-@GenerateNewAlerts
-@snb_apps_93_RT
+
+@snb_apps_93
+@snb_apps_93_1.0.0
 
 Feature: Send RT messages and check if alerts are generated as expected
 
