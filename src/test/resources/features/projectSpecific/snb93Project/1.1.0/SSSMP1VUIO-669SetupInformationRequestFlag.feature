@@ -4,7 +4,7 @@
 @snb_apps_93_1.0.0
 @SSSMP1VUIO-669
 
-Feature: SSSMP1VUIO-669 - Setup Information Request Flag
+Feature: SSSMP1VUIO-669SetupInformationRequestFlag
 
   Background:
     Given I open NetReveal Environment
