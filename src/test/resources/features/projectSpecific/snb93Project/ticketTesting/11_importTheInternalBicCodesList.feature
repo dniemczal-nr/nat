@@ -2,8 +2,7 @@
 
 
 @Background
-@TestOnDemand102
-@SNBFeature11
+
 @screenshot
 
 Feature: 11 Import the list of internal BIC codes
