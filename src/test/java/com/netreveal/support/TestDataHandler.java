@@ -530,8 +530,7 @@ public class TestDataHandler {
             } else {
                 finalResult = true;
                 message = "Response from REST API is as expected for RT messageId: " + currentKey
-                        + " >>>> \"" + receivedValueForCurrentKey + "\" <<<<"
-                        + " | the NEXT STEP is to verify the alert data in DB.";
+                        + " >>>> \"" + receivedValueForCurrentKey + "\" <<<<";
             }
             logInfoAndBuildFinalMessage(new StringBuilder(message), null, finalMessage);
         }
