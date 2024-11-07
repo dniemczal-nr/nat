@@ -88,10 +88,9 @@ public class DatabaseDataHandler {
 
     public void takeValueFromDbForStoredAlertId() {
         String storedAlertIdentifier = scenarioDataContainer.getValue("alertId");
-        String query = """
-                select SNB_INFORMATION_REQUESTED_FLAG from ALERT_HEADER where
-                ALERT_IDENTIFIER = '{storedAlertIdentifier}'
-                """;
+        String query = "select \n"
+                      + "SNB_INFORMATION_REQUESTED_FLAG from ALERT_HEADER \n"
+                      + "where ALERT_IDENTIFIER = '{storedAlertIdentifier}'\n";
         query = query.replace("{storedAlertIdentifier}", storedAlertIdentifier);
         netRevealDatabase.loadQueryResultSet(query);
 
