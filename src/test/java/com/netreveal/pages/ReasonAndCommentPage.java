@@ -22,13 +22,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__Sanctioned')]/label")
     private WebElement sanctionedFlag;
 
-    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__PEP')]/../label")
+    @FindBy(xpath = "(//label[contains(@for, 'checkbox_WLM__ReasonCommentFlags__WLM__PEP')])[2]")
     private WebElement pepFlag;
 
     @FindBy(xpath = "//*[contains(@id, 'WLM__ReasonCommentFlags__WLM__RCA')]/../label")
     private WebElement rcaFlag;
 
-    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__OnOtherWatchList')]/../label")
+    @FindBy(xpath = "(//label[contains(@for, 'checkbox_WLM__ReasonCommentFlags__WLM__PEP')])[2]")
     private WebElement otherFlag;
 
     @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")

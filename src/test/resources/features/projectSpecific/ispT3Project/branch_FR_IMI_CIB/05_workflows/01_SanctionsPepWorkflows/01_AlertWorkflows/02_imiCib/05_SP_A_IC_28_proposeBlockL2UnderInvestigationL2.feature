@@ -10,6 +10,7 @@ Feature: 05 SP Alert IC Workflows - 28 - Propose block on a Under Investigation 
   Background:
     Given I open NetReveal Environment
 
+    @temp_debug_kd
   Scenario Outline: Checking if user with permissions can Propose block on an Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
