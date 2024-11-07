@@ -7,6 +7,7 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.*;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.*;
@@ -24,6 +25,7 @@ public class AlertStepDefs {
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
     private Utils utils = new Utils();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -247,6 +249,25 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getLastComment().contains(message)).isTrue();
     }
 
+    @Then("^I assert that following from status: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingFromStatusIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastFromAlertStatus().contains(message)).isTrue();
+    }
+
+    @Then("^I assert that following to status: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingToStatusIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastToAlertStatus().contains(message)).isTrue();
+    }
+
+    @Then("^I assert that following domain: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingDomainIsPresentOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getDomainAlertStatus().contains(message)).isTrue();
+    }
+
+
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
@@ -371,7 +392,17 @@ public class AlertStepDefs {
     public void iAssertThatFollowingActionIsPresentOnAlertAuditLogPage(String action) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastAction().contains(action)
-                || alertAuditLogPage.getSecondLastAction().contains(action)
-                || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
+                   || alertAuditLogPage.getSecondLastAction().contains(action)
+                   || alertAuditLogPage.getThirdLastAction().contains(action)).isTrue();
+    }
+
+    @And("I select key action \\{string} on Alert Details Page")
+    public void iSelectKeyActionStringOnAlertDetailsPage() {
+    }
+
+    @Then("I assert that snbInformationRequestedFlag is as expected: {string}")
+    public void iAssertThatSnbInformationRequestedFlagIsAsExpected(String flagValue) {
+        String storedFlag = scenarioDataContainer.getValue("snbInformationRequestedFlag");
+        assertThat(storedFlag.equalsIgnoreCase(flagValue)).isTrue();
     }
 }

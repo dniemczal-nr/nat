@@ -2408,6 +2408,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstNotLockedCddAlert();
     }
 
+    @When("I select the first not locked Wlm Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedWlmAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedCddAlert();
+    }
+
     @Then("I assert that first alert status is {string} on the All Alerts Page")
     public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

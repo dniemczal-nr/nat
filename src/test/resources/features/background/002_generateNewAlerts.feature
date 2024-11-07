@@ -27,11 +27,8 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Examples:
       | users | values         | accountType |
 #      | admin | Kaitlyn Heaphy | P           |
-      | admin | RUSSIA  | P           |
-      | admin | RUSSIA  | P           |
-      | admin | RUSSIA  | P           |
-      | admin | RUSSIA  | P           |
-      | admin | RUSSIA  | P           |
+      | admin | Julian Isaias RODRIGUEZ DIAZ  | P           |
+      | admin | Julian Isaias RODRIGUEZ DIAZ  | P           |
 
 #  @GenerateSanPepAlerts
 #  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
