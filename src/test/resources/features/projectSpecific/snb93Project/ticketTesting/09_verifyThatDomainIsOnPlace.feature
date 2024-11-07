@@ -11,14 +11,14 @@ Feature: 09 Verify that the domain is in place
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field            | value           |
       | Date From        | 01/05/2009      |
       | Alert ID         | %W%             |
       | Active/Inactive  | Active          |
       | Status           | <Status>        |
     And I wait for end of the processing
-    Then I open alert in status "<Status>" on All Alerts Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     When I go to audit log on WLM alert
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
     Examples:

@@ -14,13 +14,13 @@ Feature: 02 Request to change status from 'Escalation Requested' to 'Investigati
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field            | value           |
       | Date From        | 01/05/2009      |
       | Alert ID         | %W%             |
       | Active/Inactive  | Active          |
       | Status           | New             |
-    And I select the first not locked not assigned alert on All Alert Page
+    Then I select the first not locked Wlm Alert on the All Alerts Page
       #MAKING ASSIGN ACTION ON ALERT
     And I select key action "<Action>" on Alert Details Page
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

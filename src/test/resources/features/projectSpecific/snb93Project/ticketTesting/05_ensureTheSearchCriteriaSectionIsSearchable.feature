@@ -14,7 +14,7 @@ Feature: 04 Ensure that the 'Search Alert' screen is proper
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field            | value           |
       | Date From        | 01/05/2009      |
       | Alert ID         | %W%             |
