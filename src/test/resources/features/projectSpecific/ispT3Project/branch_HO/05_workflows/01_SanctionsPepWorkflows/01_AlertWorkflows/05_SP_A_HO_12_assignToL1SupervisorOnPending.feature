@@ -20,6 +20,7 @@ Feature: 05 SP Alert HO Workflows - 12 - Assign to L1 supervisor on a Pending S&
       | Status          | Pending         |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Assign to L1 supervisor"
     And I search for "0101800_nm_l1_supervisor_1" user and select it in group on the Search EIM User Page
     And I verify the reasons available
