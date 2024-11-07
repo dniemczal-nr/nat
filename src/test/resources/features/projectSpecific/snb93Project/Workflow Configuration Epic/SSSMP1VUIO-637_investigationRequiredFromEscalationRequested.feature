@@ -1,10 +1,10 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature2 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
+
 @snb_apps_93
 @SSSMP1VUIO-637
 @snb_apps_93_1.1.0
-@SNBFeature2
 @screenshot
 
 Feature: 02 Request to change status from 'Escalation Requested' to 'Investigation Required

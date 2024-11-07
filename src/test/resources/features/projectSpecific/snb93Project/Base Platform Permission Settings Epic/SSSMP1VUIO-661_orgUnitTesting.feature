@@ -1,10 +1,10 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature10 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
+
 @snb_apps_93
 @SSSMP1VUIO-661
 @snb_apps_93_1.1.0
-@SNBFeature10
 @screenshot
 
 Feature: 10 Test the organization unit
