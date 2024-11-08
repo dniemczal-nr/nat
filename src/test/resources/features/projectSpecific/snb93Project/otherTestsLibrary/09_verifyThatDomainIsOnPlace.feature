@@ -24,6 +24,8 @@ Feature: 09 Verify that the domain is in place
     When I go to audit log on WLM alert
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
+ And I assert that I can see any element with text "<text>"
+
     Examples:
 
 
