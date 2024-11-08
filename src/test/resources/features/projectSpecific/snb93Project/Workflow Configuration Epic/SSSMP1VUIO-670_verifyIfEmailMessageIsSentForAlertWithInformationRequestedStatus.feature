@@ -45,5 +45,5 @@ Feature: SSSMP1VUIO-670-Confirm if an email message is sent for alerts with 'Inf
     And I assert that I can see the element in email preview "From: System UserTo:"
 
     Examples:
-      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1               |
-      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Transaction Filtering |
+      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            |
+      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations |

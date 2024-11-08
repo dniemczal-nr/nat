@@ -64,8 +64,8 @@ Feature: SSSMP1VUIO-637-Confirm that workflow status is changed from 'Escalation
     And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
 
     Examples:
-      | users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain | Action1            | Reason1                          | AuditFromStatus1    | AuditToStatus1       | Domain1            | Action2                | Reason2                          | AuditFromStatus2     | AuditToStatus2      | Domain2               |
-      | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation |        | Request Escalation | Require Compliance Investigation | Under Investigation | Escalation Requested | Payment Operations | Investigation Required | Transaction Information Required | Escalation Requested | Under Investigation | Transaction Filtering |
+      | users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain | Action1            | Reason1                          | AuditFromStatus1    | AuditToStatus1       | Domain1            | Action2                | Reason2                          | AuditFromStatus2     | AuditToStatus2      | Domain2            |
+      | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation |        | Request Escalation | Require Compliance Investigation | Under Investigation | Escalation Requested | Payment Operations | Investigation Required | Transaction Information Required | Escalation Requested | Under Investigation | Payment Operations |
 
 
 
