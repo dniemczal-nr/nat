@@ -6,6 +6,7 @@
 @SSSMP1VUIO-637
 @snb_apps_93_1.1.0
 @screenshot
+@PermissionTest
 
 Feature: SSSMP1VUIO-637-Confirm that workflow status is changed from 'Escalation Requested' to 'Investigation Required'
 
@@ -23,6 +24,7 @@ Feature: SSSMP1VUIO-637-Confirm that workflow status is changed from 'Escalation
       | Active/Inactive | Active     |
       | Status          | New        |
     Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
       #MAKING ASSIGN ACTION ON ALERT
     And I select key action "<Action>" on Alert Details Page
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page

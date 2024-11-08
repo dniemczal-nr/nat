@@ -3,11 +3,11 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-647
+@SSSMP1VUIO-89
 @snb_apps_93_1.0.0
 @screenshot
 
-Feature:SSSMP1VUIO-647-Confirm that all alerts are SNBM
+Feature:SSSMP1VUIO-89-Confirm that all alerts are SNBM
 
   Background:
     Given I open NetReveal Environment

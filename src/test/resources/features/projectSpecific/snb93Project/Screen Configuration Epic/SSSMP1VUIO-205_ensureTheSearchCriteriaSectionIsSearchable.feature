@@ -1,13 +1,13 @@
-#clean verify -Dcucumber.filter.tags=@SNBFeature5 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-667 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-667
+@SSSMP1VUIO-205
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: SSSMP1VUIO-667-Ensure that the 'Search Alert' screen is proper
+Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
 
   Background:
     Given I open NetReveal Environment
@@ -16,6 +16,23 @@ Feature: SSSMP1VUIO-667-Ensure that the 'Search Alert' screen is proper
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    #CORE ATTRIBUTES CHECK
+    And I assert that I can see any element with text "Core Attributes"
+    And I assert that I can see any element with the following texts
+      | Alert ID             |
+      | Created Between      |
+      | Last Updated Between |
+      | Assigned To          |
+      | Assigned By          |
+    And I assert that I can see any element with the following ids
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_AlertID|
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_LastUpdatedBetween__FROM|
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM    |
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_LastUpdatedBetween__TO  |
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__TO      |
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedTo              |
+    |SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignedBy              |
+
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field       | value      |
       | Date From   | 01/05/2009 |

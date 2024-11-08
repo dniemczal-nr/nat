@@ -1,7 +1,7 @@
 #clean verify -Dcucumber.filter.tags=@MyActiveAlertsScreenCheck -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@TestOnDemand102
+
 @MyActiveAlertsScreenCheck
 @screenshot
 

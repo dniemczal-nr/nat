@@ -3,11 +3,11 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-661
+@SSSMP1VUIO-641
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: SSSMP1VUIO-661- Test the organization unit
+Feature: SSSMP1VUIO-641- Test the organization unit presence
 
   Background:
     Given I open NetReveal Environment

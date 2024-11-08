@@ -5,11 +5,11 @@
 
 @Background
 @snb_apps_93
-@SSSMP1VUIO-666
+@SSSMP1VUIO-137
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: SSSMP1VUIO-666-Confirm if the workflow action is not hidden
+Feature: SSSMP1VUIO-137-Confirm if the workflow action is not hidden
 
   Background:
     Given I open NetReveal Environment
