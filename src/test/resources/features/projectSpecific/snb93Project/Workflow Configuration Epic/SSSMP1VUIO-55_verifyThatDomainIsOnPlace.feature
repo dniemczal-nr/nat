@@ -3,11 +3,11 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-694
+@SSSMP1VUIO-55
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: SSSMP1VUIO-694-Verify that the domain is in place and corresponds to the type and subtype
+Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the type and subtype
 
   Background:
     Given I open NetReveal Environment

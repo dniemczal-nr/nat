@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -2415,6 +2416,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatICanSeeAnyElementWithText(String text) {
         By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
         assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @Then("I assert that I can see any element with the following texts")
+    public void iAssertThatICanSeeAnyElementWithText(DataTable dataTable) {
+        List<String> texts = dataTable.asList();
+        for (String text : texts) {
+            By xpath = By.xpath("//*[contains(text(),'" + text + "')]");
+            assertThat(utils.isElementPresent(xpath)).isTrue();
+        }
+    }
+
+    @Then("I assert that I can see any element with the following ids")
+    public void iAssertThatICanSeeAnyElementWithIds(DataTable dataTable) {
+        List<String> ids = dataTable.asList();
+        for (String id : ids) {
+            By elementId = By.id(id);
+            assertThat(utils.isElementPresent(elementId)).isTrue();
+        }
     }
 
     @Then("I assert that I can see the element in email preview {string}")
