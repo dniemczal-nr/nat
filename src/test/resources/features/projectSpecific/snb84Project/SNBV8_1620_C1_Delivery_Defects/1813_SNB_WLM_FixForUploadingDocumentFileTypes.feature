@@ -31,6 +31,7 @@ Feature: SNBV8-1813 - Fix for uploading document file types
     Then I assert that remembered document is present on Alert Details Page
     # delete
     When I delete first attached document using trash icon on Alert Details Page
+    And I wait for end of the processing
     Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
