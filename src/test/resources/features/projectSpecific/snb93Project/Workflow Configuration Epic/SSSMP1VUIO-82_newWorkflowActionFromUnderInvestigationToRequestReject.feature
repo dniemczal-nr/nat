@@ -9,7 +9,7 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Test for new workflow action From Under Investigation to Request Reject
+  Scenario Outline: New Request Reject Action from Under Investigation to Rejected Requested status
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -50,8 +50,11 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
     #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "Request Reject" is present on Alert Audit Log page
-    Then I assert that following reason: "Others" is present on Alert Audit Log page
     Then I assert that following comment: "Autotest Comment" is present on Alert Audit Log page
+    Then I assert that following from status: "Under Investigation" is present on Alert Audit Log page
+    Then I assert that following to status: "Reject Requested" is present on Alert Audit Log page
+    Then I assert that following reason: "Others" is present on Alert Audit Log page
+    Then I assert that following domain: "Payment Operations" is present on Alert Audit Log page
 
     Examples:
       | users |

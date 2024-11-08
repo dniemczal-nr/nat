@@ -42,8 +42,11 @@ Scenario Outline: Test for new workflow action Compliance No Response
   #Audit log verification
   And I navigate to "Audit Log" tab on TF Alert Details Page
   Then I assert that following action: "Compliance No Response" is present on Alert Audit Log page
-  Then I assert that following reason: "Information Received" is present on Alert Audit Log page
   Then I assert that following comment: "Autotest Comment" is present on Alert Audit Log page
+  Then I assert that following from status: "Information Requested" is present on Alert Audit Log page
+  Then I assert that following to status: "Compliance Confirmation" is present on Alert Audit Log page
+  Then I assert that following reason: "Information Received" is present on Alert Audit Log page
+  Then I assert that following domain: "Payment Operations" is present on Alert Audit Log page
 
   Examples:
   |users|
