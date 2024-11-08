@@ -3,6 +3,7 @@
 @snb_apps_93
 @snb_apps_93_1.0.0
 @SSSMP1VUIO-102
+@PermissionTest
 
 Feature: SSSMP1VUIO-102 Setup Information Request Flag
 
