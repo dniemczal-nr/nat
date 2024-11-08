@@ -7,7 +7,7 @@
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: 04 Ensure that the 'Search Alert' screen is proper
+Feature: SSSMP1VUIO-667-Ensure that the 'Search Alert' screen is proper
 
   Background:
     Given I open NetReveal Environment

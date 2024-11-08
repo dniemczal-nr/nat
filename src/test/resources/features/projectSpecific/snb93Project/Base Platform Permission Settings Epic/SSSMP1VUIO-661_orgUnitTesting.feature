@@ -7,7 +7,7 @@
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: 10 Test the organization unit
+Feature: SSSMP1VUIO-661- Test the organization unit
 
   Background:
     Given I open NetReveal Environment

@@ -7,7 +7,7 @@
 @snb_apps_93_1.0.0
 @screenshot
 
-Feature: 13 Confirm that all alerts are SNBM
+Feature:SSSMP1VUIO-647-Confirm that all alerts are SNBM
 
   Background:
     Given I open NetReveal Environment

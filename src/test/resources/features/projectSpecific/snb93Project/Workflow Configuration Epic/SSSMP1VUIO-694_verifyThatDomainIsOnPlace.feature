@@ -7,7 +7,7 @@
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: 14 Verify that the domain is in place and corresponds to the type and subtype
+Feature: SSSMP1VUIO-694-Verify that the domain is in place and corresponds to the type and subtype
 
   Background:
     Given I open NetReveal Environment

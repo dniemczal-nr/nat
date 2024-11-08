@@ -7,7 +7,7 @@
 @snb_apps_93_1.1.0
 @screenshot
 
-Feature: 04 The alert status is updated to 'Under Investigation' after the action
+Feature: SSSMP1VUIO-668-The alert status is updated to 'Under Investigation' after the action
 
   Background:
     Given I open NetReveal Environment

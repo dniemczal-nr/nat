@@ -7,7 +7,7 @@
 @snb_apps_93_1.0.0
 @screenshot
 
-Feature: 01 Request to change status from 'Under Investigation' to 'Release Requested
+Feature: SSSMP1VUIO-672-Request to change status from 'Under Investigation' to 'Release Requested
 
   Background:
     Given I open NetReveal Environment

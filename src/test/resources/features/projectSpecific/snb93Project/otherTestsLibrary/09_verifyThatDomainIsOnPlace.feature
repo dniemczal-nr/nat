@@ -2,9 +2,6 @@
 
 @Background
 
-@snb_apps_93
-@SSSMP1VUIO-669
-@snb_apps_93_1.0.0
 @screenshot
 
 Feature: 09 Verify that the domain is in place
