@@ -1,11 +1,12 @@
-#clean verify -Dcucumber.filter.tags=@SNBWFANoResponseFromInformationRequested -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-343 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@TestOnDemand102
-@SNBWFANoResponseFromInformationRequested
+@snb_apps_93
+@SSSMP1VUIO-343
+@snb_apps_93_1.1.0
 @screenshot
 
-Feature: 343-Workflow Action No-Response From Information-Requested
+Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
 
   Background:
     Given I open NetReveal Environment
