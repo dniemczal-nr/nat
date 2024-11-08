@@ -124,7 +124,18 @@ public class TestDataHandler {
 
     public boolean deleteEnvelopeFileFromLocalBatchDirectory(String directoryName) {
         Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
-                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip");
+                "envelope_.zip");
+        try {
+            return Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            System.err.println("An error occurred while trying to delete the file: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean deleteEnvelopeFlagFileFromLocalBatchDirectory(String directoryName) {
+        Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
+                "envelope_.zip.flag");
         try {
             return Files.deleteIfExists(filePath);
         } catch (IOException e) {
@@ -389,8 +400,17 @@ public class TestDataHandler {
     }
 
     public File getBatchTestFile(String directoryName) {
+        logger.info("File name: " + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                + ".zip");
         return new File(Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
                 + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip");
+    }
+
+    public File getBatchFlagTestFile(String directoryName) {
+        logger.info("File name: " + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                + ".zip.flag");
+        return new File(Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
+                + "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag");
     }
 
     public void replaceSequenceInLocalFile(String localFilePath, String localFileName, String oldSequence,
@@ -447,6 +467,23 @@ public class TestDataHandler {
             myWriter.close();
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
+        }
+    }
+
+    public void createEmptyFlagFile(String directoryName) {
+        String fileName = "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag";
+        String directoryPath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        File file = new File(directoryPath, fileName);
+
+        try {
+            if (file.createNewFile()) {
+                logger.info("File created: " + fileName);
+            } else {
+                logger.info("File already exists: " + fileName);
+            }
+        } catch (IOException e) {
+            System.err.println("An error occurred while creating the file.");
+            e.printStackTrace();
         }
     }
 

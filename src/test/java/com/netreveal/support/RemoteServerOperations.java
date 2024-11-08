@@ -9,9 +9,6 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -70,6 +67,20 @@ public class RemoteServerOperations {
         }
     }
 
+    public boolean isEnvelopeZipLogFilePresentOnBatchServer() throws SftpException {
+        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        ChannelSftp.LsEntry[] fileArray = files.stream()
+                .filter(entry -> entry.getFilename().equals("envelope_" + scenarioDataContainer
+                        .getValue("envelopEndofdayPlusOne") + ".zip.log")).toArray(ChannelSftp.LsEntry[]::new);
+
+        if (fileArray.length > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
         sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
         Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
@@ -104,18 +115,6 @@ public class RemoteServerOperations {
             return matcher.group(1);
         } else {
             return null;
-        }
-    }
-
-    public String incrementDateByOne() {
-        String date = scenarioDataContainer.getValue("envelopeEndofday");
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
-        try {
-            LocalDate localDate = LocalDate.parse(date, formatter);
-            LocalDate incrementedDate = localDate.plusDays(1);
-            return incrementedDate.format(formatter);
-        } catch (DateTimeParseException e) {
-            throw new DateTimeParseException("Invalid date format: " + date, date, 0);
         }
     }
 
