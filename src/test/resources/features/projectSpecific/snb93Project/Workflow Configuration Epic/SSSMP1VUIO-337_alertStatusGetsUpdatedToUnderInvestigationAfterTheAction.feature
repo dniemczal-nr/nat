@@ -8,7 +8,7 @@
 @screenshot
 @PermissionTest
 
-Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' after the action
+Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' after the Assign action
 
   Background:
     Given I open NetReveal Environment

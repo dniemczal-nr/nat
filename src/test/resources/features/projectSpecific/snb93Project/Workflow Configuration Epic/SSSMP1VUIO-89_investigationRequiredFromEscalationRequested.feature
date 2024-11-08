@@ -3,12 +3,12 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-637
+@SSSMP1VUIO-89
 @snb_apps_93_1.1.0
 @screenshot
 @PermissionTest
 
-Feature: SSSMP1VUIO-637-Confirm that workflow status is changed from 'Escalation Requested' to 'Investigation Required'
+Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 
   Background:
     Given I open NetReveal Environment
@@ -18,11 +18,12 @@ Feature: SSSMP1VUIO-637-Confirm that workflow status is changed from 'Escalation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Alert ID        | %W%                |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub Type   | Payment Operations |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
       #MAKING ASSIGN ACTION ON ALERT
