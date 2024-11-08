@@ -6,7 +6,6 @@
 @SSSMP1VUIO-89
 @snb_apps_93_1.1.0
 @screenshot
-@PermissionTest
 
 Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 

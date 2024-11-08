@@ -6,7 +6,6 @@
 @SSSMP1VUIO-32
 @snb_apps_93_1.1.0
 @screenshot
-@PermissionTest
 
 
 Feature: SSSMP1VUIO-32- Confirm if the email message body cannot exceed a length of 2000 and cannot be sent without a recipient

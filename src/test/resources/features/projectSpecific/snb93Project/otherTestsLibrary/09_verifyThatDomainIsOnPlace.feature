@@ -24,10 +24,6 @@ Feature: 09 Verify that the domain is in place
     When I go to audit log on WLM alert
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
-
-    And I see following values in dropdown field
-
-
     Examples:
 
 
