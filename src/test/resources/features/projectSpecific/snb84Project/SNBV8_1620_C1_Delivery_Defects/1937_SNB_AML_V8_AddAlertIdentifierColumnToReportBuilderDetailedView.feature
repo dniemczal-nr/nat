@@ -19,8 +19,7 @@ Feature: SNBV8-1937 - Add Alert Identifier column to Report Builder Detailed Vie
     And I select value: "Chart: Bar" from dropdown list with name: "GRAPH_TYPE"
     And I click element by id: "sys_cc_current_report_sectionsys_cc_report_plot_button2"
     And I click first link in field id: "sys_cc_report_detailed_view_sectiontab"
-    And I see header with name: "Alert Identifier" in field: "cell_field"
-    #And I see header with name: "Domain" in field: "cell_field_1434"
+    And I see header with name: "Alert Identifier" in field: "cell_field_1432"
     And I logout
 
     Examples:
