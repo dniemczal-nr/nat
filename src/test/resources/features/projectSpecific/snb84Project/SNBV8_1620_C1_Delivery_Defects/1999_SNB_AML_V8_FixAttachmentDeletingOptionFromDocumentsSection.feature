@@ -13,7 +13,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
+      | field           | value          |
       | Type/Sub-Type   | Operations WLM |
       | Date From       | 01/01/2000     |
       | Active/Inactive | Active         |
@@ -40,8 +40,9 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
+    And I wait for end of the processing
     And I search remembered Alert on All Alerts Page
+    And I wait for end of the processing
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_ArchivedDocuments_New_EimInt_v47tab"
     # delete
