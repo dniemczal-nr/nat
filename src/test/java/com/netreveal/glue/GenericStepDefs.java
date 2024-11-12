@@ -1618,6 +1618,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I am able to see the below options in the \"([^\"]*)\" list$")
+    public void iAmAbleToSeeTheBelowOptionsInTheList(String listName, DataTable expectedOptions) throws Throwable {
+        List<String> dropdownOptions = expectedOptions.asList(String.class);
+        String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+        Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+        List<WebElement> options = ddList.getAllSelectedOptions();
+
+        for (WebElement option : options) {
+            assert (dropdownOptions.contains(option.getText().trim()));
+        }
+    }
+
     @Then("^I see following values in table$")
     public void iSeeFollowingValuesInTable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
