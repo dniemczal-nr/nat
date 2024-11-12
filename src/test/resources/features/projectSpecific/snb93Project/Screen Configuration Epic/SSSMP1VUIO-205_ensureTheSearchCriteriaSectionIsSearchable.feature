@@ -56,6 +56,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Case Name          |
       | Main Customer Name |
       | Case Identifier    |
+      | Main Customer ID   |
     And I assert that I can see any element with the following ids
       | SNB_WLM_AlertsSearch__WLM_AlertsSearch_MessageID   |
       | SNB_WLM_AlertsSearch__WLM_AlertsSearch_CaseName    |
