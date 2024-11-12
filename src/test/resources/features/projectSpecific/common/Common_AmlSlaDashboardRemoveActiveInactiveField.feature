@@ -3,7 +3,6 @@
 @P2
 @Common_AmlSlaDashboardModifications
 @Common_AmlSlaDashboardModificationsRemoveActive/InactiveField
-@MStag
 Feature: [DNBPLATMIG-6282][SLA DASHBOARD] Remove Active/Inactive field from Search criteria for dashboard
 
   Background:

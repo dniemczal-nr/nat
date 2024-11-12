@@ -4,9 +4,8 @@
 @Common_ModificationXSLTTransformer
 Feature: [DNBPLATMIG-6128][CRR 2024] XSLT transformer shall be modified
 
-  Background:=
+  Background:
     Given I open environment
-
 
   @DNBPLATMIG-6128
   Scenario Outline: Send second messages
@@ -19,7 +18,7 @@ Feature: [DNBPLATMIG-6128][CRR 2024] XSLT transformer shall be modified
       | admin | password | DNBPLATMIG-6128_Customer.xml |
 
   @DNBPLATMIG-6128
-  Scenario:
+  Scenario: XML Report verification in GUI
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "4433225ab"
     And I click on tab with label: "CDD Risk"

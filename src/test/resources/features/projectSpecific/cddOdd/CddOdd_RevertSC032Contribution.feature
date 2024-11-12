@@ -19,7 +19,7 @@ Feature: [DNBPLATMIG-6173][CRR 2024] Revert SC032 contribution
     And I click on tab with label: "CDD Risk"
     And I run rescore on current customer with specified comment: "DNBPLATMIG-6173 Comment"
     And I wait and refresh after rescore, check value with name: "DNBPLATMIG-6173 Comment"
-    And I do not see value: "SC032 Transactions involving terror-financing countries" in field: "cell_CDD_ContributionCheckName_1"
+    Then I do not see value: "SC032 Transactions involving terror-financing countries" in field: "cell_CDD_ContributionCheckName_1"
 
     Examples:
       | login | password | customer_id | org_unit   |
@@ -31,7 +31,7 @@ Feature: [DNBPLATMIG-6173][CRR 2024] Revert SC032 contribution
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I do not see value: "SC032 Transactions involving terror-financing" in field: "CHECK_NAME"
+    Then I do not see value: "SC032 Transactions involving terror-financing" in field: "CHECK_NAME"
 
     Examples:
       | login | password |
@@ -41,7 +41,7 @@ Feature: [DNBPLATMIG-6173][CRR 2024] Revert SC032 contribution
   Scenario Outline: Dashboard screen check
     When I log into application by login: "<login>" and password: "<password>"
     And I select menu option: "Dashboards->Alerts dashboards->CDD Alerts Risk Contributions" to call screen
-    And I do not see value: "SC032 Transactions involving terror-financing" in field: "CHECK_NAME"
+    Then I do not see value: "SC032 Transactions involving terror-financing" in field: "CHECK_NAME"
 
     Examples:
       | login | password |
