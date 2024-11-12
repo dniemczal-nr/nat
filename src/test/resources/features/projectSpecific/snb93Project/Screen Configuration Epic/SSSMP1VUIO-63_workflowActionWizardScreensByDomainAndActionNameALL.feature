@@ -1,11 +1,13 @@
-#clean verify -Dcucumber.filter.tags=@TestOnDemand102 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@TestOnDemand102
-@SNBWFAWizardScreenAML
+@snb_apps_93
+@SSSMP1VUIO-63
+@snb_apps_93_1.0.0
+@screenshot
 @screenshot
 
-Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
+Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
 
   Background:
     Given I open NetReveal Environment
@@ -14,6 +16,7 @@ Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "AML" value
     And I filter results by "Status" column with "New" value
@@ -63,6 +66,7 @@ Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Compliance" value
     And I filter results by "Status" column with "New" value
@@ -111,6 +115,7 @@ Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -177,6 +182,7 @@ Feature: 63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "SSU" value
     And I filter results by "Status" column with "New" value
