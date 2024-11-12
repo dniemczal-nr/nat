@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1909_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveReported" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1909_MakeReportedMatchedAndClosedStatusOfWLMAlertInactive" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1909_MakeReportedMatchedAndClosedStatusOfWLMAlertInactive
@@ -16,7 +16,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Date From       | 01/01/2000      |
-      | Type/Sub Type   | SSU WLM         |
+      | Type/Sub Type   | Operations WLM  |
       | Active/Inactive | Active          |
       | Status          | New             |
     And I select the first not locked alert on All Alerts Page
@@ -35,7 +35,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
-    And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Assign" on Alert Details Page
