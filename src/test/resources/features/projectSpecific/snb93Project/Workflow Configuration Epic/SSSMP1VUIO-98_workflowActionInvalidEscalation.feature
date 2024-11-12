@@ -4,7 +4,6 @@
 @snb_apps_93
 @SSSMP1VUIO-98
 @snb_apps_93_1.1.0
-@screenshot
 
 Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
 
@@ -20,7 +19,7 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see following values in dropdown field

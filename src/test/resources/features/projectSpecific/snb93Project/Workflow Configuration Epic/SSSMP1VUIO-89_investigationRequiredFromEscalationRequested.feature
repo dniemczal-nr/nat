@@ -5,7 +5,6 @@
 @snb_apps_93
 @SSSMP1VUIO-89
 @snb_apps_93_1.1.0
-@screenshot
 
 Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 
@@ -32,7 +31,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I assert that I can see any element with text "Alert ready for treatment"
     And I assert that I can see any element with text "Reassign in absence"
     And I assert that I can see any element with text "Other"
-    And I add and save comment on the Reason and Comment page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I go to audit log on WLM alert
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
@@ -57,7 +56,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
     And I select key action type: "<Action2>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page

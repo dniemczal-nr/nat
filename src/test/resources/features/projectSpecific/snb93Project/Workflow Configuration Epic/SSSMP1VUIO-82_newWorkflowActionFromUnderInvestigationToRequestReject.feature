@@ -13,6 +13,7 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+
     And I am searching for alert with ID "W%" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -34,7 +35,6 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
       | As per beneficiary request             | REASON_CODE         |
       | As per remitter request                | REASON_CODE         |
       | Due to internal policy                 | REASON_CODE         |
-      | Incomplete beneficiary information     | REASON_CODE         |
       | Incomplete documents received          | REASON_CODE         |
       | Incomplete inquiry answers received    | REASON_CODE         |
       | Incomplete remitter information        | REASON_CODE         |
