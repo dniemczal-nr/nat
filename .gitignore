@@ -95,3 +95,4 @@ chromedriver.exe
 /external/chromedriver_update/utils/chromedriver-mac-arm64/
 *.txt
 output*.txt
+.factorypath
