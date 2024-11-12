@@ -31,7 +31,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I assert that I can see any element with text "Alert ready for treatment"
     And I assert that I can see any element with text "Reassign in absence"
     And I assert that I can see any element with text "Other"
-    And I add and save comment on the Reason and Comment page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I go to audit log on WLM alert
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
