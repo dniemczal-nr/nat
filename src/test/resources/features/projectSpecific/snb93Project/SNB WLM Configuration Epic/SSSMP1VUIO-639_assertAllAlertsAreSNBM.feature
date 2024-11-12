@@ -5,7 +5,6 @@
 @snb_apps_93
 @SSSMP1VUIO-639
 @snb_apps_93_1.0.0
-@screenshot
 
 Feature:SSSMP1VUIO-89-Confirm that all alerts are SNBM
 

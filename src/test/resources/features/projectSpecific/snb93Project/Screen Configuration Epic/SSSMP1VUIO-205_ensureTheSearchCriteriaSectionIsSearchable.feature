@@ -5,7 +5,6 @@
 @snb_apps_93
 @SSSMP1VUIO-205
 @snb_apps_93_1.1.0
-@screenshot
 
 Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
 

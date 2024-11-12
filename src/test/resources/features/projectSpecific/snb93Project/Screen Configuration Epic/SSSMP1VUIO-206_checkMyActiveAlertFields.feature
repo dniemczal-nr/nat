@@ -5,7 +5,6 @@
 @SSSMP1VUIO-205
 @SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
-@screenshot
 
 Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB fields
 
