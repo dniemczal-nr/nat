@@ -2,7 +2,7 @@
 @cdd_odd
 @P2
 @CDD_RevertSC032Contribution
-Feature: [DNBPLATMIG-6173][CRR 2024] Revert SC032 contribution
+Feature: [DNBPLATMIG-6167][CRR 2024] Revert SC029 contribution
 
   Background:
     Given I open environment
