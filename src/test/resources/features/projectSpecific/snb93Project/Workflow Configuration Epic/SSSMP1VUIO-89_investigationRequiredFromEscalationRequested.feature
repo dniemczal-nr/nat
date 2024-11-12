@@ -56,7 +56,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
     And I select key action type: "<Action2>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
