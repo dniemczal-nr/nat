@@ -13,7 +13,7 @@ public class AcquisitionProgressPage extends CommonNetRevealPage<AcquisitionProg
         return new AcquisitionProgressPage().get();
     }
 
-    @FindBy(xpath = "//td[contains(@class, 'currentday')]//span")
+    @FindBy(xpath = "//td[contains(@class, 'endofday')]//span")
     private WebElement endOfDay;
 
     public void storeEndOfDay() {
