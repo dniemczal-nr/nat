@@ -1,11 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@SNBFeature13 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-639 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-89
+@SSSMP1VUIO-639
 @snb_apps_93_1.0.0
-@screenshot
 
 Feature:SSSMP1VUIO-89-Confirm that all alerts are SNBM
 

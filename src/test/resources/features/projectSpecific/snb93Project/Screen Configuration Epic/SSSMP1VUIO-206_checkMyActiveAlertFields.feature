@@ -1,9 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@MyActiveAlertsScreenCheck -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-206 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-
+@snb_apps_93
+@SSSMP1VUIO-205
+@SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
-@screenshot
 
 Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB fields
 
