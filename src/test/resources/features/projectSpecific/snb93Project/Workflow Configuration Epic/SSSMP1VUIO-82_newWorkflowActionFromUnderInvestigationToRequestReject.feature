@@ -32,20 +32,20 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I see following values in dropdown field
       | VALUE                                  | DROPDOWN FIELD NAME |
-      | As per RM request                      | REASON_CODE         |
-      | As per beneficiary request             | REASON_CODE         |
-      | As per remitter request                | REASON_CODE         |
-      | Due to internal policy                 | REASON_CODE         |
-      | Incomplete beneficiary information     | REASON_CODE         |
-      | Incomplete documents received          | REASON_CODE         |
-      | Incomplete inquiry answers received    | REASON_CODE         |
-      | Incomplete remitter information        | REASON_CODE         |
-      | Incorrect beneficiary information      | REASON_CODE         |
-      | Incorrect documents received           | REASON_CODE         |
-      | Incorrect remitter information         | REASON_CODE         |
       | No Response                            | REASON_CODE         |
-      | Others                                 | REASON_CODE         |
+      | Incomplete beneficiary information     | REASON_CODE         |
+      | Incorrect beneficiary information      | REASON_CODE         |
+      | Incorrect remitter information         | REASON_CODE         |
+      | Incomplete remitter information        | REASON_CODE         |
+      | Due to internal policy                 | REASON_CODE         |
+      | Incomplete inquiry answers received    | REASON_CODE         |
+      | As per remitter request                | REASON_CODE         |
+      | As per beneficiary request             | REASON_CODE         |
+      | Incomplete documents received          | REASON_CODE         |
+      | Incorrect documents received           | REASON_CODE         |
+      | As per RM request                      | REASON_CODE         |
       | Regulatory Requirements Non Compliance | REASON_CODE         |
+      | Others                                 | REASON_CODE         |
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Reject Requested"
