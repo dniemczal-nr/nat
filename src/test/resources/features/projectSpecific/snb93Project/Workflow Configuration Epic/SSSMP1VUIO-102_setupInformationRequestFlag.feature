@@ -22,7 +22,7 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
     And I am getting Alert ID from main content on Alert Details Page
-    And I wait here for: "2" seconds
+    And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "<Action>"
     And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
