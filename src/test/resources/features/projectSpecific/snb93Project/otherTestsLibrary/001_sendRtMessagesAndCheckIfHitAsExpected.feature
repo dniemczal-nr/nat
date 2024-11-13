@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.1.0
 
-Feature: 001_sendRtMessagesAndCheckIfHitAsExpected
+Feature: 001 Send test messages from test-message.xml and check if HIT as expected
 
   Scenario Outline: A test to check if RT messages sent from file: "<file>" are properly processed to generate alerts
     When I get Real Time messages file "<file>" from SVN and put it locally
