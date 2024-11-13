@@ -2,15 +2,19 @@
 
 @MetroBaseRegression
 @MetroBaseRegression_CDD
+  # Grouping tickets
 @MBv9-886
+@MBv9-1144
+  # Regression CDD tickets
 @MBv9-937
+@MBv9-1149
 
 Feature: Regression testing CDD
 
   Background:
     Given I open NetReveal Environment
 
-    @Metro_Background
+  @Metro_Background
     @Metro_CleaningBatchLocalDirectory
   Scenario Outline: Cleaning local batch directory
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -76,15 +80,15 @@ Feature: Regression testing CDD
     And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
-    And I submit customer for rescore with "Customer data modified" reason and "Test auto MBv9-937" comment on Customer Details Page
+    And I submit customer for rescore with "Customer data modified" reason and "<comment>" comment on Customer Details Page
     Then I assert that last rescore appeared on Customer Details Page
     And I make sure that customer has the same risk model than currently in production on Customer Details Page
     And I make sure that customer has the same configuration than currently in production on Customer Details Page
     And I logout
 
     Examples:
-      | user  |
-      | admin |
+      | user  | comment            |
+      | admin | Test auto MBv9-937 |
 
   Scenario Outline: Running RT message with High risk PROSPECT data
     When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"

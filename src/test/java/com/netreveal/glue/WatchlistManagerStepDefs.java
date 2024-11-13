@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
+import com.netreveal.pages.menuItems.watchlistManager.administration.DataSourceChecksPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
@@ -19,6 +20,7 @@ public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
+    private DataSourceChecksPage dataSourceChecksPage;
 
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -34,6 +36,12 @@ public class WatchlistManagerStepDefs {
     public void iChangeProcessingGroupToOnAdHocLookupPage(String processingGroup) {
         adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
+    }
+
+    @When("^I select data source \"(.*)\" on Data Source Checks Page$")
+    public void iSelectDataSourceOnDataSourceChecksPage(String dataSource) {
+        dataSourceChecksPage = DataSourceChecksPage.initDataSourceChecks();
+        dataSourceChecksPage.selectDataSource(dataSource);
     }
 
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
