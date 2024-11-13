@@ -1,11 +1,13 @@
-#clean verify -Dcucumber.filter.tags=@SNBFeature11 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-636 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 
 @Background
 
-@screenshot
+@snb_apps_93
+@SSSMP1VUIO-636
+@snb_apps_93_1.1.0
 
-Feature: 11 Import the list of internal BIC codes
+Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
 
   Background:
     Given I open NetReveal Environment
