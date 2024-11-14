@@ -31,14 +31,16 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     And I select key action type: "<Action1>"
     And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-    And I enter value: "test@netreveal.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I enter value: "jaroslaw.kaczmarczyk@symphonyai.com" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I get and store snbInformationRequestedFlag
     And I assert that snbInformationRequestedFlag is as expected: "<snbInformationRequestedFlag>"
-
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I search remembered Alert on My Alerts Page
 #  ALERT_HEADER.SNB_INFORMATION_REQUESTED_FLAG
 #    And I am searching for an alert with a remembered id on All Alerts Page
 #    And I select key action type: "<any>"
