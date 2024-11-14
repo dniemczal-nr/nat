@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 390 - Customer - Recommend EDD
+Feature: Project Specific - 390 - EDD - Recommend EDD
 
   Background:
     Given I open NetReveal Environment

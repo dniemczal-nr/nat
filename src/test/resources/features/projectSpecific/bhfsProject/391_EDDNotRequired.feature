@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 391 - Customer - EDD Not Required
+Feature: Project Specific - 391 - EDD - EDD Not Required
 
   Background:
     Given I open NetReveal Environment

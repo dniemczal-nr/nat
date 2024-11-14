@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: CDD - 395 - Customer - EDD Incomplete - Recommend to Reject
+Feature: Project Specific - 395 - EDD - EDD Incomplete - Recommend to Reject
 
   Background:
     Given I open NetReveal Environment

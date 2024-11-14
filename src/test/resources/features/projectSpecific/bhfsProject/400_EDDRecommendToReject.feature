@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 400 - Customer - EDD Recommend to Reject
+Feature: Project Specific - 400 - EDD - EDD Recommend to Reject
 
   Background:
     Given I open NetReveal Environment

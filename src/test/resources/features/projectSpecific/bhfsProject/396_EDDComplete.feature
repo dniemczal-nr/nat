@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 396 - Customer - EDD Complete
+Feature: Project Specific - 396 - EDD - EDD Complete
 
   Background:
     Given I open NetReveal Environment

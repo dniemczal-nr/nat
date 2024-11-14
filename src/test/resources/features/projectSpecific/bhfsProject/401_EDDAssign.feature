@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 401 - Customer - EDD Assign
+Feature: Project Specific - 401 - EDD - EDD Assign
 
   Background:
     Given I open NetReveal Environment

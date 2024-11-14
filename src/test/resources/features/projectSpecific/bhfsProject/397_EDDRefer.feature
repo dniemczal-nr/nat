@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 397 - Customer - EDD Refer
+Feature: Project Specific - 397 - EDD - EDD Refer
 
   Background:
     Given I open NetReveal Environment

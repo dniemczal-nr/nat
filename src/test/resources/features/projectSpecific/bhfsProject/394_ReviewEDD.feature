@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 394 - Customer - Review EDD
+Feature: Project Specific - 394 - EDD - Review EDD
 
   Background:
     Given I open NetReveal Environment

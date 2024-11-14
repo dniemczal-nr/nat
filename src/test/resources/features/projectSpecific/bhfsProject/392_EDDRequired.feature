@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 392 - Customer - EDD Required
+Feature: Project Specific - 392 - EDD - EDD Required
 
   Background:
     Given I open NetReveal Environment

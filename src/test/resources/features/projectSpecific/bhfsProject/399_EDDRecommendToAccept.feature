@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 399 - Customer - EDD Recommend to Accept
+Feature: Project Specific - 399 - EDD - EDD Recommend to Accept
 
   Background:
     Given I open NetReveal Environment

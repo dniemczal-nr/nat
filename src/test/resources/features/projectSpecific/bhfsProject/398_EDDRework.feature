@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: EDD - 398 - Customer - EDD Rework
+Feature: Project Specific - 398 - EDD - EDD Rework
 
   Background:
     Given I open NetReveal Environment
