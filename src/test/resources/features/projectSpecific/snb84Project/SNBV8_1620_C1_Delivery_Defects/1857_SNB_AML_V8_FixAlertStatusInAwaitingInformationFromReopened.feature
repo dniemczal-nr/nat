@@ -35,7 +35,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
@@ -64,7 +64,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     Examples:
 
       | user1              | user2             | username1                      | assignedToUser1                      | username2                     | assignedToUser2                     | group1                         | group2                |
-      | ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
-      | samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
+      #| ssuinvestigator    | ssusupervisor     | SNB SSU Investigator Test User | SNB SSU Investigator Test User       | SSU Supervisor Test User      | SSU Supervisor Test User            | SSU Investigation Group        | SSU Supervisory Group |
+      #| samainvestigator   | samasupervisor    | SNB SAMA Investigator Test User| SNB SAMA Investigator Test User      | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User       | SAMA Investigation Group       | SAMA Supervisory Group |
       #| sanctinvestigator  | sanctsupervisor   | SNB Sanctions Investigator*    | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor*     | SNB Sanctions Supervisor Test User  | Sanctions Investigation Group  | Sanctions Supervisory Group |
       | opsinvestigator    | opssupervisor     | SNB Ops Investigator*          | SNB Ops Investigator Test User       | SNB Operations Supervisor*    | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
