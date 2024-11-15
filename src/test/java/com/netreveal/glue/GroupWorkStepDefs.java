@@ -277,6 +277,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedTradeFinanceAlert();
     }
 
+    @When("^I select the first not locked alert on Alerted Entities All Alerts Page$")
+    public void iSelectTheFirstNotLockedAlertOnAlertedEntitiesAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertedEntitiesAlert();
+    }
+
     @When("^I select the first not locked \"([^\"]*)\" alert on Alerted RT Transactions$")
     public void iSelectTheFirstNotLockedAlertOnAlertedRTTransactions(String status) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -790,7 +796,13 @@ public class GroupWorkStepDefs {
     @When("I perform an Outcome action in All Matches tab on Trade Finance Alert Details Page")
     public void iPerformAnOutcomeActionInAllMatchTabOnTradeFinanceAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOutcomeInnTradeFinanceAllMatchesTab();
+        alertDetailsManualPage.clickOutcomeInTradeFinanceAllMatchesTab();
+    }
+
+    @When("I perform an Outcome action in All Matches tab on Alerted Entities Alert Details Page")
+    public void iPerformAnOutcomeActionInAllMatchTabOnAlrtedEntitiesAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOutcomeInAlertedEntitiesAllMatchesTab();
     }
 
     @When("I click save in Outcome Window on Alert Details Page")

@@ -281,6 +281,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to alerted entities organization unit text field")
+    public void iEnterValueToAlertedEntitiesOrganizationUnitTextField(String value) throws Throwable {
+        By elementXpath = By.xpath("//div[contains("
+                + "@id,'WLMRB_OrganizationUnit_COMBO_tokenised_dropdown_WLMRB_CustomerFilter_select_tokenised_chosen')]/ul/li/input");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value) + Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I enter value: \"([^\"]*)\" to trade finance organization unit text field")
     public void iEnterValueToTradeFinanceOrganizationUnitTextField(String value) throws Throwable {
         By elementXpath = By.xpath("//div[contains("
@@ -667,6 +677,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (( !driver.findElements(By.xpath("//body[contains(@class,'loginPage')]//button")).isEmpty()))
         {
             simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
+        }
+    }
+
+    @When("^I add BEAST role to ES")
+    public void iAddBeastRoleToEs() throws Throwable {
+        while (driver.findElements(By.xpath("//*[@id='base_PermissionRoles__fromListField']/option[text()='ES_access']")).size() > 0) {
+            driver.findElement(By.xpath("//*[@id='base_PermissionRoles__fromListField']/option[text()='ES_access']")).click();
+            driver.findElement(By.xpath("//span[contains(@class,'ab-icon ab-icon-next')]")).click();
         }
     }
 
@@ -1134,7 +1152,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on Worldcheck box")
     public void iClickOnWorldcheckBox() throws Throwable {
-        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E_TEXT_3 ')]/label";
+        String xpath = "//span[contains(@class,'pairRight fieldspan_WLMRB_Worldcheck_E')]/label";
         new Actions(driver).moveToElement(driver.findElement(By.xpath(xpath)), 1, 1).click().perform();
         iWaitForProcessingEnd();
     }

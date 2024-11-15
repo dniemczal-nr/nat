@@ -12,6 +12,35 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Scenario Outline: Creating RBI admin
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I open menu item: "Application Builder->New Application"
+    And I wait here for: "1" seconds
+    And I enter value: "BEAST" to text field with Id: "sys_applicationBuilderCreate__sys_applicationPrefix"
+    And I enter value: "BEAST_PERM" to text field with Id: "sys_applicationBuilderCreate__sys_applicationName"
+    And I enter value: "BEAST test permissions" to text field with Id: "sys_applicationBuilderCreate__sys_applicationDescription"
+    And I click element by id: "Save"
+    And I am on Main Menu
+    And I open menu item: "Administration->Authorisation->Roles"
+    And I click element by id: "base_RoleListbase_RoleCreate10_spanicon"
+    And I select value: "BEAST_PERM" from dropdown list with name: "APPLICATION_ID"
+    And I enter value: "ES_access" to text field with Id: "base_RoleCreate__base_RoleName"
+    And I enter value: "Entity Screen access for BEAST" to text field with Id: "base_RoleCreate__base_RoleDescription"
+    And I click element by id: "save"
+    And I am on Main Menu
+    And I open menu item: "Application Builder->View All Applications"
+    And I click element by id: "39934_spanicon"
+    And I click element by id: "menuItem_2492"
+    And I click element by id: "f2493"
+    And I click on link with text: "AlertSearch (0)"
+    And I add BEAST role to ES
+    And I click element by id: "Save_spanicon"
+
+    Examples:
+      | user      |
+      | admin     |
+
+  Scenario Outline: Creating RBI admin
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
     And I open menu item: "Administration->Authentication->Users"
     And I wait here for: "1" seconds
     And I enter value: "rbi-admin" to text field with title: "Login"
