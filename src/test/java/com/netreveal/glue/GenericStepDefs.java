@@ -1055,6 +1055,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see value: \"([^\"]*)\" in text field with class: \"([^\"]*)\"$")
+    public void iSeeValueInTextFieldWithClass(String value, String fieldName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_CLASS"),
+                fieldName, utils.getOrConvertValue(value));
+        waits.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I see value: \"([^\"]*)\" in dropdown field: \"([^\"]*)\"$")
     public void iSeeValueInDropdownFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = utils.getLocatorPropValue("XPATH_DROPDOWN_FIELD");
