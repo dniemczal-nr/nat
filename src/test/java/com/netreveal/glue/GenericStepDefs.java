@@ -645,7 +645,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
 
-        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
+        String absoluteFilePath = relativeFilePath;
 
         System.out.println(absoluteFilePath);
 
