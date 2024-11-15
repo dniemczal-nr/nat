@@ -63,11 +63,17 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//a[contains(@class,'minMaxButton')]")
     private WebElement minMaxButton;
 
-    @FindBy(xpath = "//input[contains(@id,'MyAlertsIDentifier')]")
+    //@FindBy(xpath = "//input[contains(@id,'MyAlertsIDentifier')]")
+    //private WebElement searchAlertId;
+
+    @FindBy(xpath = "//input[contains(@id,'SNB_WLM_MyAlertsSearch__WLM_AlertsSearch_AlertID')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
     private WebElement createdBetweenFrom;
+
+    @FindBy(xpath = "//input[contains(@name,'SNB_WLM_MyAlertsSearch__SNB_INFORMATION_REQUESTED_FLAG')]")
+    private WebElement informationRequested;
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
@@ -75,7 +81,10 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
-    @FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
+    //@FindBy(xpath = "//a[contains(@id,'MyAlertsLinkedTo')]")
+    //private WebElement linkedToSection;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_AlertsSearch_LinkedTo_Static')]")
     private WebElement linkedToSection;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
@@ -310,6 +319,11 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                         waits.waitForElementVisibility(createdBetweenFrom);
                         createdBetweenFrom.clear();
                         createdBetweenFrom.sendKeys(value);
+                        break;
+                    case "Information Requested":
+                        waits.waitForElementVisibility(informationRequested);
+                        informationRequested.clear();
+                        informationRequested.sendKeys(value);
                         break;
                     default:
                         break;
