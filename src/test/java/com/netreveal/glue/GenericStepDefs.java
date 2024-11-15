@@ -18,6 +18,7 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -644,7 +645,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
 
-        String absoluteFilePath = relativeFilePath;
+        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
 
         System.out.println(absoluteFilePath);
 
