@@ -647,6 +647,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
 
+        System.out.println(absoluteFilePath);
+
         WebElement fileElement = driver.findElement(By.id(id));
 
         ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
