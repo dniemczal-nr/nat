@@ -13,23 +13,6 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
   Scenario Outline: Verify search criteria and matching result on My Active Alerts screen
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-##    And I open menu item: "Group Work->All Alerts"
-##    And I change search view to "Watch List Manager" on All Alerts Page
-##    And I am providing and submitting a search criteria in WLM view on All Alerts:
-##      | field           | value              |
-##      | Date From       | 01/05/2009         |
-##      | Alert ID        | %W%                |
-##      | Active/Inactive | Active             |
-##      | Status          | New                |
-##    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-##    Then I select the first not locked Wlm Alert on the All Alerts Page
-##    And I wait here for: "5" seconds
-##    #MAKING ASSIGN ACTION ON ALERT
-##    And I select key action type: "Assign"
-##    And I search and select for "%system%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-##    And I add and save comment on the Reason and Comment page
-##    Then I assert that "Workflow action completed" label is present on All Alerts Page
-#    And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
