@@ -1492,19 +1492,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Boolean isElementPresent;
         WebDriverWait wait = new WebDriverWait(driver, 40);
 
-        // Finding dropdown path
         String dropdownPath = ".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']";
         By dropdown = By.xpath(dropdownPath);
 
-        // Waiting for visibility of dropdown
         waits.waitForElementVisibility(dropdown);
 
-        // Clicking on dropdown
         WebElement dropdownElement = driver.findElement(dropdown);
         wait.until(ExpectedConditions.elementToBeClickable(dropdownElement));
         dropdownElement.click();
 
-        // Checking if value is available
         String valuePath = ".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='"
                 + utils.getOrConvertValue(value) + "']";
 
@@ -1514,8 +1510,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } catch (Exception e) {
             isElementPresent = false;
         }
-
-        // Confirming that value is not present
         assert !isElementPresent;
     }
 
