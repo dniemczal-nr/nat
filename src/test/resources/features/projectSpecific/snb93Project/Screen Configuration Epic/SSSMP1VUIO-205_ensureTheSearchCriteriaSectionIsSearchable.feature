@@ -126,6 +126,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I select value: "Payment Operations" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "SSU" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "Sanctions" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I confirm value: "Transaction Filtering" is not available in multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I see following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | Active   | ACTIVE_FLAG         |

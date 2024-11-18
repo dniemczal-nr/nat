@@ -1486,6 +1486,40 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + utils.getOrConvertValue(value) + "']")).click();
     }
 
+    @When("^I confirm value: \"([^\"]*)\" is not available in multi-choice dropdown list with name: \"([^\"]*)\"$")
+    public void iConfirmValueIsNotAvailableInMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
+
+        Boolean isElementPresent;
+        WebDriverWait wait = new WebDriverWait(driver, 40);
+
+        // Finding dropdown path
+        String dropdownPath = ".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']";
+        By dropdown = By.xpath(dropdownPath);
+
+        // Waiting for visibility of dropdown
+        waits.waitForElementVisibility(dropdown);
+
+        // Clicking on dropdown
+        WebElement dropdownElement = driver.findElement(dropdown);
+        wait.until(ExpectedConditions.elementToBeClickable(dropdownElement));
+        dropdownElement.click();
+
+        // Checking if value is available
+        String valuePath = ".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='"
+                + utils.getOrConvertValue(value) + "']";
+
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(valuePath))));
+            isElementPresent = true;
+        } catch (Exception e) {
+            isElementPresent = false;
+        }
+
+        // Confirming that value is not present
+        assert !isElementPresent;
+    }
+
+
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
         utils.putVariable(variable, value);
