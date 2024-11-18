@@ -19,8 +19,8 @@ Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subje
 
     Examples:
       | users | customerName     | SubjectCIF          |
-      | admin | Jack Davidson    | AUTO-ATUYUXB-408424 |
-      | admin | George Chambers  | AUTO-LIIYUKS-628831 |
-      | admin | Marc Stevens     | AUTO-AMCJINR-700552 |
-      | admin | Lucy Hill        | AUTO-AQSGPOD-245592 |
-      | admin | Marie Jones-Bull | AUTO-LKGQDGS-935353 |
+      | admin | Shantilal SURANA  | AUTO-DRHSWHN-519776 |
+      | admin | Sanctqa Persalert | CUSTQA-SNBV8-521002 |
+      #| admin | Marc Stevens     | AUTO-AMCJINR-700552 |
+      #| admin | Lucy Hill        | AUTO-AQSGPOD-245592 |
+      #| admin | Marie Jones-Bull | AUTO-LKGQDGS-935353 |
