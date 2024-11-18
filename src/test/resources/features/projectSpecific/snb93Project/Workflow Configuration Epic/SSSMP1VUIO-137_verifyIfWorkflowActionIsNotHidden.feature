@@ -5,7 +5,7 @@
 
 @Background
 @snb_apps_93
-@SSSMP1VUIO-137
+#@SSSMP1VUIO-137
 @snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-137-Confirm if the workflow action is not hidden

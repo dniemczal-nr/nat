@@ -40,7 +40,9 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
 #    And I assert that snbInformationRequestedFlag is as expected: "<snbInformationRequestedFlag>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I select value: "<string>" from dropdown list with name: "<string>"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I maximise section: "Search My Alerts"
+#    And I select value: "<string>" from dropdown list with name: "<string>"
 #    And I am providing and submitting a search criteria on My Alerts:
 #      | field                  | value      |
 #      | Date From              | 01/01/2000 |
