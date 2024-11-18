@@ -50,6 +50,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignmentStatus__2 |
     #LINKED TO CHECK
     And I assert that I can see any element with text "Linked To"
+    And I click element by id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_LinkedTo_Static"
     And I assert that I can see any element with the following texts
       | Message ID         |
       | Case Name          |
