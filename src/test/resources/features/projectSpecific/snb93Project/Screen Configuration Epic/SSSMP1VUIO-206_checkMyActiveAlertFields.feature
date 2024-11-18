@@ -2,7 +2,6 @@
 @Background
 
 @snb_apps_93
-@SSSMP1VUIO-205
 @SSSMP1VUIO-206
 @MyActiveAlertsScreenCheck
 
