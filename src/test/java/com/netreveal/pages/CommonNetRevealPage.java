@@ -142,7 +142,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public void clickBackButton() {
-        waits.waitForElementToBeClickableAndClick(By.xpath("//img[contains(@src, \"back.png\")]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("//a[contains(@id, \"back\")]"));
     }
 
     public void clickSaveButton() {

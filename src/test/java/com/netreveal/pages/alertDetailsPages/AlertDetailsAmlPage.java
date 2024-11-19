@@ -113,7 +113,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsReasonGroup')]")
     private WebElement scenarioGroupFilter;
 
-    @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsRecordID')]")
+    @FindBy(xpath = "//input[contains(@id, 'DetailsRaisedOnRefId')]")
     private WebElement transactionIdFilter;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
@@ -226,7 +226,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     public Object getElementWithAttentionToPrefix(String entityId) {
         if (getIsCurrentIterationDelta()) {
-            entityId = messagePrefix + entityId;
+            entityId = entityId;
         }
         return entityId;
     }

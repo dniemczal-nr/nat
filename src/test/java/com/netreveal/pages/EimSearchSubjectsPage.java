@@ -43,7 +43,7 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
     @FindBy(xpath = "//input[contains(@id, 'RefId')]")
     private WebElement customerIdField;
 
-    @FindBy(xpath = "//span[contains(text(), 'Supp')]/../a")
+    @FindBy(xpath = "//span[contains(text(), 'Supp')]")
     private WebElement supplementaryAttributes;
 
     @FindBy(xpath = "//select[contains(@id, 'ORGUNIT')]")
@@ -107,7 +107,8 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     public void selectFirstMatchedCustomer() {
         waits.waitForElementVisibility(customerSearchTableBody.findElement(By.xpath(".//tr")));
-        customerSearchTableBody.findElement(By.xpath(".//tr[1]//a")).click();
+        customerSearchTableBody.findElement(By.xpath(
+                ".//tr[1]/td[contains(@class, 'CUSTOMER_NAME')]/a")).click();
     }
 
     public void selectFirstMatchedAssociatedParty() {
@@ -116,7 +117,8 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     private void openSupplementaryAttributesSection() {
         waits.waitForElementVisibility(supplementaryAttributes);
-        if (utils.isElementPresent(supplementaryAttributes.findElement(By.xpath("./img[contains(@src, 'plus')]")))) {
+        if (utils.isElementPresent(supplementaryAttributes.findElement(
+                By.xpath("../a[contains(@title, 'Expand')]")))) {
             supplementaryAttributes.click();
         }
     }

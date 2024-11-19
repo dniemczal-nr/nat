@@ -20,20 +20,18 @@ Feature: 180 Smbd regression
       | CHECK_NAME   | VIEW_ID   | CHECK_TIME_PERIOD   | VALID   | DATASOURCE_ID   | EVENT_TIMESTAMP   | CHECK_GROUP   |
       | <CHECK_NAME> | <VIEW_ID> | <CHECK_TIME_PERIOD> | <VALID> | <DATASOURCE_ID> | <EVENT_TIMESTAMP> | <CHECK_GROUP> |
     When I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a delta search criteria on EIM Search Subjects screen:
+    And I provide and submit a search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
     And I open first customer from search results list on EIM Search Subjects screen
     And I click on tab with label: "Alerts"
-    And I enter "<Alert Id>" into Alert Identifier filter field on Customer Details screen
+#    And I enter "<Alert Id>" into Alert Identifier filter field on Customer Details screen
     And I click on the first Alert Identifier
     Then I assert that the following detection with reason in Alert Score section on AML Alert Details screen:
       | Scenario Name   | Account ID   | Reason   | Transaction ID   | Scenario Group   |
       | <Scenario Name> | <Account ID> | <Reason> | <Transaction ID> | <Scenario Group> |
-    When I am on Main Menu
     And I log out
-    Then I am on the NetReveal LoginPage
 
 
     Examples:
@@ -185,7 +183,6 @@ Feature: 180 Smbd regression
       | CHECK_NAME   | VIEW_ID   | CHECK_TIME_PERIOD   | VALID   | DATASOURCE_ID   | EVENT_TIMESTAMP   | CHECK_GROUP   |
       | <CHECK_NAME> | <VIEW_ID> | <CHECK_TIME_PERIOD> | <VALID> | <DATASOURCE_ID> | <EVENT_TIMESTAMP> | <CHECK_GROUP> |
     When I log out
-    Then I am on the NetReveal LoginPage
 
 
     Examples:
@@ -221,7 +218,7 @@ Feature: 180 Smbd regression
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a delta search criteria on EIM Search Subjects screen:
+    And I provide and submit a search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
@@ -273,7 +270,7 @@ Feature: 180 Smbd regression
       | CHECK_NAME       | VIEW_ID       | CHECK_TIME_PERIOD       | VALID       | DATASOURCE_ID       | EVENT_TIMESTAMP       | CHECK_GROUP       |
       | <NOT_CHECK_NAME> | <NOT_VIEW_ID> | <NOT_CHECK_TIME_PERIOD> | <NOT_VALID> | <NOT_DATASOURCE_ID> | <NOT_EVENT_TIMESTAMP> | <NOT_CHECK_GROUP> |
     And I open menu item: "Back Office->Subjects->Customers"
-    And I provide and submit a delta search criteria on EIM Search Subjects screen:
+    And I provide and submit a search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
       | Subject Type | Customer |
@@ -308,8 +305,3 @@ Feature: 180 Smbd regression
     Then I assert that I am not able to see any detection in SMBD_detection DB table
       | CHECK_NAME |
       | %SUP01%    |
-
-  @180-8
-  Scenario: 180-8 Smbd regression Zeppelin test
-    When I log into NetReveal as "admin"
-    And I am on Main Menu

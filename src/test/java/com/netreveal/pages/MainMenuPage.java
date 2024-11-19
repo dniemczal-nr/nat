@@ -13,16 +13,16 @@ import java.util.List;
 
 public class MainMenuPage extends BasePage<MainMenuPage> {
 
-    @FindBy(id = "cbp.logout")
+    @FindBy(id = "cbp_logout")
     private WebElement logout;
 
     @FindBy(xpath = "//button[contains(@id,'closeApplicationMenu')]")
     private WebElement closeMenuButton;
 
-    @FindBy(css = "#dd-trigger")
+    @FindBy(xpath = "//div[contains(@id,'menu-trigger')]")
     private WebElement mainMenuButton;
 
-    @FindBy(xpath = "//span[@class=\"headerMenuTitle\"]")
+    @FindBy(xpath = "//nav[@id=\"mainMenu\"]")
     private WebElement mainMenuHeader;
 
     public static MainMenuPage initMainMenuPage() {
@@ -43,6 +43,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private Utils utils = new Utils();
 
     public LoginPage clickOnLogout() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//div[@id='userMenu']"));
         logout.click();
         return new LoginPage().get();
     }

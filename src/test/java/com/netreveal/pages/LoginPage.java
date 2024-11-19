@@ -13,13 +13,13 @@ import java.util.List;
 
 public class LoginPage extends BasePage<LoginPage> {
 
-    @FindBy(css = "#username")
+    @FindBy(xpath = "//input[@name='username']")
     private WebElement usernameField;
 
-    @FindBy(css = "#password")
+    @FindBy(xpath = "//input[@name='password']")
     private WebElement passwordField;
 
-    @FindBy(id = "loginButton")
+    @FindBy(xpath = "//button[@type='submit']")
     private WebElement loginButton;
 
     @FindBy(xpath = "/html/body/h1")
@@ -45,8 +45,8 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public boolean isUserLoggedOut() {
-        waits.waitForElementVisibility(By.xpath("//h1"));
-        return utils.isElementPresent(By.xpath("//h1[contains(text(),\"Login to NetReveal\")]"));
+        waits.waitForElementVisibility(By.xpath("//html/body/div"));
+        return utils.isElementPresent(By.xpath("//img[contains(@alt,'SymphonyAI: NetReveal')]"));
     }
 
     public LoginPage open(String website) {

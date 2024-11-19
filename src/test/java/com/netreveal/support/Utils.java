@@ -162,10 +162,11 @@ public class Utils extends BasePage<Utils> {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickableAndClick(By.linkText(menuPath.get(i)));
+                waits.waitForElementToBeClickableAndClick(By.xpath(
+                        "//li[Span[contains(text(),'" + menuPath.get(i) + "')]]"));
             } else {
-                By submenuItem = (By.xpath("//li[a[contains(text(),'" + menuPath.get(i - 1) + "')]]"
-                        + "/ul/li[a[contains(text(),'" + menuPath.get(i) + "')]]/a"));
+                By submenuItem = (By.xpath("//li[*[contains(text(),'" + menuPath.get(i - 1) + "')]]"
+                        + "/div/ul/li[*[contains(text(),'" + menuPath.get(i) + "')]]/*[1]"));
                 waits.waitForElementToBeClickable(submenuItem);
                 WebElement menuElement = driver.findElement(submenuItem);
                 if (i == menuPath.size() - 1) { // last menu option must be clicked

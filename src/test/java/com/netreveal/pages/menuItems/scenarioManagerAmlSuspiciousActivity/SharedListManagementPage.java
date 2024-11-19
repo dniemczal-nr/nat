@@ -18,7 +18,8 @@ public class SharedListManagementPage extends CommonNetRevealPage<SharedListMana
     @FindBy(xpath = "//div[contains(@id, 'outerSection')][contains(@id, 'section_shared_lists')]")
     private WebElement sharedListsSection;
 
-    @FindBy(xpath = ".//tr[td[contains(text(),'Currently in production')]]/td[contains(@class,'configuration_id')]/a")
+    @FindBy(xpath = ".//tr[td[Span[contains(text(),'Currently in production')]]]"
+            + "/td[contains(@class,'configuration_id')]/a")
     private WebElement currentlyInProductionConfiguration;
 
     @FindBy(xpath = ".//tr[2]/td[contains(@class,'configuration_id')]/a")
@@ -41,13 +42,13 @@ public class SharedListManagementPage extends CommonNetRevealPage<SharedListMana
         waits.waitForElementVisibility(sharedListsSection);
         waits.waitForElementToBeClickableAndClick(sharedListsSection.findElement(By
                 .xpath("//div[a[text()='" + folderName + "']]"
-                + "//img[@src[contains(@src, plus.gif)]]")));
+                + "//Span[contains(@class,'closed')]")));
         waits.waitForElementToBeClickableAndClick(sharedListsSection.findElement(By
                 .xpath(".//a[text()='" + listName + "']")));
         Thread.sleep(TimeUnit.SECONDS.toMillis(5));
         waits.waitForElementVisibility(driver.findElement(By
                 .xpath("//table[contains(@id,'shared_list_columns_listTable')]")));
-        return utils.isElementPresent(driver.findElement(By.xpath("//td[text()='" + columnName + "']")));
+        return utils.isElementPresent(driver.findElement(By.xpath("//td/Span[text()='" + columnName + "']")));
     }
 
     public int getNumberOfNotEmptyFolders() {
