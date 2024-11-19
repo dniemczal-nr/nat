@@ -1,10 +1,10 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-344 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
-
-@snb_apps_93
+# Yaro and Radek turning off as confing not yet implemented
+#@snb_apps_93
 @SSSMP1VUIO-344
-@snb_apps_93_1.1.0
+#@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject Requested' to 'Under Investigation'
 
