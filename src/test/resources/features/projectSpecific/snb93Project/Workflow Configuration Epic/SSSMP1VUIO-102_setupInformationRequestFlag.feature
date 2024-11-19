@@ -12,44 +12,52 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
 
   Scenario Outline: Setup Information Request Flag
     When I log into NetReveal as "<users>"
-#    And I am on Main Menu
-#    And I open menu item: "Group Work->All Alerts"
-#    And I am providing and submitting a search criteria in WLM view on All Alerts:
-#      | field           | value      |
-#      | Date From       | 01/05/2009 |
-#      | Active/Inactive | Active     |
-#      | Status          | New        |
-#    Then I select the first not locked Wlm Alert on the All Alerts Page
-#    And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
-#    And I am getting Alert ID from main content on Alert Details Page
-#    And I wait here for: "5" seconds
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
+    And I am getting Alert ID from main content on Alert Details Page
     #MAKING ASSIGN ACTION ON ALERT
-#    And I select key action type: "<Action>"
-#    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-#    And I add and save comment on the Reason and Comment page
+    And I wait for end of the processing
+    And I select key action type: "<Action>"
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
     #MAKING REQUEST INFORMATION ACTION ON ALERT
-#    And I select key action type: "<Action1>"
-#    And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
-#    And I add and save comment on the Reason and Comment page staying on the current Alert
-#    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-#    And I enter value: "eimoutbound@localhost.com" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-#    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-#    And I click element by id: "Save"
-#    And I assert that Workflow completion success message is visible on Alert Details Page
-#    And I get and store snbInformationRequestedFlag
-#    And I assert that snbInformationRequestedFlag is as expected: "<snbInformationRequestedFlag>"
+    And I wait for end of the processing
+    And I select key action type: "<Action1>"
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I enter value: "eimoutbound@localhost.com" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Workflow completion success message is visible on Alert Details Page
+    And I get and store snbInformationRequestedFlag
+    And I assert that snbInformationRequestedFlag is as expected: "<snbInformationRequestedFlag>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I select value: "<string>" from dropdown list with name: "<string>"
-#    And I am providing and submitting a search criteria on My Alerts:
-#      | field                  | value      |
-#      | Date From              | 01/01/2000 |
-#      | Alert ID               | remembered |
-#      | Information Requested? | Yes        |
-#  ALERT_HEADER.SNB_INFORMATION_REQUESTED_FLAG
-#    And I am searching for an alert with a remembered id on All Alerts Page
-#    And I select key action type: "<any>"
-    #Then I assert that Alert is assigned to user "System User" on SL Alert Details Page
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I maximise SEARCH MY ALERTS section
+    And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                  | value      |
+      | Date From              | 01/01/2000 |
+      | Alert ID               | remembered |
+    And I select the first available alert on My Alerts Page
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
+    And I select value: "No" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
+    And I am providing and submitting a search criteria on My Alerts:
+      | field                  | value      |
+      | Date From              | 01/01/2000 |
+      | Alert ID               | remembered |
+    And I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
     Examples:
       | users | Action | snbInformationRequestedFlag | Action1             |

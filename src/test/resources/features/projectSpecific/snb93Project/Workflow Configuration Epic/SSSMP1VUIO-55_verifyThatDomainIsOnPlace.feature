@@ -16,12 +16,12 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value         |
-      | Date From       | 01/05/2009    |
-      | Alert ID        | %W%           |
-      | Active/Inactive | Active        |
-      | Status          | <Status>      |
-      | Type/Sub-Type   | <TypeSubType> |
+      | field           | value      |
+      | Date From       | 01/05/2009 |
+      | Alert ID        | %W%        |
+      | Active/Inactive | Active     |
+      | Status          | <Status>   |
+    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I wait for end of the processing
@@ -38,7 +38,7 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
 
 
       | users | Status | TypeSubType        | Action | Group                                 |
-      | admin | New    | AML                | Assign | AML Investigation Group                |
+      | admin | New    | AML                | Assign | AML Investigation Group               |
       | admin | New    | SSU                | Assign | Compliance Investigator Group         |
       | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |
       | admin | New    | Compliance         | Assign | AML Investigation Group               |

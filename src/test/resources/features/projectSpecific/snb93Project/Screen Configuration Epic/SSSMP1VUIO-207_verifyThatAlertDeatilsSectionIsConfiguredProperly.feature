@@ -1,10 +1,10 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-207 -Dbrowser=chrome -Dapplication.environment=snb_qa293 -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
 @Background
-
-@snb_apps_93
+# Yaro and Radek turning off as confing not yet implemented
+#@snb_apps_93
+#@snb_apps_93_1.1.0
 @SSSMP1VUIO-207
-@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
 
@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
       | Alert ID        | %W%           |
       | Active/Inactive | Active        |
       | Status          | <Status>      |
-      | Type/Sub-Type   | <TypeSubType> |
+    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46tab"

@@ -16,6 +16,7 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
+    And I maximise SEARCH MY ALERTS section
     And I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
     And I see value: "Created Between" in field: "pairLeft captionspan_WLM_AlertsSearch_CreatedBetween"
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
