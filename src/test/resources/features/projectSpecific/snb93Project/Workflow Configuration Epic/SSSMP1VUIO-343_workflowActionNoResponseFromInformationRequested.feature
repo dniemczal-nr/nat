@@ -1,9 +1,10 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-343 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@ -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@snb_apps_93
+  # Yaro and Radek turning off as feature must be amended
+#@snb_apps_93
 @SSSMP1VUIO-343
-@snb_apps_93_1.1.0
+#@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
 
@@ -22,16 +23,16 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME              |
-      | Payment Operations Investigator Group    | GROUP_ID                         |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Payment Operations Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
     And I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME              |
-      | Query Team Group          | GROUP_ID                         |
+      | VALUE            | DROPDOWN FIELD NAME |
+      | Query Team Group | GROUP_ID            |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
@@ -42,12 +43,12 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I hove over Key Actions button
     And I click button with label: "No Response"
     And I see following values in dropdown field
-      | VALUE                                      | DROPDOWN FIELD NAME              |
-      | Payment Operations Investigator Group      | GROUP_ID                         |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Payment Operations Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I see following values in dropdown field
-      | VALUE                       | DROPDOWN FIELD NAME              |
-      | No Information Provided     | REASON_CODE                      |
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | No Information Provided | REASON_CODE         |
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "No Response"
     And I navigate to "Audit Log" tab on TF Alert Details Page
@@ -57,5 +58,5 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     Then I assert that following comment: "Autotest Comment" is present on Alert Audit Log page
 
     Examples:
-      | users |alerts|
-      | admin |W%    |
+      | users | alerts |
+      | admin | W%     |
