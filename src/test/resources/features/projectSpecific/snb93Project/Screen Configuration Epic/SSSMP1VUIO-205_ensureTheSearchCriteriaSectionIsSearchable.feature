@@ -2,7 +2,7 @@
 
 @Background
 
-@snb_apps_93
+#@snb_apps_93
 @SSSMP1VUIO-205
 @snb_apps_93_1.1.0
 
@@ -50,6 +50,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | SNB_WLM_AlertsSearch__WLM_AlertsSearch_AssignmentStatus__2 |
     #LINKED TO CHECK
     And I assert that I can see any element with text "Linked To"
+    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I assert that I can see any element with the following texts
       | Message ID         |
       | Case Name          |
@@ -118,16 +119,15 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Subject name against HM Treasury                           | REASON_GROUP_DEF_ID |
       | Subject name against OFAC list                             | REASON_GROUP_DEF_ID |
       | Subject name against UN list                               | REASON_GROUP_DEF_ID |
-    And I am able to see the below options in the "REASON_CHECK_REASON" list
-      | OptionValue        |
-      | AML                |
-      | ASOP               |
-      | Compliance         |
-      | None               |
-      | Other              |
-      | Payment Operations |
-      | SSU                |
-      | Sanctions          |
+    And I select value: "AML" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "ASOP" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "Compliance" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "None" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "Other" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "Payment Operations" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "SSU" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I select value: "Sanctions" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
+    And I confirm value: "Transaction Filtering" is not available in multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I see following values in dropdown field
       | VALUE    | DROPDOWN FIELD NAME |
       | Active   | ACTIVE_FLAG         |
