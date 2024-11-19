@@ -37,7 +37,6 @@ Scenario Outline: Test for new workflow action Compliance No Response
   And I assert that Alert status is "Information Requested"
   #Execute Compliance No Response action
   And I select key action type: "Compliance No Response"
-  And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
   And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
   And I add and save comment on the Reason and Comment page
   And I assert that Alert status is "Compliance Confirmation"

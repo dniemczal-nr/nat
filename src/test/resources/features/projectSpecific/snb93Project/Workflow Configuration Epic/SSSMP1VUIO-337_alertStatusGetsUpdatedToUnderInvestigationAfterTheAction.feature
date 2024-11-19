@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-337-The alert status is updated to 'Under Investigation' aft
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT

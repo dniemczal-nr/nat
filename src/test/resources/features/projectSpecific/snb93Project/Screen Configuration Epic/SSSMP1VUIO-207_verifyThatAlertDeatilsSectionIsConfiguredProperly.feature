@@ -2,6 +2,7 @@
 
 @Background
 
+@justtopush
 @snb_apps_93
 @SSSMP1VUIO-207
 @snb_apps_93_1.1.0
