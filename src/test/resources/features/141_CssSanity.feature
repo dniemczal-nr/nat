@@ -15,12 +15,6 @@ Feature: 141 CSS Workflow Sanity actions
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    Then I open menu item: "Administration->Authentication->Users"
-    And I check if the "qa_l1_css_investigator" is active
-    And I am on Main Menu
-    And I log out
 
   Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
 
@@ -29,13 +23,13 @@ Feature: 141 CSS Workflow Sanity actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Alert ID               | WSB%            |
-      | Created Between (From) | 01/01/2023      |
-      | Alert Source           | Batch           |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
+      | field                  | value                |
+      | Alert ID               | WSB%                 |
+      | Created Between (From) | 01/01/2023           |
+      | Alert Source           | Batch                |
+      | Type/Sub-Type          | Sanctions & PEP      |
+      | Active/Inactive        | Active               |
+      | Status                 | <Status Before>      |
       | Check Reason           | css_g_sanc_ent_alias |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
@@ -222,12 +216,12 @@ Feature: 141 CSS Workflow Sanity actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name_low  |
+      | field                  | value              |
+      | Created Between (From) | 01/01/2023         |
+      | Type/Sub-Type          | Sanctions & PEP    |
+      | Active/Inactive        | Active             |
+      | Status                 | <Status Before>    |
+      | Check Reason           | css_g_pep_name_low |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -274,12 +268,12 @@ Feature: 141 CSS Workflow Sanity actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name_low  |
+      | field                  | value              |
+      | Created Between (From) | 01/01/2023         |
+      | Type/Sub-Type          | Sanctions & PEP    |
+      | Active/Inactive        | Active             |
+      | Status                 | <Status Before>    |
+      | Check Reason           | css_g_pep_name_low |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -326,12 +320,12 @@ Feature: 141 CSS Workflow Sanity actions
     And I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2023      |
-      | Type/Sub-Type          | Sanctions & PEP |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-      | Check Reason           | css_g_pep_name_low  |
+      | field                  | value              |
+      | Created Between (From) | 01/01/2023         |
+      | Type/Sub-Type          | Sanctions & PEP    |
+      | Active/Inactive        | Active             |
+      | Status                 | <Status Before>    |
+      | Check Reason           | css_g_pep_name_low |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
@@ -354,10 +348,10 @@ Feature: 141 CSS Workflow Sanity actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role               | Status Before | Key action             | Outcome                                      | Status After               | Action Comment Section |
-      | L3 CSS KYC Investigator | L3 Pending    | Decline Entry/ Re-entry | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Permissible            | KYC: Permissible - PEP Identified            | L3 Permissible             | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
+      | User Role               | Status Before | Key action              | Outcome                                          | Status After               | Action Comment Section |
+      | L3 CSS KYC Investigator | L3 Pending    | Decline Entry/ Re-entry | KYC: Out of Scope - Prevention of Entry/Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible             | KYC: Permissible - PEP Identified                | L3 Permissible             | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Close                   | KYC: Pass - False Positive                       | L3 Closed                  | Comment and save       |
 #      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Inactive Customer                                         | L3 Closed      | Comment and save       |
 #      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - Irrelevant PEP/RCA Hit                             | L3 Closed      | Comment and save       |
 #      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Out of Scope - Prevention of Entry/Re-entry               | L3 Closed      | Comment and save       |
