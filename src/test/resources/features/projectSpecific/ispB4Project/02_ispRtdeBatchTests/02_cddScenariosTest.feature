@@ -3,7 +3,7 @@
 @IspCDDBatchRegression
 @02cddScenarioTestManual
 
-Feature: 01 Verifying specific CDD contributions for scored customers (ODD) customers
+Feature: 02 Verifying specific CDD contributions for scored customers (ODD) customers
 
   Scenario Outline: Verify customer's contributor in the expected value based on CUSTOMERS feed
     Given The "<customer>" is present in Customers table

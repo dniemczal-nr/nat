@@ -1,7 +1,7 @@
 @IspCDDBatchRegression
 @02cddWLMScenariosTest
 
-Feature: 02 Verifying specific CDD contributions for scored customers (ODD) customers (with WLM alerts)
+Feature: 03 Verifying specific CDD contributions for scored customers (ODD) customers (with WLM alerts)
 
   Scenario Outline: Verify WLM Crime risk scenario through batch
     When I open NetReveal Environment
