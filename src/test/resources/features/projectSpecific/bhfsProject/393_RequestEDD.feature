@@ -7,7 +7,7 @@
 @BHFS-5676
 @screenshot
 
-Feature: Project Specific - 393 - Customer - Request EDD
+Feature: Project Specific - 393 - EDD - Request EDD
 
   Background:
     Given I open NetReveal Environment

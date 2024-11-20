@@ -12,7 +12,7 @@ Feature: Project Specific - 397 - EDD - EDD Refer
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: EDD - 397 - Customer - - User can refer EDD
+  Scenario Outline: EDD - 397 - Customer - User can refer EDD
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
