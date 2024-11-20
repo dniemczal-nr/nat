@@ -1,9 +1,9 @@
-#mvn clean verify -Dcucumber.filter.tags="@1786_SNB_AML_V8_CreatePersonalAndCorporateAP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@2030_2031_SNB_AML_V8_CreatePersonalAndCorporateAP" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1620_C1DeliveryDefects
-@1786_SNB_AML_V8_CreatePersonalAndCorporateAP
+@2030_2031_SNB_AML_V8_CreatePersonalAndCorporateAP
 
-Feature: SNBV8-1786 - Create Personal And Corporate AP
+Feature: SNBV8-2030-2031 - Create Personal And Corporate AP
 
   Background:
     Given I open NetReveal Environment
