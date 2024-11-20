@@ -1,10 +1,9 @@
 #clean verify -Dcucumber.filter.tags=@ -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-  # Yaro and Radek turning off as feature must be amended
-#@snb_apps_93
+@snb_apps_93
 @SSSMP1VUIO-343
-#@snb_apps_93_1.1.0
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
 
