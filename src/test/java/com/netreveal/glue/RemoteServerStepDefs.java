@@ -78,6 +78,18 @@ public class RemoteServerStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
+    @When("I put flag test file from directory {string} into a waiting folder")
+    public void iPutFlagTestFileFromDirectoryIntoWaitingFolder(String fileName) throws SftpException {
+        String testFileLocalPath = testDataHandler.getBatchFlagTestFile(fileName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I create flag test file in directory {string}")
+    public void iCreateFlagTestFileInDirectory(String directoryName) {
+        testDataHandler.createEmptyFlagFile(directoryName);
+    }
+
     @When("I put test file from directory {string} into a waiting folder if if there is no records in database "
             + "table {string} using condition {string}")
     public void iPutTestFileFromDirectoryIntoWaitingFolderIfThereIsNoRecordsInDatabaseTableUsingCondition(
@@ -89,8 +101,13 @@ public class RemoteServerStepDefs {
         }
     }
 
+    @Then("I assert that envelope_.zip.log file is created on waiting folder")
+    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
+        assertThat(remoteServerOperations.isEnvelopeZipLogFilePresentOnBatchServer()).isTrue();
+    }
+
     @Then("I assert that envelope_.zip.flag.log file is created on waiting folder")
-    public void iAssertThatEnvelopeZipFlagLogFileIsCreatedOnWaitingFolder() throws SftpException {
+    public void iAssertThatEnvelopeFlagZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
         assertThat(remoteServerOperations.isEnvelopeZipFlagLogFilePresentOnBatchServer()).isTrue();
     }
 
@@ -196,12 +213,6 @@ public class RemoteServerStepDefs {
     public void iReadAndStoreTheLatestEndofdayFromEnvelopeLogFilesFromBatchServer() throws SftpException {
         String endOfDay = remoteServerOperations.getLatestEndofdayFromEnvelopeLogFiles();
         scenarioDataContainer.putValue("envelopeEndofday", endOfDay);
-    }
-
-    @When("I increment the latest endofday from envelope log files by one")
-    public void iIncrementTheLatestEndofdayFromEnvelopeLogFilesByOne() {
-        String endOfDayPlusOne = remoteServerOperations.incrementDateByOne();
-        scenarioDataContainer.putValue("envelopEndofdayPlusOne", endOfDayPlusOne);
     }
 
     @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "

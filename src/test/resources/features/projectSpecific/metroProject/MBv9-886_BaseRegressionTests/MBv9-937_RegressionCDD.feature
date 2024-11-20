@@ -2,13 +2,28 @@
 
 @MetroBaseRegression
 @MetroBaseRegression_CDD
+  # Grouping tickets
 @MBv9-886
+@MBv9-1144
+  # Regression CDD tickets
 @MBv9-937
+@MBv9-1149
 
 Feature: Regression testing CDD
 
   Background:
     Given I open NetReveal Environment
+
+  @Metro_Background
+    @Metro_CleaningBatchLocalDirectory
+  Scenario Outline: Cleaning local batch directory
+    When I rename all files in "<directory>" local batch directory by removing incremented endofday
+    And I remove envelope file from "<directory>" local batch directory
+    And I remove envelope flag file from "<directory>" local batch directory
+
+    Examples:
+      | directory |
+      | MBv9-937  |
 
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
@@ -19,9 +34,9 @@ Feature: Regression testing CDD
     And I click on the "Overview" tab on CDD Configuration Page
     Then I assert that scenarios are on or off on CDD Configuration Page
       | field                       | value |
+      | Beneficial Owner Risk       | on    |
       | Channel Risk                | on    |
       | Company Form Risk           | on    |
-      | Country of Residence Risk   | on    |
       | Customer Account Types Risk | on    |
       | Customer Type Risk          | on    |
       | Individual Customer Score   | on    |
@@ -32,7 +47,6 @@ Feature: Regression testing CDD
       | Operational History Risk    | on    |
       | PEP Risk                    | on    |
       | PEP Type Risk               | on    |
-      | Source of Funds Risk        | on    |
     And I logout
 
     Examples:
@@ -66,15 +80,15 @@ Feature: Regression testing CDD
     And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
-    And I submit customer for rescore with "Customer data modified" reason and "Test auto MBv9-937" comment on Customer Details Page
+    And I submit customer for rescore with "Customer data modified" reason and "<comment>" comment on Customer Details Page
     Then I assert that last rescore appeared on Customer Details Page
     And I make sure that customer has the same risk model than currently in production on Customer Details Page
     And I make sure that customer has the same configuration than currently in production on Customer Details Page
     And I logout
 
     Examples:
-      | user  |
-      | admin |
+      | user  | comment            |
+      | admin | Test auto MBv9-937 |
 
   Scenario Outline: Running RT message with High risk PROSPECT data
     When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
@@ -110,15 +124,27 @@ Feature: Regression testing CDD
       | user  | customerId  |
       | admin | TA_MBv9_937 |
 
+  Scenario Outline: Getting endofday for aquisition
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Services Manager->Acquisition Progress"
+    And I am getting endofday value from Acquisition Progress page
+
+    Examples:
+      | user  |
+      | admin |
+
   Scenario Outline: Batch Rescore
     When I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
-    And I read and store the latest endofday from envelope log files from BATCH server
-    And I increment the latest endofday from envelope log files by one
-    And I change timestamp in CUSTOMER file  in "<directory>" local batch directory for endofday plus one
+    And I increment the latest endofday from Acquisition Progress page by one
+    And I change timestamp in CUSTOMER file in "<directory>" local batch directory for endofday plus one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
+    Then I assert that envelope_.zip.log file is created on waiting folder
+    When I create flag test file in directory "<directory>"
+    And I put flag test file from directory "<directory>" into a waiting folder
     Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
@@ -147,10 +173,4 @@ Feature: Regression testing CDD
       | user  | customerId  |
       | admin | TA_MBv9_937 |
 
-  Scenario Outline: Cleaning local batch directory
-    When I rename all files in "<directory>" local batch directory by removing incremented endofday
-    And I remove envelope file from "<directory>" local batch directory
 
-    Examples:
-      | directory |
-      | MBv9-937  |

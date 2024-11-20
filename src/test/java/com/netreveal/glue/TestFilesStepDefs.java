@@ -60,7 +60,12 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFileFromLocalBatchDirectory(directoryName);
     }
 
-    @When("I change timestamp in CUSTOMER file  in {string} local batch directory for endofday plus one")
+    @When("I remove envelope flag file from {string} local batch directory")
+    public void iRemoveEnvelopeFlagFileFromLocalBatchDirectory(String directoryName) {
+        testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
+    }
+
+    @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
     public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
         testDataHandler.changeTimestampInCustomerFile(directoryName);
     }
