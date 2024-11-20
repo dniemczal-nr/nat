@@ -477,7 +477,7 @@ public class BackOfficeStepDefs {
     @When("^I search any Associated Party on Associated Parties Page$")
     public void iSearchAnyAssociatedPartyOnAssociatedPartiesPage() {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%D%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%T%");
         associatedPartiesPage.clickSearch();
     }
 
@@ -573,6 +573,15 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickCreateNewAssociatedPartyArrow();
         associatedPartiesPage.choosePersonalOptionOfNewAssociatedParty();
         associatedPartiesPage.fillRequiredField();
+        associatedPartiesPage.clickCreateAssociatedPartyButton();
+    }
+
+    @When("^I create new Corporate Associated Party on Associated Parties Page$")
+    public void iCreateNewCorporateAssociatedPartyOnAssociatedPartiesPage() {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.clickCreateNewAssociatedPartyArrow();
+        associatedPartiesPage.chooseCorporateOptionOfNewAssociatedParty();
+        associatedPartiesPage.fillRequiredFieldForCorporateAssociatedParty();
         associatedPartiesPage.clickCreateAssociatedPartyButton();
     }
 

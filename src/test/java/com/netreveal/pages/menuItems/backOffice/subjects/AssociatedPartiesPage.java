@@ -12,6 +12,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//input[contains(@name,'ASSOCIATED_PARTY_NAME')]")
     private WebElement associatedPartyNameField;
 
+    @FindBy(xpath = "//input[contains(@id,'EIM_CreateAssociatedParty_CompanyName')]")
+    private WebElement associatedPartyCompanyNameField;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -24,6 +27,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     @FindBy(xpath = "//span[contains(@id,'CreateAssociatedParty')][contains(text(),'Personal')]")
     private WebElement personalOptionOfNewAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateAssociatedParty')][contains(text(),'Corporate')]")
+    private WebElement corporateOptionOfNewAssociatedParty;
 
     @FindBy(xpath = "//span[contains(text(),'New Associated Party')]")
     private WebElement newAssociatedPartyHeader;
@@ -157,10 +163,21 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
     }
 
+    public void chooseCorporateOptionOfNewAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(corporateOptionOfNewAssociatedParty);
+    }
+
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
         String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void fillRequiredFieldForCorporateAssociatedParty() {
+        waits.waitForElementVisibility(newAssociatedPartyHeader);
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test Corp");
+        associatedPartyCompanyNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
