@@ -14,6 +14,7 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
     And I see value: "Alert ID" in field: "pairLeft captionspan_WLM_AlertsSearch_AlertID"
@@ -21,6 +22,7 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     And I see value: "Last Updated Between" in field: "pairLeft captionspan_WLM_AlertsSearch_LastUpdatedBetween"
     And I see value: "Assigned By" in field: "pairLeft captionspan_WLM_MyAlertsSearch_AssignedBy"
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
+    And I see value: "Main Customer Name" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectName"
     And I see value: "Main Customer ID" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
     And I see value: "Message ID" in field: "pairLeft captionspan_WLM_AlertsSearch_MessageID"
     And I see value: "Case Name" in field: "pairLeft captionspan_WLM_AlertsSearch_CaseName"

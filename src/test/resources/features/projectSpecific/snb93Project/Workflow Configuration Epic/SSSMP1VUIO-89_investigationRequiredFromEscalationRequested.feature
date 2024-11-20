@@ -2,9 +2,10 @@
 
 @Background
 
-@snb_apps_93
+# Yaro and Radek turning off as config not yet implemented
+#@snb_apps_93
 @SSSMP1VUIO-89
-@snb_apps_93_1.1.0
+#@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 

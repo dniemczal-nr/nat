@@ -1,8 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-92 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
-@snb_apps_93
+@background
+
+# Yaro and Radek turning off as config not yet implemented
+#@snb_apps_93
 @snb_apps_93_1.1.0
-@SSSMP1VUIO-92
+#@SSSMP1VUIO-92
 
 Feature: SSSMP1VUIO-92 New action: Compliance No Response
 
