@@ -1,9 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-63 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@snb_apps_93
-@SSSMP1VUIO-63
-@snb_apps_93_1.0.0
+##Turning off as this is descoped from the sprint
+#
+#@snb_apps_93
+#@SSSMP1VUIO-63
+#@snb_apps_93_1.0.0
 
 
 Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-AML domain
