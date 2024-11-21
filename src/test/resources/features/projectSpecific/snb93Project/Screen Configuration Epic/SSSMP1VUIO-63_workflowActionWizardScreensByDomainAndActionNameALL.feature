@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-63 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
 @snb_apps_93
@@ -38,11 +38,11 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
     And I select key action type: "Investigation Required"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
@@ -88,11 +88,11 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
     And I select key action type: "Investigation Required"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                         | DROPDOWN FIELD NAME |
       | Compliance Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
@@ -204,11 +204,11 @@ Feature: SSSMP1VUIO-63-Workflow Action Wizard Screens By Domain And Action Name-
     And I assert that Alert status is "Reject Requested"
     #Go back to Under Investigation status
     And I select key action type: "Investigation Required"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | SSU Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "SSU Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
