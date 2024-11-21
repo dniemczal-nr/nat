@@ -25,7 +25,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     Examples:
       | Customer  | Name                   |
       | Corporate | Custcpqa Validlinktype |
-      #| Personal  | Sanctqa Persalert      |
+      | Personal  | Sanctqa Persalert      |
 
   Scenario Outline: Check if we can see proper field text name (Section 19.7.9 Subject Details Section)
     When I log into NetReveal as "admin"
@@ -53,4 +53,4 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     Examples:
       | Customer  | Name                   |
       | Corporate | Custcpqa Validlinktype |
-      #| Personal  | Sanctqa Persalert      |
+      | Personal  | Sanctqa Persalert      |
