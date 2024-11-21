@@ -44,6 +44,30 @@ public class WatchlistManagerStepDefs {
         dataSourceChecksPage.selectDataSource(dataSource);
     }
 
+    @When("^I click on filtered list link on List Page$")
+    public void iClickOnFilteredListLinkOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.clickOnListLink();
+    }
+
+    @When("^I click on Rebuild Indexes button on List Page$")
+    public void iClickOnRebuildIndexesButtonOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.clickOnRebuildIndexesButton();
+    }
+
+    @When("^I confirm rebuilding indexes on List Page$")
+    public void iConfirmRebuildingIndexesOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.confirmRebuildingIndexes();
+    }
+
+    @Then("^I assert that data source check \"(.*)\" is visible and switched on on Data Source Checks Page$")
+    public void iAssertThatDataSourceCheckIsVisibleAndSwitchedOnOnDataSourceChecksPage(String dataSource) {
+        dataSourceChecksPage = DataSourceChecksPage.initDataSourceChecks();
+        assertThat(dataSourceChecksPage.isDataSourceCheckVisibleAndSwitchedOn(dataSource)).isTrue();
+    }
+
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
         adHocLookupPage = adHocLookupPage.initAdHocLookupPage();

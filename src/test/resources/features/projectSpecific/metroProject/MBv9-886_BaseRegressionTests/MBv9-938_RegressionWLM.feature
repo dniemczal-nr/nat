@@ -6,7 +6,7 @@
 @MBv9-886
 @MBv9-1144
   # Regression WLM tickets
-@MBv9-937
+@MBv9-938
 @MBV9-1147
 
 Feature: Regression testing WLM
@@ -14,13 +14,158 @@ Feature: Regression testing WLM
   Background:
     Given I open NetReveal Environment
 
+  @Metro_Background
+    @MetroWLM_RebuildingIndexes
+  Scenario Outline: Rebuild indexes
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists-><listItem>"
+    And I filter results by "List Name" column with "<listName>" value
+    And I click on filtered list link on List Page
+    And I click on Rebuild Indexes button on List Page
+    And I confirm rebuilding indexes on List Page
+
+    Examples:
+      | user  | listItem       | listName                      |
+      | admin | Standard Lists | InternalList                  |
+      | admin | Standard Lists | SWIFT Country List            |
+      | admin | Standard Lists | Blocked Payment List          |
+      | admin | Worldcheck     | WORLDCHECK                    |
+      | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
+      | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
+
+  @Metro_Background
+    @Metro_CleaningBatchLocalDirectory
+  Scenario Outline: Cleaning local batch directory
+    When I rename all files in "<directory>" local batch directory by removing incremented endofday
+    And I remove envelope file from "<directory>" local batch directory
+    And I remove envelope flag file from "<directory>" local batch directory
+
+    Examples:
+      | directory |
+      | MBv9-938  |
+
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
     And I select data source "<dataSource>" on Data Source Checks Page
+    And I filter results by "Check Name" column with "<checkName>" value
+    Then I assert that data source check "<checkName>" is visible and switched on on Data Source Checks Page
+    And I logout
+
     Examples:
-      | user  | dataSource |
-      | admin | SWIFT      |
-      | admin | Subject    |
+      | user  | dataSource | checkName                                                 |
+      | admin | SWIFT      | Receiver or Sender BIC                                    |
+      | admin | SWIFT      | Intermediary BIC                                          |
+      | admin | SWIFT      | 50_IL_na                                                  |
+      | admin | SWIFT      | 51_SWIFT_Country_iso                                      |
+      | admin | SWIFT      | 51_SWIFT_Country                                          |
+      | admin | SWIFT      | 52_SWIFT_Country_iso                                      |
+      | admin | SWIFT      | 70_WC_text                                                |
+      | admin | SWIFT      | 59_WC_na_Vessel                                           |
+      | admin | SWIFT      | ASOP_benname_am_59_na_32_amount                           |
+      | admin | SWIFT      | ASOP_remname_benname_50_na_59_na                          |
+      | admin | Subject    | Delta Subject Name and Country against WC SIE             |
+      | admin | Subject    | Delta Subject Name and Country against WC SOE             |
+      | admin | Subject    | Delta Subject Name and DOB against InternalList           |
+      | admin | Subject    | Delta Subject Name and DOBS against WC Appl Sanctions     |
+      | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
+      | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC PEPs      |
+
+  Scenario Outline: Getting endofday for aquisition
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Services Manager->Acquisition Progress"
+    And I am getting endofday value from Acquisition Progress page
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Batch Rescore
+    When I set connection with 1 BATCH server
+    And I set SFTP Channel connection with connected REMOTE server
+    And I increment the latest endofday from Acquisition Progress page by one
+    And I rename all files in "<directory>" local batch directory by adding incremented endofday
+    And I pack all files in "<directory>" local batch directory into Envelope Zip File
+    And I put test file from directory "<directory>" into a waiting folder
+    Then I assert that envelope_.zip.log file is created on waiting folder
+    When I create flag test file in directory "<directory>"
+    And I put flag test file from directory "<directory>" into a waiting folder
+    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+
+    Examples:
+      | directory |
+      | MBv9-938  |
+
+  Scenario Outline: Generating alerts using Ad hoc lookup
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I change Processing Group to "Default" on Ad Hoc Lookup Page
+    And I change Data Source to "<data source>" on Ad Hoc Lookup Page
+    And I enter following values to datasource fields on Ad Hoc Lookup Page: "<fields:values>"
+    And I process values "with" storing alerts on Ad Hoc Lookup Page
+    Then I assert that at least one alert was created on Ad Hoc Lookup Page
+    When I click first Alert Icon in result table on Ad Hoc Lookup Page
+    Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
+
+    Examples:
+      | data source | fields:values                                                                                    |
+      # Receiver or Sender BIC
+      | SWIFT       | 50_bic:CADPITRR                                                                                  |
+      # 50_Il_na
+      | SWIFT       | 50_na:Anna Test                                                                                  |
+      #  51_SWIFT_Country_iso
+      | SWIFT       | 51_iso2:AF                                                                                       |
+      # ASOP_benname_am_59_na_32_amount
+      | SWIFT       | 32_amount:2552,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something              |
+      # Delta Subject Name and Country against WC SIE
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
+      # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
+      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
+
+    # TO DO
+  Scenario Outline: Sending real time message
+    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+
+    Examples:
+      | fileName   |
+      | ASOP_4.txt |
+
+  Scenario Outline: Unlocking customer when needed
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Administration->Operations->Lock Manager"
+    And I search for locked customerId "<customerId>" and unlock it if it is needed on Lock Manager Page
+    And I logout
+
+    Examples:
+      | user  | customerId  |
+      | admin | TA-1147-001 |
+      | admin | TA-1147-002 |
+      | admin | TA-938-001  |
+      | admin | TA-938-002  |
+
+  Scenario Outline: Checking batch alerts generation
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I am searching for customer with id "<customerId>" on Customers Page
+    And I select the first available Customer on Customers Page
+    When I navigate to "Alerts" tab on Customer Details Page
+    When I navigate to "Open WLM Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that in Open WLM Alerts Tab has at least one record on Customer Page
+    And I logout
+
+    Examples:
+      | user  | customerId  |
+      | admin | TA-1147-001 |
+      | admin | TA-1147-002 |
+      | admin | TA-938-001  |
+      | admin | TA-938-002  |
+
+    # TO DO : fix issue with SWIFT messages, batchwatch
+
 

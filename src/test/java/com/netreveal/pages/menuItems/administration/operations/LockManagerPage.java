@@ -26,7 +26,8 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
 
     public void searchForLockedMinorGroupAndDeleteIt() {
         waits.waitForElementVisibility(lockedEntityIdFilterField);
-        lockedEntityIdFilterField.sendKeys(scenarioDataContainer.getValue("lockedEntityIdMinorGroup"));
+        utils.filterResultsByColumnAndValue("Locked Entity Id",
+                scenarioDataContainer.getValue("lockedEntityIdMinorGroup"));
         try {
             waits.waitForElementVisibility(recordFoundInfoText);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
@@ -38,7 +39,8 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
 
     public void searchForLockedCaseAndDeleteIt() {
         waits.waitForElementVisibility(lockedEntityIdFilterField);
-        lockedEntityIdFilterField.sendKeys(scenarioDataContainer.getValue("lockedEntityIdCase"));
+        utils.filterResultsByColumnAndValue("Locked Entity Id",
+                scenarioDataContainer.getValue("lockedEntityIdCase"));
         try {
             waits.waitForElementVisibility(recordFoundInfoText);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
@@ -50,7 +52,7 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
 
     public void searchForCustomerIdAndDeleteIt(String customerId) {
         waits.waitForElementVisibility(lockedEntityIdFilterField);
-        lockedEntityIdFilterField.sendKeys(customerId);
+        utils.filterResultsByColumnAndValue("Locked Entity Id", customerId);
         try {
             waits.waitForElementVisibility(recordFoundInfoText);
             waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
