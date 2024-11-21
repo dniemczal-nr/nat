@@ -31,9 +31,9 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
-      | customerREF                  | customerID               | checkName                | oowFlag | value |
-      | P_ONOTHERWATCH_P01_00038_REF | P_ONOTHERWATCH_P01_00038 | On Other Watch List Risk | Yes     | 55000 |
-      | C_ONOTHERWATCH_P01_00038_REF | C_ONOTHERWATCH_P01_00038 | On Other Watch List Risk | Yes     | 55000 |
+      | customerREF                  | customerID               | checkName                  | oowFlag | value |
+      | P_ONOTHERWATCH_P01_00038_REF | P_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 55000 |
+      | C_ONOTHERWATCH_P01_00038_REF | C_ONOTHERWATCH_P01_00038 | On Other Watch List 1 Risk | Yes     | 55000 |
 
   Scenario Outline: Verify PEP Type scenario through batch
     When I open NetReveal Environment
