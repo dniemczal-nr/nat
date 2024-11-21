@@ -1,7 +1,7 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa1 -Dcucumber.filter.tags="@SNBv8_1752_SNB_WLM_RemoveAssignActionAfterEscalateToSanction"
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa1 -Dcucumber.filter.tags="@SNBv8_1744_SNB_WLM_RemoveAssignActionAfterEscalateToSanction"
 
 @SNBv8_1620_C1DeliveryDefects
-@SNBv8_1752_SNB_WLM_RemoveAssignActionAfterEscalateToSanction
+@SNBv8_1744_SNB_WLM_RemoveAssignActionAfterEscalateToSanction
 
 Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is performed by Ops supervisor
 
