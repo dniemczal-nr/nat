@@ -65,5 +65,5 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
     Examples:
-      | users | alerts  | AuditFromStatus          | AuditToStatus            |  Domain               |  Action                   |  Reason                       |  Comment            |
-      | admin | W%      | Compliance Confirmation  | Under Investigation      |  Compliance           |  Invalid Escalation       |  Invalid Escalation           |  Autotest Comment   |
+      | users | alerts | AuditFromStatus         | AuditToStatus       | Domain             | Action             | Reason             | Comment          |
+      | admin | W%     | Compliance Confirmation | Under Investigation | Payment Operations | Invalid Escalation | Invalid Escalation | Autotest Comment |
