@@ -38,7 +38,7 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
 
 
       | users | Status | TypeSubType        | Action | Group                                 |
-      | admin | New    | AML                | Assign | AML Investigation Group               |
+      | admin | New    | AML                | Assign | AML Investigator Group                |
       | admin | New    | SSU                | Assign | SSU Investigator Group                |
       | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |
       | admin | New    | Compliance         | Assign | Compliance Investigator Group         |
