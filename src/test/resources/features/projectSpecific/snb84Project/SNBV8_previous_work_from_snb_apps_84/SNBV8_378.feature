@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_378
 
-Feature: SNBV8-378 WLM S&P Screen Changes - My Open Alerts
+Feature: SNBV8-378 - WLM S&P Screen Changes - My Open Alerts
 
   Scenario: Changing field text name section 3_2_2 My Open Alerts
     Given I open NetReveal Environment

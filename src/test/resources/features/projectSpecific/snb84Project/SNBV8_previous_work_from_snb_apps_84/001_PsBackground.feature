@@ -24,11 +24,8 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
 
     Examples:
       | users | values          |
-      | admin | George Chambers |
+      | admin | EUZKADI TA ASKATASUNA |
       | admin | Rhys Gray-Howells |
-      | admin | Ronald Frost    |
       | admin | Rita Knight    |
-      | admin | Ricky Davies    |
       | admin | Shantilal SURANA |
-      | admin | Julia Barrett   |
       | admin | Sanctqa Persalert |

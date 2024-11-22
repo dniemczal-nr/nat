@@ -4,7 +4,7 @@
 @SNBV8_688
 @SNBV8_688a
 
-Feature: SNBV8-688 Add new role - Sanctions Supervisor - Menu Items
+Feature: SNBV8-688 - Add new role - Sanctions Supervisor - Menu Items
 
   Background:
     Given I open NetReveal Environment
