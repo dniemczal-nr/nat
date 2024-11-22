@@ -5,13 +5,18 @@ import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.DataSourceChecksPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingFirstPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingSecondPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -21,6 +26,8 @@ public class WatchlistManagerStepDefs {
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
     private DataSourceChecksPage dataSourceChecksPage;
+    private BatchProcessingFirstPage batchProcessingFirstPage;
+    private BatchProcessingSecondPage batchProcessingSecondPage;
 
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -36,6 +43,19 @@ public class WatchlistManagerStepDefs {
     public void iChangeProcessingGroupToOnAdHocLookupPage(String processingGroup) {
         adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
+    }
+
+    @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing Page$")
+    public void iAttachBatchwatchFileWithNameOnBatchProcessingPage(String fileName) throws IOException {
+        batchProcessingFirstPage = BatchProcessingFirstPage.initBatchProcessingFirstPage();
+        batchProcessingFirstPage.addFileForBatchProcessing(fileName);
+    }
+
+    @Then("^I assert that batchwatch data is loaded correctly using datatable on Batch Processing Page$")
+    public void iAssertThatBatchwatchDataIsLoadedCorrectlyUsingDatatableOnBatchProcessingPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        batchProcessingSecondPage = BatchProcessingSecondPage.initBatchProcessingSecondPage();
+        batchProcessingSecondPage.presentValuesOfBatchProcessing(list);
     }
 
     @When("^I select data source \"(.*)\" on Data Source Checks Page$")

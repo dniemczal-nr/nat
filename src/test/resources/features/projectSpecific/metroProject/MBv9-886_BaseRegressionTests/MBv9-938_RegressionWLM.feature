@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_WLM" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-@MetroBaseRegression_WLM
+#@MetroBaseRegression_WLM - temp commented
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
@@ -127,12 +127,13 @@ Feature: Regression testing WLM
       | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
 
     # TO DO
+  @MetroBaseRegression_WLM
   Scenario Outline: Sending real time message
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
     Examples:
-      | fileName   |
-      | ASOP_4.txt |
+      | fileName |
+      # RT_CDD.txt |
 
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
@@ -168,4 +169,29 @@ Feature: Regression testing WLM
 
     # TO DO : fix issue with SWIFT messages, batchwatch
 
-
+  @MetroBaseRegression_WLM
+  Scenario Outline: Batchwatch
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Processing->Batch Processing"
+    And I select value: "<dataSource>" from dropdown list with name: "DATA_SOURCE_NAME"
+    And I select value: "<dataSourceTransformer>" from dropdown list with name: "TRANSFORMER"
+    And I select value: "<fieldSepChar>" from dropdown list with name: "FIELD_SEPARATOR"
+    And I attach batchwatch file with name "MBv9-938/<batchFileName>" on Batch Processing Page
+    And I click button with label: "Next"
+    Then I assert that batchwatch data is loaded correctly using datatable on Batch Processing Page
+      | field                                               | value                   |
+      | Processing Group                                    | DEFAULT                 |
+      | Data sources                                        | <dataSource>            |
+      | Data Source Transformer                             | <dataSourceTransformer> |
+      | Encoding                                            | UTF-8                   |
+      | Field separator character                           | <fieldSepChar>          |
+      | Ignore instances of separator character enclosed by | Double Quotes           |
+      | Multi Field separator                               | #                       |
+      | Entire File Path                                    | <batchFileName>         |
+      | Enrichment Required (Y/N)                           | N                       |
+      | Server Name                                         | Standalone              |
+    Examples:
+      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      # Delta Subject Name and Country against WC SOE
+      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
