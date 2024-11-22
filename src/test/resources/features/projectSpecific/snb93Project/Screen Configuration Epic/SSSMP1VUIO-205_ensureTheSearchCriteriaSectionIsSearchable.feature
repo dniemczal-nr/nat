@@ -76,13 +76,11 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Active/Inactive      |
       | Status               |
       | Alert Closed Between |
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I see following values in dropdown field
       | VALUE              | DROPDOWN FIELD NAME |
       | GenericTransaction | AT_DATASOURCE_ID    |
       | SWIFT              | AT_DATASOURCE_ID    |
       | Subject            | AT_DATASOURCE_ID    |
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
     And I see following values in dropdown field
       | VALUE                                                      | DROPDOWN FIELD NAME |
