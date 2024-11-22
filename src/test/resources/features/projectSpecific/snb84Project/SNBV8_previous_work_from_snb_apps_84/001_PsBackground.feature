@@ -29,3 +29,4 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | Rita Knight    |
       | admin | Shantilal SURANA |
       | admin | Sanctqa Persalert |
+      | admin | Custcpqa Validlinktype |
