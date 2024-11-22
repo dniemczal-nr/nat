@@ -17,7 +17,7 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
     And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
     And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
     And I click button with label: "Perform"
-    And I wait here for: "2" seconds
+    And I wait here for: "5" seconds
     And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
     And I click element by id: "WLM_SingleLookup_AlertsListPopUprow0"
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
