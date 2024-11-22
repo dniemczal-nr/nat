@@ -177,9 +177,9 @@ Feature: Regression testing WLM
     And I select value: "<dataSource>" from dropdown list with name: "DATA_SOURCE_NAME"
     And I select value: "<dataSourceTransformer>" from dropdown list with name: "TRANSFORMER"
     And I select value: "<fieldSepChar>" from dropdown list with name: "FIELD_SEPARATOR"
-    And I attach batchwatch file with name "MBv9-938/<batchFileName>" on Batch Processing Page
+    And I attach batchwatch file with name "MBv9-938/<batchFileName>" on Batch Processing First Page
     And I click button with label: "Next"
-    Then I assert that batchwatch data is loaded correctly using datatable on Batch Processing Page
+    Then I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page
       | field                                               | value                   |
       | Processing Group                                    | DEFAULT                 |
       | Data sources                                        | <dataSource>            |

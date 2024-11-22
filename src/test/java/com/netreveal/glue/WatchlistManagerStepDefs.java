@@ -45,14 +45,15 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
     }
 
-    @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing Page$")
-    public void iAttachBatchwatchFileWithNameOnBatchProcessingPage(String fileName) throws IOException {
+    @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing First Page$")
+    public void iAttachBatchwatchFileWithNameOnBatchProcessingFirstPage(String fileName) throws IOException {
         batchProcessingFirstPage = BatchProcessingFirstPage.initBatchProcessingFirstPage();
         batchProcessingFirstPage.addFileForBatchProcessing(fileName);
     }
 
-    @Then("^I assert that batchwatch data is loaded correctly using datatable on Batch Processing Page$")
-    public void iAssertThatBatchwatchDataIsLoadedCorrectlyUsingDatatableOnBatchProcessingPage(DataTable dataTable) {
+    @Then("^I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page$")
+    public void iAssertThatBatchwatchDataIsLoadedCorrectlyUsingDatatableOnBatchProcessingSecondPage(
+            DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         batchProcessingSecondPage = BatchProcessingSecondPage.initBatchProcessingSecondPage();
         batchProcessingSecondPage.presentValuesOfBatchProcessing(list);

@@ -25,7 +25,5 @@ public class BatchProcessingFirstPage extends CommonNetRevealPage<BatchProcessin
         String fullPath = new File(Config.getBatchwatchTestFilesFolderPath() + File.separator + fileName)
                 .getCanonicalPath();
         attachFileButton.sendKeys(fullPath);
-        //WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        //Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 }
