@@ -55,10 +55,13 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I assert that Alert status is "No Response"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log
-    Then I assert that following action: "No Response" is present on Alert Audit Log page
-    Then I assert that following reason: "No Information Provided" is present on Alert Audit Log page
-    Then I assert that following comment: "Autotest Comment" is present on Alert Audit Log page
+    Then I assert that following action: "<ActionAudit>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    And I assert that following domain: "<TypeSubType>" is present on Alert Audit Log page
 
     Examples:
-      | users | Status | TypeSubType        | Action | Group                                 |
-      | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |
+      | users | Status | TypeSubType        | Action | Group                                 |ActionAudit     | Reason                              | Comment                   | AuditFromStatus                   | AuditToStatus       |
+      | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |No Response     | No Information Provided             | Autotest Comment          | Information Requested             | No Response         |
