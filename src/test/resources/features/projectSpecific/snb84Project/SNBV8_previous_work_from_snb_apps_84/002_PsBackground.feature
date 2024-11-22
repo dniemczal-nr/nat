@@ -58,7 +58,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I enter value: "snb *" to text field: "USER_NAME"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "SNB Sanctions Investigator Test User"
+    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
     When I enter value: "Test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
 
