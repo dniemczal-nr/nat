@@ -19,7 +19,7 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46tab"
     And I am getting Alert ID from main content on Alert Details Page
     #Execute Assign action
     And I select key action type: "Assign"
