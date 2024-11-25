@@ -29,9 +29,9 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I logout
 
     Examples:
-      | users           | values        |
-      | sanctsupervisor | Sanctions WLM |
-      | ssusupervisor   | SSU WLM       |
+      | users           |
+      | sanctsupervisor |
+      | ssusupervisor   |
 
   @SNBV8_1014_Alerts2
   Scenario Outline: Validating Operations Supervisor Alerts
