@@ -102,7 +102,13 @@ public class BackOfficeStepDefs {
     @When("^I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInOpenCddKycAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
-        assertThat(customersPage.openCddKycAlertsTabHasAtLeastOneRecord()).isTrue();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
+    @When("^I assert that in Open WLM Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInOpenWlmAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
     @When("^I select alert and choose icon Assign To Me \\(Mass Action\\) on Customers Page$")

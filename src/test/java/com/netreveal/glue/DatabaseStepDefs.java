@@ -119,6 +119,11 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
+    @Then("I assert that there is at least one SMBD detection")
+    public void iAssertThatThereIsAtLeastOneSmbdDetection() {
+        assertThat(databaseDataHandler.getNumberOfSmbdDetections()).isAtLeast(1);
+    }
+
     @Then("I verify data in DB for generated Batch alerts and store results")
     public void iVerifyDataInDbForGeneratedBatchAlertsAndStoreResults()
             throws Exception {

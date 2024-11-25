@@ -113,6 +113,7 @@ public class Constants {
     public static final String sRealTimeMessagesFolderPath = sTestDataFolderPath + "/realTimeMessages";
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
+    public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
 
     //ENVIRONMENT DEPENDENT DATA
     public static final String sTestDataAcquisitionFolderPath = "/public-bucket/landing/acquisition/";

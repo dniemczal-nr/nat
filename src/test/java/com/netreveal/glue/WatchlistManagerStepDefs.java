@@ -5,13 +5,18 @@ import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.Lists.ListsPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.DataSourceChecksPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingFirstPage;
+import com.netreveal.pages.menuItems.watchlistManager.processing.BatchProcessingSecondPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -21,6 +26,8 @@ public class WatchlistManagerStepDefs {
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
     private DataSourceChecksPage dataSourceChecksPage;
+    private BatchProcessingFirstPage batchProcessingFirstPage;
+    private BatchProcessingSecondPage batchProcessingSecondPage;
 
     private ListsPage listsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -38,10 +45,48 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
     }
 
+    @When("^I attach batchwatch file with name \"(.*)\" on Batch Processing First Page$")
+    public void iAttachBatchwatchFileWithNameOnBatchProcessingFirstPage(String fileName) throws IOException {
+        batchProcessingFirstPage = BatchProcessingFirstPage.initBatchProcessingFirstPage();
+        batchProcessingFirstPage.addFileForBatchProcessing(fileName);
+    }
+
+    @Then("^I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page$")
+    public void iAssertThatBatchwatchDataIsLoadedCorrectlyUsingDatatableOnBatchProcessingSecondPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        batchProcessingSecondPage = BatchProcessingSecondPage.initBatchProcessingSecondPage();
+        batchProcessingSecondPage.presentValuesOfBatchProcessing(list);
+    }
+
     @When("^I select data source \"(.*)\" on Data Source Checks Page$")
     public void iSelectDataSourceOnDataSourceChecksPage(String dataSource) {
         dataSourceChecksPage = DataSourceChecksPage.initDataSourceChecks();
         dataSourceChecksPage.selectDataSource(dataSource);
+    }
+
+    @When("^I click on filtered list link on List Page$")
+    public void iClickOnFilteredListLinkOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.clickOnListLink();
+    }
+
+    @When("^I click on Rebuild Indexes button on List Page$")
+    public void iClickOnRebuildIndexesButtonOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.clickOnRebuildIndexesButton();
+    }
+
+    @When("^I confirm rebuilding indexes on List Page$")
+    public void iConfirmRebuildingIndexesOnListPage() {
+        listsPage = ListsPage.initListsPage();
+        listsPage.confirmRebuildingIndexes();
+    }
+
+    @Then("^I assert that data source check \"(.*)\" is visible and switched on on Data Source Checks Page$")
+    public void iAssertThatDataSourceCheckIsVisibleAndSwitchedOnOnDataSourceChecksPage(String dataSource) {
+        dataSourceChecksPage = DataSourceChecksPage.initDataSourceChecks();
+        assertThat(dataSourceChecksPage.isDataSourceCheckVisibleAndSwitchedOn(dataSource)).isTrue();
     }
 
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")

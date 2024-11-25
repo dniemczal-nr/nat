@@ -51,6 +51,11 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putUsers(usersList);
     }
 
+    public int getNumberOfSmbdDetections() {
+        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM SMBD_DETECTION");
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

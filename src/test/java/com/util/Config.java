@@ -202,6 +202,10 @@ public class Config {
         return sAttachmentsTestFilesFolderPath;
     }
 
+    public static String getBatchwatchTestFilesFolderPath() {
+        return sBatchwatchTestFilesFolderPath;
+    }
+
     public static String getRealTimeMessagesFolderPath() {
         return sRealTimeMessagesFolderPath;
     }

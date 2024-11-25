@@ -29,4 +29,10 @@ public class DataSourceChecksPage extends CommonNetRevealPage<DataSourceChecksPa
                 Assert.fail("No such data source");
         }
     }
+
+    public boolean isDataSourceCheckVisibleAndSwitchedOn(String dataSource) {
+        String xpath = String.format("//span[contains(text(), 'On')]//ancestor::td//a[contains(text(), '%s')]",
+                dataSource);
+        return utils.isElementPresent(By.xpath(xpath));
+    }
 }
