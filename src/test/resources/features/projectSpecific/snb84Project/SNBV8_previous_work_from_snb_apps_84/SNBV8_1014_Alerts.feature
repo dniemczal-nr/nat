@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014_Alerts2" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014b" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_1014
@@ -29,9 +29,9 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I logout
 
     Examples:
-      | users           | values        |
-      | sanctsupervisor | Sanctions WLM |
-      | ssusupervisor   | SSU WLM       |
+      | users           |
+      | sanctsupervisor |
+      | ssusupervisor   |
 
   @SNBV8_1014_Alerts2
   Scenario Outline: Validating Operations Supervisor Alerts
@@ -68,13 +68,13 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Search"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "SSU WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    When I enter value: "SAMA WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "SAMA WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    When I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see at least: "1" rows in section name: "Matching Alerts"
-    When I enter value: "Operations WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
     Then I see at least: "1" rows in section name: "Matching Alerts"
 
     Examples:
@@ -92,13 +92,13 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
     And I click button with label: "Search"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    When I enter value: "Operations WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    When I enter value: "SAMA WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "SAMA WLM" to filter field: "Type/Sub-Type"
     Then I see value: "No records found" in field: "dataTables_empty"
-    When I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
+    When I enter value: "SSU WLM" to filter field: "Type/Sub-Type"
     Then I see at least: "1" rows in section name: "Matching Alerts"
 
     Examples:
