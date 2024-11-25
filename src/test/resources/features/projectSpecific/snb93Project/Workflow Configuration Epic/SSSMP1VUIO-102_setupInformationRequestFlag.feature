@@ -16,10 +16,11 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub Type   | Payment Operations |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
     And I am getting Alert ID from main content on Alert Details Page
@@ -46,18 +47,18 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     And I maximise SEARCH MY ALERTS section
     And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
     And I am providing and submitting a search criteria on My Alerts:
-      | field                  | value      |
-      | Date From              | 01/01/2000 |
-      | Alert ID               | remembered |
+      | field     | value      |
+      | Date From | 01/01/2000 |
+      | Alert ID  | remembered |
     And I select the first available alert on My Alerts Page
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I select value: "No" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
     And I am providing and submitting a search criteria on My Alerts:
-      | field                  | value      |
-      | Date From              | 01/01/2000 |
-      | Alert ID               | remembered |
+      | field     | value      |
+      | Date From | 01/01/2000 |
+      | Alert ID  | remembered |
     And I assert that I can not go to Alert Details Page by clicking Alert Identifier
 
     Examples:
