@@ -26,6 +26,6 @@ Feature: SNBV8-923 - Generating Adhoc lookup alert for SNB Users
     Examples:
       | users             | values            |
       | opsinvestigator   | Nikola GRUEVSKI   |
-      | opssupervisor     | Ioan MURESAN      |
+      | opssupervisor     | Lynda Pickering   |
       | sanctinvestigator | Jack Davidson     |
       | sanctsupervisor   | Viktor MEDVEDCHUK |

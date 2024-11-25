@@ -4,7 +4,7 @@
 @SNBV8_686
 @SNBV8_686b
 
-Feature: SNBV8-686 Add new role - Operations Investigator - WFA
+Feature: SNBV8-686 - Add new role - Operations Investigator - WFA
 
   Background:
     Given I open NetReveal Environment

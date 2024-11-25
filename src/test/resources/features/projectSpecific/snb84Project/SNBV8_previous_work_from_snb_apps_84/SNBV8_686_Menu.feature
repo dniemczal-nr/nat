@@ -4,7 +4,7 @@
 @SNBV8_686
 @SNBV8_686a
 
-Feature: SNBV8-686 Add new role - Operations Investigator - Menu Item
+Feature: SNBV8-686 - Add new role - Operations Investigator - Menu Item
 
   Background:
     Given I open NetReveal Environment

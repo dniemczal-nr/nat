@@ -5,7 +5,7 @@
 @SNBv8_1637_OperationsSupervisorPermissions
 @SNBv8_1637_SNB_WLM__uCloseWithoutExclusion
 
-Feature: Check if Operation Supervisor is able to perform workflow action SNB_WLM__uCloseWithoutExclusion
+Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow action SNB_WLM__uCloseWithoutExclusion
 
   Background:
     Given I open NetReveal Environment

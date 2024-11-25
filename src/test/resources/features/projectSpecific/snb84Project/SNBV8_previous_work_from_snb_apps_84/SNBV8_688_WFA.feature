@@ -4,7 +4,7 @@
 @SNBV8_688
 @SNBV8_688b
 
-Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
+Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
 
   Background:
     Given I open NetReveal Environment
