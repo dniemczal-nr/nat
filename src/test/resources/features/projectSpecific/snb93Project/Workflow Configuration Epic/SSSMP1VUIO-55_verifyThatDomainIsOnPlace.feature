@@ -16,12 +16,12 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | <Status>   |
-    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
+      | field           | value         |
+      | Date From       | 01/05/2009    |
+      | Alert ID        | %W%           |
+      | Active/Inactive | Active        |
+      | Status          | <Status>      |
+      | Type/Sub-Type   | <TypeSubType> |
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I wait for end of the processing
@@ -29,7 +29,7 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
     And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that "Workflow action completed" label is present on All Alerts Page
-    And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see text: "<TypeSubType>" in : "DOMAIN_CODE"
     Then I go to audit log on WLM alert
     And I assert that following domain: "<TypeSubType>" is present on Alert Audit Log page

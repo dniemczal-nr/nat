@@ -439,6 +439,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(alertStatus);
                         utils.chooseValueFromSelectDropdown(alertStatus, allAlerts.getStatus());
                         break;
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
                     case "Assignment Status":
                         System.out.println("NOT IMPLEMENTED - do it if needed");
                         break;
