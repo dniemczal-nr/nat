@@ -21,7 +21,7 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
       | Subject | AT_DATASOURCE_ID    |
     And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
     When I click button with label: "Search"
-    And I enter value: "Subject" to filter select field with title: "Data source"
+    And I enter value: "Subject" to filter field: "Data source"
     Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
 
     Examples:
@@ -30,7 +30,24 @@ Feature: SNBV8-1143 - Verifying Data Source Dropdown List
       | opssupervisor     | Group Work->All Alerts               |
       | sanctinvestigator | Group Work->All Alerts               |
       | sanctsupervisor   | Group Work->All Alerts               |
+
+  Scenario Outline: Verifying Data Source Dropdown List
+    When I log into NetReveal as "<Users>"
+    And I am on Main Menu
+    And I open menu item: "<Menu>"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    Then I see following values in dropdown field
+      | VALUE   | DROPDOWN FIELD NAME |
+      | Subject | AT_DATASOURCE_ID    |
+    And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
+    When I click element by id: "Search_spanicon"
+    And I enter value: "Subject" to filter field: "Data source"
+    Then I see value: "Subject" in field: " AT_DATASOURCE_ID"
+
+    Examples:
+      | Users             | Menu                                 |
       | opsinvestigator   | My Work->My Alerts->My Active Alerts |
       | opssupervisor     | My Work->My Alerts->My Active Alerts |
       | sanctinvestigator | My Work->My Alerts->My Active Alerts |
-      | sanctsupervisor   | My Work->My Alerts->My Active Alerts |
