@@ -12,7 +12,6 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.genAI.chatConfig.GenAiConfig;
 import com.netreveal.support.genAI.chatProviders.GenAiChatProvider;
 import com.netreveal.support.genAI.chatProviders.OpenAiProvider;
-import com.netreveal.support.genAI.support.DocOperations;
 import com.netreveal.support.genAI.support.DocsOperationsServer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,7 +31,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     Utils utils = new Utils();
 
     private ChatMessageProcessingStrategy strategy;
-    private GenAiChatProvider genAiChatProvider;
+    private GenAiChatProvider genAiChatProvider;`
 
     @Override
     public void sendToChat(String message) {

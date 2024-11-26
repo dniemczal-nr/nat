@@ -17,6 +17,7 @@ import org.apache.pdfbox.text.PDFTextStripper;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.*;
 import org.jsoup.select.Elements;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.w3c.dom.NodeList;
 
@@ -51,6 +52,11 @@ public class DocOperations {
     private static final AtomicInteger idCounter = new AtomicInteger();
     private final String id;
 
+    @Autowired
+    public DocOperations() {
+        this.id = "docOperationsInstance_" + idCounter.incrementAndGet();
+    }
+
     private DocOperations(String id) {
         this.id = id;
     }
@@ -63,6 +69,7 @@ public class DocOperations {
                         + "DEL-04 WLM Sanctions and PEP Screening Detection Specification.html";
                 currentTocPath = "./testFiles/forGenAiPurposes/docReadingAssistant/originalDocFiles/libreoffice_toc_updated_del-04.html";
                 extractDivFromHtmlAndSaveToNewHtml("Table of Contents1", currentSrcFullDocPath, currentTocPath);
+                replaceAllTocUrlsInHtml(documentAbbreviation, "https://localhost:8080");
                 break;
             default:
                 throw new IllegalArgumentException("Unexpected documentAbbreviation: " + documentAbbreviation);
@@ -157,10 +164,14 @@ public class DocOperations {
         return null;
     }
 
-    public void replaceAllTocUrlsInHtml(String currentTocPath, String documentAbbreviation, String baseUrl)
-            throws IOException {
+    public void replaceAllTocUrlsInHtml(String documentAbbreviation, String baseUrl) {
         File input = new File(currentTocPath);
-        org.jsoup.nodes.Document doc = Jsoup.parse(input, "UTF-8");
+        org.jsoup.nodes.Document doc = null;
+        try {
+            doc = Jsoup.parse(input, "UTF-8");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         Elements links = doc.select("a[href*='#__RefHeading']");
 
         for (Element link : links) {
@@ -171,6 +182,8 @@ public class DocOperations {
         }
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(input))) {
             writer.write(doc.outerHtml());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
