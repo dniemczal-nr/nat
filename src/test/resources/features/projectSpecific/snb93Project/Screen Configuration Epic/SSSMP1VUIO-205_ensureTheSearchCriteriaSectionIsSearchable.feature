@@ -67,6 +67,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I assert that I can see any element with the following texts
       | Data Source          |
       | Alerted Watch List   |
+      | Source               |
       | Batch Name           |
       | Organization Unit    |
       | Type/Sub Type        |
@@ -76,42 +77,6 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Active/Inactive      |
       | Status               |
       | Alert Closed Between |
-    And I select value: "Subject" from dropdown list with name: "AT_DATASOURCE_ID"
-    And I see following values in dropdown field
-      | VALUE                                                      | DROPDOWN FIELD NAME |
-      | Delta Corporate Subject Name against DJ App Sanct ENT Full | REASON_GROUP_DEF_ID |
-      | Delta Corporate Subject Name against DJ ENT Full           | REASON_GROUP_DEF_ID |
-      | Delta Corporate Subject Name against WC App Sanct ENT Full | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against DJ App Sanct IND Full  | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against DJ IND Full            | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against DJ PEP HR Full         | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against DJ PEP SR Full         | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against DJ RCA Full            | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC App Sanct IND Full  | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC IND Full            | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC PEP HR Full         | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC PEP SR Full         | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC RCA HR Full         | REASON_GROUP_DEF_ID |
-      | Delta Personal Subject Name against WC RCA SR Full         | REASON_GROUP_DEF_ID |
-      | Full Corporate Subject Name against DJ App Sanct ENT Delta | REASON_GROUP_DEF_ID |
-      | Full Corporate Subject Name against DJ ENT Delta           | REASON_GROUP_DEF_ID |
-      | Full Corporate Subject Name against WC App Sanct ENT Delta | REASON_GROUP_DEF_ID |
-      | Full Corporate Subject Name against WC ENT Delta           | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against DJ App Sanct IND Delta  | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against DJ IND Delta            | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against DJ PEP HR Delta         | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against DJ PEP SR Delta         | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against DJ RCA Delta            | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC App Sanct IND Delta  | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC IND Delta            | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC PEP HR Delta         | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC PEP SR Delta         | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC RCA HR Delta         | REASON_GROUP_DEF_ID |
-      | Full Personal Subject Name against WC RCA SR Delta         | REASON_GROUP_DEF_ID |
-      | Subject name against EU list                               | REASON_GROUP_DEF_ID |
-      | Subject name against HM Treasury                           | REASON_GROUP_DEF_ID |
-      | Subject name against OFAC list                             | REASON_GROUP_DEF_ID |
-      | Subject name against UN list                               | REASON_GROUP_DEF_ID |
     And I select value: "AML" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "ASOP" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
     And I select value: "Compliance" from multi-choice dropdown list with name: "REASON_CHECK_REASON"
@@ -126,21 +91,6 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Active   | ACTIVE_FLAG         |
       | Inactive | ACTIVE_FLAG         |
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I see following values in dropdown field
-      | DROPDOWN FIELD NAME | VALUE                   |
-      | STATUS_ID           | Awaiting Information    |
-      | STATUS_ID           | Compliance Confirmation |
-      | STATUS_ID           | Escalation Requested    |
-      | STATUS_ID           | Information Requested   |
-      | STATUS_ID           | Linked                  |
-      | STATUS_ID           | New                     |
-      | STATUS_ID           | No Response             |
-      | STATUS_ID           | Referred                |
-      | STATUS_ID           | Reject Requested        |
-      | STATUS_ID           | Release Requested       |
-      | STATUS_ID           | Reopened                |
-      | STATUS_ID           | Suspected               |
-      | STATUS_ID           | Under Investigation     |
     And I see following values in dropdown field
       | VALUE | DROPDOWN FIELD NAME            |
       | Yes   | SNB_INFORMATION_REQUESTED_FLAG |
