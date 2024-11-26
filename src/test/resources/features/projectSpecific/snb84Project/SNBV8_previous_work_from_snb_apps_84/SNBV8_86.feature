@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_86
 
-Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key actions Request to Match / Request to Close / Match / Close
+Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Request to Match / Request to Close / Match / Close
 
   Scenario Outline: CONF - Rename existing Workflow actions
     Given I open NetReveal Environment
