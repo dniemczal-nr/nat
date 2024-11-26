@@ -100,6 +100,12 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void putTextIntoField(WebElement element, String text) {
+        waits.waitForElementVisibility(element);
+        element.clear();
+        element.sendKeys(text);
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();

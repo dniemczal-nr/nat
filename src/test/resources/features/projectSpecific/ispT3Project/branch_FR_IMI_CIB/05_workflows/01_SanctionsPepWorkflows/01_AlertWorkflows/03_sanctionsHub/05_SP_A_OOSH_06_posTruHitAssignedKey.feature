@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@OOSH_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_06 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Workflows
-@OOSH_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows
-@OOSH_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_06
+@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
+@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_06
 Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key action)
 
   Background:

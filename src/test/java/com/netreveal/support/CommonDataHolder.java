@@ -5,6 +5,7 @@ import com.util.Config;
 import org.apache.logging.log4j.*;
 
 import java.util.HashSet;
+import java.util.HashMap;
 
 public class CommonDataHolder {
     private static final Logger logger = LogManager.getLogger();
@@ -22,8 +23,10 @@ public class CommonDataHolder {
     private String assignedToUser;
     private String assignedByUser;
     private String alertStatus;
+    private String mtMessage;
     private String secondAlertAssignee;
     private HashSet<Orgunit> orgunits;
+    private HashMap<String, String> parsedFields;
 
     private CommonDataHolder() {
         customerId = "";
@@ -32,6 +35,22 @@ public class CommonDataHolder {
         accounts = "";
         cusAccLink = "";
         numberOfMatchingReasons = 0;
+    }
+
+    public void setParsedFields(HashMap<String, String> parsedFields) {
+        this.parsedFields = parsedFields;
+    }
+
+    public HashMap<String, String> getParsedFields() {
+        return parsedFields;
+    }
+
+    public void setMtMessage(String mtMessage) {
+        this.mtMessage = mtMessage;
+    }
+
+    public String getMtMessage() {
+        return mtMessage;
     }
 
     public static CommonDataHolder getInstance() {
