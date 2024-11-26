@@ -56,6 +56,11 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public int getNumberUndeletedCalendarSignals() {
+        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM CALENDAR_SIGNAL WHERE DELETED='N'");
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

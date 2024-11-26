@@ -38,6 +38,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
+    @Given("I check if there are no undeleted calendar signals to proceed batch processing")
+    public void iCheckIfThereAreNoUndeletedCalendarSignalsToProceedBatchProcessing() {
+        assertThat(databaseDataHandler.getNumberUndeletedCalendarSignals()).isEqualTo(0);
+    }
+
     @When("I get from DB and store alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();

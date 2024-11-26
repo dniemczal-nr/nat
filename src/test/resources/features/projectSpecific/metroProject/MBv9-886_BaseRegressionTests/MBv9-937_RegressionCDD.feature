@@ -43,7 +43,8 @@ Feature: Regression testing CDD
       | Industry Segment Risk       | on    |
       | IU Cash In Volume           | on    |
       | Nationality Risk            | on    |
-      | Occupation Risk             | on    |
+      # MBv9-1128
+      | Occupation Risk             | off   |
       | Operational History Risk    | on    |
       | PEP Risk                    | on    |
       | PEP Type Risk               | on    |
@@ -135,7 +136,8 @@ Feature: Regression testing CDD
       | admin |
 
   Scenario Outline: Batch Rescore
-    When I set connection with 1 BATCH server
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
     And I change timestamp in CUSTOMER file in "<directory>" local batch directory for endofday plus one

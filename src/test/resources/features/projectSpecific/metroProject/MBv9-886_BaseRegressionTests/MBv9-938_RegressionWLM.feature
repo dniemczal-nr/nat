@@ -115,7 +115,8 @@ Feature: Regression testing WLM
       | admin |
 
   Scenario Outline: Batch Rescore
-    When I set connection with 1 BATCH server
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
