@@ -2,10 +2,9 @@
 
 @background
 
-# Yaro and Radek turning off as config not yet implemented and its descoped from the sprint
-#@snb_apps_93
+@snb_apps_93
 @snb_apps_93_1.1.0
-#@SSSMP1VUIO-92
+@SSSMP1VUIO-92
 
 Feature: SSSMP1VUIO-92 New action: Compliance No Response
 

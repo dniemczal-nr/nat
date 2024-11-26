@@ -4,6 +4,7 @@
 @snb_apps_93
 @SSSMP1VUIO-343
 @snb_apps_93_1.1.0
+@screenshot
 
 Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
 
@@ -27,7 +28,7 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Payment Operations Investigator Group    | GROUP_ID                         |
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
@@ -53,6 +54,8 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
       | No Information Provided     | REASON_CODE                      |
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "No Response"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log
     Then I assert that following action: "<ActionAudit>" is present on Alert Audit Log page

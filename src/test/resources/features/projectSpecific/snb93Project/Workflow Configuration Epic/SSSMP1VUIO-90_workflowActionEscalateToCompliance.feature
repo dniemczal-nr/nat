@@ -27,6 +27,7 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
+    Then I wait for end of the processing
     #Request Escalation
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
