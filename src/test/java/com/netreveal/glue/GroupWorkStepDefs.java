@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.groupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -28,6 +29,7 @@ public class GroupWorkStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
+    private AllScreeningBatchesPage allScreeningBatchesPage;
     private Utils utils;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
@@ -126,6 +128,19 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
     }
+
+    @When("I click first available batch on All Screening Batches Page")
+    public void iClickFirstAvailableBatchOnAllScreeningBatchesPage() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        allScreeningBatchesPage.openFirstAvailableBatch();
+    }
+
+    @Then("I assert that there is at least one record in All Batches Alerts tab on All Screening Batches Page")
+    public void iAssertThatThereIsAtLeastOneRecordInAllBatchesAlertsTabOnAllScreeningBatchesPage() {
+        allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
+        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
