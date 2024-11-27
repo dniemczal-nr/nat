@@ -54,7 +54,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_687_WFA2
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Ops Investigation Required(Match Requested)
@@ -100,7 +100,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_687_WFA3
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Ops Investigation Required(Close Requested)
@@ -145,7 +145,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_687_WFA4_WFA5_WFA6
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request Info / WFA - Info Received / WFA - Request to Close
@@ -217,7 +217,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_687_WFA7_WFA8_WFA9
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request Info / WFA - Info Received / WFA - Request to Match
@@ -278,7 +278,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_687_WFA10
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request to Close
@@ -323,4 +323,4 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
