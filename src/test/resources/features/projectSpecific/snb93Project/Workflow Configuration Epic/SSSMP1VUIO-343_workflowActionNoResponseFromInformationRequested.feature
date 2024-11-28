@@ -1,6 +1,9 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-343 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
+
+#Turning off Test Case until Workflow Sequence issue will be fixed
+
 @snb_apps_93
 @SSSMP1VUIO-343
 @snb_apps_93_1.1.0
@@ -33,11 +36,11 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
