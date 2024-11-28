@@ -4,7 +4,7 @@
 @snb_apps_93
 @snb_apps_93_1.0.0
 @SSSMP1VUIO-102
-# done thanks to Radek :-)
+# done thanks to Radek and Damian :-)
 
 Feature: SSSMP1VUIO-102 Setup Information Request Flag
 
