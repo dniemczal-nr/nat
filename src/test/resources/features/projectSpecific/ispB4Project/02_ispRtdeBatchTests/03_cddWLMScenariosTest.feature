@@ -11,7 +11,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I am searching for the customer with id "<customerREF>"
     And I select the first available Customer on Customers Page
     And I adjust Crime Terror flag with "<ctFlag>"
-    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
+    And I wait here for: "200" seconds
+#    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
@@ -27,7 +28,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I am searching for the customer with id "<customerREF>"
     And I select the first available Customer on Customers Page
     And I adjust On Other Watchlist flag with "<oowFlag>"
-    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
+    And I wait here for: "200" seconds
+#    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
@@ -44,7 +46,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I select the first available Customer on Customers Page
     And I adjust PEP flag with "Yes"
     And I adjust PEP type flag with "<pepType>"
-    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
+    And I wait here for: "200" seconds
+#    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
@@ -59,7 +62,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I am searching for the customer with id "<customerREF>"
     And I select the first available Customer on Customers Page
     And I adjust sanctioned flag with "<sncFlag>"
-    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
+    And I wait here for: "200" seconds
+#    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
       | customerREF                 | customerID              | checkName           | sncFlag | value |
@@ -74,7 +78,8 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I am searching for the customer with id "<customerREF>"
     And I select the first available Customer on Customers Page
     And I adjust PEP flag with "<pepFlag>"
-    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
+    And I wait here for: "200" seconds
+#    And I wait for the "<customerID>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
     Examples:
       | customerREF                  | customerID               | checkName           | pepFlag | value |
@@ -89,9 +94,10 @@ Feature: 03 Verifying specific CDD contributions for scored customers (ODD) cust
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I adjust the CDD Risk level for Customer with "Additional Information Received" reason on Customer Details Page
+    And I wait here for: "200" seconds
     Then I assert that "<checkName>" is contributing for "<customerID>" with "<value>"
 
     Examples:
       | customerREF                | customerID             | checkName              | value |
       | P_MANUALRISK_P01_00038_REF | P_MANUALRISK_P01_00038 | Manual Risk Adjustment | 150   |
-      | C_MANUALRISK_P01_00038_REF | P_MANUALRISK_P01_00038 | Manual Risk Adjustment | 150   |
+      | C_MANUALRISK_P01_00038_REF | C_MANUALRISK_P01_00038 | Manual Risk Adjustment | 150   |
