@@ -2,8 +2,6 @@
 @Background
 
 
-#Turning off Test Case until Workflow Sequence issue will be fixed
-
 @snb_apps_93
 @SSSMP1VUIO-343
 @snb_apps_93_1.1.0
