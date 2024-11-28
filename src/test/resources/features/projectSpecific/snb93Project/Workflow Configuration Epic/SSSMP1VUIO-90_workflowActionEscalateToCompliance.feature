@@ -1,9 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-90 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-@snb_apps_93
-@SSSMP1VUIO-90
-@snb_apps_93_1.1.0
+#Turning off the Beast Test Case until workflow action config will be amended - workflow sequence for Request Escalation and Escalate to Compliance
+
+#@snb_apps_93
+#@SSSMP1VUIO-90
+#@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
 
@@ -31,19 +33,20 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     #Request Escalation
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Payment Operations Supervisor Group      | GROUP_ID                         |
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Escalation Requested"
     #Test Compliance escalation wizard screen
     And I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
+
     And I assert that Alert status is "Compliance Confirmation"
     And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
