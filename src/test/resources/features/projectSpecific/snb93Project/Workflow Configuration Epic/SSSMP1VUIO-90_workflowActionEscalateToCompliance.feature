@@ -1,11 +1,10 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-90 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-#Turning off the Beast Test Case until workflow action config will be amended - workflow sequence for Request Escalation and Escalate to Compliance
 
-#@snb_apps_93
-#@SSSMP1VUIO-90
-#@snb_apps_93_1.1.0
+@snb_apps_93
+@SSSMP1VUIO-90
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
 
