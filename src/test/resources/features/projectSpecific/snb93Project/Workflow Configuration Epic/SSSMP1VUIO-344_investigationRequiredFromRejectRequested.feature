@@ -2,11 +2,9 @@
 
 @Background
 
-#Turning off until SSNBMP1VUIO-82 will be redone
-
-#@snb_apps_93
-#@SSSMP1VUIO-344
-#@snb_apps_93_1.1.0
+@snb_apps_93
+@SSSMP1VUIO-344
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject Requested' to 'Under Investigation'
 
