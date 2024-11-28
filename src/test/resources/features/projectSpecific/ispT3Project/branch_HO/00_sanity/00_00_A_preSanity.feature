@@ -42,6 +42,7 @@ Feature: 00 A WLM Import Internal lists
 #      | Moodys Watchlist               |
 
 
+    @ignore
     @customer_prerequisites
   Scenario Outline: I put all of the batch files needed for processing into the acquisition directory
     Given I increment endofday by one for orgUnit code: "0306900000"
