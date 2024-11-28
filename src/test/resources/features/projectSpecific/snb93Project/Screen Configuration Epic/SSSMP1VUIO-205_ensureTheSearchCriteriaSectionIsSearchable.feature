@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | Alert ID    | %W%        |
       | Assigned By | %t%        |
       | Assigned To | %t%        |
+    And I filter results by "Realtime Message ID" column with "BEAST_REST_TEST_SSU021" value
     #CORE ATTRIBUTES CHECK
     And I assert that I can see any element with text "Core Attributes"
     And I assert that I can see any element with the following texts
@@ -97,7 +98,10 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
       | No    | SNB_INFORMATION_REQUESTED_FLAG |
 
     And I wait for end of the processing
-    And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_AlertShortDescription__WLM_Description_PopupInfo"
+    And I hove over element with title: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_AlertShortDescription__WLM_Description_PopupInfo"
+    And I wait here for: "2" seconds
+#    And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_AlertShortDescription__WLM_Description_PopupInfo"
+    And I hove over element with title: "SNB Attributes"
     And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__EIM_AlertRelatedCase__EIM_AlertListAlertMayRelatedCases"
     And I wait here for: "2" seconds
     And I click CLOSE button
@@ -110,7 +114,7 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_CheckReasonSearch__WLM_Reason_Check_PopUp"
     And I wait here for: "2" seconds
     And I click CLOSE button
-    And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_InputDataSearch__WLM_CompleteSWIFTMessageSearch_46"
+    And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_InputDataSearch__WLM_MessageInfoFieldSearch_46"
 
 
     Examples:
