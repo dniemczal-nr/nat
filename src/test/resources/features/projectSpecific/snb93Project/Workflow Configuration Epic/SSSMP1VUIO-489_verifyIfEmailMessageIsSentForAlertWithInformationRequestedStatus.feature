@@ -2,11 +2,9 @@
 
 @Background
 
-#Turning off the feature until new config will be deployed
-
-#@snb_apps_93
-#@SSSMP1VUIO-489
-#@snb_apps_93_1.1.0
+@snb_apps_93
+@SSSMP1VUIO-489
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Information Requested' status
 
@@ -32,7 +30,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I add and save comment on the Reason and Comment page
     #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
-    And I add and save comment on the Reason and Comment page
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"

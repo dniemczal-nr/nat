@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-55-Verify that the domain is in place and corresponds to the
       | Active/Inactive | Active        |
       | Status          | <Status>      |
       | Type/Sub-Type   | <TypeSubType> |
+    And I wait here for: "5" seconds
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     And I wait for end of the processing

@@ -32,8 +32,8 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
     #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I wait for end of the processing
     And I select key action type: "<Action1>"
-    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "System User" user in "Query Team Group" group on the Search EIM User Page
     And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I enter value: "eimoutbound@localhost.com" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Test message" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
