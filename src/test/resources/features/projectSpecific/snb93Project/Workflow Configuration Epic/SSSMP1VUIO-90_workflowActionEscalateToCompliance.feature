@@ -19,6 +19,7 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I open alert in status "New" on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
