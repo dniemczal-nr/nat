@@ -2,11 +2,10 @@
 
 @Background
 
-#Turning off the Beast Test Case until workflow action config will be amended
 
-#@snb_apps_93
-#@SSSMP1VUIO-89
-#@snb_apps_93_1.1.0
+@snb_apps_93
+@SSSMP1VUIO-89
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 
@@ -44,10 +43,10 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I assert that following domain: "<Domain>" is present on Alert Audit Log page
     #MAKING REQUEST ESCALATION ACTION ON ALERT
     When I hove over Key Actions button
-    #And I select key action type: "<Action1>"
+    #And I select key action type: "Request Escalation"
     And I click element by id: "SNB_WLM__uRequestEscalation(UnderInvest)"
-    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I go to audit log on WLM alert
     Then I assert that following action: "<Action1>" is present on Alert Audit Log page
