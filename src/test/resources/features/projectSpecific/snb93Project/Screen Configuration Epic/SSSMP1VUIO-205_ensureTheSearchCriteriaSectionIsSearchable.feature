@@ -115,6 +115,9 @@ Feature: SSSMP1VUIO-205-Ensure that the 'Search Alert' screen is proper
     And I wait here for: "2" seconds
     And I click CLOSE button
     And I click popup field by id: "popup_SNB_WLM_AlertsSearchResultsrow0__WLM_InputDataSearch__WLM_MessageInfoFieldSearch_46"
+    And I wait here for: "2" seconds
+    And I click CLOSE button
+    And I reset result view on All Alerts Page
 
 
     Examples:
