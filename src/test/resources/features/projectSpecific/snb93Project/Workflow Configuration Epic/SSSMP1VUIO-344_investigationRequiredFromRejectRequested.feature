@@ -1,0 +1,63 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-344 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@SSSMP1VUIO-344
+@snb_apps_93_1.1.0
+
+Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject Requested' to 'Under Investigation'
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Verify if after logging in as admin the user can assign the alert in "Reject Requested" status and then select Investigation Required from key actions menu
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+      #MAKING ASSIGN ACTION ON ALERT
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                    | DROPDOWN FIELD NAME              |
+      | Payment Operations Investigator Group    | GROUP_ID                         |
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I go to audit log on WLM alert
+    Then I assert that following action: "<Action>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    And I assert that following domain: "<Domain>" is present on Alert Audit Log page
+    #MAKING REQUEST REJECT ACTION ON ALERT
+    When I hove over Key Actions button
+    And I select key action type: "<Action1>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
+    And I select key action type: "<Action2>"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    Then I assert that following action: "<Action2>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus2>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus2>" is present on Alert Audit Log page
+    And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
+
+    Examples:
+    |alerts| users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain                   | Action1            |  Action2                | Reason2                          | AuditFromStatus2     | AuditToStatus2      | Domain2            |
+    |W%    | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation | Payment Operations       | Request Reject     |  Investigation Required | Transaction Information Required | Reject Requested     | Under Investigation | Payment Operations |
+
+
+
