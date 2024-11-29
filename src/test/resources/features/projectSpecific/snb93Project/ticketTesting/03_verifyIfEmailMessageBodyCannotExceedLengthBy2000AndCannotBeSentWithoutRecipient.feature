@@ -1,6 +1,8 @@
 #clean verify -Dcucumber.filter.tags=@SNBFeature3 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
-@TestOnDemand102
+@snb_apps_93
+@SSSMP1VUIO-664
+@snb_apps_93_1.1.0
 @SNBFeature3
 @screenshot
 
@@ -11,13 +13,20 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "Transaction Filtering" value
-    And I filter results by "Status" column with "New" value
-    And I open alert in status "New" on All Alerts Page
-    And I select key action type: "Assign"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field            | value           |
+      | Date From        | 01/05/2009      |
+      | Alert ID         | %W%             |
+      | Active/Inactive  | Active          |
+      | Status           | New             |
+    And I select the first not locked not assigned alert on All Alert Page
+    #MAKING ASSIGN ACTION ON ALERT
+    And I select key action type: "<Action>"
+    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I select key action type: "Request Information"
+    #MAKING REQUEST INFORMATION ACTION ON ALERT
+    And I select key action type: "<Action1>"
+    And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -29,7 +38,9 @@ Feature: 03_verifyIfEmailMessageBodyCannotExceedLengthBy2000AndCannotBeSentWitho
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Workflow completion success message is visible on Alert Details Page
+    And I click element by id: "WLM_AddEmail_EimInttab"
+    And I assert that I can see the element in email preview "From: System UserTo:"
 
     Examples:
-      | users |alerts|
-      | admin |W%    |
+      | users | Action  | Action1             |
+      | admin | Assign  | Request Information |
