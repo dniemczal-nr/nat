@@ -45,6 +45,35 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I click element by id: "WLM_AddEmail_EimInttab"
     And I assert that I can see the element in email preview "From: System UserTo:"
 
+
     Examples:
       | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            |
       | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations |
+
+
+  Scenario Outline:  Verify if email message is sent for Alert with Information Requested status
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value                 |
+      | Date From       | 01/05/2009            |
+      | Alert ID        | %W%                   |
+      | Active/Inactive | Active                |
+      | Status          | Information Requested |
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    #Execute No Response action
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "Compliance Confirmation"
+    And I navigate to "Audit Log" tab on TF Alert Details Page
+    #Check audit log
+    Then I assert that following action: "No Response" is present on Alert Audit Log page
+    Then I assert that following reason: "No Information Provided" is present on Alert Audit Log page
+
+
+    Examples:
+      | users |
+      | admin |
