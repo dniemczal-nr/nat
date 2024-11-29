@@ -67,7 +67,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I assert that Alert status is "Compliance Confirmation"
+    And I assert that Alert status is "No Response"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log
     Then I assert that following action: "No Response" is present on Alert Audit Log page
