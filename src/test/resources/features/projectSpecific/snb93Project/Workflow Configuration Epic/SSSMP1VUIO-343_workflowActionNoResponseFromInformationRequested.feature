@@ -1,9 +1,11 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-343 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
+
 @snb_apps_93
 @SSSMP1VUIO-343
 @snb_apps_93_1.1.0
+@screenshot
 
 Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
 
@@ -27,16 +29,16 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Payment Operations Investigator Group    | GROUP_ID                         |
-    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     #Checking Query Team Wizard Screen
     And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME              |
       | Query Team Group          | GROUP_ID                         |
     And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
@@ -53,12 +55,17 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
       | No Information Provided     | REASON_CODE                      |
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "No Response"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log
-    Then I assert that following action: "No Response" is present on Alert Audit Log page
-    Then I assert that following reason: "No Information Provided" is present on Alert Audit Log page
-    Then I assert that following comment: "Autotest Comment" is present on Alert Audit Log page
+    Then I assert that following action: "<ActionAudit>" is present on Alert Audit Log page
+    Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
+    Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
+    Then I assert that following from status: "<AuditFromStatus>" is present on Alert Audit Log page
+    Then I assert that following to status: "<AuditToStatus>" is present on Alert Audit Log page
+    And I assert that following domain: "<TypeSubType>" is present on Alert Audit Log page
 
     Examples:
-      | users | Status | TypeSubType        | Action | Group                                 |
-      | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |
+      | users | Status | TypeSubType        | Action | Group                                 |ActionAudit     | Reason                              | Comment                   | AuditFromStatus                   | AuditToStatus       |
+      | admin | New    | Payment Operations | Assign | Payment Operations Investigator Group |No Response     | No Information Provided             | Autotest Comment          | Information Requested             | No Response         |
