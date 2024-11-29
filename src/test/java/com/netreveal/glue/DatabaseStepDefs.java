@@ -221,6 +221,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
+    @When("I run smbd using database with start timestamp {string} and end timestamp {string} and processName {string}")
+    public void iRunSmbdUsingDatabaseWithStartTimestampAndEndTimestampAndProcessName(String startTimestamp, String endTimestamp, String processName) {
+        databaseDataHandler.runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(startTimestamp,
+                endTimestamp, processName);
+    }
+
     @When("I fetch orgunits from the database")
     public void iFetchOrgunitsFromTheDatabase() {
         databaseDataHandler = DatabaseDataHandler.getInstance();

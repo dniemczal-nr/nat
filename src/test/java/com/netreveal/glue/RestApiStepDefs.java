@@ -3,6 +3,10 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
@@ -25,6 +29,13 @@ public class RestApiStepDefs {
     public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
+    }
+
+    @When("I send xml RT SWIFT message via REST API from file {string} and store Response Info")
+    public void iSendXmlRtSwiftMessageViaRestApiFromFileAndStoreResponseInfo(String messageFileName)
+            throws IOException, ParserConfigurationException, SAXException {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendRtSwiftMessageFileViaRestAndStoreResponseInfo(messageFileName);
     }
 
     @When("I send xml RT message via REST API from file {string} and store Response Info if there is no records "

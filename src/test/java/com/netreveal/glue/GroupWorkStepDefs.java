@@ -135,10 +135,12 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPage.openFirstAvailableBatch();
     }
 
-    @Then("I assert that there is at least one record in All Batches Alerts tab on All Screening Batches Page")
-    public void iAssertThatThereIsAtLeastOneRecordInAllBatchesAlertsTabOnAllScreeningBatchesPage() {
+    @Then("I assert that there is at least one record for datasource \"(.*)\" in All Batches Alerts tab on All "
+            + "Screening Batches Page$")
+    public void iAssertThatThereIsAtLeastOneRecordForDataSourceInAllBatchesAlertsTabOnAllScreeningBatchesPage(
+            String dataSource) {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
-        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord()).isTrue();
+        assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isTrue();
     }
 
 

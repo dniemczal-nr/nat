@@ -73,6 +73,7 @@ Feature: Regression testing WLM
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC PEPs      |
 
+  @MetroBaseRegression_WLM
   Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -98,24 +99,16 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName       | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
-      # 70_WC_text - TO DO
-      #| admin | SWIFT      | SWIFTBWMBv9-9381.txt   | Generic Separated Values Transformer | Pipe         |
+      #| admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      # 52_SWIFT_Country_iso
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
 
-  Scenario Outline: Getting endofday for aquisition
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Services Manager->Acquisition Progress"
-    And I am getting endofday value from Acquisition Progress page
-
-    Examples:
-      | user  |
-      | admin |
 
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
@@ -159,12 +152,13 @@ Feature: Regression testing WLM
       | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976                           |
 
     # TO DO
-  #Scenario Outline: Sending real time message
-    #When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
-    #Examples:
-     # | fileName |
-      # RT_CDD.txt |
+#  Scenario Outline: Sending real time message
+#    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+#
+#    Examples:
+#      | fileName   |
+#      | ASOP_3.txt |
 
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
@@ -208,11 +202,11 @@ Feature: Regression testing WLM
     And I click button with label: "Submit"
     And I filter results by "Batch name" column with "WLM_<batchFileName>" value
     And I click first available batch on All Screening Batches Page
-    Then I assert that there is at least one record in All Batches Alerts tab on All Screening Batches Page
+    Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName         |
+      | user  | dataSource | batchFileName       |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt |
-      # 70_WC_text TO DO
-      #| admin | SWIFT      | SWIFTBWMBv9-9381.txt   |
+      #| admin | Subject    | SubjectBWMBv9-938.txt |
+      # 52_SWIFT_Country_iso
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt |

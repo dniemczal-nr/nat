@@ -14,15 +14,25 @@ public class AllScreeningBatchesPage extends CommonNetRevealPage<AllScreeningBat
     private WebElement firstAvailableBatch;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
-    private WebElement firstMatchingAlertIdentifier;
+    private WebElement firstMatchingAlertIdentifierSubject;
+
+    @FindBy(xpath = "//td[contains(@class,'NO_OF_ALERTS')][1]/a")
+    private WebElement firstMatchingAlertIdentifierSwift;
 
     public void openFirstAvailableBatch() {
         waits.waitForElementToBeClickable(firstAvailableBatch);
         firstAvailableBatch.click();
     }
 
-    public boolean allBatchAlertsTabHasAtLeastOneRecord() {
+    public boolean allBatchAlertsTabHasAtLeastOneRecord(String datasource) {
         waits.waitForElementVisibility(getHeader());
-        return utils.isElementPresent(firstMatchingAlertIdentifier);
+        if (datasource.equalsIgnoreCase("subject")) {
+            return utils.isElementPresent(firstMatchingAlertIdentifierSubject);
+        } else if (datasource.equalsIgnoreCase("swift")) {
+            return utils.isElementPresent(firstMatchingAlertIdentifierSwift);
+        } else {
+            logger.info("Different datasource used");
+            return false;
+        }
     }
 }

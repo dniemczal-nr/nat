@@ -21,7 +21,7 @@ public class AcquisitionProgressPage extends CommonNetRevealPage<AcquisitionProg
     }
 
     public String incrementDateByOne() {
-        String date = scenarioDataContainer.getValue("endofday");
+        String date = scenarioDataContainer.getValue("CURRENTDAY");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
         try {
             LocalDate localDate = LocalDate.parse(date, formatter);

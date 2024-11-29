@@ -125,18 +125,9 @@ Feature: Regression testing CDD
       | user  | customerId  |
       | admin | TA_MBv9_937 |
 
-  Scenario Outline: Getting endofday for aquisition
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Services Manager->Acquisition Progress"
-    And I am getting endofday value from Acquisition Progress page
-
-    Examples:
-      | user  |
-      | admin |
-
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one

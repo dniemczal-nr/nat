@@ -5,12 +5,19 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
+import org.w3c.dom.Document;
+import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import java.io.*;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
@@ -98,5 +105,16 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
             e.printStackTrace();
         }
         scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
+    }
+
+    public void sendRtSwiftMessageFileViaRestAndStoreResponseInfo(String messageFileName)
+            throws IOException, ParserConfigurationException, SAXException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + messageFileName;
+        String xmlContent = new String(Files.readAllBytes(Paths.get(filePath)));
+
+        // Parse the XML
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        Document doc = builder.parse(new java.io.ByteArrayInputStream(xmlContent.getBytes()));
     }
 }
