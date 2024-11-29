@@ -30,8 +30,8 @@ Feature: SSSMP1VUIO-70-Request to change status from 'Under Investigation' to 'R
     And I add and save comment on the Reason and Comment page
         #MAKING REQUEST RELEASE ACTION ON ALERT
     And I select key action type: "<Action1>"
-    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     And I assert that Workflow completion success message is visible on Confirmation page
     When I go to the the Audit Log on Alert Details Page
     Then I assert that following action: "<Action1>" is present on Alert Audit Log page

@@ -1,9 +1,9 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-82 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 
-# Yaro and Radek turning off as config not yet implemented
+# Yaro and Radek turning off as config not yet implemented - wrong sequence ordering
 #@snb_apps_93
 @snb_apps_93_1.1.0
-#@SSSMP1VUIO-82
+@SSSMP1VUIO-82
 
 Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
 
@@ -28,6 +28,7 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
     And I assert that Alert status is "Under Investigation"
   #Execute Request Reject action
     And I select key action type: "Request Reject"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
@@ -48,7 +49,6 @@ Feature: SSSMP1VUIO-82 New action: From Under Investigation to Request Reject
       | Regulatory Requirements Non Compliance | REASON_CODE         |
       | Others                                 | REASON_CODE         |
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Reject Requested"
     #Audit log verification
     And I navigate to "Audit Log" tab on TF Alert Details Page
