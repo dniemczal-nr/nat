@@ -15,6 +15,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -56,6 +57,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
@@ -64,11 +66,10 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
       | Status          | Information Requested |
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    #Execute No Response action -> Sequence is incorrect
+    #Execute No Response action
     And I select key action type: "<Action>"
-    #And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log

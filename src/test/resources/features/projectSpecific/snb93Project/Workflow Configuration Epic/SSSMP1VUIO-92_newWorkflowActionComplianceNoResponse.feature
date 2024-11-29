@@ -2,10 +2,11 @@
 
 @background
 
+  #turning off as config is not yet done (Requested by Michal Skitek)
 
-@snb_apps_93
-@snb_apps_93_1.1.0
-@SSSMP1VUIO-92
+#@snb_apps_93
+#@snb_apps_93_1.1.0
+#@SSSMP1VUIO-92
 
 Feature: SSSMP1VUIO-92 New action: Compliance No Response
 
