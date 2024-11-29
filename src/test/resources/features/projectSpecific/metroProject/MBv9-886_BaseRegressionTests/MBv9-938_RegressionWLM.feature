@@ -99,11 +99,11 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName       | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      #| admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
 
   Scenario Outline: Batch Rescore
@@ -205,8 +205,8 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName       |
+      | user  | dataSource | batchFileName         |
       # Delta Subject Name and Country against WC SOE
-      #| admin | Subject    | SubjectBWMBv9-938.txt |
+      | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |

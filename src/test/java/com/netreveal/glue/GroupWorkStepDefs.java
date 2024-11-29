@@ -142,8 +142,7 @@ public class GroupWorkStepDefs {
         allScreeningBatchesPage = AllScreeningBatchesPage.initAllScreeningBatchesPage();
         assertThat(allScreeningBatchesPage.allBatchAlertsTabHasAtLeastOneRecord(dataSource)).isTrue();
     }
-
-
+    
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
