@@ -1,7 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-90 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-
 @snb_apps_93
 @SSSMP1VUIO-90
 @snb_apps_93_1.1.0
@@ -19,7 +18,6 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
-    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I open alert in status "New" on All Alerts Page
     #Checking Investigator wizard screen
     And I select key action type: "Assign"
@@ -46,7 +44,6 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-
     And I assert that Alert status is "Compliance Confirmation"
     And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
