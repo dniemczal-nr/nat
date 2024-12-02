@@ -4,7 +4,7 @@
 
 @snb_apps_93
 @SSSMP1VUIO-489
-@snb_apps_93_1.1.0
+@snb_apps_93_1.3.0
 
 Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Information Requested' status
 
@@ -22,12 +22,12 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
       | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "<Action>"
-    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%_%" user in "<Group>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
@@ -49,8 +49,9 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
 
 
     Examples:
-      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            |
-      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations |
+      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            | TypeSubType        | Group                                 |
+      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations | Payment Operations | Payment Operations Investigator Group |
+      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | Compliance Investigator Group         |
 
 
   Scenario Outline:  Verify if email message is sent for Alert with Information Requested status
@@ -61,15 +62,15 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |
       | Date From       | 01/05/2009            |
-      | Alert ID        | %W%                   |
       | Active/Inactive | Active                |
       | Status          | Information Requested |
+    And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute No Response action
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
     And I navigate to "Audit Log" tab on TF Alert Details Page
     #Check audit log
@@ -94,5 +95,6 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
 
 
     Examples:
-      | users | Action      | Action1             | Reason1                          | AuditFromStatus1 | AuditToStatus1        | Domain1            |
-      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations |
+      | users | Action      | Action1             | Reason1                          | AuditFromStatus1 | AuditToStatus1        | Domain1            | Group                                 | TypeSubType        |
+      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations | Payment Operations Investigator Group | Payment Operations |
+      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Compliance         | Compliance Investigator Group         | Compliance         |
