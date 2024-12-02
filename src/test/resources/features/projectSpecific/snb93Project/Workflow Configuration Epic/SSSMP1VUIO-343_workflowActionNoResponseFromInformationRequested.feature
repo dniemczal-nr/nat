@@ -47,14 +47,14 @@ Feature: SSSMP1VUIO-343-Workflow Action No-Response From Information-Requested
     #Execute No Response action
     And I hove over Key Actions button
     And I click button with label: "No Response"
+    And I see following values in dropdown field
+      | VALUE                       | DROPDOWN FIELD NAME              |
+      | No Information Provided     | REASON_CODE                      |
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
       | VALUE        | DROPDOWN FIELD NAME              |
       | <Group>      | GROUP_ID                         |
     And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
-    And I see following values in dropdown field
-      | VALUE                       | DROPDOWN FIELD NAME              |
-      | No Information Provided     | REASON_CODE                      |
     And I assert that Alert status is "No Response"
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
