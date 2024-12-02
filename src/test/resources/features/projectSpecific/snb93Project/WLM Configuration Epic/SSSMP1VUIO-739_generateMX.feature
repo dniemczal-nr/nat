@@ -3,7 +3,7 @@
 
 @snb_apps_93
 @snb_apps_93_1.1.0
-@739Test
+@SSSMP1VUIO-739
 
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
 
