@@ -17,12 +17,12 @@ Feature: SSSMP1VUIO-32- Confirm if the email message body cannot exceed a length
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub-Type   | Payment Operations |
+    And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
@@ -31,8 +31,8 @@ Feature: SSSMP1VUIO-32- Confirm if the email message body cannot exceed a length
     And I add and save comment on the Reason and Comment page
     #MAKING REQUEST INFORMATION ACTION ON ALERT
     And I select key action type: "<Action1>"
-    And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%_%" user in "Query Team Group" group on the Search EIM User Page
     And I enter test file: "testFiles/templates/test2000.txt" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Error message "CFG-10021 - To is mandatory" is visible on Alert Details Page
