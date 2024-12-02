@@ -30,6 +30,7 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.Assert.assertEquals;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -1688,6 +1689,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
 
             }
+        }
+    }
+
+    @Then("^I see following values in specific field-value pair by CSS selector$")
+    public void iSeeFollowingValuesInSpecificFieldValuePair(List<Map<String, String>> pairs) {
+
+        for (Map<String, String> pair : pairs) {
+            String cssForKey = pair.get("CSS Selector") + " > td.ab-map-field-key";
+            String cssForValue = pair.get("CSS Selector") + " > td.ab-map-field-value";
+            String expectedKey = pair.get("Expected Key");
+            String expectedValue = pair.get("Expected Value");
+            WebElement keyElement = driver.findElement(By.cssSelector(cssForKey));
+            String actualKey = keyElement.getText();
+            WebElement valueElement = driver.findElement(By.cssSelector(cssForValue));
+            String actualValue = valueElement.getText();
+            assertEquals("Actual key doesn't match expected", expectedKey.trim(), actualKey.trim());
+            assertEquals("Actual value doesn't match expected", expectedValue.trim(), actualValue.trim());
         }
     }
 
