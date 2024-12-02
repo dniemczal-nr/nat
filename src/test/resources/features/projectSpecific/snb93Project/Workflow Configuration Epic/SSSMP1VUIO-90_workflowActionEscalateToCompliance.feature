@@ -44,7 +44,6 @@ Feature: SSSMP1VUIO-90-Workflow Action Escalate to Compliance
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Compliance Confirmation"
     And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
