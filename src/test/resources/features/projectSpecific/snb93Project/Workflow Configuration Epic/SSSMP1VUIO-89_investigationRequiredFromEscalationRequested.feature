@@ -14,6 +14,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -29,12 +30,12 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    #Execute Request Escalation action - Wrong sequence
+    #Execute Request Escalation action
     When I hove over Key Actions button
     And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #Execute Investigation Required action
     And I select key action type: "Investigation Required"
