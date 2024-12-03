@@ -22,6 +22,7 @@ Feature: SSSMP1VUIO-102 Setup Information Request Flag
       | Active/Inactive | Active             |
       | Status          | New                |
       | Type/Sub-Type   | Payment Operations |
+    And I wait for end of the processing
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I am getting Alert ID from main content on Alert Details Page
