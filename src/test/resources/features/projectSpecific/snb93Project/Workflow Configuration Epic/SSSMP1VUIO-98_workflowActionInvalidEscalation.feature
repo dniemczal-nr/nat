@@ -1,7 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-98 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
 @Background
 
-
 @snb_apps_93
 @SSSMP1VUIO-98
 @snb_apps_93_1.1.0
@@ -29,14 +28,14 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    #Request Escalation - wrong sequence
+    #Request Escalation
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME              |
       | Payment Operations Supervisor Group      | GROUP_ID                         |
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I assert that Alert status is "Escalation Requested"
     #Test Compliance escalation wizard screen
     And I select key action type: "Escalate to Compliance"
