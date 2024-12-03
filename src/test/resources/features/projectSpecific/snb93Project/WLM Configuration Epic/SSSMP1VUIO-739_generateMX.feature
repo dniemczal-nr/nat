@@ -17,7 +17,7 @@ Feature: SSSMP1VUIO-739-Generate MX message and check the response properties
     And I enter test file: "testFiles/MxMessages/SSSMP1VUIO-739_Pain001.xml" to text field with Id: "SYSWLMAP_TestMessage__SYSWLMAP_TestMessage_MessageInput"
     And I click element by id: "Submit"
     And I wait here for: "5" seconds
-    And I see the following values in specific field-value pairs
+    And I see the following values in field-value pairs in "form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr"
       | Expected Key                 | Expected Value   |
       | charges_account_acc_currency | USD              |
       | charges_account_acc_name     | Account Name     |
@@ -26,5 +26,5 @@ Feature: SSSMP1VUIO-739-Generate MX message and check the response properties
       | mti                          | CstmrCdtTrfInitn |
     Examples:
 
-      | user  | Message |
-      | admin | <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"><CstmrCdtTrfInitn><PmtInf><ChrgsAcct><Ccy>USD</Ccy><Nm>Account Name</Nm><Id><Othr><Id>Acc123</Id></Othr></Id><Prxy><Id>Acc234</Id></Prxy></ChrgsAcct><ChrgsAcctAgt><BrnchId><PstlAdr><Ctry>IE</Ctry></PstlAdr></BrnchId><FinInstnId><PstlAdr><Ctry>US</Ctry></PstlAdr></FinInstnId></ChrgsAcctAgt></PmtInf></CstmrCdtTrfInitn></Document>        |
+      | user  |
+      | admin |

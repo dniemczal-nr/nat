@@ -1694,9 +1694,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Given("^I see the following values in specific field-value pairs$")
-    public void iSeeFollowingValuesInPairs(List<Map<String, String>> pairs) {
-        String cssSelector = "form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr";
+    @Then("^I see the following values in field-value pairs in \"([^\"]*)\"$")
+    public void iSeeFollowingValuesInPairs(String cssSelector, List<Map<String, String>> pairs) {
         List<WebElement> rows = driver.findElements(By.cssSelector(cssSelector));
         for (Map<String, String> pair : pairs) {
             String expectedKey = pair.get("Expected Key");
@@ -1714,6 +1713,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             assertTrue("Key: " + expectedKey + " not found.", keyFound);
         }
     }
+
+
 
 
     @Then("^I see following values in field$")
