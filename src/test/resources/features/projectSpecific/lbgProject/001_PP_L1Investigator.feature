@@ -1,0 +1,1833 @@
+#mvn clean verify -Dcucumber.filter.tags="@NGTM-10078" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+Feature: Validate the navigations of Netreveal application
+
+  @NGTM-10078 @Regression
+  Scenario Outline: 001_Investigator L1_Alert_Link Account to New Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When I log into NetReveal as "<user>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    Then Logout
+
+    Examples:
+    |user            | Alert_Description                       | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AccountNumber   | SuccessMessage                         |
+    |l1investigatoruk | 001_FLM_Alert_Link Account to New Alert | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | ACC-AT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10125 @Regression
+  Scenario Outline: 002_Investigator L1_Alert_Link Customer to New Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And UnLinkCustomerFromAlert "<CustomerID>"
+    Then Logout
+
+    Examples: 
+      | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | CustomerID       | SuccessMessage                         |
+      | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CUST-CT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10167 @Regression
+  Scenario Outline: 003_Investigator L1_Alert_Link Associated Party to New Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | Alert_Description                                | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AssociatedPartyFirstName | AssociatedPartyLastName | SuccessMessage                         |
+      | 003_FLM_Alert_Link Associated Party to New Alert | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        |                          |                         | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10243 @Regression
+  Scenario Outline: 004_Investigator L1_Alert_Link Associated Partie(s) to Current Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    And NavigateToBackOfficeAndSubjectsAndAssociatedParties    
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
+    And VerifyLinkedAssociatedPartyFromAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyTaxNo | SuccessMessage                         |
+      | 01/01/2021     |      %1%             | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10389 @Regression
+  Scenario Outline: 005_Investigator L1_Alert_Add Note
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    And AddNoteToAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-10433 @Regression
+  Scenario Outline: 006_Investigator L1_Alert_CreateORAdd Associated Party
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    And AddAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName |
+      | 01/01/2021     |                          |                         |
+
+  @NGTM-10522 @Regression
+  Scenario Outline: 007_Investigator L1_Alert_Send Notification
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When SelectThreeAlert "<AlertID>"
+    And SendNotificationL2 "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    Then ValidateNotificationSent
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertID | Name               | SuccessMessage                         |
+      | 01/01/2021     |         | L2 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10646 @Regression
+  Scenario Outline: 008_Investigator L1_Alert_Link Transaction to New Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | Alert_Description                       | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | TransactionID    | SuccessMessage                         |
+      | 002_FLM_Alert_Link Account to New Alert |                    | United Kingdom |            111111 |     |          |              |             |            |              |          |        | TRB-KB-100000001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10658 @Regression
+  Scenario Outline: 009_Investigator L1_Alert_Link Transaction to Current Alert (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
+    And SelectThreeTransaction
+    And LinkTransactionToCurrentAlert "<SuccessMessage>"
+    And VerifyLinkedTransactionFromAlert
+    Then Logout
+
+    Examples: 
+      | Alert_Description        | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | TransactionDate          | AccountNumber   | SuccessMessage                         |
+      | Testing Alert Creation 1 |                    | United Kingdom |            111111 |     |          |              |             |            |              |          |        | 11/10/2020-11/07/2024    |                 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10671 @Regression
+  Scenario Outline: 010_Investigator L1_Alert_Unlink Transaction
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And UnLinktransactionFromAlert "<TransactionID>"
+    And Logout
+
+    Examples: 
+      | Alert_Description        | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | TransactionID    | SuccessMessage                         |
+      | Testing Alert Creation 1 |                    | United Kingdom |            111111 |     |          |              |             |            |              |          |        | TRB-KB-100000001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10684 @Regression
+  Scenario Outline: 011_Investigator L1_Alert_Change Relationship Type of Transaction
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And ChangeRelationshipTypeOfAlertTransaction
+    And Logout
+
+    Examples: 
+      | Alert_Description        | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | TransactionID    | SuccessMessage                         |
+      | Testing Alert Creation 1 |                    | United Kingdom |            111111 |     |          |              |             |            |              |          |        | TRB-KB-100000001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10540 @Regression
+  Scenario Outline: 012_Investigator L1_Alert_Change Relationship Type of Account
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    When OpenAlert
+    Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    And ChangeRelationshipTypeOfAlertAccount
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | AccountNumber   | SuccessMessage                         |
+      | 01/02/2021     | MANUAL      | Active         | New         | ACC-AT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10556 @Regression @test
+  Scenario Outline: 013_Investigator L1_Alert_Make Main Customer
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And MakeCustomerAsMainCustomer
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CustomerID       | SuccessMessage                         |
+      | 01/01/2023     | CUST-CT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10620 @Regression
+  Scenario Outline: 014_Investigator L1_Alert_Make Main Employee
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And MakeEmployeeAsMainCustomer "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | EmployeeID | SuccessMessage                         |
+      | 02/09/2021     |          3 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10570 @Regression
+  Scenario Outline: 015_Investigator L1_Alert_Unlink
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    When OpenAlert
+    And UnlinkAlertFromCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | ActiveInactive | AlertStatus |
+      | 01/01/2023     | Active         | Linked      |
+
+  @NGTM-10595 @Regression
+  Scenario Outline: 016_Investigator L1_Alert_Add Document
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlert
+    And AddAttachmentToAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/09/2021     |
+
+  @NGTM-10080 @Regression @up_wip
+  Scenario Outline: 017_Investigator L1_ALM Case_Edit Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And UpdateCaseDetails
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |01/01/2023      | Under Investigation |
+
+  @NGTM-10127 @Regression
+  Scenario Outline: 018_Investigator L1_ALM Case_Create Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         |
+      | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10169 @Regression
+  Scenario Outline: 019_Investigator L1_ALM Case_Request Close
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And RequestCloseCase "<Name>","<Groups>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | Name           | Groups                      |
+      | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | Team Leader UK | GG_NetReveal_UK_Team_Leader |
+
+  @NGTM-10312 @Regression
+  Scenario Outline: 020_Investigator L1_Case_Link Customer to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          | CustomerID       | SuccessMessage                         |
+      | 11/11/2021-11/11/2021 | Under Investigation | CUST-CT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10340 @Regression
+  Scenario Outline: 021_Investigator L1_Case_Link Account to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          | AccountNumber   | SuccessMessage                         |
+      | 11/11/2021-11/11/2021 | Under Investigation | ACC-AT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10365 @Regression
+  Scenario Outline: 022_Investigator L1_Case_Link Transaction to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And LinkTransactionsToCase "<TransactionID>","<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          | TransactionID    | SuccessMessage                         |
+      | 11/11/2021-11/11/2021 | Under Investigation | TRB-KB-100000001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10742 @Regression
+  Scenario Outline: 023_Investigator L1_Case_Link Employee to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          | EmployeeID | SuccessMessage                         |
+      | 11/11/2021-11/11/2021 | Under Investigation |          5 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10390 @Regression
+  Scenario Outline: 024_Investigator L1_Case_Link Associated Party to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    Then LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | AssociatedPartyFirstName | AssociatedPartyLastName |SuccessMessage                          | CASE_NAME            | CASE_DESCRIPTION             | ORGANIZATION_UNIT | TypeSubType      | KeyAction                        |
+      | 01/01/2021     | Under Investigation | TestAutoRelAlert         | AP                      | CFG-20009 - Workflow action completed. | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR | Under Investigation: Key Actions |
+          
+  @NGTM-10413 @Regression
+  Scenario Outline: 025_Investigator L1_Case_Link Customer(s) to New Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    And LinkCustomersToNewCase "<SuccessMessage>"
+    And ValidateCustomerDetailsInCase
+    Then Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | Test%         | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10434 @Regression
+  Scenario Outline: 026_Investigator L1_Case_Link Associated Partie(s) to New Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToNewCase "",""
+    And ValidateAssociatedPartyInCase
+    Then UnLinkAssociatedPartyFromCase
+    And Logout
+
+    Examples: 
+      | AssociatedPartyTaxNo | SuccessMessage                         |
+      |     %1%              | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10440 @Regression
+  Scenario Outline: 027_Investigator L1_Case_Link Account(s) to New Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndAccounts
+    And SearchAccountByBranchName "<Branch_Name>"
+    And SelectThreeAccountFromSearchResult
+    And LinkAccountsToNewCase "<SuccessMessage>"
+    And ValidateAccountDetailsInCase
+    Then Logout
+
+    Examples: 
+      | Branch_Name | SuccessMessage                         |
+      | BRANCH 0012 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10462 @Regression
+  Scenario Outline: 028_Investigator L1_Case_Link Customer(s) to Current Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    Then LinkCustomersToCurrentCase "<SuccessMessage>"
+    When ValidateCustomerDetailsInCase
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CUSTOMER_NAME | SuccessMessage                         |
+      |01/01/2023      | Under Investigation | A%            | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10502 @Regression
+  Scenario Outline: 029_Investigator L1_Case_Link Account(s) to Current Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToBackOfficeAndAccounts
+    And SearchAccountByBranchName "<Branch_Name>"
+    And SelectThreeAccountFromSearchResult
+    Then LinkAccountsToCurrentCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          | Branch_Name |
+      | 11/11/2021-11/11/2021 | Under Investigation | BRANCH 0012 |
+
+  @NGTM-10505 @Regression
+  Scenario Outline: 030_Investigator L1_Case_Link Associated Partie(s) to Current Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    And NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToCurrentCase "<SuccessMessage>"
+    And ValidateAssociatedPartyInCase
+    Then UnLinkAssociatedPartyFromCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | AssociatedPartyFirstName | AssociatedPartyLastName |SuccessMessage                          | CASE_NAME            | CASE_DESCRIPTION             | ORGANIZATION_UNIT | TypeSubType      | KeyAction                        |AssociatedPartyTaxNo|
+      | 01/01/2021     | Under Investigation | TestAutoRelAlert         | AP                      | CFG-20009 - Workflow action completed. | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR | Under Investigation: Key Actions |%1%|
+          
+  @NGTM-10525 @Regression
+  Scenario Outline: 031_Investigator L1_Case_Link Customer(s) to Existing Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    And LinkCustomersToExistingCase "<SuccessMessage>"
+    And ValidateCustomerDetailsInCase
+    Then Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | Test%         | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10542 @Regression
+  Scenario Outline: 032_Investigator L1_Case_Link Account(s) to Existing Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndAccounts
+    And SearchAccountByBranchName "<Branch_Name>"
+    And SelectThreeAccountFromSearchResult
+    And LinkAccountsToExistingCase "<SuccessMessage>"
+    And ValidateAccountDetailsInCase
+    Then Logout
+
+    Examples: 
+      | Branch_Name | SuccessMessage                         |
+      | BRANCH 0012 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10559 @Regression
+  Scenario Outline: 033_Investigator L1_Case_Link Associated Partie(s) to Existing Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToExistingCase "<SuccessMessage>"
+    And ValidateAssociatedPartyInCase
+    Then UnLinkAssociatedPartyFromCase
+    And Logout
+
+    Examples: 
+      | AssociatedPartyTaxNo | SuccessMessage                         |
+      |  %1%                 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10777 @Regression
+  Scenario Outline: 034_InvestigatorL1_Link Transaction(s) to New Case(Mass Action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
+    And SelectThreeTransaction
+    And LinkTransactionsoNewCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And VerifyLinkedTransactionFromCase
+    And Logout
+
+    Examples: 
+      | CASE_NAME       | CASE_DESCRIPTION | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | TransactionDate         | AccountNumber   |
+      | Automation Case | Automation Case  | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | 11/10/2020-11/07/2024   |                 |
+
+  @NGTM-10764 @Regression
+  Scenario Outline: 035_InvestigatorL1_Link Transaction(s) to Existing Case (Mass Action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
+    And SelectThreeTransaction
+    And LinkTransactionsoExistingCase "<SuccessMessage>"
+    Then VerifyLinkedTransactionFromCase
+    And Logout
+
+    Examples: 
+      | TransactionDate         | AccountNumber   | SuccessMessage                         |
+      | 11/10/2020-11/07/2024   |                 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10772 @Regression
+  Scenario Outline: 036_InvestigatorL1_Link Transaction(s) to Current Case(Mass Action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    When NavigateToBackOfficeAndTransactions
+    When SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
+    And SelectThreeTransaction
+    And LinkTransactionToCurrentCase "<SuccessMessage>"
+    And VerifyLinkedTransactionFromCase
+    Then Logout
+
+    Examples: 
+      | CASE_NAME       | CASE_DESCRIPTION | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | TransactionDate        | AccountNumber   |
+      | Automation Case | Automation Case  | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | 11/10/2020-11/07/2024  |                 |
+
+  @NGTM-10572 @Regression
+  Scenario Outline: 037_Investigator L1_Case_Unlink Customer
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then UnLinkCustomerFromCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 01/01/2021     | Under Investigation |
+
+  @NGTM-10584 @Regression
+  Scenario Outline: 038_Investigator L1_Case_Unlink Account
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then UnLinkAccountsFromCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 23/01/2021     | Under Investigation |
+
+  @NGTM-10753 @Regression
+  Scenario Outline: 039_Investigator L1_Case_Unlink Employee
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And UnLinkEmployeeFromCase    
+    And Logout
+
+    Examples: 
+      | CreatedBetween            | CaseStatus          | AssociatedPartyFirstName | AssociatedPartyLastName |SuccessMessage                          | CASE_NAME            | CASE_DESCRIPTION             | ORGANIZATION_UNIT | TypeSubType      | KeyAction                        |EmployeeID | 
+      | 01/01/2021-11/07/2024     | Under Investigation | TestAutoRelAlert         | AP                      | CFG-20009 - Workflow action completed. | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR | Under Investigation: Key Actions |5          |
+    
+
+  @NGTM-10608 @Regression
+  Scenario Outline: 040_Investigator L1_Case_Unlink Associated Party
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then UnLinkAssociatedPartyFromCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |   01/01/2023   | Under Investigation |
+
+  @NGTM-10610 @Regression
+  Scenario Outline: 041_Investigator L1_Case_Change Relationship Type of linked Associated Party
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    Then UnLinkAssociatedPartyFromCase
+    When LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then ChangeRelationshipTypeOfAssociatedParty
+    And Logout
+
+    Examples: 
+      | CreatedBetween            | CaseStatus          | AssociatedPartyFirstName | AssociatedPartyLastName |SuccessMessage                          | CASE_NAME            | CASE_DESCRIPTION             | ORGANIZATION_UNIT | TypeSubType      | KeyAction                        |EmployeeID | 
+      | 01/01/2021-11/07/2024     | Under Investigation | TestAutoRelAlert         | AP                      | CFG-20009 - Workflow action completed. | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR | Under Investigation: Key Actions |5          |
+    
+   
+
+  @NGTM-10622 @Regression
+  Scenario Outline: 042_Investigator L1_Case_Change Relationship Type of linked Customer
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then UnLinkCustomerFromCase
+    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    Then ChangeRelationshipTypeOfCustomer
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CustomerID       | SuccessMessage                         |
+      | 23/02/2021     | Under Investigation | CUST-CT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10760 @Regression
+  Scenario Outline: 043_Investigator L1_Case_Change Relationship Type of linked Employee
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then UnLinkEmployeeFromCase
+    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And ChangeRelationshipTypeOfEmployee
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | EmployeeID | SuccessMessage                         |
+      | 03/06/2021     | Under Investigation |          5 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10636 @Regression
+  Scenario Outline: 044_Investigator L1_Case_Add Note
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    And AddNoteAndVerify "<AddNoteText>"    
+    And Logout
+
+    Examples: 
+      | CreatedBetween            | CaseStatus          | AssociatedPartyFirstName | AssociatedPartyLastName |SuccessMessage                          | CASE_NAME            | CASE_DESCRIPTION             | ORGANIZATION_UNIT | TypeSubType      | KeyAction                        |EmployeeID |AddNoteText              | 
+      | 01/01/2021-11/07/2024     | Under Investigation | TestAutoRelAlert         | AP                      | CFG-20009 - Workflow action completed. | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR | Under Investigation: Key Actions |5          |Testing add note feature |
+    
+
+  @NGTM-10648 @Regression
+  Scenario Outline: 045_Investigator L1_Case_Link to another Case (single action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And SelectOneCase
+    Then LinkSelectedCaseToCurrentCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 03/02/2021     | Under Investigation |
+
+  @NGTM-10660 @Regression @up_wip
+  Scenario Outline: 046_Investigator L1_Case_Link to another Case (Mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And SelectThreeCase
+    Then LinkSelectedCaseToCurrentCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 03/01/2022     | Under Investigation |
+
+  @NGTM-10674 @Regression @up_wip
+  Scenario Outline: 047_Investigator L1_Case_Unlink Case from another Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And SelectThreeCase
+    Then LinkSelectedCaseToCurrentCase
+    And UnlinkCaseFromCurrentCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 08/01/2022     | Under Investigation |
+
+  @NGTM-10083 @Regression
+  Scenario Outline: 048_Investigator L1_Notification_Create Notification
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    Then SendNotification "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    Then ValidateNotificationSent
+    And Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10079 @Regression
+  Scenario Outline: 049_Investigator L1_Disclosure_Create Disclosure
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    When VerifyCaseCreation
+    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    When CreateDisclosure "<DisclosureSubjectName>"
+    Then Logout
+
+    Examples: 
+      | CASE_NAME                | CASE_DESCRIPTION         | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | CustomerID       | DisclosureSubjectName |
+      | Test Disclosure Creation | Test Disclosure Creation | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | CUST-CT-10101001 | Test 1                |
+
+  @NGTM-10126 @fix1
+  Scenario Outline: 050_Investigator L1_Disclosure_Edit
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And NavigateToContentsDisclosures
+    And ValidateReportingSource "<Bank_Sort_Code>"
+    And ValidateSubjectDetails "<SuccessMessage>"
+    And ValidateSubjectsAddressDetails "<SuccessMessage>"
+    Then ValidateSubjectsOtherInformation "<SuccessMessage>"
+    When ValidateSubjectsReportingDetailsAndReason "<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | CaseID | Bank_Sort_Code | SuccessMessage                         |
+      |        |         100000 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10168 
+  Scenario Outline: 051_Investigator L1_Disclosure_Send for Approval
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    When NavigateToContentsDisclosures
+    Then SendDisclosureForApproval "<SuccessMessage>"
+    Then Logout
+#update caseid disclosure all validate but not approve in progress status
+    Examples: 
+      | CaseID    | SuccessMessage                         |
+      |C230703400 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10061 @Regression
+  Scenario Outline: 052_search_Transactions by Transaction ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionID "<Transaction ID>"
+    Then Logout
+
+    Examples: 
+      | Transaction ID   |
+      | TRB-KB-100000001 |
+
+  @NGTM-10112 @Regression
+  Scenario Outline: 053_search_Transactions by Transaction Date Between
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
+    Then Logout
+
+    Examples: 
+      | TransactionDate       | AccountNumber   |
+      | 11/10/2020-11/10/2020 | ACC-AT-10101005 |
+
+  @NGTM-10155 @Regression
+  Scenario Outline: 054_search_Transactions by Value Base Currency
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByBaseCurrencyValue "<AccountNumber>","<BaseCurrencyValue>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | BaseCurrencyValue |
+      | ACC-AT-10101005 | 10.00-200000.00   |
+
+  @NGTM-10195 @Regression
+  Scenario Outline: 055_search_Transactions by Originating Customer
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByOriginatingCustomer "<AccountNumber>","<OriginatingCustomer>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | OriginatingCustomer  |
+      | ACC-AT-10101005 | ORIGINATOR TEST NAME |
+
+  @NGTM-10233 @Regression
+  Scenario Outline: 056_search_Transactions by Account ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByAccountID "<AccountNumber>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   |
+      | ACC-AT-10101014 |
+
+  @NGTM-10267 @Regression
+  Scenario Outline: 057_search_Transactions by Origination Date Between
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByOriginationDateBetween "<AccountNumber>","<OriginationDate1>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | OriginationDate1      |
+      | ACC-AT-10101014 | 11/10/2020-11/10/2020 |
+
+  @NGTM-10301 @Regression
+  Scenario Outline: 058_search_Transactions by Beneficiary Customer
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByBeneficiaryCustomer "<AccountNumber>","<BeneficiaryCustomer>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | BeneficiaryCustomer   |
+      | ACC-AT-10101014 | BENEFICIARY TEST NAME |
+
+  @NGTM-10329 @Regression
+  Scenario Outline: 059_search_Transactions by Teller ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTellerID "<AccountNumber>","<TellerID>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | TellerID |
+      | ACC-AT-10101014 |        1 |
+
+  @NGTM-10357 @Deffered
+  Scenario Outline: 060_search_Transactions by Originating Bank
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByFirstPartBank "<AccountNumber>","<FirstPartyBank>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | FirstPartyBank                |
+      | ACC-AT-10101004 | BB&T (BRANCH BANKING & TRUST) |
+
+  @NGTM-10381 @Regression
+  Scenario Outline: 061_search_Transactions by Transaction Type
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionType "<AccountNumber>","<TransactionType>","<TransactionStatus>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | TransactionType | TransactionStatus |
+      | ACC-AT-10101005 | EXT             | ACTIVE            |
+
+  @NGTM-10405 @Regression
+  Scenario Outline: 062_search_Transactions by Original Currency
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByOrginalCurrency "<AccountNumber>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   |
+      | ACC-AT-10101005 |
+
+  @NGTM-10426 @Regression
+  Scenario Outline: 063_search_Transactions by DebitORCredit
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByDebitCredit "<AccountNumber>","<Debit_Credit>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | Debit_Credit |
+      | ACC-AT-10101001 | Debit        |
+
+  @NGTM-10455 @Regression
+  Scenario Outline: 064_search_Transactions by Branch ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByBranchID "<AccountNumber>","<BranchID>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | BranchID |
+      | ACC-AT-10101014 |   114876 |
+
+  @NGTM-10476 @Regression
+  Scenario Outline: 065_search_Transactions by Beneficiary Bank
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByCounterPartyBank "<AccountNumber>","<CounterPartyBank>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | CounterPartyBank |
+      | ACC-AT-10101014 | BRANCH 0011      |
+
+  @NGTM-10496 
+  Scenario Outline: 066_search_Transactions by Transaction Status
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionStatus "<AccountNumber>","<TransactionStatus>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | TransactionStatus |
+      | ACC-AT-10101014 | ACTIVE            |
+
+  @NGTM-10516 @Regression
+  Scenario Outline: 067_search_Transactions by Transaction Channel
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionChannel "<AccountNumber>","<TransactionChannel>"
+    Then Logout
+
+    Examples: 
+      | AccountNumber   | TransactionChannel |
+      | ACC-AT-10101014 | CHEQUE             |
+
+  @NGTM-10059 @Regression
+  Scenario Outline: 068_search_Associated Parties by Associated Party Name
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchByAssociatedPartyNameAndVerify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | AssociatedPartyLastName |
+      |  TestAuto                | AP1                     |
+
+  @NGTM-10110 @Regression
+  Scenario Outline: 069_search_Associated Parties by Occupation
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByOccupation "<AssociatedPartyOccupation>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyOccupation |
+      | Trading                   |
+
+  @NGTM-10153 @Regression
+  Scenario Outline: 070_search_Associated Parties by Tax Number
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyTaxNo |
+      |               112233 |
+
+  @NGTM-10193 @Regression
+  Scenario Outline: 071_search_Associated Parties by Primary Actvity
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByPrimaryActivity "<AssociatedPartyPrimaryActivity>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyPrimaryActivity |
+      | Manufacturing                  |
+
+  @NGTM-10231 @Regression
+  Scenario Outline: 072_search_Associated Parties by Associated Party Type
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByType "<AssociatedPartyFirstName>","<AssociatedPartyType>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | AssociatedPartyType |
+      | %T%                      | Corporate           |
+
+  @NGTM-10265 @Regression
+  Scenario Outline: 073_search_Associated Parties by Source
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyBySource "<AssociatedPartyFirstName>","<AssociatedPartySource>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | AssociatedPartySource |
+      | %T%                      | Manual                |
+
+  @NGTM-10299 @Regression
+  Scenario Outline: 074_search_Associated Parties by Category
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByCategory "<AssociatedPartyFirstName>","<AssociatedPartyCategory>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | AssociatedPartyCategory |
+      | %T%                      | Other                   |
+
+  @NGTM-10327 @Regression
+  Scenario Outline: 075_search_Associated Parties by PEP
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByPEP "<AssociatedPartyFirstName>","<PEPStatus>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | PEPStatus |
+      | %T%                      | Yes       |
+
+  @NGTM-10355 @Regression
+  Scenario Outline: 076_search_Associated Parties by On Other Watch List
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByOnOtherWatchList "<AssociatedPartyFirstName>","<OnOtherWatchlist>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | OnOtherWatchlist |
+      | %T%                      | Yes              |
+
+  @NGTM-10379 @Regression
+  Scenario Outline: 077_search_Associated Parties by Sanctioned
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyBySanctioned "<AssociatedPartyFirstName>","<SanctionedStatus>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | SanctionedStatus |
+      | %T%                      | Yes              |
+
+  @NGTM-10403 @Regression @up_wip
+  Scenario Outline: 078_search_Associated Parties by Bankrupt
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedPartyByBankrupt "<AssociatedPartyFirstName>","<Bankrupt>"
+    Then Logout
+
+    Examples: 
+      | AssociatedPartyFirstName | Bankrupt |
+      | %T%                      | Yes      |
+
+  @NGTM-10062 @Regression @up_wip
+  Scenario Outline: 079_search_disclosure by case ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByCaseID "<CaseID>"
+    Then Logout
+
+    Examples: 
+      | CaseID     |
+      | C%         |
+
+  @NGTM-10113 @Fix
+  Scenario Outline: 080_search_disclosure by case name
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByCaseName "<CaseName>"
+    Then Logout
+
+    Examples: 
+      | CaseName |
+      | New Case |
+
+  @NGTM-10530 @Regression
+  Scenario Outline: 081_search_disclosure by Branch Sort Code
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureBySortCode "<Bank_Sort_Code>"
+    Then Logout
+
+    Examples: 
+      | Bank_Sort_Code |
+      |         111111 |
+
+  @NGTM-10156 @Regression @up_wip @Regression1
+  Scenario Outline: 082_search_disclosure by created between
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDateCreatedBetween "<CreatedBetween>"
+    Then Logout
+
+    Examples:            
+      | UserName         | Alert_Description | AlertTypeOrSubType          | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction | Reason                                  | FolderName   | FromStatus             | ToStatus               | Consent | Category      | SARID  | CreatedBetween        |
+      | l2investigatoruk | Test              | AML - Correspondent Banking | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Pending   | 5 Days - Core Investigations ACU Chaser | LBGAML-28622 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media | 112233 |17/11/2023|
+
+  @NGTM-10196 @Regression @up_wip
+  Scenario Outline: 083_search_disclosure by last updated between
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDateCreatedBetween "<UpdatedBetween>"
+    Then Logout
+
+    Examples:            
+      | UserName         | Alert_Description | AlertTypeOrSubType          | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction | Reason                                  | FolderName   | FromStatus             | ToStatus               | Consent | Category      | SARID  | UpdatedBetween        |
+      | l2investigatoruk | Test              | AML - Correspondent Banking | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Pending   | 5 Days - Core Investigations ACU Chaser | LBGAML-28622 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media | 112233 | 17/11/2021|
+
+
+  @NGTM-10234 @Regression
+  Scenario Outline: 084_search_disclosure by Disclosure ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID "<DisclosureID>"
+    Then Logout
+
+    Examples: 
+      | DisclosureID |
+      |         1010 |
+
+  @NGTM-10268 @Regression
+  Scenario Outline: 085_search_disclosure by SAR Type
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureBySARType "<SARType>"
+    Then Logout
+
+    Examples: 
+      | SARType         |
+      | NCA Disclosures - Legacy Email |
+
+  @NGTM-10302 @Regression
+  Scenario Outline: 086_search_disclosure by Disclosure Status
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureStatus "<DisclosureStatus>","<CreatedBetween>"
+    Then Logout
+
+    Examples: 
+      | DisclosureStatus |CreatedBetween|
+      | New              ||
+
+  @NGTM-10330 @Regression @up_wip
+  Scenario Outline: 087_search_disclosure by Type Sub-type
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByType "<TypeSubType>","<DisclosureStatus>"
+    Then Logout
+
+    Examples: 
+      | TypeSubType               | DisclosureStatus |
+      | AML - Suspicious Activity | New              |
+
+  @NGTM-10358 @Regression
+  Scenario Outline: 088_search_disclosure by Organization Unit
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByOrgUnit "<ORGANIZATION_UNIT>"
+    Then Logout
+
+    Examples: 
+      | ORGANIZATION_UNIT |
+      | United Kingdom    |
+
+  @NGTM-10382 @Regression @up_wip
+  Scenario Outline: 089_search_disclosure by Subject Name
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureBySubjectName "<DisclosureSubjectName>"
+    Then Logout
+
+    Examples: 
+      | DisclosureSubjectName |
+      | Test 1                |
+
+  @NGTM-10406 @Regression
+  Scenario Outline: 090_search_disclosure by Subject ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureBySubjectID "<DisclosureSubjectID>"
+    Then Logout
+
+    Examples: 
+      | DisclosureSubjectID |
+      | CUST-CT-10101001    |
+
+  @NGTM-10427 @Regression
+  Scenario Outline: 091_search_disclosure by Account ID
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByAccountID "<DisclosureAccountID>"
+    Then Logout
+
+    Examples: 
+      | DisclosureAccountID |
+      |            23456789 |
+
+  @NGTM-10456 @Regression
+  Scenario Outline: 092_search_disclosure by Created By
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByCreatedByL1Uk "<DisclosureCreatedBy>"
+    Then Logout
+
+    Examples: 
+      | DisclosureCreatedBy |
+      | L2 Investigator UK  |
+
+  @NGTM-10477 @Regression
+  Scenario Outline: 093_search_disclosure by Actioned By
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByActionedBy "<DisclosureUpdatedBy>"
+    Then Logout
+
+    Examples: 
+      | DisclosureUpdatedBy |
+      | L2 Investigator UK  |
+
+  @NGTM-10497 @Regression
+  Scenario Outline: 094_search_disclosure by Assigned to
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByAssignedTo "<DisclosureAssignedTo>"
+    Then Logout
+
+    Examples: 
+      | DisclosureAssignedTo |
+      | L2 Investigator UK   |
+
+  @NGTM-10517
+  Scenario: 095_search_disclosure by Consent required
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByConsentRequiredFlag
+    Then Logout
+
+  @NGTM-10601 @Regression
+  Scenario Outline: 096_Investigator L1_Alerts_Create Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    Then Logout
+
+    Examples: 
+      | Alert_Description                       | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau |
+      | 096_FLM_Alert_Link Account to New Alert | United Kingdom |            111111 |     |          |              |             |            |              |          |        |
+
+  @NGTM-10082 @Regression
+  Scenario Outline: 097_Investigator L1_AML Alerts_Create Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    Then Logout
+
+    Examples: 
+      | Alert_Description        | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau |
+      | Testing Alert Creation 1 | AML - Suspicious Activity | United Kingdom |            110234 |     |          |              |             |            |              |          |        |
+
+  @NGTM-10207 @Regression
+  Scenario Outline: 098_Investigator L1_Alert_Link Account to Current Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    #And NavigateToBackOfficeAndAccounts
+    #And SearchAccountBySortCode "<Bank_Sort_Code>"
+    #And OpenAccount
+    #And LinkAccountsToCurrentAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | Bank_Sort_Code |
+      | 01/03/2021     |           1812 |
+
+  @NGTM-10279 @Regression
+  Scenario Outline: 099_Investigator L1_Alert_Unlink Customer From Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And UnLinkCustomerFromAlert "<CustomerID>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CustomerID       | SuccessMessage                         | CustomerID       |
+      | 01/03/2021     | CUST-CT-10101001 | CFG-20009 - Workflow action completed. | CUST-CT-10101001 |
+
+  @NGTM-10311 @Regression
+  Scenario Outline: 100_Investigator L1_Alert_Unlink Account From Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    And UnLinkAccountFromAlert "<CustomerID>","<AccountNumber>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AccountNumber   | SuccessMessage                         | CustomerID | AccountNumber   |
+      | 01/09/2021     | ACC-AT-10101001 | CFG-20009 - Workflow action completed. |            | ACC-AT-10101001 |
+
+  @NGTM-10339 @Regression
+  Scenario Outline: 101_Investigator L1_Alert_Unlink Associated Party From Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And UnLinkAssociatedPartyFromAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName | SuccessMessage                         |
+      | 01/03/2021     |        TestAutoRelAlert  |    AP                     | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10446 @Regression
+  Scenario Outline: 102_Investigator L1_Alert_Link to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated  
+    And LinkAlertToNewCase 
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+
+  @NGTM-10468 @Fix
+  Scenario Outline: 103_Investigator L1_Alert_Link to Existing Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And LinkMyAlertsToExistingCase "<CaseID>"
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus               | CaseID   |
+      | 20/09/2021     |             | Active         | Triage,To Be Investigated | CaseID 4 |
+
+  @NGTM-10488 @Regression
+  Scenario Outline: 104_Investigator L1_Alert_Link to  Current Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And LinkMyAlertToCurrentCase
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CreatedBetween | AlertSource | ActiveInactive | AlertStatus               |
+      | 21/12/2021     | Under Investigation | 21/12/2021     | MANUAL      | Active         |       To Be Investigated |
+
+  @NGTM-10582 @Regression
+  Scenario Outline: 105_Investigator L1_Alert_Assign to Me
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts    
+    And SearchAlertByAlertID ""
+    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | SuccessMessage                         | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |
+      | 09/12/2021     |             | Active         | New         | CFG-20009 - Workflow action completed. |Test              | AML - Manual SAR   | United Kingdom |            111111 |
+      
+  @NGTM-10633 @Regression
+  Scenario Outline: 106_Investigator_L1_Unlink Employee From Alert
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And UnLinkEmployeeFromAlert "<EmployeeID>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | EmployeeID | SuccessMessage                         |
+      | 01/03/2021     |          7 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10537 @Regression
+  Scenario Outline: 107_Delete Notifications for L1
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    And SendNotification "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    And ValidateNotificationSent
+    Then DeleteNotification "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10656 @Regression
+  Scenario Outline: 108_undelete a notification for L1
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    And SendNotification "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    And ValidateNotificationSent
+    And DeleteNotification "<SuccessMessage>"
+    And UnDeleteNotification "<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10682 @Regression
+  Scenario Outline: 109_Mark as UnRead for L1
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    And SendNotification "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    And ValidateNotificationSent
+    And ReadNotification
+    Then MarkNotificationAsUnRead
+    And Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10129 @Regression
+  Scenario Outline: 110_Investigator L1_AML Alert_Assign to Me
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts    
+    And SearchAlertByAlertID ""
+    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | SuccessMessage                         | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |
+      | 09/12/2021     |             | Active         | New         | CFG-20009 - Workflow action completed. |Test              | AML - Manual SAR   | United Kingdom |            111111 |
+
+  @NGTM-10171 @Regression
+  Scenario Outline: 111_Investigator L1_AML Alert_Close as non suspicious
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    And RequestCloseAlert "<AssignedTo>","<Groups>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | AssignedTo     | Groups                      |
+      | 01/01/2021     | MANUAL      | Active         | Triage      | Team Leader UK | GG_NetReveal_UK_Team_Leader |
+
+  @NGTM-10209 @Regression
+  Scenario Outline: 112_Investigator L1_AML Alert_Link to New Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    And LinkAlertToNewCase
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus |
+      | 01/09/2021     |             | Active         | Triage      |
+
+  @NGTM-10244 @Regression @up_wip
+  Scenario Outline: 113_Investigator L1_AML Alert_Link to New Case (mass action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And SelectThreeAlert "<AlertID>"
+    And LinkAlertToNewCaseMass
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus               | AlertID |
+      | 01/07/2021     | MANUAL      | Active         |        To Be Investigated |         |
+
+  @NGTM-10281 @Regression
+  Scenario Outline: 114_Investigator L1_AML Alert_Link to Existing Case (My Alerts)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated  
+    And ClickKeyAction "Link to Existing Case"    
+    And SeachByCaseIDandVerify ""
+    And OpenExistingCaseToLink
+    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""   
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+
+
+  @NGTM-10313 @Regression @up_wip
+  Scenario Outline: 115_Investigator L1_AML Alert_Link to Existing Case (Any Alert List)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated   
+    And ClickKeyAction "Link to Existing Case"    
+    And SeachByCaseIDandVerify ""
+    And OpenExistingCaseToLink
+    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+
+    
+  @NGTM-10341 @Regression @up_wip
+  Scenario Outline: 116_Investigator L1_AML Alert_Link to Existing Case (Alert Details)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated   
+    And LinkAlertToExistingCase "<SuccessMessage>"
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+    
+    
+  @NGTM-10366 @Regression
+  Scenario Outline: 117_Investigator L1_AML Alert_Link to Current Case (Alert Tab)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated  
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID ""   
+    And LinkMyAlertToCurrentCase
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+    
+
+  @NGTM-10391 @Regression @up_wip
+  Scenario Outline: 118_Investigator L1_AML Alert_Link to Current Case (Key Action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated     
+    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+    
+  @NGTM-10414 @Regression
+  Scenario Outline: 119_Investigator L1_AML Alert_Link to Current Case (Related Alerts)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerID "<CustomerID>"
+    And CreateAlertOnCustomer
+    And MakeCustomerAsMainCustomer
+    And LinkRelatedAlertToCurrentCase
+    Then Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | CustomerID       |
+      | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | CUST-CT-10101001 |
+
+  @NGTM-10435 @Regression @up_wip
+  Scenario Outline: 120_Investigator L1_AML Alert_Link to Current Case (Any other list)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When Complte the key action To Be investigated 
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID ""  
+    And LinkMyAlertToCurrentCase
+    And ValidateLinkedAlertsFromCase
+    And UnlinkAlertFromCurrentAlert
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|
+    
+  @NGTM-10441 @Regression
+  Scenario Outline: 121_Investigator L1_AML Alert_Unlink
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    And UnlinkAlertFromCase
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus       |
+      | 20/09/2020     |             | Active         |            Linked |
+
+  @NGTM-10463 @Regression
+  Scenario Outline: 122_Investigator L1_AML Alert_Unlink
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And RequestCloseAlert "<AssignedTo>","<Groups>"
+    Then Logout
+
+    Examples: 
+      | Alert_Description      | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AssignedTo     | Groups                      |
+      | Testing Alert Creation | United Kingdom |            111111 |     |          |              |             |            |              |          |        | Team Leader UK | GG_NetReveal_UK_Team_Leader |
+
+  @NGTM-10085 @Regression
+  Scenario Outline: 123_Create Notifications for L1
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    And SendNotification "<Name>","<SuccessMessage>"
+    And Logout
+    And User logs into Netreveal Application PP L1UKUser
+    And ValidateNotificationSent
+    Then Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10046 @Regression
+  Scenario Outline: 124_Investigator_L1_Assign Case
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And Verify whether "<KeyAction>" is present
+    And ClickKeyAction "Move to Pending"
+    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    Then Verify whether "Pending: Key Actions" is present
+    When ClickKeyAction "Info Received"
+    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    Then Verify whether "Under Investigation: Key Actions" is present
+    Then AssignCase "<Name>"
+    And NavigateToGroupWorkAndAllCases
+    And VerifyAssignCase "<Name>"
+    Then Logout    
+
+    Examples: 
+      |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction | Name               |
+      |Test              | AML - Manual SAR   | United Kingdom |            111111 |CFG-20009 - Workflow action completed. | %C%    | Automation Case Name | Automation Case- Discription | United Kingdom    | AML - Manual SAR |Under Investigation: Key Actions|L1 Investigator UK |
+
+
+  @NGTM-10098 @Regression
+  Scenario Outline: 125_Investigator_L1_Assign Cases(Mass Action)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
+    And FilterCaseByCaseStatus "<CaseStatus>"
+    Then SelectThreeCase
+    And AssignCaseMassAction "<Name>"
+    And Logout
+
+    Examples: 
+      | AssignedTo         | CaseStatus          | Name               |
+      | L2 Investigator UK | Under Investigation | L1 Investigator UK |
+
+  @NGTM-10371 @Regression
+  Scenario Outline: 126_Investigator_L1_Close (Close Requested to Close)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    Then RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    And User logs into Netreveal Application PP L2UKUser
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      | SuccessMessage                         | Name           | Groups                      | CaseClosing_Reason     | CreatedBetween | CaseStatus      |
+      |           | To be investigated for Closed | United Kingdom    | AML - Manual SAR | CFG-20009 - Workflow action completed. | Team Leader UK | GG_NetReveal_UK_Team_Leader | Investigation Complete | 01/07/2020     | Close Requested |
+
+  @NGTM-10418 @Regression
+  Scenario Outline: 127_Supervisor_Close (Close Requested to Close)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    Then RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    And User logs into Netreveal Application PP SupervisorUKUser
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      | SuccessMessage                         | Name           | Groups                      | CaseClosing_Reason     | CreatedBetween | CaseStatus      |
+      |           | To be investigated for Closed | United Kingdom    | AML - Manual SAR | CFG-20009 - Workflow action completed. | Team Leader UK | GG_NetReveal_UK_Team_Leader | Investigation Complete | 01/03/2021     | Close Requested |
+
+  @NGTM-10457 @Regression
+  Scenario Outline: 128_Front Line Manager_Close (Close Requested to Close)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    Then RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    And User logs into Netreveal Application PP TechOpsManagerUKUser
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      | SuccessMessage                         | Name           | Groups                      | CaseClosing_Reason     | CreatedBetween | CaseStatus      |
+      |           | To be investigated for Closed | United Kingdom    | AML - Manual SAR | CFG-20009 - Workflow action completed. | Team Leader UK | GG_NetReveal_UK_Team_Leader | Investigation Complete | 12/08/2021     | Close Requested |
+
+  @NGTM-10716 @Regression
+  Scenario Outline: 129_Mark as Read for L1
+    Given User logs into Netreveal Application PP L1UKUser
+    When ClickMyNotifications
+    And SendNotification "<Name>","<SuccessMessage>"
+    Then Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    And ValidateNotificationSent
+    Then ReadNotification
+    And Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
