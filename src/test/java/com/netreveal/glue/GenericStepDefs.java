@@ -585,8 +585,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click popup field by id: \"([^\"]*)\"")
     public void iClickPopUpFieldById(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
     }
 
     @When("I click CLOSE button$")
