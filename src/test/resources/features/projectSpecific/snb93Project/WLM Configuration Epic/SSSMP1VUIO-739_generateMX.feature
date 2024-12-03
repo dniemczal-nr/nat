@@ -17,14 +17,13 @@ Feature: Generate MX message and check the response properties
     And I enter test file: "testFiles/MxMessages/SSSMP1VUIO-739_Pain001.xml" to text field with Id: "SYSWLMAP_TestMessage__SYSWLMAP_TestMessage_MessageInput"
     And I click element by id: "Submit"
     And I wait here for: "5" seconds
-    And I see following values in specific field-value pair by CSS selector
-      | CSS Selector                                                                                                                                                                                                         | Expected Key                 | Expected Value   |
-      | #sectionContent-section2330 > form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr:nth-child(1)| charges_account_acc_currency | USD              |
-      | #sectionContent-section2330 > form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr:nth-child(2) | charges_account_acc_name     | Account Name     |
-      | #sectionContent-section2330 > form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr:nth-child(3) | charges_account_account      | [Acc123, Acc234] |
-      | #sectionContent-section2330 > form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr:nth-child(4) | charges_account_address_ctry | [IE, US]         |
-      | #sectionContent-section2330 > form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr:nth-child(5) | mti                          | CstmrCdtTrfInitn |
-
+    And I see the following values in specific field-value pairs
+      | Expected Key                 | Expected Value   |
+      | charges_account_acc_currency | USD              |
+      | charges_account_acc_name     | Account Name     |
+      | charges_account_account      | [Acc123, Acc234] |
+      | charges_account_address_ctry | [IE, US]         |
+      | mti                          | CstmrCdtTrfInitn |
     Examples:
 
       | user  | Message |
