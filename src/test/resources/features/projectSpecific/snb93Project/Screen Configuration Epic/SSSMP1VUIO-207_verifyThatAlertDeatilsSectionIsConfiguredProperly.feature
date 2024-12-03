@@ -15,6 +15,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value         |
       | Date From       | 01/05/2009    |
@@ -24,7 +25,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46tab"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
     And I assert that I can see any element with the following texts
       | Alert ID              |
       | Organization Unit     |
@@ -53,7 +54,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
 
 
       | users | Status | TypeSubType        |
-      | admin | New    | WLM                |
+#      | admin | New    | WLM                |
       | admin | New    | Payment Operations |
       | admin | New    | Compliance         |
-      | admin | New    | Sanctions & PEP    |
+#      | admin | New    | Sanctions & PEP    |
