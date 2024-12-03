@@ -31,6 +31,7 @@ import java.util.regex.Pattern;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -1692,22 +1693,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @Then("^I see following values in specific field-value pair by CSS selector$")
-    public void iSeeFollowingValuesInSpecificFieldValuePair(List<Map<String, String>> pairs) {
-
+    @Given("^I see the following values in specific field-value pairs$")
+    public void iSeeFollowingValuesInPairs(List<Map<String, String>> pairs) {
+        String cssSelector = "form > table > tbody > tr.nowrap > td.sectionDetailRow.row-1.col-1 > span.pairRight.fieldspan_SYSWLMAP_TestMessage_ParsedMessage.captionAbove > span > table > tbody > tr";
+        List<WebElement> rows = driver.findElements(By.cssSelector(cssSelector));
         for (Map<String, String> pair : pairs) {
-            String cssForKey = pair.get("CSS Selector") + " > td.ab-map-field-key";
-            String cssForValue = pair.get("CSS Selector") + " > td.ab-map-field-value";
             String expectedKey = pair.get("Expected Key");
             String expectedValue = pair.get("Expected Value");
-            WebElement keyElement = driver.findElement(By.cssSelector(cssForKey));
-            String actualKey = keyElement.getText();
-            WebElement valueElement = driver.findElement(By.cssSelector(cssForValue));
-            String actualValue = valueElement.getText();
-            assertEquals("Actual key doesn't match expected", expectedKey.trim(), actualKey.trim());
-            assertEquals("Actual value doesn't match expected", expectedValue.trim(), actualValue.trim());
+            boolean keyFound = false;
+            for (WebElement row: rows) {
+                String actualKey = row.findElement(By.cssSelector(".ab-map-field-key")).getText().trim();
+                String actualValue = row.findElement(By.cssSelector(".ab-map-field-value")).getText().trim();
+                if (actualKey.equals(expectedKey)) {
+                    keyFound = true;
+                    assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
+                    break;
+                }
+            }
+            assertTrue("Key: " + expectedKey + " not found.", keyFound);
         }
     }
+
 
     @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
