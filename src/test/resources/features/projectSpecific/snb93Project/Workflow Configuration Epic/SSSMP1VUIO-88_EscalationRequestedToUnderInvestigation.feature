@@ -5,7 +5,7 @@
 @SSSMP1VUIO-88
 @snb_apps_93_1.3.0
 
-Feature: SSSMP1VUIO-88-Action Escalation Requested change status from 'Escalation Requested' to 'Under Investigation'
+Feature: SSSMP1VUIO-88-Action Escalation Requested change status from 'Under Investigation' to 'Escalation Requested'
 
   Background:
     Given I open NetReveal Environment
