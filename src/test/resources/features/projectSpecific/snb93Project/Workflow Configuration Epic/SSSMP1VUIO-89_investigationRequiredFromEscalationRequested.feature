@@ -3,7 +3,7 @@
 @Background
 @snb_apps_93
 @SSSMP1VUIO-89
-@snb_apps_93_1.2.0
+@snb_apps_93_1.3.0
 
 Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalation Requested' to 'Under Investigation'
 
@@ -29,7 +29,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
-    #Execute Request Escalation action
+    #Execute Request Escalation action - Wrong sequence
     When I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
