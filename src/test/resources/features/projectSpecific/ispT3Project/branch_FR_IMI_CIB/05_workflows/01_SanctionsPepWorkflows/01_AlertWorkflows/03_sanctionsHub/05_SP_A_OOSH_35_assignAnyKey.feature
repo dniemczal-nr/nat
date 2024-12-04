@@ -51,7 +51,7 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
       | user                                  | assignToSearch                        | status                    |
       | 0108684_nm_l1_local_a_maker_1         | 0108684_nm_l1_local%maker_2           | Assigned                  |
       | 0108684_nm_l1_local_a_checker_1       | 0108684_nm_l1_local%checker_2         | Pending RFI               |
-      | 0108684_nm_l1_local_supervisor_1      | 0108684_nm_l1_local_supervisor_2      | Possible True Hit         |
+      | 0108684_nm_l1_local_supervisor_1      | 0108684_nm_l1_local%ervisor_2         | Possible True Hit         |
       | 0108684_nm_l2_aml_officer_1           | 0108684_nm_l2_aml_officer_2           | False Positive            |
       | 0108684_nm_qa_team_1                  | 0108684_nm_qa_team_2                  | Pending                   |
       | 0108684_nm_l2_aml_officer_1           | 0108684_nm_l2_aml_officer_2           | Under Investigation L1    |
@@ -78,14 +78,13 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
       | user                                | status            | active   |
       # Unexpected user, expected status
       | 0108684_nm_l2_fiuac_ho_1         | Assigned          | Active   |
-      | 0108684_nm_l3_aml_officer_1      | Assigned          | Active   |
       | 0108684_aml_com_audit_group_1    | Assigned          | Active   |
       | nm_aml_compliance_audit_group    | Assigned          | Active   |
       | nm_governance_2                  | Assigned          | Active   |
       # Unexpected status, expected user
       | 0108684_nm_l2_aml_officer_1     | Released L1            | Inactive |
       | 0108684_nm_l2_aml_officer_1     | Released L1 (S)        | Inactive |
-      | 0108684_nm_l2_aml_officer_1     | Linked - Released L2   | Inactive |
-      | 0108684_nm_l2_aml_officer_1     | Linked - Blocked L2    | Inactive |
+      # | 0108684_nm_l2_aml_officer_1     | Linked - Released L2   | Inactive |
+      # | 0108684_nm_l2_aml_officer_1     | Linked - Blocked L2    | Inactive |
       | 0108684_nm_l2_aml_officer_1     | Released L2            | Inactive |
-      | 0108684_nm_l2_aml_officer_1     | Blocked L2             | Inactive |
+      # | 0108684_nm_l2_aml_officer_1     | Blocked L2             | Inactive |

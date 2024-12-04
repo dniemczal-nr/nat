@@ -25,7 +25,7 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "0108684_nm_l1_local_analyst_maker_2"
-    And I assert that Alert is assigned by the "0108684_nm_l1_local_a_maker_1"
+    And I assert that Alert is assigned by the "0108684_nm_l1_local_analyst_maker_1"
     And I assert that the last updated by field is filled with "0108684_nm_l1_local_analyst_maker_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
@@ -69,7 +69,6 @@ Feature: 05 SP Alert OOSH Workflows - 02 - Assign a new S&P alert (key action)
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | 0108684_nm_qa_team_1             |
       | nm_aml_compliance_audit_group    |

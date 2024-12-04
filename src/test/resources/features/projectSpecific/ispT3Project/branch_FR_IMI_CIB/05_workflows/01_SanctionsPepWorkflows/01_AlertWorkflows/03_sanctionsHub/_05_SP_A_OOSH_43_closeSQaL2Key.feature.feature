@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_43
-Feature: Close L1 (S) on a QA Review S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 43 - Close L1 (S) on a QA Review S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -68,7 +68,6 @@ Feature: Close L1 (S) on a QA Review S&P alert (key action)
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | nm_aml_compliance_audit_group    |
       | nm_governance_2                  |

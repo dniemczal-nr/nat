@@ -27,7 +27,7 @@ Feature: 05 SP Alert OOSH Workflows - 38 - QA Review on Released L2 S&P alerts (
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
-    And I assert that Alert status is "QA Review (WLM SP)"
+    And I assert that Alert status is "QA Review (WLM SP) (L2)"
     And I assert that the last updated by field is filled with "0108684_nm_qa_team"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
@@ -38,7 +38,7 @@ Feature: 05 SP Alert OOSH Workflows - 38 - QA Review on Released L2 S&P alerts (
     And I change search view to "Generic" on All Alerts Page
     And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
-    Then I assert that Alert status is "QA Review (WLM SP)"
+    Then I assert that Alert status is "QA Review (WLM SP) (L2)"
     And I assert that the last updated by field is filled with "0108684_nm_qa_team_1"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page

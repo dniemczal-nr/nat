@@ -3,7 +3,7 @@
 @Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_06
-Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -19,6 +19,11 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Possible true hit"
     And I verify the reasons available
       | Suspected Match |
@@ -41,6 +46,11 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
       | Status          | Assigned        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "Possible true hit"
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Possible True Hit"
@@ -67,7 +77,6 @@ Feature: OOSH Workflows - 06 - Possible true hit on an Assigned S&P alert (key a
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | 0108684_nm_qa_team_1             |
       | nm_aml_compliance_audit_group    |

@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_42
-Feature: Close L2 on a QA Review S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 42 - Close L2 on a QA Review S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -12,11 +12,11 @@ Feature: Close L2 on a QA Review S&P alert (key action)
     When I log in as "0108684_nm_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
-      | Status          | QA Review (WLM SP)(L2) |
-      | Type/Sub-Type   | Sanctions & PEP        |
+      | field           | value                   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
+      | Status          | QA Review (WLM SP) (L2) |
+      | Type/Sub-Type   | Sanctions & PEP         |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Close"
@@ -35,11 +35,11 @@ Feature: Close L2 on a QA Review S&P alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
-      | Status          | QA Review (WLM SP)(L2) |
-      | Type/Sub-Type   | Sanctions & PEP        |
+      | field           | value                   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
+      | Status          | QA Review (WLM SP) (L2) |
+      | Type/Sub-Type   | Sanctions & PEP         |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Close"
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
@@ -53,11 +53,11 @@ Feature: Close L2 on a QA Review S&P alert (key action)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
-      | Status          | QA Review (WLM SP)(L2) |
-      | Type/Sub-Type   | Sanctions & PEP        |
+      | field           | value                   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
+      | Status          | QA Review (WLM SP) (L2) |
+      | Type/Sub-Type   | Sanctions & PEP         |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Close" action is absent or not clickable
 

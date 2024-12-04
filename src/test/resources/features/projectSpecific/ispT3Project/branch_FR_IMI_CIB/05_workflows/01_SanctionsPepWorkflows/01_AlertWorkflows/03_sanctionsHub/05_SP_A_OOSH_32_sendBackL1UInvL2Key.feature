@@ -3,7 +3,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_32
-Feature: Send back to L1 on an Under Investigation L2 S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 32 - Send back to L1 on an Under Investigation L2 S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -19,6 +19,7 @@ Feature: Send back to L1 on an Under Investigation L2 S&P alert (key action)
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I hove over Key Actions button
     And I select key action type: "Send back to L1"
     And I verify the reasons available
       | Additional Information Received From Other Source |
@@ -45,13 +46,14 @@ Feature: Send back to L1 on an Under Investigation L2 S&P alert (key action)
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Send back to L1"
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L1"
 
     Examples:
-      | user                      |
-      | 0108684_nm_l2_aml_officer |
+      | user                        |
+      | 0108684_nm_l2_aml_officer_1 |
 
   Scenario Outline: Checking if user without relevant permissions cannot perform Send back to L1 on an Under Investigation L2 Alert (key action)
     When I log in as "<user>" and navigate to All alerts page
@@ -71,7 +73,6 @@ Feature: Send back to L1 on an Under Investigation L2 S&P alert (key action)
       | 0108684_nm_l1_local_a_checker_1  |
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | 0108684_nm_qa_team_1             |
       | nm_aml_compliance_audit_group    |

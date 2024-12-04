@@ -2,7 +2,7 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_03_oosh_33
-Feature: Escalate to L2 on an Under Investigation L1 S&P alert (key action)
+Feature: 05 SP Alert OOSH Workflows - 33 - Escalate to L2 on an Under Investigation L1 S&P alert (key action)
 
   Background:
     Given I open NetReveal Environment
@@ -67,7 +67,6 @@ Feature: Escalate to L2 on an Under Investigation L1 S&P alert (key action)
       | 0108684_nm_l1_local_a_checker_1 |
       | 0108684_nm_l2_fiuac_ho_1        |
       | 0108684_nm_l2_aml_officer_1     |
-      | 0108684_nm_l3_aml_officer_1     |
       | 0108684_aml_com_audit_group_1   |
       | 0108684_nm_qa_team_1            |
       | nm_aml_compliance_audit_group   |

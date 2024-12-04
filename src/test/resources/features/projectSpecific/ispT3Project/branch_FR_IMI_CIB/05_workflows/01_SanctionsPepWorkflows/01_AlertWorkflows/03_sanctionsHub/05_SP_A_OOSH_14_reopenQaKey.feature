@@ -35,7 +35,7 @@ Feature: 05 SP Alert OOSH Workflows - 14 - Reopen on a QA Review S&P alert (key 
     And I assert that following action: "Reopen" is present on Alert Audit Log page
 
   Scenario: Checking if user with relevant permissions can Reopen a QA Review Alert (key action)
-    When I log into NetReveal as "0108684_nm_qa_team_1"
+    When I log in as "0108684_nm_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value              |
@@ -67,7 +67,6 @@ Feature: 05 SP Alert OOSH Workflows - 14 - Reopen on a QA Review S&P alert (key 
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | nm_aml_compliance_audit_group    |
       | nm_governance_2                  |

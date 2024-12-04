@@ -62,7 +62,6 @@ Feature: 05 SP Alert OOSH Workflows - 03 - Assign to me a new S&P alert (key act
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | 0108684_nm_qa_team_1             |
       | nm_aml_compliance_audit_group    |

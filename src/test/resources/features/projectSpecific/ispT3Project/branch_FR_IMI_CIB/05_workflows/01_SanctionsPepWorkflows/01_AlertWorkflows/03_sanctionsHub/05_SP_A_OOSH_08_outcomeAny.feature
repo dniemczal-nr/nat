@@ -9,8 +9,9 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     Given I open NetReveal Environment
 
   Scenario: Testing the Outcome action workflow as NM L1 Analyst Maker Local
+    When I log in as "0108684_nm_l1_local_a_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
-    When I am providing and submitting a search criteria on All Alerts:
+    And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
       | Active/Inactive | Active          |
@@ -41,7 +42,7 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     And I select the first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
-    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    When I select "(02) False Positive (FP)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "<status>"
