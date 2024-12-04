@@ -9,9 +9,15 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
+
+    @FindBy(xpath = "//input[contains(@name, 'DUE_TIMESTAMP')]")
+    private WebElement dueDateField;
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
@@ -1417,5 +1423,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             listOfMaps.add(map);
         }
         return listOfMaps;
+    }
+
+    public boolean isDateOverdue() {
+        String dateStr = dueDateField.getAttribute("value");
+        // Define the formatter to match the expected date format
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        try {
+            // Parse the string to a LocalDate object
+            LocalDate date = LocalDate.parse(dateStr, formatter);
+            // Get today's date
+            LocalDate today = LocalDate.now();
+            // Return true if the date is before today
+            return date.isBefore(today);
+        } catch (DateTimeParseException e) {
+            // Handle the case where the date string is not in the expected format
+            System.out.println("Invalid date format. Please use MM/DD/YYYY.");
+            return false;
+        }
     }
 }
