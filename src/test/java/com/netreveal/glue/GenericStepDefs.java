@@ -1655,6 +1655,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I do not see following values in dropdown field$")
+    public void iDontSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            try {
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            } catch (NoSuchElementException ex) {
+            } catch (StaleElementReferenceException ex) {
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            }
+        }
+    }
+
+
     @Then("^I am able to see the below options in the \"([^\"]*)\" list$")
     public void iAmAbleToSeeTheBelowOptionsInTheList(String listName, DataTable expectedOptions) throws Throwable {
         List<String> dropdownOptions = expectedOptions.asList(String.class);
