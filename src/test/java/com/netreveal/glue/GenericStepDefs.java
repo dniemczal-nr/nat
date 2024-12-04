@@ -1662,10 +1662,36 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
                 Assert.fail("Value should not be available in the dropdown field");
             } catch (NoSuchElementException ex) {
+                System.err.println("NoSuchElementException: " + ex.getMessage());
             } catch (StaleElementReferenceException ex) {
+                System.err.println("StaleElementReferenceException: " + ex.getMessage());
                 iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
                 Assert.fail("Value should not be available in the dropdown field");
             }
+        }
+    }
+
+    @Then("^I see only following values in dropdown field$")
+    public void iSeeOnlyFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+        WebElement dropdownField = driver.findElement(By.name(valueList.get(0).get("DROPDOWN FIELD NAME")));
+        Select selectField = new Select(dropdownField);
+        List<WebElement> allOptions = selectField.getOptions();
+        List<String> actualValues = new ArrayList<>();
+        for (WebElement option : allOptions) {
+            String optionText = option.getText().trim();
+            if (!optionText.isEmpty()) {
+                actualValues.add(optionText);
+            }
+        }
+        List<String> expectedValues = new ArrayList<>();
+        for (Map<String, String> valueRow : valueList) {
+            expectedValues.add(valueRow.get("VALUE"));
+        }
+        if (!(actualValues.containsAll(expectedValues) && expectedValues.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.");
         }
     }
 
