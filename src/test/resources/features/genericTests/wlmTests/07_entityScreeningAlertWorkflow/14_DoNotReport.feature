@@ -8,7 +8,7 @@
 @08_UndoFail
 @QuickRegressionAlerts
 
-Feature: WLM - TF - 008 - Alert - Undo Fail key action
+Feature: WLM - TS - 008 - Alert - Undo Fail key action
 
   Background:
     Given I open NetReveal Environment

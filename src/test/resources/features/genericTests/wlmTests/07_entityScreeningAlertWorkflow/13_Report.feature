@@ -8,7 +8,7 @@
 @13_Report
 @QuickRegressionAlerts
 
-Feature: WLM - Es - 013 - Alert - Report key action
+Feature: WLM - ES - 013 - Alert - Report key action
 
   Background:
     Given I open NetReveal Environment

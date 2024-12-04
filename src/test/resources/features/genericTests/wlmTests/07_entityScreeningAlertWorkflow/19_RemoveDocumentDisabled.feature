@@ -9,7 +9,7 @@
 @TESTAUTOAI-626
 @QuickRegressionAlerts
 
-Feature: WLM - TF - 019 - Alert - Remove Document Disabled
+Feature: WLM - ES - 019 - Alert - Remove Document Disabled
 
   Background:
     Given I open NetReveal Environment

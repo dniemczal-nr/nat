@@ -8,7 +8,7 @@
 @12_Undo
 @QuickRegressionAlerts
 
-Feature: WLM - TF - 012 - Alert - Undo key action
+Feature: WLM - ES - 012 - Alert - Undo key action
 
   Background:
     Given I open NetReveal Environment

@@ -9,7 +9,7 @@
 @TESTAUTOAI-628
 @QuickRegressionAlerts
 
-Feature: WLM - TF - 021 - Alert - Add Note
+Feature: WLM - ES - 021 - Alert - Add Note
 
   Background:
     Given I open NetReveal Environment

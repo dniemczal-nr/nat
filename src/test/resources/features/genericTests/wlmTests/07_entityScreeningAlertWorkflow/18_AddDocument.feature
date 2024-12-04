@@ -9,7 +9,7 @@
 @TESTAUTOAI-625
 @QuickRegressionAlerts
 
-Feature: WLM - TF - 018 - Alert - Add Document
+Feature: WLM - ES - 018 - Alert - Add Document
 
   Background:
     Given I open NetReveal Environment

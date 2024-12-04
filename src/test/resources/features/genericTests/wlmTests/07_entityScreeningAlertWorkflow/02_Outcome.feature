@@ -8,7 +8,7 @@
 @02_Outcome
 @QuickRegressionAlerts
 
-Feature: WLM - Es - 002 - Alert - Outcome
+Feature: WLM - ES - 002 - Alert - Outcome
 
   Background:
     Given I open NetReveal Environment
