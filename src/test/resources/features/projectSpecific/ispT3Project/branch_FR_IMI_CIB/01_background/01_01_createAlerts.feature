@@ -47,7 +47,7 @@ Feature: 01 Background - 01 - Create Alerts
 
     Examples:
       | filename               | filepath                               | orgunit    |
-      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | 0306900871 |
+      | CUSTOMERS_YYYYMMDD.txt | ./testFiles/ispt3/background/workflow_OOSH/ | 0306900871 |
 
 @ISPT3_branch_FR_IMI_CIB_01_background_OOSH
   Scenario: I trigger WLM by CCL trigger and wait for finish
