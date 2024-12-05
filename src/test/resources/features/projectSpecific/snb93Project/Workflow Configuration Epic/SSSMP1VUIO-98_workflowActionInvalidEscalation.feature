@@ -16,6 +16,7 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
+    And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
