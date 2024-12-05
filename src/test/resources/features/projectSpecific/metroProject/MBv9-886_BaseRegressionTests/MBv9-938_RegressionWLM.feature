@@ -5,9 +5,11 @@
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
+@MBv9-1366
   # Regression WLM tickets
 @MBv9-938
-@MBV9-1147
+@MBv9-1147
+@MBv9-1370
 
 Feature: Regression testing WLM
 
@@ -66,12 +68,16 @@ Feature: Regression testing WLM
       | admin | SWIFT      | 59_WC_na_Vessel                                           |
       | admin | SWIFT      | ASOP_benname_am_59_na_32_amount                           |
       | admin | SWIFT      | ASOP_remname_benname_50_na_59_na                          |
+      | admin | SWIFT      | ASOP_benacc_remname_59_bic_50_na                          |
       | admin | Subject    | Delta Subject Name and Country against WC SIE             |
       | admin | Subject    | Delta Subject Name and Country against WC SOE             |
       | admin | Subject    | Delta Subject Name and DOB against InternalList           |
       | admin | Subject    | Delta Subject Name and DOBS against WC Appl Sanctions     |
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC PEPs      |
+      | admin | Subject    | Full Subject Name and DOBS against WC Appl Sanctions      |
+      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
+      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
   @MetroBaseRegression_WLM
   Scenario Outline: Batchwatch
@@ -154,7 +160,7 @@ Feature: Regression testing WLM
     # TO DO
 
 #  Scenario Outline: Sending real time message
-#    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+ #   When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 #
 #    Examples:
 #      | fileName   |
@@ -169,10 +175,15 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | customerId  |
+      # # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | TA-1147-001 |
+      # # Delta Subject Name and DOBS against WC Appl Sanctions
       | admin | TA-1147-002 |
       | admin | TA-938-001  |
+      # Delta Subject Name and DOBS and CTRY against WC PEPs
       | admin | TA-938-002  |
+      # Delta Subject Name and DOB against InternalList
+      | admin | TA-1370-001 |
 
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
@@ -187,10 +198,15 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | customerId  |
+      # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | TA-1147-001 |
+      # Delta Subject Name and DOBS against WC Appl Sanctions
       | admin | TA-1147-002 |
       | admin | TA-938-001  |
+      # Delta Subject Name and DOBS and CTRY against WC PEPs
       | admin | TA-938-002  |
+      # Delta Subject Name and DOB against InternalList
+      | admin | TA-1370-001 |
 
     # TO DO : fix issue with SWIFT messages
 

@@ -280,6 +280,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return configurationId.getText();
     }
 
+    public boolean isValueTriggeredForCheckNameInScoreContributions(String value, String checkName) {
+        //has to be '=' due to Check Names e.g. Country Risk and Prohibited Country Risk. With 'contains' it points
+        //two elements
+        String xpath = String.format("//span[text()='%s']//ancestor::td[contains(@class, 'ContributionCheckName')]"
+                + "//following-sibling::td[contains(@class, 'ContributionInfo')]//span", checkName);
+        return driver.findElement(By.xpath(xpath)).getText().contains(value);
+    }
+
     public int getNumberOfRowsInCustomerCddRiskHistoryTable() {
         return customerCddRiskHistoryRows.size();
     }

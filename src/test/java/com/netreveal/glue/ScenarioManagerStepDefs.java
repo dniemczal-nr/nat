@@ -28,6 +28,12 @@ public class ScenarioManagerStepDefs {
         cddConfigurationPage.clickTabWithName(tabName);
     }
 
+    @Then("I assert that data field {string} is visible on Query Builder on CDD Configuration Page")
+    public void iAssertThatDataFieldIsVisibleOnQueryBuilderOnConfigurationPage(String dataField) {
+        CddConfigurationPage cddConfigurationPage = CddConfigurationPage.initCddConfigurationPage();
+        cddConfigurationPage.checkPresenceOfDataFieldInQueryBuilder(dataField);
+    }
+
     @When("I get number of configuration currently in Production on CDD Configuration Page")
     public void iGetNumberOfConfigurationCurrentlyInProductionOnConfigurationPage() {
         CddConfigurationPage cddConfigurationPage = CddConfigurationPage.initCddConfigurationPage();

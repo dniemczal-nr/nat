@@ -5,9 +5,11 @@
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
+@MBv9-1366
   # Regression AML tickets
 @MBv9-932
 @MBV9-1148
+@MBv9-1371
 
 Feature: Regression testing AML
 

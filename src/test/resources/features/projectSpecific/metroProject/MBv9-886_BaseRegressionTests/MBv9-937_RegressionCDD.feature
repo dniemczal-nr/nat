@@ -5,9 +5,11 @@
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
+@MBv9-1366
   # Regression CDD tickets
 @MBv9-937
 @MBv9-1149
+@MBv9-1372
 
 Feature: Regression testing CDD
 
