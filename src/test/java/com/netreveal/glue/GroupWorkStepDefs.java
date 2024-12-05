@@ -70,7 +70,6 @@ public class GroupWorkStepDefs {
         simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
-        allAlertsPage.resetResultView();
         allAlertsPage.clickSearch();
     }
 
