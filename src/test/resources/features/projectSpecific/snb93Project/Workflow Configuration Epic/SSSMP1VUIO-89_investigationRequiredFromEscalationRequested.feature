@@ -22,14 +22,14 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
       | Active/Inactive | Active     |
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
+    Then I assert that Alert status is "Under Investigation"
     #Execute Request Escalation action
     When I hove over Key Actions button
     And I select key action type: "Request Escalation"
@@ -38,7 +38,7 @@ Feature: SSSMP1VUIO-89-Action Investigation Required change status from 'Escalat
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #Execute Investigation Required action
-    And I select key action type: "Investigation Required"
+    When I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
