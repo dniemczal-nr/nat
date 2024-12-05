@@ -30,6 +30,8 @@ import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -583,8 +585,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I click popup field by id: \"([^\"]*)\"")
     public void iClickPopUpFieldById(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+        element.click();
     }
 
     @When("I click CLOSE button$")
@@ -1652,6 +1655,47 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I do not see following values in dropdown field$")
+    public void iDontSeeFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        for (Map<String, String> valueRow : valueList) {
+            try {
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            } catch (NoSuchElementException ex) {
+                System.err.println("NoSuchElementException: " + ex.getMessage());
+            } catch (StaleElementReferenceException ex) {
+                System.err.println("StaleElementReferenceException: " + ex.getMessage());
+                iSeeValueInDropdownListWithName(valueRow.get("VALUE"), valueRow.get("DROPDOWN FIELD NAME"));
+                Assert.fail("Value should not be available in the dropdown field");
+            }
+        }
+    }
+
+    @Then("^I see only following values in dropdown field$")
+    public void iSeeOnlyFollowingValuesInDropdownField(List<Map<String, String>> valueList) throws Throwable {
+        if (valueList.isEmpty()) {
+            throw new IllegalArgumentException("The value list can't be empty.");
+        }
+        WebElement dropdownField = driver.findElement(By.name(valueList.get(0).get("DROPDOWN FIELD NAME")));
+        Select selectField = new Select(dropdownField);
+        List<WebElement> allOptions = selectField.getOptions();
+        List<String> actualValues = new ArrayList<>();
+        for (WebElement option : allOptions) {
+            String optionText = option.getText().trim();
+            if (!optionText.isEmpty()) {
+                actualValues.add(optionText);
+            }
+        }
+        List<String> expectedValues = new ArrayList<>();
+        for (Map<String, String> valueRow : valueList) {
+            expectedValues.add(valueRow.get("VALUE"));
+        }
+        if (!(actualValues.containsAll(expectedValues) && expectedValues.containsAll(actualValues))) {
+            throw new AssertionError("All and only the expected values are not present in the dropdown.");
+        }
+    }
+
+
     @Then("^I am able to see the below options in the \"([^\"]*)\" list$")
     public void iAmAbleToSeeTheBelowOptionsInTheList(String listName, DataTable expectedOptions) throws Throwable {
         List<String> dropdownOptions = expectedOptions.asList(String.class);
@@ -1690,6 +1734,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @Then("^I see the following values in field-value pairs in \"([^\"]*)\"$")
+    public void iSeeFollowingValuesInPairs(String cssSelector, List<Map<String, String>> pairs) {
+        List<WebElement> rows = driver.findElements(By.cssSelector(cssSelector));
+        for (Map<String, String> pair : pairs) {
+            String expectedKey = pair.get("Expected Key");
+            String expectedValue = pair.get("Expected Value");
+            boolean keyFound = false;
+            for (WebElement row: rows) {
+                String actualKey = row.findElement(By.cssSelector(".ab-map-field-key")).getText().trim();
+                String actualValue = row.findElement(By.cssSelector(".ab-map-field-value")).getText().trim();
+                if (actualKey.equals(expectedKey)) {
+                    keyFound = true;
+                    assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
+                    break;
+                }
+            }
+            assertTrue("Key: " + expectedKey + " not found.", keyFound);
+        }
+    }
+
+
+
 
     @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
