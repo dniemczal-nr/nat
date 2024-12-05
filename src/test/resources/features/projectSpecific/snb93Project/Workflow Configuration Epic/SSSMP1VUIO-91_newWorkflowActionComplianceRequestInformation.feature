@@ -1,10 +1,9 @@
 #clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-91 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
 
-##disabling feature according to Michal Skitek request
-#
-#@snb_apps_93
-#@snb_apps_93_1.2.0
-#@SSSMP1VUIO-91
+@background
+@snb_apps_93
+@snb_apps_93_1.2.0
+@SSSMP1VUIO-91
 
 Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Compliance Confirmation)
 
@@ -15,6 +14,7 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
@@ -23,11 +23,10 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I select the first not locked Wlm Alert on the All Alerts Page
-    #And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
-    And I click element by id: "WLM_AlertDetailsSWIFT_EimInt_v46tab"
-    And I am getting Alert ID from main content on Alert Details Page
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    Then I am getting Alert ID from main content on Alert Details Page
     #Execute Assign action
-    And I select key action type: "Assign"
+    When I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -35,15 +34,15 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     #Execute Request Escalation action
     When I hove over Key Actions button
     And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Alert status is "Escalation Requested"
     #Execute Escalate to Compliance action
     When I select key action type: "Escalate to Compliance"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Compliance Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Alert status is "Compliance Confirmation"
     #Execute Compliance Request Information action
     When I select key action type: "Compliance Request Information"
@@ -68,7 +67,7 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     And I am clearing search criteria on All Alerts Page
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
-    And I select the first not locked alert on All Alerts Page
+    Then I select the first not locked alert on All Alerts Page
 
     Examples:
       | users | Action                         | Comment          | AuditFromStatus         | AuditToStatus         | Reason                           | Domain     |
