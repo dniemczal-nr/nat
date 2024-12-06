@@ -17,6 +17,7 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
       | Status          | Possible True Hit |
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Assign"
     And I search for "0108684_nm_l1_local%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
@@ -41,6 +42,7 @@ Feature: 05 SP Alert OOSH Workflows - 35 - Assign any active S&P alert (key acti
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I select key action type: "Assign"
     And I search for "<assignToSearch>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason

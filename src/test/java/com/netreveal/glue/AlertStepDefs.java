@@ -407,9 +407,8 @@ public class AlertStepDefs {
     }
 
     @When("^I verify the reasons available$")
-    public void iVerifyTheReasonsAvailable(List<List<String>> expectedReasons) {
+    public void iVerifyTheReasonsAvailable(List<String> expectedReasons) {
         HashSet<String> expectedReasonsSet = expectedReasons.stream()
-                .flatMap(List::stream)
                 .collect(Collectors.toCollection(HashSet::new));
         HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
         if (!actualReasons.equals(expectedReasonsSet)) {

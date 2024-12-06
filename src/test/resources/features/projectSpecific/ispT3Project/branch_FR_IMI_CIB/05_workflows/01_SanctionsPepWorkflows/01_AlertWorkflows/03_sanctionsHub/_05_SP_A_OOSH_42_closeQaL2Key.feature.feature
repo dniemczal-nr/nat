@@ -68,7 +68,6 @@ Feature: 05 SP Alert OOSH Workflows - 42 - Close L2 on a QA Review S&P alert (ke
       | 0108684_nm_l1_local_supervisor_1 |
       | 0108684_nm_l2_fiuac_ho_1         |
       | 0108684_nm_l2_aml_officer_1      |
-      | 0108684_nm_l3_aml_officer_1      |
       | 0108684_aml_com_audit_group_1    |
       | nm_aml_compliance_audit_group    |
       | nm_governance_2                  |

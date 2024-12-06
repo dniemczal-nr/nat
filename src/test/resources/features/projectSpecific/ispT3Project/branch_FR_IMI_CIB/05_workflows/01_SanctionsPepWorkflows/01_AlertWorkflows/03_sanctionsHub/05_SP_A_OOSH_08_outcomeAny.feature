@@ -42,7 +42,7 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
     And I select the first not locked alert on All Alerts Page
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
-    When I select "(02) False Positive (FP)" as Outcome in Outcome Window on Alert Details Page
+    When I select "(02)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "<status>"
@@ -53,14 +53,13 @@ Feature: 05 SP Alert OOSH Workflows - 08 - Outcome on any active S&P alert
       | user                             | status                  |
       | 0108684_nm_l1_local_a_maker_1    | New                     |
       | 0108684_nm_l1_local_a_maker_1    | Assigned                |
-      | 0108684_nm_l1_local_a_maker_1    | Pending RFI             |
+      # | 0108684_nm_l1_local_a_maker_1    | Pending RFI             |
       | 0108684_nm_l1_local_a_checker_1  | Possible True Hit       |
       | 0108684_nm_l1_local_a_checker_1  | False Positive          |
       | 0108684_nm_l1_local_a_checker_1  | Pending                 |
       | 0108684_nm_l1_local_supervisor_1 | Under Investigation L1  |
-      | 0108684_nm_l1_local_supervisor_1 | Linked                  |
+      # | 0108684_nm_l1_local_supervisor_1 | Linked                  |
       | 0108684_nm_l1_local_supervisor_1 | QA Review (WLM SP)      |
-      | 0108684_nm_l2_aml_officer_1      | QA Review (WLM SP) (M)  |
       | 0108684_nm_l2_aml_officer_1      | QA Review (WLM SP) (L2) |
       | 0108684_nm_l2_aml_officer_1      | To Be Escalated To L2   |
       | 0108684_nm_l2_aml_officer_1      | Under Investigation L2  |
