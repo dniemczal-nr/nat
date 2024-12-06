@@ -1,0 +1,819 @@
+Feature: Validate the navigations of Netreveal application
+
+  @NGTM-10178 @Regression
+  Scenario Outline: 001_Team Manager_Alert_Add Note
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    Then AddNoteToAlert
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-10216 @Regression
+  Scenario Outline: 002_Team Manager_Case_Add Note
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And AddNoteAndVerify "<AddNoteText>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | AddNoteText |
+      | 01/01/2021     | Under Investigation | Adding Note |
+
+  @NGTM-10251 @Regression
+  Scenario Outline: 003_Team Manager_Alert_Remove Document
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    Then RemoveAttachmentFromAlert
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-10288 @Regression
+  Scenario Outline: 004_Team Manager_Case_Remove Document
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And NavigateToContentsAttachedFiles
+    Then RemoveDocumentFromCase
+    And Logout
+
+    Examples: 
+      | CaseID   |
+      | CaseID 1 |
+
+  @NGTM-10094 @Regression
+  Scenario Outline: 005_Team Manager_AML Alert_Assign (Alert Screen)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    Then AssignAlert "<Name>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | Name            |
+      | 01/01/2017     |             | Active         | New         | Team Manager UK |
+
+  @NGTM-10137 @Regression
+  Scenario Outline: 006_Team Manager_AML Alert_Assign (Search Alerts screen)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And SelectThreeAlert "<AlertID>"
+    Then AssignMyAlerts "<Name>","<AssignedTo>"
+    And ValidateAssignedAlerts "<Name>"
+    And Logout
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | AlertID | Name           | AssignedTo |
+      | 01/01/2021     |             | Active         | New         |         | Team Leader UK |            |
+
+  @NGTM-10146 @Regression
+  Scenario Outline: 007_Team Manager_Case_Reopen
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then ReopenCase "<CaseReopenReason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus | CaseReopenReason                | SuccessMessage                         |
+      |                | Closed     | Additional Information Received | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10186 @Regression
+  Scenario Outline: 008_Team Manager_Cases_Add Document
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And NavigateToContentsAttachedFiles
+    Then AddDocumentToCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 01/01/2021     | Under Investigation |
+
+  @NGTM-10045 @Regression
+  Scenario Outline: 009_Team Manager_Case_Close(Close Requested)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    And User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType      | SuccessMessage                         | Name           | Groups                      | CreatedBetween | CaseStatus      | CaseClosing_Reason |
+      | Automation Case Name | Automation Case Description | United Kingdom    | AML - Manual SAR | CFG-20009 - Workflow action completed. | Team Leader UK | GG_NetReveal_UK_Team_Leader | 01/01/2021     | Close Requested |                    |
+
+  @NGTM-10141 @Regression
+  Scenario Outline: 010_Team Manager_Case_Close
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CaseClosing_Reason     | SuccessMessage                         |
+      | 01/01/2021     | Under Investigation | Investigation Complete | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10219 @Regression
+  Scenario Outline: 011_Team Manager_Case_Reopen(Case QA)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    Then SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And ReopenCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus | CaseReopenReason                | SuccessMessage                         |
+      |                | Case QA    | Additional Information Received | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10317 @Regression
+  Scenario Outline: 012_Team Manager_Case_Information Received
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And MoveCaseToPendingState
+    And Logout
+    Then User logs into Netreveal Application PP TeamMangerUKUserName
+    And NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CreatedBetween | CaseStatus |
+      | 01/01/2021     | Under Investigation | 01/01/2021     | Pending    |
+
+  @NGTM-10370 @Regression
+  Scenario Outline: 013_Team Manager_Case_Move To Pending
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And MoveCaseToPendingState Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |                | Under Investigation |
+
+  @NGTM-10770 @Regression
+  Scenario Outline: 014_Team Manager_Add Document Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And AddAttachmentToAlert
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-12519 @Regression
+  Scenario Outline: 015_Team Manager_Create (Add) Associated Party Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And AddAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName |
+      | 22/03/2021     |                          |                         |
+
+  @NGTM-12771 @Regression
+  Scenario Outline: 016_Team Manager_Send Email (single action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And NavigateToAlertContentsEmail
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 22/12/2021     |
+
+  @NGTM-12772 @Regression
+  Scenario Outline: 017_Team Manager_Send Email (mass action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And SelectThreeAlert "<AlertID>"
+    And SendEmailMassAction
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertID |
+      | 22/12/2021     |         |
+
+  @NGTM-13909 @Regression
+  Scenario Outline: 018_Team Manager_Send Notification Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SendNotification "<Name>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | Name             | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13910 @Regression
+  Scenario Outline: 019_Team Manager_Link Customer to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CustomerID       | SuccessMessage                         |
+      | 22/12/2021     | CUST-CT-10101003 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13911 @Regression
+  Scenario Outline: 020_Team Manager_Link Customer to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkCustomerToAlertViaTreeView "<CustomerID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CustomerID       | SuccessMessage                         |
+      | 01/01/2021     | CUST-CT-10101005 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13912 @Regression
+  Scenario Outline: 021_Team Manager_Link Account to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AccountNumber   | SuccessMessage                         |
+      | 01/01/2021     | ACC-AT-10101001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13913 @Regression
+  Scenario: 022_Team Manager_Link Account to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndAccounts
+    And LinkAccountsToCurrentAlert Other User
+    And Logout
+
+  @NGTM-13914 @Regression
+  Scenario Outline: 023_Team Manager_Link Transactions to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | TransactionID    | SuccessMessage                         |
+      | 01/01/2021     | TRB-KB-100000001 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13915 @Regression
+  Scenario Outline: 024_Team Manager_Link Transactions to Current Alert (mass action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionToCurrentAlert "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | SuccessMessage                         |
+      | CFG-20009 - Workflow action completed. |
+
+  @NGTM-14831 @Regression
+  Scenario Outline: 025_Team Manager_Link Employee to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | EmployeeID | SuccessMessage                         |
+      | 01/01/2021     |          7 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15533 @Regression
+  Scenario Outline: 026_Team Manager_Link Associated Party to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyTaxNo | SuccessMessage                         |
+      | 01/01/2021     |                      | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15534 @Regression
+  Scenario Outline: 027_Team Manager_Link Associated Party to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName | SuccessMessage                         |
+      | 01/01/2021     |                          |                         | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15535 @Regression
+  Scenario Outline: 028_Team Manager_Unlink Customer from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And UnLinkCustomerFromAlert "<CustomerID>"
+    And Logout
+
+    Examples: 
+      | AlertID    | CustomerID       |
+      | AlertID 10 | CUST-CT-10101003 |
+
+  @NGTM-15536 @Regression
+  Scenario Outline: 029_Team Manager_Unlink Account from Alert Negative_Alert Workflow
+    #commented below lines by BAE as data is created using testdata
+    #Given User logs into Netreveal Application PP L2UKUser
+    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>",""
+    #Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    #And Logout
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And UnLinkAccountFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID    | AccountNumber   | CustomerID |
+      | AlertID 12 | ACC-AT-10101001 |            |
+
+  @NGTM-15537 @Regression
+  Scenario Outline: 030_Team Manager_Unlink Transaction from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And UnLinktransactionFromAlert "<TransactionID>"
+    And Logout
+
+    Examples: 
+      | AlertID   | TransactionID    |
+      | AlertID 9 | TRB-KB-100000001 |
+
+  @NGTM-14832 @Regression
+  Scenario Outline: 031_Team Manager_Unlink Employee from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And UnLinkEmployeeFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID    |
+      | AlertID 11 |
+
+  @NGTM-15538 @Regression
+  Scenario Outline: 032_Team Manager_Unlink Associated Party from Alert Negative_Alert Workflow
+    #commented below lines by BAE as data is created using testdata
+    #Given User logs into Netreveal Application PP L2UKUser
+    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
+    #Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    #And Logout
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And UnLinkAssociatedPartyFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | AlertID 2 |
+
+  @NGTM-15539 @Regression
+  Scenario Outline: 033_Team Manager Change Relationship Type Transaction Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And ChangeRelationshipTypeOfAlertTransaction Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | AlertID 3 |
+
+  @NGTM-15540 @Regression
+  Scenario Outline: 034_Team Manager_Change Relationship Type Account Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And ChangeRelationshipTypeOfAlertAccount Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | AlertID 4 |
+
+  @NGTM-15541 @Regression
+  Scenario Outline: 035_Team Manager_Make Main Customer Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And MakeCustomerAsMainCustomer Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | AlertID 5 |
+
+  @NGTM-15990, @Regression
+  Scenario Outline: 036_Team Manager_Cases_Change Case Type_Sub-Type
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And ChangeCaseTypeAndSubType
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 01/01/2021     | Under Investigation |
+
+  @NGTM-15991, @Regression
+  Scenario Outline: 037_Team Manager_Cases_Add Associated Party
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And AddAssociatedPartyToCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |                | Under Investigation |
+
+  @NGTM-15992, @Regression
+  Scenario Outline: 038_Team Manager_Case_ Link to Another Case_Single Action
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And LinkCaseFromRelatedCasesTab
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |                | Under Investigation |
+
+  @NGTM-15993, @Regression
+  Scenario Outline: 039_Team Manager_Cases_Link Customer (Single Action)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CustomerID       | SuccessMessage                         |
+      |                | Under Investigation | CUST-CT-10101003 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15994 @Regression
+  Scenario Outline: 040_Team Manager_Case_ Link to Another Case_Mass Action
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And SelectThreeCase
+    And LinkSelectedCaseToCurrentCase
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 01/01/2021     | Under Investigation |
+
+  @NGTM-13921 @Regression
+  Scenario Outline: 041_Team Manager_Cases_Link Customer to New Case (Single Action)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerID "<CustomerID>"
+    And ClickThroughCustomer
+    And CreateNewCaseOnCustomerViaCustomerDetails
+    And Logout
+
+    Examples: 
+      | CustomerID       |
+      | CUST-CT-10101001 |
+
+  @NGTM-13922 @Regression
+  Scenario Outline: 042_Team Manager_Case_ Negative_Send Notification
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SendNotification "<Name>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | Name               | SuccessMessage                         |
+      | L1 Investigator UK | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15995 @Regression
+  Scenario Outline: 043_Team Manager_Create Case_ Account Details_Cases_Negative
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndAccounts
+    And SearchAccountByCustomerID "<CustomerID>"
+    And OpenAccount
+    And CreateCaseAccountDetails Other User
+    And Logout
+
+    Examples: 
+      | CustomerID       |
+      | CUST-CT-10101001 |
+
+  @NGTM-12777 @Regression
+  Scenario Outline: 044_Team Manager_Case_ Negative_Send Email
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And NavigateToContentsEmail
+    And SendEmail
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      |                | Under Investigation |
+
+  @NGTM-16741 @Regression
+  Scenario Outline: 045_Team Manager_Cases_Link Customer(s) to Current Case (MassAction)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    And LinkCustomersToCurrentCase Other User "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | C%            | CFG-20009 - Workflow action completed. |
+
+  @NGTM-16742 @Regression @up_wip
+  Scenario Outline: 046_Team Manager_Case_ Change Relationship_Associated Party
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCreatedBetweenAndVerify "<CreatedBetween>"
+    And OpenCase
+    And ChangeRelationshipTypeOfAssociatedParty Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween        |
+      | 22/11/2010-22/12/2022 |
+
+  @NGTM-16743 @Regression
+  Scenario Outline: 047_Team Manager_Case_ Change Relationship_Customer
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And OpenCase
+    And ChangeRelationshipTypeOfCustomer Other User
+    And Logout
+
+    Examples: 
+      | CaseID   |
+      | CaseID 4 |
+
+  @NGTM-13931, @Regression
+  Scenario Outline: 048_Team Manager_Cases_Link Account to New Case (Single Action)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | AccountNumber   | SuccessMessage                         |
+      | 01/01/2021     | Under Investigation | ACC-AT-10101002 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-16744 @Regression
+  Scenario Outline: 049_Team Manager_Case_ Change Relationship_Employee
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And OpenCase
+    And ChangeRelationshipTypeOfEmployee Other User
+    And Logout
+
+    Examples: 
+      | CaseID   |
+      | CaseID 1 |
+
+  @NGTM-13935 @Regression
+  Scenario Outline: 050_Team Manager_Cases_Link Transaction to New Case (Single
+    Action)
+
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionID "<TransactionID>"
+    And ClickThroughTransaction
+    Then CreateNewCaseOnTransactionAndVerify "<TransactionID>"
+    And Logout
+
+    Examples: 
+      | TransactionID    |
+      | TRB-KB-100000001 |
+
+  @NGTM-13936 @Regression
+  Scenario: 051_Team Manager_Cases_Link Transaction(s) to New Case (MassAction)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionsoNewCase
+    And Logout
+
+  @NGTM-13937 @Regression
+  Scenario Outline: 052_Team Manager_Cases_Link Transaction(s) to Current Case (MassAction)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionToCurrentCase "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | SuccessMessage                         |
+      | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13938 @Regression
+  Scenario Outline: 053_Team Manager_Cases_Link Transaction(s) to Existing Case (Mass
+    Action)
+
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionsoExistingCase "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | SuccessMessage                         |
+      | CFG-20009 - Workflow action completed. |
+
+  @NGTM-14837, @Regression
+  Scenario Outline: 054_Team Manager_Cases_Link Employee to New Case (Single Action)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | EmployeeID | SuccessMessage                         |
+      |                | Under Investigation |         14 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15996 @Regression
+  Scenario Outline: 055_Team Manager_Cases_Link Customer(s) to New Case (MassAction)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    And LinkCustomersToNewCase "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | C%            | CFG-20009 - Workflow action completed. |
+
+  @NGTM-14839 @Regression
+  Scenario Outline: 056_Team Manager_Link Employee (Single Action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | AlertID   | EmployeeID | SuccessMessage                         |
+      | AlertID 1 |          5 | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15558 @Regression
+  Scenario Outline: 057_Team Manager_Make Main Employee Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlert
+    And MakeEmployeeAsMainCustomer "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | AlertID   | SuccessMessage                         |
+      | AlertID 2 | CFG-20009 - Workflow action completed. |
+
+  ########################################################################################################################################
+  @NGTM-10210 @Regression
+  Scenario Outline: 058_Team Manager_Case_Add Note_Inactive
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And AddNoteAndVerify "<AddNoteText>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween              | CaseStatus | AddNoteText |
+      |20/12/2000-20/12/2022        | Closed     | Adding Note |
+
+  @NGTM-10245 @Regression
+  Scenario Outline: 059_Team Manager_Case_Add Note_Inactive
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And AddNoteAndVerify "<AddNoteText>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | AddNoteText |
+      | 01/01/2021     | Reported and Closed | Adding Note |
+
+  @NGTM-10050 @Regression @up_wip
+  Scenario Outline: 060_Team Manager_Assign Cases(Mass Action)
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
+    And FilterCaseByCaseStatus "<CaseStatus>"
+    Then SelectThreeCase
+    And AssignCaseMassAction "<Name>"
+    And VerifyAssignCase "<Name>"
+    And Logout
+
+    Examples: 
+      | AssignedTo         | CaseStatus          | Name            |
+      | L1 Investigator UK | Under Investigation | Team Manager UK |
+
+  @NGTM-10102 @Regression1
+  Scenario Outline: 061_Team Manager_Assign Case
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
+    And FilterCaseByCaseStatus "<CaseStatus>"
+    And OpenCase
+    Then AssignCase "<Name>"
+    And NavigateToGroupWorkAndAllCases
+    And VerifyAssignCase "<Name>"
+    And Logout
+
+    Examples: 
+      | AssignedTo         | CaseStatus          | Name            |
+      | L1 Investigator UK | Under Investigation | Team Manager UK |
+
+  @NGTM-10258 @Regression
+  Scenario Outline: 062_Team Manager_Closed Non Suspicious_Reopen Alert
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    And ReOpenAlert
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus           |
+      | 01/05/2021     |             | Inactive       | Closed Non Suspicious |

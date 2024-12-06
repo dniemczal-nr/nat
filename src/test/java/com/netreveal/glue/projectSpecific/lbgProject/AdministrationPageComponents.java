@@ -91,7 +91,7 @@ public class AdministrationPageComponents extends Common {
 		Constants.Number = Element.getText(AdminstrationPage.table_ReportId);
 		Element.click(AdminstrationPage.btn_delete, "Delete");
 		Element.click(AdminstrationPage.btn_ok, "ok");
-		List<WebElement> list = Element.GetListOfAllElements(AdminstrationPage.table_ReportId);
+		List<WebElement> list = Element.GetListOfAllElements(AdminstrationPage.table_ReportId1);
 		boolean flag = true;
 		for (WebElement x : list) {
 			if (x.getText().equals(Constants.Number)) {
@@ -120,8 +120,8 @@ public class AdministrationPageComponents extends Common {
 
 @Then("^subscribe \"([^\"]*)\"$")
 public void subscribe(String name) throws Throwable {
-	List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkBox_TableSubscriber);
-	List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_Subscriber);
+	List<WebElement> checkbox =driver.findElements(AdminstrationPage.checkBox_TableSubscriber1);
+	List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_Subscriber1);
 	for (int i = 0; i < queuenames.size(); i++) {
 		int m=i + 1;
 		String text = queuenames.get(i).getText();
@@ -137,8 +137,8 @@ public void subscribe(String name) throws Throwable {
 
 @Then("^unsubscribe \"([^\"]*)\"$")
 public void unsubscribe(String name) throws Throwable {
-	List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkBox_TableUnSubscriber);
-	List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_UnSubscriber);
+	List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkBox_TableUnSubscriber1);
+	List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_UnSubscriber1);
 	for (int i = 0; i < queuenames.size(); i++) {
 		String text = queuenames.get(i).getText();
 		if (text.equalsIgnoreCase(name)) {

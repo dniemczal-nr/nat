@@ -23,6 +23,7 @@ import io.qameta.allure.Allure;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
@@ -136,12 +137,9 @@ public class Common{
 		return properties;
 	
 	}
-	public void  visibilityOfElement(By locator)
-	{
-	    wait =new WebDriverWait(driver,(60));
-	    wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-	 
-		
+	public void visibilityOfElement(WebElement element) {
+		wait = new WebDriverWait(driver, 60);
+		wait.until(ExpectedConditions.visibilityOf(element));
 	}
 
 	// ------->Author Viknesh

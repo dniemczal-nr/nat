@@ -1,14 +1,28 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.WebElement;
 
-public class LoginPage {
+public class LoginPage extends CommonNetRevealPage<HomePage> {
 
-	public static By username 		=By.name("username");
-	public static By password 		=By.name("password");
-	public static By submit   		=By.xpath("//*[@id='loginForm']/button");
-	public static By header_text	=By.xpath("//h1");
-	public static By logout_text	=By.id("content");
+
+		@FindBy(name = "username")
+		public static WebElement username;
+
+		@FindBy(name = "password")
+		public static WebElement password;
+
+		@FindBy(xpath = "//*[@id='loginForm']/button")
+		public static WebElement submit;
+
+		@FindBy(xpath = "//h1")
+		public static WebElement header_text;
+
+		@FindBy(id = "content")
+		public static WebElement logout_text;
 
 
 	

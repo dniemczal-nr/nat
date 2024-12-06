@@ -44,7 +44,7 @@ public class AccountsPageComponents extends Common {
 			Element.waitFor(1000);
 		}
 		Element.scrolldown();
-		Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountID, AccountNumber, "Account ID", "Accounts");
+		Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountID1, AccountNumber, "Account ID", "Accounts");
 	}
 
 	@When("^SearchAccountByAccountName \"([^\\\"]*)\"$")
@@ -160,7 +160,7 @@ public class AccountsPageComponents extends Common {
 
 		Element.scrolldown();
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+//		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
 
 		List<WebElement> accounts_list = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
 		for (int i = 0; i < accounts_list.size(); i++) {
@@ -268,7 +268,7 @@ public class AccountsPageComponents extends Common {
 
 	@When("^SelectThreeAccountFromSearchResult$")
 	public void SelectThreeAccountFromSearchResult() {
-		List<WebElement> account_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
+		List<WebElement> account_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox1);
 		List<WebElement> account_id_list = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
 		Constants.Accounts = "";
 		for (int i = 0; i < 3; i++) {
@@ -365,8 +365,8 @@ public class AccountsPageComponents extends Common {
 			}
 		}*/
 
-			WebElement we = driver.findElement(AccountsPage.mousehoverLinkingSingleCaseorAlert);
-			WebElement we1 = driver.findElement(AccountsPage.Disable_LinkToCurrentAlert);
+			WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
+			WebElement we1 = AccountsPage.Disable_LinkToCurrentAlert;
 
 			String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 			((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -415,8 +415,8 @@ public class AccountsPageComponents extends Common {
 			//Element.MouseOver(AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts, "Create case on selected Associated Parties");
 			//Element.click(AccountsPage.option_Create_Case_AML_Suspicious_Accounts, "AML - Suspicious Activity");
 
-			WebElement we=driver.findElement(AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts);
-			WebElement we1=driver.findElement(AccountsPage.option_Create_Case_AML_Suspicious_Accounts);
+			WebElement we=AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts;
+			WebElement we1=AccountsPage.option_Create_Case_AML_Suspicious_Accounts;
 
 			String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 			((JavascriptExecutor) driver).executeScript(mouseOverScript,we);
@@ -443,8 +443,8 @@ public class AccountsPageComponents extends Common {
 	}
 	@Then("^LinkAccountsToNewCase To Other Customer Summary Screen$")
 	public void LinkAccountsToNewCase_To_Other_Customer_Summary_Screen() throws InterruptedException {
-		WebElement we = driver.findElement(AccountsPage.mousehoverLinkingSingleCaseorAlert);
-		WebElement we1 = driver.findElement(AccountsPage.Disable_LinkToNewCase);
+		WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
+		WebElement we1 = AccountsPage.Disable_LinkToNewCase;
 
 		String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 		((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -474,8 +474,8 @@ public class AccountsPageComponents extends Common {
 	}
 	@Then("^LinkAccountsToNewAlert To Other Customer Summary Screen$")
 	public void LinkAccountsToNewAlert_To_Other_Customer_Summary_Screen() throws InterruptedException {
-		WebElement we = driver.findElement(AccountsPage.mousehoverLinkingSingleCaseorAlert);
-		WebElement we1 = driver.findElement(AccountsPage.Disable_LinkToNewAlert);
+		WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
+		WebElement we1 = AccountsPage.Disable_LinkToNewAlert;
 
 		String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 		((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -623,8 +623,8 @@ public class AccountsPageComponents extends Common {
 	
 	@When("^OpenAccount$")
 	public void OpenAccount() {
-		Constants.Accounts = Element.getText(AccountsPage.table_cell_AccountID);
-		Element.click(AccountsPage.table_cell_AccountID, "Account ID " + Constants.Accounts);
+		Constants.Accounts = Element.getText(AccountsPage.table_cell_AccountID1);
+		Element.click(AccountsPage.table_cell_AccountID1, "Account ID " + Constants.Accounts);
 	}
 
 	@When("^OpenTranscation$")

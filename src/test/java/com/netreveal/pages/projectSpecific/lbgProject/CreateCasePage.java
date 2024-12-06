@@ -1,56 +1,119 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
-import org.openqa.selenium.By;
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.WebElement;
 
-public class CreateCasePage {
+public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 
-	public static By header_text		=By.xpath("/html/body/header/nav/div[1]/h1");
-	public static By one_of_two_step	=By.className("pairLeft");
-	//input
-	public static By input_Alternative_Identifier	=By.name("ALTERNATE_CASE_ID");
-	public static By input_case_name				=By.xpath("//*[@name='CASE_NAME']");
-	public static By input_case_name1				=By.xpath("//*[@id='LBG_AML_CaseDetails_v32_ManSAR_UK__LBG_AML__CaseName_Edit_v32']");
-	public static By input_case_name2				=By.xpath("//*[@id='LBG_EIM_CreateCase_2__LBG_EIM_NameCreateCase_1']");
+	@FindBy(xpath = "/html/body/header/nav/div[1]/h1")
+	public static WebElement header_text;
 
+	@FindBy(className = "pairLeft")
+	public static WebElement one_of_two_step;
 
-	public static By input_Due_Date					=By.name("DUE_DATE");
-	
-	//text area
-	public static By text_area_case_description		=By.xpath("//*[@id='LBG_EIM_CreateCase_1__LBG_EIM_DescriptionCreateCase']");
-	public static By text_area_case_description1		=By.xpath("//*[@name='CASE_DESCRIPTION']");
+	// input
+	@FindBy(name = "ALTERNATE_CASE_ID")
+	public static WebElement input_Alternative_Identifier;
 
-	public static By text_area_case_age             =By.xpath("//span[contains(@class,'pairRight fieldspan_LBG_AML_CaseAge_RO_v32 ')]");
-	//dropdown
-	public static By dropdown_type_subType			=By.name("DOMAIN_ID");
-	public static By dropdown_orgnization_unit		=By.name("ORGANIZATION_UNIT");
-	public static By dropdown_CASE_RISK				=By.name("CASE_RISK");
-	public static By dropdown_Category				=By.name("DOM_REP_REASON_CODE_PARENT");
-	public static By dropdown_Sub_Category			=By.name("DOM_REP_REASON_CODE");
-	public static By dropdown_Bureau                       =By.name("BUREAU");
-    public static By dropdown_Consent                      =By.name("CONSENT");
+	@FindBy(xpath = "//*[@name='CASE_NAME']")
+	public static WebElement input_case_name;
 
-	//button
-	public static By btn_QuickCreateCaseHomePage    = By.xpath("//a[@title='Create New Case' and @class='menuClickPoint']");
-    public static By btn_QuickCreateManualSARCase   = By.xpath("//span[contains(@id,'CreateCaseOneClick') and text()='AML - Manual SAR']");
-	public static By btn_CreateCaseHomePage         = By.xpath("//img[@alt='Create New Case']");
-	public static By button_Continue 				=By.id("Continue_spanicon");
-	public static By button_Save					=By.id("Save_spanicon");
-	public static By button_Update_Case_Details		=By.xpath("//span[text()='Update Case Details']");
-	//label
-	public static By label_sucess_message			=By.className("success");
-	public static By label_type_subType				=By.xpath("//span[contains(@class,'TypeSubType') and contains(@class,'Right')]");
-	
-public static By label_WorkFlow_Step_Count=By.className("pairLeft"); //new xpath added by BAE
+	@FindBy(xpath = "//*[@id='LBG_AML_CaseDetails_v32_ManSAR_UK__LBG_AML__CaseName_Edit_v32']")
+	public static WebElement input_case_name1;
 
-//--------------->NCA changes       updated by BAE
+	@FindBy(xpath = "//*[@id='LBG_EIM_CreateCase_2__LBG_EIM_NameCreateCase_1']")
+	public static WebElement input_case_name2;
 
-   public static By ddn_consent=By.xpath("//select[@name='CONSENT']");
-   public static By img_CreateCaseOnCustomer         =By.xpath("//img[@alt='Create case on selected customer(s)']");
-   public static By updatedCaseType = By.name("CASE_TYPE");
-   public static By img_CreateCase_icon = By.xpath("//img[@alt='Create New Case']");
-   public static By selectAlertCheckBox = By.xpath("(//*[text()='Select Row'])[1]");
-   public static By createCaseFromSelCus = By.xpath("//*[@alt='Link alert(s) to a new case']");	
-   public static By openAMLAlertTab = By.xpath("//a[text()='Open AML Alerts']");
-   public static By warningMessage = By.xpath("//*[contains(text(),'WRN5720')]");
+	@FindBy(name = "DUE_DATE")
+	public static WebElement input_Due_Date;
+
+	// text area
+	@FindBy(xpath = "//*[@id='LBG_EIM_CreateCase_1__LBG_EIM_DescriptionCreateCase']")
+	public static WebElement text_area_case_description;
+
+	@FindBy(xpath = "//*[@name='CASE_DESCRIPTION']")
+	public static WebElement text_area_case_description1;
+
+	@FindBy(xpath = "//span[contains(@class,'pairRight fieldspan_LBG_AML_CaseAge_RO_v32 ')]")
+	public static WebElement text_area_case_age;
+
+	// dropdown
+	@FindBy(name = "DOMAIN_ID")
+	public static WebElement dropdown_type_subType;
+
+	@FindBy(name = "ORGANIZATION_UNIT")
+	public static WebElement dropdown_orgnization_unit;
+
+	@FindBy(name = "CASE_RISK")
+	public static WebElement dropdown_CASE_RISK;
+
+	@FindBy(name = "DOM_REP_REASON_CODE_PARENT")
+	public static WebElement dropdown_Category;
+
+	@FindBy(name = "DOM_REP_REASON_CODE")
+	public static WebElement dropdown_Sub_Category;
+
+	@FindBy(name = "BUREAU")
+	public static WebElement dropdown_Bureau;
+
+	@FindBy(name = "CONSENT")
+	public static WebElement dropdown_Consent;
+
+	// button
+	@FindBy(xpath = "//a[@title='Create New Case' and @class='menuClickPoint']")
+	public static WebElement btn_QuickCreateCaseHomePage;
+
+	@FindBy(xpath = "//span[contains(@id,'CreateCaseOneClick') and text()='AML - Manual SAR']")
+	public static WebElement btn_QuickCreateManualSARCase;
+
+	@FindBy(xpath = "//img[@alt='Create New Case']")
+	public static WebElement btn_CreateCaseHomePage;
+
+	@FindBy(id = "Continue_spanicon")
+	public static WebElement button_Continue;
+
+	@FindBy(id = "Save_spanicon")
+	public static WebElement button_Save;
+
+	@FindBy(xpath = "//span[text()='Update Case Details']")
+	public static WebElement button_Update_Case_Details;
+
+	// label
+	@FindBy(className = "success")
+	public static WebElement label_sucess_message;
+
+	@FindBy(xpath = "//span[contains(@class,'TypeSubType') and contains(@class,'Right')]")
+	public static WebElement label_type_subType;
+
+	@FindBy(className = "pairLeft")
+	public static WebElement label_WorkFlow_Step_Count;
+
+	// NCA changes
+	@FindBy(xpath = "//select[@name='CONSENT']")
+	public static WebElement ddn_consent;
+
+	@FindBy(xpath = "//img[@alt='Create case on selected customer(s)']")
+	public static WebElement img_CreateCaseOnCustomer;
+
+	@FindBy(name = "CASE_TYPE")
+	public static WebElement updatedCaseType;
+
+	@FindBy(xpath = "//img[@alt='Create New Case']")
+	public static WebElement img_CreateCase_icon;
+
+	@FindBy(xpath = "(//*[text()='Select Row'])[1]")
+	public static WebElement selectAlertCheckBox;
+
+	@FindBy(xpath = "//*[@alt='Link alert(s) to a new case']")
+	public static WebElement createCaseFromSelCus;
+
+	@FindBy(xpath = "//a[text()='Open AML Alerts']")
+	public static WebElement openAMLAlertTab;
+
+	@FindBy(xpath = "//*[contains(text(),'WRN5720')]")
+	public static WebElement warningMessage;
 
 }

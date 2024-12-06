@@ -14,8 +14,8 @@ import static org.junit.Assert.fail;
 //import com.netreveal.resuable.Constants;
 //import com.netreveal.resuable.Element;
 //import com.netreveal.resuable.FrameWorkException;
-import com.opencsv.CSVReader;
-import com.opencsv.exceptions.CsvValidationException;
+//import com.opencsv.CSVReader;
+//import com.opencsv.exceptions.CsvValidationException;
 //import commonFunctions.Common;
 //
 //import cucumber.api.java.en.Then;
@@ -58,7 +58,7 @@ import java.util.List;
 
 public class HistoricAlertsPageComponents extends Common {
 
-	private CSVReader csvReader;
+//	private CSVReader csvReader;
 	private String[] csvCell;
 	String Actual;
 

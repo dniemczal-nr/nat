@@ -51,8 +51,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import junit.framework.Assert;
 
-import com.opencsv.CSVReader;
-import com.opencsv.CSVReaderBuilder;
+//import com.opencsv.CSVReader;
+//import com.opencsv.CSVReaderBuilder;
 
 public class AllDisclosurePageComponents extends Common {
 	public static String disclosure_id;

@@ -1,16 +1,34 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.WebElement;
 
-public class EmailPage {
+public class EmailPage extends CommonNetRevealPage<HomePage> {
 
-	public static By Settings 		=By.xpath("//*[@title=\"Settings\"]");
-	public static By DisplaySettings 		=By.xpath("//*[@aria-label=\"Display settings\"]");
-	public static By ReadingPane   		=By.xpath("//*[@id='_ariaId_233']");
-	public static By let_me_select_message	=By.xpath("//*[@aria-label='Let me select the message']");
-	public static By select_first_message =By.xpath("//*[@aria-label='Select the first message in the list']");
-	public static By cancel =By.xpath("//*[@id='_ariaId_230']");
-	public static By download = By.xpath("//*[@class=\"image _az_w owaimg csimg image-r_txt-png\"]");
-	public static By subject_name	=By.xpath("//*[@class=\"_lv_01 lvHighlightSubjectClass lvHighlightAllClass\"]");
+	@FindBy(xpath = "//*[@title=\"Settings\"]")
+	public static WebElement Settings;
 
+	@FindBy(xpath = "//*[@aria-label=\"Display settings\"]")
+	public static WebElement DisplaySettings;
+
+	@FindBy(xpath = "//*[@id='_ariaId_233']")
+	public static WebElement ReadingPane;
+
+	@FindBy(xpath = "//*[@aria-label='Let me select the message']")
+	public static WebElement let_me_select_message;
+
+	@FindBy(xpath = "//*[@aria-label='Select the first message in the list']")
+	public static WebElement select_first_message;
+
+	@FindBy(xpath = "//*[@id='_ariaId_230']")
+	public static WebElement cancel;
+
+	@FindBy(xpath = "//*[@class=\"image _az_w owaimg csimg image-r_txt-png\"]")
+	public static WebElement download;
+
+	@FindBy(xpath = "//*[@class=\"_lv_01 lvHighlightSubjectClass lvHighlightAllClass\"]")
+	public static WebElement subject_name;
 }

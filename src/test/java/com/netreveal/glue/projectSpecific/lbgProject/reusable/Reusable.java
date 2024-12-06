@@ -49,17 +49,17 @@ public class Reusable extends Common{
 		      e.printStackTrace();
 		}
 	}
-	public static void VerifySerachResultsInTable(By table_column,String expectedData,String label,String tablename)
+	public static void VerifySerachResultsInTable(WebElement table_column,String expectedData,String label,String tablename)
 	{
 		Element.scrolldown();
-		List<WebElement> search_table_rows=driver.findElements(table_column);
-		
+		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
+
 		boolean type_found=false;
 		for(int i=0;i<search_table_rows.size();i++)
 		{
 			String type=search_table_rows.get(i).getText();
-			
-				
+
+
 				if(type.equals(expectedData))
 				{
 					type_found=true;
@@ -71,7 +71,7 @@ public class Reusable extends Common{
 					//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
 					break;
 				}
-			
+
 		}
 
 		if(type_found==true)
@@ -86,51 +86,36 @@ public class Reusable extends Common{
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
 		}
 	}
-	
-	
-	public static void VerifySerachResultsInTable1(By table_column,String expectedData,String label,String tablename)
-	{
+
+	public static void verifySearchResultsInTable(WebElement contextElement, By columnLocator, String expectedData, String label, String tableName) {
 		Element.scrolldown();
-		List<WebElement> search_table_rows=driver.findElements(table_column);
-		
-		boolean type_found=false;
-		for(int i=0;i<search_table_rows.size();i++)
-		{
-			String type=search_table_rows.get(i).getText();
-			
-			//String type="Automation InvestigatorL1UK";
-				if(type.equals(expectedData))
-				{
-					type_found=true;
-				}
-				else
-				{
-					type_found=false;
-					fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type); //modified by BAE
-					//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
-					break;
-				}
-			
+		List<WebElement> searchTableRows = contextElement.findElements(columnLocator);
+
+		boolean typeFound = false;
+		for (WebElement row : searchTableRows) {
+			String type = row.getText();
+
+			if (type.equals(expectedData)) {
+				typeFound = true;
+			} else {
+				typeFound = false;
+				fail(tableName + " Marked against " + label + ":" + expectedData + " not displayed to the user: Actual: " + type);
+				break;
+			}
 		}
 
-		if(type_found==true)
-		{
-			Allure.step("Marked against " +label+":"+expectedData+ " successfully displayed to the user"); //modified by BAE
-			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
-			//Customers marked against chosen Tax Number successfully displayed to the user
-		}
-		else
-		{
-			fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user"); //modified by BAE
-			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
+		if (typeFound) {
+			Allure.step(tableName + " Marked against " + label + ":" + expectedData + " successfully displayed to the user");
+		} else {
+			fail(tableName + " Marked against " + label + ":" + expectedData + " not displayed to the user");
 		}
 	}
 	
 	
-	public static void VerifySerachResultsInTableIgnoreCase(By table_column,String expectedData,String label,String tablename)
+	public static void VerifySerachResultsInTableIgnoreCase(WebElement table_column,String expectedData,String label,String tablename)
 	{
 		Element.scrolldown();
-		List<WebElement> search_table_rows=driver.findElements(table_column);
+		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
 		
 		boolean type_found=false;
 		for(int i=0;i<search_table_rows.size();i++)
@@ -162,7 +147,7 @@ public class Reusable extends Common{
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
 		}
 	}
-	public static void VerifyDatesInSerachResultsTable(By table_column,String expectedData,String label,String tablename) throws ParseException
+	public static void VerifyDatesInSerachResultsTable(WebElement table_column,String expectedData,String label,String tablename) throws ParseException
 	{
 		SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
 		String CreatedDates=expectedData;
@@ -183,8 +168,8 @@ public class Reusable extends Common{
 		JavascriptExecutor jse = (JavascriptExecutor)driver;
 		jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");*/
 
-		List<WebElement> search_table_rows=driver.findElements(table_column);
-		
+		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
+
 		boolean date_found=false;
 		for(int i=0;i<search_table_rows.size();i++)
 		{

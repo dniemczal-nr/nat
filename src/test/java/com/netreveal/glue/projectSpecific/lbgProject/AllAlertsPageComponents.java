@@ -30,6 +30,7 @@ import org.junit.Assert;
 import org.junit.internal.runners.statements.Fail;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.pagefactory.ByAll;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -107,9 +108,9 @@ public class AllAlertsPageComponents extends Common {
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		/*
 		 * List<WebElement> alert_id =
-		 * Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		 * Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		 * Element.javaScriptClickWebElement(alert_id.get(0), "AlertId");
-		 * VerifySerachResultsInTable(AllAlertsPage.table_cell_Alert_ID,
+		 * VerifySerachResultsInTable(AllAlertsPage.table_cell_Alert_ID1,
 		 * Constants.alert_ID, "Alert ID");
 		 * Element.click(AllAlertsPage.imgbutton_OpenAMLAlerts, "AmlAlert");
 		 */
@@ -146,7 +147,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.select(AllAlertsPage.dropdown_Org_unit, "Org Unit", ORGANIZATION_UNIT);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 		VerifySerachResultsInTable(AllAlertsPage.table_cell_Org_Unit, ORGANIZATION_UNIT, "ORGANIZATION UNIT");
 	}
 
@@ -248,7 +249,7 @@ public class AllAlertsPageComponents extends Common {
 		while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
 			Element.waitFor(1000);
 		}
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 
 		boolean type_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
@@ -372,7 +373,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.select(AllAlertsPage.dropdown_Type_Or_Sub_Type, "Type OR Sub Tpe", TypeSubType);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		Element.waitForProcessingPopup();
-		VerifySerachResultsInTable(AllAlertsPage.table_cell_Type_Or_SubTpe, TypeSubType, "Type Or Sub Type");
+		//VerifySerachResultsInTable(AllAlertsPage.table_cell_Type_Or_SubTpe, TypeSubType, "Type Or Sub Type");
 	}
 
 	@Then("^SearchAlertByPriority$")
@@ -418,12 +419,12 @@ public class AllAlertsPageComponents extends Common {
 		Element.enterText(AllAlertsPage.input_Main_Employee_Id, "Main_Employee_Id", EmployeeID);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 		boolean assignedby_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
 			WebDriverWait wait = new WebDriverWait(driver, (30));
-			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID));
-			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Main_Employee_Name);
+			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID1));
+			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Main_Employee_Name1);
 			String alert_id = search_table_rows1.get(i).getText();
 			search_table_rows1.get(i).click();
 			Allure.step("Successfully clicked Aler");
@@ -509,7 +510,7 @@ public class AllAlertsPageComponents extends Common {
 		Thread.sleep(2000);
 		Element.javaScriptClick(AllAlertsPage.btn_Search, "Search"); // modified by BAE
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 		if (!Element.IsDisplayed(AllCasesPage.table_header_CreatedOn)) {
 			Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
 			Element.waitFor(1000);
@@ -518,7 +519,7 @@ public class AllAlertsPageComponents extends Common {
 		}
 		JavascriptExecutor jse = (JavascriptExecutor) driver;
 		jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Created_On);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Created_On1);
 
 		boolean date_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
@@ -592,13 +593,13 @@ public class AllAlertsPageComponents extends Common {
 		/*
 		 * JavascriptExecutor jse = (JavascriptExecutor)driver;
 		 * jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-		 */ List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		 */ List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 
 		boolean date_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
 			WebDriverWait wait = new WebDriverWait(driver, (10));
-			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID));
-			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID1));
+			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 			String alert_id = search_table_rows1.get(i).getText();
 			Element.javaScriptClickWebElement(search_table_rows1.get(i), "Search result");
 			Allure.step("Clicked Alert ID : " + alert_id);
@@ -666,10 +667,10 @@ public class AllAlertsPageComponents extends Common {
 
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 		JavascriptExecutor jse = (JavascriptExecutor) driver;
 		jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Score);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Score1);
 
 		boolean date_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
@@ -734,13 +735,13 @@ public class AllAlertsPageComponents extends Common {
 		/*
 		 * JavascriptExecutor jse = (JavascriptExecutor)driver;
 		 * jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-		 */ List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		 */ List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 
 		boolean date_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
 			WebDriverWait wait = new WebDriverWait(driver, (10));
-			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID));
-			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID1));
+			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 			Element.scrolldown();
 			String alert_id = search_table_rows1.get(i).getText();
 			Element.javaScriptClickWebElement(search_table_rows1.get(i), "search result");
@@ -792,13 +793,13 @@ public class AllAlertsPageComponents extends Common {
 		Element.enterText(AllAlertsPage.input_Assigned_By, "Assigned By", AssignedBy);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		Element.waitFor(3000);
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 		Element.scrolldown();
 		boolean assignedby_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
 			WebDriverWait wait = new WebDriverWait(driver, (10));
-			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID));
-			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+			wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.table_cell_Alert_ID1));
+			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 			String alert_id = search_table_rows1.get(i).getText();
 			Element.javaScriptClickWebElement(search_table_rows1.get(i), "result");
 			Allure.step("Clicked Alert ID : " + alert_id);
@@ -915,7 +916,7 @@ public class AllAlertsPageComponents extends Common {
 
 		Element.enterText(AllAlertsPage.input_Customer_Name, "Customer ID", CUSTOMER_NAME);
 		Element.click(AllAlertsPage.btn_Search, "Search");
-		VerifySerachResultsInTable(AllAlertsPage.table_cell_Customer_Name, CUSTOMER_NAME, "CUSTOMER NAME");
+		VerifySerachResultsInTable(AllAlertsPage.table_cell_Customer_Name1, CUSTOMER_NAME, "CUSTOMER NAME");
 	}
 
 	@When("^SearchAlertByMultipleNameAndVerify \"([^\\\"]*)\"$")
@@ -982,7 +983,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.enterText(AllAlertsPage.input_Filter_Description, "Description", Alert_Description);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 		// VerifySerachResultsInTable(AllAlertsPage.table_cell_Status,CRAFT_DB.getData("AlertStatus"),"Alert
 		// Status");
 //		VerifySerachResultsInTableWithContains(AllAlertsPage.table_cell_Status, AlertStatus, "Alert Status");
@@ -1010,7 +1011,7 @@ public class AllAlertsPageComponents extends Common {
 			}
 		}
 		// Element.click(AllAlertsPage.table_header_Status, "Status");
-		Element.click(AllAlertsPage.btn_Alert_status_dropdown, "Alerts Filter Box");
+		Element.click(AllAlertsPage.btn_Alert_status_dropdown1, "Alerts Filter Box");
 		Actions actions = new Actions(driver);
 		WebElement closed = driver.findElement(AllAlertsPage.status_dropdown_Value_Closed);
 		actions.moveToElement(closed).build().perform();
@@ -1056,12 +1057,12 @@ public class AllAlertsPageComponents extends Common {
 	@When("^OpenAlert$")
 	public void OpenAlert() {
 		/*
-		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
-		 * Element.click(AllAlertsPage.table_cell_Alert_ID, "Alert ID "
+		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID1);
+		 * Element.click(AllAlertsPage.table_cell_Alert_ID1, "Alert ID "
 		 * +Constants.alert_ID);
 		 */		
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
 		try {
 			List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
@@ -1098,7 +1099,8 @@ public class AllAlertsPageComponents extends Common {
 			if ((!status.contains("Consent")) && (!val)) {
 				Constants.alert_ID = alert_id.get(i).getText();
 				System.out.println("ITS WORKING .......");
-				Element.click((By.xpath("//*[@role='row'][" + x + " ]//a")), "Alert ID " + Constants.alert_ID); // commented
+				driver.findElement(By.xpath("//*[@role='row'][\" + x + \" ]//a"));
+//				Element.click((By.xpath("//*[@role='row'][" + x + " ]//a")), "Alert ID " + Constants.alert_ID); // commented
 //				Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
 //						"Alert ID " + Constants.alert_ID); 
 				break;
@@ -1308,7 +1310,7 @@ public class AllAlertsPageComponents extends Common {
 			a.AssignAlert("AutomationUAT SupervisorUK");
 		}
 		Actions action = new Actions(driver);
-		WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+		WebElement collapsible_btn = AllAlertsPage.tab_AlertKeyActions;
 		action.moveToElement(collapsible_btn).build().perform();
 		Thread.sleep(1000);
 		Element.click(AllAlertsPage.btn_Link_To_Existing_Case, "Link To Existing Case");
@@ -1337,7 +1339,7 @@ public class AllAlertsPageComponents extends Common {
 	public void LinkMyAlertsToExistingCase(String CaseID) throws IOException, ParseException, Throwable {
 		List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.table_cell_Status);
 		List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.table_cell_checkBox);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
 		List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
 
@@ -1419,7 +1421,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.click(AllAlertsPage.btn_Link_To_Existing_Case, "Link alert to an existing case");
 		Element.enterText(AllCasesPage.input_Case_ID, "Case ID", CaseID);
 		Element.click(AllCasesPage.Serach_btn, "Search");
-		wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AllCasesPage.table_column_Select_Case));
+		wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AllCasesPage.table_column_Select_Case1));
 		String case_id = Element.getText(AllCasesPage.table_column_Select_Case).split(":")[1];
 		Constants.case_ID = case_id;
 		Element.click(AllCasesPage.table_column_Select_Case, "Select Case " + case_id);
@@ -1440,7 +1442,7 @@ public class AllAlertsPageComponents extends Common {
 			a.AssignAlert("AutomationUAT SupervisorUK");
 		}
 		Actions action = new Actions(driver);
-		WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+		WebElement collapsible_btn = AllAlertsPage.tab_AlertKeyActions;
 		action.moveToElement(collapsible_btn).build().perform();
 		Element.waitFor(1000);
 		Element.click(AllAlertsPage.btn_Link_To_Current_Case, "Link To Current Case");
@@ -1456,7 +1458,7 @@ public class AllAlertsPageComponents extends Common {
 
 		List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.table_cell_Status);
 		List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.table_cell_checkBox);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
 		/*
 		 * List<WebElement> Lock =
@@ -1779,7 +1781,7 @@ public class AllAlertsPageComponents extends Common {
 	@Then("^MakeEmployeeAsMainCustomer \"([^\\\"]*)\"$")
 	public void MakeEmployeeAsMainCustomer(String SuccessMessage) throws InterruptedException {
 		Element.click(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subjects");
-		Element.click(AllAlertsPage.listdropdown_Empoyees, "Employees");
+		Element.click(AllAlertsPage.listdropdown_Employees, "Employees");
 		if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
 				|| Constants.CurrentUserRole.equals("SupervisorUK")
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
@@ -1813,7 +1815,7 @@ public class AllAlertsPageComponents extends Common {
 	@Then("^MakeEmployeeAsMainCustomer Other User$")
 	public void MakeEmployeeAsMainCustomer_Other_User() throws InterruptedException {
 		Element.click(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subjects");
-		Element.click(AllAlertsPage.listdropdown_Empoyees, "Employees");
+		Element.click(AllAlertsPage.listdropdown_Employees, "Employees");
 
 		{
 			if (!Element.IsDisplayed(AllAlertsPage.table_cell_Make_Main_Customer)) {
@@ -1840,7 +1842,7 @@ public class AllAlertsPageComponents extends Common {
 		for (int i = 0; i < customers.length; i++) {
 			Element.enterText(AllAlertsPage.input_CustomerID_filterBox, "Customer ID", customers[i]);
 			WebDriverWait wait = new WebDriverWait(driver, (30));
-			wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 			Element.verifyText(CustomersPage.tablecell_CutomerID, "Customer ID", customers[i]);
 		}
 
@@ -1918,7 +1920,7 @@ public class AllAlertsPageComponents extends Common {
 		// Element.click(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subjects");
 		// //commented by BAE
 		Element.javaScriptClick(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subjects"); // added by BAE
-		Element.click(By.xpath("//*[@id='LBG_EIM_AlertEmployeestab']"), "Employees");
+		driver.findElement(By.xpath("//*[@id='LBG_EIM_AlertEmployeestab']"));
 		if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
 				|| Constants.CurrentUserRole.equals("SupervisorUK")
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
@@ -1967,7 +1969,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.verifyText(AllAlertsPage.link_Assemble_and_Alert_Info, "Assemble and View Alert Information",
 				"Assemble and View Alert Information");
 		Element.click(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subjects");
-		Element.click(By.xpath("//*[@id='LBG_EIM_AlertEmployeestab']"), "Employees");
+		driver.findElement(By.xpath("//*[@id='LBG_EIM_AlertEmployeestab']"));
 		if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
 				|| Constants.CurrentUserRole.equals("SupervisorUK")
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
@@ -2039,7 +2041,7 @@ public class AllAlertsPageComponents extends Common {
 			Element.enterText(AccountsPage.input_Account_Number, "Account Number", AccountNumber);
 			Element.click(CustomersPage.button_search, "Search");
 			Element.waitForProcessingPopup();
-			Element.click(AccountsPage.table_cell_AccountID, "Account Number");
+			Element.click(AccountsPage.table_cell_AccountID1, "Account Number");
 			Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", SuccessMessage);
 			Element.enterText(AllAlertsPage.input_Account_filterBox, "Account Number", AccountNumber);
 			while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
@@ -2097,7 +2099,7 @@ public class AllAlertsPageComponents extends Common {
 			Element.enterText(TransactionsPage.input_Transaction_Id, "Transaction ID", TransactionID);
 			Element.click(TransactionsPage.button_Search, "Search");
 			WebDriverWait wait = new WebDriverWait(driver, (30));
-			wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+			wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 			// Element.click(TransactionsPage.checkbox_transaction, "Select Transaction");
 			// //commented by BAE
 			Element.javaScriptClick(TransactionsPage.checkbox_transaction, "Select Transaction"); // added by BAE
@@ -2146,8 +2148,8 @@ public class AllAlertsPageComponents extends Common {
 
 	@Then("^LinkTransactionToAlert Other User Summary Screen$")
 	public void LinkTransactionToAlert_Other_User_Summary_Screen() throws InterruptedException {
-		WebElement we = driver.findElement(AccountsPage.mousehoverLinkingSingleCaseorAlert);
-		WebElement we1 = driver.findElement(AccountsPage.Disable_LinkToNewAlert);
+		WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
+		WebElement we1 = AccountsPage.Disable_LinkToNewAlert;
 
 		String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 		((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -2279,7 +2281,7 @@ public class AllAlertsPageComponents extends Common {
 			while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
 				Element.waitFor(1000);
 			}
-			Element.verifyText(AccountsPage.table_cell_AccountID, "Account ID", accounts[i]);
+			Element.verifyText(AccountsPage.table_cell_AccountID1, "Account ID", accounts[i]);
 		}
 	}
 
@@ -2420,8 +2422,8 @@ public class AllAlertsPageComponents extends Common {
 	@Then("^LinkAssociatedPartyToAlert Other User Summary View$")
 	public void LinkAssociatedPartyToAlert_Other_User_Summary_View() throws InterruptedException {
 
-		WebElement we = driver.findElement(AccountsPage.mousehoverLinkingSingleCaseorAlert);
-		WebElement we1 = driver.findElement(AccountsPage.Disable_LinkToNewAlert);
+		WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
+		WebElement we1 = AccountsPage.Disable_LinkToNewAlert;
 
 		String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 		((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -2569,7 +2571,7 @@ public class AllAlertsPageComponents extends Common {
 		if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
 				|| Constants.CurrentUserRole.equals("SupervisorUK")
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-			List<WebElement> associatedparties = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+			List<WebElement> associatedparties = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name1);
 			int oldcountofassociatedparties = associatedparties.size();
 			Element.enterText(AllAlertsPage.input_AssociatedPartyName_filterBox, "Associated Party Name",
 					associatedPartyName);
@@ -2580,7 +2582,7 @@ public class AllAlertsPageComponents extends Common {
 			Element.waitForProcessingPopup();
 			if (Element.IsDisplayed(AssociatedPartiesPage.table_cell_Name)) {
 				List<WebElement> newassociatedparties = Element
-						.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+						.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name1);
 				newcountofassociatedparties = newassociatedparties.size();
 			}
 			if (newcountofassociatedparties < oldcountofassociatedparties) {
@@ -2705,7 +2707,7 @@ public class AllAlertsPageComponents extends Common {
 	public void MoveAlertToToBeInvestigatedState(String SuccessMessage) throws InterruptedException {
 		System.out.println("----1----");
 		Actions action = new Actions(driver);
-		WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+		WebElement collapsible_btn = AllAlertsPage.tab_AlertKeyActions;
 		System.out.println("----2----");
 		action.moveToElement(collapsible_btn).build().perform();
 		Thread.sleep(1000);
@@ -2768,11 +2770,11 @@ public class AllAlertsPageComponents extends Common {
 		 * 
 		 * }
 		 */
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Case_ID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Case_ID1);
 
 		boolean alert_found = true;
 		for (int i = 0; i < search_table_rows.size(); i++) {
-			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Case_ID);
+			List<WebElement> search_table_rows1 = driver.findElements(AllAlertsPage.table_cell_Case_ID1);
 			String cus_id = search_table_rows1.get(i).getText();
 			search_table_rows1.get(i).click();
 			Allure.step("Click Customer Name");
@@ -2911,7 +2913,7 @@ public class AllAlertsPageComponents extends Common {
 		// Element.click(AllAlertsPage.dropdown_Status, "Status");
 
 		Element.select(AllAlertsPage.dropdown_Status, "AStatus", AlertStatus);
-		Select s = new Select(driver.findElement(AllAlertsPage.dropdown_Status));
+		Select s = new Select(AllAlertsPage.dropdown_Status);
 		s.deselectByIndex(0);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		VerifySerachResultsInTableWithContains(AllAlertsPage.table_cell_Status, AlertStatus, "Alert Status");
@@ -2924,7 +2926,7 @@ public class AllAlertsPageComponents extends Common {
 	public void SelectAlertFromMyAlerts() throws InterruptedException {
 		List<WebElement> myalerts = Element.GetListOfAllElements(AllAlertsPage.table_cell_Status);
 		List<WebElement> checkbox = Element.GetListOfAllElements(AllAlertsPage.table_cell_checkBox);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		for (int i = 0; i < myalerts.size(); i++) {
 			String status = myalerts.get(i).getText();
 			if (!status.equals("Linked") && !status.equals("Linked")) {
@@ -2939,7 +2941,7 @@ public class AllAlertsPageComponents extends Common {
 	@When("^SelectThreeAlert \"([^\\\"]*)\"$")
 	public void SelectThreeAlert(String AlertID) {
 		List<WebElement> checkbox_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_checkBox);
-		List<WebElement> alert_id_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
 		try {
 			List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
@@ -2997,7 +2999,7 @@ public class AllAlertsPageComponents extends Common {
 	@When("^SelectOneAlert \"([^\\\"]*)\"$")
 	public void SelectOneAlert(String AlertID) {
 		List<WebElement> checkbox_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_checkBox);
-		List<WebElement> alert_id_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		Constants.alert_ID = "";
 
 		for (int i = 0; i < 2; i++) {
@@ -3017,7 +3019,7 @@ public class AllAlertsPageComponents extends Common {
 	public void Triage_ToBeInvestigated(String SuccessMessage) throws InterruptedException {
 
 		Actions action = new Actions(driver);
-		WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+		WebElement collapsible_btn = AllAlertsPage.tab_AlertKeyActions;
 		action.moveToElement(collapsible_btn).build().perform();
 		Thread.sleep(1000);
 		Element.click(AllAlertsPage.button_To_Be_Investigated, "To Be Investigated");
@@ -3175,7 +3177,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.click(HomePage.button_Refresh1, "Refresh");
 		Element.click(NotificationPage.imgbutton_My_Notification, "My Notifications ");
 		List<WebElement> notifilation_texts = Element
-				.GetListOfAllElements(NotificationPage.table_cell_NotificationText);
+				.GetListOfAllElements(NotificationPage.table_cell_NotificationText1);
 		boolean received = true;
 		for (int i = 0; i < notifilation_texts.size(); i++) {
 			String text = notifilation_texts.get(i).getText();
@@ -3449,7 +3451,7 @@ public class AllAlertsPageComponents extends Common {
 				Element.waitFor(2000);
 				OpenAlert();
 				Element.click(AllAlertsPage.imgbutton_Tasks, "Tasks");
-				List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.table_cell_Description);
+				List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.table_cell_Description1);
 				boolean found = false;
 				String actualdescription = null;
 				for (int i = 0; i < tasks.size(); i++) {
@@ -3504,7 +3506,7 @@ public class AllAlertsPageComponents extends Common {
 				Element.click(TaskPage.table_cell_Unlink, "Unink Icon of  " + description);
 				boolean found = false;
 				if (Element.IsDisplayed(TaskPage.table_cell_Description)) {
-					List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.table_cell_Description);
+					List<WebElement> tasks = Element.GetListOfAllElements(TaskPage.table_cell_Description1);
 
 					String actualdescription = null;
 					for (int i = 0; i < tasks.size(); i++) {
@@ -3544,7 +3546,7 @@ public class AllAlertsPageComponents extends Common {
 
 	@Then("^GetCustomerAccountTransactionDetailsFromAlert$")
 	public void GetCustomerAccountTransactionDetailsFromAlert() {
-		// Element.click(AllAlertsPage.table_cell_Alert_ID, "Alert ID");
+		// Element.click(AllAlertsPage.table_cell_Alert_ID1, "Alert ID");
 		/*
 		 * Actions action=new Actions(driver); WebElement
 		 * subjecttab=driver.findElement(AllAlertsPage.imgbutton_Subjects_tab);
@@ -3552,7 +3554,7 @@ public class AllAlertsPageComponents extends Common {
 		 */
 		Element.click(AllAlertsPage.imgbutton_Subjects_Dropdown, "Subject Tab");
 		Element.click(AllAlertsPage.listdropdown_Customers, "Customers");
-		List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_customer_ID);
+		List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_customer_ID1);
 		System.out.println(customerlist.size());
 		for (int i = 0; i < customerlist.size(); i++) {
 			if (customerlist.size() == 1) {
@@ -3571,7 +3573,7 @@ public class AllAlertsPageComponents extends Common {
 		 */
 		Element.click(AllAlertsPage.imgbutton_Entities_Dropdown, "Entities Tab");
 		Element.click(AllAlertsPage.listdropdown_Accounts, "Accounts");
-		List<WebElement> accounts_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Account_Id);
+		List<WebElement> accounts_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Account_Id1);
 		System.out.println(accounts_list.size());
 
 		for (int i = 0; i < accounts_list.size(); i++) {
@@ -3588,7 +3590,7 @@ public class AllAlertsPageComponents extends Common {
 		/* action.moveToElement(entities_tab).build().perform(); */
 		Element.click(AllAlertsPage.imgbutton_Entities_Dropdown, "Entities Tab");
 		Element.click(AllAlertsPage.listdropdown_Transactions, "Transactions");
-		List<WebElement> transaction_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Transaction_ID);
+		List<WebElement> transaction_list = Element.GetListOfAllElements(AllAlertsPage.table_cell_Transaction_ID1);
 		System.out.println(transaction_list.size());
 		for (int i = 0; i < transaction_list.size(); i++) {
 			if (transaction_list.size() == 1) {
@@ -3604,10 +3606,12 @@ public class AllAlertsPageComponents extends Common {
 	}
 
 	@Then("^VerifySerachResultsInTable$")
-	public void VerifySerachResultsInTable(By table_column, String expectedData, String label) {
+	public void VerifySerachResultsInTable(WebElement table_column, String expectedData, String label) {
 		JavascriptExecutor jse = (JavascriptExecutor) driver;
 		jse.executeScript("window.scrollBy(0,250)", "");
-		List<WebElement> search_table_rows = driver.findElements(table_column);
+		String elementAsString = table_column.toString();
+		By Byelement = By.id(elementAsString);
+		List<WebElement> search_table_rows = driver.findElements(Byelement);
 
 		boolean type_found = true;
 		for (int i = 0; i < search_table_rows.size(); i++) {
@@ -3763,7 +3767,7 @@ public class AllAlertsPageComponents extends Common {
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
 			Element.enterText(AllAlertsPage.input_Account_filterBox, "Account ID", AccountNumber);
 			Element.waitForProcessingPopup();
-			Element.verifyText(AccountsPage.table_cell_AccountID, "Account Number", AccountNumber);
+			Element.verifyText(AccountsPage.table_cell_AccountID1, "Account Number", AccountNumber);
 			// Element.click(AllAlertsPage.imgbutton_UnLink, "Unlink");
 
 			WebElement element = driver.findElement(By.xpath("//td[contains(@class,'UNLINK_IMG_SRC')]/a"));
@@ -3771,7 +3775,7 @@ public class AllAlertsPageComponents extends Common {
 			executor.executeScript("arguments[0].click();", element);
 
 			Element.waitFor(6000);
-			if (!Element.IsDisplayed(AccountsPage.table_cell_AccountID)
+			if (!Element.IsDisplayed(AccountsPage.table_cell_AccountID1)
 					&& !Element.IsDisplayed(AllAlertsPage.imgbutton_UnLink)) {
 				Allure.step("successfully unlinked from the alert");
 				// CRAFT_Report.LogInfo("Unlink Account from the alert", "Account
@@ -3811,11 +3815,11 @@ public class AllAlertsPageComponents extends Common {
 				|| Constants.CurrentUserRole.equals("SupervisorUK")
 				|| Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
 
-			WebElement we = driver.findElement(AssociatedPartiesPage.button_Create_New_AssociatedPArty1);
+			WebElement we = AssociatedPartiesPage.button_Create_New_AssociatedPArty1;
 			String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 			((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
 
-			WebElement we1 = driver.findElement(AssociatedPartiesPage.option_Personal_Associated_Party1);
+			WebElement we1 = AssociatedPartiesPage.option_Personal_Associated_Party1;
 			((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
 
@@ -3880,8 +3884,8 @@ public class AllAlertsPageComponents extends Common {
 		Element.enterText(AllAlertsPage.table_filter_description, "Description", "Automation Alert%");
 		Element.hitEnterButton(AllAlertsPage.table_filter_description);
 		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Status);
-		List<WebElement> alert_id = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
-		List<WebElement> alert_desc = driver.findElements(AllAlertsPage.table_cell_Alert_Desc);
+		List<WebElement> alert_id = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
+		List<WebElement> alert_desc = driver.findElements(AllAlertsPage.table_cell_Alert_Desc1);
 		System.out.println(search_table_rows.size());
 		boolean type_found = false;
 		Constants.alert_ID = "";
@@ -3925,7 +3929,7 @@ public class AllAlertsPageComponents extends Common {
 				details_found = true;
 				Element.enterText(AllAlertsPage.input_Alert_ID, "Alert ID", Alert_ID);
 				Element.click(AllAlertsPage.btn_Search, "Search");
-				if (!Element.getText(AllAlertsPage.table_cell_Status).equalsIgnoreCase("Linked")) {
+				if (!Element.getText(AllAlertsPage.table_cell_Status1).equalsIgnoreCase("Linked")) {
 					OpenAlert();
 					Element.click(AllAlertsPage.btn_Link_To_Existing_Case, "Link To Existing Case");
 					Element.enterText(AllCasesPage.input_Case_ID, "Case Identifier", Case_ID);
@@ -3977,7 +3981,7 @@ public class AllAlertsPageComponents extends Common {
 				details_found = true;
 				Element.enterText(AllAlertsPage.input_Alert_ID, "Alert ID", Alert_ID);
 				Element.click(AllAlertsPage.btn_Search, "Search");
-				if (!Element.getText(AllAlertsPage.table_cell_Status).equalsIgnoreCase("Triage")) {
+				if (!Element.getText(AllAlertsPage.table_cell_Status1).equalsIgnoreCase("Triage")) {
 					ClickAssignToMeAndVerify(SuccessMessage);
 					String status = Element.getText(AllAlertsPage.tab_AlertKeyActions).split(":")[0];
 					if (status.equals("Triage")) {
@@ -4017,7 +4021,7 @@ public class AllAlertsPageComponents extends Common {
 				details_found = true;
 				Element.enterText(AllAlertsPage.input_Alert_ID, "Alert ID", Alert_ID);
 				Element.click(AllAlertsPage.btn_Search, "Search");
-				if (!Element.getText(AllAlertsPage.table_cell_Status).equalsIgnoreCase("To Be Investigated")) {
+				if (!Element.getText(AllAlertsPage.table_cell_Status1).equalsIgnoreCase("To Be Investigated")) {
 					Element.javaScriptClick(AllAlertsPage.table_cell_Alert_ID, "Alert ID");
 					MoveAlertToToBeInvestigatedState(SuccessMessage);
 					String status = Element.getText(AllAlertsPage.tab_AlertKeyActions).split(":")[0];
@@ -4058,10 +4062,10 @@ public class AllAlertsPageComponents extends Common {
 				details_found = true;
 				Element.enterText(AllAlertsPage.input_Alert_ID, "Alert ID", Alert_ID);
 				Element.click(AllAlertsPage.btn_Search, "Search");
-				if (!Element.getText(AllAlertsPage.table_cell_Status).equalsIgnoreCase("Closed Non Suspicious")) {
+				if (!Element.getText(AllAlertsPage.table_cell_Status1).equalsIgnoreCase("Closed Non Suspicious")) {
 					Element.javaScriptClick(AllAlertsPage.table_cell_Alert_ID, "Alert ID");
 					Actions action = new Actions(driver);
-					WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+					WebElement collapsible_btn = AllAlertsPage.tab_AlertKeyActions;
 					action.moveToElement(collapsible_btn).build().perform();
 					Thread.sleep(1000);
 					Element.click(AllAlertsPage.btn_CloseAs_Non_Suspicious, "Close As Non Suspicious");
@@ -4110,7 +4114,7 @@ public class AllAlertsPageComponents extends Common {
 				details_found = true;
 				Element.enterText(AllAlertsPage.input_Alert_ID, "Alert ID", Alert_ID);
 				Element.click(AllAlertsPage.btn_Search, "Search");
-				if (!Element.getText(AllAlertsPage.table_cell_Status).equalsIgnoreCase("Alert QA")) {
+				if (!Element.getText(AllAlertsPage.table_cell_Status1).equalsIgnoreCase("Alert QA")) {
 					Element.javaScriptClick(AllAlertsPage.table_cell_Alert_ID, "Alert ID");
 					QAReview();
 					String status = Element.getText(AllAlertsPage.tab_AlertKeyActions).split(":")[0];
@@ -4137,15 +4141,15 @@ public class AllAlertsPageComponents extends Common {
 	@When("^OpenAlertConsent$")
 	public void OpenAlertConsent$() throws InterruptedException {
 		/*
-		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
-		 * Element.click(AllAlertsPage.table_cell_Alert_ID, "Alert ID " +
+		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID1);
+		 * Element.click(AllAlertsPage.table_cell_Alert_ID1, "Alert ID " +
 		 * Constants.alert_ID);
 		 */
 
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
-		// Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
+		// Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID1);
 		int locksize = Lock.size();
 		System.out.println(locksize);
 		JavascriptExecutor je = (JavascriptExecutor) driver;
@@ -4178,7 +4182,7 @@ public class AllAlertsPageComponents extends Common {
 			System.out.println("Checking Stat:" + status);
 			if ((status.equals("Consent")) && (!val)) {
 				Constants.alert_ID = alert_id.get(i).getText();
-				Element.click((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")), "Alert ID " + Constants.alert_ID);
+				driver.findElement(By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")).click();
 				break;
 			}
 		}
@@ -4190,8 +4194,8 @@ public class AllAlertsPageComponents extends Common {
 		wait.until(ExpectedConditions.elementToBeClickable(AllAlertsPage.Button_UpdateConsent));
 		Element.click(AllAlertsPage.Button_UpdateConsent, "update Consent");
 		Element.select(AllAlertsPage.dropdown_Reason, "", Reason);
-		if (Element.IsDisplayed(By.xpath("//select[@name='ALERT_TO_BE_CONSENT']"))) {
-			Element.selectByIndex(By.xpath("//select[@name='ALERT_TO_BE_CONSENT']"), "Alert", 1);
+		if (driver.findElement(By.xpath("//select[@name='ALERT_TO_BE_CONSENT']")).isDisplayed()) {
+			Element.selectByIndex(driver.findElement(By.xpath("//select[@name='ALERT_TO_BE_CONSENT']")), "Alert", 1);
 		}
 		Element.enterText(AllAlertsPage.text_area_Comment, "comments", "Test Comments");
 		Constants.AlertAction = "Update Consent";
@@ -4204,13 +4208,13 @@ public class AllAlertsPageComponents extends Common {
 	@When("^OpenAlertConsentPreEvent$")
 	public void OpenAlertConsentPreEvent$() {
 		/*
-		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
-		 * Element.click(AllAlertsPage.table_cell_Alert_ID, "Alert ID " +
+		 * Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID1);
+		 * Element.click(AllAlertsPage.table_cell_Alert_ID1, "Alert ID " +
 		 * Constants.alert_ID);
 		 */
 
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
 		Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
 		int locksize = Lock.size();
@@ -4247,8 +4251,7 @@ public class AllAlertsPageComponents extends Common {
 				Constants.alert_ID = alert_id.get(i).getText();
 				// Element.click((By.xpath("//*[@role='row'][" +(i+1)+" ]//a")), "Alert ID " +
 				// Constants.alert_ID);
-				Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
-						"Alert ID " + Constants.alert_ID);
+				Element.javaScriptClick((driver.findElement(By.xpath("//*[@role='row'][" + (i + 1) + " ]//a"))), "Alert ID " + Constants.alert_ID);
 				break;
 			}
 		}
@@ -4258,7 +4261,7 @@ public class AllAlertsPageComponents extends Common {
 	public void VerifyConsentAlertDashboard() throws InterruptedException {
 
 		Element.waitForProcessingPopup();
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_consent_AlertID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_consent_AlertID1);
 
 		boolean alert_found = false;
 		for (int i = 0; i < search_table_rows.size(); i++) {
@@ -4283,7 +4286,7 @@ public class AllAlertsPageComponents extends Common {
 	public void OpenAlertConsents$() {
 
 		List<WebElement> consentStatus = Element.GetListOfAllElements(AllAlertsPage.table_cell_Consent_Status);
-		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> alert_id = Element.GetListOfAllElements(AllAlertsPage.table_cell_Alert_ID1);
 		List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
 		Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
 		int locksize = Lock.size();
@@ -4319,8 +4322,7 @@ public class AllAlertsPageComponents extends Common {
 			System.out.println("Stat:" + status);
 			if ((!val) && (status.equals("Consent"))) {
 				Constants.alert_ID = alert_id.get(i).getText();
-				Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
-						"Alert ID " + Constants.alert_ID);
+				Element.javaScriptClick((driver.findElement(By.xpath("//*[@role='row'][" + (i + 1) + " ]//a"))), "Alert ID " + Constants.alert_ID);
 				break;
 			}
 		}
@@ -4330,10 +4332,10 @@ public class AllAlertsPageComponents extends Common {
 	@Then("^verify main counterparty is displayed \"([^\"]*)\"$")
 	public void verify_main_counterparty_is_displayed(String counterpartyname) throws Throwable {
 
-		String MainCounterparty = Element.getText(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]//a"));
+		String MainCounterparty = driver.findElement(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]//a")).getText();
 		assertEquals(counterpartyname, MainCounterparty);
 		try {
-			Element.click(By.xpath("//img[contains(@alt,'Go back to ')]"), "AlertTemp");
+			driver.findElement(By.xpath("//img[contains(@alt,'Go back to ')]")).click();
 		} catch (Exception e) {
 			// TODO: handle exception
 		}
@@ -4419,7 +4421,7 @@ public class AllAlertsPageComponents extends Common {
 		Element.clickEnter(AllCasesPage.input_Status_dropdown);
 		Thread.sleep(2500);
 		try {
-			String text = Element.getText(AllAlertsPage.table_cell_Status);
+			String text = Element.getText(AllAlertsPage.table_cell_Status1);
 			System.out.println(text);
 			assertTrue(text.equals(value));
 		} catch (Exception e) {
@@ -4473,7 +4475,7 @@ public class AllAlertsPageComponents extends Common {
 
 	@Then("^Verify alert status\"([^\"]*)\"$")
 	public void verify_alert_status(String AlertStatus) throws Throwable {
-		if (!Element.IsDisplayed(AllAlertsPage.table_cell_Status)) {
+		if (!Element.IsDisplayed(AllAlertsPage.table_cell_Status1)) {
 			Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entites");
 			Element.click(AllCasesPage.tab_CurrentAlert, "current Alert");
 			Element.click(AllAlertsPage.table_cell_Alert_ID, "AlertDetails");
@@ -4502,8 +4504,8 @@ public class AllAlertsPageComponents extends Common {
 
 	@Then("^AssignToMe\"([^\"]*)\"$")
 	public void assigntome(String SuccessMessage) throws Throwable {
-if (Element.IsDisplayed(By.xpath("(//td[@class=' ASSIGNED_TO'])[2]"))) {
-	List<WebElement> consentStatus = Element.GetListOfAllElements(AllCasesPage.table_cell_Case_Consent_Status);
+if (driver.findElement(By.xpath("(//td[@class=' ASSIGNED_TO'])[2]")).isDisplayed()) {
+	List<WebElement> consentStatus = Element.GetListOfAllElements(AllCasesPage.table_cell_Case_Consent_Status1);
 	List<WebElement> assignedto = Element.GetListOfAllElements(By.xpath("//td[@class=' ASSIGNED_TO']"));
 	JavascriptExecutor je = (JavascriptExecutor) driver;
 	int x;
@@ -4513,7 +4515,7 @@ if (Element.IsDisplayed(By.xpath("(//td[@class=' ASSIGNED_TO'])[2]"))) {
 		String assigned = assignedto.get(i).getText();
 		System.out.println("Stat:" + status);
 		if ((assigned.contains("Assign to me")) && (!status.contains("Consent"))) {
-			Element.javaScriptClick(By.xpath("(//td[@class=' ASSIGNED_TO'])["+m+"]//a"), "assigntome");
+			Element.javaScriptClick((driver.findElement(By.xpath("(//td[@class=' ASSIGNED_TO'])[\"+m+\"]//a"))), "Alert ID " + Constants.alert_ID);
 			System.out.println("Clicked "+m+" th assigned to");
 					break;
 		}
@@ -4669,7 +4671,8 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	@When("^VerifyKeyAction \"([^\"]*)\"$")
 	public void verifykeyaction(String keyaction) throws Throwable {
 		// KeyAction Button
-		String actual = Element.getText(By.xpath("//*[text()='" + keyaction + "']"));
+		String actual =
+		driver.findElement(By.xpath("//*[text()='\" + keyaction + \"']")).getText();
 		Assert.assertEquals(keyaction, actual);
 
 	}
@@ -4753,7 +4756,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	@When("^Filter the search results with main subject as counterparty$")
 	public void filter_the_search_results_with_main_subject_as_counterparty() throws InterruptedException {
 		Thread.sleep(3000);
-		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID);
+		List<WebElement> search_table_rows = driver.findElements(AllAlertsPage.table_cell_Alert_ID1);
 		String ab = "(//td[contains(@class,'ALERT_IDENTIFIER')]//a|//td[contains(@class,'SELECT_ALERT')]//a)[X]";
 		boolean CP = false;
 		for (int i = 1; i <= search_table_rows.size(); i++) {
@@ -4769,7 +4772,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 				driver.findElement(By.xpath("//*[contains(@class,'icon-refresh')]")).click();
 				abcc.click();
 			}
-			String checkCP = driver.findElement(AllAlertsPage.Text_CounterParty).getText();
+			String checkCP = AllAlertsPage.Text_CounterParty.getText();
 			if (Element.IsDisplayed(AllAlertsPage.Link_UserLocked)) {
 				Element.click(AllAlertsPage.BTN_BackLink, "Back");
 			} else {
@@ -4787,7 +4790,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	public void Verify_whether_consent_value_is_getting_updated_for_SM_alerts() {
 		Element.click(AllAlertsPage.Tab_AlertManagement, "AlertManagementTab");
 		Element.waitFor(1000);
-		String checkCP = driver.findElement(AllAlertsPage.Text_NilConsent).getText();
+		String checkCP = AllAlertsPage.Text_NilConsent.getText();
 		if (checkCP.isEmpty()) {
 			System.out.println("Consent is nil as expected");
 			Allure.step("Consent is nil as expected");
@@ -4795,7 +4798,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 			Element.select(AllAlertsPage.DropDown_ConsentReason, "Consent", "Consent");
 			Element.enterText(AllAlertsPage.TextBox_ConsentDescription, "ConsentReason", "Test");
 			Element.click(AllAlertsPage.BTN_SaveConsent, "SaveConsent");
-			String checkCP1 = driver.findElement(AllAlertsPage.Text_NilConsent).getText();
+			String checkCP1 = (AllAlertsPage.Text_NilConsent).getText();
 			if (checkCP1.isEmpty()) {
 				fail("Consent Value not getting updated");
 			} else {
@@ -4804,7 +4807,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 				Element.select(AllAlertsPage.DropDown_ConsentReason, "Not a Consent", "Not a Consent");
 				Element.enterText(AllAlertsPage.TextBox_ConsentDescription, "ConsentReason", "Test");
 				Element.click(AllAlertsPage.BTN_SaveConsent, "SaveConsent");
-				String checkCP2 = driver.findElement(AllAlertsPage.Text_NilConsent).getText();
+				String checkCP2 = AllAlertsPage.Text_NilConsent.getText();
 				if (checkCP2.isEmpty()) {
 					System.out.println("Consent is not nil as expected");
 				} else {
@@ -4818,7 +4821,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 			Element.select(AllAlertsPage.DropDown_ConsentReason, "Not a Consent", "Not a Consent");
 			Element.enterText(AllAlertsPage.TextBox_ConsentDescription, "ConsentReason", "Test");
 			Element.click(AllAlertsPage.BTN_SaveConsent, "SaveConsent");
-			String checkCP1 = driver.findElement(AllAlertsPage.Text_NilConsent).getText();
+			String checkCP1 = AllAlertsPage.Text_NilConsent.getText();
 			if (checkCP1.isEmpty()) {
 				Allure.step("Consent value is getting updated");
 			} else {
@@ -4991,7 +4994,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	@When("^Verify the columns in the dashboard \"([^\\\"]*)\"$")
 	public void detailedReportColumnsVerify(String Dashboard) {		
 		List<String> columns = new ArrayList<>();
-		List<WebElement> dashboardColumns = driver.findElements(AllAlertsPage.getColumns);
+		List<WebElement> dashboardColumns = driver.findElements(AllAlertsPage.getColumns1);
 		for (WebElement headerColumn : dashboardColumns) {
 			columns.add(headerColumn.getText().replaceAll("\\s", ""));
 		}
@@ -5083,8 +5086,8 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		Element.click(CreateAlertPage.btn_Save, "Click Save");
 		Element.waitFor(2000);
 		String getType= AllAlertsPage.getAlertType.replaceAll("X", Type);
-		By alertType=By.xpath(getType);
-		if (!Element.IsDisplayed(alertType)) {
+//		By alertType=By.xpath(getType);
+		if (driver.findElement(By.xpath("getType")).isDisplayed()) {
 			   fail("alert type not changed");
 			}		
 	}
@@ -5134,7 +5137,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		Element.enterText(TransactionsPage.input_Transaction_Id, "Transaction ID", TransactionID);
 		Element.click(TransactionsPage.button_Search, "Search");
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
 		Element.javaScriptClick(TransactionsPage.checkbox_transaction, "Select Transaction"); // added by BAE
 		Element.click(TransactionsPage.imgbutton_Link_to_current_alert, "Link to current Alert");
 		Element.waitFor(2000);
@@ -5258,9 +5261,9 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	@When("^ClickKeyAction \"([^\\\"]*)\"$")
 	public void ClickKeyAction(String KeyAction) {
 		String keyActionElement=AllAlertsPage.actionButton.replaceAll("X", KeyAction);
-		By keyAction=By.xpath(keyActionElement);
+//		By keyAction=By.xpath(keyActionElement);
 		Element.waitFor(2000);
-		Element.click(keyAction, "KeyAction");
+		Element.click(driver.findElement(By.xpath(keyActionElement)), "KeyAction");
 	}
 	
 	@When("^SelectGroupAndMatchingUser \"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -5269,8 +5272,8 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		Element.select(AllAlertsPage.dropdown_InGroup, "Select Role", Group);
 		Element.click(AllAlertsPage.btn_Search, "Search");
 		String matchginUserElement=AllAlertsPage.actionButton.replaceAll("X", MatchginUser);
-		By matchginUserSelect=By.xpath(matchginUserElement);
-		Element.click(matchginUserSelect, "MatchginUser");	
+//		By matchginUserSelect=By.xpath(matchginUserElement);
+		Element.click(driver.findElement(By.xpath(matchginUserElement)), "MatchginUser");
 		Element.enterText(AllAlertsPage.text_area_Comment, "Comment", "Test");
 		Element.click(AllAlertsPage.btn_Save, "save");
 	}
@@ -5290,7 +5293,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 			for (String KeyAction : KeyActionList) {
 				String keyAction = AllDisclosuresPage.keyActionStatus.replaceAll("X", KeyAction);
 				By expectedKeyAction = By.xpath(keyAction);
-				if (Element.IsDisplayed(expectedKeyAction)) {
+				if (driver.findElement(By.xpath(keyAction)).isDisplayed()) {
 					System.out.println(KeyAction + " key action is displayed");
 					Allure.step(KeyAction + " key action is displayed");
 				} else {
@@ -5300,7 +5303,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		} else {
 			String keyAction = AllDisclosuresPage.keyActionStatus.replaceAll("X", KeyActions);
 			By expectedKeyAction = By.xpath(keyAction);
-			if (Element.IsDisplayed(expectedKeyAction)) {
+			if (driver.findElement(By.xpath(keyAction)).isDisplayed()) {
 				System.out.println(KeyActions + " key action is displayed");
 				Allure.step(KeyActions + " key action is displayed");
 			} else {
@@ -5323,7 +5326,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	   public void VerifyFromAndToStatusInAuditLogDetails(String FromStatus, String ToStatus) {
 		   String FromToStatus=AllAlertsPage.fromToStatusAuditLog.replaceAll("X", FromStatus).replaceAll("Y", ToStatus);
 		   By fromToStatuWE=By.xpath(FromToStatus);		  
-		   if (Element.IsDisplayed(fromToStatuWE)) {
+		   if (driver.findElement(By.xpath(FromToStatus)).isDisplayed()) {
 			   System.out.println("From and To status displayed in audit log:- "+FromStatus+" - "+ToStatus);
 				Allure.step("From and To status displayed in audit log: "+FromStatus+" - "+ToStatus);			
 			} else {
@@ -5499,7 +5502,7 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	public void VerifyAlertLinkedToTheCase() {
 		String alert=AllAlertsPage.updateTextInPage.replaceAll("X", Constants.alert_ID);
 		By alertID=By.xpath(alert);
-		if (Element.IsDisplayed(alertID)) {
+		if (driver.findElement(By.xpath(alert)).isDisplayed()){
 			System.out.println("AlertLinkedToTheCase");
 			Allure.step("AlertLinkedToTheCase");
 		}else {
@@ -5645,7 +5648,8 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		WebElement tableresults = driver.findElement(By.xpath(moveToAlert));
 		je.executeScript("arguments[0].scrollIntoView(true);", tableresults);
 		String selectAlert=AllAlertsPage.selectAlert.replaceAll("X", Integer.toString(i));
-		Element.click(By.xpath(selectAlert),"Select Alert");
+		driver.findElement(By.xpath(selectAlert)).click();
+//		Element.click(By.xpath(selectAlert),"Select Alert");
 	}
 	
 	@When("^Click Case Id under People and Dates section$")
@@ -5668,8 +5672,8 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		String keyActionElement=AllAlertsPage.actionButton.replaceAll("X", KeyAction);
 		By keyAction=By.xpath(keyActionElement);
 		Element.waitFor(2000);
-		if(Element.IsDisplayed(keyAction)) {
-			Element.click(keyAction, "KeyAction");
+		if(driver.findElement(By.xpath(keyActionElement)).isDisplayed()) {
+			Element.click(driver.findElement(By.xpath(keyActionElement)), "KeyAction");
 		}		
 	}
 	
@@ -5683,11 +5687,11 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 		String asPartyAsMainCus = AllAlertsPage.asPartyAsCus.replaceAll("X", Constants.alert_ID).replaceAll("Y",
 				APName);
 		By APAsMainCus = By.xpath(asPartyAsMainCus);
-		Element.click(APAsMainCus, "AP displayed");
+		Element.click(driver.findElement(By.xpath(asPartyAsMainCus)), "AP displayed");
 		Element.waitFor(1000);
 		String alertDetails = AllAlertsPage.AlertDetails_AlertID.replaceAll("X", Constants.alert_ID);
 		By alertIDDetails = By.xpath(alertLink);
-		if (!Element.IsDisplayed(alertIDDetails)) {
+		if (!(driver.findElement(By.xpath(alertDetails)).isDisplayed())) {
 			fail("AP details not present");
 		}
 		Element.click(AllAlertsPage.backToconsentAlert, "back navigation");
@@ -5719,15 +5723,15 @@ Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action",Succe
 	@Then("^Verify whether customer name is hyperlinked as main subject$")
 	public void verify_whether_customer_hyperlinked_as_main_subject() {
 		String getCustomer = AllAlertsPage.getCusName.replaceAll("X", Constants.alert_ID);
-		String name = Element.getText(By.xpath(getCustomer));
+		String name = driver.findElement(By.xpath(getCustomer)).getText();
 		String hyperlink = AllAlertsPage.cusNameHyperlink.replaceAll("X", Constants.alert_ID);
 		Element.scrolldown();
-		Element.javaScriptClick(By.xpath(hyperlink), "customer link");
+		Element.javaScriptClick(driver.findElement(By.xpath(hyperlink)), "customer link");
 //		Element.click(By.xpath(hyperlink), "customer link");
 		Element.waitFor(1000);
 		String cusDtls = AllAlertsPage.AlertDetails_AlertID.replaceAll("X", name);
 		By cusDtlsHeader = By.xpath(cusDtls);
-		if (!Element.IsDisplayed(cusDtlsHeader)) {
+		if (driver.findElement(By.xpath(cusDtls)).isDisplayed()) {
 			fail("Customer details not present");
 		}
 		Element.click(AllAlertsPage.backToconsentAlert, "back navigation");

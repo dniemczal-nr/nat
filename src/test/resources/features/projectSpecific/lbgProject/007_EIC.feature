@@ -1,0 +1,2835 @@
+Feature: Validate the navigations of Netreveal application
+
+  @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
+  Scenario Outline: 1-MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Delete existing data after link
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Verify case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Verify case status "DAML Awaiting Decision"
+    And Logout
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID " "
+    And verify Status"Linked"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ConsentAssumed
+    Then Verify case status "DAML Granted - Reported and Closed"
+
+    Examples: 
+      | UserName      | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | Consent | CustomerType | DisclosureStatus           | SARID  | RequestDefence | CustomerName | CreatedBetween | AlertId | ReportingSortCode | SuccessMessage                         |
+      | l2invconsents | Test              | AML - Financial Markets | United Kingdom | Consent | Personal     | Portal Submission Required | 112233 | DAML           | Test         | 31/07/2016     |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
+  Scenario Outline: MVP linked Status Consents_2_Consent Granted_DAML Awaiting Decision to DAML Granted - Reported and Closed
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Verify case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Verify case status "DAML Awaiting Decision"
+    And Logout
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ConsentGranted
+    Then Verify case status "DAML Granted - Reported and Closed"
+
+    Examples: 
+      | Consent | UserName      | DisclosureStatus           | SARID  | CustomerType | CustomerName | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         | AlertOrgUnit   | RequestDefence |
+      | Consent | l2invconsents | Portal Submission Required | 112233 | Personal     | Test         | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. | United Kingdom | DAML           |
+
+  @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
+  Scenario Outline: MVP linked Status Consents_3_Consent Assumed_DAML in Moratorium to DAML Granted - Reported and Closed
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Verify case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Verify case status "DAML Awaiting Decision"
+    And ConsentRefused
+    Then Verify case status "DAML in Moratorium"
+    And Logout
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ConsentAssumed
+    Then Verify case status "DAML Granted - Reported and Closed"
+
+    Examples: 
+      | Consent | UserName      | DisclosureStatus           | SARID  | CustomerType | CustomerName | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         | RequestDefence | AlertOrgUnit  |
+      | Consent | l2invconsents | Portal Submission Required | 112233 | Personal     | Test         | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. | DAML           | United Kingom |
+
+  @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
+  Scenario Outline: MVP linked Status Consents_4_Consent Granted_DAML in Moratorium to DAML Granted - Reported and Closed
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Delete existing data after link
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Verify case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Verify case status "DAML Awaiting Decision"
+    And ConsentRefused
+    Then Verify case status "DAML in Moratorium"
+    And Logout
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ConsentGranted
+    Then Verify case status "DAML Granted - Reported and Closed"
+
+    Examples: 
+      | Consent | UserName      | SARID  | CustomerType | CustomerName | AlertTypeOrSubType      | RequestDefence | AlertId | ReportingSortCode | SuccessMessage                         | AlertOrgUnit   |
+      | Consent | l2invconsents | 112233 | Personal     | Test         | AML - Financial Markets | DAML           |         |            111111 | CFG-20009 - Workflow action completed. | United Kingdom |
+
+  @LBGAML-24829 @LBGAML-24124 @Sprint-108 @Regression
+  Scenario Outline: MVP linked Status Consents_4_Consent Granted_DAML in Moratorium to DAML Granted - Reported and Closed
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<Name>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Verify case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Verify case status "DAML Awaiting Decision"
+    And ConsentRefused
+    Then Verify case status "DAML in Moratorium"
+    And Logout
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And OrderReceived
+    Then Verify case status "Order Received - Reported and Closed"
+
+    Examples: 
+      | Consent | RequestDefence | UserName      | SARID  | CustomerType | Name | CreatedBetween | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         | AlertOrgUnit   |
+      | Consent | DAML           | l2invconsents | 112233 | Personal     | Test | 31/07/2016     | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. | United Kingdom |
+
+  @LBGAML-24830 @LBGAML-24123 @Sprint-108 @Regression
+  Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
+    Given User logs into Netreveal Application"l1investigatoruk"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And RequestCloseCase "<Name>","<Groups>"
+    And VerifyAssignedTo "<Name1>"
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    And Logout
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    And Verify the Case Audit Details"Close","","","<Name1>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
+
+    Examples: 
+      | Name | Groups                      | Name1          | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertOrgUnit   | AlertId | ReportingSortCode | SuccessMessage                         |
+      |      | GG_NetReveal_UK_Team_Leader | Team Leader UK | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | United Kingdom |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24830 @LBGAML-24123 @Sprint-108 @Regression
+  Scenario Outline: MVP - Linked Status Closed_2_l2investigatoruk_Close_UnderInvestigation to Closed_Reopen
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And CloseAlert
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    And Logout
+    Given User logs into Netreveal Application"TeamManagerUK"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    #And ReopenCase "Test","<SuccessMessage>"
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    And verify Status"Linked"
+    And Verify the Case Audit Details"Close","","","","Closed","Under Investigation",""
+
+    Examples: 
+      | Alert_Description | Name | Groups                      | Name1          | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertOrgUnit   | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Test              |      | GG_NetReveal_UK_Team_Leader | Team Leader UK | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | United Kingdom |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
+    Given User logs into Netreveal Application PP L2UKUser
+    When MyOpenAlert Status "Linked DAML Reported - No Exits"
+    And MyOpenAlert Status "Linked DAML Reported - Exits"
+    And MyOpenAlert Status "Linked Closed - Exits"
+    And MyOpenAlert Status "Linked Closed - No Exits"
+    And MyOpenAlert Status "Linked Reported - No Exits"
+    And MyOpenAlert Status "Linked Reported - Exits"
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
+    Given User logs into Netreveal Application PP L2UKUser
+    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
+    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning – DAML Granted"
+    And MyOpenCases Status "Closed - No Exits"
+    And MyOpenCases Status "Closed - Exits"
+    And MyOpenCases Status "Reported and Closed - No Exits"
+    And MyOpenCases Status "Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
+    And MyOpenCases Status "Customer Management Decisioning - Reported"
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario Outline: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomer"<CustomerID>","<CustomerType>"
+    Then MyOpenAlert Status "Linked DAML Reported - No Exits"
+    And MyOpenAlert Status "Linked DAML Reported - Exits"
+    And MyOpenAlert Status "Linked Closed - Exits"
+    And MyOpenAlert Status "Linked Closed - No Exits"
+    And MyOpenAlert Status "Linked Reported - No Exits"
+    And MyOpenAlert Status "Linked Reported - Exits"
+
+    Examples: 
+      | CustomerID     | CustomerType |
+      | UT_CUS_018_REF | Personal     |
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario Outline: MVP - Inactive Status Granted_2_Home Page > My Open Cases
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomer"<CustomerID>","<CustomerType>"
+    Then MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
+    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning – DAML Granted"
+    And MyOpenCases Status "Closed - No Exits"
+    And MyOpenCases Status "Closed - Exits"
+    And MyOpenCases Status "Reported and Closed - No Exits"
+    And MyOpenCases Status "Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
+    And MyOpenCases Status "Customer Management Decisioning - Reported"
+
+    Examples: 
+      | CustomerID     | CustomerType |
+      | UT_CUS_018_REF | Personal     |
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    And MyOpenAlert Status "Linked DAML Reported - No Exits"
+    And MyOpenAlert Status "Linked DAML Reported - Exits"
+    And MyOpenAlert Status "Linked Closed - Exits"
+    And MyOpenAlert Status "Linked Closed - No Exits"
+    And MyOpenAlert Status "Linked Reported - No Exits"
+    And MyOpenAlert Status "Linked Reported - Exits"
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyCasesAndMyActiveCases
+    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
+    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning – DAML Granted"
+    And MyOpenCases Status "Closed - No Exits"
+    And MyOpenCases Status "Closed - Exits"
+    And MyOpenCases Status "Reported and Closed - No Exits"
+    And MyOpenCases Status "Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
+    And MyOpenCases Status "Customer Management Decisioning - Reported"
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_1_Home Page > My Open Alerts
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And MyOpenAlert Status "Linked DAML Reported - No Exits"
+    And MyOpenAlert Status "Linked DAML Reported - Exits"
+    And MyOpenAlert Status "Linked Closed - Exits"
+    And MyOpenAlert Status "Linked Closed - No Exits"
+    And MyOpenAlert Status "Linked Reported - No Exits"
+    And MyOpenAlert Status "Linked Reported - Exits"
+    Then verify MyOpenAlert Status dropdown values
+
+  @LBGAML-24831 @LBGAML-23985 @Sprint-108 @Regression
+  Scenario: MVP - Inactive Status Granted_2_Home Page > My Open Cases
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    When MyOpenCases Status "DAML Granted - Reported and Closed - No Exits"
+    And MyOpenCases Status "DAML Granted - Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning - DAML Granted"
+    And MyOpenCases Status "Closed - No Exits"
+    And MyOpenCases Status "Closed - Exits"
+    And MyOpenCases Status "Reported and Closed - No Exits"
+    And MyOpenCases Status "Reported and Closed - Exits"
+    And MyOpenCases Status "Customer Management Decisioning - Not Reported"
+    And MyOpenCases Status "Customer Management Decisioning - Reported"
+    Then verify MyOpenCases Status dropdown values
+
+  #@LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
+  Scenario Outline: MVP - Manage Customer Action_03_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And CustomerDecisionComplete(AllMaintained)
+    And Verify the Case Audit Details"Customer Decision Complete (All Maintained)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - No Exits","Customer review complete"
+    And Verify the Alert Audit Details"Customer Decision Complete (All Maintained)","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","Linked","Linked Closed - No Exits","Customer review complete"
+
+    Examples: 
+      | AlertTypeOrSubType      | AlertDescription | AlertOrgUnit   | CaseClosing_Reason     | ReportingSortCode | SuccessMessage                         |
+      | AML - Financial Markets | Test             | United Kingdom | Investigation Complete |            111111 | CFG-20009 - Workflow action completed. |
+
+  #@LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
+  Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    When CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And verify Status"Linked"
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And Verify the Case Audit Details"Customer Decision Complete (At Least 1 Exit)","","Customer Decision Complete. User Comment: Testing Practice","L2 Investigator UK","Customer Management Decisioning - Not Reported","Closed - Exits","Customer review complete"
+    And Verify the Alert Audit Details"Link to New Case","Customer Decision of Case Complete. User Comment: Testing Practice","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
+
+    Examples: 
+      | AlertDescription | CaseClosing_Reason     | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Test             | Investigation Complete | AML - Financial Markets |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
+  Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details"Daml"
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID "<AlertId>"
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting Decision"
+    And Logout
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachByCaseIDandVerify "<AlertId>"
+    And ConsentAssumed
+    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And verify Status"Linked"
+
+    #And CustomerDecisionComplete(No exits)
+    #Then verify Case status "DAML Granted - Reported and Closed - No Exits"
+    #And verify Status"Linked DAML Reported - No Exits"
+    #Then Verify the Case Audit"Customer Decision Complete (All Maintained)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","DAML Granted - Reported and Closed - No Exits","Customer review complete"
+    #And Verify the Alert Audit Details"Customer Decision Complete (No Exit)","Customer Decision of Case Complete. User Comment: Testing Practice","LBG Developer","Linked","Linked DAML Reported - No Exits","Customer review complete"
+    Examples: 
+      | Consent | AlertOrgUnit   | AlertDescription | SARID  | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Consent | United Kingdom | Testing Practice | 123213 | Personal     | AutomationTest2 | AML - Financial Markets |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24125 @LBGAML-24828 @Sprint-108 @Regression
+  Scenario Outline: MVP - Manage Customer Action_01_Closed_Customer Management Decisioning - Not Reported to Closed - No Exits
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<AlertDescription>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details"DAML"
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting"
+    And Logout
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachByCaseIDandVerify ""
+    And ConsentAssumed
+    Then verify Case status "DAML Granted - Reported and Closed"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And verify Status"Linked"
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    And verify Status"Linked"
+    Then Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)","Customer Decision Complete. User Comment:","Testing Practice","LBG Developer","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete – Exit"
+    And Verify the Alert Audit Details"Link to New Case","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","To Be Investigated"
+
+    Examples: 
+      | Consent | CustomerType | AlertDescription | AlertOrgUnit   | CustomerName    | AlertTypeOrSubType      | SARID  | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Consent | Personal     | Testing Practice | United Kingdom | AutomationTest2 | AML - Financial Markets | 123123 |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24833 @LBGAML-23311 @LBGAML-23686 @Sprint-108 @Sprint-111 @Regression
+  Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision - Disclosed_1_Reported and Closed
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "" and AssignedTo "<user1>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details""
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then Verify Disclosure Status"Reported and Closed"
+    And Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachByCaseIDandVerify ""
+    And OpenCase
+    And ManageCustomers
+    And Verify"<SuccessMessage>"is displayed
+    And Verify the Case Audit Details"Manage Customer(s)","SAR ID updated. User Comment","","L2 Investigator UK","Reported and Closed","Customer Management Decisioning","Other"
+    And Verify the Alert Audit Details"Link to New Case","","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
+
+    Examples: 
+      | SARID  | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         | AlertOrgUnit   |
+      | 112233 | Personal     | AutomationTest2 | AML - Financial Markets |         |            111111 | CFG-20009 - Workflow action completed. | United Kingdom |
+
+  #Below tc modified so no need below scenario
+  @LBGAML-24833 @LBGAML-23686 @Sprint-108 @Sprint-111
+  Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision - Disclosed_5_LegacyCase_DAML Granted - Reported and
+    Given User logs into Netreveal Application"<username>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByStatus "<CreatedBetween>","<Active>","Linked DAML Reported"
+    #And SearchAlertByAlertID "A2303001380"
+    And OpenCaseConsent
+    And ManageCustomers
+    Then Verify"<Message>"is displayed
+
+    Examples: 
+      | Message                                                                        | username         | DisclosureStatus      | Active   |
+      | This is a legacy Case and is not eligible for the Customer Management workflow | l2invconsents    | 01/03/2023-18/05/2023 | Inactive |
+      | This is a legacy Case and is not eligible for the Customer Management workflow | l2investigatoruk | 01/03/2023-18/05/2023 | Inactive |
+
+  @LBGAML-24836 @LBGAML-23683 @Sprint-108 @Regression
+  Scenario Outline: Workflow - MVP HRCM Creation_1_Alert_To Be Investigated_Manage Customers
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    And LinkAssociatedPartyToAlert "<CustomerName>","","<SuccessMessage>"
+    Then CreateCase-ManageCustomers
+    And Verify"<message>"is displayed
+    When UpdateConsent "Not a Consent"
+    And CreateCase-ManageCustomers
+    And Verify the Case Audit"Create Case - Manage Customer","Case progressed to Customer Management.","","l2invconsents l2invconsents","<FromStatus>","<ToStatus>","<Reason>"
+    And Verify the Alert Audit Details"Create Case - Manage Customer","Change alert status to Linked","l2invconsents l2invconsents","To Be Investigated","Linked","Alert to progress directly to Customer Management"
+
+    Examples: 
+      | Consent | Reason                                            | ToStatus                                       | FromStatus                                     | message                                                                                          | CustomerName | AlertTypeOrSubType      | Alert_Description | AlertOrgUnit   | ReportingSortCode | SuccessMessage                         |
+      | Consent | Alert to progress directly to Customer Management | Customer Management Decisioning - Not Reported | Customer Management Decisioning - Not Reported | The Alert is marked as Consent or Consent - Pre-Event and cannot progress to Customer Management | Test         | AML - Financial Markets | Testing Practice  | United Kingdom |            111111 | CFG-20009 - Workflow action completed. |
+
+  #--------------------->Author Prasanth BAE
+  @LBGAML-24834 @LBGAML-23685 @TMENDURE-33823 @Regression @Sprint-109
+  Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_001 "status code
+    Given User logs into Netreveal Application lbgdev User
+    When Navigate To WorkflowConfigurator Workflows
+    And Filter Elements by "<ElementCode>"
+    And Navigate to Edit Status Code
+    Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
+
+    Examples: 
+      | ElementCode  | Appliction                                       | Application1                                     | Code         | Name                                           | ResourceKey                                                   |
+      | S_EIC_CA_001 | EIM Enhanced Investigation Capability 01 MVP LBG | EIM Enhanced Investigation Capability 01 MVP LBG | S_EIC_CA_001 | Customer Management Decisioning - Not Reported | status.CustomerManagementDecisioning_NotReported.resource-key |
+
+  #--------------------->Author Prasanth BAE
+  @LBGAML-24834 @LBGAML-23685 @TMENDURE-33823 @Sprint-109 @Regression
+  Scenario Outline: Workflow - Manage Customer Actions for " S_EIC_CA_002 "status code
+    Given User logs into Netreveal Application lbgdev User
+    When Navigate To WorkflowConfigurator Workflows
+    And Filter Elements by "<ElementCode>"
+    And Navigate to Edit Status Code
+    Then Verify "<Appliction>","<Application1>","<Code>","<Name>","<ResourceKey>" values
+
+    Examples: 
+      | ElementCode  | Appliction                                       | Application1                                     | Code         | Name                                       | ResourceKey                                                |
+      | S_EIC_CA_002 | EIM Enhanced Investigation Capability 01 MVP LBG | EIM Enhanced Investigation Capability 01 MVP LBG | S_EIC_CA_002 | Customer Management Decisioning - Reported | status.CustomerManagementDecisioning_Reported.resource-key |
+
+  #--------------------->Author Prasanth BAE
+  @LBGAML-24837 @LBGAML-23682 @Sprint-109 @Regression
+  Scenario: Workflow - MVP Inactive Statuses_1
+    Given User logs into Netreveal Application lbgdev User
+    When Navigate To WorkflowConfigurator Workflows
+    Then Verify "S_EIC_AL_003","Linked Closed - No Exits" available
+    And Verify "S_EIC_AL_004","Linked Closed - Exits" available
+    And Verify "S_EIC_AL_005","Linked Reported - No Exits" available
+    And Verify "S_EIC_AL_006","Linked Reported - Exits" available
+    And Verify "S_EIC_CA_003","Closed - No Exits" available
+    And Verify "S_EIC_CA_004","Closed - Exits" available
+    And Verify "S_EIC_CA_005","Reported and Closed - No Exits" available
+    And Verify "S_EIC_CA_006","Reported and Closed - Exits" available
+
+  #--------------------->Author Prasanth BAE
+  #pre-requisite
+  #Create two Alerts in status 'To Be Investigated' and link them to a new Case.
+  #Execute key action 'Close' to move case status to 'Closed'.
+  @LBGAML-24832 @LBGAML-23687 @TMENDURE-33821 @Sprint-109
+  Scenario Outline: As a MoSAIC user I want a new active status so that I can proceed from an AML decision to a Customer Relationship Decision
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachByCaseIDandVerify "<CaseId>"
+    And OpenCaseReadOnly
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    And Verify the Case Audit"Manage Customer(s)","Case progressed to Customer Management."," User Comment: Automation Test","L2 Investigator UK","Closed","Customer Management Decisioning - Not Reported","Case to progress to Customer Management"
+    And Navigate to Current Alerts tab
+    Then Verify alert status"<Status>"
+
+    Examples: 
+      | CaseId     | CaseClosing_Reason | SuccessMessage                         | Status |
+      | C230305764 |                    | CFG-20009 - Workflow action completed. | Linked |
+
+  #--------------------->Author Prasanth BAE
+  #Below scenario not applicable for as per new workflow
+  @LBGAML-24827 @LBGAML-24135 @TMENDURE-34789 @Sprint-109 @recheck
+  Scenario Outline: DAML status No Exits-1
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Delete existing data
+    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    And Create Disclosure
+    And ValidateReportingSource "111111"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details""
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Logout
+    Given User logs into Netreveal Application PP QACheckUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    When Update "<SARID>"
+    And ConsentAssumed
+    And ManageCustomers
+    And CustomerDecisionComplete(AllMaintained)
+    And QAReview
+    Then verify Case status "Case QA"
+    And Verify the Case Audit"QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - No Exits","Case QA","Selected for QA Review"
+    When ReopenCase "<CaseReopenReason>","<SuccessMessage>"
+    Then verify Case status "DAML Granted - Reported and Closed - No Exits"
+    And Verify the Case Audit"QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - No Exits","QA agree with decision"
+    Then Verify error msg for QA Review
+
+    Examples: 
+      | SARID  | CustomerType | CustomerName | Consent | CaseType         | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | 112233 | Personal     | Test         | Consent | AML - Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  #--------------------->Author Prasanth BAE
+  #Below scenario not applicable for as per new workflow
+  @LBGAML-24135 @TMENDURE-34789 @Sprint-109
+  Scenario Outline: DAML status No Exits-2
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Delete existing data
+    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"DAML"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    When Update "<SARID>"
+    Then verify Case status "DAML Requested"
+    When ConsentAssumed
+    Then verify Case status "DAML Granted - Reported And Closed"
+    When ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    When CustomerDecisionComplete(AllMaintained)
+    Then verify Case status "DAML Granted - Reported and Closed - No Exits"
+    When Logout
+    Given User logs into Netreveal Application PP QACheckUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseReadOnly
+    And QAReview
+    Then verify Case status "Case QA"
+    When ReopenCase "","<SuccessMessage>"
+    Then Verify the Case Audit"Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
+
+    Examples: 
+      | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | 112233 | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  #--------------------->Author Prasanth BAE
+  #Below scenario not applicable for as per new workflow
+  @LBGAML-24135-1 @TMENDURE-34789 @Sprint-109 @Regression
+  Scenario Outline: DAML status Exits-1
+    User logs into Netreveal Application PP Consent L2UKUser
+
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Delete existing data
+    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"DAML"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    When Update "<SARID>"
+    Then verify Case status "DAML Requested"
+    When ConsentAssumed
+    Then verify Case status "DAML Requested"
+    #When ManageCustomers
+    #Then verify Case status "Customer Management Decisioning - DAML Granted"
+    #When CustomerDecisionComplete(Atlease 1 Exit)
+    #Then verify Case status "DAML Granted - Reported and Closed - Exits"
+    When Logout
+    Given User logs into Netreveal Application"qauk"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseReadOnly
+    And QAReview
+
+    #Then verify Case status "Case QA"
+    #And Verify the Case Audit"QA Review","Select for QA Review","","QA UK","DAML Granted - Reported and Closed - Exits","Case QA","Selected for QA Review"
+    #When QACompleted
+    #Then verify Case status "DAML Granted - Reported and Closed - Exits"
+    #And Verify the Case Audit"QA Completed","Close Case "," Comments Entered: Automation Test","QA UK","Case QA","DAML Granted - Reported and Closed - Exits","QA agree with decision"
+    #Then Verify error msg for QA Review
+    Examples: 
+      | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | 112233 | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  #--------------------->Author Prasanth BAE
+  #Below scenario not applicable for as per new workflow
+  @LBGAML-24135 @TMENDURE-34789 @Sprint-109
+  Scenario Outline: DAML status Exits-2
+    User logs into Netreveal Application PP Consent L2UKUser
+
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And Delete existing data
+    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Add 1 new "Criminal/TerrorristProperty"  data and selected "Account" dropdown field
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting Decision"
+    When ConsentAssumed
+    Then verify Case status "DAML Granted - Reported And Closed"
+    When ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    When CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "DAML Granted - Reported and Closed - Exits"
+    When Logout
+    Given User logs into Netreveal Application"qauk"
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseReadOnly
+    And QAReview
+    Then verify Case status "Case QA"
+    When ReopenCase "","<SuccessMessage>"
+    Then Verify the Case Audit"Re-Open","Additional Information Received From Business","","QA UK","Case QA","Under Investigation","Additional Information Received"
+
+    Examples: 
+      | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | 112233 | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  #---------------Author Muthu BAE
+  @LBGAML-24798 @LBGAML-16209 @Sprint-109 @Regression
+  Scenario Outline: Column to indicate whether the alert is an Consents or Non Consents (Customer details screen)
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent1>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByAlertID ""
+    And AssignToMe"<SuccessMessage>"
+    Then verify consent "<Consent1>" and AssignedTo "<user>"
+    When UpdateConsent "<Consent>"
+    Then verify consent "<Consent>" and AssignedTo "<user1>"
+    And Logout
+
+    Examples: 
+      | AlertTypeOrSubType | AlertOrgUnit    | Alert_Description | Consent1            | user                        | Consent             | CustomerType | user1                       |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              | Consent             | l2invconsents l2invconsents | Consent - Pre Event | Non-Personal | l2invconsents l2invconsents |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              | Consent             | l2invconsents l2invconsents | Not a Consent       | Non-Personal | l2invconsents l2invconsents |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              | Consent - Pre Event | l2invconsents l2invconsents | Not a Consent       | Non-Personal | l2invconsents l2invconsents |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              | Consent - Pre Event | l2invconsents l2invconsents | Consent             | Non-Personal | l2invconsents l2invconsents |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              |                     | l2invconsents l2invconsents | Consent             | Non-Personal |                             |
+      | AML - Manual SAR   | Uniteed Kingdom | Test              |                     | l2invconsents l2invconsents | Consent - Pre Event | Non-Personal |                             |
+
+  #----------------------->Author Muthu BAE
+  @LBGAML-24412 @LBGAML-21003 @Sprint-109
+  Scenario Outline: Counterparty name is not displayed in alert description when Counterparty is updated as Main subject_1_Customer
+    Given User logs into Netreveal Application CBL2User
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And LinkCounterPartyToCase "<CounterPartyName>"
+    And MainActionButton "Link to Current Alert"
+    And MakeCounterpartyAsMain
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByAlertID "<AlertId>"
+    When ClickAssignToMeAndVerify "<SuccessMessage>"
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And verify main counterparty is displayed "<CounterPartyName>"
+
+    Examples: 
+      | AssociatedPartyFirstName | AssociatedPartyLastName | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
+      |                          |                         | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+
+  #-----------------------> Sprint-110 <--------------------------
+  #@LBGAML-23320 @TMENDURE-21670 @Sprint-110 @Regression @Analys
+  Scenario Outline: Workflow - Permissions Queue Subscribers - Team Leader UK -user
+    Given User logs into Netreveal Application PP AdminUserName
+    When NavigateToAdministationAndQueuingandRoutingAndManageSubscribers
+    And SearchforUsers "<UserName>","<InGroup>" in ManageSubscribers
+    Then verify matchinguser "<UserName>" is displayed
+    And subscribe "<QueueName>"
+    And unsubscribe "<QueueName>"
+
+    Examples: 
+      | UserName        | InGroup | QueueName        |
+      | Team Leader UK  |         | LBG Shared Queue |
+      | Team Leader IS  |         | LBG Shared Queue |
+      | Team Leader FIU |         | LBG Shared Queue |
+
+  #---------------------------------- Sprint-111 ------------------------------------------------#
+  #----------------------->Author Muthu BAE
+  @LBGAML-25615 @LBGAML-24277 @TMENDURE-34886 @Sprint-110 @Regression
+  Scenario Outline: Alert, case & disclosure details within one report_01_C&C_Category>AML Alerts 
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
+    #Then On summary tab verify "AML - Correspondent Banking","AML - Suspicious Activity",""link is fully displayed
+    And On Detailed View tab verify All Sections are displayed
+    And Logout
+
+    Examples: 
+      | Channel | DataSource | Category                                                    | Dimension    | Metric          | Series | GraphType  | Consent | CustomerType | CreatedBetween | CustomerID     | SuccessMessage                         | Bank_Sort_Code | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
+      | AML     | Alerts     | AML Alerts                                                  | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Alerts - Auto Source                                    | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             | SM         |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Alerts - Manual Source                                  | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts                                           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts - Auto Source                             | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts - Manual Source                           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts - last 6 months - Auto Source             | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts - last 6 months - Manual Source           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | AML Closed Alerts - last 6 months                           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Active AML Alerts                                           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Active AML Alerts - Auto Source                             | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Active AML Alerts - Manual Source                           | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Active Manual SAR Alerts                                    | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Auto Proving Alerts                                         | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Manual AML Alerts - Closed Within 28 Days                   | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Manual AML Alerts - Investigation Not Started Within 2 Days | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Manual AML Alerts - Investigation Started Within 2 Days     | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Manual AML Alerts - Not Closed Within 28 Day                | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+      | AML     | Alerts     | Manual AML alert                                            | Alert Status | Count of Alerts | Bar    | Chart: Bar |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
+  Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
+    Given User logs into Netreveal Application lbgbasichybrid User
+    When NavigateToGroupWorkAndAllCases
+    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
+    And OpenCase
+    Then verify cancel in CustomerDecisionComplete(AllMaintained)
+    And verify reason "<reason>"
+    When CustomerDecisionComplete(AllMaintained)
+
+    Examples: 
+      | reason                   | status                                         | SARID  | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Customer review complete | Customer Management Decisioning - Not Reported | 112233 | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+      | Customer review complete | Customer Management Decisioning - Reported     | 112233 | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
+  Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention-Case created from an Alert into the AML Decision workflow -1
+    Given User logs into Netreveal Application lbgbasichybrid User
+    When NavigateToGroupWorkAndAllCases
+    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<status>","<Active>"
+    And OpenCaseConsent
+    Then verify cancel in CustomerDecisionComplete(AllMaintained)
+    And verify reason "<reason>"
+    When CustomerDecisionComplete(AllMaintained)
+    And Logout
+
+    Examples: 
+      | Customer review complete | Customer Management Decisioning - DAML Granted | 112233 | Personal | AutomationTest2 | UT_CUS_018_REF | 31/07/2016 | AML - Financial Markets | AML - Correspondent Banking |  | 111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24284 @TMENDURE-34885 @Sprint-108 @Regression
+  Scenario Outline: Differentiation of cases within workflow and Update to No Exits Action naming Convention - Command and Control Reports-5
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases HRCM","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Cases MI Reports","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","Disclosure Cases","<Category>","Case Status","Count of Cases","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+
+    Examples: 
+      | Channel | DataSource | Category   | Dimension    | Metric          | Series | GraphType | Consent | CustomerType | CreatedBetween | CustomerID     | SuccessMessage                         | Bank_Sort_Code | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
+      | AML     | Alerts     | AML Alerts | Alert Status | Count of Alerts | Bar    |           |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+
+  ##--------------------------- Sprint-111 ---------------------------
+  #####Author Prasanth
+  @LBGAML-24364-1 @TMENDURE-35273 @Sprint-111 @Regression
+  Scenario Outline: MVP - Linked Status Reported and closed - JED -2-Auto Update URN action
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "Test",""
+    And Delete existing data after link
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details""
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then Verify Disclosure Status"Submitted"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "AML Decision Complete - Reported and Closed"
+    And CustomerManagementNotReviewed
+    And verify Status"Linked-Reported"
+    And Verify the Alert Audit Details"<Action>","Customer Management not reviewed. User Comment: Automation Test","LBG Developer","Linked","Linked-Reported","Customer review not completed"
+    And Logout
+
+    #Given User logs into Netreveal Application"QAUK"
+    #When NavigateToGroupWorkAndAllCases
+    #And SeachCaseByStatusAndVerify "","Linked"
+    #And ReOpenAlert
+    #And Verify the Alert Audit Details"<Action>","Customer Management not reviewed. User Comment: Automation Test","","Linked","Linked Reported","Customer review not completed – referred to other Business Unit"
+    Examples: 
+      | AlertOrgUnit   | Alert_Description | Action                           | Consent | DisclosureStatus           | SARID  | CustomerType | CustomerName    | CustomerID1    | CreatedBetween | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
+      | United Kingdom | Test              | Customer Management not Reviewed |         | Portal Submission Required | 112233 | Personal     | AutomationTest2 | UT_CUS_018_REF | 31/07/2016     | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24688 @LBGAML-35456 @Sprint-111 @Regression @retest
+  Scenario Outline: Unassign Cases after AML Decisioning_2_Closed
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<AlertName>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    And Logout
+    Given User logs into Netreveal Application lbgbasichybrid User
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByAlertID "<AlertId>"
+    And OpenCase
+    And CustomerDecisionComplete(AllMaintained)
+
+    Examples: 
+      | AlertName | AlertOrgUnit   | AlertTypeOrSubType      | CaseClosing_Reason     | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Test      | United Kingdom | AML - Financial Markets | Investigation Complete |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24688 @LBGAML-35456 @Sprint-111 @Regression
+  Scenario Outline: Unassign Cases after AML Decisioning_1_Reported and Closed
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Name>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details"<DAML>"
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "123123"
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And ConsentAssumed
+    #And ManageCustomers
+    And Logout
+
+    Examples: 
+      | Name | DAML | UserName         | Consent | AlertOrgUnit   | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Test | DAML | l2invconsents    | Consent | United Kingdom | Personal     | AutomationTest2 | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+      | Test |      | l2investigatoruk |         | United Kingdom | Personal     | AutomationTest2 | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  #----------------------->Author Muthu BAE
+  @LBGAML-24685 @TMENDURE-35453 @Sprint-111 @Regression
+  Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2"Pending Sign Off"
+    Given User logs into Netreveal Application lbgbasichybrid User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
+    And OpenCase
+    Then verify "<Reason>" Reason is present
+    And verify PendingSignOff Cancel Button
+    When PendingSignOff
+    Then verify Case status "Pending Sign Off"
+    And Verify the Case Audit Details"Pending Sign Off","","","LBG Developer","<status>","Pending Sign Off","<Reason>"
+    Then verify "Sign Off Completed" Reason is present
+    And verify SignOffCompleted Cancel Button
+    When SignOffCompleted
+    Then verify Case status "<status>"
+    And Verify the Case Audit Details"Sign Off Completed","","","LBG Developer","Pending Sign Off","<status>","Sign Off Completed"
+    And Logout
+
+    Examples: 
+      | status                                         | Reason                                           | AlertId | CreatedBetween | SuccessMessage                         |
+      | Customer Management Decisioning - Reported     | Pending Sign Off - moving Case to Pending Status |         | 01/03/2023     | CFG-20009 - Workflow action completed. |
+      | Customer Management Decisioning - Not Reported | Pending Sign Off - moving Case to Pending Status |         | 01/03/2023     | CFG-20009 - Workflow action completed. |
+
+  #----------------------->Author Muthu BAE
+  @LBGAML-24685-1 @TMENDURE-35453 @Sprint-111 @Regression
+  Scenario Outline: Pending Sign off State - Customer Management Decisioning -Not Reported-2 "Pending Sign Off"
+    Given User logs into Netreveal Application lbgbasichybrid User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
+    And OpenCaseConsent
+    Then verify "<Reason>" Reason is present
+    And verify PendingSignOff Cancel Button
+    When PendingSignOff
+    Then verify Case status "<keyAction>"
+    And Verify the Case Audit Details"<keyAction>","","","LBG Developer","<status>","<keyAction>","<Reason>"
+    Then verify "Sign Off Completed" Reason is present
+    And verify SignOffCompleted Cancel Button
+    When SignOffCompleted
+    Then verify Case status "<status>"
+    And Verify the Case Audit"<keyAction1>","","","LBG Developer","<keyAction>","<status>","<keyAction1>"
+
+    Examples: 
+      | keyAction        | keyAction1         | status                                         | CreatedBetween | Reason                                           |
+      | Pending Sign Off | Sign Off Completed | Customer Management Decisioning - DAML Granted | 01/01/2023     | Pending Sign Off - moving Case to Pending Status |
+
+  @LBGAML-24687 @TMENDURE-35455 @Sprint-111 @Regression
+  Scenario Outline: No Customer Management at Time actions- -AML decisioning Complete-closed-DAML Granted Reported and closed-4
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"DAML"
+    When Validate Defence Request Details"DAML"
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then verify Case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And ConsentAssumed
+    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And verify CustomerManagementNotReviewed button
+    And verify CustomerManagementNotReviewed dropdown values and cancel
+    When CustomerManagementNotReviewed
+    Then verify Case status "DAML Granted - Reported And Closed"
+    And Verify the Case Audit Details"<Action>","<Action>.User Comment:","Testing Practice","LBG Developer","AML Decision Complete - DAML Granted - Reported and Closed","DAML Granted - Reported and Closed","Customer review not completed"
+    And Verify the Alert Audit Details"<Action>","<Action>.User Comment:","LBG Developer","Linked","Linked DAML Reported","Customer review not completed"
+    And Logout
+
+    Examples: 
+      | Action                           | Consent | Alert_Description | AlertOrgUnit   | DisclosureStatus           | SARID  | CustomerType | CustomerName    | AlertTypeOrSubType      | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Customer Management not Reviewed | Consent | Testing Practice  | United Kingdom | Portal Submission Required | 112233 | Personal     | AutomationTest2 | AML - Financial Markets | AML - Correspondent Banking |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  ###-----------------------------------------------------------------------##
+  ###------------------------ Sprint - 112 ---------------------------------##
+  ###-----------------------------------------------------------------------##
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
+  Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","LBG Developer","Customer Management Decisioning - Not Reported","Customer Management Decisioning - Not Reported Pending Exit","Customer review complete – Exit"
+    And verify ExitConfirmed dropdown values and cancel
+    And ExitConfirmed
+    Then verify Case status "Closed - Exits"
+    And Verify the Case Audit"Exit Confirmed","","","","Customer Management Decisioning - Not Reported Pending Exit","Closed - Exits","Other"
+
+    Examples: 
+      | CaseClosing_Reason     | Alert_Description | AlertOrgUnit   | AlertTypeOrSubType      | AlertId | ReportingSortCode | SuccessMessage                         |
+      | Investigation Complete | Testing Practice  | United Kingdom | AML - Financial Markets |         |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
+  Scenario Outline: Pending Exit State_02_Closed_Customer Management Decisioning - Reported_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning – Reported Pending Exit
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details""
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "AML Decision Complete - Reported and Closed"
+    #And Logout
+    #Given User logs into Netreveal Application PP L2UKUser
+    #When NavigateToGroupWorkAndAllCases
+    #And SeachCaseByCaseIDandVerify ""
+    #And OpenCase
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Reported"
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - Reported Pending Exit"
+    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - Reported","Customer Management Decisioning - Reported Pending Exit",""
+    Then verify ExitConfirmed dropdown values and cancel
+    When ExitConfirmed
+    And Verify the Case Audit"Exit Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Reported and Closed - Exits",""
+    And Verify the Alert Audit Details"Exit Confirmed","","","Linked","Linked Reported - Exits",""
+
+    Examples: 
+      | Alert_Description | SARID  | CustomerType | CustomerName    | Consent | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | Testing Practice  | 112233 | Personal     | AutomationTest2 | Consent | AML - Manual SAR   | United Kingdom |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression @test
+  Scenario Outline: Pending Exit State_03_Closed_Customer Management Decisioning – DAML Granted_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning – DAML Granted Pending Exit
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "<Consent>" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details"<RequestDefence>"
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then verify Case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And ConsentAssumed
+    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    #And Logout
+    #Given User logs into Netreveal Application PP Consent L2UKUser
+    #When NavigateToGroupWorkAndAllCases
+    #And SeachCaseByCaseIDandVerify ""
+    #And OpenCaseConsent
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    And Verify the Case Audit"Customer Decision Complete (At Least 1 Exit)",""," ","","Customer Management Decisioning - DAML Granted","Customer Management Decisioning - DAML Granted Pending Exit","Customer review complete – Exit"
+    Then verify ExitConfirmed dropdown values and cancel
+    When ExitConfirmed
+    And Verify the Case Audit"Exit Confirmed",""," ","","Customer Management Decisioning - DAML Granted Pending Exit","DAML Granted - Reported and Closed - Exits",""
+    And Verify the Alert Audit Details"Exit Confirmed","","","Linked","Linked DAML Reported - Exits",""
+
+    Examples: 
+      | CustomerName | SARID  | CustomerType | Alert_Description | AlertOrgUnit   | Consent | AlertTypeOrSubType | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | Test         | 112233 | Personal     | Testing Practice  | United Kingdom | Consent | AML - Manual SAR   |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
+  Scenario Outline: MVP - Linked Status Closed_1_l1investigatoruk_Close_CloseRequested to Closed_Reopen
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - Not Reported Pending Exit"
+    And verify ExitNotConfirmed dropdown values and cancel
+    And ExitNotConfirmed
+    And Verify the Case Audit"Exit Not Confirmed",""," ","","Customer Management Decisioning - Not Reported Pending Exit","Customer Management Decisioning - Not Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+
+    Examples: 
+      | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | CaseClosing_Reason     | ReportingSortCode | SuccessMessage                         |
+      | Testing Practice  | AML - Financial Markets | United Kingdom | Investigation Complete |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
+  Scenario Outline: Pending Exit State_05_Closed_Customer Management Decisioning - Reported_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning – Reported Pending Exit_Exit Not Confirmed
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    Then verify consent "" and AssignedTo "<user>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details""
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "AML Decision Complete - Reported and Closed"
+    And Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Reported"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    And OpenCase
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - Reported Pending Exit"
+    Then verify ExitNotConfirmed dropdown values and cancel
+    When ExitNotConfirmed
+    And Verify the Case Audit"Exit Not Confirmed",""," ","","Customer Management Decisioning - Reported Pending Exit","Customer Management Decisioning - Reported","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+
+    Examples: 
+      | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | SARID  | CustomerType | CustomerName | Consent | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | Testing Practice  | AML - Financial Markets | United Kingdom | 112233 | Personal     | Test         |         |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24684 @TMENDURE-35452 @Sprint-112 @Regression
+  Scenario Outline: Pending Exit State_06_Closed_Customer Management Decisioning – DAML Granted_Customer Decision Complete (Atleast 1 Exit)_Customer Management Decisioning – DAML Granted Pending Exit_Exit Not Confirmed
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    And ToBeInvestigated
+    And UpdateFMBookEntity
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    When Validate Reporting Details"<RequestDefence>"
+    And validate Address Details
+    And Validate Other Informations
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    Then verify Case status "DAML Requested"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting Decision"
+    And ConsentAssumed
+    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    And Logout
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When OpenCase
+    And CustomerDecisionComplete(Atlease 1 Exit)
+    Then verify Case status "Customer Management Decisioning - DAML Granted Pending Exit"
+    Then verify ExitNotConfirmed dropdown values and cancel
+    When ExitNotConfirmed
+    And Verify the Case Audit"Exit Not Confirmed",""," ","LBG Developer","Customer Management Decisioning - DAML Granted Pending Exit","Customer Management Decisioning - DAML Granted","Exit Not Confirmed - Returning to the Customer Management Decisioning status"
+
+    Examples: 
+      | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | SARID  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | Testing Practice  | AML - Manual SAR   | United Kingdom | 112233 | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24692 @TMENDURE-35462 @Sprint-112
+  Scenario Outline: DEL-10 Permission Review_02_LBG Hybrid Initiation Role_ EIC Initiation actions
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And CreateCase-ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And CreateCase-ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application PP TechOpsManagerUKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByAlertID ""
+    And AssignToMe"<SuccessMessage>"
+    And CreateCase-ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And RequestCloseCase "","GG_NetReveal_UK_Team_Leader"
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And CustomerManagementNotReviewed
+    And verify Case status "Closed"
+    And Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details""
+    When Validate Defence Request Details""
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CustomerManagementNotReviewed
+    Then verify Case status "Reported and Closed"
+    And Logout
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"DAML"
+    When Validate Defence Request Details"DAML"
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting Decision"
+    And ConsentGranted
+    Then verify Case status "AML Decision complete - DAML Granted - Reported and Closed"
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And CustomerManagementNotReviewed
+    Then verify Case status "DAML Granted - Reported and Closed"
+    And Logout
+    Given User logs into Netreveal Application CBL1CNL1User
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And RequestCloseCase "","GG_NetReveal_UK_Team_Leader"
+    And Logout
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    Then verify Case status "AML Decision Complete - Closed"
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Not Reported"
+    And Logout
+    Given User logs into Netreveal Application CBL2CNL1User
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details""
+    When Validate Defence Request Details""
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "AML Decision Complete - Reported and Closed"
+    Given User logs into Netreveal Application CBL2CNL1User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - Reported"
+    And Logout
+    Given User logs into Netreveal Application CBL2CNL2User
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    Then verify Case status "DAML Awaiting Decision"
+    And ConsentGranted
+    Then verify Case status "AML Decision Complete - DAML Granted - Reported and Closed"
+    Given User logs into Netreveal Application CBL2CNL2User
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ManageCustomers
+    Then verify Case status "Customer Management Decisioning - DAML Granted"
+
+    Examples: 
+      | SARID  | Alert_Description | AlertTypeOrSubType | AlertType1                  | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | 112233 | AutomationTesting | AML - Manual SAR   | AML - Corresponding Banking | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24692 @TMENDURE-35462 @Sprint-112 @Regression
+  Scenario Outline: DEL-10 Permission Review_03_Remove Create HRCM Case Action
+    Given User logs into Netreveal Application"<username>"
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    Then verify CreateHRCMCase button is not present
+
+    Examples: 
+      | username               | CASE_NAME | CaseType   | ReportingSortCode | SuccessMessage                         | CASE_DESCRIPTION |
+      | l2invconsents          | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l1investigatoruk       | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2investigatoruk       | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2investigatorplusl1cb | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2investigatorplusl2cb | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2plusl1consents       | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l1cbplusl1consents     | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l1cbplusl2consents     | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2cbplusl1consents     | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | l2cbplusl2consents     | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | teamleaderuk           | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | teamleaderconsents     | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+      | techopsuk              | Test      | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | Testing Practice |
+
+  @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
+  Scenario Outline: Source of referral_01_Not Reported Triage Status
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID ""
+    And AssignToMe"<SuccessMessage>"
+    Then verify CreateCase-ManageCustomer dropdown values in CustomerManagementCategory
+    And CustomerCase-Management-ManageCustomer"<Category>",""
+    Then verify "<Errormessage>" is present
+    And CustomerCase-Management-ManageCustomer"","<Comment>"
+    Then verify "<Errormessage1>" is present
+    And CustomerCase-Management-ManageCustomer"<Category>","<Comment>"
+
+    Examples: 
+      | Category  | Comment | Errormessage1                                          | Errormessage                      | CustomerType | CustomerName    | Consent | CaseType   | ReportingSortCode | SuccessMessage                         |  |
+      | Sanctions | Test    | CFG-10021 - Customer Management Category is mandatory. | CFG-10021 - Comment is mandatory. | Personal     | AutomationTest2 | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. |  |
+
+  @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
+  Scenario Outline: Source of referral_02_Not Reported To be investigated Status
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    Then verify CreateCase-ManageCustomer dropdown values in CustomerManagementCategory
+    And CustomerCase-Management-ManageCustomer"<Category>",""
+    Then verify "<Errormessage>" is present
+    And CustomerCase-Management-ManageCustomer"","<Comment>"
+    Then verify "<Errormessage1>" is present
+    And CustomerCase-Management-ManageCustomer"<Category>","<Comment>"
+
+    Examples: 
+      | Category  | Comment | Errormessage1                                          | Errormessage                      | username         | Consent | CaseType   | ReportingSortCode | SuccessMessage                         |
+      | Sanctions | Test    | CFG-10021 - Customer Management Category is mandatory. | CFG-10021 - Comment is mandatory. | l2investigatoruk |         | Manual SAR |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
+  Scenario Outline: Source of referral_03_Manage Customer(s)
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SARID>"
+    And Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And ManageCustomer(s)"<Category>",""
+    Then verify "<Errormessage>" is present
+    And ManageCustomer(s)"","<Comment>"
+    Then verify "<Errormessage1>" is present
+    And ManageCustomer(s)"<Category>","<Comment>"
+
+    Examples: 
+      | CustomerType | Category  | Comment | SARID | Errormessage1                                          | Errormessage                      | username         | CustomerType | CustomerName | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | Personal     | Sanctions | Test    | 12345 | CFG-10021 - Customer Management Category is mandatory. | CFG-10021 - Comment is mandatory. | l2investigatoruk | Personal     | Test         | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. |                |
+
+  @LBGAML-24282-123 @TMENDURE-34883 @Sprint-112 @Regression
+  Scenario Outline: Source of referral_04_Manage Customer(s)
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And ManageCustomer(s)"<category>",""
+    Then verify "<Errormessage>" is present
+    And ManageCustomer(s)"","<comment>"
+    Then verify "<Errormessage1>" is present
+    And ManageCustomer(s)"<category>","<comment>"
+
+    Examples: 
+      | UserName         | comment | category  | Errormessage1                                          | Errormessage                      | username         | CustomerType | CustomerName    | Consent | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | l2investigatoruk | Test    | Sanctions | CFG-10021 - Customer Management Category is mandatory. | CFG-10021 - Comment is mandatory. | l2investigatoruk | Personal     | AutomationTest2 | Consent | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  @LBGAML-24282 @TMENDURE-34883 @Sprint-112 @Regression
+  Scenario Outline: Source of referral_05_DAML Granted
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    And ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>",""
+    And Create Disclosure
+    And ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And validate Address Details
+    And Validate Reporting Details"<RequestDefence>"
+    When Validate Defence Request Details"<RequestDefence>"
+    When Validate Reason
+    And Validate Other Informations
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    And SendDisclosureFileToNCA "<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application lbgdev User
+    When NavigateToGroupWorkAndAllDisclosures
+    And SearchDisclosureByDisclosureID ""
+    When Update "<SAR>"
+    And Logout
+    Given User logs into Netreveal Application PP Consent L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCaseConsent
+    And ConsentGranted
+    Then verify ManageCustomer(s) dropdown values in CustomerManagementCategory
+    And ManageCustomer(s)"<category>",""
+    Then verify "<Errormessage>" is present
+    And ManageCustomer(s)"","<comment>"
+    Then verify "<Errormessage1>" is present
+    And ManageCustomer(s)"<category>","<comment>"
+
+    Examples: 
+      | Errormessage1                                          | Errormessage                      | CustomerType | category  | username      | comment | CustomerName | Consent | SAR | CaseType   | ReportingSortCode | SuccessMessage                         | RequestDefence |
+      | CFG-10021 - Customer Management Category is mandatory. | CFG-10021 - Comment is mandatory. | Personal     | Sanctions | l2invconsents | Test    | Test         | Consent | 123 | Manual SAR |            111111 | CFG-20009 - Workflow action completed. | DAML           |
+
+  ###--------------------------------------------------------------------------###
+  ###--------------------------Sprint-113---------------------------------------###
+  @LBGAML-25162 @LBGAML-24692 @TMENDURE-35462 @Sprint-113 @Regression
+  Scenario Outline: DEL-10 Permission Review_13_AML Manual Alert Creation Role_HRCM User_[INTERNAL] Alerts created as HRCMUK are created in orgunit GRO and are not displaying Alert Type correctly
+    Given User logs into Netreveal Application PP HRCM
+    When QuickCreateAlertFromHomePage
+    And ToBeInvestigated
+    And LinkCustomerToAlert "<CustomerName>","<SuccessMessage>"
+    And LinkAssociatedPartyToAlert "","Test%","<SuccessMessage>"
+    And LinkAccountToAlert "<AccountID>","<SuccessMessage>"
+    And CreateCase-ManageCustomers
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionID "<TransactionID1>"
+    And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionID "<TransactionID>"
+    And Select 1 Transaction In Listview and Link to Current"<CaseorAlert>"
+
+    Examples: 
+      | CustomerName | TransactionID1  | TransactionID   | AccountID       | CaseorAlert | SuccessMessage                         | AssociatedPartyName |
+      | ut_cus_014%  | TXN-BULK-1055KC | TXN-TN-20211010 | ACC-AT-10101005 | Alert       | CFG-20009 - Workflow action completed. | Test%               |
+
+  @LBGAML-25162 @LBGAML-24692 @TMENDURE-35462 @Sprint-113 @Regression
+  Scenario Outline: [INTERNAL] Alerts created as HRCMUK are created in orgunit GRO and are not displaying Alert Type correctly
+    Given User logs into Netreveal Application PP HRCM
+    Then verify CreateNewAlert icon values
+    And QuickCreateAlertFromHomePage
+    And ToBeInvestigated
+    And CreateCase-ManageCustomers
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertId>"
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomer"<CustomerID>","<CustomerType>"
+    And verify CreateAlertOnSelectedCustomers icon values
+    Then verify CreateNewAlert icon values
+    And NavigateToBackOfficeAndSubjectsAndCounterParties
+    And SearchByCounterpartyID "<CounterpartyID>"
+    And SelectOneCounterPartyFromSearchResult
+    And verify CreateAlertOnSelectedCounterParty icon values
+    Then verify CreateNewAlert icon values
+    And NavigateToBackOfficeAndAccounts
+    And SearchAccountByCustomerName "<CustomerName>"
+    And OpenAccount
+    And verify CreateAlertOnSelectedAccount icon values
+    Then verify CreateNewAlert icon values
+
+    Examples: 
+      | TransactionID      | CounterpartyID | CustomerName | CustomerID  |
+      | TRN-GB-10031100080 | UT_CP_35_REF   | Test 1       | UT_CUS_016% |
+
+  #----------------------->Author Muthu  BAE
+  @LBGAML-25589 @TMENDURE-37580 @Regression @Sprint-116
+  Scenario Outline: HRCM Case moving to AML Decision Complete instead of Closed Status
+    Given User logs into Netreveal Application PP HRCM
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And Search Customer by"<CustomerName>","<CustomerType>"
+    And LinkCustomersToNewCaseForConsents "<Type>",""
+    Then CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And verify Case status "Closed"
+
+    Examples: 
+      | CustomerName | CustomerID  | CustomerType | Type       | SuccessMessage                         | CaseClosing_Reason     |
+      | Test 1       | UT_CUS_016% | Non-Personal | AML - HRCM | CFG-20009 - Workflow action completed. | Investigation Complete |
+
+  #----------------------->Author Muthu  BAE
+  @LBGAML-25671 @TMENDURE-38357 @Regression @Sprint-116
+  Scenario Outline: FM Case can be linked to FM Alert via Current Alert Link an Alert to Case even with out FM Book Entity
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And UpdateFMBookEntity
+    And ToBeInvestigated
+    When NavigateToGroupWorkAndAllCases
+    And SearchCaseByTypeOrSubTypeAndStatus "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
+    And OpenCase
+    Then verifyMessageIsDisplayedWhileLink FM Alert "<SuccessMessage>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And ToBeInvestigated
+    When NavigateToGroupWorkAndAllCases
+    And SearchCaseByTypeOrSubTypeAndStatus "26/03/2023","<AlertTypeOrSubType>","<CaseStatus>","Active"
+    And OpenCase
+    And verifyMessageIsDisplayedWhileLink FM Alert "<FMError>"
+    And Logout
+
+    Examples: 
+      | Alert_Description | ReportingSortCode | AlertTypeOrSubType      | SuccessMessage                         | FMError                                                                      |
+      | Test              |            111111 | AML - Financial Markets | CFG-20009 - Workflow action completed. | WRN5600 - FM Book Entity value to be updated to perform the action requested |
+
+  #--------------------------- Sprint-119 -------------------------------#
+  @LBGAML-25975 @LBGAML-25274 @TMENDURE-37182 @TMENDURE-38753 @Regression @Sprint-114 @Sprint-119
+  Scenario Outline: Additional columns on search alert screens_1_Search All Alerts
+    Given User logs into Netreveal Application PP L2UKUser
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And VerifySearchForAlertsMatchingAlertsFields
+    And VerifyExporttoCSV
+    And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertbyAccountOrScenarioByScenario""
+    And VerifySearchForAlertsByAccountsOrScenarioMatchingAlertsFields
+    And VerifyExporttoCSV
+    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | AlertID | SuccessMessage                         |
+      | A%      | CFG-20009 - Workflow action completed. |
+
+  #Development not yet completed
+  @LBGAML-25740 @TMENDURE-38575
+  Scenario Outline: Cases created on Associated Parties aren't available in Related Cases list
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And SearchAssociatedParty "<CustomerName>","<CustomerType>"
+    And LinkAssociatedPartyToNewCase "<CaseType>","<Consent>"
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
+    And LinkCaseFromRelatedCasesTab
+
+    #And Logout
+    Examples: 
+      | CustomerType | CustomerName | CASE_NAME | CASE_DESCRIPTION | ORGANIZATION_UNIT | CaseType                    | ReportingSortCode | SuccessMessage                         | Consent |
+      | Personal     | Bobby Green  | Test      | AutomationTest   | United Kingdom    | AML - Correspondent Banking |            111111 | CFG-20009 - Workflow action completed. |         |
+
+  @LBGAML-25690 @TMENDURE-38461 @Regression @Sprint-119
+  Scenario Outline: Close as non suspicious key option is not displaying for FM SM alert
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<AlertTypeOrSubType>",""
+    And OpenAlert
+    And UpdateFMBookEntity
+    And CloseAlertAsNoNSuspicious1
+    And Logout
+
+    Examples: 
+      | UserName         | CreatedBetween | AlertSource | AlertTypeOrSubType      | ActiveInactive | AlertStatus        | SuccessMessage                         | Password  |
+      | l2investigatoruk | 01/01/2023     | SM          | AML - Financial Markets | Active         | To Be Investigated | CFG-20009 - Workflow action completed. | Password1 |
+      | Teamleaderuk     | 01/01/2023     | SM          | AML - Financial Markets | Active         | To Be Investigated | CFG-20009 - Workflow action completed. | Password1 |
+
+  @LBGAML-25690 @TMENDURE-38461 @Regression @Sprint-119
+  Scenario Outline: 02_Close as non suspicious key option is not displaying for FM SM alert_L1investigatoruk_Request Close
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<AlertTypeOrSubType>",""
+    And OpenAlert
+    And UpdateFMBookEntity
+    And RequestCloseAlert "<AssignedTo>","<Groups>"
+    And Logout
+
+    Examples: 
+      | AssignedTo     | Groups                      | username           | CreatedBetween | AlertSource | AlertTypeOrSubType      | ActiveInactive | AlertStatus        | SuccessMessage                         |
+      | Team Leader UK | GG_NetReveal_UK_Team_Leader | investigator l1 uk | 01/01/2020     | SM          | AML - Financial Markets | Active         | To Be Investigated | CFG-20009 - Workflow action completed. |
+
+  #----------------------->Author Muthu  BAE
+  @LBGAML-25606 @LBGAML-26044 @TMENDURE-37580 @Sprint-119
+  Scenario Outline: AML Financial Markets related C&C Reports showing branch name and account number information in multiple times
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
+    #Then On summary tab verify "<SummaryTab>","<SummaryTab1>","<SummaryTab2>"link is fully displayed
+    And On Detailed View tab verify All Sections are displayed
+    And ExportDetailedView
+    And Logout
+
+    Examples: 
+      | SummaryTab2 | SummaryTab1               | SummaryTab                  | Channel | DataSource | Category   | Dimension | Metric          | Series | GraphType |
+      |             | AML - Suspicious Activity | AML - Correspondent Banking | AML     | Alerts     | AML Alerts | Alert Age | Count of Alerts | Bar    |           |
+
+  #| Technical Submission Failure | Portal Submission Failure | Manual Sibmission Intervention | AML Disclosures | All Disclosures |            | Disclosure Status | Count of Disclosures | Bar    |           |
+  @LBGAML-26049 @TMENDURE-39351 @Regression @Sprint-119
+  Scenario Outline: The CB L1 (NFT1367 - Linked with Multiple groups) user able to perform both Request close and close key actions on the CB case
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And CloseKeyActionIsNotDisplayed
+    And RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    Then Verify case status "<Status>"
+    And Verify the Case Audit Details"Close","","Testing Practice","<Name>","Close Requested","AML Decision Complete - Closed","Investigation Complete"
+    And Logout
+
+    Examples: 
+      | CASE_NAME | ORGANIZATION_UNIT | Status | Name           | Groups                      | UserName               | CASE_DESCRIPTION | CaseType                    | ActiveInactive | AlertStatus        | SuccessMessage                         | CaseClosing_Reason     |
+      | Test      | United Kingdom    | Closed | Team Leader UK | GG_NetReveal_UK_Team_Leader | l2investigatorplusl1cb | Automation       | AML - Correspondent Banking | Active         | To Be Investigated | CFG-20009 - Workflow action completed. | Investigation Complete |
+      | Test      | United Kingdom    | Closed | Team Leader UK | GG_NetReveal_UK_Team_Leader | l1cbplusl2consents     | Automation       | AML - Correspondent Banking | Active         | To Be Investigated | CFG-20009 - Workflow action completed. | Investigation Complete |
+      | Test      | United Kingdom    | Closed | Team Leader UK | GG_NetReveal_UK_Team_Leader | l1cbplusl1consents     | Automation       | AML - Correspondent Banking | Active         | To Be Investigated | CFG-20009 - Workflow action completed. | Investigation Complete |
+
+  @LBGAML-25691 @TMENDURE-38462 @Sprint-119 @Regression
+  Scenario Outline: FM alert dashboard displaying inactive alerts as well along with active alerts
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllAlertsAndFMAlert
+    Then verify FMAlertDashboard QueueName Section Queues
+    And Select "<QueueName>" QueueName in FMAlertDashboard
+    And UnSelect "<QueueName>" QueueName in FMAlertDashboard
+    And Logout
+
+    Examples: 
+      | QueueName |
+      |         0 |
+
+  @LBGAML-26106 @TMENDURE-39551 @Sprint-119 @Regression
+  Scenario Outline: EIC -consent cases previous status showing wrong in case search as well as C&C reports
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+    #And VerifyPreviousStatusInDetailedView
+    And Logout
+
+    Examples: 
+      | Channel | DataSource    | Category | Dimension   | Metric         | Series | GraphType | Consent | CustomerType | CreatedBetween | CustomerID     | SuccessMessage                         | Bank_Sort_Code | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
+      | AML     | Consent Cases |          | Case Status | Count of Cases |        |           |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+
+  #Before executing this scenario Add FM Read Only Group GG_NetReveal_UK_FM_Read-Only to users l2investigatorplusl2cb
+  @LBGAML-25973 @TMENDURE-38653 @Sprint-119
+  Scenario Outline: FM readonly user able to link TM alert to FM case
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    And Logout
+    #User logs into Netreveal Application PP Consent L2UKUser
+    #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    #Then SearchAlertByAlertID ""
+    #And AssignToMe"<SuccessMessage>"
+    #And LinkToExistingCase"c%","AML - Financial Markets"
+    #And verify "<Errormessage>" is present
+    #And Logout
+    #User logs into Netreveal Application PP Consent L2UKUser
+    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
+    #And ToBeInvestigated
+    #And LinkToExistingCase"c%","AML - Financial Markets"
+    #And verify "<Errormessage>" is present
+    #And Logout
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    And SearchStatusInActiveAlerts "To Be Investigated"
+    And OpenAlert
+    And LinkToNewCase"<Errormessage>"
+    And verify "<Errormessage>" is present
+    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    And SearchStatusInActiveAlerts "ToBeInvestigated"
+    And OpenAlert
+    And LinkToCurrentCase"<Errormessage>"
+    And verify "<Errormessage>" is present
+    #When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    #And SearchStatusInActiveAlerts "ToBeInvestigated"
+    #And OpenAlert
+    #And LinkToExistingCase"FM"
+    #And verify "<Errormessage>" is present
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
+    And OpenAlert
+    And LinkToNewCase"<Errormessage>"
+    And verify "<Errormessage>" is present
+    #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    #And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
+    #And OpenAlert
+    #Then LinkToExistingCase"C%"
+    #And verify "<Errormessage>" is present
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify ""
+    And OpenCase
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","<Alert_Descriptio>","<TypeOrSubType>"
+    And OpenAlert
+    And UpdateFMBookEntity
+    And LinkToCurrentCase"<Errormessage>"
+    When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
+    And Search "ToBeInvestigated"
+    And LinkToCurrentCase"<Errormessage>"
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus        | Alert_Descriptio | TypeOrSubType           | Errormessage                                                                                                            | Channel | DataSource  | Category   | Dimension   | Metric         | Series | GraphType | Consent | CustomerType | CreatedBetween | CustomerID     | SuccessMessage                         | Bank_Sort_Code | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | SuccessMessage                         |
+      |                | SM          | Active         | To Be Investigated |                  | AML - Financial Markets | WRN5720 - You do not have sufficient permissions to link this entity to an alert/case in this domain/organization unit. | AML     | Consnt Case | AML Alerts | Case Status | Count of Cases | Bar    |           |         | Personal     | 01/03/2021     | UT_CUS_017_REF | CFG-20009 - Workflow action completed. |         111111 | Afterbuy         |         | 002_FLM_Alert_Link Customer to New AlertTesting Alert Creation | AML - Suspicious Activity | United Kingdom |            111111 |     |          |              |             |            |              |          |        | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
+  Scenario Outline: 01_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with New status
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    Then CloseAlertAsNoNSuspicious1
+    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Logout
+
+    Examples: `
+      | UserName     | CustomerID     | Username       | Alert_Description | AlertTypeOrSubType | AlertOrgUnit      | ReportingSortCode | SuccessMessage                         |
+      | techopsis    | UT_CUS_010_REF | Tech Ops IS    | Test              | AML - Manual SAR   | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+      | teamleaderis | UT_CUS_010_REF | Team Leader IS | Test              | AML - Manual SAR   | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+
+  #@LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
+  Scenario Outline: 02_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with To Be Investigated status
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And Search Customer by"<CustomerName>","<CustomerType>"
+    And CreateNewAlertOnCustomerViaCustomerDetails
+    And ToBeInvestigated
+    Then CloseAlertAsNoNSuspicious1
+    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Logout
+
+    Examples: `
+      | UserName     | CustomerName    | Username       | Alert_Description | AlertTypeOrSubType     | AlertOrgUnit      | ReportingSortCode | SuccessMessage                         |
+      | techopsis    | UT_CUS_014_NAME | Tech Ops IS    | Test              | AML - Suspicious Alert | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+      | teamleaderis | UT_CUS_015_NAME | Team Leader IS | Test              | AML - Suspicious Alert | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+
+  #@LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
+  Scenario Outline: 03_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with Triage status
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And AssignMyAlerts "<username>"," "
+    Then CloseAlertAsNoNSuspicious1
+    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Logout
+
+    Examples: 
+      | username           | UserName       | Username       | CustomerID     | Alert_Description | AlertTypeOrSubType         | AlertOrgUnit      | ReportingSortCode | SuccessMessage                         |
+      | L2 Investigator UK | tec26044hopsis | Tech Ops IS    | UT_CUS_012_REF | Test              | AML - Corressponding Alert | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+      | L2 Investigator UK | teamleaderis   | Team Leader IS | UT_CUS_012_REF | Test              | AML - Corressponding Alert | Islands/Gibraltar |            111111 | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-26411 @TMENDURE-38462 @Sprint-120 @Regression
+  Scenario Outline: 04_Island TL and Island Techops users doesn't have close-non suspicious Key Actions. AML-Manual Alert with New status
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<Status>","<AlertTypeOrSubType>","<AlertOrgUnit>"
+    And OpenAlert
+    And ToBeInvestigated
+    Then CloseAlertAsNoNSuspicious1
+    And Verify the Alert Audit Details"Close As Non Suspicious","User Comment: Testing Practice","<Username>","To Be Investigated","Closed Non Suspicious","Already Investigated"
+    And Logout
+
+    Examples: 
+      | UserName  | Username    | CreatedBetween | AlertSource | AlertTypeOrSubType        | AlertOrgUnit      | Status | ActiveInactive | SuccessMessage                         |
+      | techopsis | Tech Ops IS | 01/01/2023     | SM          | AML - Suspicious Activity | Islands/Gibraltar | New    | Active         | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-26361 @TMENDURE-39743 @Sprint-113 @Sprint-120
+  Scenario Outline: Island user_Customer Management Category field comes in Case Management section
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    Then verify CustomerManagementCategory dropdown values
+    And Logout
+
+    Examples: 
+      | UserName          | user                | CASE_NAME | CASE_DESCRIPTION | ORGANIZATION_UNIT | CaseType                    | SuccessMessage                         |
+      | l2investigatoris  | L2 Investigator IS  | Test      | Testing          | Islands/Gibraltar | AML - Correspondent Banking | CFG-20009 - Workflow action completed. |
+      | l2investigatoris  | L2 Investigator IS  | Test      | Testing          | Islands/Gibraltar | AML - Suspicious Activity   | CFG-20009 - Workflow action completed. |
+      | l2investigatorfiu | L2 Investigator FIU | Test      | Testing          | Islands/Gibraltar | AML - Manual SAR            | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-26357 @TMENDURE-39998 @Sprint-113 @Sprint-120
+  Scenario Outline: Island Case goes to 'AML Decision Completed- Closed' status
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
+    And CloseAlertAsNoNSuspicious1
+    And Verify the Case Audit Details"Close Non-Suspicious","","","<user>","Under Investigation","Closed","Closed as Non-Suspicious"
+    And Logout
+
+    Examples: 
+      | UserName         | user               | CASE_NAME | CASE_DESCRIPTION | ORGANIZATION_UNIT | CaseType                    | SuccessMessage                         |
+      | l2investigatoris | L2 Investigator IS | Test      | Testing          | Islands/Gibraltar | AML - Correspondent Banking | CFG-20009 - Workflow action completed. |
+      | l2investigatoris | L2 Investigator IS | Test      | Testing          | Islands/Gibraltar | AML - Suspicious Activity   | CFG-20009 - Workflow action completed. |
+      | l2investigatoris | L2 Investigator IS | Test      | Testing          | Islands/Gibraltar | AML - Manual SAR            | CFG-20009 - Workflow action completed. |
+
+  @LBGAML-26395 @TMENDURE-40503 @Sprint-121 @Regression
+  Scenario Outline: Disclosures count is mismatching in C&C and Search cases.
+    Given User logs into Netreveal Application PP SupervisorUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<status>"
+    And CountSearchCaseResults
+    When NavigateToCommandAndControlAndReportBuilder
+    And GenerateReport_CurrentAMLAlertsByStatus "<Channel>","<DataSource>","<Category>","<Dimension>","<Metric>","<Series>","<GraphType>"
+    And On Detailed View tab verify All Sections are displayed
+    And ExportDetailedView
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | Channel | DataSource       | Category  | Dimension   | Metric         | Series | GraphType |
+      | 01/01/2023-30/08/2023 | AML     | Disclosure Cases | AML Cases | Case Status | Count of Cases | Bar    |           |
+
+  #------------------------------------------------------ Sprint 126---------------------------------------------------------------------------------
+  #---------------Author Viknesh BAE
+  #---Run the scenarios in the priority-->
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28566-1 @DisclosureFilingManualWithoutHybrid-1
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+
+    Examples: 
+      | UserName         | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               |
+      | l2investigatoruk | Test              | AML - Suspicious Activity | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Management not Reviewed | Customer review not completed - referred to other Business Unit | LBGAML-28221 | Disclosure in Progress | Disclosure in Progress |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28566-2 @DisclosureFilingManualWithoutHybrid-2
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28221 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28566-3 @DisclosureFilingManualWithoutHybrid-3
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked-Reported"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked-Reported"
+    And Verify the previous,previous previous status from Cases table
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28221 | 112233 | Customer Management not Reviewed (Auto) | Customer review not completed - referred to other Business Unit | AML Decision Complete - Reported and Closed | Reported and Closed | Customer Management not Reviewed (Auto). The system has automatically moved the Case to Reported and Closed status. |
+
+  #---------------Author Viknesh BAE
+  #---Run the scenarios in the priority-->
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28571-1 @DisclosureFilingManualWithoutHybrid-1
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName      | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               | Consent |
+      | l2invconsents | Test              | AML - Suspicious Activity | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Management not Reviewed | Customer review not completed - referred to other Business Unit | LBGAML-28571 | Disclosure in Progress | Disclosure in Progress | Consent |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28571-2 @DisclosureFilingManualWithoutHybrid-2
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "DAML Awaiting Decision"
+
+    Examples: 
+      | UserName      | SuccessMessage                         | FolderName   | SARID  |
+      | l2invconsents | CFG-20009 - Workflow action completed. | LBGAML-28571 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28571-3 @DisclosureFilingManualWithoutHybrid-3
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked-Reported"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked-Reported"
+    And Verify the previous,previous previous status from Cases table
+
+    Examples: 
+      | UserName      | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
+      | l2invconsents | CFG-20009 - Workflow action completed. | LBGAML-28571 | 112233 | Customer Management not Reviewed (Auto) | Customer review not completed - referred to other Business Unit | AML Decision Complete - Reported and Closed | Reported and Closed | Customer Management not Reviewed (Auto). The system has automatically moved the Case to Reported and Closed status. |
+
+  #---------------Author Viknesh BAE
+  #---Run the scenarios in the priority-->
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28569-1 @DisclosureFilingManualWithoutHybrid-1
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    And Logout
+    Given User logs into Netreveal Application"<UserName2>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    Then Verify whether "<KeyAction>" is present
+    When Click on the Rework button
+    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName         | UserName2        | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               | Consent |
+      | l1investigatoruk | l2investigatoruk | Test              | AML - Manual SAR   | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Management not Reviewed | Customer review not completed - referred to other Business Unit | LBGAML-28569 | Disclosure in Progress | Disclosure in Progress | Consent |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28569-2 @DisclosureFilingManualWithoutHybrid-2
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28569 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28569-3 @DisclosureFilingManualWithoutHybrid-3
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked-Reported"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked-Reported"
+    And Verify the previous,previous previous status from Cases table
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28569 | 112233 | Customer Management not Reviewed (Auto) | Customer review not completed - referred to other Business Unit | AML Decision Complete - Reported and Closed | Reported and Closed | Customer Management not Reviewed (Auto). The system has automatically moved the Case to Reported and Closed status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28573-1 @DisclosureFilingManualWithHybrid-1
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", ""
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+
+    Examples: 
+      | UserName  | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                        | Reason                                                          | FolderName   | FromStatus             | ToStatus               |
+      | Techopsuk | Test              | AML - Suspicious Activity | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Management not Reviewed | Customer review not completed - referred to other Business Unit | LBGAML-28573 | Disclosure in Progress | Disclosure in Progress |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28573-2 @DisclosureFilingManualWithHybrid-2
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+
+    Examples: 
+      | UserName  | SuccessMessage                         | FolderName   | SARID  |
+      | Techopsuk | CFG-20009 - Workflow action completed. | LBGAML-28573 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28573-3 @DisclosureFilingManualWithHybrid-3
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked-Reported"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked-Reported"
+    And Verify the previous,previous previous status from Cases table
+
+    Examples: 
+      | UserName  | SuccessMessage                         | FolderName   | SARID  | KeyAction                               | Reason                                                          | FromStatus                                  | ToStatus            | Comment                                                                                                             |
+      | Techopsuk | CFG-20009 - Workflow action completed. | LBGAML-28573 | 112233 | Customer Management not Reviewed (Auto) | Customer review not completed - referred to other Business Unit | AML Decision Complete - Reported and Closed | Reported and Closed | Customer Management not Reviewed (Auto). The system has automatically moved the Case to Reported and Closed status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28589-1 @DisclosureFilingManualWithHybrid-1
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    And Logout
+    Given User logs into Netreveal Application"<UserName2>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    Then Verify whether "<KeyAction>" is present
+    When Click on the Rework button
+    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName         | UserName2        | Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                                   | Reason                                           | FolderName   | FromStatus             | ToStatus               | Consent | Category      |
+      | l1investigatoruk | l2investigatoruk | Test              | AML - Manual SAR   | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Decision Complete (All Maintained) | Customer review complete – Maintain Relationship | LBGAML-28589 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28589-2 @DisclosureFilingManualWithHybrid-2
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28589 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28589-3 @DisclosureFilingManualWithHybrid-3
+  Scenario Outline: Customer Management Not Reviewed Route_l2investigatoruk_Disclosure Filing_Manual_without Hybrid
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed - No Exits: Key Actions"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked Reported - No Exits"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked Reported - No Exits"
+    And Verify the previous,previous previous status from Cases table
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                          | Reason                                           | FromStatus                                  | ToStatus                       | Comment                                                                                                                                   |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28589 | 112233 | Customer Decision Complete (All Maintained) (Auto) | Customer review complete – Maintain Relationship | AML Decision Complete - Reported and Closed | Reported and Closed - No Exits | Customer Decision Complete (All Maintained) (Auto). The system has automatically moved the Case to Reported and Closed - No Exits status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28605-1 @DisclosureFilingManualWithHybrid-1
+  Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+
+    Examples: 
+      | UserName         | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                                    | Reason                          | FolderName   | FromStatus             | ToStatus               | SARID  | Category      |
+      | l2investigatoruk | Test              | AML - Suspicious Activity | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Decision Complete (At Least 1 Exit) | Customer review complete – Exit | LBGAML-28605 | Disclosure in Progress | Disclosure in Progress | 112233 | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28605-2 @DisclosureFilingManualWithHybrid-2
+  Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28605 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28605-3 @DisclosureFilingManualWithHybrid-3
+  Scenario Outline: At Least 1 Exit Route_l2investigatoruk_Disclosure Filing_Manual_with Hybrid_Customer Decision Complete (At Least 1 Exit) auto action verification
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked"
+    And Verify the previous,previous previous status from Cases table
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                           | Reason                          | FromStatus                                  | ToStatus                                                | Comment                                                                                                             |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28605 | 112233 | Customer Decision Complete (At Least 1 Exit) (Auto) | Customer review complete – Exit | AML Decision Complete - Reported and Closed | Customer Management Decisioning - Reported Pending Exit | Customer Decision Complete (At Least 1 Exit) (Auto). The system has automatically moved the Case to Customer Management Decisioning Reported Pending Exit status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-1 @S126-Olway @LBGAML-28614-1 @DisclosureFilingManualWithHybrid-1
+  Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    And Logout
+    Given User logs into Netreveal Application"<UserName2>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    And Click on the Edit button and click Rework button to complete the workflow "<SuccessMessage>"
+    Then Verify whether "<KeyAction>" is present
+    When Click on the Rework button
+    Then ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    And Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName         | UserName2        | Alert_Description | AlertTypeOrSubType        | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                                    | Reason                          | FolderName   | FromStatus             | ToStatus               | SARID  | Category      |
+      | l1investigatoruk | l2investigatoruk | Test              | AML - Suspicious Activity | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Decision Complete (At Least 1 Exit) | Customer review complete – Exit | LBGAML-28614 | Disclosure in Progress | Disclosure in Progress | 112233 | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-2 @S126-Olway @LBGAML-28614-2 @DisclosureFilingManualWithHybrid-2
+  Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And SelectContentDisclosuresFromCaseDetails
+    Then Click on Update SAR ID and complete the workflow "<SARID>", "<SuccessMessage>"
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28614 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28221-3 @S126-Olway @LBGAML-28614-3 @DisclosureFilingManualWithHybrid-3
+  Scenario Outline: At Least 1 Exit Route_l1investigatoruk_Disclosure Filing_Manual_with Hybridbasic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Customer Management Decisioning - Reported Pending Exit: Key Actions"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked"
+    And Verify the previous,previous previous status from Cases table
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                           | Reason                          | FromStatus                                  | ToStatus                                                | Comment                                                                                                             |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28614 | 112233 | Customer Decision Complete (At Least 1 Exit) (Auto) | Customer review complete – Exit | AML Decision Complete - Reported and Closed | Customer Management Decisioning - Reported Pending Exit | Customer Decision Complete (At Least 1 Exit) (Auto). The system has automatically moved the Case to Customer Management Decisioning Reported Pending Exit status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-1 @S126-Olway @LBGAML-28594-1 @DisclosureFilingAutoWithHybrid-1
+  Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is present
+    And Verify the action comment fields "<KeyAction>"
+    And Verify the cancel funtionality of action comment "<KeyAction>"
+    When Fill the mandatory action comment fields and click on save "<Reason>", "<KeyAction>", "<Category>"
+    Then Verify the case audit log details "<Reason>", "<KeyAction>", "<FromStatus>", "<ToStatus>"
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName               | Alert_Description | AlertTypeOrSubType          | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction                                   | Reason                                           | FolderName   | FromStatus             | ToStatus               | Consent | Category      |
+      | l2investigatorplusl2cb | Test              | AML - Correspondent Banking | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Customer Decision Complete (All Maintained) | Customer review complete – Maintain Relationship | LBGAML-28594 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-2 @S126-Olway @LBGAML-28594-2 @DisclosureFilingAutoWithHybrid-2
+  Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    And Logout
+
+    Examples: 
+      | UserName               | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatorplusl2cb | CFG-20009 - Workflow action completed. | LBGAML-28594 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-3 @S126-Olway @LBGAML-28594-3 @DisclosureFilingAutoWithHybrid-3
+  Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "Reported and Closed - No Exits: Key Actions"
+    And Verify the case audit log details post update "<Reason>", "<KeyAction>", "<FolderName>", "<FromStatus>", "<ToStatus>", "<Comment>"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    Then Verify the alert status in mathcing alerts "Linked Reported - No Exits"
+    When Select the alert id from search results
+    Then Verify the alert audit log details "Linked Reported - No Exits"
+    And Verify the previous,previous previous status from Cases table
+    And Logout
+
+    Examples: 
+      | UserName               | SuccessMessage                         | FolderName   | SARID  | KeyAction                                          | Reason                                           | FromStatus                                  | ToStatus                       | Comment                                                                                                                                   |
+      | l2investigatorplusl2cb | CFG-20009 - Workflow action completed. | LBGAML-28594 | 112233 | Customer Decision Complete (All Maintained) (Auto) | Customer review complete – Maintain Relationship | AML Decision Complete - Reported and Closed | Reported and Closed - No Exits | Customer Decision Complete (All Maintained) (Auto). The system has automatically moved the Case to Reported and Closed - No Exits status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-1 @S126-Olway @LBGAML-28580-1 @DisclosureFilingAutoWithHybrid-1
+  Scenario Outline: Manage Customer(s) Route_l2investigatoruk_Disclosure Filing_Auto_with Hybrid Basic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is not displayed
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName         | Alert_Description | AlertTypeOrSubType      | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction          | Reason                                           | FolderName   | FromStatus             | ToStatus               | Consent | Category      |
+      | l2investigatoruk | Test              | AML - Financial Markets | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Manage Customer(s) | Customer review complete – Maintain Relationship | LBGAML-28580 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-2 @S126-Olway @LBGAML-28580-2 @DisclosureFilingAutoWithHybrid-2
+  Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28580 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-3 @S126-Olway @LBGAML-28580-3 @DisclosureFilingAutoWithHybrid-3
+  Scenario Outline: All Maintained Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic_4
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    And Select the alert id from search results
+    And Verify whether alert status is displayed as linked
+    And Logout
+
+    Examples: 
+      | UserName         | SuccessMessage                         | FolderName   | SARID  | KeyAction                                          | Reason                                           | FromStatus                                  | ToStatus                       | Comment                                                                                                                                   |
+      | l2investigatoruk | CFG-20009 - Workflow action completed. | LBGAML-28580 | 112233 | Customer Decision Complete (All Maintained) (Auto) | Customer review complete – Maintain Relationship | AML Decision Complete - Reported and Closed | Reported and Closed - No Exits | Customer Decision Complete (All Maintained) (Auto). The system has automatically moved the Case to Reported and Closed - No Exits status. |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-1 @S126-Olway @LBGAML-28583-1 @DisclosureFilingAutoWithHybrid-1
+  Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+    When ToBeInvestigated
+    And LinkToNewCase"<SuccessMessage>"
+    When NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
+    And LinkTheCreatedAssociatedPartyToCase
+    And Create Disclosure
+    Then Verify whether "<KeyAction>" is not displayed
+    And Verify whether alert status is displayed as linked
+    When Naviagte to disclosure details from alert details screen
+    Then ValidateReportingSource "<ReportingSortCode>"
+    And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
+    And Validate Reporting Details"<RequestDefence>"
+    And Validate Defence Request Details"<RequestDefence>"
+    And Validate Reason
+    And ApproveDisclosureAndValidateStatus "<SuccessMessage>"
+    When Manually submit the disclosure "<SuccessMessage>"
+    When Save the AlertID, CaseID, DisclosureID, ActionDate in json inside the folder "<FolderName>"
+    And Logout
+
+    Examples: 
+      | UserName               | Alert_Description | AlertTypeOrSubType          | AlertOrgUnit   | RequestDefence | ReportingSortCode | CustomerID | CustomerCategory | Consent | SuccessMessage                         | Group                       | User           | NonGroup                     | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | AssociatedPartyFirstName | AssociatedPartyLastName | AssociatedPartyCategory | AssociatedPartyOccupation | AssociatedPartySource | AssociatedPartyPEP | AssociatedPartySanctioned | AssociatedPartyOnWatchList | AssociatedPartyBankrupt | KeyAction          | Reason                                           | FolderName   | FromStatus             | ToStatus               | Consent | Category      |
+      | l2investigatorplusl2cb | Test              | AML - Correspondent Banking | United Kingdom |                |            111111 | %U%        | Respondent       | Consent | CFG-20009 - Workflow action completed. | GG_NetReveal_UK_Team_Leader | Team Leader UK | GG_NetReveal_FM_UK_Read-Only | Automation Case Name | Automation Case Discription | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. | TestAutoRelAlert         | AP                      | Other                   | Trading                   | Manual                | Yes                | No                        | No                         | Yes                     | Manage Customer(s) | Customer review complete – Maintain Relationship | LBGAML-28583 | Disclosure in Progress | Disclosure in Progress | Consent | Adverse Media |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-2 @S126-Olway @LBGAML-28583-2 @DisclosureFilingAutoWithHybrid-2
+  Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
+		Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    And Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    And Logout
+
+    Examples: 
+      | UserName               | SuccessMessage                         | FolderName   | SARID  |
+      | l2investigatorplusl2cb | CFG-20009 - Workflow action completed. | LBGAML-28583 | 112233 |
+
+  #---------------Author Viknesh BAE
+  @LBGAML-28223-3 @S126-Olway @LBGAML-28583-3 @DisclosureFilingAutoWithHybrid-3
+  Scenario Outline: Manage Customer(s) Route_l2investigatorplusl2cb_Disclosure Filing_Auto_with Hybrid Basic
+    Given User logs into Netreveal Application"<UserName>"
+    When NavigateToGroupWorkAndAllCases
+    And Search for the case with Case ID "<FolderName>"
+    And Select the case id from search results
+    Then Verify case status "AML Decision Complete - Reported and Closed: Key Actions"
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And Searh for the alert with Alert ID "<FolderName>"
+    And Select the alert id from search results
+    And Verify whether alert status is displayed as linked
+    And Logout
+
+    Examples: 
+      | UserName               | SuccessMessage                         | FolderName   | SARID  | KeyAction                                          | Reason                                           | FromStatus                                  | ToStatus                       | Comment                                                                                                                                   |
+      | l2investigatorplusl2cb | CFG-20009 - Workflow action completed. | LBGAML-28583 | 112233 | Customer Decision Complete (All Maintained) (Auto) | Customer review complete – Maintain Relationship | AML Decision Complete - Reported and Closed | Reported and Closed - No Exits | Customer Decision Complete (All Maintained) (Auto). The system has automatically moved the Case to Reported and Closed - No Exits status. |

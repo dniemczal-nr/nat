@@ -1,36 +1,53 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
-public class NotificationPage {
-	
-	//text area
-	public static By textarea_Notification_Message=By.name("NOTIFICATION");
-	//input
-	
-	//button
-	public static By button_Send=By.xpath("//span[text()='Send']");
-	public static By button_DeleteCurrent=By.xpath("//span[contains(@id,'DeleteCurrentNotification')]");
-    public static By button_DeletedItems=By.xpath("//span[contains(@id,'DeletedNotifications')]");
-    public static By button_UnDeleteCurrent=By.xpath("//span[contains(@id,'UndeleteCurrentNotification')]");
-	public static By button_DeletePerm=By.xpath("//*[@id='EIM_DetailsNotificationDeletedEIM_DeletePermanentlyCurrentNotification1']");
+public  class NotificationPage extends CommonNetRevealPage<HomePage> {
+		// text area
+		@FindBy(name = "NOTIFICATION")
+		public static WebElement textarea_Notification_Message;
 
-    public static By button_Inbox = By.xpath("//span[contains(@id,'NotificationsInbox')]");
-    public static By button_MarkAsUnreasd = By.xpath("//span[contains(@id,'MarkUnread')]");
+		// button
+		@FindBy(xpath = "//span[text()='Send']")
+		public static WebElement button_Send;
 
-	//img button
-	//public static By imgbutton_My_Notification=By.xpath("//*[contains(@title,'My Notifications')]");
-	public static By imgbutton_My_Notification=By.xpath("//img[contains(@alt,'My Notifications')]"); //xpath modified by BAE
-	//table
-	public static By table_cell_NotificationText=By.xpath("//td[contains(@class,'Notification')]/a");
-	public static By table_cell_Status=By.xpath("//td[contains(@class,'Status')]");
-	//checkbox
-	//link
+		@FindBy(xpath = "//span[contains(@id,'DeleteCurrentNotification')]")
+		public static WebElement button_DeleteCurrent;
 
-	//Delete
-	public static By imgbutton_DeleteItems=By.xpath("//*[@title=\"Deleted Items\"]");
+		@FindBy(xpath = "//span[contains(@id,'DeletedNotifications')]")
+		public static WebElement button_DeletedItems;
 
-	
-	
+		@FindBy(xpath = "//span[contains(@id,'UndeleteCurrentNotification')]")
+		public static WebElement button_UnDeleteCurrent;
 
-}
+		@FindBy(id = "EIM_DetailsNotificationDeletedEIM_DeletePermanentlyCurrentNotification1")
+		public static WebElement button_DeletePerm;
+
+		@FindBy(xpath = "//span[contains(@id,'NotificationsInbox')]")
+		public static WebElement button_Inbox;
+
+		@FindBy(xpath = "//span[contains(@id,'MarkUnread')]")
+		public static WebElement button_MarkAsUnreasd;
+
+		// img button
+		@FindBy(xpath = "//img[contains(@alt,'My Notifications')]")
+		public static WebElement imgbutton_My_Notification;
+
+		// table
+		@FindBy(xpath = "//td[contains(@class,'Notification')]/a")
+		public static WebElement table_cell_NotificationText;
+
+		@FindBy(xpath = "//td[contains(@class,'Status')]")
+		public static WebElement table_cell_Status;
+
+		// Delete
+		@FindBy(xpath = "//*[@title=\"Deleted Items\"]")
+		public static WebElement imgbutton_DeleteItems;
+
+	   public static By table_cell_NotificationText1 = By.xpath("//td[contains(@class,'Notification')]/a");
+
+	}

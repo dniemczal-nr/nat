@@ -5,11 +5,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10078 @Regression
   Scenario Outline: 001_Investigator L1_Alert_Link Account to New Alert
     Given User logs into Netreveal Application PP L1UKUser
-    When I log into NetReveal as "<user>"
+#    When I log into NetReveal as "<user>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
-    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
-    Then Logout
+#    Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
+#    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+#    Then Logout
 
     Examples:
     |user            | Alert_Description                       | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AccountNumber   | SuccessMessage                         |

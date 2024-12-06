@@ -1,0 +1,682 @@
+Feature: Validate the navigations of Netreveal application
+
+  @NGTM-10095 @Regression
+  Scenario Outline: 001_Read Only_Alert_Add Note
+    Given User logs into Netreveal Application PP ReadOnlyAddNoteUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And OpenAlert
+    Then AddNoteToAlert
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | AlertStatus           |
+      | 01/01/2019     |             | Inactive       | Closed Non Suspicious |
+
+  @NGTM-10044 @Regression
+  Scenario Outline: 002_Read Only_Case_Close(Close Requested)
+    Given User logs into Netreveal Application PP L1UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And RequestCloseCase "<Name>","<Groups>"
+    And Logout
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    #And CloseCase Other User "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | Name | Groups                      | CreatedBetween | CaseStatus | CaseClosing_Reason |
+      | Automation Case Name | Automation Case Description | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. |      | GG_NetReveal_UK_Team_Leader | 21/09/2021     | Closed     |                    |
+
+  @NGTM-10181 @Regression
+  Scenario Outline: 003_Read Only_Cases_Add Document
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    And NavigateToContentsAttachedFiles
+    And AddDocumentToCase
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 01/01/2021     | Under Investigation |
+
+  @NGTM-10253 @Regression @up_wip
+  Scenario Outline: 004_Read Only_Case_Close
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    #Then CloseCase Other User "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CaseClosing_Reason     | SuccessMessage                         |
+      |  01/01/2021    | Under Investigation | Investigation Complete | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10345 @Regression
+  Scenario Outline: 005_Read Only_Case_Reopen(Case QA)
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToMyWorkAndMyCasesAndCreateCase
+    Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
+    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application PP QACheckUKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And OpenCase
+    Then CaseQAReview Other User
+    And Logout
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And OpenCaseReadOnly
+    And ReopenCase Other User
+    Then Logout
+
+    Examples: 
+      | CASE_NAME            | CASE_DESCRIPTION            | ORGANIZATION_UNIT | TypeSubType               | SuccessMessage                         | CaseID | CaseReopenReason                | CaseClosing_Reason     |
+      | Automation Case Name | Automation Case Description | United Kingdom    | AML - Suspicious Activity | CFG-20009 - Workflow action completed. |        | Additional Information Received | Investigation Complete |
+
+  @NGTM-10417 @Regression
+  Scenario Outline: 006_Read Only_Case_Reopen
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    And ReopenCase Other User
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus | CaseReopenReason                | SuccessMessage                         |
+      | 21/09/2021     | Closed     | Additional Information Received | CFG-20009 - Workflow action completed. |
+
+  @NGTM-10501 @Regression
+  Scenario Outline: 007_Read Only_Case_Information Received
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then MoveCaseToPendingState
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And OpenCaseReadOnly
+    Then MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived Other User
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          | CaseID |
+      | 23/10/2021     | Under Investigation |        |
+
+  @NGTM-10555 @Regression
+  Scenario Outline: 008_Read Only_Case_Move To Pending
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then MoveCaseToPendingState Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 23/10/2021     | Under Investigation |
+
+  @NGTM-15976 @Regression
+  Scenario Outline: 009_Read Only_Cases_Change Case Type_Sub-Type
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then ChangeCaseTypeAndSubType Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-15977 @Regression
+  Scenario Outline: 010_Read Only_Cases_Add Associated Party
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then AddAssociatedPartyToCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-15978 @Regression
+  Scenario Outline: 011_Read Only_Case_ Link to Another Case_Single Action
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then LinkCaseFromRelatedCasesTab Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-15979 @Regression
+  Scenario Outline: 012_Read Only_Cases_Link Customer (Single Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then LinkCustomerToCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-15980 @Regression
+  Scenario Outline: 013_Read Only_Case_ Link to Another Case_Mass Action
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And SelectThreeCase
+    Then LinkSelectedCaseToCurrentCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-13916 @Regression
+  Scenario Outline: 014_Read Only_Cases_Link Customer to New Case (Single Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerID "<CustomerID>"
+    And ClickThroughCustomer
+    And CreateNewCaseOnCustomerViaCustomerDetails Other User
+    And Logout
+
+    Examples: 
+      | CustomerID       |
+      | CUST-CT-10101001 |
+
+  @NGTM-13917 @Regression
+  Scenario: 015_Read Only_Case_ Send Notification
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SendNotification Other User
+    And Logout
+
+  @NGTM-15981 @Regression
+  Scenario Outline: 016_Read Only_Cases_Link Customer(s) to New Case (Mass Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    And LinkCustomersToNewCase Other User "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | C%            | CFG-20009 - Workflow action completed. |
+
+  @NGTM-15982 @Regression
+  Scenario Outline: 017_Read Only_Create Case_ Account Details_Cases
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndAccounts
+    And SearchAccountByAccountName "<AccountName>"
+    And OpenAccount
+    Then CreateCaseAccountDetails Other User
+    And Logout
+
+    Examples: 
+      | AccountName |
+      | Test User 1 |
+
+  @NGTM-12773 @Regression
+  Scenario Outline: 018_Read Only_Case_ Send Email
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then NavigateToContentsEmail
+    And SendEmailOther User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-16733 @Regression
+  Scenario Outline: 019_Read Only_Cases_Link Customer(s) to Current Case (Mass
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndSubjectsAndCustomers
+    And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
+    And SelectThreeCustomerFromSearchResult
+    Then LinkCustomersToCurrentCase Other User "<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CUSTOMER_NAME | SuccessMessage                         |
+      | T%            | CFG-20009 - Workflow action completed. |
+
+  @NGTM-16735 @Regression
+  Scenario Outline: 020_Read Only_Case_ Change Relationship_Customer
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName   
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"    
+    And OpenCaseReadOnly
+    Then ChangeRelationshipTypeOfCustomer Other User
+    And Logout
+    
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | CaseStatus           |
+      | 01/01/2019     |             | Inactive       | Under Investigation |
+      
+
+  @NGTM-16736 @Regression
+  Scenario Outline: 021_Read Only_Case_ Change Relationship_Employee
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"        
+    And OpenCaseReadOnly
+    Then ChangeRelationshipTypeOfEmployee Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertSource | ActiveInactive | CaseStatus           |
+      | 01/01/2019     |             | Inactive       | Under Investigation |
+      
+
+  @NGTM-14833 @Regression
+  Scenario Outline: 022_Read Only User_Link Employee (Single Action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SearchAlertByActiveStatus "<CreatedBetween>"
+    When OpenAlertReadOnly
+    Then LinkEmployeeToAlert Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-10803 @Regression
+  Scenario Outline: 023_Read Only User_Add Document Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    And AddAttachmentToAlert
+    Then Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/08/2021     |
+
+  @NGTM-12520 @Regression
+  Scenario Outline: 024_Read Only User_Create (Add) Associated Party Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    And AddAssociatedPartyToAlert Other User "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName |
+      | 01/01/2021     |                          |                         |
+
+  @NGTM-12775 @Regression
+  Scenario Outline: 025_Read Only User_Send Email (single action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    And NavigateToAlertContentsEmail
+    Then SendEmailOther User
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-12776 @Regression
+  Scenario Outline: 026_Read Only User_Send Email (mass action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And SelectThreeAlert "<AlertID>"
+    Then SendEmailMassAction
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AlertID |
+      | 01/01/2021     |         |
+
+  @NGTM-13923 @Regression
+  Scenario: 027_Read Only User_Send Notification Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    Then SendNotification Other User
+    And Logout
+
+  @NGTM-13925 @Regression
+  Scenario Outline: 028_Read Only User_Link Customer to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    Then LinkCustomerToAlertViaTreeView Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-13926 @Regression
+  Scenario Outline: 029_Read Only User_Link Account to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    Then LinkAccountToAlert Other User "<AccountNumber>","<SuccessMessage>"
+    And Logout
+
+    Examples: 
+      | CreatedBetween | AccountNumber | SuccessMessage                         |
+      | 01/01/2021     |               | CFG-20009 - Workflow action completed. |
+
+  @NGTM-13927 @Regression
+  Scenario: 030_Read Only User_Link Account to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndAccounts
+    Then LinkAccountsToCurrentAlert Other User
+    And Logout
+
+  @NGTM-13928 @Regression
+  Scenario Outline: 031_Read Only User_Link Transactions to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    Then LinkTransactionToAlert Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 01/01/2021     |
+
+  @NGTM-13930 @Regression
+  Scenario: 032_Read Only User_Link Transactions to Current Alert (mass action) Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionToCurrentAlert Other User
+    Then Logout
+
+  @NGTM-15542 @Regression
+  Scenario Outline: 033_Read Only User_Link Associated Party to Current Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    And NavigateToBackOfficeAndSubjectsAndAssociatedParties
+    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And SelectThreeAssociatedPartyFromSearchResult
+    And LinkAssociatedPartyToCurrentAlert Other User
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | AssociatedPartyTaxNo |
+      | 01/01/2021     |  %1%                 |
+
+  @NGTM-15544 @Regression
+  Scenario Outline: 034_Read Only User_Unlink Customer from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then UnLinkCustomerFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-15543 @Regression
+  Scenario Outline: 035_Read Only User_Link Associated Party to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlertReadOnly
+    Then LinkAssociatedPartyToAlert Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween |
+      | 11/07/2021     |
+
+  @NGTM-15546 @Regression
+  Scenario Outline: 036_Read Only User_Unlink Transaction from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then UnLinkEmployeeFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-15545 @Regression
+  Scenario Outline: 037_Read Only User_Unlink Account from Alert Negative_Alert Workflow
+    #commented below lines by BAE as data is created using testdata
+    #Given User logs into Netreveal Application PP L2UKUser
+    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
+    #Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    #And Logout
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then UnLinkAccountFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-15548 @Regression
+  Scenario Outline: 038_Read Only User_Change Relationship Type Transaction Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then ChangeRelationshipTypeOfAlertTransaction Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-15547 @Regression
+  Scenario Outline: 039_Read Only User_Unlink Associated Party from Alert Negative_Alert Workflow
+    #commented below lines by BAE as data is created using testdata
+    #Given User logs into Netreveal Application PP L2UKUser
+    #When NavigateToMyWorkAndMyAlertsAndCreateAlert
+    #And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert Reason>","<Reported By>","<Alert Type>","<Sub Category>","<Due Date>","<Bureau>"
+    #Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    #And Logout
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then UnLinkAssociatedPartyFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-14836 @Regression
+  Scenario Outline: 040_Read Only User_Unlink Employee from Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then UnLinkEmployeeFromAlert Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-15551 @Regression
+  Scenario Outline: 041_Read Only User_Make Main Employee Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then MakeEmployeeAsMainCustomer Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      |  %A%      |
+
+  @NGTM-15550 @Regression
+  Scenario Outline: 042_Read Only User_Make Main Customer Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then MakeCustomerAsMainCustomer Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-13943 @Regression
+  Scenario: 043_Read Only_Cases_Link Transaction(s) to New Case (Mass Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionsoNewCase Other User
+    And Logout
+
+  @NGTM-13942 @Regression
+  Scenario Outline: 044_Read Only_Cases_Link Transaction to New Case (Single Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And SearchTransactionByTransactionID "<TransactionID>"
+    And ClickThroughTransaction
+    Then CreateNewCaseOnTransactionAndVerify "<TransactionID>"
+    And Logout
+
+    Examples: 
+      | TransactionID    |
+      | TRB-KB-100000001 |
+
+  @NGTM-13941 @Regression
+  Scenario Outline: 045_Read Only_Cases_Link Account to New Case (Single Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then LinkAccountsToCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus          |
+      | 21/09/2021     | Under Investigation |
+
+  @NGTM-15549 @Regression
+  Scenario Outline: 046_Read Only User_Change Relationship Type Account Negative_Alert Workflow
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByAlertID "<AlertID>"
+    And OpenAlertReadOnly
+    Then ChangeRelationshipTypeOfAlertAccount Other User
+    And Logout
+
+    Examples: 
+      | AlertID   |
+      | %A%       |
+
+  @NGTM-14841 @Regression
+  Scenario Outline: 047_Read Only_Cases_Link Employee to New Case (Single Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then LinkEmployeeToCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween        | CaseStatus          |
+      | 08/12/2019-08/11/2021 | Under Investigation |
+
+  @NGTM-13945 @Regression
+  Scenario: 048_Read Only_Cases_Link Transaction(s) to Existing Case (Mass Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionsoExistingCase for Read OnlyUK User
+    And Logout
+
+  @NGTM-13944 @Regression
+  Scenario: 049_Read Only_Cases_Link Transaction(s) to Current Case (Mass Action)
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToBackOfficeAndTransactions
+    And LinkTransactionToCurrentCase Other User
+    And Logout
+
+  @NGTM-14842 @Regression
+  Scenario Outline: 050_Read Only_Cases_UnLink Employee (Single Action) Negative_Case Workflow
+    Given User logs into Netreveal Application PP L2UKUser
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCase
+    Then LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Logout
+    Given User logs into Netreveal Application PP ReadOnlyUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
+    And OpenCaseReadOnly
+    Then UnLinkEmployeeFromCase Other User
+    And Logout
+
+    Examples: 
+      | CreatedBetween | CaseStatus             | EmployeeID | SuccessMessage                         | CreatedBetween        | CaseStatus          |
+      | 23/11/2021     | Disclosure in Progress |         14 | CFG-20009 - Workflow action completed. | 23/11/2021-23/11/2021 | Under Investigation |
+
+  @NGTM-16734 @Regression @up_wip
+  Scenario Outline: 051_Read Only_Case_ Change Relationship_Associated Party
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllCases
+    And SeachCaseByCreatedBetweenAndVerify "<CreatedBetween>"
+    And OpenCase
+    And ChangeRelationshipTypeOfAssociatedParty Other User
+    Then Logout
+
+    Examples: 
+      | CreatedBetween            |
+      |  22/11/2010-18/06/2024    |
+
+  @NGTM-13924 @Regression
+  Scenario Outline: 052_Read Only User_Link Customer to New Alert Negative_Alert Workflow
+    Given User logs into Netreveal Application PP TeamMangerUKUserName
+    When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
+    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And OpenAlert
+    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    Then Logout
+
+    Examples: 
+      | CreatedBetween | CustomerID       | SuccessMessage                         |
+      | 22/09/2021     | CUST-CT-10101001 | CFG-20009 - Workflow action completed. |

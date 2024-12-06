@@ -249,8 +249,8 @@ public class HomePageComponents extends Common {
 				Element.click(HomePage.Home_Button, "Home Button");
 			}
 
-			WebElement we = driver.findElement(HomePage.User_Icon);
-			WebElement we1 = driver.findElement(HomePage.main_menu_logout);
+			WebElement we = HomePage.User_Icon;
+			WebElement we1 = HomePage.main_menu_logout;
 
 			String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 			((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
