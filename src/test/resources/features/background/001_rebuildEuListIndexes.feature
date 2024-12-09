@@ -27,7 +27,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I click element by id: "save"
     And I am on Main Menu
     And I open menu item: "Application Builder->View All Applications"
-    And I click on link with text: "<string>"
+    And I click on link with text: "39829"
     And I click element by id: "39829_spanicon"
     And I click element by id: "menuItem_2492"
     And I click element by id: "f2493"
