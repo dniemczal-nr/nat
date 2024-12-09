@@ -64,7 +64,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Assign"
@@ -149,7 +149,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
@@ -232,7 +232,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I select key action type: "Assign"
@@ -262,7 +262,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I enter value: "Match Requested" to filter select field with title: "Status"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
