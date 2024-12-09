@@ -263,6 +263,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlert();
     }
 
+    @When("^I select the first not locked alert on All Alerts Page without reset results$")
+    public void iSelectTheFirstNotLockedAlertOnAllAlertsPageWithoutResetResults() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlertWithoutResetResults();
+    }
+
     @When("^I select the first Main Customer link of alert on All Alerts Page$")
     public void iSelectTheFirstMainCustomerLinkOfAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
