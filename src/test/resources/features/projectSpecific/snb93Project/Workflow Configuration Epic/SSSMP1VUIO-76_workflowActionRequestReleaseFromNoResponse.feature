@@ -3,11 +3,11 @@
 
 
 @snb_apps_93
-@SSSMP1VUIO-632
+@SSSMP1VUIO-76
 @snb_apps_93_1.3.0
 @screenshot
 
-Feature: SSSMP1VUIO-632-Workflow Action Request Release From No-Response
+Feature: SSSMP1VUIO-76-Workflow Action Request Release From No-Response
 
   Background:
     Given I open NetReveal Environment
