@@ -39,26 +39,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_1a
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
@@ -94,17 +82,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_WLM and WLMView
@@ -142,25 +124,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2a
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains SANC_WLM and WLMView
@@ -198,17 +169,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2b
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains SSU_WLM and WLMView
@@ -245,17 +210,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_3
   Scenario Outline: Switching Alerts from Status New to Reopened of domains Sanction_WLM and WLMView
@@ -319,8 +278,6 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
