@@ -52,7 +52,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
 
     Examples:
 
-
+# Domains used by SNB
       | users | Status | TypeSubType        |
       | admin | New    | AML                |
       | admin | New    | Payment Operations |
