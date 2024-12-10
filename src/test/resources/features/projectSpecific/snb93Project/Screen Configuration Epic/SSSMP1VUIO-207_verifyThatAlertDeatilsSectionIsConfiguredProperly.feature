@@ -54,7 +54,7 @@ Feature: SSSMP1VUIO-207-Verify that Alert Details section is configured properly
 
 
       | users | Status | TypeSubType        |
-#      | admin | New    | WLM                |
+      | admin | New    | AML                |
       | admin | New    | Payment Operations |
       | admin | New    | Compliance         |
-#      | admin | New    | Sanctions & PEP    |
+      | admin | New    | SSU    |
