@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_154
 
-Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches found in WLM Watchlists
+Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches found in WLM Watchlists
 
   Background:
     Given I open NetReveal Environment
