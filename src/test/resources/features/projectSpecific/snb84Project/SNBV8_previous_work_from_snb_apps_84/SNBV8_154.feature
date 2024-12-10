@@ -29,13 +29,14 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
     Examples:
       | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
       | admin | AUTO-WSFLYVF-439210 | SSU Internal List                 | SSU Internal List       |
-      #| admin | CUSTQA-SNBV8-154002 | SAMA Internal List                | SAMA Internal List      |
-      #| admin | CUSTQA-SNBV8-154003 | AML Internal List                 | AML Internal List       |
-      #| admin | CUSTQA-SNBV8-154004 | Sanctions Internal List           | Sanctions Internal List |
-      #| admin | CUSTQA-SNBV8-154009 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
-      #| admin | CUSTQA-SNBV8-154010 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
+      | admin | AUTO-YHKYDUC-647082 | SSU Internal List                 | SSU Internal List       |
+      | admin | AUTO-NUMNVFN-688294 | SAMA Internal List                | SAMA Internal List      |
+      | admin | AUTO-DIFVPOM-885896 | AML Internal List                 | AML Internal List       |
+      | admin | AUTO-ZTPZTJA-15343499 | Sanctions Internal List           | Sanctions Internal List |
+      | admin | AUTO-CQZQNPC-452367 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
+      | admin | AUTO-KCUUDNT-703648 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
-  #@SNBV8_154b
+  @SNBV8_154b
   Scenario Outline: Alert distribution - Alert Rollup - One Alert Three Matches - WC Applicable, AML and Sanctions - WC Non Applicable, AML and Sanctions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -60,7 +61,7 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
       | admin | CUSTQA-SNBV8-154005 | WC APPLICABLE SANCTIONS GROUP     | Sanctions Internal List | AML Internal List |
       | admin | CUSTQA-SNBV8-154006 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List | AML Internal List |
 
-  #@SNBV8_154c
+  @SNBV8_154c
   Scenario Outline: Alert distribution - Alert Rollup - Two Alert One Match - WC Applicable, SSU - WC Applicable, SAMA
     When I log into NetReveal as "<user>"
     And I am on Main Menu
