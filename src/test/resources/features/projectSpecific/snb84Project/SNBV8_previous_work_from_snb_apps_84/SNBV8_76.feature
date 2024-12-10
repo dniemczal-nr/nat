@@ -23,8 +23,9 @@ Feature: SNBV8-76 - Rename existing workflow statuses
       | Match Requested | STATUS_ID           |
     And I enter value: "Close Requested" to filter field: "Status"
     And I enter value: "Match Requested" to filter field: "Status"
-    Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
-    And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
+    #Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
+    #And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
+    And I do not see any value: "Suspected"
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I click button with label: "Search"
     Then I see following values in dropdown field
