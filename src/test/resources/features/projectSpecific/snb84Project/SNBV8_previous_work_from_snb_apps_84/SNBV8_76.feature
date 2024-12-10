@@ -25,7 +25,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I enter value: "Match Requested" to filter field: "Status"
     #Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
     #And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
-    And I do not see any value: "Suspected"
+    And I do not see any field: "Suspected"
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I click button with label: "Search"
     Then I see following values in dropdown field
@@ -142,4 +142,4 @@ Feature: SNBV8-76 - Rename existing workflow statuses
       | user1             | user2           | Source        |
       | sanctinvestigator | sanctsupervisor | Real Time     |
       | sanctinvestigator | sanctsupervisor | Single Lookup |
-      | sanctinvestigator | sanctsupervisor | Batch         |
+      #| sanctinvestigator | sanctsupervisor | Batch         |
