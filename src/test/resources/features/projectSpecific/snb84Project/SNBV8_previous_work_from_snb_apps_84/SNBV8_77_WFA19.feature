@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_19
 
-Feature: SNBV8-77 SNB Workflow Actions - Close Without Exclusion
+Feature: SNBV8-77 - SNB Workflow Actions - Close Without Exclusion
 
   Background:
     Given I open NetReveal Environment

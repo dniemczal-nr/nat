@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_WFA7810
 
-Feature: SNBV8-77 SNB Workflow Actions - Reopen (from Reported) | WFA: Request Info (from Reopened)
+Feature: SNBV8-77 - SNB Workflow Actions - Reopen (from Reported) | WFA: Request Info (from Reopened)
 
   Background:
     Given I open NetReveal Environment

@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_34
 
-Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested)
+Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested)
 
   Background:
     Given I open NetReveal Environment

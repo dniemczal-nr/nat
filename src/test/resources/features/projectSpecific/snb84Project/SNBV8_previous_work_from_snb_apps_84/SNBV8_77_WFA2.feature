@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_2
 
-Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
+Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
 
   Background:
     Given I open NetReveal Environment

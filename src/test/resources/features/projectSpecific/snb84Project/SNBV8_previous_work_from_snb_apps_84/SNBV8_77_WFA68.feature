@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_68
 
-Feature: SNBV8-77 SNB Workflow Actions - Request Info (from New) and  Info Received
+Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Received
 
   Background:
     Given I open NetReveal Environment

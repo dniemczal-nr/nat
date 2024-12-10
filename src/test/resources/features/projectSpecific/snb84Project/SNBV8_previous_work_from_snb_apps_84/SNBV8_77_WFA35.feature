@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_35
 
-Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Close Requested) and Ops Investigation Required (Close Requested)
+Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requested) and Ops Investigation Required (Close Requested)
 
   Background:
     Given I open NetReveal Environment

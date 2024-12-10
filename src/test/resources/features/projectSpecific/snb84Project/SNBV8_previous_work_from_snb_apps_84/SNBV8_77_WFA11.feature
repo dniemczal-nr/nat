@@ -4,7 +4,7 @@
 @SNBV8_77
 @SNBV8_77_WFA11
 
-Feature: SNBV8-77 SNB Workflow Actions - Feedback Received
+Feature: SNBV8-77 - SNB Workflow Actions - Feedback Received
 
   Background:
     Given I open NetReveal Environment
