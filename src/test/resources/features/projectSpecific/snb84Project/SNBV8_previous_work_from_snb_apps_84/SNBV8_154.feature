@@ -28,7 +28,7 @@ Feature: SNBV8-154 - Alert distribution - Alert Rollup validation when matches f
 
     Examples:
       | user  | Customer_CIF        | Watchlist1                        | Watchlist2              |
-      | admin | CUSTQA-SNBV8-154001 | SSU Internal List                 | SSU Internal List       |
+      | admin | AUTO-WSFLYVF-439210 | SSU Internal List                 | SSU Internal List       |
       | admin | CUSTQA-SNBV8-154002 | SAMA Internal List                | SAMA Internal List      |
       | admin | CUSTQA-SNBV8-154003 | AML Internal List                 | AML Internal List       |
       | admin | CUSTQA-SNBV8-154004 | Sanctions Internal List           | Sanctions Internal List |
