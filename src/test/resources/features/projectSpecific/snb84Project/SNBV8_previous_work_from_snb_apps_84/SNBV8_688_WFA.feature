@@ -23,8 +23,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
@@ -69,8 +69,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
@@ -125,8 +125,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
@@ -172,8 +172,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
@@ -232,8 +232,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
@@ -291,8 +291,8 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    #And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
