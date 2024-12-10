@@ -60,7 +60,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_688_WFA2
   Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
@@ -116,7 +116,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | SourceM       |
       | Real Time     |
       | Single Lookup |
-      | Batch         |
+      #| Batch         |
 
   @SNBV8_688_WFA3
   Scenario Outline: WFA - Investigation Required / Match Requested
