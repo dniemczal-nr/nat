@@ -15,7 +15,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Reopen (from Reported) | WFA: Request
     And I click on link with text: "Generic"
     And I enter value: "01/09/2022" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM"
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
-    And I select value: "Inctive" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Reported" from dropdown list with name: "STATUS_ID"
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
