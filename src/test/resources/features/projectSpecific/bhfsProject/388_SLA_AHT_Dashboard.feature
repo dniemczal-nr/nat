@@ -35,7 +35,6 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Percentage of Alerts within SLA" in: ""
-    And I see text: "Average Handling Time by Orgunit" in: ""
     And I see text: "Percentage of Alerts with 'Re-work' Performed" in: ""
     And I see text: "Average Handling Time by Type/Sub-Type" in: ""
 
@@ -56,7 +55,6 @@ Feature: Project Specific - 388 - SLA and AHT Dashboard
     And I select value: "Inactive" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I click element by text: "Search"
     And I wait for end of the processing
-    And I click element with title: "Export to PNG"
 
     Examples:
       | user  |

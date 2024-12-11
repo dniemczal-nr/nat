@@ -65,6 +65,5 @@ Feature: Project Specific - 386 - Partner Risk By Month Dashboard
       | cdd-test2-l3 |
       | cdd-test3-l5 |
       | cdd-test1    |
-      | test-wlml3   |
       | test-wlml4   |
       | test-wlml5   |

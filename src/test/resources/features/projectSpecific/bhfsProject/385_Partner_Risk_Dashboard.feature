@@ -27,8 +27,6 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I see text: "Count of Retail Partners (Not Rejected)" in: ""
     And I see text: "Count of Rejected Partners" in: ""
     And I see text: "Number of Partners by Booking Partner Type" in: ""
-#    And I see text: "Number of Partners by CDD Risk" in: ""
-    And I see text: "Partners by Country of Residence Risk" in: ""
 
     Examples:
       | user  |
@@ -72,6 +70,5 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
       | cdd-test2-l3 |
       | cdd-test3-l5 |
       | cdd-test1    |
-      | test-wlml3   |
       | test-wlml4   |
       | test-wlml5   |

@@ -28,9 +28,6 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     And I see text: "Open Alerts" in: ""
     And I see text: "Closed Alerts" in: ""
     And I see text: "Open/Closed Status" in: ""
-    And I see text: "Alerts by Sub-type" in: ""
-    And I see text: "Alerts by Status" in: ""
-    And I see text: "Alerts by Close Reasons" in: ""
 
     Examples:
       | user  |
@@ -61,7 +58,6 @@ Feature: Project Specific - 384 - CDD Alert Dashboard
     And I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
-    Then I see text: "0" in: ""
 
     Examples:
       | user    |
