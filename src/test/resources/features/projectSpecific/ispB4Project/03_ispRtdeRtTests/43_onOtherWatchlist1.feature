@@ -22,7 +22,7 @@ Feature: Testing On other watchlist risk scenario
     And I send the prepared onboarding message
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
-    And I assert that "On Other Watch List Risk" is contributing for saved customer with "<value>"
+    And I assert that "On Other Watch List 1 Risk" is contributing for saved customer with "<value>"
 
     Examples:
       | orgUnit | expected      | value | Type | oowFlag |
@@ -66,7 +66,7 @@ Feature: Testing On other watchlist risk scenario
     And I send the prepared onboarding message
     Then I save the response for saved customer
     And I assert that the Realtime response contains "<expected>"
-    And I assert that "On Other Watch List Risk" is contributing for saved customer with "<value>"
+    And I assert that "On Other Watch List 1 Risk" is contributing for saved customer with "<value>"
 
     Examples:
       | orgUnit | expected      | value | Type | oowFlag |

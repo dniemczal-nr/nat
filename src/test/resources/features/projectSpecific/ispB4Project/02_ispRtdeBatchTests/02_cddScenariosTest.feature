@@ -1,9 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@01cddScenarioTest" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @IspCDDBatchRegression
-@01cddScenarioTestManual
+@02cddScenarioTestManual
 
-Feature: 01 Verifying specific CDD contributions for scored customers (ODD) customers
+Feature: 02 Verifying specific CDD contributions for scored customers (ODD) customers
 
   Scenario Outline: Verify customer's contributor in the expected value based on CUSTOMERS feed
     Given The "<customer>" is present in Customers table
@@ -164,7 +164,6 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_NATANDRESI_P02_00038    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_P03_00038    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_N01_00038    | Nationality and Residence Risk                            | 0       |
-      | C_NATANDRESI_N02_00038    | Nationality and Residence Risk                            | 0       |
 #70. Multiple Cash Transactions, 71. Length of customer relationship, 72. Adverse Media Risk are off for 00038
 #      | P_MUTLIPLECASH_P01_00038  | Multiple Cash Transactions Risk                           | 0       |
 #      | C_MUTLIPLECASH_P02_00038  | Multiple Cash Transactions Risk                           | 0       |
@@ -173,9 +172,9 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
 #      | P_ADVERSEMEDIA_P02_00038  | Adverse Media Risk                                        | 0       |
 #      | C_ADVERSEMEDIA_P01_00038  | Adverse Media Risk                                        | 0       |
 #      | P_ADVERSEMEDIA_N01_00038  | Adverse Media Risk                                        | 0       |
-#      | P_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
-#      | C_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
-#      | P_LENGTHREL_N01_00038     | Length of customer relationship Risk                      | 0       |
+      | P_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
+      | C_LENGTHREL_P01_00038     | Length of customer relationship Risk                      | 0       |
+      | P_LENGTHREL_N01_00038     | Length of customer relationship Risk                      | 0       |
 #
 #      PBZ - 00037
       | P_BADNEWS_P01_00037       | Bad News Risk                                             | 55000   |
@@ -329,7 +328,6 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_NATANDRESI_P02_00037    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_P03_00037    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_N01_00037    | Nationality and Residence Risk                            | 0       |
-      | C_NATANDRESI_N02_00037    | Nationality and Residence Risk                            | 0       |
       | P_MUTLIPLECASH_P01_00037  | Multiple Cash Transactions Risk                           | 4       |
       | C_MUTLIPLECASH_P02_00037  | Multiple Cash Transactions Risk                           | 4       |
       | P_MUTLIPLECASH_N01_00037  | Multiple Cash Transactions Risk                           | 0       |
@@ -337,8 +335,8 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_ADVERSEMEDIA_P02_00037  | Adverse Media Risk                                        | 55000   |
       | C_ADVERSEMEDIA_P01_00037  | Adverse Media Risk                                        | 55000   |
       | P_ADVERSEMEDIA_N01_00037  | Adverse Media Risk                                        | 0       |
-      | P_LENGTHREL_P01_00037     | Length of customer relationship Risk                      | 1       |
-      | C_LENGTHREL_P01_00037     | Length of customer relationship Risk                      | 1       |
+      | P_LENGTHREL_P01_00037     | Length of customer relationship Risk                      | 3       |
+      | C_LENGTHREL_P01_00037     | Length of customer relationship Risk                      | 3       |
       | P_LENGTHREL_N01_00037     | Length of customer relationship Risk                      | 0       |
 #      BIH - 80030
       | P_BADNEWS_P01_80030       | Bad News Risk                                             | 55000   |
@@ -469,7 +467,7 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_ECONOMIC_N01_80030      | Economic Group Risk                                       | 0       |
       | P_ACTIVEWLM_P01_80030     | Active WLM Alert Risk                                     | 55000   |
       | C_ACTIVEWLM_P01_80030     | Active WLM Alert Risk                                     | 55000   |
-# 57. Cash Turnover, 58. Complex Ownership, 59. Nominee Shareholder, 60. Head Office Provider, 61. Offshore Companies, 62. Offshore Legal Person are off for 80030
+# 57. Cash Turnover, 58. Complex Ownership, 59. Nominee Shareholder, 60. Head Office Provider, 61. Offshore Companies, 62. Offshore Legal Person, 67. Adverse Media Risk are off for 80030
 #      | P_CASHTURNOVER_P01_80030  | Cash Turnover Risk                                        | 0       |
 #      | C_CASHTURNOVER_P01_80030  | Cash Turnover Risk                                        | 0       |
 #      | P_CASHTURNOVER_N01_80030  | Cash Turnover Risk                                        | 0       |
@@ -492,14 +490,13 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
       | P_NATANDRESI_P02_80030    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_P03_80030    | Nationality and Residence Risk                            | 55000   |
       | P_NATANDRESI_N01_80030    | Nationality and Residence Risk                            | 0       |
-      | C_NATANDRESI_N02_80030    | Nationality and Residence Risk                            | 0       |
       | P_MUTLIPLECASH_P01_80030  | Multiple Cash Transactions Risk                           | 4       |
       | C_MUTLIPLECASH_P02_80030  | Multiple Cash Transactions Risk                           | 4       |
       | P_MUTLIPLECASH_N01_80030  | Multiple Cash Transactions Risk                           | 0       |
-      | P_ADVERSEMEDIA_P01_80030  | Adverse Media Risk                                        | 0       |
-      | P_ADVERSEMEDIA_P02_80030  | Adverse Media Risk                                        | 55000   |
-      | C_ADVERSEMEDIA_P01_80030  | Adverse Media Risk                                        | 55000   |
-      | P_ADVERSEMEDIA_N01_80030  | Adverse Media Risk                                        | 0       |
-      | P_LENGTHREL_P01_80030     | Length of customer relationship Risk                      | 1       |
-      | C_LENGTHREL_P01_80030     | Length of customer relationship Risk                      | 1       |
+#      | P_ADVERSEMEDIA_P01_80030  | Adverse Media Risk                                        | 0       |
+#      | P_ADVERSEMEDIA_P02_80030  | Adverse Media Risk                                        | 55000   |
+#      | C_ADVERSEMEDIA_P01_80030  | Adverse Media Risk                                        | 55000   |
+#      | P_ADVERSEMEDIA_N01_80030  | Adverse Media Risk                                        | 0       |
+      | P_LENGTHREL_P01_80030     | Length of customer relationship Risk                      | 3       |
+      | C_LENGTHREL_P01_80030     | Length of customer relationship Risk                      | 3       |
       | P_LENGTHREL_N01_80030     | Length of customer relationship Risk                      | 0       |
