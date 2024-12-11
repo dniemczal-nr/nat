@@ -216,4 +216,16 @@ public class AlertStepDefs {
         assertThat(date.format(formatter).equals(wlmSanctionsAndPepDetailsPage.getDueDate())).isTrue();
     }
 
+    @Then("^I assert that due date is overdue on CDD Alert Details Page")
+    public void iAssertThatDueDateIsOverdueOnCDDAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isDateOverdue()).isTrue();
+    }
+
+    @Then("^I assert that due date is not overdue on CDD Alert Details Page")
+    public void iAssertThatDueDateIsNotOverdueOnCDDAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isDateOverdue()).isFalse();
+    }
+
 }
