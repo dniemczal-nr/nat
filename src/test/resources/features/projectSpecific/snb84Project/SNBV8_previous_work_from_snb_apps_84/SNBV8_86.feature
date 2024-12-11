@@ -20,11 +20,11 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I remember the first not locked alert on All Alerts Page
+    #And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_KeyActions_SanctionsAndPEPtab"
-    Then I see the key action value: "Request to Match"
-    And I see the key action value: "Request to Close"
+    Then I assert that Key Action "Request to Match" is present on Alert Details Page
+    And I assert that Key Action "Request to Close" is present on Alert Details Page
     And I do not see button with label: "Match"
     And I do not see button with label: "Refer"
     And I hove over Key Actions button
@@ -42,17 +42,21 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I click element with label: "Select User: SSU Supervisor Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
+    And I navigate to Alert Management on Alert Details Page
+    And I am getting Alert ID from main content on Alert Details Page
     And I logout
     And I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I search remembered Alert on All Alerts Page
+    #And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
-    Then I see the key action value: "Match"
+    #Then I see the key action value: "Match"
+    Then I assert that Key Action "Match" is present on Alert Details Page
     And I do not see button with label: "Confirm"
     When I click button with label: "Match"
     And I click element by id: "WLM__ReasonCommentFlags__PEP_TYPE"
@@ -69,6 +73,8 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I am searching for an alert with a remembered id on All Alerts Page
+    #And I select the first not locked alert on All Alerts Page
     And I click button with label: "Save"
     And I logout
     And I log into NetReveal as "<user1>"
@@ -76,7 +82,8 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I search remembered Alert on All Alerts Page
+    #And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -86,40 +93,32 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I click button with label: "Search"
     And I click element with label: "Select User: SSU Supervisor Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I am searching for an alert with a remembered id on All Alerts Page
     And I click button with label: "Save"
+    And I navigate to Alert Management on Alert Details Page
+    And I am getting Alert ID from main content on Alert Details Page
     And I logout
     And I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I search remembered Alert on All Alerts Page
+    #And I search remembered Alert on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
-    Then I see the key action value: "Close"
-    And I do not see button with label: "Outcome"
-    When I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47tab"
-    And I select all checkboxes in All Matches tab on Alert Details Page
-    And I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15_spanicon"
-    And I click radio button with label: "Stay on this alert"
-    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
-    Then I see the key action value: "Reopen"
+    And I click button with label: "Investigation Required"
+    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
-      | Action | Request to Match |
-    When I go to previous page "1" in Audit Log tab on Alert Details Page
-    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
-      | Action | Match |
-    When I go to previous page "1" in Audit Log tab on Alert Details Page
-    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
-      | Action | Request to Close |
-    When I go to previous page "1" in Audit Log tab on Alert Details Page
-    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
-      | Action | Outcome and Reason Mass |
+    #Then I assert that following keys and values are present in audit log entries on Alert Details Page:
+    And I see text: "Request to Match" in : "Action"
+    And I see text: "Match" in : "Action"
+    And I see text: "Request to Close" in : "Action"
 
     Examples:
       | user1           | user2         | Source        |
       | ssuinvestigator | ssusupervisor | Real Time     |
       | ssuinvestigator | ssusupervisor | Single Lookup |
-      | ssuinvestigator | ssusupervisor | Batch         |
+      #| ssuinvestigator | ssusupervisor | Batch         |

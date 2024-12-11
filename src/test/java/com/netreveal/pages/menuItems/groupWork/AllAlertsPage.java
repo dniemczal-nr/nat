@@ -807,6 +807,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void openFirstNotLockedAlertWithoutResetResults() {
+        goToNextPageIfNotLockedAlertIsNotPresent();
+        waits.waitForProcessingToFinish(processingTable);
+        utils.scrollPageDown();
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
+            goToNextPageIfNotLockedAlertIsNotPresent();
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+            counter++;
+        }
+    }
+
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
