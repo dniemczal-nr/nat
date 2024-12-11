@@ -1737,21 +1737,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see the following values in field-value pairs in \"([^\"]*)\"$")
     public void iSeeFollowingValuesInPairs(String cssSelector, List<Map<String, String>> pairs) {
-        List<WebElement> rows = driver.findElements(By.cssSelector(cssSelector));
+        String cssKeySelector = cssSelector + " .ab-map-field-key";
+        String cssValueSelector = cssSelector + " .ab-map-field-value";
         for (Map<String, String> pair : pairs) {
             String expectedKey = pair.get("Expected Key");
             String expectedValue = pair.get("Expected Value");
-            boolean keyFound = false;
-            for (WebElement row: rows) {
-                String actualKey = row.findElement(By.cssSelector(".ab-map-field-key")).getText().trim();
-                String actualValue = row.findElement(By.cssSelector(".ab-map-field-value")).getText().trim();
-                if (actualKey.equals(expectedKey)) {
-                    keyFound = true;
-                    assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
+            List<WebElement> keys = driver.findElements(By.cssSelector(cssKeySelector));
+            List<WebElement> values = driver.findElements(By.cssSelector(cssValueSelector));
+            int index = -1;
+            for (int i = 0; i < keys.size(); i++) {
+                if (keys.get(i).getText().trim().equals(expectedKey)) {
+                    index = i;
                     break;
                 }
             }
-            assertTrue("Key: " + expectedKey + " not found.", keyFound);
+            assertTrue("Key: " + expectedKey + " not found.", index != -1);
+            String actualValue = values.get(index).getText().trim();
+            assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
         }
     }
 
