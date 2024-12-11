@@ -5,9 +5,11 @@
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
+@MBv9-1366
   # Regression CDD tickets
 @MBv9-937
 @MBv9-1149
+@MBv9-1372
 
 Feature: Regression testing CDD
 
@@ -43,7 +45,8 @@ Feature: Regression testing CDD
       | Industry Segment Risk       | on    |
       | IU Cash In Volume           | on    |
       | Nationality Risk            | on    |
-      | Occupation Risk             | on    |
+      # MBv9-1128
+      | Occupation Risk             | off   |
       | Operational History Risk    | on    |
       | PEP Risk                    | on    |
       | PEP Type Risk               | on    |
@@ -124,18 +127,10 @@ Feature: Regression testing CDD
       | user  | customerId  |
       | admin | TA_MBv9_937 |
 
-  Scenario Outline: Getting endofday for aquisition
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Services Manager->Acquisition Progress"
-    And I am getting endofday value from Acquisition Progress page
-
-    Examples:
-      | user  |
-      | admin |
-
   Scenario Outline: Batch Rescore
-    When I set connection with 1 BATCH server
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
     And I change timestamp in CUSTOMER file in "<directory>" local batch directory for endofday plus one

@@ -1,13 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags="@MetroBaseRegression_WLM" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @MetroBaseRegression
-#@MetroBaseRegression_WLM - temp commented
+@MetroBaseRegression_WLM
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
+@MBv9-1366
   # Regression WLM tickets
 @MBv9-938
-@MBV9-1147
+@MBv9-1147
+@MBv9-1370
 
 Feature: Regression testing WLM
 
@@ -66,25 +68,54 @@ Feature: Regression testing WLM
       | admin | SWIFT      | 59_WC_na_Vessel                                           |
       | admin | SWIFT      | ASOP_benname_am_59_na_32_amount                           |
       | admin | SWIFT      | ASOP_remname_benname_50_na_59_na                          |
+      | admin | SWIFT      | ASOP_benacc_remname_59_bic_50_na                          |
       | admin | Subject    | Delta Subject Name and Country against WC SIE             |
       | admin | Subject    | Delta Subject Name and Country against WC SOE             |
       | admin | Subject    | Delta Subject Name and DOB against InternalList           |
       | admin | Subject    | Delta Subject Name and DOBS against WC Appl Sanctions     |
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
       | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC PEPs      |
+      | admin | Subject    | Full Subject Name and DOBS against WC Appl Sanctions      |
+      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
+      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
-  Scenario Outline: Getting endofday for aquisition
+  @MetroBaseRegression_WLM
+  Scenario Outline: Batchwatch
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Services Manager->Acquisition Progress"
-    And I am getting endofday value from Acquisition Progress page
+    And I open menu item: "Watchlist Manager->Processing->Batch Processing"
+    And I select value: "<dataSource>" from dropdown list with name: "DATA_SOURCE_NAME"
+    And I select value: "<dataSourceTransformer>" from dropdown list with name: "TRANSFORMER"
+    And I select value: "<fieldSepChar>" from dropdown list with name: "FIELD_SEPARATOR"
+    And I attach batchwatch file with name "MBv9-938/<batchFileName>" on Batch Processing First Page
+    And I click button with label: "Next"
+    Then I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page
+      | field                                               | value                   |
+      | Processing Group                                    | DEFAULT                 |
+      | Data sources                                        | <dataSource>            |
+      | Data Source Transformer                             | <dataSourceTransformer> |
+      | Encoding                                            | UTF-8                   |
+      | Field separator character                           | <fieldSepChar>          |
+      | Ignore instances of separator character enclosed by | Double Quotes           |
+      | Multi Field separator                               | #                       |
+      | Entire File Path                                    | <batchFileName>         |
+      | Enrichment Required (Y/N)                           | N                       |
+      | Server Name                                         | Standalone              |
+    When I click button with label: "Process!"
+    And I logout
 
     Examples:
-      | user  |
-      | admin |
+      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      # Delta Subject Name and Country against WC SOE
+      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      # 52_SWIFT_Country_iso
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+
 
   Scenario Outline: Batch Rescore
-    When I set connection with 1 BATCH server
+    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check & store CURRENTDAY date in NetReveal DB
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I increment the latest endofday from Acquisition Progress page by one
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
@@ -112,28 +143,28 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                    |
-      # Receiver or Sender BIC
-      | SWIFT       | 50_bic:CADPITRR                                                                                  |
+      | data source | fields:values                                                                                                              |
+      # ASOP_remname_benname_50_na_59_na
+      | SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Anna Test                                                                                  |
+      | SWIFT       | 50_na:Anna Test                                                                                                            |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                       |
+      | SWIFT       | 51_iso2:AF                                                                                                                 |
       # ASOP_benname_am_59_na_32_amount
-      | SWIFT       | 32_amount:2552,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something              |
+      | SWIFT       | 32_amount:2552,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
-      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                                           |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
+      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976                           |
 
     # TO DO
-  @MetroBaseRegression_WLM
-  Scenario Outline: Sending real time message
-    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 
-    Examples:
-      | fileName |
-      # RT_CDD.txt |
+#  Scenario Outline: Sending real time message
+ #   When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+#
+#    Examples:
+#      | fileName   |
+#      | ASOP_3.txt |
 
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
@@ -144,10 +175,15 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | customerId  |
+      # # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | TA-1147-001 |
+      # # Delta Subject Name and DOBS against WC Appl Sanctions
       | admin | TA-1147-002 |
       | admin | TA-938-001  |
+      # Delta Subject Name and DOBS and CTRY against WC PEPs
       | admin | TA-938-002  |
+      # Delta Subject Name and DOB against InternalList
+      | admin | TA-1370-001 |
 
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
@@ -162,36 +198,31 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | customerId  |
+      # Delta Subject Name and DOBS and CTRY against WC Special Interest
       | admin | TA-1147-001 |
+      # Delta Subject Name and DOBS against WC Appl Sanctions
       | admin | TA-1147-002 |
       | admin | TA-938-001  |
+      # Delta Subject Name and DOBS and CTRY against WC PEPs
       | admin | TA-938-002  |
+      # Delta Subject Name and DOB against InternalList
+      | admin | TA-1370-001 |
 
-    # TO DO : fix issue with SWIFT messages, batchwatch
+    # TO DO : fix issue with SWIFT messages
 
-  @MetroBaseRegression_WLM
-  Scenario Outline: Batchwatch
+  Scenario Outline: Batchwatch - validation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Processing->Batch Processing"
-    And I select value: "<dataSource>" from dropdown list with name: "DATA_SOURCE_NAME"
-    And I select value: "<dataSourceTransformer>" from dropdown list with name: "TRANSFORMER"
-    And I select value: "<fieldSepChar>" from dropdown list with name: "FIELD_SEPARATOR"
-    And I attach batchwatch file with name "MBv9-938/<batchFileName>" on Batch Processing First Page
-    And I click button with label: "Next"
-    Then I assert that batchwatch data is loaded correctly using datatable on Batch Processing Second Page
-      | field                                               | value                   |
-      | Processing Group                                    | DEFAULT                 |
-      | Data sources                                        | <dataSource>            |
-      | Data Source Transformer                             | <dataSourceTransformer> |
-      | Encoding                                            | UTF-8                   |
-      | Field separator character                           | <fieldSepChar>          |
-      | Ignore instances of separator character enclosed by | Double Quotes           |
-      | Multi Field separator                               | #                       |
-      | Entire File Path                                    | <batchFileName>         |
-      | Enrichment Required (Y/N)                           | N                       |
-      | Server Name                                         | Standalone              |
+    And I open menu item: "Group Work->All Screening Batches"
+    And I select value: "<dataSource>" from tokenized list with name: "WLM_batch_DataSource_EimInt_tokenised_dropdown_WLM_ActiveWLMBatchesFilter_EimInt"
+    And I click button with label: "Submit"
+    And I filter results by "Batch name" column with "WLM_<batchFileName>" value
+    And I click first available batch on All Screening Batches Page
+    Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
+
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName         |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938.txt |
+      # 52_SWIFT_Country_iso
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   |

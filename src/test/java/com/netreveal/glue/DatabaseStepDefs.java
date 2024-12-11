@@ -38,6 +38,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
+    @Given("I check if there are no undeleted calendar signals to proceed batch processing")
+    public void iCheckIfThereAreNoUndeletedCalendarSignalsToProceedBatchProcessing() {
+        assertThat(databaseDataHandler.getNumberUndeletedCalendarSignals()).isEqualTo(0);
+    }
+
     @When("I get from DB and store alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
@@ -214,6 +219,12 @@ public class DatabaseStepDefs {
                         + ")"
                         + ")", status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
+
+    @When("I run smbd using database with start timestamp {string} and end timestamp {string} and processName {string}")
+    public void iRunSmbdUsingDatabaseWithStartTimestampAndEndTimestampAndProcessName(String startTimestamp, String endTimestamp, String processName) {
+        databaseDataHandler.runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(startTimestamp,
+                endTimestamp, processName);
     }
 
     @When("I fetch orgunits from the database")

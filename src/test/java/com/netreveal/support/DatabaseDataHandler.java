@@ -56,6 +56,11 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public int getNumberUndeletedCalendarSignals() {
+        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM CALENDAR_SIGNAL WHERE DELETED='N'");
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"
@@ -510,6 +515,26 @@ public class DatabaseDataHandler {
         String[] queries = new String[1];
         queries[0] = query;
         netRevealDatabase.executeSqlUpdateQuery(queries);
+    }
+
+    public void runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(String startTimestamp,
+                                                                                      String endTimestamp,
+                                                                                      String processName) {
+        String updateUniqueKeysQuery = "UPDATE UNIQUE_KEYS\n"
+                + "SET NEXT_ID = NEXT_ID + 1\n"
+                + "WHERE TABLE_NAME='AMLORCH_JOB_RUN'";
+        String insertAmlorchJobRunBaseQuery = String.format("INSERT INTO AMLORCH_JOB_RUN (ID, START_DATE, END_DATE, "
+                + "BATCH_ID, BATCH_STATUS, STATUS, ORGUNIT_CODE, DOMAIN_CODE, DATASOURCE, SMBD_HOME, "
+                + "EXTERNAL_CONNECTOR_NAME, SERVER_NAME, CREATED_TIMESTAMP, LAST_UPDATED_TIMESTAMP, "
+                + "START_PROCESSING_TS, END_PROCESSING_TS, PROCESS_NAME, BATCH_APP_ID) values "
+                + "((SELECT NEXT_ID FROM UNIQUE_KEYS WHERE TABLE_NAME = 'AMLORCH_JOB_RUN'), \n"
+                + "to_timestamp('%s', 'YYYY-MM-DD HH24:MI:SS' ), \n"
+                + "to_timestamp ('%s', 'YYYY-MM-DD HH24:MI:SS' ),'0',NULL,'NEW',null,"
+                + "'SUSPICIOUS_ACTIVITY','N/A','/opt/netreveal/amlsmbd','AMLORCHSparkOperatorCallSmbdProcessingJob',"
+                + "'Standalone',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,null,null,\n"
+                + "'%s',null)", startTimestamp, endTimestamp, processName);
+        executeUpdateStatementAndCommit(updateUniqueKeysQuery);
+        executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
     public HashSet<Orgunit> getOrgunits() {

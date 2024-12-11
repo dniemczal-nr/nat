@@ -62,6 +62,12 @@ public class CddConfigurationPage extends CommonNetRevealPage<CddConfigurationPa
         }
     }
 
+    public void checkPresenceOfDataFieldInQueryBuilder(String dataField) {
+        String xpath = String.format("//li//button[contains(@title, '%s')]//span[contains(text(), '%s')]",dataField,
+                dataField);
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
     public void getConfigurationNumber() {
         //Configuration header is visible from the previous page as well, so waiting for that element causing
         //choosing wrong header. dataLabelsTab is characteristic for this page only.

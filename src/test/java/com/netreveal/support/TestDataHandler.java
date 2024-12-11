@@ -9,6 +9,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
+import com.prowidesoftware.swift.model.mt.mt1xx.MT103;
 
 import java.io.*;
 
@@ -538,9 +539,15 @@ public class TestDataHandler {
             ByteArrayInputStream input = new ByteArrayInputStream(
                     xmlData.getBytes("UTF-8"));
 
-            Document doc = builder.parse(input);
-            XPath xPath = XPathFactory.newInstance().newXPath();
-            return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
+            if (xmlData.contains("{")) {
+                MT103 mt103 = MT103.parse(input);
+                XPath xPath = XPathFactory.newInstance().newXPath();
+                return (String) xPath.compile(xpath).evaluate(mt103, XPathConstants.STRING);
+            } else {
+                Document doc = builder.parse(input);
+                XPath xPath = XPathFactory.newInstance().newXPath();
+                return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
+            }
         } catch (ParserConfigurationException | IOException | SAXException | XPathExpressionException e) {
             e.printStackTrace();
         }

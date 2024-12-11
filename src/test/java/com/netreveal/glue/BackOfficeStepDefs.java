@@ -298,6 +298,14 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToTab(tabName);
     }
 
+    @Then("I assert that value {string} was triggered for check name {string} in Score Contributions on Customer "
+            + "Details Page")
+    public void iAssertThatValueWasTriggeredForCheckNameInScoreContributionsOnCustomerDetailsPage(String value,
+                                                                                                 String checkName) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isValueTriggeredForCheckNameInScoreContributions(value, checkName)).isTrue();
+    }
+
     @Then("I assert that customer category is {string} on Customer Details Page")
     public void iAssertThatCustomerCategoryIsOnCustomerDetailsPage(String category) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
