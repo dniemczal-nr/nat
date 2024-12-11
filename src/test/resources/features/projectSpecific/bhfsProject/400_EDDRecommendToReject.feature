@@ -24,7 +24,7 @@ Feature: Project Specific - 400 - EDD - EDD Recommend to Reject
       | Type/Sub-Type        | CDD - ODD    |
       | Status               | EDD Complete |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Recommend to Accept" on Alert Details Page
+    When I select key action "Recommend to Reject" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I click on Audit button on Case Details Page

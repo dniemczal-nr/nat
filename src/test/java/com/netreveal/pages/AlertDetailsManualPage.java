@@ -680,6 +680,30 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Recommend EDD')]")
+    private WebElement recommendEddKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'EDD Not Required')]")
+    private WebElement eddNotRequiredKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'EDD Required')]")
+    private WebElement eddRequiredKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Request EDD')]")
+    private WebElement requestEddKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Review EDD')]")
+    private WebElement reviewEddKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Recommend to Reject')]")
+    private WebElement recommendToRejectKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'EDD Complete')]")
+    private WebElement eddCompleteKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Recommend to Accept')]")
+    private WebElement recommendToAcceptKeyActionButton;
+
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
         String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
@@ -2101,6 +2125,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
+                break;
+            case "Recommend EDD":
+                keyAction(recommendEddKeyActionButton);
+                break;
+            case "Refer":
+                keyAction(referKeyActionButton);
+                break;
+            case "EDD Complete":
+                keyAction(eddCompleteKeyActionButton);
+                break;
+            case "EDD Not Required":
+                keyAction(eddNotRequiredKeyActionButton);
+                break;
+            case "EDD Required":
+                keyAction(eddRequiredKeyActionButton);
+                break;
+            case "Request EDD":
+                keyAction(requestEddKeyActionButton);
+                break;
+            case "Review EDD":
+                keyAction(reviewEddKeyActionButton);
+                break;
+            case "Recommend To Accept":
+                keyAction(recommendToAcceptKeyActionButton);
+                break;
+            case "Recommend to Reject":
+                keyAction(recommendToRejectKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
