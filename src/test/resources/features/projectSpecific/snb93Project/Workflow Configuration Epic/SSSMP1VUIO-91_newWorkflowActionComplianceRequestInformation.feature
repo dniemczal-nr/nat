@@ -65,8 +65,9 @@ Feature: SSSMP1VUIO-91 New action: Compliance Request Information (From Complian
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
-    And I am searching for an alert with a remembered id on All Alerts Page
+    And I reset result view on All Alerts Page
     And I select value: "Yes" from dropdown list with name: "SNB_INFORMATION_REQUESTED_FLAG"
+    And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked Wlm Alert on the All Alerts Page
     #Assigned To user verification
     When I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
