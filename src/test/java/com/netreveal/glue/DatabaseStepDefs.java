@@ -168,6 +168,15 @@ public class DatabaseStepDefs {
         }
     }
 
+    @When("I check the number of models published and assert equal to one")
+    public void iCheckTheNumberOfModelsPublishedAndAssertEqualToOne() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String models = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
+                select count(1) as MODELS from model
+                where model_status = 'PUBLISHED'""", "MODELS");
+        assertThat(models).isEqualTo("1");
+    }
+
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
     public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
