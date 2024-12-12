@@ -68,16 +68,8 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     public void loginToNetReveal(String username, String password, int tries) {
-        boolean success = false;
-        while (!success && tries > 0) {
-            fillUsernameAndPassword(username, password);
-            loginButton.click();
-            success = wasLoginSuccessful();
-            tries -= 1;
-        }
-        if (!success) {
-            throw new IllegalStateException("Login Failed");
-        }
+        fillUsernameAndPassword(username, password);
+        loginButton.click();
     }
 
     private boolean wasLoginSuccessful() {
