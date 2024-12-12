@@ -172,8 +172,8 @@ public class DatabaseStepDefs {
     public void iCheckTheNumberOfModelsPublishedAndAssertEqualToOne() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String models = databaseDataHandler.executeSelectStatementAndGetSpecificColumn("""
-                select count(1) as MODELS from model
-                where model_status = 'PUBLISHED'""", "MODELS");
+                select count(1) as MODELS from wlm_model
+                where status = '-4'""", "MODELS");
         assertThat(models).isEqualTo("1");
     }
 
