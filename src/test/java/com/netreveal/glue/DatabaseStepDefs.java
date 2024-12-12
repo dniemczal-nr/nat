@@ -221,6 +221,12 @@ public class DatabaseStepDefs {
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
+    @When("I am getting high score for risk {string} and orgunit {string} for risk model currently in production")
+    public void iAmGettingHighScoreForRiskAndOrgunitForRiskModelCurrentlyInProduction(String risk, String orgunit) {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        databaseDataHandler.getHighScoreForRiskAndOrgUnitRiskModelCurrentlyInProduction(risk, orgunit);
+    }
+
     @When("I run smbd using database with start timestamp {string} and end timestamp {string} and processName {string}")
     public void iRunSmbdUsingDatabaseWithStartTimestampAndEndTimestampAndProcessName(String startTimestamp, String endTimestamp, String processName) {
         databaseDataHandler.runSmbdUsingDatabaseProvidingStartTimestampEndTimestampAndProcessName(startTimestamp,

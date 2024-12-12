@@ -298,6 +298,23 @@ public class BackOfficeStepDefs {
         customerDetailsPage.navigateToTab(tabName);
     }
 
+    //This method sums elements from score contribution except connected party score. This is useful, when we want to
+    //count clear score contribution without connected party score (Beneficial Owner Risk) and compare it to the high
+    //score of given risk.
+    @Then("I assert that customer has a proper risk with exclusion of connected party on Customer Details Page")
+    public void iAssertThatCustomerHasAProperRiskWithExclusionOfConnectedPartyOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.getCustomerContributionSum())
+                .isLessThan(Integer.parseInt(scenarioDataContainer.getValue("highScore")));
+    }
+
+    @Then("I assert that party with id: {string} and risk: {string} is linked to the customer on Customer Details Page")
+    public void iAssertThatPartyWithIdAndRiskIsLinkedToTheCustomerOnCustomerDetailsPage(String connPartyId,
+                                                                                         String connPartyRisk) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isPartyWithIdAndRiskLinkedToTheCustomer(connPartyId, connPartyRisk)).isTrue();
+    }
+
     @Then("I assert that value {string} was triggered for check name {string} in Score Contributions on Customer "
             + "Details Page")
     public void iAssertThatValueWasTriggeredForCheckNameInScoreContributionsOnCustomerDetailsPage(String value,
