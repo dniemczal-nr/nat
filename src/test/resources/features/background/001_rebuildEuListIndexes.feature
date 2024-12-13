@@ -9,7 +9,6 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Background:
     Given I open NetReveal Environment
 
-    @WIP
   Scenario Outline: Creating RBI admin
     When I log into NetReveal as "<user>"
     And I am on Main Menu

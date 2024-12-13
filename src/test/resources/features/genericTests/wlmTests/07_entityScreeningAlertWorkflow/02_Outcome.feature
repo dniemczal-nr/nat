@@ -7,6 +7,7 @@
 @WlmEsAlerts
 @02_Outcome
 @QuickRegressionAlerts
+  @WIP
 
 Feature: WLM - ES - 002 - Alert - Outcome
 
