@@ -17,6 +17,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
