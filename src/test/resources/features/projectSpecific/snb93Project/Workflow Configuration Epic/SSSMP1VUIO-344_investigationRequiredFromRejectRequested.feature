@@ -27,8 +27,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
       #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME              |
-      | Payment Operations Investigator Group    | GROUP_ID                         |
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Payment Operations Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
@@ -47,7 +47,9 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
-    And I select key action type: "<Action2>"
+    When I hove over Key Actions button
+    And I wait here for: "3" seconds
+    And I select key action type: "Investigation Required"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
@@ -58,8 +60,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I assert that following domain: "<Domain2>" is present on Alert Audit Log page
 
     Examples:
-    |alerts| users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain                   | Action1            |  Action2                | Reason2                          | AuditFromStatus2     | AuditToStatus2      | Domain2            |
-    |W%    | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation | Payment Operations       | Request Reject     |  Investigation Required | Transaction Information Required | Reject Requested     | Under Investigation | Payment Operations |
+      | alerts | users | Action | Reason                    | Comment          | AuditFromStatus | AuditToStatus       | Domain             | Action1        | Action2                | Reason2                          | AuditFromStatus2 | AuditToStatus2      | Domain2            |
+      | W%     | admin | Assign | Alert ready for treatment | Autotest Comment | New             | Under Investigation | Payment Operations | Request Reject | Investigation Required | Transaction Information Required | Reject Requested | Under Investigation | Payment Operations |
 
 
 
