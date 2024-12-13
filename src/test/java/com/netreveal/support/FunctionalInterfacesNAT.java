@@ -9,6 +9,10 @@ public class FunctionalInterfacesNAT {
         return filterButtonsBasedOnTitles(n, "open for qa", "wlm S&p");
     }
 
+    public static boolean filterMainAndTfQaButtonsAllAlerts(WebElement n) {
+        return filterButtonsBasedOnTitles(n, "open for qa", "wlm tf");
+    }
+
     public static boolean filterMainAndSpLinkToNewCaseButtonsAllAlerts(WebElement n) {
         return filterButtonsBasedOnTitles(n, "sanction & pep screening", "link alert(s) to a new case");
     }

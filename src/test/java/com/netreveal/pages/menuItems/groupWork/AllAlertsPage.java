@@ -1029,12 +1029,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         .filter(FunctionalInterfacesNAT::filterMainAndSpQaButtonsAllAlerts)
                         .collect(Collectors.toMap(element -> element.getAttribute("title")
                                 .toLowerCase(), element -> element));
-        System.out.println(buttons);
         Actions actions = new Actions(driver);
         actions.moveToElement(buttons.get("open for qa"))
                 .pause(Duration.ofSeconds(1))
                 .moveToElement(buttons.get("wlm s&p"))
                 .click(buttons.get("wlm s&p"))
+                .build()
+                .perform();
+    }
+
+    public void hoverOverOpenForQaAndSelectTF() {
+        Map<String, WebElement> buttons =
+                openForQa.stream()
+                        .filter(FunctionalInterfacesNAT::filterMainAndTfQaButtonsAllAlerts)
+                        .collect(Collectors.toMap(element -> element.getAttribute("title")
+                                .toLowerCase(), element -> element));
+        Actions actions = new Actions(driver);
+        actions.moveToElement(buttons.get("open for qa"))
+                .pause(Duration.ofSeconds(1))
+                .moveToElement(buttons.get("wlm tf"))
+                .click(buttons.get("wlm tf"))
                 .build()
                 .perform();
     }

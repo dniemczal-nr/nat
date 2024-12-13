@@ -2390,6 +2390,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.hoverOverOpenForQaAndSelectSP();
     }
 
+    @When("I click on Open for QA \\(TF) mass action")
+    public void iClickOnOpenForQATFMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.hoverOverOpenForQaAndSelectTF();
+    }
+
     @Then("^I assert that \"(.*)\" action is absent or not clickable$")
     public void iAssertThatActionIsAbsentOrNotClickable(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
