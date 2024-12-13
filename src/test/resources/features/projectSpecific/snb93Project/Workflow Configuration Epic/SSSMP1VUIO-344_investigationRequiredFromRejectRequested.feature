@@ -17,6 +17,8 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -42,12 +44,12 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     When I hove over Key Actions button
     And I select key action type: "<Action1>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
     And I select key action type: "<Action2>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%_%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
