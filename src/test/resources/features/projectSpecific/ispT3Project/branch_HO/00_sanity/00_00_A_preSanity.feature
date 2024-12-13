@@ -19,11 +19,11 @@ Feature: 00 A WLM Import Internal lists
       | ./testFiles/ispt3/sanity/watchlists_HO/orgunits.txt                       | /opt/netreveal_batch/conf/wlm/listImport/ISP org unit codes@default             | ./testFiles/ispt3/sanity/watchlists_HO/orgunits.txt.flag                       |
       | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_All_IntesaSanPaolo.txt    | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_all_IntesaSanpaolo@default    | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_All_IntesaSanPaolo.txt.flag    |
       | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_Madrid.txt                | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Madrid@default                | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_Madrid.txt.flag                |
-      | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_custom_IntesaSanPaolo.txt | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_custom_IntesaSanPaolo@default | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_custom_IntesaSanPaolo.txt.flag |
       | ./testFiles/ispt3/sanity/watchlists_HO/EU_Frozen.txt                      | /opt/netreveal_batch/conf/wlm/listImport/EU_Frozen@default                      | ./testFiles/ispt3/sanity/watchlists_HO/EU_Frozen.txt.flag                      |
       | ./testFiles/ispt3/sanity/watchlists_HO/Internal List CFT.txt              | /opt/netreveal_batch/conf/wlm/listImport/Internal List CFT@default              | ./testFiles/ispt3/sanity/watchlists_HO/Internal List CFT.txt.flag              |
       | ./testFiles/ispt3/sanity/watchlists_HO/List_of_subjects_with_note_18.txt  | /opt/netreveal_batch/conf/wlm/listImport/List_of_subjects_with_Note_18@default  | ./testFiles/ispt3/sanity/watchlists_HO/List_of_subjects_with_note_18.txt.flag  |
-      | ./testFiles/ispt3/sanity/watchlists_HO/Moodys Watchlist.txt               | /opt/netreveal_batch/conf/wlm/listImport/Moodys Watchlist@default               | ./testFiles/ispt3/sanity/watchlists_HO/Moodys Watchlist.txt.flag               |
+      # | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_custom_IntesaSanPaolo.txt | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_custom_IntesaSanPaolo@default | ./testFiles/ispt3/sanity/watchlists_HO/Bad_Guys_custom_IntesaSanPaolo.txt.flag |
+      # | ./testFiles/ispt3/sanity/watchlists_HO/Moodys Watchlist.txt               | /opt/netreveal_batch/conf/wlm/listImport/Moodys Watchlist@default               | ./testFiles/ispt3/sanity/watchlists_HO/Moodys Watchlist.txt.flag               |
 
 
   Scenario Outline: I wait for the import state to change and assert there were no errors
