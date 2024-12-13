@@ -49,7 +49,7 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
     And I select key action type: "<Action2>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%SYSTEM%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that following action: "<Action2>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason2>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
