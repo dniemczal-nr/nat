@@ -926,7 +926,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertAction(String action) {
-        String path = "//span[contains(text(),'" + action + "')]";
+        String path = "//span[text()='" + action + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
