@@ -96,6 +96,13 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }
 
+    @When("^I enter following values to list table on List Page: \"(.*)\"$")
+    public void iEnterFollowingValuesToListTableOnListPage(String sMap) throws InterruptedException {
+        listsPage = ListsPage.initListsPage();
+        Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
+        listsPage.addValuesToTheListIfItIsEmpty(fieldsValues);
+    }
+
     @When("I click first Alert Icon in result table on Ad Hoc Lookup Page")
     public void iClickFirstAlertIconInResultTableOnAdHocLookupPage() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();

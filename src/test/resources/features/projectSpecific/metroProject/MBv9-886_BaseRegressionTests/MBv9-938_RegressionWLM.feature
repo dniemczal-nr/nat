@@ -17,6 +17,24 @@ Feature: Regression testing WLM
     Given I open NetReveal Environment
 
   @Metro_Background
+    @MetroWLM_AddingValuesToStandardLists
+  Scenario Outline: Adding values to standard lists if the list is empty
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists-><listItem>"
+    And I filter results by "List Name" column with "<listName>" value
+    And I click on filtered list link on List Page
+    And I enter following values to list table on List Page: "<fields:values>"
+    # TODO: Add assertion that values are added to the list
+
+
+    Examples:
+      | user  | listItem       | listName             | fields:values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | admin | Standard Lists | InternalList         | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,DATE_ADDED:10/10/2000,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | admin | Standard Lists | SWIFT Country List   | ENTITY_ID:0001,COUNTRY_NAME:Afghanistan,COUNTRY_ISO_CODE:AF,COUNTRY_CITY_NAMES:Kabul,Remarks:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | admin | Standard Lists | Blocked Payment List | ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh, ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:L1 info,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
+
+  @Metro_Background
     @MetroWLM_RebuildingIndexes
   Scenario Outline: Rebuild indexes
     When I log into NetReveal as "<user>"
@@ -151,7 +169,7 @@ Feature: Regression testing WLM
       #  51_SWIFT_Country_iso
       | SWIFT       | 51_iso2:AF                                                                                                                 |
       # ASOP_benname_am_59_na_32_amount
-      | SWIFT       | 32_amount:2552,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
+      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
       | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                                           |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
