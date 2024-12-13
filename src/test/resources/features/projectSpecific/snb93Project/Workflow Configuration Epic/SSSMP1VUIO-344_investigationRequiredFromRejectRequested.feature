@@ -47,6 +47,7 @@ Feature: SSSMP1VUIO-344-Action Investigation Required change status from 'Reject
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     #MAKING INVESTIGATION REQUIRED ACTION ON ALERT
+    When I hove over Key Actions button
     And I select key action type: "<Action2>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
