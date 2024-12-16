@@ -16,6 +16,7 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
+    And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
     And I filter results by "Status" column with "New" value
@@ -46,6 +47,7 @@ Feature: SSSMP1VUIO-98-Workflow Action Invalid Escalation
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
      #Test Invalid escalation back to original investigator wizard screen
+    And I hove over Key Actions button
     And I select key action type: "Invalid Escalation"
     And I see following values in dropdown field
       | VALUE                                    | DROPDOWN FIELD NAME                |

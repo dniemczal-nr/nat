@@ -54,10 +54,11 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
       | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | Compliance Investigator Group         |
 
 
-  Scenario Outline:  Verify if email message is sent for Alert with Information Requested status
+  Scenario Outline:  Verify if Request Information after No Response Action is taken
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                 |

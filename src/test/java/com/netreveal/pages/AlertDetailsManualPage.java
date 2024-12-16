@@ -856,8 +856,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'MatchSingleAlert')]")
     private WebElement requestToMatchKeyActionButton;
 
-    @FindBy(xpath = "//a[contains(@id, 'InvestigationRequired')]")
+    @FindBy(xpath = "//a[contains(@id, 'uInvestigationRequired')]")
     private WebElement investigationRequiredKeyActionButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'uComplianceInvestigationRequired')]")
+    private WebElement complianceInvestigationRequiredKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@id, 'EscalateToSanctions')]")
     private WebElement escalateToSanctionsKeyActionButton;
@@ -923,7 +926,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertAction(String action) {
-        String path = "//span[contains(text(),'" + action + "')]";
+        String path = "//span[text()='" + action + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -2507,6 +2510,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Investigation Required":
                 keyAction(investigationRequiredKeyActionButton);
+                break;
+            case "Compliance Investigation Required":
+                keyAction(complianceInvestigationRequiredKeyActionButton);
                 break;
             case "Escalate To Sanctions":
                 keyAction(escalateToSanctionsKeyActionButton);
