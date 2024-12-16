@@ -18,6 +18,8 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -643,7 +645,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
-    public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
+    public void iClickBrowseButtonAndUploadTestsDataFile(String id, String relativeFilePath) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 30);
 
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
@@ -661,6 +663,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
 
         fileElement.sendKeys(absoluteFilePath);
+    }
+
+    @When("^I click browse button with id: \"([^\"]*)\" and upload test datafile: \"([^\"]*)\"$")
+    public void iClickBrowseButtonAndUploadTestDataFile3(String id, String fileName) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
+        String projectRootPath = System.getProperty("user.dir");
+        Path absoluteDirPath = Paths.get(projectRootPath, "testFiles/environmentDependentData").toAbsolutePath();
+        Finder finder = new Finder(fileName);
+        Files.walkFileTree(absoluteDirPath, finder);
+        Path foundFilePath = finder.done();
+        WebElement fileElement = driver.findElement(By.id(id));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
+        fileElement.sendKeys(foundFilePath.toString());
     }
 
     @When("^I clear filters on interactive section$")
