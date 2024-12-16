@@ -31,6 +31,12 @@ public class SvnStepDefs {
                 Config.getRealTimeMessagesFolderPath());
     }
 
+    @When("I get Test Data file {string} from SVN Test Data directory and put it locally")
+    public void iGetTestDataFileFromSvnAndPutItLocally(String fileName) {
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestDataDirectory(), fileName,
+                Config.getTestDataFolderPath());
+    }
+
     @When("I get file {string} from SVN CUSTOMERS directory and put it locally")
     public void iGetFileFromSvnCustomersDirectoryAndPutItLocally(String fileName) {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnCustomersFileDirectory(), fileName,
