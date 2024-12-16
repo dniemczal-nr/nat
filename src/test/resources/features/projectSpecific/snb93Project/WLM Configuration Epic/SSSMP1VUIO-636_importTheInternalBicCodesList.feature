@@ -3,7 +3,7 @@
 
 @Background
 
-#Turning off this feature until import feature will work correct on Jenkins. Manual run from intelliJ works correct
+#Turning off this feature until import feature will work correct on Jenkins. Manual run from intelliJ works correct1
 
 #@snb_apps_93
 @SSSMP1VUIO-636
