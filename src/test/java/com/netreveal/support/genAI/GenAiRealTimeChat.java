@@ -164,7 +164,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
         genAiChatProvider = GenAiChatProvider.getNewInstance(configFilePath);
         genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFile.getPath(), contextMessage);
         DocsOperationsServer docsOperationsServer = new DocsOperationsServer();
-        docsOperationsServer.runServer();
+        //docsOperationsServer.runServer();
         logger.info("Start your chat with genAI. Type 'exit' to finish.");
         JustLogFullMessageStrategy strategyToLogUserMessage = new JustLogFullMessageStrategy();
 
