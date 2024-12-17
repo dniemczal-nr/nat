@@ -643,20 +643,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
+
     @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
     public void iClickBrowseButtonAndUploadTestsDataFile(String id, String fileName) throws Throwable {
-        WebDriverWait wait = new WebDriverWait(driver, 30);
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
-        String projectDirectory = System.getProperty("user.dir");
-        String absoluteFilePath = projectDirectory + File.separator + fileName;
-        absoluteFilePath = new File(absoluteFilePath).getCanonicalPath();
-        WebElement fileElement = driver.findElement(By.id(id));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
-        fileElement.sendKeys(absoluteFilePath);
-    }
-
-    @When("^I click browse button1 with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
-    public void iClickBrowseButtonAndUploadTestsData1File(String id, String fileName) throws Throwable {
         WebDriverWait wait = new WebDriverWait(driver, 30);
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
 
@@ -668,8 +657,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((RemoteWebElement)element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
-
-
 
 
     @When("^I clear filters on interactive section$")
