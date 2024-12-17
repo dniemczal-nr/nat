@@ -23,7 +23,8 @@ Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
     And I click button with label: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8"
     And I click button with label: "Next"
     And I wait here for: "3" seconds
-    And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/internalBICCodesList.csv"
+#    And I click browse button with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/internalBICCodesList.csv"
+    And I click browse button1 with id: "sys_wlm_screen_stdlistimport_filedetails_1_refresh_allowed__sys_wlm_field_stdlistimport_entirefilepath" and upload file: "testFiles/templates/internalBICCodesList.csv"
     And I select first value from dropdown list with name: "LOAD_METHOD"
     And I click button with label: "Import"
     And I wait here for: "10" seconds
