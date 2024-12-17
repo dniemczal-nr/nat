@@ -31,7 +31,7 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     Utils utils = new Utils();
 
     private ChatMessageProcessingStrategy strategy;
-    private GenAiChatProvider genAiChatProvider;`
+    private GenAiChatProvider genAiChatProvider;
 
     @Override
     public void sendToChat(String message) {
