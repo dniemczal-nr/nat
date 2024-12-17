@@ -10,6 +10,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -652,6 +654,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
         fileElement.sendKeys(absoluteFilePath);
     }
+
+    @When("^I click browse button1 with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
+    public void iClickBrowseButtonAndUploadTestsData1File(String id, String fileName) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
+
+        LocalFileDetector detector = new LocalFileDetector();
+        String path = new File(fileName).getAbsolutePath();
+        File file = detector.getLocalFile(path);
+
+        WebElement element = driver.findElement(By.id(id));
+        ((RemoteWebElement)element).setFileDetector(detector);
+        element.sendKeys(file.getAbsolutePath());
+    }
+
 
 
 
