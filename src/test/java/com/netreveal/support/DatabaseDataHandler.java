@@ -61,6 +61,18 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public void getHighScoreForRiskAndOrgUnitRiskModelCurrentlyInProduction(String risk, String orgUnit) {
+        String query = String.format("SELECT HIGH_SCORE FROM RISK_LEVEL WHERE RISK_LEVEL='%s' \n"
+                + "AND ORGUNIT_ID=(\n"
+                + "SELECT ID FROM ORGANIZATION_UNITS WHERE NAME='%s')\n"
+                + "AND RISK_MODEL_ID=(\n"
+                + "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION=1\n"
+                + ")", risk, orgUnit);
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("highScore", netRevealDatabase
+                .getSingleColumnValuesFromResultSet("high_score").get(0));
+    }
+
     public void storeExampleWlmAlertsData() {
         netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"

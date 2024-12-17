@@ -19,6 +19,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'AssocInfo')][contains(text(),'Associated Information')]")
     private WebElement associatedInformationTab;
 
+    @FindBy(xpath = "//span[not(contains(text(), 'Beneficial Owner Risk'))]//ancestor::td[contains(@class, "
+            + "'ContributionCheckName')]//following-sibling::td[contains(@class, 'ContributionScore')]//span")
+    private List<WebElement> customerScoreContributionsWithoutConnParty;
+
     @FindBy(xpath = "//img[contains(@alt,'Add New Associated Information Item')]")
     private WebElement addItemButton;
 
@@ -397,6 +401,22 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path = "//li/a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
         waits.waitForElementVisibility(getHeader());
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public int getCustomerContributionSum() {
+        int sum = 0;
+        for (WebElement contribution : customerScoreContributionsWithoutConnParty) {
+            sum += Integer.parseInt(contribution.getText());
+        }
+        return sum;
+    }
+
+    public boolean isPartyWithIdAndRiskLinkedToTheCustomer(String connPartyId, String connPartyRisk) {
+        String xpath = String.format("//td[contains(text(), '%s') and contains(@class, 'RISK_SCORE')]"
+                + "//preceding-sibling::td[contains(@class, 'CUSTOMER_SOURCE_REF_ID') and contains(text(), '%s')]",
+                connPartyRisk, connPartyId);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        return utils.isElementPresent(By.xpath(xpath));
     }
 
     public void clickCreateNewAssociatedPartyArrow() {
