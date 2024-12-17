@@ -171,7 +171,7 @@ public class Config {
     }
 
     public static String getTestDataFolderPath() {
-        return sTestDataFolderPath;
+        return getEnvironmentFolderPath();
     }
 
     public static String getEnvironmentFolderPath() {
@@ -322,7 +322,7 @@ public class Config {
     }
 
     public static String getSvnTestDataDirectory() {
-        return sSvnTestDataDirectory;
+        return getProperty(sSvnTestDataDirectory, false);
     }
 
     public static String getSvnRunAmlScriptDirectory() {
