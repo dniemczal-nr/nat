@@ -16,6 +16,14 @@ public class SaveToCsvFileStrategy implements ChatMessageProcessingStrategy {
         this.rowData.put(rowId, new LinkedHashMap<>());
     }
 
+    public void addSpecifiedColumnDataToRowInUse(String columnName, String columnValue) {
+        if (rowData.get(rowIdInUse) != null) {
+            rowData.get(rowIdInUse).put(columnName, columnValue);
+        } else {
+            throw new RuntimeException("addSpecifiedColumnDataToRowInUse() -> such row ID does NOT exists!");
+        }
+    }
+
     public void setRowToWorkOnNow(String rowIdInUse) {
         this.rowIdInUse = rowIdInUse;
     }
