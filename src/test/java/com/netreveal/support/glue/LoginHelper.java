@@ -14,6 +14,9 @@ public class LoginHelper {
             case "test-cddinvestigator":
                 loginPage.loginToNetReveal(userType, Config.getUserDataInvestigatorPassword(), 2);
                 break;
+            case "test-cddsupervisor":
+                loginPage.loginToNetReveal(userType, Config.getUserDataSupervisorPassword(), 2);
+                break;
             default:
                 loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),2);
                 System.out.println("Enter the user type: [admin, [...]] " + userType);
