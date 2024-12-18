@@ -35,9 +35,9 @@ public class Addons {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
                 || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
-                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
-                        .getScreenshotAs(OutputType.BYTES);
-                scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
+                //byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
+                //        .getScreenshotAs(OutputType.BYTES);
+                //scenario.attach(screenshot, "image/png", "Screenshot_" + scenario.getName());
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 scenario.attach(source, "text/html", "PageSource_" + scenario.getName());
             } catch (Exception e) {
@@ -57,7 +57,7 @@ public class Addons {
 
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
+        LoginPage.open(getLogoutURL());
     }
 
     @After
