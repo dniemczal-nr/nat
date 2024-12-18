@@ -1,6 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-345 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.dev.ui.1.fs.caws.local -Dapplication.port=9080
-
-@Background
+#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_dev93 -Dcucumber.filter.tags=@001_send_test_messages
 @snb_apps_93
 @SSSMP1VUIO-345
 @snb_apps_93_1.3.0
@@ -16,13 +14,13 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
     And I open menu item: "Group Work->All Alerts"
     And I reset result view on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
-      | field           | value      |
-      | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
-      | Active/Inactive | Active     |
-      | Status          | New        |
-    And I filter results by "Type/Sub-Type" column with "Payment Operations" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
+      | field           | value              |
+      | Date From       | 01/05/2009         |
+      | Active/Inactive | Active             |
+      | Status          | New                |
+      | Type/Sub-Type   | Payment Operations |
+    And I wait for end of the processing
+    Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute Assign action
     And I select key action type: "Assign"
