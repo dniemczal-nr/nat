@@ -1,8 +1,9 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=snb_qa293 -Dcucumber.filter.tags=@snb_apps_93_RT
 
-
 @snb_apps_93
 @snb_apps_93_1.1.0
+@snb_apps_93_1.3.0
+@snb_apps_93_1.2.0
 @001_send_test_messages
 
 Feature: 001 Send test messages from test-message.xml and check if HIT as expected
