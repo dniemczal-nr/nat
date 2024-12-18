@@ -1,4 +1,4 @@
-package com.netreveal.support.genAI;
+package com.netreveal.support.genAI.processMessageStrategies;
 
 public class JustLogFullMessageStrategy implements ChatMessageProcessingStrategy {
 

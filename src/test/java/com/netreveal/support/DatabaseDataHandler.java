@@ -191,7 +191,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                         + "\nAND DSC.VALUE = 'Y'"
                         + "\nAND dsc.DATA_SOURCE_FIELD_ID = '3063' --delta_record_flag";
         netRevealDatabase.loadQueryResultSet(query);
-        ArrayList<String> deltaCheckDefinitionIdsList = netRevealDatabase.getSingleColumnValuesFromResultSet("CHECK_DEFINITION_ID");
+        ArrayList<String> deltaCheckDefinitionIdsList
+                = netRevealDatabase.getSingleColumnValuesFromResultSet("CHECK_DEFINITION_ID");
         scenarioDataContainer.putList("deltaCheckDefinitionIds", deltaCheckDefinitionIdsList);
     }
 
@@ -205,7 +206,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return utils.getListAsSingleMultilineValue(updatedList);
     }
 
-    public static void resultSetToPipeSeparatedFile(ResultSet resultSet, String localPath, String fileName) {
+    public static void saveResultSetToFile(ResultSet resultSet, String localPath, String fileName, String separator) {
         try (FileWriter writer = new FileWriter(localPath + File.separator + fileName)) {
             ResultSetMetaData metaData = resultSet.getMetaData();
             int columnCount = metaData.getColumnCount();
@@ -213,7 +214,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             for (int i = 1; i <= columnCount; i++) {
                 writer.append(metaData.getColumnName(i));
                 if (i < columnCount) {
-                    writer.append("|");
+                    writer.append(separator);
                 }
             }
             writer.append("\n");
@@ -223,7 +224,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     String value = resultSet.getString(i);
                     writer.append(value != null ? value : "");
                     if (i < columnCount) {
-                        writer.append("|");
+                        writer.append(separator);
                     }
                 }
                 writer.append("\n");
@@ -236,63 +237,49 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public void getAndSaveInFileAllDeltaListCheckConditions(String fileLocalPathDestination, String fileName) {
         List<String> deltaCheckDefinitionIdsList = scenarioDataContainer.getList("deltaCheckDefinitionIds");
         String inCondition = prepareValuesFromListForInCondition(deltaCheckDefinitionIdsList);
-        String query =
-                """
-                        SELECT CDID, CHECK_NAME, CHECK_DESCRIPTION, substr (LISTAGG(CHECKS_GROUPS) WITHIN GROUP (ORDER BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID),4) CHECKS
-                        FROM (
-                            SELECT CDID, LCID,CHECK_NAME, CHECK_DESCRIPTION, LISTAGG(L1_Checks) WITHIN GROUP (ORDER BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID,ordSeq) AS CHECKS_GROUPS
-                            FROM
-                                (
-                                SELECT  cd.id AS CDID,cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, lc.id AS LCID, 1 AS ordSeq, 
-                                ' or Generate an alertCheckEntry when there is an entry in the '||ld.LIST_DEFINITION_NAME||' list where ' as L1_Checks
-                                FROM CHECK_DEFINITION cd
-                                  JOIN LIST_CHECK lc ON  cd.id =lc.CHECK_DEFINITION_ID
-                                  JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
-                                  WHERE  cd.is_deleted=0
-                                    AND  cd.CHECK_TYPE='alertCheckEntry'
-                                UNION
-                                SELECT
-                                  cd.id, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION,   lc.id AS LCID,2 AS ordSeq,
-                                  ' and the index '||ind.index_name ||  ' has a(n) ' || REPLACE(mt.description_key,'configuration.detection.check.match.type.','')||' with the data source field '||dsf.field_name
-                                  from  LIST_WITH_DATA_SOURCE_CHECK lwdc
-                                  left outer JOIN  LIST_WDSC_PARAM lwp on lwp.LIST_WDSC_ID=lwdc.id and lwp.PARAM_NAME='list.with.datasource.check.weight'
-                                  JOIN LIST_CHECK lc ON  lwdc.list_check_id =lc.id
-                                  JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
-                                  JOIN CHECK_DEFINITION cd ON lc.check_definition_id=cd.id
-                                  JOIN DATA_SOURCE_FIELD dsf ON lwdc.data_source_field_id = dsf.id
-                                  JOIN MATCH_TYPE mt ON lwdc.match_type_id=mt.id
-                                  JOIN LIST_INDEX ind ON lwdc.list_index_id = ind.id
-                                where
-                                  dsf.is_deleted=0 and
-                                  cd.is_deleted=0 and
-                                  cd.CHECK_TYPE='alertCheckEntry' and
-                                  ld.is_deleted=0
-                                UNION
-                                 SELECT CD.ID, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, LWLC.LIST_CHECK_ID, 3 AS ordSeq,
-                                 'and the index '||li1.index_name||' is listed in the '||ld.list_definition_name||' list in the index '||li2.index_name
-                                   FROM CHECK_DEFINITION cd
-                                JOIN LIST_CHECK lc ON  lc.CHECK_DEFINITION_ID =cd.id
-                                JOIN  LIST_WITH_LIST_CHECK lwlc ON LWLC.LIST_CHECK_ID =LC.ID
-                                   JOIN LIST_DEFINITION ld ON lwlc.OTHER_LIST_ID = ld.id
-                                  JOIN LIST_INDEX li1 ON LI1.ID=LWLC.LIST_INDEX_ID
-                                  JOIN LIST_INDEX li2 ON LI2.ID=LWLC.OTHER_LIST_INDEX_ID
-                                  JOIN LIST_DEFINITION ld1 ON LD1.ID=LI1.LIST_DEFINITION_ID
-                                  JOIN LIST_DEFINITION ld2 ON LD2.ID=LI2.LIST_DEFINITION_ID
-                                WHERE
-                                    cd.IS_DELETED =0 AND
-                                    cd.CHECK_TYPE='alertCheckEntry' AND
-                                    ld.IS_DELETED =0 AND
-                                    ld1.IS_DELETED =0 AND
-                                    ld2.IS_DELETED =0 AND
-                                    li1.IS_DELETED =0 AND
-                                    li2.IS_DELETED =0
-                                ) GROUP BY CDID,CHECK_NAME, CHECK_DESCRIPTION,LCID
-                            ) WHERE 1=1
-                            AND CDID IN %1s
-                            GROUP BY CDID, CHECK_NAME, CHECK_DESCRIPTION
-                            """.formatted(inCondition);
+        String query = """
+                SELECT CDID, CHECK_NAME, CHECK_DESCRIPTION, substr(LISTAGG(CHECKS_GROUPS) WITHIN GROUP (ORDER BY CDID, CHECK_NAME, CHECK_DESCRIPTION, LCID), 3) CHECKS
+                     FROM (
+                         SELECT CDID, LCID, CHECK_NAME, CHECK_DESCRIPTION, LISTAGG(L1_Checks) WITHIN GROUP (ORDER BY CDID, CHECK_NAME, CHECK_DESCRIPTION, LCID, ordSeq) AS CHECKS_GROUPS
+                         FROM (
+                             SELECT cd.id AS CDID, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, lc.id AS LCID, 1 AS ordSeq,
+                             'or'||chr(32)||'Generate an alert when'||chr(32)||'there is an entry in the '||ld.LIST_DEFINITION_NAME||' list where'||chr(32) as L1_Checks
+                             FROM CHECK_DEFINITION cd
+                             JOIN LIST_CHECK lc ON cd.id = lc.CHECK_DEFINITION_ID
+                             JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
+                             WHERE cd.is_deleted = 0
+                             AND cd.CHECK_TYPE = 'alert'
+                             UNION
+                             SELECT cd.id, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, lc.id AS LCID, 2 AS ordSeq,
+                             'and the index '||ind.index_name||' has a(n) '||REPLACE(mt.description_key, 'configuration.detection.check.match.type.', '')||' with the data source field '||dsf.field_name||chr(32)
+                             FROM LIST_WITH_DATA_SOURCE_CHECK lwdc
+                             LEFT OUTER JOIN LIST_WDSC_PARAM lwp ON lwp.LIST_WDSC_ID = lwdc.id AND lwp.PARAM_NAME = 'list.with.datasource.check.weight'
+                             JOIN LIST_CHECK lc ON lwdc.list_check_id = lc.id
+                             JOIN LIST_DEFINITION ld ON lc.list_id = ld.id
+                             JOIN CHECK_DEFINITION cd ON lc.check_definition_id = cd.id
+                             JOIN DATA_SOURCE_FIELD dsf ON lwdc.data_source_field_id = dsf.id
+                             JOIN MATCH_TYPE mt ON lwdc.match_type_id = mt.id
+                             JOIN LIST_INDEX ind ON lwdc.list_index_id = ind.id
+                             WHERE dsf.is_deleted = 0 AND cd.is_deleted = 0 AND cd.CHECK_TYPE = 'alert' AND ld.is_deleted = 0
+                             UNION
+                             SELECT CD.ID, cd.CHECK_NAME AS CHECK_NAME, cd.DESCRIPTION AS CHECK_DESCRIPTION, LWLC.LIST_CHECK_ID, 3 AS ordSeq,
+                             'and the index '||li1.index_name||' is listed in the '||ld.list_definition_name||' list in the index '||li2.index_name||chr(32)
+                             FROM CHECK_DEFINITION cd
+                             JOIN LIST_CHECK lc ON lc.CHECK_DEFINITION_ID = cd.id
+                             JOIN LIST_WITH_LIST_CHECK lwlc ON LWLC.LIST_CHECK_ID = LC.ID
+                             JOIN LIST_DEFINITION ld ON lwlc.OTHER_LIST_ID = ld.id
+                             JOIN LIST_INDEX li1 ON LI1.ID = LWLC.LIST_INDEX_ID
+                             JOIN LIST_INDEX li2 ON LI2.ID = LWLC.OTHER_LIST_INDEX_ID
+                             JOIN LIST_DEFINITION ld1 ON LD1.ID = LI1.LIST_DEFINITION_ID
+                             JOIN LIST_DEFINITION ld2 ON LD2.ID = LI2.LIST_DEFINITION_ID
+                             WHERE cd.IS_DELETED = 0 AND cd.CHECK_TYPE = 'alert' AND ld.IS_DELETED = 0 AND ld1.IS_DELETED = 0 AND ld2.IS_DELETED = 0 AND li1.IS_DELETED = 0 AND li2.IS_DELETED = 0
+                         ) GROUP BY CDID, CHECK_NAME, CHECK_DESCRIPTION, LCID
+                     ) WHERE 1=1
+                     AND CDID IN %1s
+                     GROUP BY CDID, CHECK_NAME, CHECK_DESCRIPTION
+                   """.formatted(inCondition);
         netRevealDatabase.loadQueryResultSet(query);
-        resultSetToPipeSeparatedFile(netRevealDatabase.getQueryResultSet(), fileLocalPathDestination, fileName);
+        saveResultSetToFile(netRevealDatabase.getQueryResultSet(), fileLocalPathDestination, fileName, ";");
     }
 
     public String getDateOfLastQaBuild() {

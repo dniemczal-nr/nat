@@ -460,7 +460,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get and store in {string} local folder with name {string} "
-            + "all {string} WLM AlertCheckEntry Check Conditions Ids from DB")
+            + "all {string} WLM AlertCheckEntry Conditions from DB")
     public void iGetAndStoreAllCheckDefinitionIdsFromDb(String destination, String fileName, String deltaOrFull) {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         testDataHandler = TestDataHandler.getInstance();

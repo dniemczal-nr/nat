@@ -12,6 +12,8 @@ import com.netreveal.support.Utils;
 import com.netreveal.support.genAI.chatConfig.GenAiConfig;
 import com.netreveal.support.genAI.chatProviders.GenAiChatProvider;
 import com.netreveal.support.genAI.chatProviders.OpenAiProvider;
+import com.netreveal.support.genAI.processMessageStrategies.ChatMessageProcessingStrategy;
+import com.netreveal.support.genAI.processMessageStrategies.JustLogFullMessageStrategy;
 import com.netreveal.support.genAI.support.DocsOperationsServer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -149,6 +151,43 @@ public class GenAiRealTimeChat implements ChatCommunicationInterface {
     }
 
     public void chatABit(String contextMessage,
+                         String startMessage,
+                         String chatHistoryFileName,
+                         String configFilePath) {
+        String userMessageForChatIsReadyFlag = "ss\n";
+        String communicationFilePath = "./saySomethingToGenAI.txt";
+        createFileIfNotExists(communicationFilePath);
+        testDataHandler.createNewFile(communicationFilePath, startMessage);
+
+        File chatHistoryFile = new File("./testFiles/forGenAiPurposes/chatHistory"
+                + File.separator + chatHistoryFileName);
+
+        GenAiChatProvider.setFactory(new OpenAiProvider.Factory());
+        genAiChatProvider = GenAiChatProvider.getNewInstance(configFilePath);
+        genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFile.getPath(), contextMessage);
+        DocsOperationsServer docsOperationsServer = new DocsOperationsServer();
+        //docsOperationsServer.runServer();
+        logger.info("Start your chat with genAI. Type 'exit' to finish.");
+        JustLogFullMessageStrategy strategyToLogUserMessage = new JustLogFullMessageStrategy();
+
+        String userMessage;
+        do {
+            userMessage = scanForContentAndFlushFileWhenReady(communicationFilePath, userMessageForChatIsReadyFlag);
+            if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
+                strategyToLogUserMessage.processMessage(userMessage, "user");
+                String chatResponse = genAiChatProvider.sendMessageAndGetResponse(userMessage);
+                strategy.processMessage(chatResponse, "assistant");
+                removeMessageFromFile(communicationFilePath);
+            } else {
+                genAiChatProvider.saveChatMessagesToFile(chatHistoryFile.getPath());
+                logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFile.getPath());
+                break;
+            }
+        }
+        while (!"exit".equalsIgnoreCase(userMessage));
+    }
+
+    public void interpretCheckConditions(String contextMessage,
                          String startMessage,
                          String chatHistoryFileName,
                          String configFilePath) {

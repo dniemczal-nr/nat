@@ -22,4 +22,13 @@ public class GenAiStepDefs {
         genAiOperations.justTest();
         //genAiRealTimeChat.chatWithGenAi(contextMessage, );
     }
+
+    @When("I test genAI to generate Case Workflow auto test scenarios from chapter 2.4")
+    public void iTest() throws IOException {
+        genAiOperations = GenAiOperations.getInstance();
+        //genAiOperations.genAiWriteScenarioTest();
+        //String contextMessage = "You are a helpful assistant.";
+        genAiOperations.justTest();
+        //genAiRealTimeChat.chatWithGenAi(contextMessage, );
+    }
 }

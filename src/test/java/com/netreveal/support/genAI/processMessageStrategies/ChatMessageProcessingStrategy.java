@@ -1,4 +1,4 @@
-package com.netreveal.support.genAI;
+package com.netreveal.support.genAI.processMessageStrategies;
 
 import com.netreveal.support.Utils;
 import org.apache.logging.log4j.LogManager;

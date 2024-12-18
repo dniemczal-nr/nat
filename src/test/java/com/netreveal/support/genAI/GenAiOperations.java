@@ -6,6 +6,8 @@ import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.genAI.processMessageStrategies.ChatMessageProcessingStrategy;
+import com.netreveal.support.genAI.processMessageStrategies.JustLogFullMessageStrategy;
 import com.netreveal.support.genAI.support.DocOperations;
 
 import java.io.*;
