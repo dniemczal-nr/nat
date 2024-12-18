@@ -183,7 +183,7 @@ Feature: Regression testing WLM
     # TO DO
 
 #  Scenario Outline: Sending real time message
- #   When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+#    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 #
 #    Examples:
 #      | fileName   |

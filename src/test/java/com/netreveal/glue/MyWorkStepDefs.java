@@ -158,6 +158,15 @@ public class MyWorkStepDefs {
         createCasePage.fillCreateCaseFieldsAml(simpleSupport.getCreateCase());
     }
 
+    @When("^I create case with following data and do not save:$")
+    public void iCreateCaseWithFollowingDataAndDoNotSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsWithoutSaving(simpleSupport.getCreateCase());
+    }
+
     @Then("^I create ODD case with following data and save:$")
     public void iCreateOddCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
