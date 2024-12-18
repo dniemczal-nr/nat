@@ -3,11 +3,9 @@
 
 @Background
 
-#Turning off this feature until import feature will work correct on Jenkins. Manual run from intelliJ works correct
-
-#@snb_apps_93
+@snb_apps_93
 @SSSMP1VUIO-636
-#@snb_apps_93_1.1.0
+@snb_apps_93_1.1.0
 
 Feature: SSSMP1VUIO-636-Import the list of internal BIC codes
 

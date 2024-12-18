@@ -10,6 +10,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -18,7 +20,6 @@ import org.testng.Assert;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.nio.file.Paths;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.text.DateFormat;
@@ -642,26 +643,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         fileElement.sendKeys(canonicalFileName);
     }
 
-    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
-    public void iClickBrowseButton2(String id, String relativeFilePath) throws Throwable {
-        WebDriverWait wait = new WebDriverWait(driver, 30);
 
+    @When("^I click browse button with id: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
+    public void iClickBrowseButtonAndUploadTestsDataFile(String id, String fileName) throws Throwable {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
         wait.until(ExpectedConditions.presenceOfElementLocated(By.id(id)));
 
-        String absoluteFilePath = Paths.get(relativeFilePath).toAbsolutePath().toString();
+        LocalFileDetector detector = new LocalFileDetector();
+        String path = new File(fileName).getAbsolutePath();
+        File file = detector.getLocalFile(path);
 
-        System.out.println(absoluteFilePath);
-
-        String path = System.getProperty("user.dir");
-
-        System.out.println(path);
-
-        WebElement fileElement = driver.findElement(By.id(id));
-
-        ((JavascriptExecutor) driver).executeScript("arguments[0].style.display='block';", fileElement);
-
-        fileElement.sendKeys(absoluteFilePath);
+        WebElement element = driver.findElement(By.id(id));
+        ((RemoteWebElement)element).setFileDetector(detector);
+        element.sendKeys(file.getAbsolutePath());
     }
+
 
     @When("^I clear filters on interactive section$")
     public void iClearFiltersOnInteractiveSection() throws Throwable {
