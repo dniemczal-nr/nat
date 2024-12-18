@@ -53,5 +53,5 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
     Then I assert that following domain: "<Domain>" is present on Alert Audit Log page
 
     Examples:
-      | users | Action                 | Comment          | AuditFromStatus      | AuditToStatus       | Reason                           | Domain             |
+      | users | Action                 | Comment          | AuditFromStatus   | AuditToStatus       | Reason                           | Domain             |
       | admin | Investigation Required | Autotest Comment | Release Requested | Under Investigation | Transaction Information Required | Payment Operations |
