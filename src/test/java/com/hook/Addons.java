@@ -7,8 +7,6 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
 
 import java.io.File;
 import java.io.IOException;
@@ -19,7 +17,6 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
 import static com.util.Config.getLogoutURL;
 
 public class Addons {
-    private LoginPage loginPage;
     private CommonNetRevealPage commonNetRevealPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
     private Utils utils = new Utils();
