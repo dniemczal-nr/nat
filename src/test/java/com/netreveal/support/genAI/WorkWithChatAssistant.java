@@ -5,7 +5,7 @@ public class WorkWithChatAssistant {
     //czyli podejscie z konca wczoraj czata + strategy //zastanowic sie czy operations jako posrednik ma sens
 
     public void makeSomeNoiseTogether() {
-        //GenAiRealTimeChat chatAssistant = new GenAiRealTimeChat();
+        //GenAiChat chatAssistant = new GenAiChat();
         //GenAiOperations chatOperations = new GenAiOperations(chatAssistant);
 
         //Thread assistantThread = new Thread(new ChatAssistantRunnable(chatAssistant));
@@ -16,9 +16,9 @@ public class WorkWithChatAssistant {
     }
 
     static class ChatAssistantRunnable implements Runnable {
-        private GenAiRealTimeChat chatAssistant;
+        private GenAiChat chatAssistant;
 
-        public ChatAssistantRunnable(GenAiRealTimeChat chatAssistant) {
+        public ChatAssistantRunnable(GenAiChat chatAssistant) {
             this.chatAssistant = chatAssistant;
         }
 

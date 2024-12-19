@@ -404,7 +404,7 @@ public class TestFilesStepDefs {
             testDataHandler.createNewFile(path, finalFileName, finalFileContent);
             String[] newColumnsOrder = {"autoTestId", "sourceSystem", "alertId", "subjectId", "watchlistIndex",
                     "subjectName", "listName", "checkName", "matchScore", "matchReason", "allMatchData", "testStatus"};
-            testDataHandler.setFileColumnsOrderTo(path, finalFileName, separator, "autoTestId", newColumnsOrder);
+            testDataHandler.setFileColumnsToNewOrder(path, finalFileName, separator, "autoTestId", newColumnsOrder);
         }
         scenarioDataContainer.putValue(rememberAs, finalFileName);
     }

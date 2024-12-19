@@ -1,6 +1,6 @@
-package com.netreveal.support.genAI.processMessageStrategies;
+package com.netreveal.support.genAI.chatCooperationStrategies;
 
-public class SaveAsFeatureStrategy implements ChatMessageProcessingStrategy {
+public class SaveAsFeatureStrategy implements ChatCooperationStrategy {
     @Override
     public void processMessage(String chatResponse, String role) {
 

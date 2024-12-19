@@ -1,7 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
-import com.netreveal.support.genAI.GenAiRealTimeChat;
+import com.netreveal.support.genAI.GenAiChat;
 import com.netreveal.support.genAI.GenAiOperations;
 
 import io.cucumber.java.en.When;
@@ -12,7 +12,7 @@ public class GenAiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
     private GenAiOperations genAiOperations;
-    private GenAiRealTimeChat genAiRealTimeChat;
+    private GenAiChat genAiRealTimeChat;
 
     @When("I test genAI to generate Case Workflow auto test scenarios from chapter 2.4")
     public void iSetSessionWithGenAi() throws IOException {
@@ -23,12 +23,9 @@ public class GenAiStepDefs {
         //genAiRealTimeChat.chatWithGenAi(contextMessage, );
     }
 
-    @When("I test genAI to generate Case Workflow auto test scenarios from chapter 2.4")
+    @When("I test genAI to operate on csv")
     public void iTest() throws IOException {
         genAiOperations = GenAiOperations.getInstance();
-        //genAiOperations.genAiWriteScenarioTest();
-        //String contextMessage = "You are a helpful assistant.";
         genAiOperations.justTest();
-        //genAiRealTimeChat.chatWithGenAi(contextMessage, );
     }
 }

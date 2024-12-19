@@ -6,25 +6,18 @@ import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.genAI.processMessageStrategies.ChatMessageProcessingStrategy;
-import com.netreveal.support.genAI.processMessageStrategies.JustLogFullMessageStrategy;
+import com.netreveal.support.genAI.chatCooperationStrategies.ChatCooperationStrategy;
 import com.netreveal.support.genAI.support.DocOperations;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 public class GenAiOperations {
     private static GenAiOperations instance;
-
-    private ChatAssistant chatAssistant;
-
-    public GenAiOperations(ChatAssistant chatAssistant) {
-        super();
-        setChatAssistant(chatAssistant);
-    }
 
     public GenAiOperations() {
     }
@@ -36,16 +29,27 @@ public class GenAiOperations {
         return instance;
     }
 
-    public void setChatAssistant(ChatAssistant chatAssistant) {
-        this.chatAssistant = chatAssistant;
-    }
 
     public void justTest() {
-        GenAiRealTimeChat genAiRealTimeChat = GenAiRealTimeChat.getNewInstance();
-        genAiRealTimeChat.setResponseStrategy(new JustLogFullMessageStrategy());
-        genAiRealTimeChat.chatABit("testuje cie badz najmilszy jak potrafisz", "jak sie masz",
-                "tescik22.txt",
+        GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
+        //genAiChat.setResponseStrategy(new JustLogFullMessageStrategy());
+        genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
+                "tescik22.txt");
+
+    }
+
+    public void interpretChecksConditionsAndAddItToCsv() {
+        GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
+                "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
+        String fileRowIdName = "CDID";
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputCsv
+                = testDataHandler.parseFileWithHeadersToMap(
+                "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection",
+                "WlmDeltaChecks.csv", ";", fileRowIdName);
+        //while (mappedInputCsv.)
+        //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
+        //      "tescik22.txt");
 
     }
 
@@ -56,15 +60,15 @@ public class GenAiOperations {
     private static final String API_URL = "https://test-apim-eastus2.azure-api.net/openai-test/";
     private static final String API_KEY = "8130bb9a0b73466ab2c4e03d4c8e5901";
 
-    private ChatMessageProcessingStrategy strategy;
+    private ChatCooperationStrategy strategy;
 
     // Konstruktor, w którym możemy ustawić domyślną strategię
-    public GenAiOperations(ChatMessageProcessingStrategy strategy) {
+    public GenAiOperations(ChatCooperationStrategy strategy) {
         this.strategy = strategy;
     }
 
     // Ustawianie nowej strategii w trakcie działania programu
-    public void setStrategy(ChatMessageProcessingStrategy strategy) {
+    public void setStrategy(ChatCooperationStrategy strategy) {
         this.strategy = strategy;
     }
 

@@ -1,6 +1,6 @@
-package com.netreveal.support.genAI.processMessageStrategies;
+package com.netreveal.support.genAI.chatCooperationStrategies;
 
-public class JustLogFullMessageStrategy implements ChatMessageProcessingStrategy {
+public class JustLogFullMessageStrategy implements ChatCooperationStrategy {
 
     public static String wrapTextProperly(String input, int maxLineLength) {
         if (input == null || input.isEmpty()) {

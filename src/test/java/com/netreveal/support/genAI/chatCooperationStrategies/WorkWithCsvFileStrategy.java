@@ -1,10 +1,10 @@
-package com.netreveal.support.genAI.processMessageStrategies;
+package com.netreveal.support.genAI.chatCooperationStrategies;
 
 import com.netreveal.support.TestDataHandler;
 
 import java.util.LinkedHashMap;
 
-public class SaveToCsvFileStrategy implements ChatMessageProcessingStrategy {
+public class WorkWithCsvFileStrategy implements ChatCooperationStrategy {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private LinkedHashMap<String, LinkedHashMap<String, String>> rowData = new LinkedHashMap<>();
     private String rowIdInUse;
@@ -19,6 +19,18 @@ public class SaveToCsvFileStrategy implements ChatMessageProcessingStrategy {
     public void addSpecifiedColumnDataToRowInUse(String columnName, String columnValue) {
         if (rowData.get(rowIdInUse) != null) {
             rowData.get(rowIdInUse).put(columnName, columnValue);
+        } else {
+            throw new RuntimeException("addSpecifiedColumnDataToRowInUse() -> such row ID does NOT exists!");
+        }
+    }
+
+    public void getSpecifiedColumnDataFromRowInUse(String columnName) {
+        if (rowData.get(rowIdInUse) != null) {
+            if (rowData.get(rowIdInUse).get(columnName) != null) {
+                rowData.get(rowIdInUse).get(columnName);
+            } else {
+                throw new RuntimeException("addSpecifiedColumnDataToRowInUse() -> such column name does NOT exists!");
+            }
         } else {
             throw new RuntimeException("addSpecifiedColumnDataToRowInUse() -> such row ID does NOT exists!");
         }
@@ -61,9 +73,21 @@ public class SaveToCsvFileStrategy implements ChatMessageProcessingStrategy {
         return modifiedString.toString();
     }
 
+    public void changeOrAddColumnValueRowByRow(LinkedHashMap<String, LinkedHashMap<String, String>> mappedCsvInput,
+                                               String columnName) {
+        mappedCsvInput.get()
+        String fileRowIdName = "CDID";
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputCsv
+                = testDataHandler.parseFileWithHeadersToMap(
+                "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection",
+                "WlmDeltaChecks.csv", ";", fileRowIdName);
+    }
+
+    //public void processMessageAnd
+
     @Override
     public void processMessage(String chatMessage, String role) {
-        //responseListToSaveInCsv.
+
     }
 
     public void saveFinalCsvFile() {

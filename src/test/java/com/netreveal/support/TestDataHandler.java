@@ -1267,17 +1267,17 @@ public class TestDataHandler {
         return utils.removeLastSequenceOccurrence(valuesRow.toString(), separator);
     }
 
-    public void setFileColumnsOrderTo(String localPath, String fileName, String separator, String fileRowIdName,
-                                      String[] headersNewOrder) {
+    public void setFileColumnsToNewOrder(String localPath, String fileName, String separator, String fileRowIdName,
+                                         String[] headersNewOrder) {
         LinkedHashMap<String, LinkedHashMap<String, String>> fileParsedToMap =
                 parseFileWithHeadersToMap(localPath, fileName, separator, fileRowIdName);
-        LinkedHashMap<String, LinkedHashMap<String, String>> newFileMapWithOrderedKeys = setParsedFileColumnsOrderTo(
+        LinkedHashMap<String, LinkedHashMap<String, String>> newFileMapWithOrderedKeys = setParsedFileColumnsToNewOrder(
                 headersNewOrder, fileParsedToMap);
         String newFileContent = createCsvFileContentFromMappedData(newFileMapWithOrderedKeys, separator, true);
         createNewFile(localPath, fileName, newFileContent);
     }
 
-    public LinkedHashMap<String, LinkedHashMap<String, String>> setParsedFileColumnsOrderTo(
+    public LinkedHashMap<String, LinkedHashMap<String, String>> setParsedFileColumnsToNewOrder(
             String[] headersNewOrder, LinkedHashMap<String, LinkedHashMap<String, String>> fileParsedToMap) {
         for (Map.Entry<String, LinkedHashMap<String, String>> entry : fileParsedToMap.entrySet()) {
             LinkedHashMap<String, String> newOrderedRow = new LinkedHashMap<>();
