@@ -1,6 +1,10 @@
 package com.netreveal.support.genAI.chatCooperationStrategies;
 
-public class JustLogFullMessageStrategy implements ChatCooperationStrategy {
+/**
+ * Strategy that logs to console every full message received from the chat.
+ * @author Bartosz Galazka (Poznan Office)
+ */
+public class JustLogFullMessageStrategy extends ChatCooperationStrategy {
 
     public static String wrapTextProperly(String input, int maxLineLength) {
         if (input == null || input.isEmpty()) {

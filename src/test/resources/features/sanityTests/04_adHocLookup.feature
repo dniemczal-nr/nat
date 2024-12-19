@@ -1,4 +1,5 @@
 #mvn clean verify -Dtags="@ZurichNetRevealAdHocLookup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
+# Author: Bartosz Galazka (Poznan Office)
 
 @NetReveal
 @NetRevealSanity

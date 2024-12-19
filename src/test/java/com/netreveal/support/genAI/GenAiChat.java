@@ -22,6 +22,9 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class GenAiChat {
     private static final Logger logger = LogManager.getLogger();
     private static final ConcurrentHashMap<String, GenAiChat> instances = new ConcurrentHashMap<>();

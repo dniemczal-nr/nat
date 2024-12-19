@@ -5,6 +5,7 @@ import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import com.util.Config;
+import io.cucumber.java.hu.De;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -91,10 +92,18 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * Bartosz Galazka (Poznan Office): PLEASE USE ScenarioDataContainer CLASS INSTEAD OF THIS !
+     */
+    @Deprecated
     public String getVariable(String variable) {
         return replacementContainer.get(variable);
     }
 
+    /**
+     * ! Bartosz Galazka (Poznan Office): PLEASE USE ScenarioDataContainer METHOD INSTEAD OF THIS !
+     */
+    @Deprecated
     public void putVariable(String variable, String value) {
         if (replacementContainer.contains(variable)) {
             replacementContainer.replace(variable, value);
@@ -103,6 +112,9 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public ArrayList<String> generateNumberList(int start, int end) {
         ArrayList<String> numberList = new ArrayList<>();
 
@@ -113,6 +125,9 @@ public class Utils extends BasePage<Utils> {
         return numberList;
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getDateWithMinutesChanged(String date, String pattern, int minutes) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
@@ -122,12 +137,18 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
         return simpleDateFormat.format(c.getTime());
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getDateFormatted(String date, String pattern) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
@@ -136,6 +157,9 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public boolean doesMapContainKeysAndValuesFromAnotherMap(Map<String, String> mapToSearchIn,
                                                              Map<String, String> mapWithValuesToFind) {
         boolean result = true;
@@ -150,6 +174,9 @@ public class Utils extends BasePage<Utils> {
         return result;
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getDateWithDaysChanged(String date, String pattern, int days) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
@@ -159,6 +186,9 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getDateWithHoursChanged(String date, String pattern, int hours) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
@@ -168,6 +198,9 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public int compareTwoStringDates(String date1, String patternOfDate1, String date2, String patternOfDate2) {
         try {
             Date dateToCompare1 = new SimpleDateFormat(patternOfDate1).parse(date1);
@@ -178,6 +211,9 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public String getDateFromValueWithoutSeparators(String dateWithoutSeparators) {
         return dateWithoutSeparators.substring(0, 4) + "-" + dateWithoutSeparators.substring(4, 6)
                 + "-" + dateWithoutSeparators.substring(6, 8);
@@ -237,10 +273,16 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.linkText(menuElementToWaitFor));
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public File takeScreenshotAndReturnFile() {
         return ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public void takeScreenshotAndSaveToDefaultPath(String screenshotFileName) {
         String screenshotPath = Config.getScreenshotsFilesPath()
                 + File.separator + screenshotFileName + "_"
@@ -248,6 +290,9 @@ public class Utils extends BasePage<Utils> {
         saveFile(takeScreenshotAndReturnFile(), screenshotPath);
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public void saveFile(File file, String destinationPath) {
         try {
             File newFile = new File(destinationPath);
@@ -257,7 +302,6 @@ public class Utils extends BasePage<Utils> {
             throw new RuntimeException(e);
         }
     }
-
 
 
     public void callScreen(String menuOption) {
@@ -286,12 +330,18 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
         if (map1.size() != map2.size()) {
             return false;
@@ -344,6 +394,9 @@ public class Utils extends BasePage<Utils> {
         return sw.toString();
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public void waitFor(String seconds) {
         try {
             waits.waitForSeconds(seconds);
@@ -429,6 +482,9 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
                                                   int offsetY) {
         if (!filePath.exists()) {
@@ -539,6 +595,9 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
     public boolean isValueAvailableOnSelectDropdown(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         try {
@@ -557,6 +616,10 @@ public class Utils extends BasePage<Utils> {
         waitForTableProcessingToFinish();
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office). Probably deprecated.
+     */
+    @Deprecated
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         String resultChildPath = "//ul[contains(@class,'result')]/li";
@@ -573,16 +636,25 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, By byElement) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
         while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
@@ -761,6 +833,9 @@ public class Utils extends BasePage<Utils> {
         return user;
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();
@@ -773,6 +848,9 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public String addZeroPrefixToGetTargetLength(String initialValue, int targetNumberLength) {
         int numberOfZerosToAdd = 0;
         if (initialValue.length() < targetNumberLength) {
@@ -795,6 +873,9 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public String getListAsSingleMultilineValue(List<String> list) {
         StringBuilder content = new StringBuilder();
         for (String singleRow : list) {
@@ -806,10 +887,16 @@ public class Utils extends BasePage<Utils> {
         return content.toString();
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public String removeLastSequenceOccurrence(String str, String sequence) {
         return str.replaceFirst("(?s)(.*)" + sequence, "$1");
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public <K, V> Map.Entry<K, V> getFirstMapEntry(LinkedHashMap<K, V> linkedHashMap) {
         for (Map.Entry<K, V> entry : linkedHashMap.entrySet()) {
             return entry;
@@ -817,6 +904,9 @@ public class Utils extends BasePage<Utils> {
         return null;
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office).
+     */
     public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
         int nextLetter = -1;
         for (int i = 65; i < 91; i++) {

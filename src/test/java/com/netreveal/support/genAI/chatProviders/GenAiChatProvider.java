@@ -7,6 +7,9 @@ import org.apache.logging.log4j.Logger;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public abstract class GenAiChatProvider {
     protected static final Logger logger = LogManager.getLogger();
     String instanceName;

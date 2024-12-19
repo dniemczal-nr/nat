@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromRtMessage" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+# Author: Bartosz Galazka (Poznan Office)
 
 @NetReveal
 @NetRevealSanity

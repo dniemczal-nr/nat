@@ -7,6 +7,7 @@ import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.genAI.chatCooperationStrategies.ChatCooperationStrategy;
+import com.netreveal.support.genAI.chatCooperationStrategies.WorkWithCsvFileStrategy;
 import com.netreveal.support.genAI.support.DocOperations;
 
 import java.io.*;
@@ -16,6 +17,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+/**
+ * So far, class to use any strategy to work using chat.
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class GenAiOperations {
     private static GenAiOperations instance;
 
@@ -42,14 +47,15 @@ public class GenAiOperations {
     public void interpretChecksConditionsAndAddItToCsv() {
         GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
-        String fileRowIdName = "CDID";
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputCsv
                 = testDataHandler.parseFileWithHeadersToMap(
                 "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection",
-                "WlmDeltaChecks.csv", ";", fileRowIdName);
+                "WlmDeltaChecks.csv", ";", "CDID");
         //while (mappedInputCsv.)
         //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
         //      "tescik22.txt");
+        WorkWithCsvFileStrategy workWithCsvFileStrategy = new WorkWithCsvFileStrategy();
+        workWithCsvFileStrategy.setGenAiChat(genAiChat);
 
     }
 

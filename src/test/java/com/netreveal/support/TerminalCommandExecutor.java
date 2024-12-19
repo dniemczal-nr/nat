@@ -8,6 +8,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
+/**
+ * This class should provide us ability to make any operations with local terminal. It needs to be developed.
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class TerminalCommandExecutor extends CommonNetRevealPage<TerminalCommandExecutor> {
 
     public static TerminalCommandExecutor initTerminalCommandExecutor() {

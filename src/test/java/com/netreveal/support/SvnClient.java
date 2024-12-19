@@ -20,6 +20,11 @@ import java.util.*;
 
 import static com.util.Config.*;
 
+/**
+ * This should provide us ability to make any operations with configured SVN repository.
+ * This is a place for any new methods.
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class SvnClient {
 
     private static final String username = getSvnUsername();

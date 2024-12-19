@@ -1,5 +1,9 @@
 package com.netreveal.support.genAI;
 
+/**
+ * probably to delete
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class WorkWithChatAssistant {
 
     //czyli podejscie z konca wczoraj czata + strategy //zastanowic sie czy operations jako posrednik ma sens

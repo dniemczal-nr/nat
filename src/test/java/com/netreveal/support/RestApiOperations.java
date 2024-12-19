@@ -13,6 +13,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.*;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public static RestApiOperations initRestApiOperations() {

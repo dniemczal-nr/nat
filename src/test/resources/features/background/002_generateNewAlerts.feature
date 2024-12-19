@@ -1,4 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@generateNewAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+# Author: Bartosz Galazka (Poznan Office)
+# @GenerateAMLAlerts added by Maciej Kaftanski (Poznan Office)
+
 
 @Background
 @GenerateNewAlerts

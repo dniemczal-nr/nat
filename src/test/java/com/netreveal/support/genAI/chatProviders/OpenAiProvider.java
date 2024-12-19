@@ -17,6 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class OpenAiProvider extends GenAiChatProvider {
     private ChatCompletionsOptions options;
     private List<ChatRequestMessage> chatMessages;

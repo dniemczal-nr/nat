@@ -8,6 +8,9 @@ import software.amazon.awssdk.services.bedrockruntime.model.ConversationRole;
 import software.amazon.awssdk.services.bedrockruntime.model.ConverseResponse;
 import software.amazon.awssdk.services.bedrockruntime.model.Message;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class AwsProvider extends GenAiChatProvider {
 
     public AwsProvider(String configFilePath, String id) {

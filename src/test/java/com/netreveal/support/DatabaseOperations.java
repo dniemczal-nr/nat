@@ -9,6 +9,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.Properties;
 
+/**
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class DatabaseOperations {
 
     public static Connection connection;

@@ -8,6 +8,11 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 
+/**
+* Class that sets configuration for the chat models.
+ * e.g. @see src/test/java/com/netreveal/support/genAI/chatProviders package for better understanding
+ * @author Bartosz Galazka (Poznan Office)
+ */
 public class GenAiConfig {
     private static final Logger logger = LogManager.getLogger();
     private Configuration config;

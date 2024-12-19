@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealCustomerAccountTransactionBatchAcquisition" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
-
+# Author: Bartosz Galazka (Poznan Office) - steps needs to be taken from branch where were implemented
 @Background
 @NetReveal
+
 @NetRevealSanity
 @NetRevealCustomerAccountTransactionBatchAcquisition
 
