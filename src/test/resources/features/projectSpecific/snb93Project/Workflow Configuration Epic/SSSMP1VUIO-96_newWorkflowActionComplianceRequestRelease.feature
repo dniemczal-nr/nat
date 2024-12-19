@@ -61,7 +61,10 @@ Feature: SSSMP1VUIO-96-Workflow Action Compliance Request Release
       | Compliance Supervisor Group | GROUP_ID            |
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Release Requested"
-    And I click element by id: "SNB_WLM_AlertAuditLog_EimInt_v46tab"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I see value: "System User" in field: "pairRight fieldspan_WLM_AlertDetails_AssignedTo"
+    #Check audit log
+    And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
     Then I assert that following reason: "<Reason>" is present on Alert Audit Log page
     Then I assert that following comment: "<Comment>" is present on Alert Audit Log page
