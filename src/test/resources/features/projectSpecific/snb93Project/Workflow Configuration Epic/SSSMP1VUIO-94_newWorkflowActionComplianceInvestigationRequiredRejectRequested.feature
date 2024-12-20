@@ -44,20 +44,8 @@ Feature: SSSMP1VUIO-94 New action: Compliance Investigation Required
       | Compliance Investigator Group            | GROUP_ID                         |
     And I search and select for "%System%" user in "Compliance Investigator Group" group on the Search EIM User Page
     And I assert that Alert status is "Compliance Confirmation"
-  #Execute Invalid Escalation
-    And I hove over Key Actions button
-    And I select key action type: "Invalid Escalation"
-    And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME                |
-      | Invalid Escalation                       | REASON_CODE                        |
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I see following values in dropdown field
-      | VALUE                                    | DROPDOWN FIELD NAME              |
-      | Payment Operations Investigator Group    | GROUP_ID                         |
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    And I assert that Alert status is "Under Investigation"
-  #Execute Request Reject action
-    And I select key action type: "Request Reject"
+  #Execute Compliance Request Reject action
+    And I select key action type: "Compliance Request Reject"
     And I see following values in dropdown field
       | VALUE                                  | DROPDOWN FIELD NAME |
       | No Response                            | REASON_CODE         |
@@ -72,13 +60,12 @@ Feature: SSSMP1VUIO-94 New action: Compliance Investigation Required
       | Incomplete documents received          | REASON_CODE         |
       | Incorrect documents received           | REASON_CODE         |
       | As per RM request                      | REASON_CODE         |
-      | Regulatory Requirements Non Compliance | REASON_CODE         |
       | Others                                 | REASON_CODE         |
     And I select value: "Others" from dropdown list with name: "REASON_CODE"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
+    And I select value: "Compliance Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
   #Execute Compliance Investigation Required (From Reject Requested)
     And I select key action type: "Compliance Investigation Required"
@@ -104,4 +91,4 @@ Feature: SSSMP1VUIO-94 New action: Compliance Investigation Required
 
     Examples:
       | users | Action                            | Comment          | AuditFromStatus  | AuditToStatus           | Reason                      | Domain                 |
-      | admin | Compliance Investigation Required | Autotest Comment | Reject Requested | Compliance Confirmation | More Investigation Required | Payment Operations     |
+      | admin | Compliance Investigation Required | Autotest Comment | Reject Requested | Compliance Confirmation | More Investigation Required | Compliance     |
