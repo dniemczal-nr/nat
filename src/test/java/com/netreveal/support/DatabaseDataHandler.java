@@ -279,6 +279,17 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
+    public void iAmGettingLogMessageArgsForRunningRuleWithNameForToday(String ruleName) {
+        String query = "SELECT LOG_MESSAGE_ARGS FROM WF_QUEUE_RULE_AUDIT_LOG\n"
+                + "WHERE TO_CHAR(LOG_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') "
+                + "LIKE CONCAT('%',TO_CHAR((SELECT CURRENT_DATE FROM CURRENT_DATE), 'yyyy-MM-dd'),'%')\n"
+                + "AND OBJECT_ID=(SELECT ID FROM WF_RULE WHERE NAME = '" + ruleName + "')"
+                + "ORDER BY LOG_TIMESTAMP DESC";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("logMessageArgs", netRevealDatabase
+                .getSingleColumnValuesFromResultSet("log_message_args").get(0));
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {

@@ -111,6 +111,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();
     }
 
+    @When("I am getting log message args for running rule with name {string} for today")
+    public void iAmGettingLogMessageArgsForRunningRuleWithNameForToday(String ruleName) {
+        databaseDataHandler.iAmGettingLogMessageArgsForRunningRuleWithNameForToday(ruleName);
+    }
+
     //zurichonly
     @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
