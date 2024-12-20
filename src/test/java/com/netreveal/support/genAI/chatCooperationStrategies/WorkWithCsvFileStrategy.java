@@ -152,20 +152,17 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
     }
 
     /**
-     * Universal method to perform any task with every row in the CSV file
+     * Universal method to perform any task with every row in the CSV file.
      * IMPORTANT: if you want to
+     *
      * @param worker decides which task you want to do with the CSV file. Worker means
-     *               method that fulfills the contract of being a Consumer interface.
+     *               method that fulfills the contract of being a BiConsumer interface.
      *               An example of implemented workers method:
      *               {@link #addColumnBasedOnChatAnalysisOfAnotherOne}
-     *
      */
     //nie bedzie wiecej typów wewnatrz BiConsumera, bo csv ma stałą strukturę
     // - tzn row id oraz mapa z <kolumna, wartosc>
     public void readCsvMappedDataRowByRowAndDoSomething(BiConsumer<String, LinkedHashMap<String, String>> worker) {
         TestDataHandler.processMap(mappedCsvInput, worker);
     }
-
-
-
 }
