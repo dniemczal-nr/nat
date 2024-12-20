@@ -27,12 +27,14 @@ import java.text.SimpleDateFormat;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
 
 /**
  * This class should gives methods to process any test data. Mostly it is to work with txt files and data.
  * In the future it should be separated into classes specialised in operations on txt, csv, custom formats like
  * and any format you need NetReveal CUSTOMERS.
+ *
  * @author Bartosz Galazka (Poznan Office)
  */
 public class TestDataHandler {
@@ -1352,5 +1354,11 @@ public class TestDataHandler {
                     + "column names is different from the passed number of values.");
         }
         return resultMap;
+    }
+
+    public static <K, V> void processMap(Map<K, V> map, BiConsumer<K, V> worker) {
+        for (Map.Entry<K, V> entry : map.entrySet()) {
+            worker.accept(entry.getKey(), entry.getValue());
+        }
     }
 }

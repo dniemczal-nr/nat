@@ -3,6 +3,8 @@ package com.netreveal.support.genAI.chatCooperationStrategies;
 import com.netreveal.support.TestDataHandler;
 
 import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
 
 /**
  * This strategy is designed to work with CSV files. It gets data from a CSV file, passes it to chat,
@@ -15,6 +17,10 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private LinkedHashMap<String, LinkedHashMap<String, String>> mappedCsvInput = new LinkedHashMap<>();
     private LinkedHashMap<String, String> currentRowData = new LinkedHashMap<>();
+    private String currentlyAnalyzedColumnName = null;
+    private String newColumnNameToAdd = null;
+    private String currentPrompt = null;
+
     private String rowIdInUse;
 
     /**
@@ -84,40 +90,82 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
      * if you pass some history file path in @param historyFilePath
      * context will be ignored. If file does not exist then @param context will be taken into account.
      *
-     * @param context         - context of the request
-     * @param historyFilePath - path to the history file
-     * @param message         - task message to be sent to chat
-     * @param columnName      - name of the column to be used in the task
+     * @param message    - task message to be sent to chat
+     * @param columnName - name of the column to be used in the task
      */
-    private String getColumnValueAndProcessWithChat(,
-                                                    String message, String columnName) {
+    private String getColumnValueAndProcessWithChat(String message, String columnName) {
         String columnValue = getSpecifiedColumnDataFromRowInUse(columnName);
         UserMessage userMessage = new UserMessage();
         userMessage.setTaskMessageWhatToDoWithTheValue(message, columnValue);
-        return genAiChat.sendMessageAndGetResponse(context, userMessage.getFullTaskMessage(),
-                historyFilePath);
+        return genAiChat.sendMessageAndGetResponse(userMessage.getFullTaskMessage());
     }
 
     /**
-     * Analyze a column value from currently processed row
+     * Analyze specified column value from currently processed row
      * with chat assistance and add a new column based on the analysis to the row.
      */
-    public void analyzeColumnAndAddNewColumn(String columnNameToAnalyse,
-                                             String newColumnName,
-                                             String taskPrompt) {
-        getColumnValueAndProcessWithChat(columnNameToAnalyse, taskPrompt);
-    }
-
-    public void changeOrAddColumnValueRowByRow(
-            String columnName) {
-        boolean columnExists = mappedCsvInput.entrySet().iterator().next().getValue().get(columnName) != null;
-
-        if (columnExists) {
-
+    public void analyzeColumnAndAddNewColumnInRow(String columnNameToAnalyse,
+                                                  String newColumnName,
+                                                  String taskPrompt) {
+        String newColumnValue = getColumnValueAndProcessWithChat(columnNameToAnalyse, taskPrompt);
+        if (!currentRowData.containsKey(newColumnName)) {
+            currentRowData.put(newColumnName, newColumnValue);
         }
     }
 
-    public void saveFinalCsvFile() {
-
+    /**
+     * With this method you define column name of the CSV which values will be used for chat analysis to give you
+     * some response which you will want to add to new column in the CSV. To set up what is the new column name,
+     * use {@link #setNewColumnNameToAdd}
+     */
+    public void setColumnNameToAnalyzeWithChat(String currentlyAnalyzedColumnName) {
+        this.currentlyAnalyzedColumnName = currentlyAnalyzedColumnName;
     }
+
+    /**
+     * See {@link #setColumnNameToAnalyzeWithChat} description.
+     */
+    public void setNewColumnNameToAdd(String newColumnNameToAdd) {
+        this.newColumnNameToAdd = newColumnNameToAdd;
+    }
+
+    /**
+     * Sets the current prompt for the chat to provide instructions
+     * on how to proceed with the tasks defined in the available methods.
+     * It can be used simply as "what to do with others params". Logic how other params
+     * are combined with the prompt is handled by the method itself.
+     */
+    public void setCurrentPrompt(String currentPrompt) {
+        this.currentPrompt = currentPrompt;
+    }
+
+    /**
+     * This method analyses all values in specified column of the CSV
+     * and adds a new column with value being result of the chat analysis.
+     * To use it, first, you need to use perform methods {@link #setColumnNameToAnalyzeWithChat},
+     * {@link #setNewColumnNameToAdd} and {@link #setCurrentPrompt}
+     */
+    public void addColumnBasedOnChatAnalysisOfAnotherOne(String key, LinkedHashMap<String, String> value) {
+        rowIdInUse = key;
+        currentRowData = value;
+        analyzeColumnAndAddNewColumnInRow(currentlyAnalyzedColumnName, newColumnNameToAdd, currentPrompt);
+    }
+
+    /**
+     * Universal method to perform any task with every row in the CSV file
+     * IMPORTANT: if you want to
+     * @param worker decides which task you want to do with the CSV file. Worker means
+     *               method that fulfills the contract of being a Consumer interface.
+     *               An example of implemented workers method:
+     *               {@link #addColumnBasedOnChatAnalysisOfAnotherOne}
+     *
+     */
+    //nie bedzie wiecej typów wewnatrz BiConsumera, bo csv ma stałą strukturę
+    // - tzn row id oraz mapa z <kolumna, wartosc>
+    public void readCsvMappedDataRowByRowAndDoSomething(BiConsumer<String, LinkedHashMap<String, String>> worker) {
+        TestDataHandler.processMap(mappedCsvInput, worker);
+    }
+
+
+
 }

@@ -16,6 +16,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * So far, class to use any strategy to work using chat.
@@ -39,8 +41,7 @@ public class GenAiOperations {
         GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
         //genAiChat.setResponseStrategy(new JustLogFullMessageStrategy());
-        genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
-                "tescik22.txt");
+        //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz", "tescik22.txt");
 
     }
 
@@ -57,6 +58,9 @@ public class GenAiOperations {
         WorkWithCsvFileStrategy workWithCsvFileStrategy = new WorkWithCsvFileStrategy();
         workWithCsvFileStrategy.setGenAiChat(genAiChat);
         workWithCsvFileStrategy.setMappedCsvInput(mappedInputCsv);
+        BiConsumer<String, LinkedHashMap<String, String>> addColumnBasedOnChatAnalysisOfAnotherOne
+                = workWithCsvFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
+        workWithCsvFileStrategy.readCsvMappedDataRowByRowAndDoSomething(addColumnBasedOnChatAnalysisOfAnotherOne);
 
     }
 

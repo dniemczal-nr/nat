@@ -23,34 +23,45 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * This class represents a genAI chat assistant which you can use for your automation purposes.
- * Use getNewInstance() to create new instance of GenAiChat at the beginning of your cooperation with the instance.
- * Then you have to set context using setChatNewContextOrHistoryFilePath()
- * @see #getNewInstance
- * @see #setChatNewContextOrHistoryFilePath
+ * This class represents a SAI genAI chat assistant which you can use for your automation purposes.
+ * Use {@link #getNewInstance} to create new instance of GenAiChat at the beginning of your cooperation with the instance.
+ * Then you have to set context using {@link #setChatNewContextOrHistoryFilePath}
+ * Once you do it and models configs are proper, just use {@link #sendMessageAndGetResponse}
+ *
  * @author Bartosz Galazka (Poznan Office)
  */
 public class GenAiChat {
     private static final Logger logger = LogManager.getLogger();
     private static final ConcurrentHashMap<String, GenAiChat> instances = new ConcurrentHashMap<>();
     private static final AtomicInteger idCounter = new AtomicInteger();
-    private String chatNewContext;
-    private String chatHistoryFilePath;
+    private String currentChatContext;
+    private String currentChatHistoryFilePath;
 
     private final String id;
     Utils utils = new Utils();
     private static GenAiChatProvider genAiChatProvider;
+
+    public void setCurrentChatContext(String currentChatContext) {
+        this.currentChatContext = currentChatContext;
+    }
+
+    public void setCurrentChatHistoryFilePath(String currentChatHistoryFilePath) {
+        this.currentChatHistoryFilePath = currentChatHistoryFilePath;
+    }
 
     /**
      * Set context for your chat instance. You can change it anytime you need in your process,
      * but it is better to set just once at the beginning of your process. If you want
      * to do something in new context it is better to create a new instance of GenAiChat with new
      * context.
-     * @param chatNewContext new context for the chat. Will be ignored if you set properly second parameter.
+     *
+     * @param chatNewContext      new context for the chat. Will be ignored if you set properly second parameter.
      * @param chatHistoryFilePath This path should be relative to your project directory.
-     * e.g. "./testFiles/forGenAiPurposes/chatHistory/chatHistory.txt"
+     *                            e.g. "./testFiles/forGenAiPurposes/chatHistory/chatHistory.txt"
      */
     public void setChatNewContextOrHistoryFilePath(String chatNewContext, String chatHistoryFilePath) {
+        setCurrentChatContext(chatNewContext);
+        setCurrentChatHistoryFilePath(chatHistoryFilePath);
         genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFilePath, chatNewContext);
     }
 
@@ -125,7 +136,15 @@ public class GenAiChat {
     //    while (!"exit".equalsIgnoreCase(userMessage));
     //}
 
-    public String sendMessageAndGetResponse(String userMessage ) {
+    /**
+     * This method allows you to send your message to chat and get its response. You will
+     * talk within a context that you have just set up using
+     * {@link #setChatNewContextOrHistoryFilePath} - so far there is no mechanism
+     * to warn you about too big context, so use this method again
+     * to set up new context or start to write new history file.
+     */
+
+    public String sendMessageAndGetResponse(String userMessage) {
         String chatResponse = null;
         if (userMessage != null) {
             chatResponse = genAiChatProvider.sendMessageAndGetResponse(userMessage);
@@ -135,9 +154,11 @@ public class GenAiChat {
         return chatResponse;
     }
 
-    public void startRealTimeChat(String contextMessage,
-                                  String chatHistoryFileName) {
-        String chatHistoryFilePath = "./testFiles/forGenAiPurposes/chatHistory" + File.separator + chatHistoryFileName;
+    /**
+     * This method gives you the ability to keep your conversation "real-time".
+     * So far the way to communicate with chat is txt file. It will be developed for better experience.
+     */
+    public void startRealTimeChat() {
         String userMessageForChatIsReadyFlag = "ss\n";
         String communicationFilePath = "./saySomethingToGenAI.txt";
         createFileIfNotExists(communicationFilePath);
@@ -151,18 +172,17 @@ public class GenAiChat {
             if (userMessage != null && !"exit".equalsIgnoreCase(userMessage)) {
                 strategyToLogUserMessage.processMessage(userMessage, "user");
                 String chatResponse
-                        = sendMessageAndGetResponse(contextMessage, userMessage, chatHistoryFileName);
+                        = sendMessageAndGetResponse(userMessage);
                 strategyToLogUserMessage.processMessage(chatResponse, "assistant");
                 removeMessageFromFile(communicationFilePath);
             } else {
-                genAiChatProvider.saveChatMessagesToFile(chatHistoryFilePath);
-                logger.info("Chat session ended. Chat history is saved to file : " + chatHistoryFilePath);
+                genAiChatProvider.saveChatMessagesToFile(currentChatHistoryFilePath);
+                logger.info("Chat session ended. Chat history is saved to file : " + currentChatHistoryFilePath);
                 break;
             }
         }
         while (!"exit".equalsIgnoreCase(userMessage));
     }
-
 
     public void chatWithGenAiOld(String contextMessage,
                                  double temperature,
