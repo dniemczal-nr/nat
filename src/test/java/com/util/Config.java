@@ -201,10 +201,6 @@ public class Config {
         return getProperty(sUserDataInvestigatorPassword, false);
     }
 
-    public static String getUserDataSupervisorPassword() {
-        return getProperty(sUserDataSupervisorPassword, false);
-    }
-
     public static String getBatchServerUserName() {
         return getProperty(sBatchServerUserName, false);
     }
