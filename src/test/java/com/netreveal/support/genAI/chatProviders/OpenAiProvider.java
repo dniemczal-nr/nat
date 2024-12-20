@@ -104,7 +104,7 @@ public class OpenAiProvider extends GenAiChatProvider {
             System.err.println("Saving ChatMessages to file ERROR : " + e.getMessage());
         }
     }
-
+    /**  You can continue your previous chat conversation or set up a new context message. */
     public void setHistoryFileOrUseNewContext(String chatHistoryFilePath, String newContextMessage) {
         File chatHistoryFile = new File(chatHistoryFilePath);
         if (chatHistoryFile.exists()) {

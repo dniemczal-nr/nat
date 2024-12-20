@@ -56,6 +56,7 @@ public class GenAiOperations {
         //      "tescik22.txt");
         WorkWithCsvFileStrategy workWithCsvFileStrategy = new WorkWithCsvFileStrategy();
         workWithCsvFileStrategy.setGenAiChat(genAiChat);
+        workWithCsvFileStrategy.setMappedCsvInput(mappedInputCsv);
 
     }
 

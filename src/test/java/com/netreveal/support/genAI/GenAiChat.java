@@ -23,16 +23,42 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
+ * This class represents a genAI chat assistant which you can use for your automation purposes.
+ * Use getNewInstance() to create new instance of GenAiChat at the beginning of your cooperation with the instance.
+ * Then you have to set context using setChatNewContextOrHistoryFilePath()
+ * @see #getNewInstance
+ * @see #setChatNewContextOrHistoryFilePath
  * @author Bartosz Galazka (Poznan Office)
  */
 public class GenAiChat {
     private static final Logger logger = LogManager.getLogger();
     private static final ConcurrentHashMap<String, GenAiChat> instances = new ConcurrentHashMap<>();
     private static final AtomicInteger idCounter = new AtomicInteger();
+    private String chatNewContext;
+    private String chatHistoryFilePath;
+
     private final String id;
     Utils utils = new Utils();
     private static GenAiChatProvider genAiChatProvider;
 
+    /**
+     * Set context for your chat instance. You can change it anytime you need in your process,
+     * but it is better to set just once at the beginning of your process. If you want
+     * to do something in new context it is better to create a new instance of GenAiChat with new
+     * context.
+     * @param chatNewContext new context for the chat. Will be ignored if you set properly second parameter.
+     * @param chatHistoryFilePath This path should be relative to your project directory.
+     * e.g. "./testFiles/forGenAiPurposes/chatHistory/chatHistory.txt"
+     */
+    public void setChatNewContextOrHistoryFilePath(String chatNewContext, String chatHistoryFilePath) {
+        genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFilePath, chatNewContext);
+    }
+
+    /**
+     * You can change the chat provider anytime you need in your process,
+     * and the new model will operate on the same data as the previous
+     * one within this GenAiChat object.
+     */
     public static void setGenAiChatProvider(String genAiChatProviderName, String configFilePath) {
         switch (genAiChatProviderName) {
             case "OPENAI":
@@ -99,10 +125,7 @@ public class GenAiChat {
     //    while (!"exit".equalsIgnoreCase(userMessage));
     //}
 
-    public String sendMessageAndGetResponse(String contextMessage,
-                                            String userMessage,
-                                            String chatHistoryFilePath) {
-        genAiChatProvider.setHistoryFileOrUseNewContext(chatHistoryFilePath, contextMessage);
+    public String sendMessageAndGetResponse(String userMessage ) {
         String chatResponse = null;
         if (userMessage != null) {
             chatResponse = genAiChatProvider.sendMessageAndGetResponse(userMessage);

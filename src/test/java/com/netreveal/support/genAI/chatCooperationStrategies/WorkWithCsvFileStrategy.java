@@ -1,13 +1,13 @@
 package com.netreveal.support.genAI.chatCooperationStrategies;
 
 import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.genAI.GenAiChat;
 
 import java.util.LinkedHashMap;
 
 /**
- * This strategy is designed to work with CSV files. It reads data from a CSV file, passes it to chat,
- * chat processes the data, and then writes the processed data back to the CSV file whenever you code this here.
+ * This strategy is designed to work with CSV files. It gets data from a CSV file, passes it to chat,
+ * chat processes the data, and then writes the processed data back to the CSV file. This is designed to work with one
+ * file at a time. To work on multiple files, just use multiple instances of this strategy.
  *
  * @author Bartosz Galazka (Poznan Office)
  */
@@ -17,6 +17,12 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
     private LinkedHashMap<String, String> currentRowData = new LinkedHashMap<>();
     private String rowIdInUse;
 
+    /**
+     * Use this method first to set CSV data to work within this object.
+     * This is necessary before calling any other methods in this class.
+     *
+     * @param mappedCsvInput - A LinkedHashMap returned by e.g. parseFileWithHeadersToMap() in TestDataHandler class.
+     */
     public void setMappedCsvInput(LinkedHashMap<String, LinkedHashMap<String, String>> mappedCsvInput) {
         this.mappedCsvInput = mappedCsvInput;
     }
@@ -78,17 +84,28 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
      * if you pass some history file path in @param historyFilePath
      * context will be ignored. If file does not exist then @param context will be taken into account.
      *
-     * @param context - context of the request
+     * @param context         - context of the request
      * @param historyFilePath - path to the history file
-     * @param message - task message to be sent to chat
-     * @param columnName - name of the column to be used in the task
-     * */
-    public void giveTaskToChatToDoWithColumnValue(String context, String historyFilePath,
-                                                  String message, String columnName) {
+     * @param message         - task message to be sent to chat
+     * @param columnName      - name of the column to be used in the task
+     */
+    private String getColumnValueAndProcessWithChat(,
+                                                    String message, String columnName) {
         String columnValue = getSpecifiedColumnDataFromRowInUse(columnName);
         UserMessage userMessage = new UserMessage();
         userMessage.setTaskMessageWhatToDoWithTheValue(message, columnValue);
-        genAiChat.sendMessageAndGetResponse(context, userMessage.getFullTaskMessage(), historyFilePath);
+        return genAiChat.sendMessageAndGetResponse(context, userMessage.getFullTaskMessage(),
+                historyFilePath);
+    }
+
+    /**
+     * Analyze a column value from currently processed row
+     * with chat assistance and add a new column based on the analysis to the row.
+     */
+    public void analyzeColumnAndAddNewColumn(String columnNameToAnalyse,
+                                             String newColumnName,
+                                             String taskPrompt) {
+        getColumnValueAndProcessWithChat(columnNameToAnalyse, taskPrompt);
     }
 
     public void changeOrAddColumnValueRowByRow(
@@ -96,11 +113,7 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
         boolean columnExists = mappedCsvInput.entrySet().iterator().next().getValue().get(columnName) != null;
 
         if (columnExists) {
-            String fileRowIdName = "CDID";
-            LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputCsv
-                    = testDataHandler.parseFileWithHeadersToMap(
-                    "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection",
-                    "WlmDeltaChecks.csv", ";", fileRowIdName);
+
         }
     }
 
