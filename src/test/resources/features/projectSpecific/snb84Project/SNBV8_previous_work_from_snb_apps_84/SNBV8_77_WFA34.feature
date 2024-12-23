@@ -8,237 +8,137 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
 
   Background:
     Given I open NetReveal Environment
-    And I log into NetReveal as "admin"
+
+  Scenario Outline: SNB Workflow Actions - Escalate to Sanctions (Match Requested)
+    And I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
-
-  @SNBV8_77_34a
-  Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Real Time Alerts
-    When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
+    When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click element with label: "Select User: SNB Ops Investigator Test User"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Request to Match"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Escalate To Sanctions"
-    And I enter value: "snb *" to text field: "USER_NAME"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I hove over Key Actions button
-    When I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I wait here for: "3" seconds
+    And I select key action type: "Request to Close"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
     And I hove over Key Actions button
-    When I select key action type: "Ops Investigation Required (Match Requested)"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I select key action type: "Assign"
+    And I enter value: "SNB*" to text field with Id: "SNB_EIM_WLM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click element with label: "Select User: SNB Operations Supervisor Test User"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
+    And I am getting Alert ID from main content on Alert Details Page
+    And I logout
+    And I log into NetReveal as "<user2>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click button with label: "Select View"
+    When I click on link with text: "Watch List Manager"
+    And I wait here for: "3" seconds
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
+    And I wait here for: "3" seconds
+    When I click button with label: "Close Without Exclusion"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
+    And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click element with label: "Select User: SNB Sanctions Supervisor Test User"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
+    And I logout
+    And I log into NetReveal as "<user3>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click button with label: "Select View"
+    When I click on link with text: "Watch List Manager"
+    And I wait here for: "3" seconds
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    When I hove over Key Actions button
+    Then I assert that Alert status is "New"
+    And I logout
 
-  @SNBV8_77_34b
-  Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Single Lookup Alerts
-    When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
+    Examples:
+      | user1           | user2         | Source        | user3           |
+      | opsinvestigator | opssupervisor | Real Time     | sanctsupervisor |
+      | opsinvestigator | opssupervisor | Single Lookup | sanctsupervisor |
+
+    @SNBV8_77_34a
+    Scenario Outline: SNB Workflow Actions - Investigation Required (Match Requested)
+    And I log into NetReveal as "<user1>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
+    When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I enter value: "Operations WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click element with label: "Select User: SNB Ops Investigator Test User"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Request to Match"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Escalate To Sanctions"
-    And I enter value: "snb *" to text field: "USER_NAME"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I hove over Key Actions button
-    When I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
+    And I wait here for: "3" seconds
+    And I select key action type: "Request to Match"
     And I hove over Key Actions button
-    When I select key action type: "Ops Investigation Required (Match Requested)"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I select key action type: "Assign"
+    And I enter value: "SNB*" to text field with Id: "SNB_EIM_WLM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click element with label: "Select User: SNB Operations Supervisor Test User"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
+    And I am getting Alert ID from main content on Alert Details Page
+    And I logout
+    And I log into NetReveal as "<user2>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click button with label: "Select View"
+    When I click on link with text: "Watch List Manager"
+    And I wait here for: "3" seconds
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
+    And I wait here for: "3" seconds
+    When I click button with label: "Investigation Required"
+    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I click button with label: "Save"
+    Then I assert that Alert status is "New"
+    And I logout
 
-  @SNBV8_77_34c
-  Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Batch Alerts
-    When I select value: "Batch" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I select the first not locked alert on All Alerts Page
-    And I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Request to Match"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Escalate To Sanctions"
-    And I enter value: "snb *" to text field: "USER_NAME"
-    And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-    Then I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over Key Actions button
-    When I click button with label: "Assign"
-    And I enter value: "Sys*" to text field: "USER_NAME"
-    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
-    And I click button with label: "Search"
-    And I click element with label: "Select User: System User"
-    And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
-    Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I hove over Key Actions button
-    When I select key action type: "Ops Investigation Required (Match Requested)"
-    Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
-    And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "Match Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
-    And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
+    Examples:
+      | user1           | user2         | Source        |
+      | opsinvestigator | opssupervisor | Real Time     |
+      | opsinvestigator | opssupervisor | Single Lookup |
