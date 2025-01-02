@@ -11,7 +11,7 @@ Feature: 00 A WLM Import Internal lists
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
     When I copy file "<ListFile>" into remote directory "<RemoteDirectory>"
-    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/definition.properties" into remote directory "<remoteDirectory>"
+    And I copy file "./testFiles/ispt3/sanity/watchlists_HO/definition.properties" into remote directory "<RemoteDirectory>"
     And I copy file "<FlagFile>" into remote directory "<RemoteDirectory>"
 
     Examples:
