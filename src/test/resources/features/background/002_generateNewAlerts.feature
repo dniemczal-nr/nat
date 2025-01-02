@@ -102,7 +102,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I click on Worldcheck box
     And I click element by text: "Screen"
     And I wait here for: "2" seconds
-    Then I see at least: "1" rows in section: "WLMRB_ResultsManualNameScreening_EimInt_interactiveListTable"
+    Then I see at least: "2" rows in section: "WLMRB_ResultsManualNameScreening_EimInt_interactiveListTable"
 
     Examples:
       | users     | values                                         |
