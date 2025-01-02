@@ -158,7 +158,6 @@ public class ManageExpressionPage extends CommonNetRevealPage<ManageExpressionPa
             waits.waitForElementVisibility(valueDropdown);
             utils.chooseValueFromSelectDropdown(valueDropdown, value);
         }
-
     }
 
     public void clickButtonSaveForBuildExpression() {

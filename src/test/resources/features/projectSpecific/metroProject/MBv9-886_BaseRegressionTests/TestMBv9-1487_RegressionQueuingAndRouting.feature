@@ -107,7 +107,6 @@ Feature: Checking Queuing and Routing functionality
       | user  | userName    | queueName         |
       | admin | System User | TAMBv9-1487_Queue |
 
-    @test
   Scenario Outline: Rule Management
     When I log into NetReveal as "<user>"
     And I am on Main Menu

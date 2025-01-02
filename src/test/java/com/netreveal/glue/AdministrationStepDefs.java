@@ -31,7 +31,6 @@ public class AdministrationStepDefs {
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
     private ManageExpressionPage manageExpressionPage;
-
     private ManageQueuesPage manageQueuesPage;
     private ManageSubscribersPage manageSubscribersPage;
     private LockManagerPage lockManagerPage;
@@ -58,7 +57,7 @@ public class AdministrationStepDefs {
 
     @Then("I assert that rule was executed successfully")
     public void iAssertThatRuleWasExecutedSuccessfully() {
-        assertThat(scenarioDataContainer.getValue("log_message_args")).endsWith("|0");
+        assertThat(scenarioDataContainer.getValue("logMessageArgs")).endsWith("|0");
     }
 
     @When("I am adding value {string} for the expression on Manage Expression Page")
