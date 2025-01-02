@@ -23,7 +23,6 @@ public class RemoteServerOperations {
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
-    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
