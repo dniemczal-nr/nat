@@ -109,6 +109,12 @@ public class AdministrationStepDefs {
         lockManagerPage.searchForLockedCaseAndDeleteIt();
     }
 
+    @When("^I search for locked Disclosure and unlock it if it is needed on Lock Manager Page$")
+    public void iSearchForLockedDisclosureAndUnlockItIfItIsNeededOnLockManagerPage() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForLockedDisclosureAndDeleteIt();
+    }
+
     @When("I search for locked customerId {string} and unlock it if it is needed on Lock Manager Page")
     public void iSearchForLockedCustomerIdAndUnlockItIfItIsNeededOnLockManagerPage(String customerId) {
         lockManagerPage = LockManagerPage.initLockManagerPage();

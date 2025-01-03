@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.menuItems.groupWork.AllScreeningBatchesPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.DisclosureDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -31,6 +32,7 @@ public class GroupWorkStepDefs {
     private SimpleSupport simpleSupport;
     private AllScreeningBatchesPage allScreeningBatchesPage;
     private Utils utils;
+    private DisclosureDetailsPage disclosureDetailsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
@@ -1660,6 +1662,61 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabInSubjectsTabOnCaseDetailsPage(String tabName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.navigateToSpecifiedTabInSubjectsTab(tabName);
+    }
+
+    @When("^I add Address to Disclosure if it is not added on Disclosure Details Page$")
+    public void iAddAddressToDisclosureIfItIsNotAddedOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.addAddressIfThereIsNoAdded();
+    }
+
+    @When("^I click first edit disclosure action on Case Details Page$")
+    public void iClickFirstEditDisclosureActionOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickFirstEditDisclosureAction();
+    }
+
+    @Then("^I assert that there are at least one address added for current disclosure on Disclosure Details Page$")
+    public void iAssertThatThereAreAtLeastOneAddressAddedForCurrentDisclosureOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        assertThat(disclosureDetailsPage.isAddressAdded()).isTrue();
+    }
+
+    @Then("I assert that the current disclosure status is {string} on Case Details Page")
+    public void iAssertThatTheCurrentDisclosureStatusIsOnCaseDetailsPage(String expectedStatus) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getDisclosureStatus().equalsIgnoreCase(expectedStatus)).isTrue();
+    }
+
+
+    @When("^I click first address link on Disclosure Details Page$")
+    public void iClickFirstAddressLinkOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickAddedAddressLink();
+    }
+
+    @When("^I click main party link on Disclosure Details Page$")
+    public void iClickMainPartyLinkOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.clickMainPartyLink();
+    }
+
+    @When("^I click KnownLEAInterest checkbox on Disclosure Details Page$")
+    public void iClickKnownLeaInterestCheckboxOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.checkKnownLeaInterestCheckbox();
+    }
+
+    @When("^I click isPEP checkbox on Disclosure Details Page$")
+    public void iClickIsPepCheckboxOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.checkIsPepCheckbox();
+    }
+
+    @When("^I am getting id of the current Disclosure on Disclosure Details Page$")
+    public void iAmGettingIdOfTheCurrentDisclosureOnDisclosureDetailsPage() {
+        disclosureDetailsPage = DisclosureDetailsPage.initDisclosureDetailsPage();
+        disclosureDetailsPage.getDisclosureId();
     }
 
     @When("^I add personal Associated Party by clicking plus icon on Case Details Page$")

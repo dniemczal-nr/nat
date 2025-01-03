@@ -22,6 +22,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return new CaseDetailsPage().get();
     }
 
+    @FindBy(xpath = "(//td[contains(@class, 'DiscStatus')]/span)[1]")
+    private WebElement disclosureStatus;
+
+    @FindBy(xpath = "(//td[contains(@class, 'Action')]/a)[1]")
+    private WebElement firstEditDisclosureAction;
+
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
@@ -677,6 +683,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         searchAlertId.sendKeys(id);
     }
 
+    public void clickFirstEditDisclosureAction() {
+        waits.waitForElementToBeClickableAndClick(firstEditDisclosureAction);
+    }
+
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
@@ -1315,6 +1325,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void getFirstCardNumber() {
         waits.waitForElementVisibility(firstCardNumber);
         scenarioDataContainer.putValue("cardNumber", firstCardNumber.getText());
+    }
+
+    public String getDisclosureStatus() {
+        return disclosureStatus.getText();
     }
 
     public void linkCustomerIfThereIsNoCustomerLinked() {

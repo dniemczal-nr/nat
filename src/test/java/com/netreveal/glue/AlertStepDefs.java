@@ -5,6 +5,7 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.menuItems.groupWork.AllDisclosuresPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.pages.other.CddAlertDetailsPage;
 import com.netreveal.support.*;
@@ -25,6 +26,7 @@ public class AlertStepDefs {
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
     private CddAlertDetailsPage cddAlertDetailsPage;
+    private AllDisclosuresPage allDisclosuresPage;
     private Utils utils = new Utils();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
@@ -79,6 +81,12 @@ public class AlertStepDefs {
     public void iAmClearingSearchCriteriaOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickClearButtonToClearSearchCriteria();
+    }
+
+    @When("^I am clearing search criteria on All Disclosures Page$")
+    public void iAmClearingSearchCriteriaOnAllDisclosuresPage() {
+        allDisclosuresPage = AllDisclosuresPage.initAllDisclosuresPage();
+        allDisclosuresPage.clickClearButtonToClearSearchCriteria();
     }
 
     @Then("^I assert that warning with id \"(.*)\" is displayed on Alert Details Page$")
