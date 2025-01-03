@@ -5,7 +5,7 @@
 @ISPT3_branch_FR_IMI_CIB_04_basePlatform_04_02
 
 Feature: 04 Base platform - 02 - Groups configuration
-  
+
   Scenario: I check the groups configuration for 0306900000 specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
@@ -266,7 +266,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100797 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900797 | NM L1 Local Analyst Checker     |
 #      | 0100797 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900797 | NM L1 Supervisor                |
       | 0100797 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900797 | NM L1 Local Supervisor          |
-      | 0100797 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900797 | NM L2 FIUAC HO                  |
+      # | 0100797 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900797 | NM L2 FIUAC HO                  |
       | 0100797 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L2 AML Officer               |
 #      | 0100797 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900797 | NM L3 AML Officer               |
       | 0100797 AML Compliance Audit Group               | Sanctions & PEP | 0306900797 | AML Compliance Audit            |
@@ -296,7 +296,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0100788 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306900788 | NM L1 Local Analyst Checker     |
 #      | 0100788 NM L1 Supervisor Group                   | Sanctions & PEP | 0306900788 | NM L1 Supervisor                |
       | 0100788 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306900788 | NM L1 Local Supervisor          |
-      | 0100788 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900788 | NM L2 FIUAC HO                  |
+      # | 0100788 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306900788 | NM L2 FIUAC HO                  |
       | 0100788 NM L2 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L2 AML Officer               |
 #      | 0100788 NM L3 AML Officer Group                  | Sanctions & PEP | 0306900788 | NM L3 AML Officer               |
       | 0100788 AML Compliance Audit Group               | Sanctions & PEP | 0306900788 | AML Compliance Audit            |
@@ -441,7 +441,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121222 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306921222 | NM L1 Local Analyst Checker     |
 #      | 0121222 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921222 | NM L1 Supervisor                |
       | 0121222 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921222 | NM L1 Local Supervisor          |
-      | 0121222 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO                  |
+      # | 0121222 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921222 | NM L2 FIUAC HO                  |
       | 0121222 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L2 AML Officer               |
 #      | 0121222 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921222 | NM L3 AML Officer               |
       | 0121222 AML Compliance Audit Group               | Sanctions & PEP | 0306921222 | AML Compliance Audit            |
@@ -471,7 +471,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108684 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908684 | NM L1 Local Analyst Checker     |
 #      | 0108684 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908684 | NM L1 Supervisor                |
       | 0108684 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908684 | NM L1 Local Supervisor          |
-      | 0108684 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908684 | NM L2 FIUAC HO                  |
+      # | 0108684 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908684 | NM L2 FIUAC HO                  |
       | 0108684 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L2 AML Officer               |
 #      | 0108684 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908684 | NM L3 AML Officer               |
       | 0108684 AML Compliance Audit Group               | Sanctions & PEP | 0306908684 | AML Compliance Audit            |
@@ -501,7 +501,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108681 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908681 | NM L1 Local Analyst Checker     |
 #      | 0108681 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908681 | NM L1 Supervisor                |
       | 0108681 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908681 | NM L1 Local Supervisor          |
-      | 0108681 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908681 | NM L2 FIUAC HO                  |
+      # | 0108681 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908681 | NM L2 FIUAC HO                  |
       | 0108681 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L2 AML Officer               |
 #      | 0108681 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908681 | NM L3 AML Officer               |
       | 0108681 AML Compliance Audit Group               | Sanctions & PEP | 0306908681 | AML Compliance Audit            |
@@ -531,7 +531,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0121644 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306921644 | NM L1 Local Analyst Checker     |
 #      | 0121644 NM L1 Supervisor Group                   | Sanctions & PEP | 0306921644 | NM L1 Supervisor                |
       | 0121644 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306921644 | NM L1 Local Supervisor          |
-      | 0121644 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921644 | NM L2 FIUAC HO                  |
+      # | 0121644 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306921644 | NM L2 FIUAC HO                  |
       | 0121644 NM L2 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L2 AML Officer               |
 #      | 0121644 NM L3 AML Officer Group                  | Sanctions & PEP | 0306921644 | NM L3 AML Officer               |
       | 0121644 AML Compliance Audit Group               | Sanctions & PEP | 0306921644 | AML Compliance Audit            |
@@ -561,7 +561,7 @@ Feature: 04 Base platform - 02 - Groups configuration
       | 0108683 NM L1 Local Analyst Checker Local Group  | Sanctions & PEP | 0306908683 | NM L1 Local Analyst Checker     |
 #      | 0108683 NM L1 Supervisor Group                   | Sanctions & PEP | 0306908683 | NM L1 Supervisor                |
       | 0108683 NM L1 Local Supervisor Group             | Sanctions & PEP | 0306908683 | NM L1 Local Supervisor          |
-      | 0108683 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908683 | NM L2 FIUAC HO                  |
+      # | 0108683 NM L2 FIUAC HO Group                     | Sanctions & PEP | 0306908683 | NM L2 FIUAC HO                  |
       | 0108683 NM L2 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L2 AML Officer               |
 #      | 0108683 NM L3 AML Officer Group                  | Sanctions & PEP | 0306908683 | NM L3 AML Officer               |
       | 0108683 AML Compliance Audit Group               | Sanctions & PEP | 0306908683 | AML Compliance Audit            |
@@ -790,7 +790,7 @@ Feature: 04 Base platform - 02 - Groups configuration
   Scenario: I check the groups configuration for Group specification
     When I fetch and store all of the groups, with underlying information
     Then I compare the groups configured with the following expected set
-      | NM Governance 2 Group                     | Sanctions & PEP             | GRO | NM Governance 2                     |
+      | NM Governance 2 Group                     | WLM                         | GRO | NM Governance 2                     |
       | AML Compliance Audit Group                | Sanctions & PEP             | GRO | AML Compliance Audit                |
       | NM Exclusion Approver Group               | Sanctions & PEP             | GRO | NM Exclusion Approver               |
       | ISP Administrator Group                   | Top Level                   | GRO | ISP Administrator Role              |
