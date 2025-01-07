@@ -66,6 +66,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement searchButton;
     @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
     private WebElement updateCaseDetailsButton;
+    // TODO: 2025-01-07: The current alert button should point to the remembered button, not to the first one on the list
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]/a")
     private WebElement currentAlertButton;
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")

@@ -65,7 +65,7 @@ Feature: 05 TF Alert IC Workflows - 18 - Release L1 (S) on Under Investigation L
 
 
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert Release L1 (S) on an Under Investiagtion L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
