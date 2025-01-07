@@ -21,7 +21,7 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
-    And I see values: "Escalation Requested" in field: "STATUS_CODE sorting_1"
+    And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
     Examples:
       | users |
