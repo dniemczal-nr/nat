@@ -1,5 +1,7 @@
 package com.util;
 
+import java.io.File;
+
 public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
@@ -114,6 +116,8 @@ public class Constants {
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
+    public static final String sDownloadDirectory = System.getProperty("user.dir") + File.separator + "envFiles"
+            + File.separator + "browser"  + File.separator + "tmp" + File.separator + "downloads";
 
     //ENVIRONMENT DEPENDENT DATA
     public static final String sTestDataAcquisitionFolderPath = "/public-bucket/landing/acquisition/";
