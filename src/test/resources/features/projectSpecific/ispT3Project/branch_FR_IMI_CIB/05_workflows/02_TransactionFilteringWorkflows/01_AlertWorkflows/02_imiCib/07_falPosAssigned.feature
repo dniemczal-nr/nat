@@ -22,7 +22,6 @@ Feature: 05 TF Alert IC Workflows - 07 - False positive on assigned TF alert
             | field           | value                 |
             | Type/Sub-Type   | Transaction Filtering |
             | Alert ID        | WS%                   |
-            | Date From       | 01/01/2000            |
             | Active/Inactive | Active                |
             | Status          | Assigned              |
         And I select the first not locked alert on All Alerts Page
@@ -47,7 +46,6 @@ Feature: 05 TF Alert IC Workflows - 07 - False positive on assigned TF alert
             | field           | value                 |
             | Type/Sub-Type   | Transaction Filtering |
             | Alert ID        | WS%                   |
-            | Date From       | 01/01/2000            |
             | Active/Inactive | Active                |
             | Status          | Assigned              |
         And I select the first not locked alert on All Alerts Page
@@ -74,7 +72,6 @@ Feature: 05 TF Alert IC Workflows - 07 - False positive on assigned TF alert
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | Assigned              |
     And I select the first not locked alert on All Alerts Page

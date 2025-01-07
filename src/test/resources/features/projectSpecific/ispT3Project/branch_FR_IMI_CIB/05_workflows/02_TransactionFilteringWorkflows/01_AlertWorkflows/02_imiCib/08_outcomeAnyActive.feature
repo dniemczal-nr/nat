@@ -22,7 +22,6 @@ Feature: 05 TF Alert IC Workflows - 08 - Outcome on any active TF alert
             | field           | value                 |
             | Type/Sub-Type   | Transaction Filtering |
             | Alert ID        | WS%                   |
-            | Date From       | 01/01/2000            |
             | Active/Inactive | Active                |
             | Status          | New                   |
         And I select the first not locked alert on All Alerts Page
@@ -42,7 +41,6 @@ Feature: 05 TF Alert IC Workflows - 08 - Outcome on any active TF alert
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | <status>              |
     And I select the first not locked alert on All Alerts Page

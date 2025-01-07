@@ -20,7 +20,6 @@ Feature: 05 TF Alert IC Workflows - 04 - Assign a new TF alert (mass action)
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select and remember multiple available checkbox on All Alerts Page

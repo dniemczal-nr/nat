@@ -18,7 +18,6 @@ Feature: 05 TF Alert IC Workflows - 05 - Assign to me a new TF alert (mass actio
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I click on Assign To Me link on the All Alerts Page

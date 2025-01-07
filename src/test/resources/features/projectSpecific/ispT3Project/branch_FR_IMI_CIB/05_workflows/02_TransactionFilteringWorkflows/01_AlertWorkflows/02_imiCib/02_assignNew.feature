@@ -22,7 +22,6 @@ Feature: 05 TF Alert IC Workflows - 02 - Assign a new TF alert
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
@@ -45,7 +44,6 @@ Feature: 05 TF Alert IC Workflows - 02 - Assign a new TF alert
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
-      | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
@@ -66,11 +64,11 @@ Feature: 05 TF Alert IC Workflows - 02 - Assign a new TF alert
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | Alert ID        | WS%             |
-      | field           | value           |
-      | Active/Inactive | Active          |
-      | Status          | New             |
-      | Type/Sub-Type   | Sanctions & PEP |
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign" action is absent or not clickable
 
