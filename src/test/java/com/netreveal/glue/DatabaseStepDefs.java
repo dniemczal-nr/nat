@@ -238,6 +238,11 @@ public class DatabaseStepDefs {
                 endTimestamp, processName);
     }
 
+    @Then("I assert that smbd run without any errors")
+    public void iAssertThatSmbdRunWithoutAnyErrors() {
+        assertThat(databaseDataHandler.getNotSuccessfulSmbdRecords()).isEqualTo(0);
+    }
+
     @When("I fetch orgunits from the database")
     public void iFetchOrgunitsFromTheDatabase() {
         databaseDataHandler = DatabaseDataHandler.getInstance();

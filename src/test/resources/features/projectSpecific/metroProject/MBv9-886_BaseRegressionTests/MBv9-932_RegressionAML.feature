@@ -71,6 +71,24 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Detection |
       | 2024-06-30 | AML_Tagging   |
 
+  @MetroBaseRegression_AML_Action
+  Scenario Outline: Check if AML configuration is accessible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
+    And I click on the Configuration in Production on AML Scenario Manager Page
+    Then I assert that error message is not displayed on AML Scenario Manager Page
+    And I see page with title: "Configuration"
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+  @MetroBaseRegression_AML_Validation
+  Scenario: Validation of SMBD run
+    Then I assert that smbd run without any errors
+
   @MetroBaseRegression_AML_Validation
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

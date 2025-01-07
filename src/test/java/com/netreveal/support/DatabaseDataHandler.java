@@ -564,6 +564,12 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
+    public int getNotSuccessfulSmbdRecords() {
+        String query = "SELECT COUNT(*) FROM AMLORCH_JOB_RUN WHERE STATUS != 'SUCCEEDED'";
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("COUNT").get(0));
+    }
+
     public HashSet<Orgunit> getOrgunits() {
         return orgunits;
     }
