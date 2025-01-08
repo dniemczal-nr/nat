@@ -20,7 +20,6 @@ import org.openqa.selenium.WebDriverException;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -405,11 +404,16 @@ public class AlertStepDefs {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.writeComment().submitWorkflow();
     }
+    
+    @When("^I fill the comment, reason and go to next alert from Reason and Comment screen$")
+    public void iFillTheCommentReasonAndGoToNextAlertFromReasonAndCommentScreen() {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.writeComment().submitWorkflowAndGetNextAlert();
+    }
 
     @When("^I verify the reasons available$")
     public void iVerifyTheReasonsAvailable(List<String> expectedReasons) {
-        HashSet<String> expectedReasonsSet = expectedReasons.stream()
-                .collect(Collectors.toCollection(HashSet::new));
+        HashSet<String> expectedReasonsSet = new HashSet<>(expectedReasons);
         HashSet<String> actualReasons = ReasonAndCommentPage.initAlertDetailsManualPage().getReasons();
         if (!actualReasons.equals(expectedReasonsSet)) {
             LogManager.getLogger().error("Incorrect reasons");
@@ -423,6 +427,13 @@ public class AlertStepDefs {
         ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
         reasonAndCommentPage.selectFlag(flag);
         reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflow();
+    }
+    
+    @When("^I fill the comment, reason, flag \"(.*)\" and hit save on \"(.*)\" and Comment screen, hitting get next alert$")
+    public void iFillTheCommentReasonFlagAndHitSaveOnReasonAndCommentScreenHittingGetNextAlert(String flag, String reason) {
+        ReasonAndCommentPage reasonAndCommentPage = ReasonAndCommentPage.initAlertDetailsManualPage();
+        reasonAndCommentPage.selectFlag(flag);
+        reasonAndCommentPage.selectReason(reason).writeComment().submitWorkflowAndGetNextAlert();
     }
 
     @When("I click on stay on this alert checkbox")
@@ -480,6 +491,24 @@ public class AlertStepDefs {
         var page = AlertDetailsManualPage.initAlertDetailsManualPage();
         page.clickOnAlertManagementTabPage();
         commonDataHolder.setFirstAlertId(page.getAlertIdFromAlertManagement());
+    }
+    
+    @Then("I assert that the alert changed")
+    public void iAssertThatTheAlertChanged() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String currentAlertId = page.getAlertIdFromAlertManagement();
+        assertThat(currentAlertId).isNotEqualTo(commonDataHolder.getFirstAlertId());
+    }
+    
+    @Then("I assert that the alert did not change")
+    public void iAssertThatTheAlertDidNotChange() {
+        var commonDataHolder = CommonDataHolder.getInstance();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        String currentAlertId = page.getAlertIdFromAlertManagement();
+        assertThat(currentAlertId).isEqualTo(commonDataHolder.getFirstAlertId());
     }
     
     @When("I remember alert status")

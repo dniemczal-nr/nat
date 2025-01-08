@@ -769,7 +769,9 @@ public class GroupWorkStepDefs {
             String actionInOutcomeWindow) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
+        var page = OutcomePage.initOutcomePage().selectOutcomeByText();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        page.deselectAddToExclusion();
         alertDetailsManualPage.clickSaveOutcome();
     }
 
@@ -2187,6 +2189,18 @@ public class GroupWorkStepDefs {
                 .fillComment(comment)
                 .deselectAddToExclusion()
                 .selectStayOnThisAlertRadio();
+    }
+    
+    @When("I fill and remember Comment on Alert Details Page and get next alert")
+    public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlert() {
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillComment(comment)
+                .deselectAddToExclusion()
+                .selectGetNextAlertRadio();
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")

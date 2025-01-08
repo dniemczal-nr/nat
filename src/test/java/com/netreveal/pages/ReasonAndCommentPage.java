@@ -33,6 +33,9 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
 
     @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")
     private WebElement stayOnThisAlert;
+    
+    @FindBy(xpath = "//label[contains(text(), 'Get next alert')]")
+    private WebElement getNextAlert;
 
 
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
@@ -72,10 +75,20 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         try {
             stayOnThisAlert.click();
         } catch (NoSuchElementException ignored) {
+            logger.info("Stay on this alert button not found");
         }
         saveButton.click();
     }
 
+    public void submitWorkflowAndGetNextAlert() {
+        try {
+            getNextAlert.click();
+        } catch (NoSuchElementException ignored) {
+            logger.info("Get next alert button not found");
+        }
+        saveButton.click();
+    }
+    
     public void selectFlag(String flag) {
         switch (flag.toUpperCase()) {
             case "ON OTHER WATCHLIST" -> utils.clickUsingJavascript(otherFlag);

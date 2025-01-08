@@ -10,23 +10,23 @@ import org.openqa.selenium.support.FindBy;
  */
 @SuppressWarnings("unused")
 public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
-    @FindBy(xpath = "//label[contains(@for, 'checkbox_WLM_OutcomeActionFromAllMatches__WLM_AddToExclusionListMass')]")
+    @FindBy(xpath = "//label[contains(text(),'field.WLM_AddToExclusionListMass.caption')]")
     private WebElement addToExclusionListLabel;
-    @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_AddToExclusionListMass")
+    @FindBy(xpath = "//*[contains(@id,'WLM_AddToExclusionListMass') and contains(@type, 'hidden')]")
     private WebElement hiddenInputExcluded;
     @FindBy(id = "WLM_OutcomeReasonMass_tokenised_dropdown_WLM_OutcomeActionFromAllMatches_select_tokenised")
     private WebElement selectOutcome;
     @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_Outcome_CommentMass")
     private WebElement commentTextField;
-    @FindBy(xpath = "//label[contains(@for, 'WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1')]")
+    @FindBy(xpath = "//label[contains(@for,'FMGetNextSPAlert__1')]")
     private WebElement stayOnThisAlertRadio;
-    @FindBy(id = "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__0")
+    @FindBy(xpath = "//label[contains(@for,'FMGetNextSPAlert__0')]")
     private WebElement getNextAlertRadio;
     @FindBy(id = "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon")
     private WebElement saveButton;
     @FindBy(id = "WLM_OutcomeActionFromAllMatchesWLM_ClosePopup10")
     private WebElement cancelButton;
-    @FindBy(id = "WLM_OutcomeReasonMass_tokenised_dropdown_WLM_OutcomeActionFromAllMatches")
+    @FindBy(xpath = "//div[contains(@id,'WLM_OutcomeReasonMass_tokenised_dropdown_WLM_OutcomeActionFrom')]")
     private WebElement areaOutcome;
     @FindBy(css = ".chosen-search-input.default")
     private WebElement areaOutcomeWritable;
@@ -41,7 +41,7 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
     public OutcomePage deselectAddToExclusion() {
         String value = hiddenInputExcluded.getAttribute("value");
         if (value.equals("Y")) {
-            waits.waitForElementToBeClickableAndClick(addToExclusionListLabel);
+            utils.clickUsingJavascript(addToExclusionListLabel);
         }
         return this;
     }
@@ -52,6 +52,10 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
         firstOption.click();
         return this;
     }
+    
+    public OutcomePage selectOutcomeByText() {
+        return selectOutcomeByText("(01)");
+    }
 
     public OutcomePage fillComment(String comment) {
         commentTextField.clear();
@@ -61,6 +65,11 @@ public class OutcomePage extends CommonNetRevealPage<OutcomePage> {
 
     public OutcomePage selectStayOnThisAlertRadio() {
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertRadio);
+        return this;
+    }
+    
+    public OutcomePage selectGetNextAlertRadio() {
+        waits.waitForElementToBeClickableAndClick(getNextAlertRadio);
         return this;
     }
 
