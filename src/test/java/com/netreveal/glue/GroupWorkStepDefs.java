@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -23,6 +24,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
@@ -61,6 +63,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillAllAlertsFields(list);
         allAlertsPage.clickSearch();
         allAlertsPage.resetResultView();
+    }
+
+    @When("^I am providing and submitting a search criteria on Query Team Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnQueryTeam(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
+        queryTeamAlertsPage.fillQueryAlertsFields(list);
+        queryTeamAlertsPage.clickSearch();
+        queryTeamAlertsPage.resetResultView();
     }
 
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
@@ -168,6 +179,11 @@ public class GroupWorkStepDefs {
     @When("^I open alert in status \"(.*)\" on All Alerts Page$")
     public void iOpenAlertInStatusOnAllAlertsPage(String status) {
         allAlertsPage.openAlertInStatus(status);
+    }
+
+    @When("^I open first Alert on Query Team Alerts Page$")
+    public void iOpenFirstAlertOnQueryTeamAlertsPage() {
+        queryTeamAlertsPage.openAlert();
     }
 
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
