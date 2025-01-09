@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_34 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_08_other_01 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
-@ISPT3_branch_FR_IMI_CIB_08_other_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_08_other_02_imiCib_01
+@ISPT3_branch_FR_IMI_CIB_08_other
+@ISPT3_branch_FR_IMI_CIB_08_other_01
   #  https://netreveal.atlassian.net/browse/ISPWLMSUP-255
 Feature: 08 Other IMI CIB tests - 01 - Get next alert functionality on blocking actions
 
