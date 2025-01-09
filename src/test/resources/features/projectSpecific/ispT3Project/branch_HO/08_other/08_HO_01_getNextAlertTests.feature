@@ -8,7 +8,15 @@ Feature: 08 Other Head Office tests - 01 - Get next alert functionality on block
 
   Background:
     Given I open NetReveal Environment
-  
+    
+    Scenario: 0 - Login as admin and import queue subscribers
+      When I log into NetReveal as "admin"
+      And I am on Main Menu
+      And I open menu item: "Administration->Queuing and Routing->Import Configuration"
+      And I import "testFiles/ispt3/queueingAndRouting/config.xml" file on Queue Import Page
+      And I am on Main Menu
+      And I open menu item: "Administration->Queuing and Routing->Reload Configuration"
+      
   # Scenario 2.5.3.8 Outcome evaluation
   Scenario: Checking if analyst maker can get to next alert when performing the outcome action
     When I log in as "0101800_nm_l1_analyst_maker_2" and navigate to All alerts page

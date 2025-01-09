@@ -9,6 +9,14 @@ Feature: 08 Other IMI CIB tests - 01 - Get next alert functionality on blocking 
   Background:
     Given I open NetReveal Environment
     
+  Scenario: 0 - Login as admin and import queue subscribers
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Administration->Queuing and Routing->Import Configuration"
+    And I import "testFiles/ispt3/queueingAndRouting/config.xml" file on Queue Import Page
+    And I am on Main Menu
+    And I open menu item: "Administration->Queuing and Routing->Reload Configuration"
+    
   Scenario: Checking as AML officer if user blocking L3 Under Investigation L3 an alert can navigate to next alert
     When I log in as "0100871_nm_l3_aml_officer_2" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
