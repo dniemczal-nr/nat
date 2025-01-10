@@ -213,12 +213,12 @@ public class TestDataHandler {
                     while ((length = fis.read(bytes)) >= 0) {
                         zos.write(bytes, 0, length);
                     }
-                    zos.finish();
-                    zos.closeEntry();
                     fis.close();
-                    zos.close();
                 }
             }
+            zos.finish();
+            zos.closeEntry();
+            zos.close();
         }
     }
 

@@ -19,6 +19,7 @@ Feature: Regression testing AML
   @Metro_Background
     @Metro_CleaningBatchLocalDirectory
     @MetroBaseRegression_AML_Action
+    @MetroAML_Stage1
   Scenario Outline: Cleaning local batch directory
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
@@ -29,6 +30,7 @@ Feature: Regression testing AML
       | MBv9-932  |
 
   @MetroBaseRegression_AML_Action
+    @MetroAML_Stage1
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
     And I check & store CURRENTDAY date in NetReveal DB
@@ -48,6 +50,7 @@ Feature: Regression testing AML
       | MBv9-932  |
 
   @MetroBaseRegression_AML_Action
+    @MetroAML_Stage2
   Scenario Outline: Run SMBD
     When I run smbd using database with start timestamp "<date> 00:00:00" and end timestamp "<date> 23:59:59" and processName "<processName>"
 
@@ -72,6 +75,7 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Tagging   |
 
   @MetroBaseRegression_AML_Action
+    @MetroAML_Stage2
   Scenario Outline: Check if AML configuration is accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -86,9 +90,11 @@ Feature: Regression testing AML
       | admin |
 
   @MetroBaseRegression_AML_Validation
+  @MetroAML_Stage3
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
+  @MetroAML_Stage3
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

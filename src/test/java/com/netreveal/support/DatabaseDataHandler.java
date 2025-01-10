@@ -565,7 +565,12 @@ public class DatabaseDataHandler {
     }
 
     public int getNotSuccessfulSmbdRecords() {
-        String query = "SELECT COUNT(*) FROM AMLORCH_JOB_RUN WHERE STATUS != 'SUCCEEDED'";
+        String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
+        netRevealDatabase.loadQueryResultSet(queryToCurrentDate);
+        String dateToConcat = "%" + netRevealDatabase.getSingleColumnValuesFromResultSet("current_date")
+                .get(0) + "%";
+        String query = "SELECT COUNT(*) FROM AMLORCH_JOB_RUN WHERE STATUS != 'SUCCEEDED' \n"
+                + "AND TO_CHAR(CREATED_TIMESTAMP, 'yyyy-MM-dd HH:mm:ss.SSS') LIKE '" + dateToConcat + "'";
         netRevealDatabase.loadQueryResultSet(query);
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("COUNT").get(0));
     }
