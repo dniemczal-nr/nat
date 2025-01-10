@@ -71,6 +71,8 @@ Feature: SSSMP1VUIO-95-Workflow Action Compliance Request Reject
     And I click button with label: "Search"
     And I search and select for "%System%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Alert status is "Reject Requested"
+    And I click element by id: "SNB_WLM_AlertDetailsSWIFT_EimInt_v46_1tab"
+    And I assert that Alert is assigned to user "System User" on Alert Details Page
     #Check audit log
     And I navigate to "Audit Log" tab on TF Alert Details Page
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
