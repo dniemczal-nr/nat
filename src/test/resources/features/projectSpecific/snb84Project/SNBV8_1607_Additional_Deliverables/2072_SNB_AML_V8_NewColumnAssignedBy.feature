@@ -8,7 +8,7 @@ Feature: [SNBV8-2067]Add Assigned By to Matching Alert results screen
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Column Assigned By visibility verification on My Alerts screen
+  Scenario Outline: Column Assigned By visibility verification on All Alerts screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
