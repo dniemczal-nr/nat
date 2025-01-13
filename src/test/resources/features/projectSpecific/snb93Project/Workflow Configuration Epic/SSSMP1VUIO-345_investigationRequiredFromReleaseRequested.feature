@@ -27,8 +27,10 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
     And I select key action type: "Assign"
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    And I see following values in dropdown field
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Under Investigation"
+    And I assert that user is assigned correctly on the Alert Details Page
     #Execute Request Release action
     When I hove over Key Actions button
     And I select key action type: "Request Release"
@@ -36,13 +38,18 @@ Feature: SSSMP1VUIO-345-Action Investigation Required change status from 'Releas
     And I select value: "Payment Operations Supervisor Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that user is assigned correctly on the Alert Details Page
     #Execute Investigation Required action
     And I hove over Key Actions button
     When I select key action type: "Investigation Required"
+      | VALUE                                    | DROPDOWN FIELD NAME                |
+      | Transaction Information Required         | REASON_CODE                        |
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I select value: "Payment Operations Investigator Group" from dropdown list with name: "GROUP_ID"
     And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Under Investigation"
+    And I assert that user is assigned correctly on the Alert Details Page
     #Audit log verification
     When I go to audit log on WLM alert
     Then I assert that following action: "<Action>" is present on Alert Audit Log page
