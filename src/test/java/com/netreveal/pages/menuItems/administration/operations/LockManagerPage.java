@@ -50,6 +50,19 @@ public class LockManagerPage extends CommonNetRevealPage<LockManagerPage> {
         }
     }
 
+    public void searchForLockedDisclosureAndDeleteIt() {
+        waits.waitForElementVisibility(lockedEntityIdFilterField);
+        utils.filterResultsByColumnAndValue("Locked Entity Id",
+                scenarioDataContainer.getValue("disclosureId"));
+        try {
+            waits.waitForElementVisibility(recordFoundInfoText);
+            waits.waitForElementToBeClickableAndClick(firstEntityCheckbox);
+            waits.waitForElementToBeClickableAndClick(deleteLockButton);
+        } catch (TimeoutException | ElementClickInterceptedException e) {
+            System.out.println("No entity found");
+        }
+    }
+
     public void searchForCustomerIdAndDeleteIt(String customerId) {
         waits.waitForElementVisibility(lockedEntityIdFilterField);
         utils.filterResultsByColumnAndValue("Locked Entity Id", customerId);

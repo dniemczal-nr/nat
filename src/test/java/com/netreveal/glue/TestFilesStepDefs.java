@@ -60,6 +60,11 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFileFromLocalBatchDirectory(directoryName);
     }
 
+    @When("I remove file {string} from downloads directory")
+    public void iRemoveFileFromDownloadsDirectory(String fileName) {
+        testDataHandler.deleteFileFromDownloadDirectory(fileName);
+    }
+
     @When("I remove envelope flag file from {string} local batch directory")
     public void iRemoveEnvelopeFlagFileFromLocalBatchDirectory(String directoryName) {
         testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
@@ -380,6 +385,11 @@ public class TestFilesStepDefs {
         String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
         testDataHandler.createNewTextFile(path, lastWatchlistNameFile,
                 scenarioDataContainer.getValue("rememberedWatchlist"));
+    }
+
+    @Then("I assert that downloaded csv file {string} contains column {string}")
+    public void iAssertThatDownloadedCsvFileContainsColumn(String fileName, String columnName) {
+        assertThat(testDataHandler.columnExistsInDownloadedCsvFile(fileName, columnName)).isTrue();
     }
 
     @When("I save stored alerts in csv file with {string} name, put it locally in {string} test files and "

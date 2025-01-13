@@ -1,0 +1,75 @@
+package com.netreveal.pages.other;
+
+import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.DatabaseDataHandler;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class DisclosureDetailsPage extends CommonNetRevealPage<DisclosureDetailsPage> {
+    DatabaseDataHandler databaseDataHandler;
+
+    public static DisclosureDetailsPage initDisclosureDetailsPage() {
+        return new DisclosureDetailsPage().get();
+    }
+
+    @FindBy(xpath = "//h1")
+    private WebElement disclosureId;
+
+    @FindBy(xpath = "//a[contains(text(), 'Addresses')]")
+    private WebElement addressesLink;
+
+    @FindBy(xpath = "//div[contains(@id, 'Addresses')]//a")
+    private WebElement addedAddressLink;
+
+    @FindBy(xpath = "//tr[contains(@id, 'DISC_step2_AddressListrow0')]//label")
+    private WebElement addressCheckbox;
+
+    @FindBy(xpath = "//a[contains(@title, 'Select Checked Address')]")
+    private WebElement selectCheckedAddressButton;
+
+    @FindBy(xpath = "//a[contains(text(), 'Main Party')]")
+    private WebElement mainPartyLink;
+
+    @FindBy(xpath = "//input[contains(@type, 'checkbox') and contains(@id, 'KnownLEAInteres')]"
+            + "//following-sibling::label")
+    private WebElement knownLeaInterestCheckbox;
+
+    @FindBy(xpath = "//input[contains(@type, 'checkbox') and contains(@id, 'IsPEP')]//following-sibling::label")
+    private WebElement isPepCheckbox;
+
+    public void getDisclosureId() {
+        String disclosureIdStr = disclosureId.getText().split(": ")[1];
+        scenarioDataContainer.putValue("disclosureId", disclosureIdStr);
+    }
+
+    public boolean isAddressAdded() {
+        return utils.isElementPresent(addedAddressLink);
+    }
+
+    public void addAddressIfThereIsNoAdded() {
+        if (!(utils.isElementPresent(addedAddressLink))) {
+            waits.waitForElementToBeClickableAndClick(addressesLink);
+            waits.waitForElementToBeClickableAndClick(addressCheckbox);
+            waits.waitForElementToBeClickableAndClick(selectCheckedAddressButton);
+        }
+    }
+
+    public void clickAddedAddressLink() {
+        waits.waitForElementToBeClickableAndClick(addedAddressLink);
+    }
+
+    public void clickMainPartyLink() {
+        waits.waitForElementToBeClickableAndClick(mainPartyLink);
+    }
+
+    public void checkIsPepCheckbox() {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", isPepCheckbox);
+    }
+
+    public void checkKnownLeaInterestCheckbox() {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", knownLeaInterestCheckbox);
+    }
+}

@@ -134,6 +134,10 @@ public class Config {
         return getEnvironmentFolderPath() + sTestDataAcquisitionFolderPath;
     }
 
+    public static String getDownloadDirectory() {
+        return sDownloadDirectory;
+    }
+
     public static String getBatchAlertsHistoryFilesPath() {
         return getEnvironmentFolderPath() + sBatchAlertsHistoryFilesPath;
     }

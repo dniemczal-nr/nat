@@ -101,6 +101,30 @@ public class TestDataHandler {
         }
     }
 
+    public boolean fileWithNameExistsInDownloadsDirectory(String fileName ) {
+        String path = Config.getDownloadDirectory() + File.separator + fileName;
+        File file = new File(path);
+        return file.exists();
+    }
+
+    public void renameFileInDownloadsDirectory(String newFileName) {
+        String oldFilePath = Config.getDownloadDirectory() + File.separator + "- Detailed View.csv";
+        String newFilePath = Config.getDownloadDirectory() + File.separator + newFileName;
+        File file = new File(oldFilePath);
+        file.renameTo(new File(newFilePath));
+    }
+
+    public boolean columnExistsInDownloadedCsvFile(String fileName, String desiredColumn) {
+        String path = Config.getDownloadDirectory() + File.separator + fileName;
+        try {
+            String headerLine = Files.readAllLines(Paths.get(path)).get(0);
+            String[] columns = headerLine.split(",");
+            return Arrays.asList(columns).contains(desiredColumn);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void renameAllFilesInDirectoryByRemovingEnvelopEndOfDayPlusOne(String directoryName) {
         String path = Config.getBatchTestFilesPath() + File.separator + directoryName;
         File directory = new File(path);
@@ -126,6 +150,16 @@ public class TestDataHandler {
     public boolean deleteEnvelopeFileFromLocalBatchDirectory(String directoryName) {
         Path filePath = Paths.get(Config.getBatchTestFilesPath() + File.separator + directoryName,
                 "envelope_.zip");
+        try {
+            return Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            System.err.println("An error occurred while trying to delete the file: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean deleteFileFromDownloadDirectory(String fileName) {
+        Path filePath = Paths.get(Config.getDownloadDirectory() + File.separator + fileName);
         try {
             return Files.deleteIfExists(filePath);
         } catch (IOException e) {
@@ -179,12 +213,12 @@ public class TestDataHandler {
                     while ((length = fis.read(bytes)) >= 0) {
                         zos.write(bytes, 0, length);
                     }
-                    zos.finish();
-                    zos.closeEntry();
                     fis.close();
-                    zos.close();
                 }
             }
+            zos.finish();
+            zos.closeEntry();
+            zos.close();
         }
     }
 

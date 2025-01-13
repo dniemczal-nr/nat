@@ -5,11 +5,15 @@ import com.netreveal.pages.menuItems.administration.authentication.*;
 import com.netreveal.pages.menuItems.administration.authorisation.*;
 import com.netreveal.pages.menuItems.administration.configManagement.*;
 import com.netreveal.pages.menuItems.administration.operations.LockManagerPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.ManageExpressionPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.ManageQueuesPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.ManageSubscribersPage;
 import com.netreveal.pages.menuItems.administration.scheduler.*;
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.*;
 import com.netreveal.support.pages.*;
 import com.util.*;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 
 import java.util.*;
@@ -21,10 +25,15 @@ public class AdministrationStepDefs {
     private GroupsPage groupsPage;
     private Utils utils = new Utils();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private ManageExpressionPage manageExpressionPage;
+    private ManageQueuesPage manageQueuesPage;
+    private ManageSubscribersPage manageSubscribersPage;
+    private LockManagerPage lockManagerPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -32,21 +41,83 @@ public class AdministrationStepDefs {
         groupsPage.searchGroupWithName(expectedGroupName);
     }
 
+    @When("^I am creating expression using provided data on Manage Expression Page$")
+    public void iAmCreatingExpressionUsingProvidedDataOnManageExpressionPage(DataTable dataTable) {
+        manageExpressionPage = ManageExpressionPage.initManageExpressionPage();
+        List<Map<String, String>> mapList = dataTable.asMaps();
+        manageExpressionPage.addNewExpression(mapList);
+    }
+
+    @When("^I am creating expression and opening add row popup without saving it on Manage Expression Page$")
+    public void iAmCreatingExpressionAndOpeningAddRowPopupWithoutSavingItOnManageExpressionPage(DataTable dataTable) {
+        manageExpressionPage = ManageExpressionPage.initManageExpressionPage();
+        List<Map<String, String>> mapList = dataTable.asMaps();
+        manageExpressionPage.addNewExpressionWithoutSavingAddingRow(mapList);
+    }
+
+    @Then("I assert that rule was executed successfully")
+    public void iAssertThatRuleWasExecutedSuccessfully() {
+        assertThat(scenarioDataContainer.getValue("logMessageArgs")).endsWith("|0");
+    }
+
+    @When("I am adding value {string} for the expression on Manage Expression Page")
+    public void iAmAddingValueForTheExpressionOnManageExpressionPage(String value) {
+        manageExpressionPage = ManageExpressionPage.initManageExpressionPage();
+        manageExpressionPage.addValueToExpression(value);
+    }
+
+    @When("^I click button Save on section Build Expression on Manage Expression Page$")
+    public void iClickButtonSaveOnSectionBuildExpressionOnManageExpressionPage() {
+        manageExpressionPage = ManageExpressionPage.initManageExpressionPage();
+        manageExpressionPage.clickButtonSaveForBuildExpression();
+    }
+
+    @Then("^I assert that there are no rows on Manage Expression Page$")
+    public void iAssertThatThereAreNoRowsOnManageExpressionPage() {
+        manageExpressionPage = ManageExpressionPage.initManageExpressionPage();
+        manageExpressionPage.seeNoRowsFoundLabel();
+    }
+
+    @Then("^I assert that there are no rows on Manage Queues Page$")
+    public void iAssertThatThereAreNoRowsOnManageQueuesPage() {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        manageQueuesPage.seeNoRowsFoundLabel();
+    }
+
+    @When("^I am creating new queue using provided data on Manage Queues Page$")
+    public void iAmCreatingNewQueueUsingProvidedDataOnManageQueuesPage(DataTable dataTable) {
+        manageQueuesPage = ManageQueuesPage.initManageQueuesPage();
+        List<Map<String, String>> mapList = dataTable.asMaps();
+        manageQueuesPage.createNewQueue(mapList);
+    }
+
+    @When("^I select checkbox with queue name: \"(.*)\" on Manage Subscribers Page$")
+    public void iSelectCheckboxWithQueueNameOnManageSubscribersPage(String queueName) {
+        manageSubscribersPage = ManageSubscribersPage.initManageSubscribersPage();
+        manageSubscribersPage.selectCheckboxWithDesiredQueue(queueName);
+    }
+
     @When("^I search for locked Minor Group and unlock it if it is needed on Lock Manager Page$")
     public void iSearchForLockedMinorGroupAndUnlockItIfItIsNeededOnLockManagerPage() {
-        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.searchForLockedMinorGroupAndDeleteIt();
     }
 
     @When("^I search for locked Case and unlock it if it is needed on Lock Manager Page$")
     public void iSearchForLockedCaseAndUnlockItIfItIsNeededOnLockManagerPage() {
-        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.searchForLockedCaseAndDeleteIt();
+    }
+
+    @When("^I search for locked Disclosure and unlock it if it is needed on Lock Manager Page$")
+    public void iSearchForLockedDisclosureAndUnlockItIfItIsNeededOnLockManagerPage() {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForLockedDisclosureAndDeleteIt();
     }
 
     @When("I search for locked customerId {string} and unlock it if it is needed on Lock Manager Page")
     public void iSearchForLockedCustomerIdAndUnlockItIfItIsNeededOnLockManagerPage(String customerId) {
-        LockManagerPage lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.searchForCustomerIdAndDeleteIt(customerId);
     }
 

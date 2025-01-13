@@ -18,6 +18,7 @@ Feature: Regression testing CDD
 
   @Metro_Background
     @Metro_CleaningBatchLocalDirectory
+    @MetroBaseRegression_CDD_Action
   Scenario Outline: Cleaning local batch directory
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
@@ -27,6 +28,7 @@ Feature: Regression testing CDD
       | directory |
       | MBv9-937  |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -56,6 +58,7 @@ Feature: Regression testing CDD
       | user  |
       | admin |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: Confirmation that configuration is loaded correctly - Risk Model
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -76,6 +79,7 @@ Feature: Regression testing CDD
       | user  |
       | admin |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: On-demand run confirming that customers are scored correctly
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -93,6 +97,7 @@ Feature: Regression testing CDD
       | user  | comment            |
       | admin | Test auto MBv9-937 |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: Running RT message with High risk PROSPECT data
     When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
     And I log into NetReveal as "<user>"
@@ -116,6 +121,7 @@ Feature: Regression testing CDD
       | user  | messageName           | customerId  |
       | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -127,6 +133,7 @@ Feature: Regression testing CDD
       | user  | customerId  |
       | admin | TA_MBv9_937 |
 
+  @MetroBaseRegression_CDD_Action
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
     And I check & store CURRENTDAY date in NetReveal DB
@@ -146,6 +153,7 @@ Feature: Regression testing CDD
       | directory |
       | MBv9-937  |
 
+  @MetroBaseRegression_CDD_Validation
   Scenario Outline: Checking batch rescore on UI
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -167,5 +175,4 @@ Feature: Regression testing CDD
     Examples:
       | user  | customerId  |
       | admin | TA_MBv9_937 |
-
 

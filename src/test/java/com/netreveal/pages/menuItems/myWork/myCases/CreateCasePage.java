@@ -57,6 +57,18 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    public void fillCreateCaseFieldsWithoutSaving(CreateCase createCase) {
+        waits.waitForElementVisibility(name);
+        name.sendKeys(createCase.getName());
+        waits.waitForElementVisibility(description);
+        description.sendKeys(createCase.getDescription());
+        waits.waitForElementVisibility(domainType);
+        utils.chooseValueFromSelectDropdown(domainType, createCase.getDomainType());
+        waits.waitForElementVisibility(orgUnit);
+        utils.chooseValueFromSelectDropdown(orgUnit, createCase.getOrgUnit());
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
     public void fillCreateCaseFieldsOdd(CreateCase createCase) {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName());
