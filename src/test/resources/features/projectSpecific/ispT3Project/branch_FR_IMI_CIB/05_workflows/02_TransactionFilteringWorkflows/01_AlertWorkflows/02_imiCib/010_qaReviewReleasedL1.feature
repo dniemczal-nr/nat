@@ -1,0 +1,90 @@
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_010 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@T3Workflows
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_010
+#  DEL-07 Chapter: 3.4.3.10
+# Can be done by TF L1 Analyst Maker
+
+Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario: Testing QA Review on assigned alert as admin (permissionless)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Inactive              |
+      | Status          | Released L1           |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "QA Review" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "QA Review"
+    And I assert that Workflow completion success message is visible on Alert Details Page
+
+
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Testing QA Review action with a user with sufficient permissions (permission test)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Inactive              |
+      | Status          | Released L1           |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "QA Review" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "QA Review"
+    And I assert that Workflow completion success message is visible on Alert Details Page
+
+    Examples:
+      | user                          |
+      | 0108684_tf_l1_analyst_maker_1 |
+
+
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
+    When I log in as "<user>" and navigate to All alerts page
+    And I change search view to "Generic" on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Inactive              |
+      | Status          | Released L1           |
+    And I select the first not locked alert on All Alerts Page
+    And I assert that "QA Review" action is absent or not clickable
+
+    Examples:
+      | user                                      |
+      | 0108684_tf_l1_analyst_maker_1             |
+      | 0108684_tf_l1_analyst_checker_1           |
+      | 0108684_tf_l1_supervisor_1                |
+      | 0108684_tf_l2_fiuac_ho_maker_1            |
+      | 0108684_tf_l2_fiuac_ho_checker_1          |
+      | 0108684_tf_l2_local_analyst_maker_1       |
+      | 0108684_tf_l2_local_aml_officer_checker_1 |
+      | 0108684_tf_l1_local_aml_officer_maker_1   |
+      | 0108684_tf_l1_local_aml_officer_checker_1 |
+      | 0108684_tf_l3_aml_function_1              |
+      | tf_first_level_control_1                  |
+      | tf_second_level_control_1                 |
+      | tf_third_level_control_1                  |
+      | tf_governance 2                           |
+      | tf_compliance_audit_1                     |
+      | 0108684_tf_compliance_audit_1             |
+      | 0108684_tf_qa_team_1                      |
+      | 0108684_tf_competence_center_manager_1    |
+

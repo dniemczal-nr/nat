@@ -1,19 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_25 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_02 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_25
-#  DEL-07 Chapter: 3.4.3.25
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_002
+#  DEL-07 Chapter: 3.4.3.2
 # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert IC Workflows - 25 - Unlink on Linked TF alert
+Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
 
   Background:
     Given I open NetReveal Environment
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario: Testing Unlink on Linked TF alert as admin (permissionless)
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario: Testing Assign action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,15 +23,19 @@ Feature: 05 TF Alert IC Workflows - 25 - Unlink on Linked TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Linked                |
+      | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-    Then I assert that Alert status is "Under Investigation L2"
+    And I select key action "Assign" on Alert Details Page
+    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I verify the reasons available
+      | Investigation Needed |
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Testing Unlink on Linked action with a user with sufficient permissions (permission test)
+
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Testing Assign action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -41,18 +45,22 @@ Feature: 05 TF Alert IC Workflows - 25 - Unlink on Linked TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Linked                |
+      | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-    Then I assert that Alert status is "Under Investigation L2"
+    And I select key action "Assign" on Alert Details Page
+    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I verify the reasons available
+      | Investigation Needed |
+    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    Then I assert that Alert status is "Assigned"
+    And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
       | user                          |
       | 0108684_tf_l1_analyst_maker_1 |
 
-  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform Unlink on a Linked TF Alert (permission test, negative)
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Checking if user without enough permissions cannot perform TF alert assignment
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -60,9 +68,9 @@ Feature: 05 TF Alert IC Workflows - 25 - Unlink on Linked TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Linked                |
+      | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Unlink" action is absent or not clickable
+    And I assert that "Assign" action is absent or not clickable
 
     Examples:
       | user                                      |

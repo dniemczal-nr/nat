@@ -1,19 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_06 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_007 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_06
-#  DEL-07 Chapter: 3.4.3.6
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_007
+#  DEL-07 Chapter: 3.4.3.7
 # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert IC Workflows - 06 - Possible true hit on assigned TF alert
+Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
 
     Background:
         Given I open NetReveal Environment
 
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing Possible true hit on assigned alert as admin (permissionless)
+    Scenario: Testing False positive on assigned alert as admin (permissionless)
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -30,14 +30,14 @@ Feature: 05 TF Alert IC Workflows - 06 - Possible true hit on assigned TF alert
         And I select "(01)" as Outcome in Outcome Window on Alert Details Page
         And I fill and remember Comment on Alert Details Page
         And I click save in Outcome Window on Alert Details Page
-        And I select key action "Possible True Hit" on Alert Details Page
+        And I select key action "False positive" on Alert Details Page
         And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-        Then I assert that Alert status is "Possible True Hit"
+        Then I assert that Alert status is "False Positive"
         And I assert that Workflow completion success message is visible on Alert Details Page
 
 
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario Outline: Testing Possible true hit action with a user with sufficient permissions (permission test)
+    Scenario Outline: Testing False positive action with a user with sufficient permissions (permission test)
         When I log into NetReveal as "<user>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -54,9 +54,9 @@ Feature: 05 TF Alert IC Workflows - 06 - Possible true hit on assigned TF alert
         And I select "(01)" as Outcome in Outcome Window on Alert Details Page
         And I fill and remember Comment on Alert Details Page
         And I click save in Outcome Window on Alert Details Page
-        And I select key action "Possible True Hit" on Alert Details Page
+        And I select key action "False postivie" on Alert Details Page
         And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-        Then I assert that Alert status is "Possible True Hit"
+        Then I assert that Alert status is "False Positive"
         And I assert that Workflow completion success message is visible on Alert Details Page
 
         Examples:
@@ -65,7 +65,7 @@ Feature: 05 TF Alert IC Workflows - 06 - Possible true hit on assigned TF alert
 
 
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform alert Possible true hit on an Assigned Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -75,7 +75,7 @@ Feature: 05 TF Alert IC Workflows - 06 - Possible true hit on assigned TF alert
       | Active/Inactive | Active                |
       | Status          | Assigned              |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Possible true hit" action is absent or not clickable
+    And I assert that "False positive" action is absent or not clickable
 
     Examples:
       | user                                      |

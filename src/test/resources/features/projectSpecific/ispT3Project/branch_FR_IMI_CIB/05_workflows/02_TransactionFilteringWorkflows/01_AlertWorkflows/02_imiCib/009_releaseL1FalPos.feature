@@ -1,19 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_15 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_009 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_15
-#  DEL-07 Chapter: 3.4.3.15
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_009
+#  DEL-07 Chapter: 3.4.3.9
 # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert IC Workflows - 15 - False Positive on Possible True Hit TF alert
+Feature: 05 TF Alert IC Workflows - 009 - Release L1 on False Positive TF alert
 
     Background:
       Given I open NetReveal Environment
 
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing False Positive on Possible True Hit TF alert as admin (permissionless)
+    Scenario: Testing Release L1 on False Positive alert as admin (permissionless)
       When I log into NetReveal as "admin"
       And I am on Main Menu
       And I open menu item: "Group Work->All Alerts"
@@ -23,16 +23,21 @@ Feature: 05 TF Alert IC Workflows - 15 - False Positive on Possible True Hit TF 
         | Type/Sub-Type   | Transaction Filtering |
         | Alert ID        | WS%                   |
         | Active/Inactive | Active                |
-        | Status          | Possible True Hit     |
+        | Status          | False Positive        |
       And I select the first not locked alert on All Alerts Page
-      And I select key action "False positive" on Alert Details Page
+      And I select all checkboxes in All Matches tab on Alert Details Page
+      And I perform an Outcome action in All Matches tab on Alert Details Page
+      And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+      And I fill and remember Comment on Alert Details Page
+      And I click save in Outcome Window on Alert Details Page
+      And I select key action "Release L1" on Alert Details Page
       And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Pending"
+      Then I assert that Alert status is "Released L1"
       And I assert that Workflow completion success message is visible on Alert Details Page
 
 
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario Outline: Testing False Positive on Possible True Hit action with a user with sufficient permissions (permission test)
+    Scenario Outline: Testing Release L1 action with a user with sufficient permissions (permission test)
       When I log into NetReveal as "<user>"
       And I am on Main Menu
       And I open menu item: "Group Work->All Alerts"
@@ -42,11 +47,17 @@ Feature: 05 TF Alert IC Workflows - 15 - False Positive on Possible True Hit TF 
         | Type/Sub-Type   | Transaction Filtering |
         | Alert ID        | WS%                   |
         | Active/Inactive | Active                |
-        | Status          | Possible True Hit     |
+        | Status          | False Positive        |
       And I select the first not locked alert on All Alerts Page
-      And I select key action "False Positive" on Alert Details Page
+      And I select all checkboxes in All Matches tab on Alert Details Page
+      And I perform an Outcome action in All Matches tab on Alert Details Page
+      And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+      And I fill and remember Comment on Alert Details Page
+      And I click save in Outcome Window on Alert Details Page
+      And I select key action "Release L1" on Alert Details Page
       And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Pending"
+      Then I assert that Alert status is "Released L1"
+      And I assert that Workflow completion success message is visible on Alert Details Page
 
       Examples:
         | user                          |
@@ -54,7 +65,7 @@ Feature: 05 TF Alert IC Workflows - 15 - False Positive on Possible True Hit TF 
 
 
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform False Positive on a Possible True Hit TF Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert Release L1 on an Assigned Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -62,9 +73,9 @@ Feature: 05 TF Alert IC Workflows - 15 - False Positive on Possible True Hit TF 
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Possible True Hit     |
+      | Status          | False Positive        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "False Positive" action is absent or not clickable
+    And I assert that "Release L1" action is absent or not clickable
 
     Examples:
       | user                                      |

@@ -1,71 +1,68 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_10 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_032 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_10
-#  DEL-07 Chapter: 3.4.3.10
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_032
+#  DEL-07 Chapter: 3.4.3.32
 # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert IC Workflows - 10 - QA Review on released L1 TF alert
+Feature: 05 TF Alert IC Workflows - 032 - Possible True Hit L3 on an Under Investigation L3 From L1 TF alert
 
   Background:
     Given I open NetReveal Environment
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario: Testing QA Review on assigned alert as admin (permissionless)
+  Scenario: Testing Possible True Hit L3 on an Under Investigation L3 From L1 TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Inactive              |
-      | Status          | Released L1           |
+      | field           | value                          |
+      | Type/Sub-Type   | Transaction Filtering          |
+      | Alert ID        | WS%                            |
+      | Active/Inactive | Active                         |
+      | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "QA Review" on Alert Details Page
+    And I select key action "Possible true hit L3" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-    Then I assert that Alert status is "QA Review"
+    Then I assert that Alert status is "Possible True Hit L3 From L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Testing QA Review action with a user with sufficient permissions (permission test)
+  Scenario Outline: Testing Possible True Hit L3 on an Under Investigation L3 From L1 alert with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Inactive              |
-      | Status          | Released L1           |
+      | field           | value                          |
+      | Type/Sub-Type   | Transaction Filtering          |
+      | Alert ID        | WS%                            |
+      | Active/Inactive | Active                         |
+      | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "QA Review" on Alert Details Page
+    And I select key action "Possible true hit L3" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-    Then I assert that Alert status is "QA Review"
-    And I assert that Workflow completion success message is visible on Alert Details Page
+    Then I assert that Alert status is "Possible True Hit L3 From L1"
 
     Examples:
       | user                          |
       | 0108684_tf_l1_analyst_maker_1 |
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform False Positive L3 on an Under Investigation L3 From L1 TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Alert ID        | WS%                   |
-      | Active/Inactive | Inactive              |
-      | Status          | Released L1           |
+      | field           | value                          |
+      | Type/Sub-Type   | Transaction Filtering          |
+      | Alert ID        | WS%                            |
+      | Active/Inactive | Active                         |
+      | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "QA Review" action is absent or not clickable
+    And I assert that "Possible true hit L3" action is absent or not clickable
 
     Examples:
       | user                                      |

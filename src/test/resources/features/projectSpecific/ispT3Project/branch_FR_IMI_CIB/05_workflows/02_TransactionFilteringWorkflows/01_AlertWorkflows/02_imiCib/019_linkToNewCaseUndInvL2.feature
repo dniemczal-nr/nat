@@ -1,19 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_18 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_019 -Dbrowser=chrome -Dapplication.environment=QA1 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_18
-#  DEL-07 Chapter: 3.4.3.18
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_019
+#  DEL-07 Chapter: 3.4.3.19
 # Can be done by TF L1 Analyst Maker
 
-Feature: 05 TF Alert IC Workflows - 18 - Release L1 (S) on Under Investigation L1 TF Alert
+Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigation L2 TF Alert
 
     Background:
         Given I open NetReveal Environment
 
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing Release L1 (S) on Under Investigation L1 alert as admin (permissionless)
+    Scenario: Testing Link to New Case on Under Investigation L2 alert as admin (permissionless)
         When I log into NetReveal as "admin"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -23,21 +23,23 @@ Feature: 05 TF Alert IC Workflows - 18 - Release L1 (S) on Under Investigation L
             | Type/Sub-Type   | Transaction Filtering  |
             | Alert ID        | WS%                    |
             | Active/Inactive | Active                 |
-            | Status          | Under Investiagtion L1 |
+            | Status          | Under Investiagtion L2 |
         And I select the first not locked alert on All Alerts Page
-        And I select all checkboxes in All Matches tab on Alert Details Page
-        And I perform an Outcome action in All Matches tab on Alert Details Page
-        And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-        And I fill and remember Comment on Alert Details Page
-        And I click save in Outcome Window on Alert Details Page
-        And I select key action "Release L1 (S)" on Alert Details Page
+        And I select key action "Link to New Case" on Alert Details Page
         And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-        Then I assert that Alert status is "Released L1 (S)"
-        And I assert that Workflow completion success message is visible on Alert Details Page
+        And I create a new WLM case with following data and save
+          | field             | value                 |
+          | Name              | NewCaseName           |
+          | Description       | NewCaseDescription    |
+          | Type/Sub-Type     | Transaction Filtering |
+          | Organization Unit | ISP-Madrid            |
+        Then I assert that Workflow completion success message is visible on Confirmation page
+        And I am going back to current Alert
+        And I assert that Alert status is "Linked"
 
-
+      
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario Outline: Testing Release L1 (S) action with a user with sufficient permissions (permission test)
+    Scenario Outline: Testing Link to new Case action with a user with sufficient permissions (permission test)
         When I log into NetReveal as "<user>"
         And I am on Main Menu
         And I open menu item: "Group Work->All Alerts"
@@ -47,25 +49,28 @@ Feature: 05 TF Alert IC Workflows - 18 - Release L1 (S) on Under Investigation L
             | Type/Sub-Type   | Transaction Filtering  |
             | Alert ID        | WS%                    |
             | Active/Inactive | Active                 |
-            | Status          | Under Investigation L1 |
+            | Status          | Under Investigation L2 |
         And I select the first not locked alert on All Alerts Page
-        And I select all checkboxes in All Matches tab on Alert Details Page
-        And I perform an Outcome action in All Matches tab on Alert Details Page
-        And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-        And I fill and remember Comment on Alert Details Page
-        And I click save in Outcome Window on Alert Details Page
-        And I select key action "Release L1 (S)" on Alert Details Page
-        And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-        Then I assert that Alert status is "Released L1 (S)"
-        And I assert that Workflow completion success message is visible on Alert Details Page
+      And I select the first not locked alert on All Alerts Page
+      And I select key action "Link to New Case" on Alert Details Page
+      And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+      And I create a new WLM case with following data and save
+        | field             | value                 |
+        | Name              | NewCaseName           |
+        | Description       | NewCaseDescription    |
+        | Type/Sub-Type     | Transaction Filtering |
+        | Organization Unit | ISP-Madrid            |
+      Then I assert that Workflow completion success message is visible on Confirmation page
+      And I am going back to current Alert
+      And I assert that Alert status is "Linked"
 
         Examples:
           | user                          |
           | 0108684_tf_l1_analyst_maker_1 |
-
+      
 
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-  Scenario Outline: Checking if user without enough permissions cannot perform alert Release L1 (S) on an Under Investiagtion L1 Alert (permission test, negative)
+  Scenario Outline: Checking if user without enough permissions cannot perform alert Link to New Case on an Under Investigation L2 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
@@ -73,9 +78,9 @@ Feature: 05 TF Alert IC Workflows - 18 - Release L1 (S) on Under Investigation L
       | Type/Sub-Type   | Transaction Filtering  |
       | Alert ID        | WS%                    |
       | Active/Inactive | Active                 |
-      | Status          | Under Investiagtion L1 |
+      | Status          | Under Investiagtion L2 |
     And I select the first not locked alert on All Alerts Page
-    And I assert that "Release L1 (S)" action is absent or not clickable
+    And I assert that "Link to New Case" action is absent or not clickable
 
     Examples:
       | user                                      |
