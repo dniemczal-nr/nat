@@ -18,7 +18,6 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value      |
       | Date From       | 01/05/2009 |
-      | Alert ID        | %W%        |
       | Active/Inactive | Active     |
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "Payment Operations" value
@@ -47,10 +46,10 @@ Feature: SSSMP1VUIO-608-Ensure Matching Alerts Section Displays Statuses for Esc
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field           | value                |
       | Date From       | 01/01/2005           |
-      | Alert ID        | %W%                  |
       | Active/Inactive | Active               |
       | Status          | Escalation Requested |
     And I scroll to element with id: "SNB_WLM_AlertsSearchResults"
+    And I filter results by "Type/Sub-Type" column with "" value
     And I filter results by "Status" column with "" value
     And I see values: "Escalation Requested" in field: "STATUS_CODE"
 
