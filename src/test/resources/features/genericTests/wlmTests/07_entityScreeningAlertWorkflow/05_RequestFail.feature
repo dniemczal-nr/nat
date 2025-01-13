@@ -27,7 +27,7 @@ Feature: WLM - ES - 005 - Alert - Request Fail key action
     And I wait for end of the processing
     And I click link with title: "Linked Alerts: ∇"
     And I wait for end of the processing
-    And I select the first not locked alert on Trade Finance All Alerts Page
+    And I select the first not locked alert on Alerted Entities All Alerts Page
     And I select key action "Request Fail" and reason "Suspected Match" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Approve Fail" on Alert Details Page
