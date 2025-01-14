@@ -28,3 +28,7 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | Shantilal SURANA |
       | admin | Sanctqa Persalert |
       | admin | Custcpqa Validlinktype |
+      | admin | Grace MUGABE |
+      | admin | Samaqa Trail |
+      | admin | Eric Kambs-Tröst |
+      | admin | pani Nela Pachla |
