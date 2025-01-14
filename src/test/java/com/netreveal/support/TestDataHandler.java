@@ -1005,6 +1005,11 @@ public class TestDataHandler {
                     // wartosci tych pol z CUSTOMERs i sprawdzal czy alert dotyczy tych pol.
                     // Potrzebuje tu juz wyciagnac teraz dane z DB. Czyli wiele wpisow to bedzie dla jednego alertu
                     //- stad wczesniej robilem sito.
+                    // To teraz trzeba tu wziac wszystkie wpisy dot. tego subjectId na warsztat
+                    // i ich wszystkie all checks - i sprawdzic czy są zgodne. Najlatwiej chatem? Czyli w exp result mam
+                    //np. A*"pole DOB oraz NAME ma sie pokrywac z wartoscią w CUSTOMERS". Inaczej mowiac - chacie mowie
+                    //Ci A*, zobacz czy wsrod wpisow B*(wylistowane checki) znajduje sie choc jeden ktory caly spelnia
+                    //te warunki i powiedz zwroc ktory to
                 }
             }
 
