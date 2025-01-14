@@ -350,6 +350,31 @@ public class Utils extends BasePage<Utils> {
                 .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
+    public boolean doMapsHaveSameKeysInOrder(LinkedHashMap<?, ?> map1, LinkedHashMap<?, ?> map2) {
+        List<?> keys1 = map1.keySet().stream().toList();
+        List<?> keys2 = map2.keySet().stream().toList();
+
+        return keys1.equals(keys2);
+    }
+
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
+    public static boolean doAllSubMapsContainKey(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedData,
+            String key) {
+
+        for (LinkedHashMap<String, String> subMap : mappedData.values()) {
+            if (!subMap.containsKey(key)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);

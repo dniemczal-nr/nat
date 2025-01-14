@@ -59,6 +59,14 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putMapInMapContainer("batchAlertsVerificationResult", result);
     }
 
+    @Then("I verify new data in DB for generated Batch alerts and store results")
+    public void iVerifyNewDataInDbForGeneratedBatchAlertsAndStoreResults()
+            throws Exception {
+        String fileName = scenarioDataContainer.getValue("rememberedFileName");
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        scenarioDataContainer.putMapInMapContainer("batchAlertsVerificationResult", result);
+    }
+
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
