@@ -1000,6 +1000,12 @@ public class TestDataHandler {
 
                 for (Map.Entry<String, LinkedHashMap<String, String>> singleCustomerRowEntry
                         : mappedCustomersFile.entrySet()) {
+                    //dorob uzycie metody  utils.doAllSubMapsContainKey()
+                    // zeby sprawdzic ze wiersz w customers wgl zawiera pola z oczekwianych resultatow.
+                    // ->Ustalic nazewnictwo kolumn tj matchowanie nazw pól checkow w DB z nazwami w CUSTOMERS
+                    // zrobic spis co bylo do zrobienia i przemyslenia w tym wszystkim co robie w tej metodzie
+
+
                     //tu mam slowny wynik oczekwiany dostepny dla tego wiersza, mam dostepne wszystkie pola
                     //CUSTOMERS dla tego wiersza i tu bede: sprawdzal jakich pol dotyczy expectedResult, wyciagal
                     // wartosci tych pol z CUSTOMERs i sprawdzal czy alert dotyczy tych pol.
