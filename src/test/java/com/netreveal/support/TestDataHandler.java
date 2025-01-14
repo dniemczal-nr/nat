@@ -441,7 +441,7 @@ public class TestDataHandler {
         for (String fieldName : extractedFieldsNames) {
             result = allMatchData.contains(fieldName) && result;
         }
-        if (extractedFieldsNames.size() == 0) {
+        if (extractedFieldsNames.isEmpty()) {
             logger.warn("List of watchlist fields to be verified in 'All match data' is empty");
         }
         return result;
@@ -457,7 +457,7 @@ public class TestDataHandler {
                 result.append(s.nextLine()).append("\n");
             }
             inputStream.close();
-            return result.toString().equals("") ? "" : result.toString();
+            return result.toString().isEmpty() ? "" : result.toString();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -471,7 +471,7 @@ public class TestDataHandler {
             Scanner s = new Scanner(inputStream);
             while (s.hasNextLine()) {
                 String row = s.nextLine();
-                if (!row.equals("")) {
+                if (!row.isEmpty()) {
                     rowsList.add(row);
                 }
             }
@@ -488,7 +488,7 @@ public class TestDataHandler {
         Alert phantomAlertToCompare = simpleSupport.getPhantomAlert();
         String currentSubjectId = phantomAlertToCompare.getSubjectId();
         List<Alert> alertsFromDbList = scenarioDataContainer.getAlerts();
-        if (alertsFromDbList.size() == 0) {
+        if (alertsFromDbList.isEmpty()) {
             logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate"
                     + "Specified() was performed properly");
         }
@@ -559,12 +559,12 @@ public class TestDataHandler {
     }
 
     public List<String> getListOfCustomerIdsFromCustomerFile() {
-        return null; // TODO
+        return null;
     }
 
     @SuppressWarnings("unused")
     public String getColumnValueFromTestFileRow(String newTestFileName) {
-        return null; // TODO
+        return null;
     }
 
     public void copyTestFileRowChangingColumnValueInSpecifiedRow() {

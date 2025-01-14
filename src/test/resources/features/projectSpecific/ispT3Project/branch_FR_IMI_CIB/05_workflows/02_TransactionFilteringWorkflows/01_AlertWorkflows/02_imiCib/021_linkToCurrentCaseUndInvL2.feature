@@ -37,7 +37,6 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
     And I select key action "Link to Current Case" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
-    #TODO check if the status is indeed linked for the current alert, not the first one
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 
@@ -67,7 +66,6 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
     And I select key action "Link to Current Case" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
-    #TODO check if the status is indeed linked for the current alert, not the first one
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 

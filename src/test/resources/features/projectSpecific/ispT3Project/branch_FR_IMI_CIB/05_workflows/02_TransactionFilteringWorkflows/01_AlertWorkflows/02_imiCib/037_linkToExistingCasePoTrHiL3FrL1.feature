@@ -43,7 +43,6 @@ Feature: 05 TF Alert IC Workflows - 037 - Link to Existing Case on Possible True
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
-    #TODO check if the status is indeed linked for the current alert, not the first one
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 
@@ -65,7 +64,6 @@ Feature: 05 TF Alert IC Workflows - 037 - Link to Existing Case on Possible True
     And I select the first available case on search for cases worfkflow screen
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
-    #TODO check if the status is indeed linked for the current alert, not the first one
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 

@@ -4,7 +4,7 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_34
   #  DEL-07 Chapter: 2.5.3.35
-  # Can be done by NM L3 AML Officer todo second level response
+  # Can be done by NM L3 AML Officer
 Feature: 05 SP Alert IC Workflows - 34 - Block L3 an Under Investigation L3 S&P alert functionality
 
   Background:

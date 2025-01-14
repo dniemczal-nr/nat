@@ -34,7 +34,6 @@ public class MqStepDefs {
 
     @Then("^I save the response for containing \"(.*)\" on queue \"(.*)\"$")
     public void iSaveTheResponseForContainingOnQueue(String containing, String queue) throws JMSException {
-        // TODO select queue based on queue name/orgunit
         response = mqHandler.getMsgContaining(mqHandler.getMessages(queue), containing);
     }
     

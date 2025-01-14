@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_179_DelegateTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
