@@ -19,11 +19,11 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                           |
-      | Type/Sub-Type   | Transaction Filtering           |
-      | Alert ID        | WS%                             |
-      | Active/Inactive | Active                          |
-      | Status          | Possible True Hit From L3 To L1 |
+      | field           | value                        |
+      | Type/Sub-Type   | Transaction Filtering        |
+      | Alert ID        | WS%                          |
+      | Active/Inactive | Active                       |
+      | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to New Case" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
@@ -44,11 +44,11 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                           |
-      | Type/Sub-Type   | Transaction Filtering           |
-      | Alert ID        | WS%                             |
-      | Active/Inactive | Active                          |
-      | Status          | Possible True Hit From L3 To L1 |
+      | field           | value                        |
+      | Type/Sub-Type   | Transaction Filtering        |
+      | Alert ID        | WS%                          |
+      | Active/Inactive | Active                       |
+      | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to New Case" on Alert Details Page
@@ -72,11 +72,11 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                           |
-      | Type/Sub-Type   | Transaction Filtering           |
-      | Alert ID        | WS%                             |
-      | Active/Inactive | Active                          |
-      | Status          | Possible True Hit From L3 To L1 |
+      | field           | value                        |
+      | Type/Sub-Type   | Transaction Filtering        |
+      | Alert ID        | WS%                          |
+      | Active/Inactive | Active                       |
+      | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Link to New Case" action is absent or not clickable
 

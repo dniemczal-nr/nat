@@ -1831,6 +1831,8 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        var holder = CommonDataHolder.getInstance();
+        holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 

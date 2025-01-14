@@ -27,6 +27,7 @@ public class CommonDataHolder {
     private String secondAlertAssignee;
     private HashSet<Orgunit> orgunits;
     private HashMap<String, String> parsedFields;
+    private String currentAlertId;
 
     private CommonDataHolder() {
         customerId = "";
@@ -203,5 +204,13 @@ public class CommonDataHolder {
 
     public void setOrgunits(HashSet<Orgunit> orgunits) {
         this.orgunits = orgunits;
+    }
+
+    public void setCurrentAlertId(String alertIdFromAlertManagement) {
+        this.currentAlertId = alertIdFromAlertManagement;
+    }
+
+    public String getCurrentAlertId() {
+        return currentAlertId;
     }
 }

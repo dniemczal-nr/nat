@@ -14,7 +14,6 @@ Feature: 00 A WLM Import Internal lists
     And I copy file "<FlagFile>" into remote directory "<RemoteDirectory>"
 
     Examples:
-    Examples:
       | ListFile                                                                                         | RemoteDirectory                                                                                    | FlagFile                                                                                              |
       | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Amsterdam.txt                                | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Amsterdam@default                                | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Amsterdam.txt.flag                                |
       | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Dublin.txt                                   | /opt/netreveal_batch/conf/wlm/listImport/Bad_Guys_Dublin@default                                   | ./testFiles/ispt3/sanity/watchlists_IMICIB/Bad_Guys_Dublin.txt.flag                                   |

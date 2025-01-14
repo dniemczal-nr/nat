@@ -346,6 +346,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement disabledNextPageButton;
     @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
     private WebElement idFilterOfCustomersView;
+    @FindBy(xpath = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
+    private WebElement alertIdFilter;
 
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -663,7 +665,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void makeSureThatCaseHasDescription() {
-        if (descriptionField.getText().equals("")) {
+        if (descriptionField.getText().isEmpty()) {
             descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         }
     }
@@ -1752,6 +1754,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public String getAssignedByValue() {
         return assignedBy.getAttribute("value");
+    }
+
+    public void filterAlertsById(String id) {
+        alertIdFilter.clear();
+        alertIdFilter.sendKeys(id);
     }
 }
 

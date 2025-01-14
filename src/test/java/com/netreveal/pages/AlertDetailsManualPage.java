@@ -2436,7 +2436,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public String getAlertIdFromAlertManagement() {
-        return alertManagementAlertId.getText();
+        try {
+            return alertManagementAlertId.getText();
+        } catch (Exception e) {
+            logger.warn("Error while fetching alert id from alert management page");
+            goToAlertManagementTab();
+            return alertManagementAlertId.getText() == null ? "" : alertManagementAlertId.getText();
+        }
     }
 
     public boolean isKeyActionAbsentOrNotClickable(String keyAction) {

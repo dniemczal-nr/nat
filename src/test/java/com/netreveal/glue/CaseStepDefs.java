@@ -125,6 +125,7 @@ public class CaseStepDefs {
     @When("^I am going back to current Alert$")
     public void iAmGoingBackToCurrentAlert() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.filterAlertsById(CommonDataHolder.getInstance().getCurrentAlertId());
         caseDetailsPage.clickCurrentAlertButton();
     }
     
