@@ -25,14 +25,8 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'Assigned')]")
-    private WebElement assignedRadioButton;
-
     @FindBy(xpath = "//div[contains(@id,'Assignment')]//label[contains(text(),'All')]")
     private WebElement allRadioButton;
-
-    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
-    private WebElement firstUserFromList;
 
     @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
     private WebElement mainCustomerId;
@@ -79,8 +73,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "//span[contains(text(), 'Reset to Default View')]")
     private WebElement resetResultViewButton;
 
-    @FindBy(xpath = "//a[contains(@id,'back')]/img")
-    private WebElement backButton;
 
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]")
     private WebElement alertsSearchResultsTable;
@@ -94,11 +86,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Assign')]//img)[1]")
     private WebElement firstRelatedCaseAssignButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
-    private WebElement massAssignButton;
-
-    @FindBy(xpath = "//input[contains(@id,'searchEIMUser_userName')]")
-    private WebElement searchEimUsername;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement alertSearchResultsTableProcessing;
@@ -118,9 +105,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'To')]")
     private WebElement numberOfMatchesToFilter;
 
-    @FindBy(xpath = "//select[contains(@id,'RISK')]")
-    private WebElement riskDropDown;
-
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
@@ -130,11 +114,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'AssignmentAttr')]")
-    private WebElement assignmentAttributesLabel;
-
-    @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
-    private WebElement linkedToLabel;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween') and contains(@id,'FROM')]")
     private WebElement dateFrom;
@@ -177,7 +156,6 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
 
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[2]")
     private WebElement secondAvailableNotLockedAlertId;
-
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
