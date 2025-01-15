@@ -326,6 +326,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click element by class \"([^\"]*)\"$")
+    public void iClickElementByClass(String elementClassName) throws Throwable {
+        By elementXpath = By.xpath("//*[@class='" + elementClassName + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
