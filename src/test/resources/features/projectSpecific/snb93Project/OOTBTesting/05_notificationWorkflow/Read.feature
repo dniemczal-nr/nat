@@ -1,0 +1,24 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-263 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@Permission-OOTB
+@snb_apps_93_1.3.0
+
+Feature:  Permissions - 181 - Notifications - Read
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Checking if user with permissions can read notification
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Notifications->Inbox"
+    And I get first available Notification text on Inbox Notification Page
+    And I access first available Notification on Inbox Notification Page
+    Then I assert that Notification can be read on Inbox Notification Page
+
+    Examples:
+      | user              |
+      | aml_investigator |
