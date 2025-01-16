@@ -11,8 +11,8 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
   Background:
     Given I open NetReveal Environment
 
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario: Checking if user with permissions can assign an Alert (key action)
     When I log in as "0108684_tf_l1_analyst_maker_2" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

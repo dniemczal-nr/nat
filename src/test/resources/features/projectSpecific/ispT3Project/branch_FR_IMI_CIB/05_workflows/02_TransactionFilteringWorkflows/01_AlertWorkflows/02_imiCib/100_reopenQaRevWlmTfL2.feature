@@ -16,10 +16,10 @@ Feature: 05 TF Alert IC Workflows - 100 - Reopen on QA Review (WLM TF) (L2) TF a
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Type/Sub-Type   | Transaction Filtering  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
+      | field           | value                   |
+      | Type/Sub-Type   | Transaction Filtering   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
       | Status          | QA Review (WLM TF) (L2) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
@@ -34,10 +34,10 @@ Feature: 05 TF Alert IC Workflows - 100 - Reopen on QA Review (WLM TF) (L2) TF a
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Type/Sub-Type   | Transaction Filtering  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
+      | field           | value                   |
+      | Type/Sub-Type   | Transaction Filtering   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
       | Status          | QA Review (WLM TF) (L2) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
@@ -54,10 +54,10 @@ Feature: 05 TF Alert IC Workflows - 100 - Reopen on QA Review (WLM TF) (L2) TF a
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                  |
-      | Type/Sub-Type   | Transaction Filtering  |
-      | Alert ID        | WS%                    |
-      | Active/Inactive | Active                 |
+      | field           | value                   |
+      | Type/Sub-Type   | Transaction Filtering   |
+      | Alert ID        | WS%                     |
+      | Active/Inactive | Active                  |
       | Status          | QA Review (WLM TF) (L2) |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Reopen" action is absent or not clickable

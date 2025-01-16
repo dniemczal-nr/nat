@@ -20,7 +20,7 @@ Feature: 05 TF Alert IC Workflows - 097 - QA Review on Released L2 TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Released L2       |
+      | Status          | Released L2           |
     And I select the first not locked alert on All Alerts Page
     And I select key action "QA Review" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
@@ -38,7 +38,7 @@ Feature: 05 TF Alert IC Workflows - 097 - QA Review on Released L2 TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Released L2       |
+      | Status          | Released L2           |
     And I select the first not locked alert on All Alerts Page
     And I select key action "QA Review" on Alert Details Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
@@ -58,7 +58,7 @@ Feature: 05 TF Alert IC Workflows - 097 - QA Review on Released L2 TF alert
       | Type/Sub-Type   | Transaction Filtering |
       | Alert ID        | WS%                   |
       | Active/Inactive | Active                |
-      | Status          | Released L2       |
+      | Status          | Released L2           |
     And I select the first not locked alert on All Alerts Page
     And I assert that "QA Review" action is absent or not clickable
 

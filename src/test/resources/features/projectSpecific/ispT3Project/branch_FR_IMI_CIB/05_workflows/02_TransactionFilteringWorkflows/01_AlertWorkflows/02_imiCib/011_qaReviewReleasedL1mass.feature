@@ -8,11 +8,11 @@
 
 Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass action)
 
-    Background:
-        Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario: Testing the QA Review (mass action) workflow as a user that has the access to it
     When I log in as "0108684_tf_qa_team_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

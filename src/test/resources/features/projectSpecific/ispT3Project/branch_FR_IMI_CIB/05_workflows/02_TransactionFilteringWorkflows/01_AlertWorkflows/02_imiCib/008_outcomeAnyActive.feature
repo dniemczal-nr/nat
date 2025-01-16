@@ -8,30 +8,30 @@
 
 Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
 
-    Background:
-        Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing outcome evaluation on any active status alert as admin (permissionless)
-        When I log into NetReveal as "admin"
-        And I am on Main Menu
-        And I open menu item: "Group Work->All Alerts"
-        And I change search view to "Generic" on All Alerts Page
-        And I am providing and submitting a search criteria on All Alerts:
-            | field           | value                 |
-            | Type/Sub-Type   | Transaction Filtering |
-            | Alert ID        | WS%                   |
-            | Active/Inactive | Active                |
-            | Status          | New                   |
-        And I select the first not locked alert on All Alerts Page
-        And I select all checkboxes in All Matches tab on Alert Details Page
-        And I perform an Outcome action in All Matches tab on Alert Details Page
-        And I select "(01)" as Outcome in Outcome Window on Alert Details Page
-        And I fill and remember Comment on Alert Details Page
-        And I click save in Outcome Window on Alert Details Page
-        Then I assert that Alert status is "New"
-        And I assert that Workflow completion success message is visible on Alert Details Page
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario: Testing outcome evaluation on any active status alert as admin (permissionless)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | New                   |
+    And I select the first not locked alert on All Alerts Page
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "(01)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
+    Then I assert that Alert status is "New"
+    And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing the Outcome action workflow for users with permissions on various active statuses (permission and initial status test)

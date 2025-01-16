@@ -8,52 +8,52 @@
 
 Feature: 05 TF Alert IC Workflows - 013 - Close on QA Review TF alert
 
-    Background:
-      Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing Close on QA Review TF alert as admin (permissionless)
-      When I log into NetReveal as "admin"
-      And I am on Main Menu
-      And I open menu item: "Group Work->All Alerts"
-      And I change search view to "Generic" on All Alerts Page
-      And I am providing and submitting a search criteria on All Alerts:
-        | field           | value                 |
-        | Type/Sub-Type   | Transaction Filtering |
-        | Alert ID        | WS%                   |
-        | Active/Inactive | Active                |
-        | Status          | QA Review (WLM TF)    |
-      And I select the first not locked alert on All Alerts Page
-      And I select key action "Close" on Alert Details Page
-      And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Released L1"
-      And I assert that Workflow completion success message is visible on Alert Details Page
-
-
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario Outline: Testing Close action with a user with sufficient permissions (permission test)
-      When I log into NetReveal as "<user>"
-      And I am on Main Menu
-      And I open menu item: "Group Work->All Alerts"
-      And I change search view to "Generic" on All Alerts Page
-      And I am providing and submitting a search criteria on All Alerts:
-        | field           | value                 |
-        | Type/Sub-Type   | Transaction Filtering |
-        | Alert ID        | WS%                   |
-        | Active/Inactive | Active                |
-        | Status          | QA Review (WLM TF)    |
-      And I select the first not locked alert on All Alerts Page
-      And I select key action "Close" on Alert Details Page
-      And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Released L1"
-
-      Examples:
-        | user                          |
-        | 0108684_tf_l1_analyst_maker_1 |
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario: Testing Close on QA Review TF alert as admin (permissionless)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | QA Review (WLM TF)    |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Close" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "Released L1"
+    And I assert that Workflow completion success message is visible on Alert Details Page
 
 
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Testing Close action with a user with sufficient permissions (permission test)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | QA Review (WLM TF)    |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Close" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "Released L1"
+
+    Examples:
+      | user                          |
+      | 0108684_tf_l1_analyst_maker_1 |
+
+
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Close on a QA Review TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

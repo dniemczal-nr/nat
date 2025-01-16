@@ -8,8 +8,8 @@
 
 Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass action)
 
-    Background:
-        Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
   Scenario: Checking if user with permissions can 'assign to me' a new Alert (mass action)
     When I log in as "0108684_tf_l1_analyst_maker_2" and navigate to All alerts page

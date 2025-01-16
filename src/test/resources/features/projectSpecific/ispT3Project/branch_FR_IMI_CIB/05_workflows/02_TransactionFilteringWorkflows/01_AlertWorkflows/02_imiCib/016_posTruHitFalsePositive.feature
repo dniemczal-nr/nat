@@ -8,52 +8,52 @@
 
 Feature: 05 TF Alert IC Workflows - 016 - Possible True Hit on False positive TF alert
 
-    Background:
-      Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario: Testing Possible True Hit on False Positive TF alert as admin (permissionless)
-      When I log into NetReveal as "admin"
-      And I am on Main Menu
-      And I open menu item: "Group Work->All Alerts"
-      And I change search view to "Generic" on All Alerts Page
-      And I am providing and submitting a search criteria on All Alerts:
-        | field           | value                 |
-        | Type/Sub-Type   | Transaction Filtering |
-        | Alert ID        | WS%                   |
-        | Active/Inactive | Active                |
-        | Status          | False Positive        |
-      And I select the first not locked alert on All Alerts Page
-      And I select key action "Possible true hit" on Alert Details Page
-      And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Pending"
-      And I assert that Workflow completion success message is visible on Alert Details Page
-
-
-    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
-    Scenario Outline: Testing Possible True Hit on False Positive action with a user with sufficient permissions (permission test)
-      When I log into NetReveal as "<user>"
-      And I am on Main Menu
-      And I open menu item: "Group Work->All Alerts"
-      And I change search view to "Generic" on All Alerts Page
-      And I am providing and submitting a search criteria on All Alerts:
-        | field           | value                 |
-        | Type/Sub-Type   | Transaction Filtering |
-        | Alert ID        | WS%                   |
-        | Active/Inactive | Active                |
-        | Status          | False Positive        |
-      And I select the first not locked alert on All Alerts Page
-      And I select key action "Possible true hit" on Alert Details Page
-      And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
-      Then I assert that Alert status is "Pending"
-
-      Examples:
-        | user                          |
-        | 0108684_tf_l1_analyst_maker_1 |
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario: Testing Possible True Hit on False Positive TF alert as admin (permissionless)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | False Positive        |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Possible true hit" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "Pending"
+    And I assert that Workflow completion success message is visible on Alert Details Page
 
 
-@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  Scenario Outline: Testing Possible True Hit on False Positive action with a user with sufficient permissions (permission test)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I change search view to "Generic" on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Alert ID        | WS%                   |
+      | Active/Inactive | Active                |
+      | Status          | False Positive        |
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Possible true hit" on Alert Details Page
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    Then I assert that Alert status is "Pending"
+
+    Examples:
+      | user                          |
+      | 0108684_tf_l1_analyst_maker_1 |
+
+
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Possible True Hit on a False Positive TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

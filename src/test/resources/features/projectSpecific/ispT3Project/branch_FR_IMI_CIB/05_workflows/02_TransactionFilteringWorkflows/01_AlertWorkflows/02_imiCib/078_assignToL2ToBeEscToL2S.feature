@@ -16,10 +16,10 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                    |
-      | Type/Sub-Type   | Transaction Filtering    |
-      | Alert ID        | WS%                      |
-      | Active/Inactive | Active                   |
+      | field           | value                     |
+      | Type/Sub-Type   | Transaction Filtering     |
+      | Alert ID        | WS%                       |
+      | Active/Inactive | Active                    |
       | Status          | To Be Escalated To L2 (S) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page
@@ -35,10 +35,10 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                    |
-      | Type/Sub-Type   | Transaction Filtering    |
-      | Alert ID        | WS%                      |
-      | Active/Inactive | Active                   |
+      | field           | value                     |
+      | Type/Sub-Type   | Transaction Filtering     |
+      | Alert ID        | WS%                       |
+      | Active/Inactive | Active                    |
       | Status          | To Be Escalated To L2 (S) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page
@@ -55,10 +55,10 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
-      | field           | value                    |
-      | Type/Sub-Type   | Transaction Filtering    |
-      | Alert ID        | WS%                      |
-      | Active/Inactive | Active                   |
+      | field           | value                     |
+      | Type/Sub-Type   | Transaction Filtering     |
+      | Alert ID        | WS%                       |
+      | Active/Inactive | Active                    |
       | Status          | To Be Escalated To L2 (S) |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L2" action is absent or not clickable
