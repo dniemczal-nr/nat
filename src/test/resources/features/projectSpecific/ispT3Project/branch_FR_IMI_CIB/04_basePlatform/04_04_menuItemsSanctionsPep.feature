@@ -182,7 +182,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | True  | True  |
       | Compliance Simulation->WLM Simulation                                    | True  | False |
 
-  
+
   Scenario: A test for asserting that the NM L1 Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"
@@ -359,7 +359,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  
+
   Scenario: A test for asserting that the NM L1 Local Analyst Maker can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_analyst_maker_1"
@@ -536,7 +536,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  
+
   Scenario: A test for asserting that the NM L1 Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
@@ -713,7 +713,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  
   Scenario: A test for asserting that the NM L1 Local Analyst Checker can access all of the expected screens
     When I open NetReveal Environment
     And I log into NetReveal as "0100871_nm_l1_analyst_checker_1"
@@ -890,7 +889,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  
+
   Scenario: A test for asserting that the NM L1 Supervisor can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0100871_nm_l1_supervisor_1"
@@ -942,7 +941,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
       | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
-      | Administration                                                           | FALSE | True  |
+      | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
       | Administration->Authentication->Groups                                   | FALSE | False |
@@ -989,8 +988,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Config Management->Menu Editor                           | FALSE | False |
       | Administration->Config Management->Import Configuration                  | FALSE | False |
       | Administration->Config Management->Export Configuration                  | FALSE | False |
-      | Administration->Operations                                               | FALSE | True  |
-      | Administration->Operations->Lock Manager                                 | FALSE | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
       | Administration->Operations->System Metrics                               | FALSE | False |
       | Administration->Operations->Server States                                | FALSE | False |
       | Administration->Operations->User Activity Traces                         | FALSE | False |
@@ -1118,7 +1117,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
       | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
-      | Administration                                                           | FALSE | True  |
+      | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
       | Administration->Authentication->Groups                                   | FALSE | False |
@@ -1165,8 +1164,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Config Management->Menu Editor                           | FALSE | False |
       | Administration->Config Management->Import Configuration                  | FALSE | False |
       | Administration->Config Management->Export Configuration                  | FALSE | False |
-      | Administration->Operations                                               | FALSE | True  |
-      | Administration->Operations->Lock Manager                                 | FALSE | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
       | Administration->Operations->System Metrics                               | FALSE | False |
       | Administration->Operations->Server States                                | FALSE | False |
       | Administration->Operations->User Activity Traces                         | FALSE | False |
@@ -1295,7 +1294,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
       | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
-      | Administration                                                           | FALSE | True  |
+      | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
       | Administration->Authentication->Groups                                   | FALSE | False |
@@ -1342,8 +1341,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Config Management->Menu Editor                           | FALSE | False |
       | Administration->Config Management->Import Configuration                  | FALSE | False |
       | Administration->Config Management->Export Configuration                  | FALSE | False |
-      | Administration->Operations                                               | FALSE | True  |
-      | Administration->Operations->Lock Manager                                 | FALSE | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
       | Administration->Operations->System Metrics                               | FALSE | False |
       | Administration->Operations->Server States                                | FALSE | False |
       | Administration->Operations->User Activity Traces                         | FALSE | False |
@@ -1420,7 +1419,6 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-
   Scenario: A test for asserting that the NM L2 AML Officer can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "0108684_nm_l2_aml_officer_1"
@@ -1466,7 +1464,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Back Office->Accounts                                                    | TRUE  | False |
       | Dashboards                                                               | TRUE  | True  |
       | Dashboards->Customer Risk Dashboard                                      | TRUE  | False |
-      | Dashboards->Alerts Dashboard                                             | TRUE   | False |
+      | Dashboards->Alerts Dashboard                                             | TRUE  | False |
       | Dashboards->Cases Dashboard                                              | TRUE  | False |
       | Dashboards->Detection Dashboard                                          | TRUE  | False |
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
@@ -1519,8 +1517,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Config Management->Menu Editor                           | FALSE | False |
       | Administration->Config Management->Import Configuration                  | FALSE | False |
       | Administration->Config Management->Export Configuration                  | FALSE | False |
-      | Administration->Operations                                               | FALSE | True  |
-      | Administration->Operations->Lock Manager                                 | FALSE | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
       | Administration->Operations->System Metrics                               | FALSE | False |
       | Administration->Operations->Server States                                | FALSE | False |
       | Administration->Operations->User Activity Traces                         | FALSE | False |
@@ -1774,7 +1772,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Compliance Simulation                                                    | False | True  |
       | Compliance Simulation->WLM Simulation                                    | False | False |
 
-  
+
   Scenario: A test for asserting that the NM Governance 2 can access all of the expected screens
     When I open NetReveal Environment
     When I log into NetReveal as "nm_governance_2"

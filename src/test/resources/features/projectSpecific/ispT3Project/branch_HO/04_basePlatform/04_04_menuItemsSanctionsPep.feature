@@ -761,7 +761,7 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Dashboards->Transaction Filtering MIS                                    | FALSE | False |
       | Dashboards->Transaction Filtering MIS Alerts                             | FALSE | False |
       | Dashboards->Sanction & PEP MIS Alerts                                    | TRUE  | False |
-      | Administration                                                           | FALSE | True  |
+      | Administration                                                           | TRUE  | True  |
       | Administration->Authentication                                           | FALSE | True  |
       | Administration->Authentication->Users                                    | FALSE | False |
       | Administration->Authentication->Groups                                   | FALSE | False |
@@ -808,8 +808,8 @@ Feature: 04 Base platform - 04 - Menu item accessibility for Sanction and PEP
       | Administration->Config Management->Menu Editor                           | FALSE | False |
       | Administration->Config Management->Import Configuration                  | FALSE | False |
       | Administration->Config Management->Export Configuration                  | FALSE | False |
-      | Administration->Operations                                               | FALSE | True  |
-      | Administration->Operations->Lock Manager                                 | FALSE | False |
+      | Administration->Operations                                               | TRUE  | True  |
+      | Administration->Operations->Lock Manager                                 | TRUE  | False |
       | Administration->Operations->System Metrics                               | FALSE | False |
       | Administration->Operations->Server States                                | FALSE | False |
       | Administration->Operations->User Activity Traces                         | FALSE | False |
