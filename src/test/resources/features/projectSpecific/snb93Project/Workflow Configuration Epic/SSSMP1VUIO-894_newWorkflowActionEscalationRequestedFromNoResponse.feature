@@ -10,7 +10,7 @@ Feature: SSSMP1VUIO-894-Workflow Action Escalation Requested (from No Response)
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify WFA Escalate to Compliance work as expected
+  Scenario Outline: Verify WFA Escalation Requested (from No Response) works as expected
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
