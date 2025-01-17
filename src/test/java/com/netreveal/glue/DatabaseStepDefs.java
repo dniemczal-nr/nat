@@ -124,16 +124,16 @@ public class DatabaseStepDefs {
     public void iAssertThatAlertIsGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
                                                                                  String scenarioVariant) {
         //alert_header table
-        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isAtLeast(1);
+        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
+                scenarioName, scenarioVariant)).isAtLeast(1);
     }
 
     @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")
     public void iAssertThatAlertIsNotGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
                                                                                  String scenarioVariant) {
         //alert_header table
-        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isEqualTo(0);
+        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
+                scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
     @Then("I assert that alert text for scenario name {string} with variant {string} is {string}")
@@ -143,8 +143,6 @@ public class DatabaseStepDefs {
         assertThat(databaseDataHandler.getAlertTextForScenarioNameAndVariant(scenarioName, scenarioVariant))
                 .isEqualTo(alertText);
     }
-
-
 
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")
     public void iAssertThatWorldcheckWatchlistHasAlreadyBeenImportedAfterTheLastQaBuild() {

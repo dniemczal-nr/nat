@@ -2,7 +2,6 @@
 
 @Metro_Detection_AML
 @Metro_AML
-@test
 
 Feature: Test for AML detection
 
