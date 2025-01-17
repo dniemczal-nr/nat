@@ -8,7 +8,6 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
   Background:
     Given I open NetReveal Environment
 
-  @MStag
   Scenario Outline: Performing action Request to Match and assigning to supervisor
     When I log into NetReveal as "<user>"
     And I am on Main Menu
