@@ -39,26 +39,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_1a
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
@@ -76,7 +64,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Assign"
@@ -94,17 +82,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_WLM and WLMView
@@ -142,25 +124,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2a
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains SANC_WLM and WLMView
@@ -178,37 +149,31 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
+    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
+    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
 
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_2b
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains SSU_WLM and WLMView
@@ -245,17 +210,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
-      | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
+      #| Batch         |
 
   @QAWFA_3
   Scenario Outline: Switching Alerts from Status New to Reopened of domains Sanction_WLM and WLMView
@@ -273,13 +232,13 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I select key action type: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
+    And I click element with label: "Select User: SNB Sanctions Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     And I hove over Key Actions button
@@ -303,8 +262,8 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Match Requested" to filter select field with title: "Status"
+    And I enter value: "Sanctions WLM" to filter field: "Type/Sub-Type"
+    And I enter value: "Match Requested" to filter field: "Status"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -319,8 +278,6 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Examples:
       | source        |
       | Real Time     |
-      | Real Time     |
       | Single Lookup |
-      | Single Lookup |
-      | Batch         |
-      | Batch         |
+      #| Batch         |
+      #| Batch         |

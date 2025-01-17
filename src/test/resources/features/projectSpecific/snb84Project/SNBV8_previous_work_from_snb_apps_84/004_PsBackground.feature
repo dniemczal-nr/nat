@@ -22,7 +22,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "<Type>" to filter select field with title: "Type/Sub-Type"
+    And I enter value: "<Type>" to filter field: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
@@ -35,7 +35,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
       | Users             | Type           | GroupId                        | TestUser                                           |
       | opsinvestigator   | Operations WLM | Operations Investigation Group | Select User: SNB Ops Investigator Test User        |
       | opssupervisor     | Operations WLM | Operations Supervisory Group   | Select User: SNB Operations Supervisor Test User   |
-      | sanctinvestigator | Sanctions WLM  | Sanctions Investigation Group  | Select User: SNB Sanctions Investigator Test Users |
+      | sanctinvestigator | Sanctions WLM  | Sanctions Investigation Group  | Select User: SNB Sanctions Investigator Test User  |
       | sanctsupervisor   | Sanctions WLM  | Sanctions Supervisory Group    | Select User: SNB Sanctions Supervisor Test User    |
 
   @QAPersonal
