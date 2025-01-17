@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_054
-#  DEL-07 Chapter: 3.4.3.54
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 054 - Possible True Hit on Possible True Hit TF alert
 
   Background:
@@ -49,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 054 - Possible True Hit on Possible True Hit
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                            |
+      | 0108684_tf_l1_analyst_checker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Possible true hit on a Possible True Hit Alert (permission test, negative)
@@ -68,7 +65,6 @@ Feature: 05 TF Alert IC Workflows - 054 - Possible True Hit on Possible True Hit
     Examples:
       | user                                      |
       | 0108684_tf_l1_analyst_maker_1             |
-      | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |

@@ -3,10 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_053
-
-#  DEL-07 Chapter: 3.4.3.53
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L2 TF alert
 
   Background:
@@ -51,8 +47,8 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
     Then I assert that Alert status is "Under Investigation L2"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot Assign to L2 a To Be escalated to L2 TF Alert (permission test, negative)
@@ -72,7 +68,6 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

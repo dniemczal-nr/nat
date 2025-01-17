@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_051
-#  DEL-07 Chapter: 3.4.3.51
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 051 - Block L1 on an Assigned TF alert
 
   Background:

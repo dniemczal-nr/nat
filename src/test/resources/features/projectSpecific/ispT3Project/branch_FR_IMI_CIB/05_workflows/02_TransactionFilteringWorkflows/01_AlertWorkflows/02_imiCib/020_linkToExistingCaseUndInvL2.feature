@@ -3,14 +3,13 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_020
-#  DEL-07 Chapter: 3.4.3.20
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investigation L2 TF Alert
 
   Background:
     Given I open NetReveal Environment
 
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario: Prepare the case to be linked (transaction filtering)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -23,7 +22,6 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | Organization Unit | Shared                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation L2" on Case Details Page
-
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -47,7 +45,6 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Link to Existing Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
@@ -70,8 +67,8 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
     And I assert that Alert status is "Linked"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -92,7 +89,6 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

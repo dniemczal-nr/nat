@@ -46,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 061 - Propose Block L2 on Release Proposed L
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                             |
+      | 0108684_tf_l2_fiuac_ho_checker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Propose Block L2 on an Release Proposed L2 (M) Alert (permission test, negative)
@@ -68,7 +68,6 @@ Feature: 05 TF Alert IC Workflows - 061 - Propose Block L2 on Release Proposed L
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |
-      | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |
       | 0108684_tf_l1_local_aml_officer_maker_1   |
@@ -82,4 +81,3 @@ Feature: 05 TF Alert IC Workflows - 061 - Propose Block L2 on Release Proposed L
       | 0108684_tf_compliance_audit_1             |
       | 0108684_tf_qa_team_1                      |
       | 0108684_tf_competence_center_manager_1    |
-

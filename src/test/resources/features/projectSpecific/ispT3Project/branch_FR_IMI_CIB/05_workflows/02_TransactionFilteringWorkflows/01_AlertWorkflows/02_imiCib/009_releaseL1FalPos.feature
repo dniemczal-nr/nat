@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_009
-#  DEL-07 Chapter: 3.4.3.9
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 009 - Release L1 on False Positive TF alert
 
   Background:
@@ -35,7 +32,6 @@ Feature: 05 TF Alert IC Workflows - 009 - Release L1 on False Positive TF alert
     Then I assert that Alert status is "Released L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Release L1 action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
@@ -60,9 +56,8 @@ Feature: 05 TF Alert IC Workflows - 009 - Release L1 on False Positive TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
-
+      | user                            |
+      | 0108684_tf_l1_analyst_checker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Release L1 on an Assigned Alert (permission test, negative)
@@ -80,7 +75,6 @@ Feature: 05 TF Alert IC Workflows - 009 - Release L1 on False Positive TF alert
     Examples:
       | user                                      |
       | 0108684_tf_l1_analyst_maker_1             |
-      | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |

@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_037
-#  DEL-07 Chapter: 3.4.3.37
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 037 - Link to Existing Case on Possible True Hit L3 From L1 TF Alert
 
   Background:
@@ -68,8 +65,8 @@ Feature: 05 TF Alert IC Workflows - 037 - Link to Existing Case on Possible True
     And I assert that Alert status is "Linked"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to Existing case on an Possible True Hit L3 From L1 Alert (permission test, negative)
@@ -89,7 +86,6 @@ Feature: 05 TF Alert IC Workflows - 037 - Link to Existing Case on Possible True
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

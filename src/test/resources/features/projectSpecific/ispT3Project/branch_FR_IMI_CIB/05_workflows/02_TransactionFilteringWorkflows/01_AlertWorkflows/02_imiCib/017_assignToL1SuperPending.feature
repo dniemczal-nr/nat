@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_017
-#  DEL-07 Chapter: 3.4.3.17
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF alert
 
   Background:
@@ -26,13 +23,12 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L1 supervisor" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
-
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Assign to L1 supervisor action with a user with sufficient permissions (permission test)
@@ -48,14 +44,14 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                       |
+      | 0108684_tf_l1_supervisor_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Assign to L1 Supervisor on Pending alert
@@ -74,7 +70,6 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | user                                      |
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
-      | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |

@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_042
-#  DEL-07 Chapter: 3.4.3.42
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 042 - Link to Current Case on Pending L3 From L1 TF Alert
 
   Background:
@@ -69,8 +66,8 @@ Feature: 05 TF Alert IC Workflows - 042 - Link to Current Case on Pending L3 Fro
     And I assert that Alert status is "Linked"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to Current case on an Pending L3 From L1 Alert (permission test, negative)
@@ -90,7 +87,6 @@ Feature: 05 TF Alert IC Workflows - 042 - Link to Current Case on Pending L3 Fro
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_019
-#  DEL-07 Chapter: 3.4.3.19
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigation L2 TF Alert
 
   Background:
@@ -37,7 +34,6 @@ Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigatio
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Link to new Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
@@ -65,9 +61,8 @@ Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigatio
     And I assert that Alert status is "Linked"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
-
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to New Case on an Under Investigation L2 Alert (permission test, negative)
@@ -87,7 +82,6 @@ Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigatio
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

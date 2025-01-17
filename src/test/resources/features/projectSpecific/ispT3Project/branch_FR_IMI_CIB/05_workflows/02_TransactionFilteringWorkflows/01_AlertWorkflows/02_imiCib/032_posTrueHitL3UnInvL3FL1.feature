@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_032
-#  DEL-07 Chapter: 3.4.3.32
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 032 - Possible True Hit L3 on an Under Investigation L3 From L1 TF alert
 
   Background:
@@ -48,8 +45,8 @@ Feature: 05 TF Alert IC Workflows - 032 - Possible True Hit L3 on an Under Inves
     Then I assert that Alert status is "Possible True Hit L3 From L1"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                                    |
+      | 0108684_tf_l1_local_aml_officer_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform False Positive L3 on an Under Investigation L3 From L1 TF Alert (permission test, negative)
@@ -73,7 +70,6 @@ Feature: 05 TF Alert IC Workflows - 032 - Possible True Hit L3 on an Under Inves
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |
-      | 0108684_tf_l1_local_aml_officer_maker_1   |
       | 0108684_tf_l1_local_aml_officer_checker_1 |
       | 0108684_tf_l3_aml_function_1              |
       | tf_first_level_control_1                  |

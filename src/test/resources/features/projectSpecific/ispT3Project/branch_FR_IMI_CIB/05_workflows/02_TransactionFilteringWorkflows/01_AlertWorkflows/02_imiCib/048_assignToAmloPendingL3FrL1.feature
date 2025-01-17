@@ -3,10 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_048
-
-#  DEL-07 Chapter: 3.4.3.48
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1 TF alert
 
   Background:
@@ -51,8 +47,9 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
     Then I assert that Alert status is "Under Investigation AMLO From L1"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                                      |
+      | 0108684_tf_l1_local_aml_officer_checker_1 |
+      | 0108684_tf_l3_aml_function_1              |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot Assign to AMLO a Possible True Hit L3 From L1 TF Alert (permission test, negative)
@@ -77,8 +74,6 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |
       | 0108684_tf_l1_local_aml_officer_maker_1   |
-      | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
       | tf_first_level_control_1                  |
       | tf_second_level_control_1                 |
       | tf_third_level_control_1                  |

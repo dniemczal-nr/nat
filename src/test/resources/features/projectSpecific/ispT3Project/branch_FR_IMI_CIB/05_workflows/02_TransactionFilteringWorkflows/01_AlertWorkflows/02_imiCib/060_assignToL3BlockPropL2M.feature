@@ -23,7 +23,7 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | Status          | Block Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L3" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l%aml_function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation L3"
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -42,13 +42,14 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | Status          | Block Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L3" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l%aml_function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation L3"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                             |
+      | 0108684_tf_l2_fiuac_ho_checker_1 |
+      | 0108684_tf_l3_aml_function_1     |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot Assign to L3 a Block Proposed L2 (M) TF Alert (permission test, negative)
@@ -69,12 +70,10 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |
-      | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |
       | 0108684_tf_l1_local_aml_officer_maker_1   |
       | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
       | tf_first_level_control_1                  |
       | tf_second_level_control_1                 |
       | tf_third_level_control_1                  |

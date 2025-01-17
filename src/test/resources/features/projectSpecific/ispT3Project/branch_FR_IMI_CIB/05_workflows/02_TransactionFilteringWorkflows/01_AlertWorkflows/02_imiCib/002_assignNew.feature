@@ -70,7 +70,6 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
 
     Examples:
       | user                                      |
-      | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |

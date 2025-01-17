@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_002
-#  DEL-07 Chapter: 3.4.3.3
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 003 - Assign to me a new TF alert
 
   Background:
@@ -66,7 +63,6 @@ Feature: 05 TF Alert IC Workflows - 003 - Assign to me a new TF alert
 
     Examples:
       | user                                      |
-      | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
       | 0108684_tf_l2_fiuac_ho_maker_1            |

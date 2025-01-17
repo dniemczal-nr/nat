@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_014
-#  DEL-07 Chapter: 3.4.3.14
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
 
   Background:
@@ -30,7 +27,6 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
     Then I assert that Alert status is "Pending"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
-
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Reopen action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
@@ -49,9 +45,8 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
     Then I assert that Alert status is "Pending"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
-
+      | user                 |
+      | 0108684_tf_qa_team_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform alert Reopen on a QA Review TF Alert (permission test, negative)
@@ -84,6 +79,4 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
       | tf_governance 2                           |
       | tf_compliance_audit_1                     |
       | 0108684_tf_compliance_audit_1             |
-      | 0108684_tf_qa_team_1                      |
       | 0108684_tf_competence_center_manager_1    |
-

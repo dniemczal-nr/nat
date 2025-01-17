@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_025
-#  DEL-07 Chapter: 3.4.3.25
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
 
   Background:
@@ -48,8 +45,8 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
     Then I assert that Alert status is "Under Investigation L2"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                           |
+      | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Unlink on a Linked TF Alert (permission test, negative)
@@ -69,7 +66,6 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
       | 0108684_tf_l1_analyst_maker_1             |
       | 0108684_tf_l1_analyst_checker_1           |
       | 0108684_tf_l1_supervisor_1                |
-      | 0108684_tf_l2_fiuac_ho_maker_1            |
       | 0108684_tf_l2_fiuac_ho_checker_1          |
       | 0108684_tf_l2_local_analyst_maker_1       |
       | 0108684_tf_l2_local_aml_officer_checker_1 |

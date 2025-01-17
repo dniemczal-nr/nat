@@ -3,9 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_008
-#  DEL-07 Chapter: 3.4.3.8
-# Can be done by TF L1 Analyst Maker
-
 Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
 
   Background:
@@ -52,19 +49,38 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
     Then I assert that Alert status is "<status>"
 
     Examples:
-      | user                             | status                    |
-      | 0108684_tf_l1_analyst_maker_1    | New                       |
-      | 0108684_tf_l1_analyst_checker_1  | Assigned                  |
-      | 0108684_tf_l2_fiuac_ho_maker_1   | Possible True Hit         |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | False Positive            |
-      | 0108684_tf_l1_analyst_maker_1    | Pending                   |
-      | 0108684_tf_l1_analyst_checker_1  | Under Investigation L1    |
-      | 0108684_tf_l2_fiuac_ho_maker_1   | QA Review (WLM TF)        |
-      | 0108684_tf_l1_supervisor_1       | QA Review (WLM TF) (M)    |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | QA Review (WLM TF) (L2)   |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | To Be Escalated To L2     |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | To Be Escalated To L2 (S) |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | Under Investigation L2    |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | Block Proposed L2 (M)     |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | Block Investigation L2    |
-      | 0108684_tf_l2_fiuac_ho_checker_1 | Release Proposed L2 (M)   |
+      | user                                      | status                            |
+      | 0108684_tf_l1_analyst_maker_1             | New                               |
+      | 0108684_tf_l1_analyst_maker_1             | Assigned                          |
+      | 0108684_tf_l1_analyst_checker_1           | Pending                           |
+      | 0108684_tf_l1_supervisor_1                | Pending Review L3 (C) (FL2)       |
+      | 0108684_tf_l2_fiuac_ho_maker_1            | Block Investigation AMLO From L1  |
+      | 0108684_tf_l2_fiuac_ho_checker_1          | Block Investigation L3            |
+      | 0108684_tf_l1_local_aml_officer_maker_1   | Pending L3 From L1                |
+      | 0108684_tf_l1_local_aml_officer_checker_1 | Release Proposed L2 (M)           |
+      | 0108684_tf_l3_aml_function_1              | Under Investigation L1            |
+      | 0108684_tf_l1_analyst_maker_1             | Linked                            |
+      | 0108684_tf_l1_analyst_checker_1           | QA Review (WLM TF)                |
+      | 0108684_tf_l1_supervisor_1                | QA Review (WLM TF) (M)            |
+      | 0108684_tf_l2_fiuac_ho_maker_1            | QA Review (WLM TF) (AMLO)         |
+      | 0108684_tf_l2_fiuac_ho_checker_1          | QA Review (WLM TF) (L2)           |
+      | 0108684_tf_l1_local_aml_officer_maker_1   | QA Review (WLM TF) (L3)           |
+      | 0108684_tf_l1_local_aml_officer_checker_1 | QA Review (WLM TF) (L3 From L1)   |
+      | 0108684_tf_l3_aml_function_1              | To Be Escalated To L2             |
+      | 0108684_tf_l1_analyst_maker_1             | To Be Escalated From L1 To L3     |
+      | 0108684_tf_l1_analyst_checker_1           | To Be Escalated To L2 (S)         |
+      | 0108684_tf_l1_supervisor_1                | Under Investigation L2            |
+      | 0108684_tf_l2_fiuac_ho_maker_1            | Under Investigation L3 From L1    |
+      | 0108684_tf_l2_fiuac_ho_checker_1          | Under Investigation L3 (M) (FL 2) |
+      | 0108684_tf_l1_local_aml_officer_maker_1   | Under Investigation AMLO From L1  |
+      | 0108684_tf_l1_local_aml_officer_checker_1 | Under Investigation AMLO From L3  |
+      | 0108684_tf_l3_aml_function_1              | False Positive                    |
+      | 0108684_tf_l1_analyst_maker_1             | False Positive L3 From L1         |
+      | 0108684_tf_l1_analyst_checker_1           | False Positive L3 (M) (FL 2)      |
+      | 0108684_tf_l1_supervisor_1                | Possible True Hit                 |
+      | 0108684_tf_l2_fiuac_ho_maker_1            | Possible True Hit L3 From L1      |
+      | 0108684_tf_l2_fiuac_ho_checker_1          | Possible True Hit L3 (M)          |
+      | 0108684_tf_l1_local_aml_officer_maker_1   | Block Proposed L2 (M)             |
+      | 0108684_tf_l1_local_aml_officer_checker_1 | Block Proposed L2 (C)             |
+      | 0108684_tf_l3_aml_function_1              | To Be Escalated To L3             |
+     
