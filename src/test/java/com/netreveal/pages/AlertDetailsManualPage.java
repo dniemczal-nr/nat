@@ -826,7 +826,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
 
-    @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
+    @FindBy(xpath = "//textarea[contains(@id, 'SNB_WLM_Comment')]")
     private WebElement eimCommentField;
 
     @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
