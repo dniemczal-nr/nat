@@ -726,6 +726,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
     private WebElement firstUserFromList;
 
+    @FindBy(xpath = "//tr[contains(@id, 'Results_2row0')]//a")
+    private WebElement firstUserFromListInvOnly;
+
+    @FindBy(xpath = "//tr[contains(@id, 'Results_2row0')]//a")
+    private WebElement firstUserFromListSupOnly;
+
     @FindBy(xpath = "//span[contains(text(), 'System User')]")
     private WebElement systemUser;
 
@@ -816,6 +822,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
+
+    @FindBy(xpath = "//input[contains(@id,'EIM_WLM_searchEIMUser')]")
+    private WebElement searchEimUserInputInvOnly;
 
     @FindBy(xpath = "//a[contains(@id,'Search')]")
     private WebElement searchEimUserButton;
@@ -2994,6 +3003,28 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchEimUserButton);
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUserFromList);
+    }
+
+    public void searchForUserAndGroupToAssignToInvOnly(String user, String group) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        Select groupDropdown = new Select(inGroupDropdown);
+        groupDropdown.selectByVisibleText(group);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromListInvOnly);
+    }
+
+    public void searchForUserAndGroupToAssignToSupOnly(String user, String group) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        Select groupDropdown = new Select(inGroupDropdown);
+        groupDropdown.selectByVisibleText(group);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstUserFromListSupOnly);
     }
 
     public void leaveAndSaveComment() {

@@ -25,7 +25,8 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Match" on Alert Details Page
-    #And I add and save comment on the Reason and Comment page
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
@@ -44,6 +45,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
     When I select key action "Reopen" on Alert Details Page
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Investigator Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Reopened" on Alert Details Page
     And I logout
@@ -61,6 +63,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request Info" on Alert Details Page
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Investigator Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
     And I navigate to Alert Management on Alert Details Page
@@ -91,6 +94,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I select key action "Info Received" on Alert Details Page
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Investigator Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Reopened" on Alert Details Page
     When I navigate to Alert Management on Alert Details Page
