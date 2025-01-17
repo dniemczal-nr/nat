@@ -8,21 +8,28 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
   Background:
     Given I open NetReveal Environment
 
+  @MStag
   Scenario Outline: Performing action Request to Match and assigning to supervisor
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value          |
-      | Type/Sub-Type   | Operations WLM |
-      | Date From       | 01/01/2000     |
-      | Active/Inactive | Active         |
-      | Status          | New            |
+      | field             | value          |
+      | Type/Sub-Type     | Operations WLM |
+      | Date From         | 01/01/2000     |
+      | Assignment Status | Unassigned     |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Match" on Alert Details Page
+    And I enter value: "<assignToUser>" to text field: "USER_NAME"
+    And I select value: "<group>" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "SNB_EIM_AlertUserNameResults" in section id: "SNB_EIM_MatchingUserResults_2"
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I select key action "Assign" on Alert Details Page
     And I search and select for "<assignedToUserToSearch>" user in "Operations Supervisory Group" group on the Search EIM User Page
@@ -32,8 +39,8 @@ Feature: SNBV8-1744 - Remove Assign action after Escalate to Sanction is perform
     And I logout
 
     Examples:
-      | user            | assignedToUserToSearch     | assignedToUser                      |
-      | opsinvestigator | SNB Operations Supervisor* | SNB Operations Supervisor Test User |
+      | user            | assignedToUserToSearch     | assignedToUser                      | assignToUser | group                        |
+      | opsinvestigator | SNB Operations Supervisor* | SNB Operations Supervisor Test User | System User  | Operations Supervisory Group |
 
 
   Scenario Outline: Escalating to sanctions
