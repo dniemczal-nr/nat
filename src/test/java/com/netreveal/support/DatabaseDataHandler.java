@@ -594,7 +594,7 @@ public class DatabaseDataHandler {
     public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+        String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
                 + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
