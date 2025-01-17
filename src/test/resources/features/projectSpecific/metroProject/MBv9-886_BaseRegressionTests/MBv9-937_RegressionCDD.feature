@@ -2,6 +2,7 @@
 
 @MetroBaseRegression
 @MetroBaseRegression_CDD
+@Metro_CDD
   # Grouping tickets
 @MBv9-886
 @MBv9-1144

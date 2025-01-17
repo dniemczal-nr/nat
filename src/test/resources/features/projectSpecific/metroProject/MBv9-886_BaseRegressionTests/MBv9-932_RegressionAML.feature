@@ -2,6 +2,7 @@
 
 @MetroBaseRegression
 @MetroBaseRegression_AML
+@Metro_AML
   # Grouping tickets
 @MBv9-886
 @MBv9-1144

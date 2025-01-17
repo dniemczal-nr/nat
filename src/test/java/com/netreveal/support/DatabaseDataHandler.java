@@ -564,6 +564,42 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
+    public int getTransactionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
+        String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
+        String query = String.format("select count(*) from v_sm_transactions v \n"
+                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
+                + "where v.source_txn_unique_id like '%s'", whereVariable);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
+    public int getDetectionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
+        String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
+        String query = String.format("select count(*)\n"
+                + "from smbd_detection sd where VIEW_ID like '%s'", whereVariable);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
+    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(String scenarioName,
+                                                                                       String scenarioVariant) {
+        String firstReason = "%" + scenarioName + "%";
+        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
+    public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
+        String firstReason = "%" + scenarioName + "%";
+        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        String query = String.format("SELECT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
+    }
+
     public int getNotSuccessfulSmbdRecords() {
         String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
         netRevealDatabase.loadQueryResultSet(queryToCurrentDate);

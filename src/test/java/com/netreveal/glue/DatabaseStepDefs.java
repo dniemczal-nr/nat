@@ -96,6 +96,56 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
+    @Then("I assert that there are at least one detection for scenario name {string} with variant {string}")
+    public void iAssertThatThereAreAtLeastOneDetectionForScenarioNameWithVariant(String scenarioName,
+                                                                                 String scenarioVariant) {
+        //smbd_detection table
+        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isAtLeast(1);
+    }
+
+    @Then("I assert that there are no detection for scenario name {string} with variant {string}")
+    public void iAssertThatThereAreNoDetectionForScenarioNameWithVariant(String scenarioName,
+                                                                                 String scenarioVariant) {
+        //smbd_detection table
+        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isEqualTo(0);
+    }
+
+    @Then("I assert that there are at least one transaction for scenario name {string} with variant {string}")
+    public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String scenarioName,
+                                                                                 String scenarioVariant) {
+        //v_sm_transactions table
+        assertThat(databaseDataHandler.getTransactionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isAtLeast(1);
+    }
+
+    @Then("I assert that alert is generated for scenario name {string} with variant {string} and customer")
+    public void iAssertThatAlertIsGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
+                                                                                 String scenarioVariant) {
+        //alert_header table
+        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isAtLeast(1);
+    }
+
+    @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")
+    public void iAssertThatAlertIsNotGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
+                                                                                 String scenarioVariant) {
+        //alert_header table
+        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isEqualTo(0);
+    }
+
+    @Then("I assert that alert text for scenario name {string} with variant {string} is {string}")
+    public void iAssertThatAlertTextForScenarioNameWithVariantIs(String scenarioName, String scenarioVariant,
+                                                                 String alertText) {
+        //alert_header table
+        assertThat(databaseDataHandler.getAlertTextForScenarioNameAndVariant(scenarioName, scenarioVariant))
+                .isEqualTo(alertText);
+    }
+
+
+
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")
     public void iAssertThatWorldcheckWatchlistHasAlreadyBeenImportedAfterTheLastQaBuild() {
         String qaBuildDate = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
