@@ -1,4 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@NGTM-10078" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+@testKW
 
 Feature: Validate the navigations of Netreveal application
 
