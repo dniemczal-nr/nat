@@ -22,27 +22,26 @@ Feature: Check if Ad Hoc Lookup works properly
     Examples:
       | data source | fields:values                                            |
       # Operations WLM
-      | Subject     | delta_record_flag:Y,subject_name:Silvana Mühle MBA.      |
-      | Subject     | delta_record_flag:Y,subject_name:Marie Jones-Bull      Y |
-      | Subject     | delta_record_flag:Y,subject_name:Artur Ditschlerin B.Eng. |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_national_id:02921353655920 |
-      | Subject     | delta_record_flag:Y,subject_national_id:18984849451035   |
+      | Subject     | delta_record_flag:Y,subject_name:Pat Short               |
+      | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
+      | Subject     | delta_record_flag:Y,subject_name:Steven Adamson          |
+      | Subject     | delta_record_flag:Y,company_registration:AML-30092022    |
       # SAMA
-      | Subject     | delta_record_flag:Y,subject_name:Bethan Kent-Byrne       |
-      | Subject     | delta_record_flag:Y,subject_name:Mandy Davies-Shaw       |
-      | Subject     | delta_record_flag:Y,subject_name:Terence Saunders	       |
-      | Subject     | delta_record_flag:Y,subject_national_id:56435            |
-      | Subject     | delta_record_flag:Y,subject_national_id:56446            |
+      | Subject     | delta_record_flag:Y,subject_name:John White              |
+      | Subject     | delta_record_flag:Y,company_registration:SAMA-30092022   |
+      | Subject     | delta_record_flag:Y,subject_name:Arthur Stewardson       |
+      | Subject     | delta_record_flag:Y,subject_name:Tom Alexson           Y |
+      | Subject     | delta_record_flag:Y,subject_name:Jon Snow                |
       # SSU
-      | Subject     | delta_record_flag:Y,subject_name:Dr. Derek West          |
-      | Subject     | delta_record_flag:Y,subject_name:Eric Kambs-Tröst        |
-      | Subject     | delta_record_flag:Y,subject_name:pani Nela Pachla        |
-      | Subject     | delta_record_flag:Y,subject_national_id:09752484788943   |
-      | Subject     | delta_record_flag:Y,subject_national_id:57243559678517   |
+      | Subject     | delta_record_flag:Y,subject_name:Mary White              |
+      | Subject     | delta_record_flag:Y,company_registration:SSU-30092022    |
+      | Subject     | delta_record_flag:Y,company_registration:23535745        |
+      | Subject     | delta_record_flag:Y,subject_name:David Alexson           |
+      | Subject     | delta_record_flag:Y,subject_name:Henry Adamson         Y |
       # Sanctions - first Operations WLM, but replaced as Escalated to Sanctions
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
-      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA Y |
+      | Subject     | delta_record_flag:Y,subject_name:Archie Manson           |
+      | Subject     | delta_record_flag:Y,subject_name:EUZKADI TA ASKATASUNA   |
+      | Subject     | delta_record_flag:Y,company_registration:1234567         |
+      | Subject     | delta_record_flag:Y,subject_name:David Copperfield       |
+      | Subject     | delta_record_flag:Y,subject_name:Alfred Mayers           |
+      | Subject     | delta_record_flag:Y,subject_name:George Adamson        Y |
