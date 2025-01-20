@@ -20,10 +20,10 @@ Feature: 182 Smbd Zeppelin regression
       | FIOTkzMTQ4ZDIxMzQzYWY4ZWE5MmQ5ZDlkN@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | FIOTkzMTQ4ZDIxMzQzYWY4ZWE5MmQ5ZDlkN      |
     Then I assert that Zeppelin table row is correct:
       | Profile Key                                                                        | col1 | col2 |
-      | FIMDNhMzY0ODIzYTU5ZGU3YjJmMzcxZDZmOGYwNm@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 8    | 268  |
-      | FIMDg2ODZlMTk4OGM2OGEzOWIwNDhlMzE5ZDQzZj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 4    | 75   |
-      | FIOGE2MWZiMDVjNWI5ODUwYzYzZmVhZDczM@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 4    | 75   |
-      | FIOTkzMTQ4ZDIxMzQzYWY4ZWE5MmQ5ZDlkN@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 8    | 268  |
+      | FIMDNhMzY0ODIzYTU5ZGU3YjJmMzcxZDZmOGYwNm@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 8    | 268.0  |
+      | FIMDg2ODZlMTk4OGM2OGEzOWIwNDhlMzE5ZDQzZj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | 4    | 75.0   |
+      | FIOGE2MWZiMDVjNWI5ODUwYzYzZmVhZDczM@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 4    | 75.0   |
+      | FIOTkzMTQ4ZDIxMzQzYWY4ZWE5MmQ5ZDlkN@@Customer_Client@@FI_SUSPICIOUS_ACTIVITY       | 8    | 268.0  |
     And I assert that Zeppelin table row is correct:
       | Profile Key                                                                        | col1 | col2 |
       | FIM2ZhMmE5MzY1YzViYzEyNTVlZjdhZGEyN2FiYj@@Customer_Account@@FI_SUSPICIOUS_ACTIVITY | SA   |      |
