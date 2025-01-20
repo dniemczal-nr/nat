@@ -8,17 +8,17 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
+   Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Date From       | 01/01/2000      |
-      | Type/Sub Type   | Operations WLM  |
-      | Active/Inactive | Active          |
-      | Status          | New             |
+      | field           | value          |
+      | Date From       | 01/01/2000     |
+      | Type/Sub Type   | Operations WLM |
+      | Active/Inactive | Active         |
+      | Status          | New            |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
@@ -26,7 +26,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Close Requested" on Alert Details Page
     And I logout
@@ -50,7 +50,7 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             |  username2                 | assignedToUser2                     | group1                         | group2                       |
+      | user1           | user2         | username1             | username2                  | assignedToUser2                     | group1                         | group2                       |
       | opsinvestigator | opssupervisor | SNB Ops Investigator* | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
 
   @SNBv8_1900_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveMatched
@@ -60,11 +60,11 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Date From       | 01/01/2000      |
-      | Type/Sub Type   | SSU WLM         |
-      | Active/Inactive | Active          |
-      | Status          | New             |
+      | field           | value      |
+      | Date From       | 01/01/2000 |
+      | Type/Sub Type   | SSU WLM    |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
@@ -72,6 +72,8 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Match" on Alert Details Page
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I logout
 
@@ -95,21 +97,21 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             |  username2      | assignedToUser2          | group1                  | group2                |
+      | user1           | user2         | username1             | username2       | assignedToUser2          | group1                  | group2                |
       | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group |
 
   @SNBv8_1900_MakeReportedMatchedAndClosedStatusOfWLMAlertInactiveReported
-  Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
+    Scenario Outline: Make Reported, Matched and Closed status of WLM alert Inactive
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value           |
-      | Date From       | 01/01/2000      |
-      | Type/Sub Type   | SSU WLM  |
-      | Active/Inactive | Active          |
-      | Status          | New             |
+      | field           | value      |
+      | Date From       | 01/01/2000 |
+      | Type/Sub Type   | SSU WLM    |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page
@@ -117,6 +119,8 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Match" on Alert Details Page
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I logout
 
@@ -140,5 +144,5 @@ Feature: SNBV8-1909 - Make Reported, Matched and Closed status of WLM alert Inac
     And I logout
 
     Examples:
-      | user1           | user2         | username1             |  username2      | assignedToUser2          | group1                  | group2                |
+      | user1           | user2         | username1             | username2       | assignedToUser2          | group1                  | group2                |
       | ssuinvestigator | ssusupervisor | SNB SSU Investigator* | SSU Supervisor* | SSU Supervisor Test User | SSU Investigation Group | SSU Supervisory Group |

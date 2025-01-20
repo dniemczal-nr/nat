@@ -2405,6 +2405,18 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
     }
 
+    @When("I search and select for \"(.*)\" user in \"(.*)\" group on the Search EIM User Page Investigator Only$")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPageInvOnly(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserAndGroupToAssignToInvOnly(user, group);
+    }
+
+    @When("I search and select for \"(.*)\" user in \"(.*)\" group on the Search EIM User Page Supervisor Only$")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPageSupOnly(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserAndGroupToAssignToSupOnly(user, group);
+    }
+
     @When("I add and save comment on the Reason and Comment page")
     public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
