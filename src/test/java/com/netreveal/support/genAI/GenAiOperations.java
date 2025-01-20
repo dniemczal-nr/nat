@@ -7,7 +7,7 @@ import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.genAI.chatCooperationStrategies.ChatCooperationStrategy;
-import com.netreveal.support.genAI.chatCooperationStrategies.WorkWithCsvFileStrategy;
+import com.netreveal.support.genAI.chatCooperationStrategies.WorkWithTxtFileStrategy;
 import com.netreveal.support.genAI.support.DocOperations;
 
 import java.io.*;
@@ -17,10 +17,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 /**
  * So far, class to use any strategy to work using chat.
+ *
  * @author Bartosz Galazka (Poznan Office)
  */
 public class GenAiOperations {
@@ -48,20 +48,35 @@ public class GenAiOperations {
     public void interpretChecksConditionsAndAddItToCsv() {
         GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
-        LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputCsv
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedDeltaChecks
                 = testDataHandler.parseFileWithHeadersToMap(
                 "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection",
                 "WlmDeltaChecks.csv", ";", "CDID");
+
+        String sourcePath = "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection";
+        String sourceFileName = "expectedResults.txt";
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputTxt
+                = testDataHandler.parseFileWithHeadersToMap(sourcePath, sourceFileName, "|", "SubjectId");
         //while (mappedInputCsv.)
         //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
         //      "tescik22.txt");
-        WorkWithCsvFileStrategy workWithCsvFileStrategy = new WorkWithCsvFileStrategy();
-        workWithCsvFileStrategy.setGenAiChat(genAiChat);
-        workWithCsvFileStrategy.setMappedCsvInput(mappedInputCsv);
-        BiConsumer<String, LinkedHashMap<String, String>> addColumnBasedOnChatAnalysisOfAnotherOne
-                = workWithCsvFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
-        workWithCsvFileStrategy.readCsvMappedDataRowByRowAndDoSomething(addColumnBasedOnChatAnalysisOfAnotherOne);
-
+        WorkWithTxtFileStrategy workWithTxtFileStrategy = new WorkWithTxtFileStrategy();
+        workWithTxtFileStrategy.setGenAiChat(genAiChat);
+        workWithTxtFileStrategy.setMappedTxtInput(mappedInputTxt);
+        workWithTxtFileStrategy.setContextForGenAiChat("You help me to analyze some single row data  "
+                + " in one column and change it to another data. I give you task and value on the and of the task "
+                + " and you give me only changed value. No additional white chars like new line char or space char");
+        workWithTxtFileStrategy.setCurrentPrompt("I will give you a value. If the value is 'find_me' change it to "
+                + "'I_FOUND_YOU'. If not - change it to 'SUCCESS' "
+                + " Return the new value without any additional text, pure new text. E.g. you get value 'xd' "
+                + "you have to return 'SUCCESS'. This is the value: ");
+        workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
+        workWithTxtFileStrategy.setNewColumnNameToAdd("result");
+        BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
+                = workWithTxtFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
+        workWithTxtFileStrategy.readTxtMappedDataRowByRowAndDoSomething(whatToDoWithMappedTxt);
+        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedInputTxt, "|", true);
+        testDataHandler.createNewFile(sourcePath, sourceFileName, newFileContent);
     }
 
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();

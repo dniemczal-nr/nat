@@ -23,9 +23,10 @@ public class GenAiStepDefs {
         //genAiRealTimeChat.chatWithGenAi(contextMessage, );
     }
 
-    @When("I test genAI to operate on csv")
+    @When("I test genAI to operate on txt")
     public void iTest() throws IOException {
         genAiOperations = GenAiOperations.getInstance();
-        genAiOperations.justTest();
+        //genAiOperations.justTest();
+        genAiOperations.interpretChecksConditionsAndAddItToCsv();
     }
 }

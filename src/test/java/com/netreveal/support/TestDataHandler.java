@@ -1020,14 +1020,9 @@ public class TestDataHandler {
             }
 
         } else {
-            throw new RuntimeException("File with expected results does not contain same SubjectIds and their order as" +
-                    "source CUSTOMERS file");
+            throw new RuntimeException("File with expected results does not contain same SubjectIds and their order as"
+                    + "source CUSTOMERS file");
         }
-
-
-        List<String> subjectIdListFromFileUploadedByBatch = getListOfCustomersIdsFromCustomersFile(customersFileName);
-
-        List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
 
         StringBuilder message = new StringBuilder("===== VERIFICATION TEST OF DB DATA FOR BATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
@@ -1041,6 +1036,9 @@ public class TestDataHandler {
 
         boolean verificationResult = true;
         List<AlertCheckEntry> alertCheckEntriesWithSameSubjectId;
+
+        List<String> subjectIdListFromFileUploadedByBatch = getListOfCustomersIdsFromCustomersFile(customersFileName);
+        List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
 
         for (String currentSubjectId : subjectIdListFromFileUploadedByBatch) {
             List<String> currentAllMatchDataList = new ArrayList<>();
@@ -1627,6 +1625,7 @@ public class TestDataHandler {
                                                                                           String fileName,
                                                                                           String separator,
                                                                                           String fileRowIdName) {
+        separator = separator.equals("|") ? "\\|" : separator;
         String fullPath = localPath + File.separator + fileName;
         File file = new File(fullPath);
         LinkedHashMap<String, LinkedHashMap<String, String>> resultMap = new LinkedHashMap<>();

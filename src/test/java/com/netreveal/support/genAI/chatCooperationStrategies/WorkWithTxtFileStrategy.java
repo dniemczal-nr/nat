@@ -1,9 +1,9 @@
 package com.netreveal.support.genAI.chatCooperationStrategies;
 
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 
 import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.function.BiConsumer;
 
 /**
@@ -13,9 +13,9 @@ import java.util.function.BiConsumer;
  *
  * @author Bartosz Galazka (Poznan Office)
  */
-public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
+public class WorkWithTxtFileStrategy extends ChatCooperationStrategy {
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
-    private LinkedHashMap<String, LinkedHashMap<String, String>> mappedCsvInput = new LinkedHashMap<>();
+    private LinkedHashMap<String, LinkedHashMap<String, String>> mappedTxtInput = new LinkedHashMap<>();
     private LinkedHashMap<String, String> currentRowData = new LinkedHashMap<>();
     private String currentlyAnalyzedColumnName = null;
     private String newColumnNameToAdd = null;
@@ -27,18 +27,18 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
      * Use this method first to set CSV data to work within this object.
      * This is necessary before calling any other methods in this class.
      *
-     * @param mappedCsvInput - A LinkedHashMap returned by e.g. parseFileWithHeadersToMap() in TestDataHandler class.
+     * @param mappedTxtInput - A LinkedHashMap returned by e.g. parseFileWithHeadersToMap() in TestDataHandler class.
      */
-    public void setMappedCsvInput(LinkedHashMap<String, LinkedHashMap<String, String>> mappedCsvInput) {
-        this.mappedCsvInput = mappedCsvInput;
+    public void setMappedTxtInput(LinkedHashMap<String, LinkedHashMap<String, String>> mappedTxtInput) {
+        this.mappedTxtInput = mappedTxtInput;
     }
 
     //w innej klasie zmieniam csv-ke wejsciową na mapę i z niej biore jeden row -> przekazuje do strategy tutaj -> tutaj operuje
     // na tym row - tutaj moge brac dowolną wartosc kolumny i przetwarzac jako message dla lub od czata,
     // doklejac nowe kolumny powstale z odpowiedzi czata i jej obrobki
 
-    private void addOrOverrideRowDataInMappedCsv(String rowId, LinkedHashMap<String, String> newRowData) {
-        mappedCsvInput.put(rowId, newRowData);
+    private void addOrOverrideRowDataInMappedTxt(String rowId, LinkedHashMap<String, String> newRowData) {
+        mappedTxtInput.put(rowId, newRowData);
     }
 
     private void addOrOverrideColumnDataInRowInUse(String columnName, String columnValue) {
@@ -47,7 +47,7 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
 
     private String getSpecifiedColumnDataFromRowInUse(String columnName) {
         if (currentRowData.get(columnName) != null) {
-            return currentRowData.get(rowIdInUse);
+            return currentRowData.get(columnName);
         } else {
             throw new RuntimeException("getSpecifiedColumnDataFromRowInUse() -> such column name does NOT exists!");
         }
@@ -97,17 +97,17 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
         String columnValue = getSpecifiedColumnDataFromRowInUse(columnName);
         UserMessage userMessage = new UserMessage();
         userMessage.setTaskMessageWhatToDoWithTheValue(message, columnValue);
-        return genAiChat.sendMessageAndGetResponse(userMessage.getFullTaskMessage());
+        return genAiChat.sendMessageAndGetResponse(userMessage.getFullTaskMessage()).trim();
     }
 
     /**
      * Analyze specified column value from currently processed row
      * with chat assistance and add a new column based on the analysis to the row.
      */
-    public void analyzeColumnAndAddNewColumnInRow(String columnNameToAnalyse,
-                                                  String newColumnName,
-                                                  String taskPrompt) {
-        String newColumnValue = getColumnValueAndProcessWithChat(columnNameToAnalyse, taskPrompt);
+    private void analyzeColumnAndAddNewColumnInRow(String columnNameToAnalyse,
+                                                   String newColumnName,
+                                                   String taskPrompt) {
+        String newColumnValue = getColumnValueAndProcessWithChat(taskPrompt, columnNameToAnalyse);
         if (!currentRowData.containsKey(newColumnName)) {
             currentRowData.put(newColumnName, newColumnValue);
         }
@@ -139,6 +139,19 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
         this.currentPrompt = currentPrompt;
     }
 
+    public void setContextForGenAiChat(String currentContext) {
+        genAiChat.setChatNewContextOrHistoryFilePath(currentContext, "");
+    }
+
+    public void setContextForGenAiChatFromFile(String chatHistoryFilePath) throws RuntimeException {
+        if (Utils.doesFileExist(chatHistoryFilePath)) {
+            genAiChat.setChatNewContextOrHistoryFilePath("", chatHistoryFilePath);
+        } else {
+            throw new RuntimeException("setContextForGenAiChatFromFile() -> File does not exist: "
+                    + chatHistoryFilePath);
+        }
+    }
+
     /**
      * This method analyses all values in specified column of the CSV
      * and adds a new column with value being result of the chat analysis.
@@ -162,7 +175,7 @@ public class WorkWithCsvFileStrategy extends ChatCooperationStrategy {
      */
     //nie bedzie wiecej typów wewnatrz BiConsumera, bo csv ma stałą strukturę
     // - tzn row id oraz mapa z <kolumna, wartosc>
-    public void readCsvMappedDataRowByRowAndDoSomething(BiConsumer<String, LinkedHashMap<String, String>> worker) {
-        TestDataHandler.processMap(mappedCsvInput, worker);
+    public void readTxtMappedDataRowByRowAndDoSomething(BiConsumer<String, LinkedHashMap<String, String>> worker) {
+        TestDataHandler.processMap(mappedTxtInput, worker);
     }
 }

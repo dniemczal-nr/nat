@@ -7,9 +7,9 @@ import java.util.*;
 
 /**
  * @author AutoTest team,
- * Bartosz Galazka (Poznan Office): I provided that data between scenarios are handled only by this class. If you see
- * somewhere mechanism like "Config.getValue()" you should replace to use only this class.
- */
+ *      Bartosz Galazka (Poznan Office): I provided that data between scenarios are handled only by this class.
+ *      If you see somewhere mechanism like "Config.getValue()" you should replace to use only this class.
+ * */
 public class ScenarioDataContainer {
     private static ScenarioDataContainer instance;
 

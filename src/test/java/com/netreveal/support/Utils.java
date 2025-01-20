@@ -5,7 +5,6 @@ import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import com.util.Config;
-import io.cucumber.java.hu.De;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -26,6 +25,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.Timestamp;
 import java.text.ParseException;
@@ -123,6 +123,13 @@ public class Utils extends BasePage<Utils> {
         }
 
         return numberList;
+    }
+
+    /**
+     * @author Bartosz Galazka (Poznan Office)
+     */
+    public static boolean doesFileExist(String filePath) {
+        return Files.exists(Paths.get(filePath));
     }
 
     /**
@@ -914,7 +921,7 @@ public class Utils extends BasePage<Utils> {
      * @author Bartosz Galazka (Poznan Office).
      */
     public String removeLastSequenceOccurrence(String str, String sequence) {
-        return str.replaceFirst("(?s)(.*)" + sequence, "$1");
+        return str.replaceFirst("(?s)(.*)" + java.util.regex.Pattern.quote(sequence), "$1");
     }
 
     /**

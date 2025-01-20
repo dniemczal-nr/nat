@@ -1,8 +1,10 @@
 package com.netreveal.support.genAI.chatCooperationStrategies;
+
 /**
  * Class to represent user messages in the chat cooperation strategies.
  * You can write here new methods that will contcatenate prompts for chat and any values that you want work on with
  * chat.
+ *
  * @author Bartosz Galazka (Poznan Office)
  */
 public class UserMessage {
