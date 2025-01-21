@@ -29,8 +29,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
@@ -72,8 +71,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Sanctions Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "New" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Request to Match"
@@ -110,15 +108,13 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Close Requested" on Alert Details Page
 
     Examples:
@@ -156,15 +152,13 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
 
     Examples:
       | source        |
@@ -197,15 +191,13 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     When I hove over Key Actions button
     And I click button with label: "Request to Close"
     And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
 
     Examples:
       | source        |
@@ -239,8 +231,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     And I select key action type: "Request to Match"
@@ -249,8 +240,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     And I logout
     And I log into NetReveal as "sanctsupervisor"
     And I am on Main Menu
