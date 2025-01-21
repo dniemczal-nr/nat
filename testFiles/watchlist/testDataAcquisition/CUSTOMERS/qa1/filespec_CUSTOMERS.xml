@@ -110,14 +110,5 @@
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="BusinessClassificationCode" fixedlength="false"/>
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="BusinessClassificationSystem" fixedlength="false"/>
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="CustomerChannelRemoteFlag" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="AdverseMediaFlag" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="PolicyRoleType" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="NationalId" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="PassportId" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="UnderwriterName" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartCompanyReference" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartEmployeeReference" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartPlanNumber" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartFreezoneNumber" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="" fieldname="CifName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="" fieldname="AdverseMediaFlag" fixedlength="false"/>
 </rffilespec>

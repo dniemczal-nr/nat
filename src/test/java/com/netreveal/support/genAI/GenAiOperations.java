@@ -66,19 +66,19 @@ public class GenAiOperations {
         String contextPrompt = """
                 You will be an alert validator assistant. Your role is to evaluate multiple alert check entries to determine if any of them meet the conditions specified in expected_results.
                 Data Structures:
-                	1.Alert Check Entries:
+                 1.Alert Check Entries:
                       - Each entry is structured as "allMatchData_N: value;checkName_N: value", where N represents the entry number.
                       - alert_check_entries = [
                            "allMatchData_N: value1, value2;checkName_N: value1,value2”]
                       - allMatchData_N contains values that need to contain every fields specified in expected_results.
                       - checkName_N contains a list name that needs to contain the list specified in expected_results.
-                	2.Expected Results:
+                 2.Expected Results:
                            Can either specify required fields and a list as "field: value; list: list_name".
                            Or simply be "NO HIT", indicating that no entries should be present.
                 Task
                 Evaluate the alert check entries based on the conditions:
-                    1.	Condition 1: Determine whether any entry in alert_check_entries has an allMatchData value that contains every field listed in expected_results.
-                    2.	Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct list name from expected_results.
+                    Condition 1: Determine whether any entry in alert_check_entries has an allMatchData value that contains every field listed in expected_results.
+                    Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct list name from expected_results.
                 General Structure of Expected Response
                 Your response should be concise and follow a specific format:
                      Response Format: "general_result: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL]"
