@@ -63,9 +63,38 @@ public class GenAiOperations {
         WorkWithTxtFileStrategy workWithTxtFileStrategy = new WorkWithTxtFileStrategy();
         workWithTxtFileStrategy.setGenAiChat(genAiChat);
         workWithTxtFileStrategy.setMappedTxtInput(mappedInputTxt);
-        workWithTxtFileStrategy.setContextForGenAiChat("You help me to analyze some single row data  "
-                + " in one column and change it to another data. I give you task and value on the and of the task "
-                + " and you give me only changed value. No additional white chars like new line char or space char");
+        String contextPrompt = """
+                You will be an alert validator assistant. Your role is to evaluate multiple alert check entries to determine if any of them meet the conditions specified in expected_results.
+                Data Structures:
+                	1.Alert Check Entries:
+                      - Each entry is structured as "allMatchData_N: value;checkName_N: value", where N represents the entry number.
+                      - alert_check_entries = [
+                           "allMatchData_N: value1, value2;checkName_N: value1,value2”]
+                      - allMatchData_N contains values that need to contain every fields specified in expected_results.
+                      - checkName_N contains a list name that needs to contain the list specified in expected_results.
+                	2.Expected Results:
+                           Can either specify required fields and a list as "field: value; list: list_name".
+                           Or simply be "NO HIT", indicating that no entries should be present.
+                Task
+                Evaluate the alert check entries based on the conditions:
+                    1.	Condition 1: Determine whether any entry in alert_check_entries has an allMatchData value that contains every field listed in expected_results.
+                    2.	Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct list name from expected_results.
+                General Structure of Expected Response
+                Your response should be concise and follow a specific format:
+                     Response Format: "general_result: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL]"
+                     A. If expected_results specifies fields and a list:
+                     General Result:
+                     - If any entry meets both Condition 1 and Condition 2, the general result is "SUCCESS".
+                     - If no entries meet either or both conditions, the general result is "FAIL".
+                     Details:
+                     - Specify the outcome of Condition 1 as "allMatchData - SUCCESS" for any successful entry, otherwise "allMatchData - FAIL".
+                     - Specify the outcome of Condition 2 as "checkName - SUCCESS" for any successful entry, otherwise "checkName - FAIL".
+                     B. If expected_results is "NO HIT":
+                     Check if alert_check_entries is empty:
+                     - If empty, respond with: "SUCCESS".
+                     - If not empty, respond with: "FAIL - alert_check_entries should be empty and it contains: ", followed by listing all entries in alert_check_entries.
+                """;
+        workWithTxtFileStrategy.setContextForGenAiChat(contextPrompt);
         workWithTxtFileStrategy.setCurrentPrompt("I will give you a value. If the value is 'find_me' change it to "
                 + "'I_FOUND_YOU'. If not - change it to 'SUCCESS' "
                 + " Return the new value without any additional text, pure new text. E.g. you get value 'xd' "

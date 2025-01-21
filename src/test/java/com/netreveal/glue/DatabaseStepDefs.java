@@ -492,12 +492,12 @@ public class DatabaseStepDefs {
     public void iGetFromDbAndStoreAlertsGeneratedFromRememberedCustomerFileAfterDateFromFileLocatedInTestFilesDirectory(
             String fullOrDelta,
             String saveDateFileName,
-            String saveDateFileSource) {
-        String saveDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(saveDateFileSource);
+            String savedDateFileSource) {
+        String savedDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(savedDateFileSource);
+        String savedDate = testDataHandler.readLocalFile(savedDateFileSourcePath + File.separator + saveDateFileName);
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
-                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
-                        saveDateFileSourcePath + File.separator + saveDateFileName), fullOrDelta);
+                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), savedDate, fullOrDelta);
     }
 
     @Then("I assert that data for generated Batch alerts in DB is correct")
