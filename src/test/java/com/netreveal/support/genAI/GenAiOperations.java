@@ -45,7 +45,7 @@ public class GenAiOperations {
 
     }
 
-    public void interpretChecksConditionsAndAddItToCsv() {
+    public void interpretChecksConditionsAndAddItToTxt() {
         GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedDeltaChecks
@@ -95,10 +95,7 @@ public class GenAiOperations {
                      - If not empty, respond with: "FAIL - alert_check_entries should be empty and it contains: ", followed by listing all entries in alert_check_entries.
                 """;
         workWithTxtFileStrategy.setContextForGenAiChat(contextPrompt);
-        workWithTxtFileStrategy.setCurrentPrompt("I will give you a value. If the value is 'find_me' change it to "
-                + "'I_FOUND_YOU'. If not - change it to 'SUCCESS' "
-                + " Return the new value without any additional text, pure new text. E.g. you get value 'xd' "
-                + "you have to return 'SUCCESS'. This is the value: ");
+        workWithTxtFileStrategy.setCurrentPrompt("Data for you: ");
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt

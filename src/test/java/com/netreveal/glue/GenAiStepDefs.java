@@ -27,6 +27,6 @@ public class GenAiStepDefs {
     public void iTest() throws IOException {
         genAiOperations = GenAiOperations.getInstance();
         //genAiOperations.justTest();
-        genAiOperations.interpretChecksConditionsAndAddItToCsv();
+        genAiOperations.interpretChecksConditionsAndAddItToTxt();
     }
 }

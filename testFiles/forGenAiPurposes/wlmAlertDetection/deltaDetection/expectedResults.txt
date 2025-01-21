@@ -1,3 +1,3 @@
 SubjectId|expectedResult|result
-003|find_me|I_FOUND_YOU
-004|just_hi|SUCCESS
+003|alert_check_entries = ["allMatchData_1: DOB, NAME;checkName_1: listA","allMatchData_2: NAME;checkName_2: listB"] expected_results = "field: DOB, NAME; list: listA"|general_result: SUCCESS: allMatchData - SUCCESS, checkName - SUCCESS
+004|alert_check_entries = ["allMatchData_1: DOB;checkName_1: listB","allMatchData_2: NAME;checkName_2: listB"] expected_results = "field: DOB, NAME; list: listA"|general_result: FAIL: allMatchData - FAIL, checkName - FAIL
