@@ -29,7 +29,6 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
     And I add and save comment on the Reason and Comment page
-    And I click button with label: "Save"
     And I hove over Key Actions button
     And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -53,7 +52,6 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I click element by id: "Search"
     And I click on link with text: "SNB Operations Supervisor Test User"
     And I add and save comment on the Reason and Comment page
-    And I click button with label: "Save"
     When I click button with label: "Escalate To Sanctions"
     And I enter value: "snb *" to text field: "USER_NAME"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
