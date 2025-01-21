@@ -6,7 +6,7 @@
 @SSSMP1VUIO-263
 @snb_apps_93_1.3.0
 
-Feature: SSSMP1VUIO-263-AML Investigator permissions
+Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
 
   Background:
     Given I open NetReveal Environment
