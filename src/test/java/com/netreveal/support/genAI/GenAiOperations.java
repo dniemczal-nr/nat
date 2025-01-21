@@ -6,6 +6,7 @@ import com.azure.ai.openai.models.*;
 import com.azure.core.credential.AzureKeyCredential;
 
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 import com.netreveal.support.genAI.chatCooperationStrategies.ChatCooperationStrategy;
 import com.netreveal.support.genAI.chatCooperationStrategies.WorkWithTxtFileStrategy;
 import com.netreveal.support.genAI.support.DocOperations;
@@ -54,9 +55,9 @@ public class GenAiOperations {
                 "WlmDeltaChecks.csv", ";", "CDID");
 
         String sourcePath = "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection";
-        String sourceFileName = "expectedResults.txt";
+        String sourceFileName = "expectedResults";
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputTxt
-                = testDataHandler.parseFileWithHeadersToMap(sourcePath, sourceFileName, "|", "SubjectId");
+                = testDataHandler.parseFileWithHeadersToMap(sourcePath, sourceFileName + ".txt", "|", "SubjectId");
         //while (mappedInputCsv.)
         //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
         //      "tescik22.txt");
@@ -79,9 +80,7 @@ public class GenAiOperations {
                 Evaluate the alert check entries based on the conditions:
                     Condition 1: Determine whether any entry in alert_check_entries has an allMatchData value that contains every field listed in expected_results.
                     Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct list name from expected_results.
-                General Structure of Expected Response
-                Your response should be concise and follow a specific format:
-                     Response Format: "general_result: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL]"
+                
                      A. If expected_results specifies fields and a list:
                      General Result:
                      - If any entry meets both Condition 1 and Condition 2, the general result is "SUCCESS".
@@ -92,17 +91,21 @@ public class GenAiOperations {
                      B. If expected_results is "NO HIT":
                      Check if alert_check_entries is empty:
                      - If empty, respond with: "SUCCESS".
-                     - If not empty, respond with: "FAIL - alert_check_entries should be empty and it contains: ", followed by listing all entries in alert_check_entries.
+                     - If not empty, respond with: "FAIL - alert_check_entries should is not empty, it contains: ", followed by listing all entries in alert_check_entries.
+                     Your response should be concise and follow a specific format:
+                       Response Format for A.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL]"
+                       Response Format for B.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: [no entries for this SubjectId/alert_check_entries for this SubjectId is not empty, it contains: <followed by listing all entries in alert_check_entries>]"
                 """;
         workWithTxtFileStrategy.setContextForGenAiChat(contextPrompt);
-        workWithTxtFileStrategy.setCurrentPrompt("Data for you: ");
+        workWithTxtFileStrategy.setCurrentPrompt("Please provide me simple response, just pure response like: \"GENERAL_RESULT: [SUCCESS] -> DETAILS: allMatchData - [SUCCESS], checkName - [SUCCESS]\". So data for you: ");
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
                 = workWithTxtFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
         workWithTxtFileStrategy.readTxtMappedDataRowByRowAndDoSomething(whatToDoWithMappedTxt);
         String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedInputTxt, "|", true);
-        testDataHandler.createNewFile(sourcePath, sourceFileName, newFileContent);
+        Utils utils = new Utils();
+        testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".txt" , newFileContent);
     }
 
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
