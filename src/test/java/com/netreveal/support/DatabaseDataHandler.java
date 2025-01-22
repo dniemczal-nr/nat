@@ -574,9 +574,10 @@ public class DatabaseDataHandler {
     }
 
     public int getDetectionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
+        String checkNameCond = "%" + scenarioName + "%";
+        String viewIdCond = checkNameCond + scenarioVariant + "%";
         String query = String.format("select count(*)\n"
-                + "from smbd_detection sd where VIEW_ID like '%s'", whereVariable);
+                + "from smbd_detection sd where VIEW_ID like '%s' and check_name like '%s'", viewIdCond, checkNameCond);
         netRevealDatabase.loadQueryResultSet(query);
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }

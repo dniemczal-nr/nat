@@ -48,11 +48,14 @@ Feature: Regression testing CDD
       | Individual Customer Score   | on    |
       | Industry Segment Risk       | on    |
       | IU Cash In Volume           | on    |
-      | Nationality Risk            | on    |
+      # MBV9-1496
+      | Nationality Risk            | off   |
       # MBv9-1128
       | Occupation Risk             | off   |
       | Operational History Risk    | on    |
       | PEP Risk                    | on    |
+      # MBV9-1496
+      | PEP Type Risk               | off   |
     And I logout
 
     Examples:
