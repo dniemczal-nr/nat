@@ -4,6 +4,7 @@ import com.netreveal.support.pages.AlertCheckEntry;
 import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.json.JSONObject;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -29,6 +30,7 @@ import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * This class should gives methods to process any test data. Mostly it is to work with txt files and data.
@@ -1568,6 +1570,78 @@ public class TestDataHandler {
                 throw new RuntimeException(message);
         }
     }
+
+    public LinkedHashMap<String, LinkedHashMap<String, String>>
+    mergeExpectedResultsAndAlertCheckEntriesDataFromDbToAnalyze(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultTxt) {
+        Map<String, String> alertCheckEntriesCompressedToJson =
+                compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntryOnMap(
+                        scenarioDataContainer.getAlertCheckEntries());
+        LinkedHashMap<String, LinkedHashMap<String, String>> updatedMap
+                = appendValuesFromListToCsvColumnByUniqueId(
+                mappedExpectedResultTxt,
+                alertCheckEntriesCompressedToJson,
+                "expectedResult",
+                " alert_check_entries: ");
+        return updatedMap;
+    }
+
+    /**
+     * Modifies the given map by appending values to the specified column.
+     *
+     * @param mappedInputTxt  A map where keys are {@code uniqueRowIdFromInputFile}, and values are nested maps
+     *                        with the column name as the key and the column value as the value.
+     * @param newValues       A map containing values to append; keys correspond to uniqueRowIdFromInputFile.
+     * @param columnName      The name of the column to which values from {@code newValues} will be appended.
+     * @param separatorString The separator to use between the current column value and the value from {@code newValues}.
+     * @return The updated {@code mappedInputTxt} map.
+     */
+    public LinkedHashMap<String, LinkedHashMap<String, String>> appendValuesFromListToCsvColumnByUniqueId(
+            LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputTxt,
+            Map<String, String> newValues,
+            String columnName,
+            String separatorString) {
+
+        for (Map.Entry<String, LinkedHashMap<String, String>> entry : mappedInputTxt.entrySet()) {
+            String uniqueRowIdFromInputFile = entry.getKey();
+            LinkedHashMap<String, String> columnsMap = entry.getValue();
+
+            String valueToAppend = newValues.getOrDefault(uniqueRowIdFromInputFile, "[empty]");
+
+            if (columnsMap.containsKey(columnName)) {
+                String currentValue = columnsMap.get(columnName);
+                columnsMap.put(columnName, currentValue + separatorString + valueToAppend);
+            } else {
+                columnsMap.put(columnName, valueToAppend);
+            }
+        }
+        return mappedInputTxt;
+    }
+
+    public Map<String, String> compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntryOnMap(
+            List<AlertCheckEntry> alertCheckEntryList) {
+        Map<String, List<AlertCheckEntry>> groupedBySubjectId = alertCheckEntryList.stream()
+                .collect(Collectors.groupingBy(AlertCheckEntry::getSubjectId));
+
+        return groupedBySubjectId.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> {
+                            List<AlertCheckEntry> entries = entry.getValue();
+                            JSONObject subjectJson = new JSONObject();
+
+                            for (int i = 0; i < entries.size(); i++) {
+                                AlertCheckEntry checkEntry = entries.get(i);
+                                subjectJson.put("allMatchData_" + (i + 1), checkEntry.getAllMatchData());
+                                subjectJson.put("checkName_" + (i + 1), checkEntry.getCheckName());
+                                // Dodaj inne pola
+                            }
+
+                            return subjectJson.toString();
+                        }
+                ));
+    }
+
 
     public String getAlertListAsCsvContent(List<AlertCheckEntry> alertCheckEntryList, String separator) {
         if (alertCheckEntryList.size() > 0) {

@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.Orgunit;
+import com.netreveal.support.pages.AlertCheckEntry;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -57,6 +58,13 @@ public class DatabaseStepDefs {
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
         scenarioDataContainer.putMapInMapContainer("batchAlertsVerificationResult", result);
+    }
+
+    @Then("I merge expected results from file {string} with alert entries data from DB by SubjectId and save it"
+            + " in new file to analyze")
+    public void iMergeExpectedResultsFromFileWithAlertEntriesFromDbBySubjectIdAndSaveItToAnalyze() {
+        List<AlertCheckEntry> alertCheckEntries = scenarioDataContainer.getAlertCheckEntries();
+
     }
 
     @Then("I verify new data in DB for generated Batch alerts and store results")

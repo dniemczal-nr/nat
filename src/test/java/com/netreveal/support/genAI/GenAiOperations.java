@@ -43,7 +43,6 @@ public class GenAiOperations {
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
         //genAiChat.setResponseStrategy(new JustLogFullMessageStrategy());
         //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz", "tescik22.txt");
-
     }
 
     public void interpretChecksConditionsAndAddItToTxt() {
@@ -56,14 +55,15 @@ public class GenAiOperations {
 
         String sourcePath = "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection";
         String sourceFileName = "expectedResults";
-        LinkedHashMap<String, LinkedHashMap<String, String>> mappedInputTxt
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResults
                 = testDataHandler.parseFileWithHeadersToMap(sourcePath, sourceFileName + ".txt", "|", "SubjectId");
-        //while (mappedInputCsv.)
-        //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz",
-        //      "tescik22.txt");
+
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultsAndDbResults
+                = testDataHandler.mergeExpectedResultsAndAlertCheckEntriesDataFromDbToAnalyze(mappedExpectedResults);
+
         WorkWithTxtFileStrategy workWithTxtFileStrategy = new WorkWithTxtFileStrategy();
         workWithTxtFileStrategy.setGenAiChat(genAiChat);
-        workWithTxtFileStrategy.setMappedTxtInput(mappedInputTxt);
+        workWithTxtFileStrategy.setMappedTxtInput(mappedExpectedResultsAndDbResults);
         //prompt file
         String contextPrompt = testDataHandler.readLocalFile(
                 "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection/wlmMainContextPrompt.txt");
@@ -74,9 +74,9 @@ public class GenAiOperations {
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
                 = workWithTxtFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
         workWithTxtFileStrategy.readTxtMappedDataRowByRowAndDoSomething(whatToDoWithMappedTxt);
-        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedInputTxt, "|", true);
+        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedExpectedResults, "|", true);
         Utils utils = new Utils();
-        testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".txt" , newFileContent);
+        testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".txt", newFileContent);
     }
 
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();

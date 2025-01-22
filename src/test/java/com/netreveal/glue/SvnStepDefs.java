@@ -131,7 +131,7 @@ public class SvnStepDefs {
         String fileName = svnClient.getFileNameThatContainsStringFromSvnRepo(orgUnit, repoSvnDirectory);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(repoSvnDirectory, fileName,
                 Config.getCustomerTestFilesPath());
-        utils.putVariable("rememberedFileName", fileName);
+        scenarioDataContainer.putValue("rememberedFileName", fileName);
     }
 
     @When("I get file {string} from SVN automationTestsWorkspace folder and put it locally in {string} test files")

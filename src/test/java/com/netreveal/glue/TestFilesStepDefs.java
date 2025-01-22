@@ -408,4 +408,9 @@ public class TestFilesStepDefs {
         }
         scenarioDataContainer.putValue(rememberAs, finalFileName);
     }
+
+    @When("I get store CUSTOMERS file name {string}")
+    public void iStoreCustomersFileName(String fileName) {
+        scenarioDataContainer.putValue("rememberedFileName", fileName);
+    }
 }

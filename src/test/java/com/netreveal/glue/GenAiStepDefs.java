@@ -29,4 +29,11 @@ public class GenAiStepDefs {
         //genAiOperations.justTest();
         genAiOperations.interpretChecksConditionsAndAddItToTxt();
     }
+
+    @When("I ")
+    public void i() throws IOException {
+        genAiOperations = GenAiOperations.getInstance();
+        //genAiOperations.justTest();
+        genAiOperations.interpretChecksConditionsAndAddItToTxt();
+    }
 }
