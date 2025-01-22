@@ -29,7 +29,7 @@ Feature: Checking NCA Disclosures functionality
     And I assert that Case Reason value is: "Further Investigation on Case"
     # Linking Customer
     When I navigate to "Customers" Tab in Subjects Tab on Case Details Page
-    When I link Customer if there is no Customer linked on Case Details Page
+    When I link personal Customer if there is no Customer linked on Case Details Page
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout
 
@@ -108,6 +108,7 @@ Feature: Checking NCA Disclosures functionality
     # Approve
     When I click first edit disclosure action on Case Details Page
     And I click button with label: "Approve"
+    And I click button with label: "Save"
     Then I see success containing message: "CFG-20009 - Workflow action completed."
     And I assert that the current disclosure status is "Submitted" on Case Details Page
     And I logout

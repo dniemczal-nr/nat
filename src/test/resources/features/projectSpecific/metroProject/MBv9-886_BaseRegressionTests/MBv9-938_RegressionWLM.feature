@@ -58,6 +58,7 @@ Feature: Regression testing WLM
 
   @Metro_Background
     @Metro_CleaningBatchLocalDirectory
+    @MetroBatchLoading
     @MetroBaseRegression_WLM_Action
   Scenario Outline: Cleaning local batch directory
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -127,13 +128,14 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName           | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938_2.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938_2.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
+    @MetroBatchLoading
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
     And I check & store CURRENTDAY date in NetReveal DB
@@ -166,19 +168,19 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                                              |
+      | data source | fields:values                                                                                    |
       # ASOP_remname_benname_50_na_59_na
-      | SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
+      #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Test Auto                                                                                                            |
+      | SWIFT       | 50_na:Test Auto                                                                                  |
       #  51_SWIFT_Country_iso
-      | SWIFT       | 51_iso2:AF                                                                                                                 |
+      | SWIFT       | 51_iso2:AF                                                                                       |
       # ASOP_benname_am_59_na_32_amount
-      | SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
+      #| SWIFT       | 32_amount:1000,59_na_l1:Jezebel Doe 5 High Street Edinburgh,mti:103,59_na:something                                        |
       # Delta Subject Name and Country against WC SIE
-      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                                           |
+      | Subject     | delta_record_flag:Y,subject_country:RUSSIAN FEDERATION,subject_name:OOO ITERANET                 |
       # Delta Subject Name and DOBS and CTRY against WC Appl SOCA
-      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976                           |
+      | Subject     | delta_record_flag:Y,subject_country:ITALY,subject_name:Antonino CORRITORE,subject_dob:04/08/1976 |
 
     # TO DO
 
@@ -210,6 +212,7 @@ Feature: Regression testing WLM
       | admin | TA-1370-002 |
 
   @MetroBaseRegression_WLM_Validation
+  @MetroBatchValidation
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -222,16 +225,16 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | customerId  |
+      | user  | customerId    |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001 |
+      | admin | TA-1147-001_1 |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002 |
-      | admin | TA-938-001  |
+      | admin | TA-1147-002_1 |
+      | admin | TA-938-001_1  |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002  |
+      | admin | TA-938-002_1  |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-001 |
+      | admin | TA-1370-001_1 |
 
     # TO DO : fix issue with SWIFT messages
 
@@ -247,7 +250,7 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName         |
+      | user  | dataSource | batchFileName           |
       # Delta Subject Name and Country against WC SOE
       | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso

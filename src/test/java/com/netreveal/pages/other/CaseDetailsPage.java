@@ -207,6 +207,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[@alt='Create Associated Party']")
     private WebElement plusIconHover;
 
+    @FindBy(xpath = "//select[contains(@name, 'CUSTOMER_TYPE_CODE')]")
+    private WebElement customerTypeDropdown;
+
     @FindBy(xpath = "//img[@src='/netreveal/imgs/People.png']")
     private WebElement subjectsHover;
 
@@ -1339,6 +1342,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(customerIdField);
             customerIdField.clear();
             customerIdField.sendKeys("%C%");
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomerName);
+        }
+    }
+
+    public void linkPersonalCustomerIfThereIsNoCustomerLinked() {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstLinkedType)) {
+            waits.waitForElementVisibility(customersSection);
+            waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
+            waits.waitForElementVisibility(customerIdField);
+            customerIdField.clear();
+            customerIdField.sendKeys("%C%");
+            utils.chooseValueFromSelectDropdown(customerTypeDropdown, "Personal");
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomerName);
         }

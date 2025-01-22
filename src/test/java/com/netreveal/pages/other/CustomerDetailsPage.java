@@ -908,10 +908,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void rescoreCustomerCddRiskWithReasonAndComment(String reason, String comment) {
+        String newComment = utils.getTextWithUniqueTimestamp(comment);
         waits.waitForElementToBeClickableAndClick(rescoreButton);
         utils.chooseValueFromSelectDropdown(cddRescoringReasonDropdown, reason);
-        scenarioDataContainer.putValue("testComment", utils.getTextWithUniqueTimestamp(comment));
-        cddRescoringCommentFiled.sendKeys(utils.getTextWithUniqueTimestamp(comment));
+        scenarioDataContainer.putValue("testComment", newComment);
+        cddRescoringCommentFiled.sendKeys(newComment);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
     }

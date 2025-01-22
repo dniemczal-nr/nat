@@ -65,7 +65,7 @@ Feature: Test for AML detection
       | DS25a        | P5              | to check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
     #MBV9-321 MBV9-1017
       | SS042        | P1              | to check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-    #MBV9-321 MBV9-1017
+    #MBV9-321 MBV9-1018
       | SS042        | P2              | to check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
     #MBV9-324 MBV9-1072
       | DS11a        | P1              | to check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -156,7 +156,6 @@ Feature: Test for AML detection
       | SS061        | N3              |
     #MBV9-326 MBV9-1084
       | SS061        | N4              |
-    # last scenario
     #MBV9-329 MBV9-1104
       | SS060        | N1              |
     #MBV9-329 MBV9-1105
@@ -173,7 +172,7 @@ Feature: Test for AML detection
       | DS25a        | N1              |
     #MBV9-320 MBV9-997
       | DS25a        | N2              |
-    #MBV9-321 MBV9-1019
+    #MBV9-321 MBV9-1019 #last
       | SS042        | N1              |
     #MBV9-321 MBV9-1020
       | SS042        | N2              |
