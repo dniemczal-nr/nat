@@ -31,7 +31,7 @@ public class GenAiStepDefs {
     }
 
     @When("I ")
-    public void i() throws IOException {
+    public void itesttt() throws IOException {
         genAiOperations = GenAiOperations.getInstance();
         //genAiOperations.justTest();
         genAiOperations.interpretChecksConditionsAndAddItToTxt();

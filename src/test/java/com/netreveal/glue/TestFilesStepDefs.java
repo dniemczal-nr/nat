@@ -4,7 +4,6 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.*;
-import com.netreveal.support.batchgen.AccountsBatchGenerator;
 import com.netreveal.support.batchgen.CustomerBatchGenerator;
 import com.util.Config;
 import io.cucumber.java.en.Given;

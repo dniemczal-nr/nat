@@ -1571,8 +1571,7 @@ public class TestDataHandler {
         }
     }
 
-    public LinkedHashMap<String, LinkedHashMap<String, String>>
-    mergeExpectedResultsAndAlertCheckEntriesDataFromDbToAnalyze(
+    public LinkedHashMap<String, LinkedHashMap<String, String>> mergeExpectedResultsAndAlertDataFromDbToAnalyze(
             LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultTxt) {
         Map<String, String> alertCheckEntriesCompressedToJson =
                 compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntryOnMap(

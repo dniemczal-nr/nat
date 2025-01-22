@@ -59,7 +59,7 @@ public class GenAiOperations {
                 = testDataHandler.parseFileWithHeadersToMap(sourcePath, sourceFileName + ".txt", "|", "SubjectId");
 
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultsAndDbResults
-                = testDataHandler.mergeExpectedResultsAndAlertCheckEntriesDataFromDbToAnalyze(mappedExpectedResults);
+                = testDataHandler.mergeExpectedResultsAndAlertDataFromDbToAnalyze(mappedExpectedResults);
 
         WorkWithTxtFileStrategy workWithTxtFileStrategy = new WorkWithTxtFileStrategy();
         workWithTxtFileStrategy.setGenAiChat(genAiChat);

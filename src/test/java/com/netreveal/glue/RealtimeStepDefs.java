@@ -19,7 +19,6 @@ public class RealtimeStepDefs {
     private final String hostname = Config.getFullHostname("MQ");
     private final String channel = Config.getMqChannel();
     private final String queueManager = Config.getQManager();
-    private final String inputQueueName = Config.getCustomerInputQueueName();
     private final String userId = Config.getMqUserId();
     private final String userPwd = Config.getMqUserPassword();
     private final CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
@@ -80,18 +79,6 @@ public class RealtimeStepDefs {
         }
     }
 
-    @Then("I save the response for saved customer")
-    public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
-        Thread.sleep(2500);
-        outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
-        for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
-            System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
-            Thread.sleep(2500);
-            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
-        }
-    }
-
     @Then("^I save the WLM response on queue \"([^\"]*)\" for saved customer$")
     public void iSaveTheWLMResponseForSavedCustomer(String queue) {
 
@@ -123,13 +110,6 @@ public class RealtimeStepDefs {
             }
         }
     }
-
-    @Then("I save the latest response for saved customer")
-    public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
-        outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
-    }
-
 
     @Then("^I assert that \"([^\"]*)\" is contributing for saved customer with \"([^\"]*)\"$")
     public void iAssertThatIsContributingForSavedCustomerWith(String tagName, String tagContent) throws

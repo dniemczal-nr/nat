@@ -2,7 +2,6 @@ package com.netreveal.glue;
 
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.Orgunit;
-import com.netreveal.support.pages.AlertCheckEntry;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
