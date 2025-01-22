@@ -30,8 +30,8 @@ public class TestFilesStepDefs {
 
     @Given("I set connection with BATCH server")
     public void iSetConnectionWithBatchServer() {
-        remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
-                Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+        remoteServerConnection.setConnection(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
+                Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1));
     }
 
     @Given("I set connection with SMBD server")
@@ -100,14 +100,6 @@ public class TestFilesStepDefs {
                 Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
         File fileToRemove = new File(outputPath);
         fileToRemove.delete();
-    }
-
-    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
-    public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath, String orgunit) {
-        String outputPath = filepath + filename;
-        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
-        remoteServerConnection.putFileInRemoteDirectory(outputPath, Config.getSmbdTransactionDirectory().replace(
-                "80026", orgunit));
     }
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
@@ -333,12 +325,6 @@ public class TestFilesStepDefs {
     @When("^I delete the file \"([^\"]*)\" from \"([^\"]*)\"$")
     public void iDeleteTheFileFrom(String name, String filename) {
         testDataHandler.removeFileFromLocalDirectory(filename, name);
-    }
-
-    @When("^I create an account with \"([^\"]*)\" from template, edit it with \"([^\"]*)\"$")
-    public void iCreateAnAccountWithFromTemplateEditItWith(String suffix, String edit) {
-        AccountsBatchGenerator batchGenerator = new AccountsBatchGenerator(Config.getAccountsTemplateBatch());
-        batchGenerator.createAccountForHeldCustomer(edit, suffix);
     }
 
     @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")

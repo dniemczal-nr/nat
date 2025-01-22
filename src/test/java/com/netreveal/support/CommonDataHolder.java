@@ -57,13 +57,6 @@ public class CommonDataHolder {
         this.orgUnit = orgUnit;
     }
 
-    public String getFirstLevelResponseOutputQueueOne() {
-        if (orgUnit.equals("80007")) {
-            return Config.getCusRomOneQueueName();
-        }
-        return Config.getCusSloOneQueueName();
-    }
-
     public String getFirstLevelResponseWlmOutputQueueImiCib() {
         return Config.getWlmImiCibOutputOneQueueName();
     }

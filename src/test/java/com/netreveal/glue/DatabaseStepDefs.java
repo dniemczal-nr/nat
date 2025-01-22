@@ -60,13 +60,6 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putMapInMapContainer("batchAlertsVerificationResult", result);
     }
 
-    @Then("I merge expected results from file {string} with alert entries data from DB by SubjectId and save it"
-            + " in new file to analyze")
-    public void iMergeExpectedResultsFromFileWithAlertEntriesFromDbBySubjectIdAndSaveItToAnalyze() {
-        List<AlertCheckEntry> alertCheckEntries = scenarioDataContainer.getAlertCheckEntries();
-
-    }
-
     @Then("I verify new data in DB for generated Batch alerts and store results")
     public void iVerifyNewDataInDbForGeneratedBatchAlertsAndStoreResults()
             throws Exception {

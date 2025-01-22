@@ -13,10 +13,10 @@ public class SshStepDefs {
     private final Utils utils = new Utils();
     private final RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
-    private final String username = Config.getBatchServerUserName();
-    private final String host = Config.getBatchServerHost();
-    private final int port = Integer.parseInt(Config.getBatchServerPort());
-    private final String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private final String username = Config.getBatchServerUserName(1);
+    private final String host = Config.getBatchServerHost(1);
+    private final int port = Integer.parseInt(Config.getBatchServerPort(1));
+    private final String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath(1);
     private String response;
 
     /**
