@@ -40,7 +40,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -80,7 +80,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -92,7 +92,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested"
@@ -126,7 +126,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -137,7 +137,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Close Requested"
@@ -171,7 +171,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -182,7 +182,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Information Required | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Awaiting Information"
@@ -194,7 +194,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Information Received | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "New"
@@ -209,7 +209,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Investigation Needed | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Close Requested"
@@ -241,7 +241,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -252,7 +252,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Information Required | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Awaiting Information"
@@ -264,7 +264,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Information Received | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Reopened"
@@ -303,7 +303,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -317,7 +317,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
       | Investigation Needed | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Close Requested"

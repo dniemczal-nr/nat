@@ -31,12 +31,12 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     And I select key action type: "Request to Close"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I hove over Key Actions button
     And I select key action type: "Assign"
@@ -44,7 +44,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Operations Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I am getting Alert ID from main content on Alert Details Page
     And I logout
@@ -59,12 +59,12 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     When I click button with label: "Close Without Exclusion"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I logout
     And I log into NetReveal as "<user3>"
@@ -107,7 +107,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -118,7 +118,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Operations Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I am getting Alert ID from main content on Alert Details Page
     And I logout
@@ -133,7 +133,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Match Requeste
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     When I click button with label: "Investigation Required"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     Then I assert that Alert status is "New"
     And I logout
