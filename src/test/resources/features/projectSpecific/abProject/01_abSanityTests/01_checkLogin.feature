@@ -4,8 +4,11 @@
 @NetRevealSanity
 @NetRevealLogin
 @OOTB_Sanity
+@AlexBankSanity
+@abLogin
+@AbTest
 
-Feature: NetReveal login permission procedure tests per user
+Feature: 01 NetReveal login permission procedure tests per user
 
   Background:
     Given I open NetReveal Environment
@@ -17,5 +20,5 @@ Feature: NetReveal login permission procedure tests per user
     Then I assert that I am on the NetReveal LoginPage
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
