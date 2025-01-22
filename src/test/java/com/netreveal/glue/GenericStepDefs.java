@@ -759,6 +759,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
             iClickElementById("save");
         }
+        if ( driver.findElements(By.xpath("//td[contains(@class,'ROLE_NAME')][text()='ES_access']")).isEmpty() ) {
+            iClickElementById("base_UserDetailRolesbase_UserGrantRole10_spanicon");
+            iSelectValueFromDropdownListWithName("ES_access","ROLE_ID");
+            iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+            iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+            iClickElementById("save");
+        }
     }
 
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
