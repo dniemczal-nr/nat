@@ -37,7 +37,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -48,7 +48,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "New" on Alert Details Page
@@ -83,7 +83,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -139,7 +139,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -150,7 +150,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I assert that Alert status is "New" on Alert Details Page
     And I wait here for: "3" seconds
@@ -186,7 +186,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -210,7 +210,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I assert that Alert status is "Reopened" on Alert Details Page
     And I wait here for: "3" seconds
@@ -246,7 +246,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -269,7 +269,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
     Then I see following values in dropdown field
       | VALUE              | DROPDOWN FIELD NAME |
       | Reporting Required | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I assert that Alert status is "Matched" on Alert Details Page
     And I wait here for: "3" seconds
@@ -305,7 +305,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Reassign in absence       | REASON_CODE         |
-    And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -329,7 +329,7 @@ Feature: SNBV8-688 - Add new role - Sanctions Supervisor - WFA
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |
       | Other                             | REASON_CODE         |
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     Then I assert that Alert status is "Reopened" on Alert Details Page
     And I wait here for: "3" seconds
