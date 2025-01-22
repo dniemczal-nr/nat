@@ -52,7 +52,7 @@ public class Constants {
     public static final String sBatchServerPort = "batchServerPort";
     public static final String sSmbdServerPort = "smbdServerPort";
     public static final String sSmbdServerUserName = "smbdServerUserName";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition80026";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition";
     public static final String sSmbdTransactionDirectory = "/opt/netreveal_smbd/amldet/data/SUSPICIOUS_ACTIVITY/transactions/transactions_80026";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
@@ -69,7 +69,7 @@ public class Constants {
     public static final String sQManager = "qManager";
     public static final String sCustomerInputQueueName = "customerInputQueueName";
     public static final String sCusSloOneQueueName = "cusSloOneQueueName";
-    public static final String sCustomerTemplateBatch = "20200531000000|80026_PROSPECT_IRR_IRR_KD_002|80026|80026_PROSPECT_IRR_IRR_KD_002||||||80026_PROSPECT_IRR_IRR_KD_002||||||||||||||||CZ|CZ|CZ||||||||||||P|ACTIVE|||||||||||||||||||||||||||||||||||||||||RETAIL|||||||||||||||||||||||||||||FI||||||||||||||0||||||||||Y|Y|||||Y||H||||\n";
+    public static final String sCustomerTemplateBatch = "20250116000000|AB_TEST_CUST_P01|GRO|AB_TEST_CUST_P01_REF||||||AB_TEST_CUST_P01_NAME||||||||||||||||IT|IT|IT||||||||||||P|ACTIVE|||||||||||||||||||||||||||||||||||||||||RETAIL|||||||||||||||||||||||\n";
     public static final String sAccountTemplateBatch = "_ACC|_ACC|_ACC||ACTIVE|D|EUR|20200531||1666.65||||000003|EMPLOYEE_ID||||||||||||||||||||||||||||||||||||||||||||||||||||||||||20200830||\n";
     public static final String sCusRomOneQueueName = "cusRomOneQueueName";
     public static final String sCusBibOneQueueName = "cusBibOneQueueName";
