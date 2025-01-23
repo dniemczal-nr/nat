@@ -33,8 +33,8 @@ Feature: Generating alerts with status Closed
 
     Examples:
       | user  | assignedToUsername |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
+      | opsinvestigator | opssupervisor |
+      #| admin | System User        |
+      #| admin | System User        |
+      #| admin | System User        |
+      #| admin | System User        |
