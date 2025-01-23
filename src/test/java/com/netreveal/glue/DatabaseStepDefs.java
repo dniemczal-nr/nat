@@ -493,6 +493,7 @@ public class DatabaseStepDefs {
             String fullOrDelta,
             String saveDateFileName,
             String savedDateFileSource) {
+        testDataHandler = TestDataHandler.getInstance();
         String savedDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(savedDateFileSource);
         String savedDate = testDataHandler.readLocalFile(savedDateFileSourcePath + File.separator + saveDateFileName);
         String fileName = scenarioDataContainer.getValue("rememberedFileName");

@@ -1,2 +1,0 @@
-ID	NAME	TYPE	REMARK
-00000000010	Lidia Ramirez	typeeuro	remarkeuro
