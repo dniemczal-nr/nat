@@ -1,0 +1,86 @@
+CH|Switzerland|Y|Y|||||||80026
+CZ|Czech Republic|N|N|||||||80026
+JP|Japan|Y|Y|||||||80026
+DE|Germany||Y|||||||80026
+BR|Brazil|N|N|||||||80026
+BJ|Benin||Y|||||||80026
+IT|Italy||Y|||||||80026
+BS|Bahamas|N|N|||||||80026
+PL|Poland|||||Y||||80026
+PM|Saint Pierre And Miquelon|||||Y||||80026
+DZ|Algieria|||||Y||||80026
+SO|Somalia|||||N||||80026
+US|United States|||||N||||80026
+TO|Tonga|||||Y||||80026
+FI|Finland|Y||||||||80026
+AF|Afghanistan|Y||||||||80026
+SZ|Swaziland|Y||||||||80026
+SN|Senegal|Y||||||||80026
+SY|Syria|Y||||||||80026
+TC|Turks and Caicos Islands|Y||||||||80026
+CH|Switzerland|Y|Y|||Y||||80031
+CZ|Czech Republic|Y|Y|||Y||||80031
+JP|Japan|N|Y|||Y||||80031
+DE|Germany|Y|N|||Y||||80031
+BR|Brazil|Y|Y|||N||||80031
+DE|Germany||Y|||||||80007
+BR|Brazil||N|||||||80007
+BJ|Benin||Y|||||||80007
+IT|Italy||Y|||||||80007
+BS|Bahamas|N|N|||||||80007
+PL|Poland|||||Y||||80031
+PM|Saint Pierre And Miquelon|||||Y||||80031
+DZ|Algieria|||||Y||||80031
+SO|Somalia|||||N||||80031
+US|United States|||||N||||80031
+AF|Afghanistan|Y||||||||00038
+SZ|Swaziland|Y||||||||00038
+FI|Finland|Y||||||||00038
+BR|Brazil|N||||||||00038
+SN|Senegal|Y||||||||00038
+TC|Turks and Caicos Islands|Y||||||||00038
+AD|Andorra|Y|N|||N||||80031
+AL|Albania|N|Y|||N||||80031
+AM|Armenia|N|N|||Y||||80031
+BB|Barbados|N|N|||N||||80031
+CH|Switzerland|Y|Y|||||||00037
+CZ|Czech Republic|N|N|||||||00037
+JP|Japan|Y|Y|||||||00037
+DE|Germany||Y|||||||00037
+BR|Brazil|N|N|||||||00037
+BJ|Benin||Y|||||||00037
+IT|Italy||Y|||||||00037
+BS|Bahamas|N|N|||||||00037
+PL|Poland|||||Y||||00037
+PM|Saint Pierre And Miquelon|||||Y||||00037
+DZ|Algieria|||||Y||||00037
+SO|Somalia|||||N||||00037
+US|United States|||||N||||00037
+TO|Tonga|||||Y||||00037
+FI|Finland|Y||||||||00037
+AF|Afghanistan|Y||||||||00037
+SZ|Swaziland|Y||||||||00037
+SN|Senegal|Y||||||||00037
+SY|Syria|Y||||||||00037
+TC|Turks and Caicos Islands|Y||||||||00037
+CH|Switzerland|Y|Y|||||||80030
+CZ|Czech Republic|N|N|||||||80030
+JP|Japan|Y|Y|||||||80030
+DE|Germany||Y|||||||80030
+BR|Brazil|N|N|||||||80030
+BJ|Benin||Y|||||||80030
+IT|Italy||Y|||||||80030
+BS|Bahamas|N|N|||||||80030
+PL|Poland|||||Y||||80030
+PM|Saint Pierre And Miquelon|||||Y||||80030
+DZ|Algieria|||||Y||||80030
+SO|Somalia|||||N||||80030
+US|United States|||||N||||80030
+TO|Tonga|||||Y||||80030
+FI|Finland|Y||||||||80030
+AF|Afghanistan|Y||||||||80030
+SZ|Swaziland|Y||||||||80030
+SN|Senegal|Y||||||||80030
+SY|Syria|Y||||||||80030
+TC|Turks and Caicos Islands|Y||||||||80030
+
