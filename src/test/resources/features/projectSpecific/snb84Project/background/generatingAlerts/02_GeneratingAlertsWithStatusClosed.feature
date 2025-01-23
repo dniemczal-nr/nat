@@ -9,7 +9,7 @@ Feature: Generating alerts with status Closed
     Given I open NetReveal Environment
 
   Scenario Outline: Prepare alert with status: Closed Requested
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -24,7 +24,7 @@ Feature: Generating alerts with status Closed
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<assignedToUsername>" user in "Operations Supervisory Group" group on the Search EIM User Page
+    And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     When I select key action "Close Without Exclusion" on Alert Details Page
@@ -32,8 +32,12 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user  | assignedToUsername |
-      | opsinvestigator | SNB Operations Supervisor* |
+      | user1           | user2         |  username2                 | assignedToUser2                     | group2                       |
+      | opsinvestigator | opssupervisor | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Supervisory Group |
+
+    #Examples:
+     # | user  | assignedToUsername |
+     # | opsinvestigator | SNB Operations Supervisor* |
       #| admin | System User        |
       #| admin | System User        |
       #| admin | System User        |
