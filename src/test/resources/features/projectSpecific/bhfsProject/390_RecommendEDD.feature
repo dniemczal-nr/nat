@@ -26,6 +26,7 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
     And I select the first not locked alert on All Alerts Page
     When I select key action "Recommend EDD" on Alert Details Page
     And I select user "investigator" to whom the Case will be assigned on Case Details Page
+    And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I click on Audit button on Case Details Page
     Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
