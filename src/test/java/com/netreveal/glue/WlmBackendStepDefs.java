@@ -27,13 +27,6 @@ public final class WlmBackendStepDefs {
         assertThat(commonDataHolder.getNumberOfMatchingReasons()).isEqualTo(0);
     }
 
-    @When("^I wait to have \"(.*)\" imported within last two hours for \"(.*)\" seconds at maximum$")
-    public void iWaitToHaveImportedWithinLastTwoHoursForSecondsAtMaximum(String listName, String waitFor) throws Exception {
-        WlmBackendSupport wlmBackendSupport = new WlmBackendSupport(listName);
-        wlmBackendSupport.iterateCheckingToCheckImportResults(waitFor);
-        wlmBackendSupport.assertInternalListImportWasFine();
-    }
-
     @When("I fetch the number of reasons for customers and reason groups and check they have at least one")
     public void iFetchTheNumberOfReasonsForCustomerAndReasonGroupsAndCheckTheyHaveAtLeastOne(List<List<String>> rows) {
         assertThat(rows.isEmpty()).isFalse();

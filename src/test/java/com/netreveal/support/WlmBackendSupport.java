@@ -29,14 +29,6 @@ public class WlmBackendSupport {
         this("");
     }
 
-    public void iterateCheckingToCheckImportResults(String howLong) throws InterruptedException {
-        verifyStandardListImportResults();
-        for (int i = 0; i < Integer.parseInt(howLong) && !isImportedLately && !isWithErrors; i += DEFAULT_WAIT_INTERVAL_IN_SECONDS) {
-            waits.waitForSeconds(DEFAULT_WAIT_INTERVAL_IN_SECONDS);
-            verifyStandardListImportResults();
-        }
-    }
-
     private void verifyStandardListImportResults() {
         isWithErrors = databaseDataHandler.isListImportedWithErrors(listName);
         isImportedLately = databaseDataHandler.isListImportedLately(listName);
