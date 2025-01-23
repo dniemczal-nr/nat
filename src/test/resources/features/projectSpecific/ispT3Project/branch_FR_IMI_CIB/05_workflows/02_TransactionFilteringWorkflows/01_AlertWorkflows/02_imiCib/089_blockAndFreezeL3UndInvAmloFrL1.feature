@@ -46,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investiga
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                         |
+      | 0108684_tf_l3_aml_function_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Block and Freeze L3 on an Under Investigation AMLO From L1 Alert (permission test, negative)
@@ -73,7 +73,6 @@ Feature: 05 TF Alert IC Workflows - 089 - Block and Freeze L3 on Under Investiga
       | 0108684_tf_l2_local_aml_officer_checker_1 |
       | 0108684_tf_l1_local_aml_officer_maker_1   |
       | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
       | tf_first_level_control_1                  |
       | tf_second_level_control_1                 |
       | tf_third_level_control_1                  |

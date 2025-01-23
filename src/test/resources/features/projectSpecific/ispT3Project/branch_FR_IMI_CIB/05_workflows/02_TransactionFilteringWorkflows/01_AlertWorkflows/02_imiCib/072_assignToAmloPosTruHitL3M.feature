@@ -23,7 +23,7 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
       | Status          | Possible True Hit L3 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to AMLO" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l3_%function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation AMLO"
     And I assert that Workflow completion success message is visible on Alert Details Page
@@ -42,13 +42,13 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
       | Status          | Possible True Hit L3 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to AMLO" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l3_%function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation AMLO"
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                         |
+      | 0108684_tf_l3_aml_function_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot Assign to AMLO a Possible True Hit L3 (M) TF Alert (permission test, negative)
@@ -74,7 +74,6 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
       | 0108684_tf_l2_local_aml_officer_checker_1 |
       | 0108684_tf_l1_local_aml_officer_maker_1   |
       | 0108684_tf_l1_local_aml_officer_checker_1 |
-      | 0108684_tf_l3_aml_function_1              |
       | tf_first_level_control_1                  |
       | tf_second_level_control_1                 |
       | tf_third_level_control_1                  |

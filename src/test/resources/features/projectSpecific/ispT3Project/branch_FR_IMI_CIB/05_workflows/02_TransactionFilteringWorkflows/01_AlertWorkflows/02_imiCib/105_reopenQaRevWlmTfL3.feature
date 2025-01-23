@@ -46,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 105 - Reopen on QA Review (WLM TF) (L3) TF a
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user                          |
-      | 0108684_tf_l1_analyst_maker_1 |
+      | user                 |
+      | 0108684_tf_qa_team_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Checking if user without enough permissions cannot perform Reopen on an QA Review (WLM TF) (L3) Alert (permission test, negative)
@@ -80,6 +80,5 @@ Feature: 05 TF Alert IC Workflows - 105 - Reopen on QA Review (WLM TF) (L3) TF a
       | tf_governance 2                           |
       | tf_compliance_audit_1                     |
       | 0108684_tf_compliance_audit_1             |
-      | 0108684_tf_qa_team_1                      |
       | 0108684_tf_competence_center_manager_1    |
 
