@@ -20,9 +20,9 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private final Logger logger = LogManager.getLogger(this);
-    private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataHandler databaseDataHandler;
-    private TestDataHandler testDataHandler;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -493,7 +493,6 @@ public class DatabaseStepDefs {
             String fullOrDelta,
             String saveDateFileName,
             String savedDateFileSource) {
-        testDataHandler = TestDataHandler.getInstance();
         String savedDateFileSourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(savedDateFileSource);
         String savedDate = testDataHandler.readLocalFile(savedDateFileSourcePath + File.separator + saveDateFileName);
         String fileName = scenarioDataContainer.getValue("rememberedFileName");
