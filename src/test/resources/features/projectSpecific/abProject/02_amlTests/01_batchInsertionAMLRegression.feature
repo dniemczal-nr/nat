@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@DS01_BB -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.ispfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@DS01_BB -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa3.alexbankfb.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AlexBankAmlTestsPrereq
 @01_batchInsertionAMLRegressionAB
@@ -13,10 +13,10 @@ Feature: 01 Processing batch files for AML regression set
     And I insert file "<filename>" from "<filepath>" with correct end of day into directory
 
     Examples:
-      | filename                           | filepath                           |
-      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/isp/aml/scenarios/GRO/ |
-      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/isp/aml/scenarios/GRO/ |
-      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/isp/aml/scenarios/GRO/ |
-      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/isp/aml/scenarios/GRO/ |
-      | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/isp/aml/scenarios/GRO/ |
-      | TRANSACTION_TYPE_YYYYMMDD.txt      | ./testFiles/isp/aml/scenarios/GRO/ |
+      | filename                           | filepath                                |
+      | CUSTOMERS_YYYYMMDD.txt             | ./testFiles/alexbank/aml/scenarios/GRO/ |
+      | ACCOUNTS_YYYYMMDD.txt              | ./testFiles/alexbank/aml/scenarios/GRO/ |
+      | CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt | ./testFiles/alexbank/aml/scenarios/GRO/ |
+      | TRANSACTIONS_YYYYMMDD.txt          | ./testFiles/alexbank/aml/scenarios/GRO/ |
+      | COUNTRY_ORG_YYYYMMDD.txt           | ./testFiles/alexbank/aml/scenarios/GRO/ |
+      | TRANSACTION_TYPE_YYYYMMDD.txt      | ./testFiles/alexbank/aml/scenarios/GRO/ |
