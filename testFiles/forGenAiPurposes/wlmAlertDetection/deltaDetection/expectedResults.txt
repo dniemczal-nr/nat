@@ -1,3 +1,4 @@
 SubjectId|expectedResult
-CUST-EU-148|expected_results = "fields: subject_name,subject_dob; list: DJ App Sanct IND Full"
+CUST-EU-148|expected_results = "NO HIT"
+CUST-EU-149|expected_results = "NO HIT"
 
