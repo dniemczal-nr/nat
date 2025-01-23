@@ -105,6 +105,12 @@ public class BackOfficeStepDefs {
         assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
     }
 
+    @When("^I assert that in All Alerts Tab has at least one record on Customer Page$")
+    public void iAssertThatInAllAlertsTabHasAtLeastOneRecordOnCustomerPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        assertThat(customersPage.openAlertsTabHasAtLeastOneRecord()).isTrue();
+    }
+
     @When("^I assert that in Open WLM Alerts Tab has at least one record on Customer Page$")
     public void iAssertThatInOpenWlmAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();

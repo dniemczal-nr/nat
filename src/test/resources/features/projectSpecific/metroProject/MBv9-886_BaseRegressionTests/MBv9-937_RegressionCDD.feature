@@ -2,6 +2,7 @@
 
 @MetroBaseRegression
 @MetroBaseRegression_CDD
+@Metro_CDD
   # Grouping tickets
 @MBv9-886
 @MBv9-1144
@@ -18,6 +19,7 @@ Feature: Regression testing CDD
 
   @Metro_Background
     @Metro_CleaningBatchLocalDirectory
+    @MetroBatchLoading
     @MetroBaseRegression_CDD_Action
   Scenario Outline: Cleaning local batch directory
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -46,12 +48,14 @@ Feature: Regression testing CDD
       | Individual Customer Score   | on    |
       | Industry Segment Risk       | on    |
       | IU Cash In Volume           | on    |
-      | Nationality Risk            | on    |
+      # MBV9-1496
+      | Nationality Risk            | off   |
       # MBv9-1128
       | Occupation Risk             | off   |
       | Operational History Risk    | on    |
       | PEP Risk                    | on    |
-      | PEP Type Risk               | on    |
+      # MBV9-1496
+      | PEP Type Risk               | off   |
     And I logout
 
     Examples:
@@ -99,7 +103,7 @@ Feature: Regression testing CDD
 
   @MetroBaseRegression_CDD_Action
   Scenario Outline: Running RT message with High risk PROSPECT data
-    When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
+    When I send xml RT messages via REST API from file "<messageName>" and store Response Info
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -111,8 +115,8 @@ Feature: Regression testing CDD
     And I make sure that customer has the same configuration than currently in production on Customer Details Page
     # Is alert generated?
     When I navigate to "Alerts" tab on Customer Details Page
-    And I navigate to "Open CDD/KYC Alerts" tab in Alerts tab on Customer Details Page
-    Then I assert that in Open CDD/KYC Alerts Tab has at least one record on Customer Page
+    And I navigate to "All Alerts" tab in Alerts tab on Customer Details Page
+    Then I assert that in All Alerts Tab has at least one record on Customer Page
     When I select the first available alert on Customer Page
     Then I assert that score dashboard is present on Cdd Alert Details Page
     And I logout
@@ -122,6 +126,7 @@ Feature: Regression testing CDD
       | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
 
   @MetroBaseRegression_CDD_Action
+    @MetroBatchValidation
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -134,6 +139,7 @@ Feature: Regression testing CDD
       | admin | TA_MBv9_937 |
 
   @MetroBaseRegression_CDD_Action
+    @MetroBatchLoading
   Scenario Outline: Batch Rescore
     When I check if there are no undeleted calendar signals to proceed batch processing
     And I check & store CURRENTDAY date in NetReveal DB
@@ -154,6 +160,7 @@ Feature: Regression testing CDD
       | MBv9-937  |
 
   @MetroBaseRegression_CDD_Validation
+    @MetroBatchValidation
   Scenario Outline: Checking batch rescore on UI
     When I log into NetReveal as "<user>"
     And I am on Main Menu

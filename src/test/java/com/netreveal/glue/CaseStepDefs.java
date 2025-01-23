@@ -473,6 +473,12 @@ public class CaseStepDefs {
         caseDetailsPage.linkCustomerIfThereIsNoCustomerLinked();
     }
 
+    @When("^I link personal Customer if there is no Customer linked on Case Details Page$")
+    public void iLinkPersonalCustomerIfThereIsNoCustomerLinkedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.linkPersonalCustomerIfThereIsNoCustomerLinked();
+    }
+
     @When("^I link Account if there is no Account linked on Case Details Page$")
     public void iLinkAccountIfThereIsNoAccountLinkedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
