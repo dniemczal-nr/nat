@@ -64,10 +64,10 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
     And I click element with label: "Roles"
     Then I see following values in table in section with following name
       | VALUE                   | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB AML Cases           | ROLE_NAME   | 1          | Roles        |
+      | DNB AML Alerts          | ROLE_NAME   | 1          | Roles        |
       | AML - Employee          | DOMAIN_NAME | 1          | Roles        |
       | <orgunit>               | ORG_NAME    | 1          | Roles        |
-      | DNB AML Cases           | ROLE_NAME   | 2          | Roles        |
+      | DNB AML Alerts          | ROLE_NAME   | 2          | Roles        |
       | AML - External Employee | DOMAIN_NAME | 2          | Roles        |
       | <orgunit>               | ORG_NAME    | 2          | Roles        |
       | DNB Back Office         | ROLE_NAME   | 3          | Roles        |
@@ -99,7 +99,7 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
       | AML - Manual              | DOMAIN_NAME | 1          | Roles        |
       | <orgunit>                 | ORG_NAME    | 1          | Roles        |
       | DNB AML Alerts            | ROLE_NAME   | 2          | Roles        |
-      | AML -  External           | DOMAIN_NAME | 2          | Roles        |
+      | AML - External            | DOMAIN_NAME | 2          | Roles        |
       | <orgunit>                 | ORG_NAME    | 2          | Roles        |
       | DNB AML Alerts            | ROLE_NAME   | 3          | Roles        |
       | AML - Suspicious Activity | DOMAIN_NAME | 3          | Roles        |
@@ -123,10 +123,45 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
     Examples:
       | group                            | orgunit           |
       | Prg-NR_Singapore_Markets_AML-DNB | Singapore Markets |
-      | Prg-NR_Sweden_Markets_AML-DNB    | Sweden Markets    |
       | Prg-NR_UK_Markets_AML-DNB        | UK Markets        |
       | Prg-NR_USA_Markets_AML-DNB       | USA Markets       |
       | Prg-NR_USA_MINC_AML-DNB          | MINC USA          |
+
+    @DNBPLATMIG-5993
+  Scenario Outline: DNB AML Alerts Sweden
+    When I enter value: "<group>" to filter field: "Group Name"
+    And I click on link in row: "1" in field "NAME" in section name: "Groups"
+    And I click element with label: "Roles"
+    Then I see following values in table in section with following name
+      | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME |
+      | DNB AML Alerts            | ROLE_NAME   | 1          | Roles        |
+      | AML - Manual              | DOMAIN_NAME | 1          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 1          | Roles        |
+      | DNB AML Alerts            | ROLE_NAME   | 2          | Roles        |
+      | AML - External            | DOMAIN_NAME | 2          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 2          | Roles        |
+      | DNB AML Alerts            | ROLE_NAME   | 3          | Roles        |
+      | AML - Suspicious Activity | DOMAIN_NAME | 3          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 3          | Roles        |
+      | DNB Back Office           | ROLE_NAME   | 4          | Roles        |
+      | AML - Manual              | DOMAIN_NAME | 4          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 4          | Roles        |
+      | DNB Back Office           | ROLE_NAME   | 5          | Roles        |
+      | AML - Suspicious Activity | DOMAIN_NAME | 5          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 5          | Roles        |
+      | DNB Back Office           | ROLE_NAME   | 6          | Roles        |
+      | AML - External            | DOMAIN_NAME | 6          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 6          | Roles        |
+      | Queue Subscriber          | ROLE_NAME   | 7          | Roles        |
+      | AML - Suspicious Activity | DOMAIN_NAME | 7          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 7          | Roles        |
+      | Queue Subscriber          | ROLE_NAME   | 8          | Roles        |
+      | AML - External            | DOMAIN_NAME | 8          | Roles        |
+      | <orgunit>                 | ORG_NAME    | 8          | Roles        |
+
+    Examples:
+      | group                         | orgunit        |
+      | Prg-NR_Sweden_Markets_AML-DNB | Sweden Markets |
 
   @DNBPLATMIG-5993
   Scenario Outline: DNB Cases Dashboard
@@ -194,7 +229,7 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
       | AML - External Employee     | DOMAIN_NAME | 8          | Roles        |
       | <orgunit>                   | ORG_NAME    | 8          | Roles        |
       | DNB Back Office             | ROLE_NAME   | 9          | Roles        |
-      | AML -  Employee             | DOMAIN_NAME | 9          | Roles        |
+      | AML - Employee              | DOMAIN_NAME | 9          | Roles        |
       | <orgunit>                   | ORG_NAME    | 9          | Roles        |
       | DNB CDD Cases               | ROLE_NAME   | 10         | Roles        |
       | CDD - Employee              | DOMAIN_NAME | 10         | Roles        |
@@ -272,8 +307,120 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
       | Prg-NR_Singapore_Markets_Case-DNB | Singapore Markets |
       | Prg-NR_Sweden_Markets_Case-DNB    | Sweden Markets    |
       | Prg-NR_UK_Markets_Case-DNB        | UK Markets        |
-      | Prg-NR_USA_Markets_Case-DNB       | USA Markets       |
-      | Prg-NR_USA_MINC_Case-DNB          | MINC USA          |
+
+  @DNBPLATMIG-5993
+  Scenario Outline: DNB AML Cases USA_Markets
+    When I enter value: "<group>" to filter field: "Group Name"
+    And I click on link in row: "1" in field "NAME" in section name: "Groups"
+    And I click element with label: "Roles"
+    Then I see following values in table in section with following name
+      | VALUE                       | FIELD NAME  | ROW NUMBER | SECTION NAME |
+      | DNB  Read only Case Comment | ROLE_NAME   | 1          | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 1          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 1          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 2          | Roles        |
+      | AML - External              | DOMAIN_NAME | 2          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 2          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 3          | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 3          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 3          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 4          | Roles        |
+      | WLM - Sanctions & PEP       | DOMAIN_NAME | 4          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 4          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 5          | Roles        |
+      | CDD - Customer Acceptance   | DOMAIN_NAME | 5          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 5          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 6          | Roles        |
+      | CDD - ODD                   | DOMAIN_NAME | 6          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 6          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 7          | Roles        |
+      | AML - External              | DOMAIN_NAME | 7          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 7          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 8          | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 8          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 8          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 9          | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 9          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 9          | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 10         | Roles        |
+      | AML - External              | DOMAIN_NAME | 10         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 10         | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 11         | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 11         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 11         | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 12         | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 12         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 12         | Roles        |
+      | DNB CDD Cases               | ROLE_NAME   | 13         | Roles        |
+      | CDD - Customer Acceptance   | DOMAIN_NAME | 13         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 13         | Roles        |
+      | DNB ODD Cases               | ROLE_NAME   | 14         | Roles        |
+      | CDD - ODD                   | DOMAIN_NAME | 14         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 14         | Roles        |
+      | DNB WLM Cases               | ROLE_NAME   | 15         | Roles        |
+      | WLM - Sanctions & PEP       | DOMAIN_NAME | 15         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 15         | Roles        |
+
+    Examples:
+      | group                       | orgunit     |
+      | Prg-NR_USA_Markets_Case-DNB | USA Markets |
+
+  @DNBPLATMIG-5993
+  Scenario Outline: DNB AML Cases USA_MINC
+    When I enter value: "<group>" to filter field: "Group Name"
+    And I click on link in row: "1" in field "NAME" in section name: "Groups"
+    And I click element with label: "Roles"
+    Then I see following values in table in section with following name
+      | VALUE                       | FIELD NAME  | ROW NUMBER | SECTION NAME |
+      | DNB  Read only Case Comment | ROLE_NAME   | 1          | Roles        |
+      | AML - External              | DOMAIN_NAME | 1          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 1          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 2          | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 2          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 2          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 3          | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 3          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 3          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 4          | Roles        |
+      | WLM - Sanctions & PEP       | DOMAIN_NAME | 4          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 4          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 5          | Roles        |
+      | CDD - Customer Acceptance   | DOMAIN_NAME | 5          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 5          | Roles        |
+      | DNB  Read only Case Comment | ROLE_NAME   | 6          | Roles        |
+      | CDD - ODD                   | DOMAIN_NAME | 6          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 6          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 7          | Roles        |
+      | AML - External              | DOMAIN_NAME | 7          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 7          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 8          | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 8          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 8          | Roles        |
+      | DNB AML Cases               | ROLE_NAME   | 9          | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 9          | Roles        |
+      | <orgunit>                   | ORG_NAME    | 9          | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 10         | Roles        |
+      | AML - External              | DOMAIN_NAME | 10         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 10         | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 11         | Roles        |
+      | AML - Suspicious Activity   | DOMAIN_NAME | 11         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 11         | Roles        |
+      | DNB Back Office             | ROLE_NAME   | 12         | Roles        |
+      | AML - Manual                | DOMAIN_NAME | 12         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 12         | Roles        |
+      | DNB CDD Cases               | ROLE_NAME   | 13         | Roles        |
+      | CDD - Customer Acceptance   | DOMAIN_NAME | 13         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 13         | Roles        |
+      | DNB ODD Cases               | ROLE_NAME   | 14         | Roles        |
+      | CDD - ODD                   | DOMAIN_NAME | 14         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 14         | Roles        |
+      | DNB WLM Cases               | ROLE_NAME   | 15         | Roles        |
+      | WLM - Sanctions & PEP       | DOMAIN_NAME | 15         | Roles        |
+      | <orgunit>                   | ORG_NAME    | 15         | Roles        |
+
+    Examples:
+      | group                    | orgunit  |
+      | Prg-NR_USA_MINC_Case-DNB | MINC USA |
 
   @DNBPLATMIG-5993
   Scenario Outline: DNB CDD Dashboards
@@ -491,7 +638,7 @@ Feature: [DNBPLATMIG-5993][PERMISSIONS] Add missing groups (reverting back the o
       | DNB CDD Cases Read Only     | ROLE_NAME   | 8          | Roles        |
       | CDD - Employee              | DOMAIN_NAME | 8          | Roles        |
       | <orgunit>                   | ORG_NAME    | 8          | Roles        |
-      | DNB CDD Cases Read Only     | ROLE_NAME   | 9          | Roles        |
+      | DNB ODD Cases Read Only     | ROLE_NAME   | 9          | Roles        |
       | ODD - Employee              | DOMAIN_NAME | 9          | Roles        |
       | <orgunit>                   | ORG_NAME    | 9          | Roles        |
       | DNB Read Only AML Cases     | ROLE_NAME   | 10         | Roles        |
