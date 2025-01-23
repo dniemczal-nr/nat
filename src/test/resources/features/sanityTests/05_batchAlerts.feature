@@ -11,6 +11,7 @@ Feature: Check if Batch alerts were generated as expected
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
     #When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     #And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I store CUSTOMERS file name: "CUSTOMERS_20160109.txt"
     And I get from DB and store "delta" alerts generated from remembered CUSTOMERS file after date from "lastCustomersPutDate.txt" file located in "CUSTOMERS" test files directory
     #And I verify data in DB for generated Batch alerts and store results
     And I test genAI to operate on txt
