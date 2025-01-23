@@ -7,12 +7,12 @@
 @BHFS-6274
 @screenshot
 
-Feature: Project Specific - 402 - SOF/SOW - Recommend to Pass
+Feature: Project Specific - 403 - SOF/SOW - Recommend to Pass
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: EDD - 402 - CDD SOF/SOW - Recommend to Pass
+  Scenario Outline: EDD - 403 - CDD SOF/SOW - Recommend to Pass
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
