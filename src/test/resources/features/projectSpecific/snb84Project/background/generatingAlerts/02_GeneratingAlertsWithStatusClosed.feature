@@ -33,7 +33,7 @@ Feature: Generating alerts with status Closed
 
     Examples:
       | user  | assignedToUsername |
-      | opsinvestigator | opssupervisor |
+      | opsinvestigator | SNB Operations Supervisor* |
       #| admin | System User        |
       #| admin | System User        |
       #| admin | System User        |
