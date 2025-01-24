@@ -15,7 +15,7 @@ Feature: Generating alerts with status Closed
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
-      | Type/Sub-Type     | Operations WLM |
+      | Type/Sub-Type     | <type>         |
       | Date From         | 01/01/2000     |
       | Active/Inactive   | Active         |
       | Status            | New            |
@@ -30,10 +30,10 @@ Feature: Generating alerts with status Closed
     And I logout
 
     Examples:
-      | user1            | username1                  | group1                       |
-      | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group |
-      | ssuinvestigator  | SNB SSU Supervisor*        | SSU Supervisory Group        |
-      | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       |
+      | user1            | username1                  | group1                       | type           |
+      | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
+      | ssuinvestigator  | SNB SSU Supervisor*        | SSU Supervisory Group        | SSU WLM        |
+      | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
 
 
   Scenario Outline: Perform Close without Exclusion action
