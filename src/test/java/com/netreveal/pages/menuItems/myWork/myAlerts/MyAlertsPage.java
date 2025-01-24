@@ -181,7 +181,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 columnCheckbox.click();
             }
         } catch (Exception e) {
-            System.out.println("Could not find the checkbox for the column TEST");
+            System.out.println("Could not find the checkbox for the column");
         }
     }
 
