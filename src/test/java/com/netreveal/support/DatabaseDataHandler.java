@@ -619,7 +619,7 @@ public class DatabaseDataHandler {
                 scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
         executeUpdateStatementAndCommit(query);
     }
-    
+
     public int getNotSuccessfulSmbdRecords() {
         String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
         netRevealDatabase.loadQueryResultSet(queryToCurrentDate);
