@@ -24,22 +24,15 @@ Feature: Generating alerts with status Closed
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<username1>" user in "<group2>" group on the Search EIM User Page Supervisor Only
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
-    #When I select key action "Close Without Exclusion" on Alert Details Page
-    #And I add and save comment on the Reason and Comment page
-    #Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user1           | username1                  | group2                       |
+      | user1           | username1                  | group1                       |
       | opsinvestigator | SNB Operations Supervisor* | Operations Supervisory Group |
 
-    #Examples:
-     # | user  | assignedToUsername |
-     # | opsinvestigator | SNB Operations Supervisor* |
-      #| admin | System User        |
 
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user2>"
