@@ -26,5 +26,5 @@ Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status - NEW
 
     Examples:
       | user  | reason |
-      | ssuinvestigator | Other  |
+      | ssusupervisor | Other  |
       #| admin | Additional Investigation Required |
