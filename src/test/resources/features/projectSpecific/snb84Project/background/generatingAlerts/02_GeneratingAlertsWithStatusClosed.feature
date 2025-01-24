@@ -32,7 +32,7 @@ Feature: Generating alerts with status Closed
     Examples:
       | user1            | username1                  | group1                       | type           |
       | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
-      | ssuinvestigator  | SSU Supervisor*        | SSU Supervisory Group        | SSU WLM        |
+      | ssuinvestigator  | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
       | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
 
 
