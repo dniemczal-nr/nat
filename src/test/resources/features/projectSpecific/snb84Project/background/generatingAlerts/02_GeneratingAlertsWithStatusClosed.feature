@@ -32,7 +32,7 @@ Feature: Generating alerts with status Closed
     Examples:
       | user1            | username1                  | group1                       | type           |
       | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
-      | ssuinvestigator  | SNB SSU Supervisor*        | SSU Supervisory Group        | SSU WLM        |
+      | ssuinvestigator  | SSU Supervisor*        | SSU Supervisory Group        | SSU WLM        |
       | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
 
 
@@ -49,7 +49,7 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user2         |
-      | opssupervisor |
-      | ssusupervisor |
+      | user2          |
+      | opssupervisor  |
+      | ssusupervisor  |
       | samasupervisor |
