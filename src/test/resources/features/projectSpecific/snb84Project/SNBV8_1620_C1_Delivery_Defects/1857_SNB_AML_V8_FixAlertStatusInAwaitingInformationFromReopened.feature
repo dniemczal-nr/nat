@@ -257,4 +257,4 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
 
     Examples:
       | user1           | user2         | username1             | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       |
-      | opsinvestigator | opssupervisor | SNB Ops Investigator* | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator* | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group |
