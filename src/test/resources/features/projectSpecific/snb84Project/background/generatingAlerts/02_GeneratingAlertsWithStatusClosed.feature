@@ -30,8 +30,10 @@ Feature: Generating alerts with status Closed
     And I logout
 
     Examples:
-      | user1           | username1                  | group1                       |
-      | opsinvestigator | SNB Operations Supervisor* | Operations Supervisory Group |
+      | user1            | username1                  | group1                       |
+      | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group |
+      | ssuinvestigator  | SNB SSU Supervisor*        | SSU Supervisory Group        |
+      | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       |
 
 
   Scenario Outline: Perform Close without Exclusion action
@@ -49,3 +51,5 @@ Feature: Generating alerts with status Closed
     Examples:
       | user2         |
       | opssupervisor |
+      | ssusupervisor |
+      | samasupervisor |
