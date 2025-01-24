@@ -3,7 +3,7 @@
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_AddAssignedByColumn
 
-Feature: [SNBV8-2067]Add Assigned By to Matching Alert results screen
+Feature: SNBV8-2067 - Add Assigned By to Matching Alert results screen
 
   Background:
     Given I open NetReveal Environment
@@ -32,7 +32,7 @@ Feature: [SNBV8-2067]Add Assigned By to Matching Alert results screen
     And I am clearing search criteria on All Alerts Page
     And I enter value: "System User" to text field: "ASSIGNED_BY"
     And I click button with label: "Search"
-    And I add the "Assigned By" column to the result section on my alerts if not visible
+    And I add the "Assigned By" column to the result section on My Alerts if not visible
     Then I see column: "Assigned By" in section: "My Alerts"
 
     Examples:
