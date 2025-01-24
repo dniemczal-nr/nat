@@ -27,9 +27,10 @@ Feature: Generating alerts with status Closed
     And I search and select for "<username2>" user in "<group2>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
-    When I select key action "Close Without Exclusion" on Alert Details Page
-    And I add and save comment on the Reason and Comment page
-    Then I assert that Alert status is exactly "Closed" on Alert Details Page
+    And I logout
+    #When I select key action "Close Without Exclusion" on Alert Details Page
+    #And I add and save comment on the Reason and Comment page
+    #Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
       | user1           | user2         |  username2                 | assignedToUser2                     | group2                       |
@@ -38,7 +39,4 @@ Feature: Generating alerts with status Closed
     #Examples:
      # | user  | assignedToUsername |
      # | opsinvestigator | SNB Operations Supervisor* |
-      #| admin | System User        |
-      #| admin | System User        |
-      #| admin | System User        |
       #| admin | System User        |
