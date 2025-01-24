@@ -20,6 +20,9 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
     private WebElement plusMinusColumns;
 
+    @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
+    private WebElement addColumnsMyAlerts;
+
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstMainCustomerName;
 
@@ -31,7 +34,6 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')])[1]")
     private WebElement firstCaseNameInAlertRow;
-
 
     @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Link')]//img)[1]")
     private WebElement firstLinkCaseButtonInRelatedCasesPopup;
@@ -122,6 +124,17 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         }
     }
 
+    public void selectColumnToBeVisibleMyAlerts(String column) {
+        clickColumnIfNotSelectedOnPlusMinusDropdownMyAlerts(column);
+        clickColumnOnPlusMinusDropdown(column);
+        String labelPath = "//div[text()=\"" + column + "\"]";
+        WebElement columnLabel = driver.findElement(By.xpath(labelPath));
+        waits.waitForElementVisibility(columnLabel);
+        if (utils.isElementPresent(processingField)) {
+            waits.waitForElementInvisibility(processingField, 10);
+        }
+    }
+
     public void resetResultView() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
@@ -155,6 +168,20 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
             }
         } catch (Exception e) {
             System.out.println("Could not find the checkbox for the column");
+        }
+    }
+
+    public void clickColumnIfNotSelectedOnPlusMinusDropdownMyAlerts(String column) {
+        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input[@type='columnCheckbox']";
+        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
+        waits.waitForElementToBeClickableAndClick(addColumnsMyAlerts);
+        try {
+            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
+            if (!columnCheckbox.isSelected()) {
+                columnCheckbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Could not find the checkbox for the column TEST");
         }
     }
 
