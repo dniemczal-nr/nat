@@ -40,3 +40,19 @@ Feature: Generating alerts with status Closed
      # | user  | assignedToUsername |
      # | opsinvestigator | SNB Operations Supervisor* |
       #| admin | System User        |
+
+  Scenario Outline: Perform Close without Exclusion action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I select the first available alert on All Alerts Page
+    And I select key action "Close Without Exclusion" on Alert Details Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Alert status is exactly "Closed" on Alert Details Page
+
+    Examples:
+      | user          |
+      | opssupervisor |
