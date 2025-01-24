@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBv8_AddAssignedByColumn -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb-dev-ui.fs.caws.local -Dapplication.port=9080
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_AddAssignedByColumn" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_AddAssignedByColumn

@@ -1,5 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_qa1 -Dcucumber.filter.tags=@SNBv8_1813_FixForUploadingDocumentFileTypes
+#mvn clean verify -Dcucumber.filter.tags="@SNBv8_1813_FixForUploadingDocumentFileTypes" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_1813_FixForUploadingDocumentFileTypes
@@ -23,13 +22,13 @@ Feature: SNBV8-1813 - Fix for uploading document file types
     And I select the first available alert on All Alerts Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
     And I click icon button with hint: "Attach File"
-    # attach
+    # Attach file
     And I attach document with name "<fileName>.<docType>" without clicking Save button on Alert Details Page
     Then I assert that Error message "There was an error uploading the file: <fileName>.<docType>" is not visible on Alert Details Page
     When I click button with label: "Save"
     And I get first attached document name on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
-    # delete
+    # Delete file
     When I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on Alert Details Page
 

@@ -1,5 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
-#snb_dev2 -Dcucumber.filter.tags=@SNBv8_1637_SNB_WLM__uCloseWithoutExclusion
+#mvn clean verify -Dcucumber.filter.tags=@SNBv8_1637_SNB_WLM__uCloseWithoutExclusion -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
 
 @SNBv8_1607_AdditionalDeliverables
 @SNBv8_1637_OperationsSupervisorPermissions
@@ -31,8 +30,8 @@ Feature: SNBV8-1637 - Check if Operation Supervisor is able to perform workflow 
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
 
     Examples:
-      | user  | assignedToUsername         |group|
-      | admin | SNB Operations Supervisor* |Operations Supervisory Group|
+      | user  | assignedToUsername         | group                        |
+      | admin | SNB Operations Supervisor* | Operations Supervisory Group |
 
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user>"
