@@ -67,6 +67,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @Then("^I assert that Matching Alerts table is empty on All Alerts Page$")
+    public void iAssertThatMatchingAlertsTableIsEmptyOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.waitForNoRowsFoundTable();
+    }
+
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1206,6 +1212,13 @@ public class GroupWorkStepDefs {
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I search first AML Alert which was previously not on UI on All Alerts Page$")
+    public void iSearchFirstAmlAlertWhichWasPrviouslyNotOnUiOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchFirstAmlAlert();
         allAlertsPage.clickSearch();
     }
 

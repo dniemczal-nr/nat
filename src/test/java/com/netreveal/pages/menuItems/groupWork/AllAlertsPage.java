@@ -311,6 +311,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
 
+    @FindBy(xpath = "//td[contains(@class, 'dataTables_empty')]")
+    private WebElement noRowsFoundRow;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -498,6 +501,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSubTypeField(String type) {
         waits.waitForElementVisibility(typeSubTypeDropDown);
         utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, type);
+    }
+
+    public void waitForNoRowsFoundTable() {
+        waits.waitForElementVisibility(noRowsFoundRow);
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
@@ -922,6 +929,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void searchFirstAmlAlert() {
+        resetResultView();
+        clearButton.click();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
     }
 
     public void searchFirstRememberedAlert() {

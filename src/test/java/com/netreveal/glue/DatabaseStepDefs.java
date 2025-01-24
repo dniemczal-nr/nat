@@ -154,6 +154,21 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
+    @When("^I am getting first aml alert identifier which is not visible on UI")
+    public void iAmGettingFirstAmlAlertIdentifierWhichIsNotVisibleOnUi() {
+        databaseDataHandler.getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable();
+    }
+
+    @When("^I update first aml alert identifier to be visible on UI")
+    public void iUpdateFirstAmlAlertIdentifierToBeVisibleOnUi() {
+        databaseDataHandler.makeChosenAlertVisibleOnUi();
+    }
+
+    @When("^I update first aml alert identifier to be invisible on UI")
+    public void iUpdateFirstAmlAlertIdentifierToBeInvisibleOnUi() {
+        databaseDataHandler.makeChosenAlertInVisibleOnUi();
+    }
+
     @When("I check & store CURRENTDAY date in NetReveal DB")
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
         databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();

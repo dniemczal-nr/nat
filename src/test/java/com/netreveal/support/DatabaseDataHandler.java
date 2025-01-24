@@ -601,6 +601,27 @@ public class DatabaseDataHandler {
         return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
     }
 
+    public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {
+        String query = "SELECT ALERT_IDENTIFIER FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE 'A%' AND VALID_FLAG='N'";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("firstNotInUiAmlAlert", netRevealDatabase
+                .getSingleColumnValuesFromResultSet("alert_identifier").get(0));
+    }
+
+    public void makeChosenAlertVisibleOnUi() {
+        String query = String.format("UPDATE ALERT_HEADER SET VALID_FLAG='Y' WHERE ALERT_IDENTIFIER='%s'",
+                scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+    public void makeChosenAlertInVisibleOnUi() {
+        String query = String.format("UPDATE ALERT_HEADER SET VALID_FLAG='N' WHERE ALERT_IDENTIFIER='%s'",
+                scenarioDataContainer.getValue("firstNotInUiAmlAlert"));
+        executeUpdateStatementAndCommit(query);
+    }
+
+
+
     public int getNotSuccessfulSmbdRecords() {
         String queryToCurrentDate = "SELECT CURRENT_DATE FROM CURRENT_DATE";
         netRevealDatabase.loadQueryResultSet(queryToCurrentDate);
