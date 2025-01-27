@@ -1,5 +1,5 @@
 SubjectId|expectedResult
 A1_CUS_WLM_1033635_P01_00|expected_results = "[fields: subject_name, subject_dob, country] [list: Delta Personal Subject Name against DJ IND Full]"
-A1_CUS_WLM_1033635_P02_00|expected_results = "[fields: name, subject_name] [list: Delta Personal Subject Name against DJ IND Full]"
+A1_CUS_WLM_1033635_P02_00|expected_results = "[fields: subject_name] [list: Delta Personal Subject Name against DJ IND Full]"
 A1_CUS_WLM_0000000_N01_00|expected_results = "NO HIT"
 
