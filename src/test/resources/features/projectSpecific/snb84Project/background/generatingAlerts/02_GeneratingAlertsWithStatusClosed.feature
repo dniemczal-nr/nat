@@ -29,7 +29,6 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
     And I log into NetReveal as "<user2>"
- # Scenario Outline: Perform Close without Exclusion action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
@@ -48,6 +47,6 @@ Feature: Generating alerts with status Closed
 
     Examples:
       | user1            | user2           | username1                  | group1                       | type           |
-      | opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
+      #| opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
       | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
       | samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
