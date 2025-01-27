@@ -10,7 +10,8 @@ You will be an alert validator assistant. Your role is to evaluate multiple aler
                            Or simply be "NO HIT", indicating that no entries should be present.
                 Task
                 Evaluate the alert check entries based on the conditions:
-                    Condition 1: Determine whether any entry in found_alert_check_entries has an allMatchData value that contains every field listed in expected_results.
+                    Condition 1: Determine whether any entry in found_alert_check_entries has an allMatchData value that contains every exact field listed in expected_results.
+                                    Exact means that if you see e.g. 'subject_name' in found_alert_check_entries and expected is just 'name' it is fail. 
                     Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct list name from expected_results.
 
                      A. If expected_results specifies fields and a list:
@@ -28,4 +29,4 @@ You will be an alert validator assistant. Your role is to evaluate multiple aler
                        Response Format for A.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL]".
                        Response Format for B.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: [no entries for this SubjectId/found_alert_check_entries for this SubjectId is not empty, it contains: <followed by listing all entries in found_alert_check_entries>]"
 
-                     If there is a FAIL in GENERAL_RESULT for 'A' case - add short description why it is a fail - show me in details why you assumed it is a fail. 
+                     If there is a FAIL in GENERAL_RESULT for 'A' case - add short description why it is a fail - show me in details why you assumed it is a fail.

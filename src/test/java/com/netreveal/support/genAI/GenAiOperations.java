@@ -67,8 +67,11 @@ public class GenAiOperations {
         //prompt file
         String contextPrompt = testDataHandler.readLocalFile(
                 "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection/wlmMainContextPrompt.txt");
+        String taskPrompt = testDataHandler.readLocalFile(
+                "./testFiles/forGenAiPurposes/wlmAlertDetection/deltaDetection/wlmMainTaskPrompt.txt");
         workWithTxtFileStrategy.setContextForGenAiChat(contextPrompt);
-        workWithTxtFileStrategy.setCurrentPrompt("Please provide me simple response, just pure response like: \"GENERAL_RESULT: [SUCCESS] -> DETAILS: allMatchData - [SUCCESS], checkName - [SUCCESS]\". So data for you: ");
+        workWithTxtFileStrategy.setCurrentPrompt("To remind you your role: " + contextPrompt
+                + " So your task: \n" + taskPrompt);
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
