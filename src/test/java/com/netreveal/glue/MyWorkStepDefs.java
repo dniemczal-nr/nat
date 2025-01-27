@@ -82,6 +82,15 @@ public class MyWorkStepDefs {
         assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
     }
 
+    @Then("^I add the \"(.*)\" column to the result section on My Alerts if not visible$")
+    public void iAddTheColumnToTheResultSectionOnMyAlertsIfNotVisibleSNB(String column) {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
+        if (!myAlertsPage.isColumnVisible(column)) {
+            myAlertsPage.selectColumnToBeVisibleMyAlerts(column);
+        }
+        assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
     @When("^I make sure that Search My Alerts section is maximized$")
     public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
         assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();
