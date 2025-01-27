@@ -29,5 +29,5 @@ Feature: Project Specific - 407 - SOF/SOW - Assign
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  | status            |
-      | admin | New               |
+      | user  | status |
+      | admin | New    |
