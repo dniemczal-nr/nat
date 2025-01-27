@@ -7,85 +7,85 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class TaskPage extends CommonNetRevealPage<HomePage> {
-	
 
 
-	//text area
-	@FindBy(name = "DESCRIPTION")
-	public static WebElement textarea_Description;
 
-	// input
-	@FindBy(xpath = "//input[contains(@id,'DueDate')]")
-	public static WebElement input_Due_Date;
+    //text area
+    @FindBy(name = "DESCRIPTION")
+    public static WebElement textarea_Description;
 
-	@FindBy(xpath = "//input[contains(@id,'dueDate')]")
-	public static WebElement input_TaskFor;
+    // input
+    @FindBy(xpath = "//input[contains(@id,'DueDate')]")
+    public static WebElement input_Due_Date;
 
-	// button
-	@FindBy(xpath = "//span[text()='Save']")
-	public static WebElement button_Save;
+    @FindBy(xpath = "//input[contains(@id,'dueDate')]")
+    public static WebElement input_TaskFor;
 
-	@FindBy(xpath = "//span[text()='Delete']")
-	public static WebElement button_Delete;
+    // button
+    @FindBy(xpath = "//span[text()='Save']")
+    public static WebElement button_Save;
 
-	@FindBy(xpath = "//span[text()='Delegate To']")
-	public static WebElement button_Delegate;
+    @FindBy(xpath = "//span[text()='Delete']")
+    public static WebElement button_Delete;
 
-	@FindBy(xpath = "//span[contains(@id,'ShowSelectedDay')]")
-	public static WebElement button_Show_Selected_Day;
+    @FindBy(xpath = "//span[text()='Delegate To']")
+    public static WebElement button_Delegate;
 
-	// img button
-	@FindBy(xpath = "//img[@alt='Delete']")
-	public static WebElement imgbutton_Delete;
+    @FindBy(xpath = "//span[contains(@id,'ShowSelectedDay')]")
+    public static WebElement button_Show_Selected_Day;
 
-	@FindBy(xpath = "//img[@alt='Link another Alert to the Task']")
-	public static WebElement imgbutton_Link_Alert;
+    // img button
+    @FindBy(xpath = "//img[@alt='Delete']")
+    public static WebElement imgbutton_Delete;
 
-	@FindBy(xpath = "//img[@alt='My Tasks']")
-	public static WebElement imgbutton_My_Task;
+    @FindBy(xpath = "//img[@alt='Link another Alert to the Task']")
+    public static WebElement imgbutton_Link_Alert;
 
-	// table
-	@FindBy(xpath = "//td[contains(@class,'Description') or contains(@class,'urlLink')]/a")
-	public static WebElement table_cell_Description;
+    @FindBy(xpath = "//img[@alt='My Tasks']")
+    public static WebElement imgbutton_My_Task;
 
-	public static By table_cell_Description1 = By.xpath("//td[contains(@class,'Description') or contains(@class,'urlLink')]/a");
+    // table
+    @FindBy(xpath = "//td[contains(@class,'Description') or contains(@class,'urlLink')]/a")
+    public static WebElement table_cell_Description;
 
-	@FindBy(xpath = "//img[@alt='Remove the task link from the Alert']")
-	public static WebElement table_cell_Unlink;
+    public static By table_cell_Description1 = By.xpath("//td[contains(@class,'Description') or contains(@class,'urlLink')]/a");
 
-	@FindBy(xpath = "//img[@alt='Remove the task link from the Alert' and contains(@class,'disabled')]")
-	public static WebElement table_cell_Unlink_disabled;
+    @FindBy(xpath = "//img[@alt='Remove the task link from the Alert']")
+    public static WebElement table_cell_Unlink;
 
-	@FindBy(xpath = "//td[contains(@class,'Task_SOURCE')]")
-	public static WebElement table_cell_Source;
+    @FindBy(xpath = "//img[@alt='Remove the task link from the Alert' and contains(@class,'disabled')]")
+    public static WebElement table_cell_Unlink_disabled;
 
-	// checkbox
-	@FindBy(xpath = "//td/input[@type='checkbox']")
-	public static WebElement checkbox_tasks;
+    @FindBy(xpath = "//td[contains(@class,'Task_SOURCE')]")
+    public static WebElement table_cell_Source;
 
-	// link
-	@FindBy(xpath = "//a[text()='Linked To Alert(s)']")
-	public static WebElement link_Link_To_Alerts;
+    // checkbox
+    @FindBy(xpath = "//td/input[@type='checkbox']")
+    public static WebElement checkbox_tasks;
 
-	@FindBy(xpath = "//span[text()='Mark as Done']")
-	public static WebElement link_MarkAs_Done;
+    // link
+    @FindBy(xpath = "//a[text()='Linked To Alert(s)']")
+    public static WebElement link_Link_To_Alerts;
 
-	@FindBy(xpath = "//span[text()='Mark as To Do']")
-	public static WebElement link_Mark_As_ToDo;
+    @FindBy(xpath = "//span[text()='Mark as Done']")
+    public static WebElement link_MarkAs_Done;
 
-	@FindBy(xpath = "//span[contains(@id,'TaskReturn')]")
-	public static WebElement link_Task_Return_To_Previous_Screen;
+    @FindBy(xpath = "//span[text()='Mark as To Do']")
+    public static WebElement link_Mark_As_ToDo;
 
-	// dropdown
-	@FindBy(name = "STATUS_ID")
-	public static WebElement dropdown_Status;
+    @FindBy(xpath = "//span[contains(@id,'TaskReturn')]")
+    public static WebElement link_Task_Return_To_Previous_Screen;
 
-	@FindBy(name = "REMINDER")
-	public static WebElement dropdown_Reminder;
+    // dropdown
+    @FindBy(name = "STATUS_ID")
+    public static WebElement dropdown_Status;
 
-	// label
-	@FindBy(xpath = "//div[@class='nodata']")
-	public static WebElement label_no_row;
+    @FindBy(name = "REMINDER")
+    public static WebElement dropdown_Reminder;
+
+    // label
+    @FindBy(xpath = "//div[@class='nodata']")
+    public static WebElement label_no_row;
 
 
 }
