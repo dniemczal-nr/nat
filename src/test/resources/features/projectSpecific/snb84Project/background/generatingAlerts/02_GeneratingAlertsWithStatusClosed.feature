@@ -28,9 +28,8 @@ Feature: Generating alerts with status Closed
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
-
-  Scenario Outline: Perform Close without Exclusion action
-    When I log into NetReveal as "<user2>"
+    And I log into NetReveal as "<user2>"
+ # Scenario Outline: Perform Close without Exclusion action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am clearing search criteria on All Alerts Page
