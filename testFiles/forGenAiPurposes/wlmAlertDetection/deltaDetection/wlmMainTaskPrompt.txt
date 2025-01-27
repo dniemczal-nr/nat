@@ -1,1 +1,1 @@
- Please provide me simple response, just pure response like: "GENERAL_RESULT: [SUCCESS] -> DETAILS: allMatchData - [SUCCESS], checkName - [SUCCESS] >>>>>> FAIL REASON: <optional little description if FAIL for 'A' case>" \". So data for you:
+ Please provide me simple response, just pure response like: "GENERAL_RESULT: [SUCCESS] -> DETAILS: allMatchData - [SUCCESS], checkName - [SUCCESS]   >>>>>> FAIL REASON: <optional little description if FAIL for 'A' case>" \". So data for you:
