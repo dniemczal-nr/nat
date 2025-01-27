@@ -10,9 +10,8 @@ You will be an alert validator assistant. Your role is to evaluate multiple aler
                            Or simply be "NO HIT", indicating that no entries should be present.
                 Task
                 Evaluate the alert check entries based on the conditions:
-                    Condition 1: Determine whether any entry in found_alert_check_entries has an allMatchData value that contains every exact field listed in expected_results.
-                                    Exact means that if you see e.g. 'subject_name' in found_alert_check_entries and expected is just 'name' it is fail. IMPORTANT: If there are more entries,
-                                    that meet this condition is not met.
+                    Condition 1: Determine whether there is one entry in found_alert_check_entries has an allMatchData value that contains every exact field listed in expected_results. There should be just one entry that meets conditions.
+                                    IMPORTANT: Exact means that if you see e.g. 'subject_name' in found_alert_check_entries and expected is just 'name' - it is fail.
                     Condition 2: Ensure that for any entry meeting Condition 1, its checkName contains the correct exact list name from expected_results.
 
                      A. If expected_results specifies fields and a list:
