@@ -29,4 +29,3 @@ Feature: Generating alerts with status Reopened
       | samasupervisor  | Other  | SAMA WLM       |
       | ssusupervisor   | Other  | SSU WLM        |
       | sanctsupervisor | Other  | Sanctions WLM  |
-      #| admin | Additional Investigation Required |
