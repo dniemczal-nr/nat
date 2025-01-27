@@ -29,13 +29,6 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
 
-    Examples:
-      | user1            | user2           | username1                  | group1                       | type           |
-      #| opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
-      | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
-      #| samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
-
-
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
@@ -55,5 +48,7 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user2         |
-      | ssusupervisor |
+      | user1            | user2           | username1                  | group1                       | type           |
+      #| opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
+      | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      #| samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
