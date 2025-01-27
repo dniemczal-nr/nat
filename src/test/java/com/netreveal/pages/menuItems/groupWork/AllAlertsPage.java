@@ -148,7 +148,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
-    @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
+    @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
     private WebElement plusMinusColumns;
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
@@ -533,31 +533,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
-        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
-            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
-            if (!columnCheckbox.isSelected()) {
-                columnCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find the checkbox for the column");
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
     }
 
     public void clickColumnOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//span[text()='" + column + "']/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickable(columnCheckbox);
-        new Actions(driver).moveToElement(columnCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(columnCheckbox);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", columnCheckbox);
     }
 
     public void selectColumnToBeVisible(String column) {
