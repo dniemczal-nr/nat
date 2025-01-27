@@ -9,7 +9,8 @@ Feature: Generating alerts with status Closed
     Given I open NetReveal Environment
 
   Scenario Outline: Prepare alert with status: Closed Requested
-    When I log into NetReveal as "<user1>"
+    #When I log into NetReveal as "<user1>"
+    When I log into NetReveal as "opsinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
