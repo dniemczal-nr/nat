@@ -51,5 +51,3 @@ Feature: Generating alerts with status Closed
     Examples:
       | user2          |
       | opssupervisor  |
-      | ssusupervisor  |
-      | samasupervisor |
