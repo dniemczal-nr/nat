@@ -44,7 +44,10 @@ Feature: Generating alerts with status Closed
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I select the first available alert on All Alerts Page
-    And I select key action "Close Without Exclusion" on Alert Details Page
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "Stay on this alert"
+    And I click on Save button in Outcome popup on Alert Details Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
