@@ -157,6 +157,15 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }
 
+    @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
+    public void iAddTheColumnToTheResultSectionOnAllAlertsIfNotVisible(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (!allAlertsPage.isColumnVisible(column)) {
+            allAlertsPage.selectColumnToBeVisible(column);
+        }
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
     @Then("^I dynamically filter based on All Alerts:$")
     public void iDynamicallyFilterBasedOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
