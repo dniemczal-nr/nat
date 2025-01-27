@@ -14,6 +14,7 @@ Feature: SSSMP1VUIO-206-Ensure My Works My Active Alerts contain expected OOTB f
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I change search view to "Watch List Manager" on All Alerts Page
     And I click element by id: "SNB_WLM_MyAlertsSearchtab"
     #Check search criteria fields
     And I maximise SEARCH MY ALERTS section
