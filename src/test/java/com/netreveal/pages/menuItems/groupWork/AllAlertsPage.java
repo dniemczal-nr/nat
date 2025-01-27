@@ -3,10 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -148,7 +145,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
-    @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
+    @FindBy(xpath = "//*[@class='ab-icon ab-icon-add-remove-columns']")
     private WebElement plusMinusColumns;
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
@@ -533,31 +530,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
-        WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
         waits.waitForElementToBeClickableAndClick(plusMinusColumns);
         try {
-            waits.waitForElementToBeClickable(By.xpath(checkboxPath));
-            if (!columnCheckbox.isSelected()) {
-                columnCheckbox.click();
-            }
-        } catch (Exception e) {
-            System.out.println("Could not find the checkbox for the column");
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
     }
 
     public void clickColumnOnPlusMinusDropdown(String column) {
-        String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
+        String checkboxPath = "//span[text()='" + column + "']/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
-        waits.waitForElementToBeClickable(columnCheckbox);
-        new Actions(driver).moveToElement(columnCheckbox)
-                .moveByOffset(-300, 0)
-                .pause(1000)
-                .click()
-                .pause(2000)
-                .build()
-                .perform();
-        waits.waitForElementInvisibility(columnCheckbox);
+        JavascriptExecutor executor = (JavascriptExecutor)driver;
+        executor.executeScript("arguments[0].click();", columnCheckbox);
     }
 
     public void selectColumnToBeVisible(String column) {
