@@ -74,6 +74,7 @@ public class GenAiOperations {
                 + " So your task: \n" + taskPrompt);
         //workWithTxtFileStrategy.setCheckingPromptAfterResponse();
         //rozdzielic sobie na wiecej condditionow to - condition na ilosc entry jako 3ci
+        //zmienic format numeracji entry na zagneizdzonego stringa entry_1, entry_2 itd.
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
