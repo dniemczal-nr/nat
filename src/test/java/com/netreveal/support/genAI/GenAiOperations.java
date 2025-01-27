@@ -73,6 +73,7 @@ public class GenAiOperations {
         workWithTxtFileStrategy.setCurrentPrompt("To remind you your role: " + contextPrompt
                 + " So your task: \n" + taskPrompt);
         //workWithTxtFileStrategy.setCheckingPromptAfterResponse();
+        //rozdzielic sobie na wiecej condditionow to - condition na ilosc entry jako 3ci
         workWithTxtFileStrategy.setColumnNameToAnalyzeWithChat("expectedResult");
         workWithTxtFileStrategy.setNewColumnNameToAdd("result");
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
