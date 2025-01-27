@@ -624,6 +624,7 @@ public class TestDataHandler {
     public String getSpecifiedTestFilesLocalPath(String localTestFilesName) {
         return switch (localTestFilesName) {
             case "CUSTOMERS" -> Config.getCustomerTestFilesPath();
+            case "Batch Alerts History" -> Config.getBatchAlertsHistoryFilesPath();
             case "SQL queries" -> Config.getSqlQueriesFolderPath();
             case "Batchwatch CUSTOMERS" -> Config.getBatchwatchCustomerTestFilesPath();
             case "Delta Detection" -> Config.getDeltaDetectionFolderPath();
@@ -1581,7 +1582,7 @@ public class TestDataHandler {
                 mappedExpectedResultTxt,
                 alertCheckEntriesCompressedToJson,
                 "expectedResult",
-                " alert_check_entries: ");
+                " >>> FOUND_ALERT_CHECK_ENTRIES: ");
         return updatedMap;
     }
 
@@ -1752,6 +1753,37 @@ public class TestDataHandler {
                     + "column names is different from the passed number of values.");
         }
         return resultMap;
+    }
+
+    /**
+     * Converts an existing text file to a new csv file with a specified delimiter.
+     *
+     * @param inputDirectory  The directory where the input file is located.
+     * @param inputFileName   The name of the existing input file.
+     * @param outputDirectory The directory where the output file will be created.
+     * @param outputFileName  The name of the new file to be created.
+     * @param delimiter       The delimiter to be used in the output file.
+     * @author Bartosz Galazka (Poznan Office)
+     */
+    public static void convertFileToCsv(String inputDirectory, String inputFileName,
+                                              String outputDirectory, String outputFileName, String delimiter) {
+        try {
+            Path inputFilePath = Paths.get(inputDirectory, inputFileName);
+            List<String> lines = Files.readAllLines(inputFilePath);
+            Path outputFilePath = Paths.get(outputDirectory, outputFileName);
+
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFilePath.toFile()))) {
+                for (String line : lines) {
+                    String[] fields = line.split("\\s+");
+                    writer.write(String.join(delimiter, fields));
+                    writer.newLine();
+                }
+                logger.info("File successfully converted: " + outputFilePath);
+            }
+
+        } catch (IOException e) {
+            logger.info("Error processing the file: " + e.getMessage());
+        }
     }
 
     public static <K, V> void processMap(Map<K, V> map, BiConsumer<K, V> worker) {

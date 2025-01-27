@@ -23,17 +23,16 @@ public class GenAiStepDefs {
         //genAiRealTimeChat.chatWithGenAi(contextMessage, );
     }
 
-    @When("I test genAI to operate on txt")
-    public void iTest() throws IOException {
+    @When("I verify WLM alerts data in DB against expected results using GenAI")
+    public void iVerifyWlmAlertsDataInDbAgainstExpectedResultsUsingGenAi() {
         genAiOperations = GenAiOperations.getInstance();
-        //genAiOperations.justTest();
-        genAiOperations.interpretChecksConditionsAndAddItToTxt();
+        genAiOperations.verifyDbAlertsDataAgainstExpectedResults();
     }
 
     @When("I ")
     public void itesttt() throws IOException {
         genAiOperations = GenAiOperations.getInstance();
         //genAiOperations.justTest();
-        genAiOperations.interpretChecksConditionsAndAddItToTxt();
+        genAiOperations.verifyDbAlertsDataAgainstExpectedResults();
     }
 }

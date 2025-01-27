@@ -45,7 +45,7 @@ public class GenAiOperations {
         //genAiChat.startRealTimeChat("testuje cie badz najmilszy jak potrafisz", "tescik22.txt");
     }
 
-    public void interpretChecksConditionsAndAddItToTxt() {
+    public void verifyDbAlertsDataAgainstExpectedResults() {
         GenAiChat genAiChat = GenAiChat.getNewInstance("OPENAI",
                 "./src/test/java/com/netreveal/support/genAI/chatConfig/default.config");
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedDeltaChecks
@@ -74,9 +74,9 @@ public class GenAiOperations {
         BiConsumer<String, LinkedHashMap<String, String>> whatToDoWithMappedTxt
                 = workWithTxtFileStrategy::addColumnBasedOnChatAnalysisOfAnotherOne;
         workWithTxtFileStrategy.readTxtMappedDataRowByRowAndDoSomething(whatToDoWithMappedTxt);
-        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedExpectedResults, "|", true);
+        String newFileContent = testDataHandler.createCsvFileContentFromMappedData(mappedExpectedResults, ";", true);
         Utils utils = new Utils();
-        testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".txt", newFileContent);
+        testDataHandler.createNewFile(sourcePath, sourceFileName + utils.getCurrentDateFormatted("dd_MM_YYYY_HH_mm") + ".csv", newFileContent);
     }
 
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
