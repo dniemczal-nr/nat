@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#mvn clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
 #snb_dev2 -Dcucumber.filter.tags=@SNBv8_GeneratingAlertsWithStatusClosed
 
 @SNBv8_GeneratingAlertsWithStatusClosed
@@ -9,8 +9,7 @@ Feature: Generating alerts with status Closed
     Given I open NetReveal Environment
 
   Scenario Outline: Prepare alert with status: Closed Requested
-    #When I log into NetReveal as "<user1>"
-    When I log into NetReveal as "opsinvestigator"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
@@ -30,6 +29,13 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
     And I logout
 
+    Examples:
+      | user1            | username1                  | group1                       | type           |
+      | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
+      | ssuinvestigator  | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      | samainvestigator | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |
+
+
   Scenario Outline: Perform Close without Exclusion action
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
@@ -43,5 +49,7 @@ Feature: Generating alerts with status Closed
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user1            | username1                  | group1                       | type           | user2         |
-      | opsinvestigator  | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM | opssupervisor |
+      | user2          |
+      | opssupervisor  |
+      | ssusupervisor  |
+      | samasupervisor |
