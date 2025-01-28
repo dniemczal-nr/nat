@@ -64,3 +64,9 @@ temp/
 chromedriver
 chromedriver.exe
 ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt
+/external/chromedriver_update/utils/venv/
+/external/chromedriver_update/utils/chromedriver-mac-arm64/
+/.factorypath
+/LICENSE.chromedriver
+/output1.txt
+/output2.txt

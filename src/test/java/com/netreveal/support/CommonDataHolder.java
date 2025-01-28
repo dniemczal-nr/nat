@@ -11,6 +11,7 @@ public class CommonDataHolder {
     private static CommonDataHolder dataHolderInstance;
     private String customerId;
     private String orgUnit;
+    private String customers;
     private String accounts;
     private String accountId;
     private String cusAccLink;
@@ -21,18 +22,35 @@ public class CommonDataHolder {
     private String assignedToUser;
     private String assignedByUser;
     private String alertStatus;
+    private String mtMessage;
     private String secondAlertAssignee;
     private HashSet<Orgunit> orgunits;
-    private String customers;
-
+    private HashMap<String, String> parsedFields;
+    private String currentAlertId;
 
     private CommonDataHolder() {
         customerId = "";
         orgUnit = "";
+        customers = "";
         accounts = "";
         cusAccLink = "";
         numberOfMatchingReasons = 0;
-        customers = "";
+    }
+
+    public void setParsedFields(HashMap<String, String> parsedFields) {
+        this.parsedFields = parsedFields;
+    }
+
+    public HashMap<String, String> getParsedFields() {
+        return parsedFields;
+    }
+
+    public void setMtMessage(String mtMessage) {
+        this.mtMessage = mtMessage;
+    }
+
+    public String getMtMessage() {
+        return mtMessage;
     }
 
     public static CommonDataHolder getInstance() {
@@ -58,9 +76,32 @@ public class CommonDataHolder {
         this.orgUnit = orgUnit;
     }
 
-    public void setCustomers(String customers) {
+    public String getFirstLevelResponseOutputQueueOne() {
+        if (orgUnit.equals("80007")) {
+            return "MockQueue";
+        }
+        return "2MockQueue";
     }
 
+    public String getFirstLevelResponseWlmOutputQueueImiCib() {
+        return Config.getWlmImiCibOutputOneQueueName();
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueHo() {
+        return Config.getWlmHoOutputOneQueueName();
+    }
+
+    public String getCustomersBatch() {
+        return customers;
+    }
+
+    public void setCustomers(String customers) {
+        this.customers = customers;
+    }
+
+    public void appendToCustomers(String customerRow) {
+        this.customers += customerRow;
+    }
 
     public String getAccounts() {
         return accounts;
@@ -92,28 +133,22 @@ public class CommonDataHolder {
     }
 
     public void setNumberOfMatchingReasons(int numberOfMatchingReasons) {
-        logger.info(String.format(
-                "Number of reasons related to this customer for specified check found: %d", numberOfMatchingReasons));
         this.numberOfMatchingReasons = numberOfMatchingReasons;
     }
 
     public void setSecondAlertId(String secondAlertId) {
-        logger.info(String.format("Setting second alert id to: %s", secondAlertId));
         this.secondAlertId = secondAlertId;
     }
 
     public void setFirstAlertId(String firstAlertId) {
-        logger.info(String.format("Setting first alert id to: %s", firstAlertId));
         this.firstAlertId = firstAlertId;
     }
 
     public String getSecondAlertId() {
-        logger.info(String.format("Fetching second alert id as: %s", secondAlertId));
         return secondAlertId;
     }
 
     public String getFirstAlertId() {
-        logger.info(String.format("Fetching first alert id as: %s", firstAlertId));
         return firstAlertId;
     }
 
@@ -126,32 +161,26 @@ public class CommonDataHolder {
     }
 
     public String getAssignedToUser() {
-        logger.info(String.format("Fetching alert assignee to: %s", firstAlertId));
         return assignedToUser;
     }
 
     public String getAssignedByUser() {
-        logger.info(String.format("Setting alert assigner to: %s", firstAlertId));
         return assignedByUser;
     }
 
     public void setAlertStatus(String alertStatus) {
-        logger.info(String.format("Setting alert status to: %s", firstAlertId));
         this.alertStatus = alertStatus;
     }
 
     public String getAlertStatus() {
-        logger.info(String.format("Fetching alert status: %s", alertStatus));
         return alertStatus;
     }
 
     public void setSecondAlertAssignee(String text) {
-        logger.info(String.format("Setting second alert assignee to: %s", firstAlertId));
         this.secondAlertAssignee = text;
     }
 
     public String getSecondAlertAssignee() {
-        logger.info(String.format("Fetching second alert assignee to: %s", firstAlertId));
         return secondAlertAssignee;
     }
 
@@ -163,20 +192,12 @@ public class CommonDataHolder {
         this.orgunits = orgunits;
     }
 
-    public String getCustomersBatch() {
-        return customers;
+    public void setCurrentAlertId(String alertIdFromAlertManagement) {
+        this.currentAlertId = alertIdFromAlertManagement;
     }
 
-    public void appendToCustomers(String customerRow) {
-        this.customers += customerRow;
-    }
-
-    public String getFirstLevelResponseWlmOutputQueueImiCib() {
-        return Config.getWlmImiCibOutputOneQueueName();
-    }
-
-    public String getFirstLevelResponseWlmOutputQueueHo() {
-        return Config.getWlmHoOutputOneQueueName();
+    public String getCurrentAlertId() {
+        return currentAlertId;
     }
 
 }

@@ -144,4 +144,11 @@ public class Waits extends BasePage<Waits> {
             throw new RuntimeException(e);
         }
     }
+
+    public void waitForSeconds(int defaultWaitIntervalInSeconds) {
+        try {
+            waitForSeconds( Integer.toString(defaultWaitIntervalInSeconds));
+        } catch (InterruptedException ignored) {
+        }
+    }
 }
