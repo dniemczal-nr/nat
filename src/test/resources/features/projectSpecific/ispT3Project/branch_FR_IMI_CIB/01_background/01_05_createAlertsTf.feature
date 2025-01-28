@@ -1,0 +1,20 @@
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_01_background_01_05 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@T3Background
+
+Feature: 01 Background - 05 - Create Transaction Filtering Alerts
+
+  Background:
+    Given I open NetReveal Environment
+
+  @ISPT3_branch_FR_IMI_CIB_01_background
+    @ISPT3_branch_FR_IMI_CIB_01_background_01_05
+  Scenario Outline: I put Transaction Filtering batch files into the batchwatch directory
+    And I open NetReveal Environment
+    Given I set connection with BATCH server
+    And I set SFTP Channel connection with BATCH server
+    And I insert file "<filename>" from "<filepath>" with correct end of day into "<path>" orgunit directory
+
+    Examples:
+      | filename                  | filepath                                      | path            |
+      | batchwatch_ISP-Madrid.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | pathPlaceholder |

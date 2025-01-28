@@ -187,8 +187,8 @@ public class TestFilesStepDefs {
 
     @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(
-                utils.getVariable("newTestFileName")));
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(utils.getVariable(
+                "newTestFileName")));
     }
 
     @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
@@ -317,7 +317,7 @@ public class TestFilesStepDefs {
     }
 
     @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
-            + "it into the file$")
+          + "it into the file$")
     public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
                                                                               String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
@@ -387,5 +387,12 @@ public class TestFilesStepDefs {
                     received: %s
                     """.formatted(filename, Arrays.toString(alertAttributes)));
         }
+    }
+
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with into \"([^\"]*)\" directory$")
+    public void iInsertFileFromWithIntoDirectory(String filename, String filepath, String path) {
+        String outputPath = filepath + filename;
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath, path);
     }
 }

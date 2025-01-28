@@ -3,58 +3,133 @@
 @T3Background
 @ISPT3_branch_FR_IMI_CIB_01_background
 @ISPT3_branch_FR_IMI_CIB_01_background_01_03
-@ignore
 
-Feature: 01 Background - 02 - Create Cases
+Feature: 01 Background - 03 - Create Sanctions & PEP Cases
 
   Background:
     Given I open NetReveal Environment
 
+  @ISPT3_branch_FR_IMI_CIB_01_background_SP
   Scenario Outline: Prepare the cases for S&P to be linked
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | WLM                  |
-      | Organization Unit | Group                |
-    Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
-    And I assert that WLM Case Reason value is: "Further Investigation on Case"
-    And I assert that Case status is "Under Investigation" on Case Details Page
+      | field             | value           |
+      | Name              | <name>          |
+      | Description       | <name>          |
+      | Type/Sub-Type     | Sanctions & PEP |
+      | Organization Unit | ISP-Madrid      |
 
     Examples:
-      | user  |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
-      | admin |
+      | name                   |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             |
+      | Under Investigation L2 |
+      | Pending RFI            |
+      | Block Proposed L2      |
+      | Released L2            |
+      | Block Investigation L3 |
+      | Case QA                |
+      | To Be Escalated To L3  |
+      | Under Investigation L3 |
+      | Released L3            |
+      | Blocked L3             | 

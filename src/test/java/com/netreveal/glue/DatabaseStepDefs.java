@@ -177,6 +177,52 @@ public class DatabaseStepDefs {
         assertThat(models).isEqualTo("1");
     }
 
+    /**
+     * Updates case statuses based on the status name (which is a param). 
+     * This functionality is simpler than for alerts because only one table is affected.
+     * Unit tested on 24th January 2025, Netreveal version 9.3
+     * In order to use in different projects, codes need to be changed. Also, one may need to ensure that 
+     * workflow workflow_status code contains unique names for given code prefix.
+     * @author konrad.dynowski
+     */
+    @When("^I update case workflow statuses to \"([^\"]*)\" based on case description$")
+    public void iUpdateCaseWorkflowStatusesToBasedOnCaseDescription(String statusName) {
+        String updateQuery = """
+                UPDATE workflow_workitem
+                SET
+                    status_id = (
+                        SELECT
+                            id
+                        FROM
+                            workflow_statuses
+                        WHERE
+                                name = '%%%1$s%%'
+                            AND code LIKE 'S_WLM_CA%%'
+                    ),
+                    status_code = (
+                        SELECT
+                            code
+                        FROM
+                            workflow_statuses
+                        WHERE
+                                name = '%%%1$s%%'
+                            AND code LIKE 'S_WLM_CA%%'
+                    ), --status_code from status information query,
+                    latest_action_reason_id = '1280'
+                WHERE
+                    entity_key_num IN (
+                        SELECT
+                            case_key
+                        FROM
+                            cases
+                        WHERE
+                            case_description LIKE '%%%1$s%%'
+                )
+                """.formatted(statusName);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.executeUpdateStatementAndCommit(updateQuery);
+    }
+    
     @When("^I update workflow statuses to \"([^\"]*)\" for customers of \"([^\"]*)\" orgunit$")
     public void iUpdateWorkflowStatusesToForCustomersOfOrgunit(String status, String ignored) {
         String statusPrefix;
