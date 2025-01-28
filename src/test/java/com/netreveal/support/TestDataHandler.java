@@ -1575,7 +1575,7 @@ public class TestDataHandler {
     public LinkedHashMap<String, LinkedHashMap<String, String>> mergeExpectedResultsAndAlertDataFromDbToAnalyze(
             LinkedHashMap<String, LinkedHashMap<String, String>> mappedExpectedResultTxt) {
         Map<String, String> alertCheckEntriesCompressedToJson =
-                compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntryOnMap(
+                compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntry(
                         scenarioDataContainer.getAlertCheckEntries());
         LinkedHashMap<String, LinkedHashMap<String, String>> updatedMap
                 = appendValuesFromListToCsvColumnByUniqueId(
@@ -1618,7 +1618,7 @@ public class TestDataHandler {
         return mappedInputTxt;
     }
 
-    public Map<String, String> compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntryOnMap(
+    public Map<String, String> compressAlertCheckEntriesWithSameSubjectIdIntoOneJsonEntry(
             List<AlertCheckEntry> alertCheckEntryList) {
         Map<String, List<AlertCheckEntry>> groupedBySubjectId = alertCheckEntryList.stream()
                 .collect(Collectors.groupingBy(AlertCheckEntry::getSubjectId));
@@ -1632,16 +1632,16 @@ public class TestDataHandler {
 
                             for (int i = 0; i < entries.size(); i++) {
                                 AlertCheckEntry checkEntry = entries.get(i);
-                                subjectJson.put("allMatchData_" + (i + 1), checkEntry.getAllMatchData());
-                                subjectJson.put("checkName_" + (i + 1), checkEntry.getCheckName());
+                                JSONObject entryJson = new JSONObject();
+                                entryJson.put("allMatchData", checkEntry.getAllMatchData());
+                                entryJson.put("checkName", checkEntry.getCheckName());
                                 // Dodaj inne pola
+                                subjectJson.put("alertCheckEntry_" + (i + 1), entryJson);
                             }
-
                             return subjectJson.toString();
                         }
                 ));
     }
-
 
     public String getAlertListAsCsvContent(List<AlertCheckEntry> alertCheckEntryList, String separator) {
         if (alertCheckEntryList.size() > 0) {
@@ -1766,7 +1766,7 @@ public class TestDataHandler {
      * @author Bartosz Galazka (Poznan Office)
      */
     public static void convertFileToCsv(String inputDirectory, String inputFileName,
-                                              String outputDirectory, String outputFileName, String delimiter) {
+                                        String outputDirectory, String outputFileName, String delimiter) {
         try {
             Path inputFilePath = Paths.get(inputDirectory, inputFileName);
             List<String> lines = Files.readAllLines(inputFilePath);
