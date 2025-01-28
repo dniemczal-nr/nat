@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign to L3 investigator an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                         |
@@ -22,9 +20,8 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | Status          | To Be Escalated From L1 To L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Assign to L3 Investigator"
+    And I select key action type: "Assign to L3 investigator"
     And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
-    And I click on stay on this alert checkbox
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L3"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -40,15 +37,13 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to L3 investigator
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                         |
       | Alert ID        | WS%                           |
       | Active/Inactive | Active                        |
-      | Status          | To Be Escalated From L1 to L3 |
+      | Status          | To Be Escalated From L1 To L3 |
       | Type/Sub-Type   | Sanctions & PEP               |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Under Investigation L3" action is absent or not clickable
@@ -56,9 +51,7 @@ Feature: 05 SP Alert IC Workflows - 13 - Assign to L3 Investigator a To be escal
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |

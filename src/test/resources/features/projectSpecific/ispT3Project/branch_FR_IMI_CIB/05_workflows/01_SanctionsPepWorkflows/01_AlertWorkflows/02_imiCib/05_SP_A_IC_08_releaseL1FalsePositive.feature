@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can release l1 an Alert from false positive status (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -36,14 +34,12 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     And I assert that following action: "Release L1" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                                | reason                                      |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Match Closed as False Positive and Excluded |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | Match Closed as False Positive              |
+      | user                            | lastBy                          | reason                                      |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Match Closed as False Positive and Excluded |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Match Closed as False Positive              |
 
   Scenario Outline: Checking if user without enough permissions cannot perform release L1
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -55,12 +51,11 @@ Feature: 05 SP Alert IC Workflows - 08 - Release (L1) a false positive S&P alert
     And I assert that "Release L1" action is absent or not clickable
 
     Examples:
-      | user                          |
-      | 0100871_nm_l1_local_a_maker_1 |
-      | 0100871_nm_l1_analyst_maker_1 |
-      | 0100871_nm_l1_supervisor_1    |
-      | 0100871_nm_l2_fiuac_ho_1      |
-      | 0100871_nm_l3_aml_officer_1   |
-      | nm_governance_2               |
-      | 0100871_aml_com_audit_group_1 |
-      | 0100871_nm_qa_team_1          |
+      | user                                |
+      | 0100871_nm_l1_analyst_maker_1       |
+      | 0100871_nm_l1_supervisor_1          |
+      | 0100871_nm_l2_fiuac_ho_1            |
+      | 0100871_nm_l3_aml_officer_1         |
+      | nm_governance_2                     |
+      | 0100871_aml_com_audit_group_1       |
+      | 0100871_nm_qa_team_1                |

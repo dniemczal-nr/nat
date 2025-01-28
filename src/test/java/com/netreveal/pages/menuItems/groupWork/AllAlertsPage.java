@@ -136,9 +136,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private WebElement firstAvailableNotLockedAlertId;
     @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'IDENTIFIER')]/a")
     private WebElement secondAvailableNotLockedAlertId;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,'ASSIGNED')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
     private WebElement firstAvailableNotLockedAlertAssignedTo;
-    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,'ASSIGNED')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')][not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]/../../td[contains(@class,' CUSTOMER_NAME')]/a")
     private WebElement secondAvailableNotLockedAlertAssignedTo;
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
     private WebElement linkAlertToNewCaseButton;
@@ -634,6 +634,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
     }
 
+    public void chooseLinkAlertToNewCaseIcon() {
+        WebElement masterButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsEIM_Nutto_MyAlertCreateNewCaseLinkAlert_35\"]"));
+        WebElement slaveButton = driver.findElement(By.xpath("//*[@id=\"EIM_AlertsSearchResultsWLM_PEP_MyAlertCreateNewCaseLinkAlert_3OneClickEIM_Nutto_MyAlertCreateNewCaseLinkAlert_3140\"]"));
+        Utils.scrollBy(-400, driver); 
+        new Actions(driver)
+                .moveToElement(masterButton)
+                .pause(Duration.ofSeconds(1))
+                .moveToElement(slaveButton)
+                .click(slaveButton)
+                .build()
+                .perform();
+    }
+
     public boolean isCorrectIconPresent(String iconType) {
         switch (iconType.toLowerCase()) {
             case "link to new case" -> {
@@ -1019,8 +1032,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         Actions actions = new Actions(driver);
         actions.moveToElement(buttons.get("open for qa"))
                 .pause(Duration.ofSeconds(1))
-                .moveToElement(buttons.get("wlm s&p qa"))
-                .click(buttons.get("wlm s&p qa"))
+                .moveToElement(buttons.get("wlm s&p"))
+                .click(buttons.get("wlm s&p"))
+                .build()
+                .perform();
+    }
+
+    public void hoverOverOpenForQaAndSelectTF() {
+        Map<String, WebElement> buttons =
+                openForQa.stream()
+                        .filter(FunctionalInterfacesNAT::filterMainAndTfQaButtonsAllAlerts)
+                        .collect(Collectors.toMap(element -> element.getAttribute("title")
+                                .toLowerCase(), element -> element));
+        Actions actions = new Actions(driver);
+        actions.moveToElement(buttons.get("open for qa"))
+                .pause(Duration.ofSeconds(1))
+                .moveToElement(buttons.get("wlm tf"))
+                .click(buttons.get("wlm tf"))
                 .build()
                 .perform();
     }

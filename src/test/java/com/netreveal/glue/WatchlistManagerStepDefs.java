@@ -2,22 +2,75 @@ package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
+import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class WatchlistManagerStepDefs {
 
+    private static final Logger logger = LogManager.getLogger();
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
+    private SendTestMessageWlmPage sendTestMessageWlmPage;
+    private TestDataHandler testDataHandler = new TestDataHandler();
+
+    @When("^I change the data source on test message screen to \"([^\"]+)\"$")
+    public void iChangeTheDataSourceOnTestMessageScreenTo(String dataSource) {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.selectDataSourceDropdown(dataSource);
+    }
+
+    @When("^I read the swift message from file \"([^\"]+)\"$")
+    public void iReadTheSwiftMessageFromFile(String filename) {
+        String swiftMessage = testDataHandler.readLocalFile(filename);
+        CommonDataHolder.getInstance().setMtMessage(swiftMessage);
+    }
+
+    @When("^I enter the swift message to the message text area$")
+    public void iEnterTheSwiftMessageToTheMessageTextArea() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.enterSwiftMessageToTextArea(CommonDataHolder.getInstance().getMtMessage());
+    }
+
+    @When("^I submit the test message wlm$")
+    public void iSubmitTheTestMessageWlm() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.clickSubmitButton();
+    }
+
+    @Then("I read and remember all of the parsed fields")
+    public void iReadAndRememberAllOfTheParsedFields() {
+        sendTestMessageWlmPage = SendTestMessageWlmPage.initSendTestMessageWlmPage();
+        sendTestMessageWlmPage.readAndRememberAllParsedFields();
+    }
+
+    @Then("I verify that the expected fields are present")
+    public void iVerifyThatTheExpectedFieldsArePresent(List<String> expectedFieldTable) {
+        for (String expectedField : expectedFieldTable.get(0).split(",")) {
+            logger.debug("Expected field: " + expectedField);
+            String key = expectedField.split(":")[0];
+            String value = expectedField.split(":")[1];
+            logger.debug("Expected key: " + key);
+            logger.debug("Expected value: " + value);
+            logger.debug("Actual values for that key: " + CommonDataHolder.getInstance().getParsedFields().get(key));
+            assertThat(CommonDataHolder.getInstance().getParsedFields().containsKey(key)).isTrue();
+            assertThat(CommonDataHolder.getInstance().getParsedFields().get(key).contains(value)).isTrue();
+        }
+    }
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {
@@ -27,13 +80,13 @@ public class WatchlistManagerStepDefs {
 
     @When("^I change Processing Group to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeProcessingGroupToOnAdHocLookupPage(String processingGroup) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.changeProcessingGroupTo(processingGroup);
     }
 
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         Map<String, String> fieldsValues = Splitter.on(",").withKeyValueSeparator(":").split(sMap);
         adHocLookupPage.enterValuesToDataSourceFields(fieldsValues);
     }

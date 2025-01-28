@@ -19,7 +19,6 @@ public class RealtimeStepDefs {
     private final String hostname = Config.getFullHostname("MQ");
     private final String channel = Config.getMqChannel();
     private final String queueManager = Config.getQManager();
-    private final String inputQueueName = Config.getCustomerInputQueueName();
     private final String userId = Config.getMqUserId();
     private final String userPwd = Config.getMqUserPassword();
     private final CommonDataHolder commonDataHolder = CommonDataHolder.getInstance();
@@ -29,8 +28,8 @@ public class RealtimeStepDefs {
     private MqHandler mqHandler;
     private String response;
     private WlmXmlHandler wlmXmlHandler;
-    private String queue;
     private final String wlmInputQueueNameIMICib = Config.getWlmImiCibInputQueueName();
+    private final String wlmInputQueueNameHO = Config.getWlmHoInputQueueName();
     private String messageId;
     private final Waits waits = new Waits();
 
@@ -80,6 +79,18 @@ public class RealtimeStepDefs {
         }
     }
 
+    @When("I send the prepared WLM Screening message for HO")
+    public void iSendThePreparedWLMScreeningMessageForHO() {
+        String message = wlmXmlHandler.xmlToString();
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, wlmInputQueueNameHO, userId, userPwd);
+        try {
+            mqHandler.send(message);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @SuppressWarnings("BusyWait")
     @Then("I save the response for saved customer")
     public void iSaveTheResponseForSavedCustomer() throws JMSException, InterruptedException {
         Thread.sleep(2500);
@@ -103,6 +114,7 @@ public class RealtimeStepDefs {
 
         switch (queue) {
             case "IMI CIB" -> outputQueue = commonDataHolder.getFirstLevelResponseWlmOutputQueueImiCib();
+            case "HO" -> outputQueue = commonDataHolder.getFirstLevelResponseWlmOutputQueueHo();
             default -> throw new RuntimeException("Queue not configured in BEAST");
         }
         mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
@@ -125,7 +137,7 @@ public class RealtimeStepDefs {
     }
 
     @Then("I save the latest response for saved customer")
-    public void iSaveTheLatestResponseForSavedCustomer() throws JMSException, InterruptedException {
+    public void iSaveTheLatestResponseForSavedCustomer() throws JMSException {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
         response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), customerId);
     }
@@ -151,5 +163,17 @@ public class RealtimeStepDefs {
     @Then("^I assert that the Realtime response does not contain \"(.*)\"$")
     public void iAssertThatTheResponseDoesNotContain(String notContain) {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").doesNotContainIgnoringCase(notContain).doesNotContainIgnoringCase("response timeout");
+    }
+
+    @When("^I send the message from file \"(.*)\" for \"(.*)\"$")
+    public void iSendTheMessageFromFileFor(String inputFile, String ignoredOrgunit) {
+        // to change queue later based on orgunit
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, Config.getWlmImiCibInputQueueName(), userId, userPwd);
+        String message = FileReaderSupport.read(inputFile);
+        try {
+            mqHandler.send(message);
+        } catch (JMSException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

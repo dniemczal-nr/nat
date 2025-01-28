@@ -12,10 +12,8 @@ Feature: 05 SP Alert IC Workflows - 53 - QA Review (negative) S&P alerts (key ac
     Given I open NetReveal Environment
 
   Scenario Outline: Checking QA Review is unavailable for alert already QAed
-    When I log into NetReveal as "<user>"
+    When I log in as "<user>" and navigate to All alerts page
     And I read the alert ID from the file "qaReview.txt"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Released L1"

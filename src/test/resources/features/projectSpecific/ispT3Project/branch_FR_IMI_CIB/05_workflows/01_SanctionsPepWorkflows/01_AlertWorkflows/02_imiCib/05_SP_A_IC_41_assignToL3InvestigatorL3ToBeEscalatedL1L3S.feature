@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign to L3 investigator an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                             |
@@ -39,15 +37,13 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_2 |
 
   Scenario Outline: Checking if user without enough permissions cannot assign to l3 investigator
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                             |
       | Alert ID        | WS%                               |
       | Active/Inactive | Active                            |
-      | Status          | To Be Escalated From L1 to L3 (S) |
+      | Status          | To Be Escalated From L1 To L3 (S) |
       | Type/Sub-Type   | Sanctions & PEP                   |
     And I select the first not locked alert on All Alerts Page
     And I assert that "Assign to L3 investigator" action is absent or not clickable
@@ -55,9 +51,7 @@ Feature: 05 SP Alert IC Workflows - 41 - Assign to L3 investigator a to Be escal
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |

@@ -1,0 +1,245 @@
+AW|Aruba|123|Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AD|Andorra|55|Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AQ|Antarctica||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AG|Antigua and Barbuda||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AE|United Arab Emirates||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AF|Afghanistan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AI|Anguilla||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AL|Albania||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AM|Armenia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AN|Netherlands Antilles||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AO|Angola||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AR|Argentina||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AS|American Samoa||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AT|Austria||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AU|Australia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+AZ|Azerbaijan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BA|Bosnia and Herzegovina||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BB|Barbados||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BD|Bangladesh||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BE|Belgium||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BF|Burkina Faso||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BG|Bulgaria||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BH|Bahrain||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BI|Burundi||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BJ|Benin||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BM|Bermuda||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BN|Brunei Darussalam||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BO|Bolivia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BR|Brazil||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BS|Bahamas||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BT|Bhutan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BV|Bouvet Island||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BW|Botswana||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BY|Belarus||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+BZ|Belize||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CA|Canada||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KY|Cayman Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CC|Cocos(Keeling) Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CF|Central African Republic||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CG|Congo||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CD|Congo - The Democratic Republic of the||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CH|Switzerland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CI|Cote dIvoire||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CK|Cook Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CL|Chile||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CM|Cameroon||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CN|China||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CO|Colombia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CR|Costa Rica||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CU|Cuba||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CV|Cape Verde||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CX|Christmas Island||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CY|Cyprus||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CZ|Czech Republic||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+CS|Serbia and Montenegro||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DE|Germany||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DJ|Djibouti||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DK|Denmark||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DM|Dominica||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DO|Dominican Republic||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+DZ|Algeria||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+EC|Ecuador||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+EE|Estonia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+EG|Egypt||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+EH|Western Sahara||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ER|Eritrea||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ES|Spain||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ET|Ethiopia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FI|Finland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FJ|Fiji||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FK|Falkland Islands (Malvinas)||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FM|Micronesia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FO|Faroe Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FR|France||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GA|Gabon||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GB|United Kingdom||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GD|Grenada||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GE|Georgia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GF|French Guiana||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GH|Ghana||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GI|Gibraltar||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GL|Greenland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GM|Gambia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GP|Guadeloupe||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GQ|Equatorial Guinea||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GR|Greece||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GS|South Georgia and the South Sandwich Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GT|Guatemala||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GU|Guam||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GN|Guinea||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GW|Guinea-Bissau||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GY|Guyana||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HK|Hong Kong||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HM|Heard Island and McDonald Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HN|Honduras||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HR|Croatia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HT|Haiti||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+HU|Hungary||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ID|Indonesia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IE|Ireland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SV|El Salvador||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SY|Syria||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SZ|Swaziland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TC|Turks and Caicos Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TD|Chad||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TF|French Southern Territories||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TG|Togo||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TH|Thailand||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TL|Timor-Leste||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TJ|Tajikistan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TK|Tokelau||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TM|Turkmenistan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TN|Tunisia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TO|Tonga||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TR|Turkey||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TT|Trinidad and Tobago||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TV|Tuvalu||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TW|Taiwan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TZ|Tanzania||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+UA|Ukraine||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+UG|Uganda||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+UM|United States Minor Outlying Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+US|United States||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+UY|Uruguay||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+UZ|Uzbekistan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VA|Vatican||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VC|Saint Vincent and the Grenadines||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VG|British Virgin Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VI|U.S. Virgin Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VN|Vietnam||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+VU|Vanuatu||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+WF|Wallis and Futuna||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+WS|Samoa||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+YE|Yemen||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+YT|Mayotte||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ZA|South ||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ZM|Zambia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ZR|Zaire||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ZW|Zimbabwe||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+GG|Guernsey||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IM|Isle of Man||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+FX|France, Metropolitan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+TP|East Timor||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+YU|Yugoslavia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+RS|Serbia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IL|Israel||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IN|India||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IO|British Indian Ocean Territory||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IQ|Iraq||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IR|Iran||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IS|Iceland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+IT|Italy||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+JM|Jamaica||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+JO|Jordan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+JP|Japan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KE|Kenya||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KG|Kyrgyzstan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KH|Cambodia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KI|Kiribati||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KM|Comoros||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KN|Saint Kitts and Nevis||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LC|Saint Lucia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KP|North Korea||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KR|Korea Republic of||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KW|Kuwait||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+KZ|Kazakhstan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LB|Lebanon||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LA|Lao Peoples Democratic Republic||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LI|Liechtenstein||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LK|Sri Lanka||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LR|Liberia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LS|Lesotho||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LT|Lithuania||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LU|Luxembourg||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LV|Latvia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+LY|Libya||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MA|Morocco||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MC|Monaco||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MD|Moldova||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MG|Madagascar||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MH|Marshall Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MK|Macedonia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ML|Mali||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MM|Myanmar||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MN|Mongolia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MO|Macao||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MP|Northern Marina Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MQ|Martinique||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MR|Mauritania||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MS|Montserrat||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MT|Malta||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MU|Mauritius||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MV|Maldives||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MW|Malawi||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MX|Mexico||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MY|Malaysia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+MZ|Mozambique||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NA|Namibia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NC|New Caledonia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NE|Niger||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NF|Norfolk Island||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NG|Nigeria||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NI|Nicaragua||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NL|Netherlands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NO|Norway||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NP|Nepal||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NR|Nauru||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NU|Niue||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+NZ|New Zealand||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+OM|Oman||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PA|Panama||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PE|Peru||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PF|French Polynesia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PG|Papua New Guinea||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PH|Philippines||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PK|Pakistan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PL|Poland||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PM|Saint Pierre And Miquelon||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PN|Pitcairn||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PR|Puerto Rico||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PT|Portugal||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PW|Palau||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PS|Palestinian Territory Occupied||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+PY|Paraguay||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+QA|Qatar||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+RE|Reunion||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+RO|Romania||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+RU|Russia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+RW|Rwanda||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SA|Saudi Arabia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SB|Solomon Islands||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SC|Seychelles||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SD|Sudan||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SE|Sweden||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SG|Singapore||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SH|Saint Helena||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SI|Slovenia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SJ|Svalbard and Jan Mayen||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SK|Slovakia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SL|Sierra Leone||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SM|San Marino||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SN|Senegal||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SO|Somalia||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+SR|Suriname||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N
+ST|Sao Tome and Principe||Y|Y|Y|Y|Y|Y|Y|Y|Y|||||0|Y|0|N|N

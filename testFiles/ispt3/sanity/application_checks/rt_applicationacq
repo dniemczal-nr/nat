@@ -1,0 +1,1 @@
+grep ERROR $RT_HOME/logs/acquisition/applicationACQ.log | grep -v "IndexTopic"

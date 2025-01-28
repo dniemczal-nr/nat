@@ -669,9 +669,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'UpdatedBy') and contains(@class,'Right')]")
     private WebElement lastUpdatedBy;
 
-    @FindBy(xpath = "//a[contains(@id,'QAReview')]")
-    private List<WebElement> qaReviewKeyActions;
-
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -698,7 +695,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertAction(String action) {
-        String path = "//span[contains(text(),'" + action + "')]";
+        String path = "//form//span[text()='" + action + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -2439,12 +2436,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public String getAlertIdFromAlertManagement() {
-        return alertManagementAlertId.getText();
+        try {
+            return alertManagementAlertId.getText();
+        } catch (Exception e) {
+            logger.warn("Error while fetching alert id from alert management page");
+            goToAlertManagementTab();
+            return alertManagementAlertId.getText() == null ? "" : alertManagementAlertId.getText();
+        }
     }
 
     public boolean isKeyActionAbsentOrNotClickable(String keyAction) {
-        //TODO VERIFY XPATH
-        By by = By.xpath("//a[contains(@id,'%s')]".formatted(keyAction));
+        By by = By.xpath("//form[contains(@name, 'KeyActions')]//span[text()='%s']".formatted(keyAction));
         List<WebElement> keyActions = driver.findElements(by);
         return keyActions.isEmpty();
     }

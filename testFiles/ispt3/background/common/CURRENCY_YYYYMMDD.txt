@@ -1,0 +1,3 @@
+EUR|EURO
+TL|Turkish Lira
+EK|Symphony

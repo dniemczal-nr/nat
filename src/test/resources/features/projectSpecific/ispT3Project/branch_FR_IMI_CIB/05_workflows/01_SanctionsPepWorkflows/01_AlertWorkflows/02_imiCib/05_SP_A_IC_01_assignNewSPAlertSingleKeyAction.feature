@@ -12,9 +12,7 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can assign an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -24,7 +22,7 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Assign"
-    And I search for "<assignToUser>" user and select it in group on the Search EIM User Page
+    And I search for "<assignToSearchUser>" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Assigned"
     And I assert that Alert is assigned to "<assignToUser>"
@@ -36,14 +34,11 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | assignedBy                          | assignToUser                        | reason               | action |
-      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | Investigation Needed | Assign |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | 0100871_nm_l1_local_analyst_maker_2 | Investigation Needed | Assign |
+      | user                          | assignedBy                          | assignToUser                        | assignToSearchUser            | reason               | action |
+      | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | 0100871_nm_l1_analyst_maker_2       | 0100871_nm_l1_analyst_maker_2 | Investigation Needed | Assign |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -57,7 +52,6 @@ Feature: 05 SP Alert IC Workflows - 01 - Assign a new S&P alert functionality
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | 0100871_nm_l3_aml_officer_1     |

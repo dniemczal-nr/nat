@@ -11,10 +11,7 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can propose true hit on S&P Alert (key action)
-    # Log in as NM L1 Analyst Maker2 (just to be sure that the first user is different than current)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -24,6 +21,11 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
+    And I select all checkboxes in All Matches tab on Alert Details Page
+    And I perform an Outcome action in All Matches tab on Alert Details Page
+    When I select "(01) Possible True Match (PTM)" as Outcome in Outcome Window on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save in Outcome Window on Alert Details Page
     And I select key action type: "<action>"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Possible True Hit"
@@ -36,14 +38,11 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
-      | user                          | lastBy                              | reason          | action           |
-      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2       | Suspected Match | Propose true hit |
-      | 0100871_nm_l1_local_a_maker_2 | 0100871_nm_l1_local_analyst_maker_2 | Suspected Match | Propose true hit |
+      | user                          | lastBy                              | reason          | action            |
+      | 0100871_nm_l1_analyst_maker_2 | 0100871_nm_l1_analyst_maker_2       | Suspected Match | Possible true hit |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit proposal
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -57,7 +56,6 @@ Feature: 05 SP Alert IC Workflows - 05 - Propose True hit on an assigned S&P ale
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | 0100871_nm_l3_aml_officer_1     |

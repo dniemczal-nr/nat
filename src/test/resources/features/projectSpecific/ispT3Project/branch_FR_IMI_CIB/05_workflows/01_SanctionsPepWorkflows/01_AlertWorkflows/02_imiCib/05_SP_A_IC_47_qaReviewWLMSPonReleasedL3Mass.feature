@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 47 - Qa review a released L3 S&P alert funct
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can QA Review an Alert (mass action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -27,15 +25,18 @@ Feature: 05 SP Alert IC Workflows - 47 - Qa review a released L3 S&P alert funct
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM SP) (L3)"
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "QA Review" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM SP) (L3)"
     And I assert that the last updated by field is filled with "<lastBy>"

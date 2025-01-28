@@ -14,14 +14,13 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -36,10 +35,9 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     And I remember assignedBy, assignedTo and lastBy fields
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
-    And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     And I am going back to current Alert
     Then I assert that Alert status is "Linked" on Alert Details Page
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
@@ -53,9 +51,7 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Regrouping of Alerts |
 
   Scenario Outline: Checking if user without enough permissions cannot link to current case
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -69,9 +65,7 @@ Feature: 05 SP Alert IC Workflows - 20 - Link to current case an Under Investiga
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |

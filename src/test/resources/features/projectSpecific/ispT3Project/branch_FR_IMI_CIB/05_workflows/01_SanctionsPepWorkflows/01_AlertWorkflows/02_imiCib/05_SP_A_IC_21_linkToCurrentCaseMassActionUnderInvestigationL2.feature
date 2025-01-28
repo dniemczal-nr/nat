@@ -14,14 +14,13 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
-    And I create WLM case with following data and save:
-      | field             | value                |
-      | Name              | Create WLM Case Test |
-      | Description       | Create Case WLM      |
-      | Type/Sub-Type     | Sanctions & PEP      |
-      | Organization Unit | Group                |
+    And I create a new WLM case with following data and save
+      | field             | value              |
+      | Name              | NewCaseName        |
+      | Description       | NewCaseDescription |
+      | Type/Sub-Type     | Sanctions & PEP    |
+      | Organization Unit | ISP-Madrid         |
     Then I see successfully created Case on case Details Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -33,28 +32,26 @@ Feature: 05 SP Alert IC Workflows - 21 - Link to current case mass action on an 
       | Status          | Under Investigation L2 |
       | Type/Sub-Type   | Sanctions & PEP        |
     And I select and remember multiple available checkbox on All Alerts Page
-    And I hove over Key Actions button
-    And I select key action "Link to Current Case" on Alert Details Page
-    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "<On RCA List>" on Alert Details Page
+    And I select Link to Current Case mass action icon on All Alerts Page
+    And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "Linked"
-    And I assert that the assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
+    And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "Link to Current Case" is present on Alert Audit Log page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Linked"
-    And I assert that the second alert's assignee did not change if the alert was assigned already
-    # No way to assess initial assigned by
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page

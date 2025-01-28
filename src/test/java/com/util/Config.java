@@ -11,7 +11,6 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String appHostName = System.getProperty(appHostnameKey, sAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
@@ -40,6 +39,7 @@ public class Config {
             } catch (MalformedURLException e) {
                 e.printStackTrace();
             }
+            assert loader != null;
             return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
         }
     }
@@ -48,33 +48,24 @@ public class Config {
         return sSmbdTransactionDirectory;
     }
 
-    public static String getCurrentPropertyFile() {
-        return properties;
-    }
-
-    private static String getProperty(String s, boolean withAppHostNamePrefix) {
+    private static String getProperty(String s) {
         String value;
         if (bundle == null) {
             bundle = getResourceBundle();
         }
-        if (withAppHostNamePrefix) {
-            value = bundle.getString(appHostName + "." + s);
-            System.out.println("Property Loaded: '" + appHostName + "." + s + "=" + value + "'");
-        } else {
-            value = bundle.getString(s);
-            System.out.println("Property Loaded: '" + s + "=" + value + "'");
-        }
+        value = bundle.getString(s);
+        System.out.println("Property Loaded: '" + s + "=" + value + "'");
         return value;
     }
 
     public static String getLoginURL() {
-        String loginURL = "https://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "https://" + getProperty(sApplicationHostName) + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
-        String logoutURL = "https://" + appHostName + ":" + getAppPort() + appsLogoutURL;
+        String logoutURL = "https://" + getProperty(sApplicationHostName) + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }
@@ -99,10 +90,6 @@ public class Config {
         return sTestDataAcquisitionFolderPath;
     }
 
-    public static String getTransactionTestFilesPath() {
-        return sTransactTestFilesPath;
-    }
-
     public static String getCustomerTestFilesPath() {
         return sCustomerTestFilesPath;
     }
@@ -124,31 +111,31 @@ public class Config {
     }
 
     public static String getProjectName() {
-        return getProperty(sProjectName, false);
+        return getProperty(sProjectName);
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, false);
+        return getProperty(sDBConnectionString);
     }
 
     public static String getDBUserName() {
-        return getProperty(sDBUsername, false);
+        return getProperty(sDBUsername);
     }
 
     public static String getDBPassword() {
-        return getProperty(sDBPassword, false);
+        return getProperty(sDBPassword);
     }
 
     public static String getDBDriverName() {
-        return getProperty(Constants.sDBDriverName, false);
+        return getProperty(Constants.sDBDriverName);
     }
 
     public static String getRestApiLoginName() {
-        return getProperty(sRestApiLoginName, false);
+        return getProperty(sRestApiLoginName);
     }
 
     public static String getRestApiPassword() {
-        return getProperty(sRestApiPassword, false);
+        return getProperty(sRestApiPassword);
     }
 
     public static String getRestApiUrlToGetToken() {
@@ -159,31 +146,22 @@ public class Config {
         return sRestApiUrlToProcessRtMessage;
     }
 
-    public static String getAppHostName() {
-        System.out.println("Application Host Name: '" + appHostName + "'");
-        return appHostName;
-    }
-
     public static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
             port = appPort;
         } else {
-            port = getProperty(appPortKey, false);
+            port = getProperty(appPortKey);
         }
         return port;
     }
 
     public static String getSvnUsername() {
-        return getProperty(sSVNUsername, false);
+        return getProperty(sSVNUsername);
     }
 
     public static String getSvnPassword() {
-        return getProperty(sSVNPassword, false);
-    }
-
-    public static String getSvnMessageDirectory() {
-        return getProperty(sSVNMessageDirectory, false);
+        return getProperty(sSVNPassword);
     }
 
     public static String getSvnTestUsersDirectory() {
@@ -199,148 +177,140 @@ public class Config {
     }
 
     public static String getUserDataAdminUsername() {
-        return getProperty(sUserDataAdminUsername, false);
+        return getProperty(sUserDataAdminUsername);
     }
 
     public static String getUserDataAdminPassword() {
-        return getProperty(sUserDataAdminPassword, false);
+        return getProperty(sUserDataAdminPassword);
     }
 
     public static String getUserDataDefaultPassword() {
-        return getProperty(sUserDataDefaultPassword, false);
+        return getProperty(sUserDataDefaultPassword);
     }
 
     public static String getBatchServerUserName() {
-        return getProperty(sBatchServerUserName, false);
+        return getProperty(sBatchServerUserName);
     }
 
     public static String getBatchServerHost() {
-        return getProperty(sBatchServerHost, false);
+        return getProperty(sBatchServerHost);
     }
 
     public static String getSmbdServerHost() {
-        return getProperty(sSmbdServerHost, false);
+        return getProperty(sSmbdServerHost);
     }
 
     public static String getBatchServerPrivateKeyLocalPath() {
-        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+        return getProperty(sBatchServerPrivateKeyLocalPath);
     }
 
     public static String getBatchServerPort() {
-        return getProperty(sBatchServerPort, false);
+        return getProperty(sBatchServerPort);
     }
 
     public static String getSmbdServerPort() {
-        return getProperty(sSmbdServerPort, false);
+        return getProperty(sSmbdServerPort);
     }
 
     public static String getUserDataPassword1() {
-        return getProperty(sUserDataPassword1, false);
+        return getProperty(sUserDataPassword1);
     }
 
     public static String getSmbdServerUserName() {
-        return getProperty(sSmbdServerUserName, false);
+        return getProperty(sSmbdServerUserName);
     }
 
     public static String getSmbdServerPrivateKeyLocalPath() {
-        return getProperty(sSmbdServerPrivateKeyLocalPath, false);
+        return getProperty(sSmbdServerPrivateKeyLocalPath);
     }
 
     public static String getRtdeServerHost() {
-        return getProperty(sSmbdServerHost, false);
+        return getProperty(sSmbdServerHost);
     }
 
     public static String getRtServerHost() {
-        return getProperty(sRtServerHost, false);
+        return getProperty(sRtServerHost);
     }
 
     public static String getRt2ServerHost() {
-        return getProperty(sRt2ServerHost, false);
+        return getProperty(sRt2ServerHost);
     }
 
     public static String getUiServerHost() {
-        return getProperty(sUiServerHost, false);
+        return getProperty(sUiServerHost);
     }
 
     public static String getUi2ServerHost() {
-        return getProperty(sUi2ServerHost, false);
+        return getProperty(sUi2ServerHost);
     }
 
     public static String getMqServerHost() {
-        return getProperty(sMqServerHost, false);
+        return getProperty(sMqServerHost);
     }
 
     public static String getFullHostname(String host) {
-        switch (host) {
-            case "BATCH":
-                return getBatchServerHost();
-            case "RTDE":
-                return getRtdeServerHost();
-            case "RT":
-                return getRtServerHost();
-            case "RT2":
-                return getRt2ServerHost();
-            case "UI":
-                return getUiServerHost();
-            case "UI2":
-                return getUi2ServerHost();
-            case "MQ":
-                return getMqServerHost();
-            default:
-                return null;
-        }
+        return switch (host) {
+            case "BATCH" -> getBatchServerHost();
+            case "RTDE" -> getRtdeServerHost();
+            case "RT" -> getRtServerHost();
+            case "RT2" -> getRt2ServerHost();
+            case "UI" -> getUiServerHost();
+            case "UI2" -> getUi2ServerHost();
+            case "MQ" -> getMqServerHost();
+            default -> null;
+        };
     }
 
     public static String getMqChannel() {
-        return getProperty(sMqChannel, false);
+        return getProperty(sMqChannel);
     }
 
     public static String getQManager() {
-        return getProperty(sQManager, false);
+        return getProperty(sQManager);
     }
 
     public static String getCustomerInputQueueName() {
-        return getProperty(sCustomerInputQueueName, false);
+        return getProperty(sCustomerInputQueueName);
     }
 
     public static String getWlmImiCibInputQueueName() {
-        return getProperty(sWlmImiCibInputQueueName, false);
+        return getProperty(sWlmImiCibInputQueueName);
+    }
+
+    public static String getWlmHoInputQueueName() {
+        return getProperty(sWlmHoInputQueueName);
     }
 
     public static String getCusSloOneQueueName() {
-        return getProperty(sCusSloOneQueueName, false);
+        return getProperty(sCusSloOneQueueName);
     }
 
     public static String getWlmImiCibOutputOneQueueName() {
-        return getProperty(sWlmImiCibOutputOneQueueName, false);
+        return getProperty(sWlmImiCibOutputOneQueueName);
+    }
+
+    public static String getWlmHoOutputOneQueueName() {
+        return getProperty(sWlmHoOutputOneQueueName);
     }
 
     public static String getWlmImiCibOutputTwoQueueName() {
-        return getProperty(sWlmImiCibOutputTwoQueueName, false);
+        return getProperty(sWlmImiCibOutputTwoQueueName);
     }
 
     public static String getCusRomOneQueueName() {
-        return getProperty(sCusRomOneQueueName, false);
+        return getProperty(sCusRomOneQueueName);
     }
 
     public static String getMqUserId() {
-        return getProperty(sMqUserId, false);
+        return getProperty(sMqUserId);
     }
 
     public static String getMqUserPassword() {
-        return getProperty(sMqUserPassword, false);
+        return getProperty(sMqUserPassword);
     }
 
     public static String getMqPort() {
-        return getProperty(sMqPort, false);
-    }
-
-    public static String getAppTestEnvironment() {
-        return getProperty(sAppTestEnvironment, false);
-    }
-
-    public static String getApplicationHostName() {
-        return getProperty(sApplicationHostName, false);
+        return getProperty(sMqPort);
     }
 
     public static String getCustomersTemplateBatch() {
@@ -352,34 +322,30 @@ public class Config {
     }
 
     public static String getSqlQueriesFolderPath() {
-        return null; // TODO
+        return null;
     }
 
     public static String getBatchwatchCustomerTestFilesPath() {
         return null;
     }
 
-    public static String getAccountTestFilesPath() {
-        return null; //TODO
-    }
-
     public static String getCustomerAccountLinkTestFilesPath() {
-        return null; // TODO
+        return null;
     }
 
     public static String getBatchwatchFolderOnBatchServerPath() {
-        return null; // TODO
+        return null;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
-        return null; // TODO
+        return null;
     }
 
     public static String getSvnSqlFilesDirectory() {
-        return null; // TODO
+        return null;
     }
 
     public static String getSvnBatchwatchCustomersFileDirectory() {
-        return null; // TODO
+        return null;
     }
 }

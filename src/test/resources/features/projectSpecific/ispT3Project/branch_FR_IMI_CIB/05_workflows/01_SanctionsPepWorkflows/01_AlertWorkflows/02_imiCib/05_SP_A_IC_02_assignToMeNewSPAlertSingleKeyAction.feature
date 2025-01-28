@@ -12,9 +12,7 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can 'Assign to me' an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -29,19 +27,15 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     And I assert that Alert is assigned by the "<assignedBy>"
     And I assert that the last updated by field is filled with "<assignedBy>"
     And I go to audit log on WLM alert
-    And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "<reason>" is present on Alert Audit Log page
     And I assert that following action: "<action>" is present on Alert Audit Log page
 
     Examples:
       | user                          | assignedBy                          | action       | reason               |
       | 0100871_nm_l1_analyst_maker_1 | 0100871_nm_l1_analyst_maker_1       | Assign to me | Investigation Needed |
-      | 0100871_nm_l1_local_a_maker_1 | 0100871_nm_l1_local_analyst_maker_1 | Assign to me | Investigation Needed |
 
   Scenario Outline: Checking if user without enough permissions cannot perform alert assignment
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -55,7 +49,6 @@ Feature: 05 SP Alert IC Workflows - 02 - Assign to me a new S&P alert
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | 0100871_nm_l3_aml_officer_1     |

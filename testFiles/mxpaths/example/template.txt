@@ -1,0 +1,46 @@
+<Message>
+    <Id>MX200011</Id>
+    <Type>SWIFT-MX</Type>
+    <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence>
+<Data><![CDATA[<Body>
+	<EimHdr>
+		<CustomeValues>
+			<AssignedUnit>ISPP</AssignedUnit>
+			<CutOff>DD/MM/YYYY HH:MM:SS</CutOff>
+		</CustomeValues>
+		<MessageValues>
+			<Direction>O</Direction>  (Optional)
+		</MessageValues>
+	</EimHdr>
+	<AppHdr>
+		<Fr>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Parisian Bank</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</Fr>
+		<To>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Behdad</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</To>
+		<BizMsgIdr>TEST_PACS008_EIMHDR_32</BizMsgIdr>
+		<MsgDefIdr>pacs.008.001.10</MsgDefIdr>
+		<BizSvc>bsp.philpass.01</BizSvc>
+		<CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+	</AppHdr>
+	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<foo></foo>
+	</Document>
+</Body> ]]>  
+</Data>
+</Message>

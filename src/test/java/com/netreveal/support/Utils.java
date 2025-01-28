@@ -100,6 +100,12 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void putTextIntoField(WebElement element, String text) {
+        waits.waitForElementVisibility(element);
+        element.clear();
+        element.sendKeys(text);
+    }
+
     public String getCurrentDateFormatted(String pattern) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
@@ -532,6 +538,11 @@ public class Utils extends BasePage<Utils> {
         if (isElementPresent(loopStopIndicator)) {
             throw new RuntimeException("The loop was unexpectedly stopped");
         }
+    }
+
+    public void clickUsingJavascript(WebElement element) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
     }
 
     private List<Integer> splitDate(String date) {

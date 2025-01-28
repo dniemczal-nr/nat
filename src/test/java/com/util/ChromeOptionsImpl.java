@@ -12,6 +12,9 @@ public class ChromeOptionsImpl extends ChromeImpl {
         ChromeOptions chromeOptions = super.getCapabilities();
         chromeOptions.addArguments("--no-sandbox");
         chromeOptions.addArguments("--disable-dev-shm-usage");
+        if (System.getProperty("headless") != null) {
+            chromeOptions.addArguments("--headless");
+        }
         //        chromeOptions.addArguments("--headless");
         chromeOptions.setExperimentalOption("useAutomationExtension", false);
         chromeOptions.addArguments("disable-infobars");
@@ -20,6 +23,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
         chromeOptions.addArguments("ignore-certificate-errors");
+        chromeOptions.addArguments("--disable-search-engine-choice-screen");
         return chromeOptions;
     }
 

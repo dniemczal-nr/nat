@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.RemoteServerConnection;
+import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.Given;
@@ -179,6 +180,13 @@ public class SshStepDefs {
     @When("^I open connection with the \"([^\"]*)\" and send the \"([^\"]*)\"$")
     public void iOpenConnectionWithTheAndSendThe(String hostname, String command) {
         String fullHostname = Config.getFullHostname(hostname);
+        this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
+
+    @When("I open connection with the \"([^\"]*)\" and send the command from file \"([^\"]*)\"$")
+    public void iOpenConnectionWithTheAndSendTheCommandFromFile(String hostname, String commandPath) {
+        String fullHostname = Config.getFullHostname(hostname);
+        String command = TestDataHandler.getInstance().readLocalFile(commandPath);
         this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
     }
 }

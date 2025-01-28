@@ -8,6 +8,7 @@ import com.netreveal.pages.menuItems.administration.authorisation.DomainsPage;
 import com.netreveal.pages.menuItems.administration.authorisation.EditDomainPage;
 import com.netreveal.pages.menuItems.administration.authorisation.OrganisationalUnitsPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.ImportQueuesConfigurationPage;
 import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.GroupConfigurationSupport;
 import com.netreveal.support.TestDataHandler;
@@ -185,5 +186,11 @@ public class AdministrationStepDefs {
             orgunit = "SHA";
         }
         GroupConfigurationSupport.getSupport().test(groupRolesExpectedSet, orgunit);
+    }
+
+    @When("^I import \"([^\"]*)\" file on Queue Import Page$")
+    public void iImportFileOnQueueImportPage(String filepath) {
+        var importQueuesConfigurationPage = ImportQueuesConfigurationPage.initImportQueuesConfigurationPage();
+        importQueuesConfigurationPage.uploadFile(filepath);
     }
 }

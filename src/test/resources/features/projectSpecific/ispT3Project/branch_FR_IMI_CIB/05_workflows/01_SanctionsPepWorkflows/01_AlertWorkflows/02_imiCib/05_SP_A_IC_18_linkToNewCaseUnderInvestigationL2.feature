@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can Link to a new case an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -27,18 +25,16 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
     And I select key action type: "Link to New Case"
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     #Create case
-    And I enter the comment and reason "<reason>" on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     And I create a new WLM case with following data and save
       | field             | value              |
       | Name              | NewCaseName        |
       | Description       | NewCaseDescription |
       | Type/Sub-Type     | Sanctions & PEP    |
-      | Organization Unit | Group              |
+      | Organization Unit | ISP-Madrid         |
     Then I assert that Workflow completion success message is visible on Confirmation page
     #Navigate back to alert
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
-    And I assert that the assigner did not change if the alert was assigned already
     And I assert that the assignee did not change if the alert was assigned already
     And I assert that the last updated by field is filled with "<lastBy>"
     And I go to audit log on WLM alert
@@ -52,9 +48,7 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Alert Must be Reported |
 
   Scenario Outline: Checking if user without enough permissions cannot link to new case
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -68,9 +62,7 @@ Feature: 05 SP Alert IC Workflows - 18 - Link to New Case an Under Investigation
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |

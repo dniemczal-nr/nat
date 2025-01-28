@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can block L3 an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -42,9 +40,7 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
       | 0100871_nm_l3_aml_officer_1 | 0100871_nm_l3_aml_officer_1 | Confirmed as relevant | SANCTIONED         |
 
   Scenario Outline: Checking if user without enough permissions cannot block L3
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -58,9 +54,7 @@ Feature: 05 SP Alert IC Workflows - 31 - Block L3 an S&P alert functionality
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l2_fiuac_ho_1        |
       | nm_governance_2                 |

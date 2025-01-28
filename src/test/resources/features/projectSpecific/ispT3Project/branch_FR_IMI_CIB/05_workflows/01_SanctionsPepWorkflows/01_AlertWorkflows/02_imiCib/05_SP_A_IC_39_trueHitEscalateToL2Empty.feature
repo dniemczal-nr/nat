@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can escalate to L2 as true hit an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value             |
@@ -23,7 +21,7 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
       | Type/Sub-Type   | Sanctions & PEP   |
     And I select the first not locked alert on All Alerts Page
     And I remember assignedBy, assignedTo and lastBy fields
-    And I select key action type: "True hit -escalate to L2"
+    And I select key action type: "True hit - escalate to L2"
     And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "To Be Escalated To L2"
     And I assert that the assigner did not change if the alert was assigned already
@@ -32,17 +30,14 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "To be investigated" is present on Alert Audit Log page
-    And I assert that following action: "True hit -escalate to L2" is present on Alert Audit Log page
+    And I assert that following action: "True hit - escalate to L2" is present on Alert Audit Log page
 
     Examples:
       | user                            | lastBy                          |
       | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_a_checker_1 |
 
   Scenario Outline: Checking if user without enough permissions cannot perform true hit - escalate to l2
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value             |
@@ -54,12 +49,11 @@ Feature: 05 SP Alert IC Workflows - 39 - True hit -escalate to L2 a possible tru
     And I assert that "True hit - escalate to L2" action is absent or not clickable
 
     Examples:
-      | user                          |
-      | 0100871_nm_l1_analyst_maker_1 |
-      | 0100871_nm_l1_local_a_maker_1 |
-      | 0100871_nm_l1_supervisor_1    |
-      | 0100871_nm_l2_fiuac_ho_1      |
-      | 0100871_nm_l3_aml_officer_1   |
-      | nm_governance_2               |
-      | 0100871_aml_com_audit_group_1 |
-      | 0100871_nm_qa_team_1          |
+      | user                            |
+      | 0100871_nm_l1_analyst_maker_1   |
+      | 0100871_nm_l1_supervisor_1      |
+      | 0100871_nm_l2_fiuac_ho_1        |
+      | 0100871_nm_l3_aml_officer_1     |
+      | nm_governance_2                 |
+      | 0100871_aml_com_audit_group_1   |
+      | 0100871_nm_qa_team_1            |

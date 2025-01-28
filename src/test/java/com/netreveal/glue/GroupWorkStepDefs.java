@@ -8,7 +8,11 @@ import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
-import com.netreveal.support.*;
+import com.netreveal.pages.other.SearchForCaseWorkflow;
+import com.netreveal.support.CommonDataHolder;
+import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -164,8 +168,8 @@ public class GroupWorkStepDefs {
     @Then("^I am searching for all Cases in status \"(.*)\" and type \"(.*)\" on All Cases Page$")
     public void iAmSearchingForAllCasesInStatusAndTypeOnAllCasesPage(String status, String type) {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillDateFromField("01/05/2009");
-        allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        // allCasesPage.fillDateFromField("01/05/2009");
+        // allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         allCasesPage.selectType(type);
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
@@ -305,6 +309,11 @@ public class GroupWorkStepDefs {
     public void iSelectTheFirstAvailableCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstAvailableCase();
+    }
+
+    @When("^I select the first available case on search for cases worfkflow screen$")
+    public void iSelectTheFirstAvailableCaseOnSearchForCasesWorkflowScreen() {
+        SearchForCaseWorkflow.initCaseDetailsPage().selectFirstCase();
     }
 
     @When("I wait here for unlocking first case on All Cases Page")
@@ -760,7 +769,9 @@ public class GroupWorkStepDefs {
             String actionInOutcomeWindow) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
+        var page = OutcomePage.initOutcomePage().selectOutcomeByText();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        page.deselectAddToExclusion();
         alertDetailsManualPage.clickSaveOutcome();
     }
 
@@ -1820,6 +1831,8 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        var holder = CommonDataHolder.getInstance();
+        holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 
@@ -1942,6 +1955,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
         alertDetailsManualPage.fillSearchCaseIdField("%C%");
         alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+    }
+    
+    @When("I continue linking to existing Case by selecting first case")
+    public void iContinueLinkingToExistingCaseBySelectingFirstCase() {
+        if (alertDetailsManualPage == null) {
+            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        }
         alertDetailsManualPage.selectFirstNotLockedCase();
     }
 
@@ -2086,6 +2107,18 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
+    @When("I select Link to Existing Case mass action icon on All Alerts Page")
+    public void iSelectLinkToExitingCaseMassActionIconOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToExistingCaseIcon();
+    }
+
+    @When("I select Link to New Case mass action icon on All Alerts Page")
+    public void iSelectLinkToNewCaseMassActionIconOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToNewCaseIcon();
+    }
+
     @When("I select the Alert Details subpage on the Alert Details page")
     public void iSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2158,6 +2191,18 @@ public class GroupWorkStepDefs {
                 .fillComment(comment)
                 .deselectAddToExclusion()
                 .selectStayOnThisAlertRadio();
+    }
+    
+    @When("I fill and remember Comment on Alert Details Page and get next alert")
+    public void iFillAndRememberCommentOnAlertDetailsPageAndGetNextAlert() {
+        utils = new Utils();
+        String comment = utils.getTextWithUniqueTimestamp("Test");
+        var scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("Comment", comment);
+        OutcomePage.initOutcomePage()
+                .fillComment(comment)
+                .deselectAddToExclusion()
+                .selectGetNextAlertRadio();
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")
@@ -2359,6 +2404,12 @@ public class GroupWorkStepDefs {
     public void iClickOnOpenForQASPMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.hoverOverOpenForQaAndSelectSP();
+    }
+
+    @When("I click on Open for QA \\(TF) mass action")
+    public void iClickOnOpenForQATFMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.hoverOverOpenForQaAndSelectTF();
     }
 
     @Then("^I assert that \"(.*)\" action is absent or not clickable$")

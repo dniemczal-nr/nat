@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can Request information on an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -22,6 +20,7 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
+    And I remember assignedBy, assignedTo and lastBy fields
     And I select key action type: "Request Info"
     And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
@@ -32,36 +31,34 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
     And I go to audit log on WLM alert
     And I assert that following comment: "Test comment" is present on Alert Audit Log page
     And I assert that following reason: "Further Information Required" is present on Alert Audit Log page
-    And I assert that following action: "Request info" is present on Alert Audit Log page
+    And I assert that following action: "Request Info" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                                | filename             | status                            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | makerNew             | New                               |
-      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | makerLocalNew        | New                               |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | checkerAssigned      | Assigned                          |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | checkerLocalAssigned | Assigned                          |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superFalPos          | False Positive                    |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | fiuacPosTruHit       | Possible True Hit                 |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amlLinked            | Linked                            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | makerPending         | Pending                           |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | checkerUInvL1        | Under Investigation L1            |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superQaL1            | QA Review (WLM SP)                |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superQaL2            | QA Review (WLM SP) (L2)           |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superQaL3            | QA Review (WLM SP) (L3)           |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | fiuactoBeEscL2       | To Be Escalated To L2             |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amltoBeEscL2S        | To Be Escalated To L2 (S)         |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superUInvL2          | Under Investigation L2            |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | fiuacBlPropL2        | Block Proposed L2                 |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amltoBlInvL3         | Block Investigation L3            |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amltoBeEscL3         | To Be Escalated To L3             |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | superUInvL3          | Under Investigation L3            |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | fiuacescFrL1L3       | To Be Escalated From L1 To L3     |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | amltoescFrL1L3S      | To Be Escalated From L1 To L3 (S) |
+      | user                            | lastBy                           | filename             | status                            |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1    | makerNew             | New                               |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1    | makerLocalNew        | New                               |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1  | checkerAssigned      | Assigned                          |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | checkerLocalAssigned | Assigned                          |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superFalPos          | False Positive                    |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1         | fiuacPosTruHit       | Possible True Hit                 |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amlLinked            | Linked                            |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1    | makerPending         | Pending                           |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1  | checkerUInvL1        | Under Investigation L1            |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superQaL1            | QA Review (WLM SP)                |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superQaL2            | QA Review (WLM SP) (L2)           |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superQaL3            | QA Review (WLM SP) (L3)           |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1         | fiuactoBeEscL2       | To Be Escalated To L2             |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amltoBeEscL2S        | To Be Escalated To L2 (S)         |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superUInvL2          | Under Investigation L2            |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1         | fiuacBlPropL2        | Block Proposed L2                 |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amltoBlInvL3         | Block Investigation L3            |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amltoBeEscL3         | To Be Escalated To L3             |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1       | superUInvL3          | Under Investigation L3            |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1         | fiuacescFrL1L3       | To Be Escalated From L1 To L3     |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1      | amltoescFrL1L3S      | To Be Escalated From L1 To L3 (S) |
 
   Scenario Outline: Checking if user without enough permissions cannot request info
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -77,14 +74,12 @@ Feature: 05 SP Alert IC Workflows - 25 - Request info on an S&P alert functional
       | 0100871_nm_qa_team_1 |
 
   Scenario Outline: Checking that the user cannot perform the request information workflow on inactive status
-    When I log into NetReveal as "0100871_nm_l2_fiuac_ho_1"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "0100871_nm_l2_fiuac_ho_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Alert ID        | WS%             |
-      | Active/Inactive | Active          |
+      | Active/Inactive | Inactive        |
       | Status          | <status>        |
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page

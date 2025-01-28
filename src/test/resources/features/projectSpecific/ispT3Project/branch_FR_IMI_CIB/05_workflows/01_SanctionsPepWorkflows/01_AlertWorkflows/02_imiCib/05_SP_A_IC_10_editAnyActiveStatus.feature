@@ -4,7 +4,6 @@
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_01_SanctionsPepWorkflows_01_AlertWorkflows_02_imiCib_10
   #  DEL-07 Chapter: 2.5.3.48
-  #TODO check for other users, check for inactive statuses (negative)
   # Can be done by NM L1 Analyst Maker, NM L1 Analyst Checker, NM L1 Supervisor, NM L2 FIUAC HO, NM L3 AML Officer
 Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
 
@@ -12,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can edit an Active Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
@@ -37,23 +34,22 @@ Feature: 05 SP Alert IC Workflows - 10 - Edit any active S&P alert functionality
     And I assert that following action: "Alert Details Update" is present on Alert Audit Log page
 
     Examples:
-      | user                            | lastBy                                | status                            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Assigned                          |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Pending RFI                       |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | Possible True Hit                 |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | False Positive                    |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Pending                           |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Under Investigation L1            |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Linked                            |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | QA Review (WLM SP)                |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | QA Review (WLM SP) (L2)           |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | QA Review (WLM SP) (L3)           |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | To Be Escalated To L2             |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | To Be Escalated To L2 (S)         |
-      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1         | Under Investigation L2            |
-      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1       | Block Proposed L2                 |
-      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1            | Block Investigation L3            |
-      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1              | To Be Escalated To L3             |
-      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1           | Under Investigation L3            |
-      | 0100871_nm_l1_local_a_maker_1   | 0100871_nm_l1_local_analyst_maker_1   | To Be Escalated From L1 To L3     |
-      | 0100871_nm_l1_local_a_checker_1 | 0100871_nm_l1_local_analyst_checker_1 | To Be Escalated From L1 To L3 (S) |
+      | user                            | lastBy                          | status                            |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Assigned                          |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Pending RFI                       |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Possible True Hit                 |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | False Positive                    |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Pending                           |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L1            |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | QA Review (WLM SP)                |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | QA Review (WLM SP) (L2)           |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | QA Review (WLM SP) (L3)           |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | To Be Escalated To L2             |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | To Be Escalated To L2 (S)         |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | Under Investigation L2            |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | Block Proposed L2                 |
+      | 0100871_nm_l1_supervisor_1      | 0100871_nm_l1_supervisor_1      | Block Investigation L3            |
+      | 0100871_nm_l2_fiuac_ho_1        | 0100871_nm_l2_fiuac_ho_1        | To Be Escalated To L3             |
+      | 0100871_nm_l3_aml_officer_1     | 0100871_nm_l3_aml_officer_1     | Under Investigation L3            |
+      | 0100871_nm_l1_analyst_maker_1   | 0100871_nm_l1_analyst_maker_1   | To Be Escalated From L1 To L3     |
+      | 0100871_nm_l1_analyst_checker_1 | 0100871_nm_l1_analyst_checker_1 | To Be Escalated From L1 To L3 (S) |

@@ -1,0 +1,6 @@
+APPROVED|THIS CUSTOMER HAS BEEN ACCEPTED
+ACTIVE|This customer is active
+CLOSED|This customer is no longer a customer
+DECEASED|This customer passed away
+INACTIVE|This customer is dormant but a/c is not closed
+REJECTED|This customer has been rejected

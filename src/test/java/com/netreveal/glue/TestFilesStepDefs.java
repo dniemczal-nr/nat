@@ -322,7 +322,7 @@ public class TestFilesStepDefs {
                                                                               String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
-        batchGenerator.pseudoRandomiseIdAndName(prefix);
+        batchGenerator.randomizeIds(prefix);
         batchGenerator.editFieldBySMName("ORGUNITCODE", orgunit);
         CommonDataHolder.getInstance().setOrgUnit(orgunit);
         String row = batchGenerator.buildRow();
@@ -348,14 +348,16 @@ public class TestFilesStepDefs {
     @Then("^I save the alert ID in the file \"([^\"]*)\"$")
     public void iSaveTheAlertIDInTheFile(String filename) {
         String content;
-        content = AlertDetailsManualPage.initAlertDetailsManualPage().getAlertIdFromAlertManagement();
+        var page = AlertDetailsManualPage.initAlertDetailsManualPage();
+        page.clickOnAlertManagementTabPage();
+        content = page.getAlertIdFromAlertManagement();
         testDataHandler.createNewFile(".", filename, content);
     }
 
     @Then("^I save the case ID in the file \"([^\"]*)\"$")
     public void iSaveTheCaseIdInTheFile(String filename) {
         String content = CaseDetailsPage.initCaseDetailsPage().getCaseIdFromMainContent();
-        testDataHandler.createNewFile(".", filename, content);
+        testDataHandler.createNewFile("", filename, content);
     }
 
     @Then("^I save the alert ID and status in the file \"([^\"]*)\"$")
@@ -367,7 +369,7 @@ public class TestFilesStepDefs {
 
     @Then("^I read the alert ID from the file \"([^\"]*)\"$")
     public void iReadTheAlertIDFromTheFile(String filename) {
-        String alert = testDataHandler.readLocalFile("." + filename);
+        String alert = testDataHandler.readLocalFile(filename);
         CommonDataHolder.getInstance().setFirstAlertId(alert);
     }
 

@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -10,24 +11,30 @@ import java.util.Date;
 
 public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
 
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[1]/textarea")
+    private WebElement lastComment;
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[2]/textarea")
+    private WebElement secondLastComment;
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[3]/textarea")
+    private WebElement thirdLastComment;
+    @FindBy(xpath = "//input[contains(@title, 'Date From')]")
+    private WebElement dateFrom;
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[1]/span")
+    private WebElement lastReason;
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[2]/span")
+    private WebElement secondLastReason;
+    @FindBy(xpath = "(//td[contains(@class, 'AuditReason')])[3]/span")
+    private WebElement thirdLastReason;
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[1]/span")
+    private WebElement lastAction;
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[2]/span")
+    private WebElement secondLastAction;
+    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[3]/span")
+    private WebElement thirdLastAction;
+
     public static AlertAuditLogPage initAlertAuditLogPage() {
         return new AlertAuditLogPage().get();
     }
-
-    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[1]/textarea")
-    private WebElement lastComment;
-
-    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditComment')])[2]/textarea")
-    private WebElement secondLastComment;
-
-    @FindBy(xpath = "//input[contains(@title, 'Date From')]")
-    private WebElement dateFrom;
-
-    @FindBy(xpath = "(//td[contains(@class, 'Reason')])[1]/span")
-    private WebElement lastReason;
-
-    @FindBy(xpath = "(//td[contains(@class, 'cell_EIM_AuditAction') and not(contains(@class, 'Date'))])[1]/span")
-    private WebElement lastAction;
 
     public String getLastComment() {
         return lastComment.getText();
@@ -37,12 +44,38 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
         return secondLastComment.getText();
     }
 
+    public String getThirdLastComment() {
+        return thirdLastComment.getText();
+    }
+
     public String getLastReason() {
         return lastReason.getText();
     }
 
     public String getLastAction() {
         return lastAction.getText();
+    }
+
+    public String getSecondLastReason() {
+        return secondLastReason.getText();
+    }
+
+    public String getSecondLastAction() {
+        return secondLastAction.getText();
+    }
+
+    public String getThirdLastReason() {
+        return thirdLastReason.getText();
+    }
+
+    public String getThirdLastAction() {
+        String text = "";
+        try {
+            text = thirdLastAction.getText();
+        } catch (NoSuchElementException ignored) {
+
+        }
+        return text;
     }
 
     public void fillDateFromFieldWithTodayDate() {

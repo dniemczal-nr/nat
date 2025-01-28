@@ -42,3 +42,25 @@ Feature: 01 Background - 02 - Change alerts statuses for testing purposes
       | S_WLM_WL_034 | 0306900871 |
       | S_WLM_WL_043 | 0306900871 |
       | S_WLM_WL_049 | 0306900871 |
+
+  @ISPT3_branch_FR_IMI_CIB_01_background_OOSH
+  @ISPT3_branch_FR_IMI_CIB_01_background_OOSH_01_02
+  Scenario Outline: I update the alerts statuses for workflow tests
+    When I update workflow statuses to "<status>" for customers of "<orgunit>" orgunit
+
+    Examples:
+            | status       | orgunit    |
+            | S_WLM_WL_005 | 0306900871 | 
+            | S_WLM_WL_031 | 0306900871 | 
+            | S_WLM_WL_032 | 0306900871 | 
+            | S_WLM_WL_004 | 0306900871 | 
+            | S_WLM_WL_033 | 0306900871 | 
+            | S_WLM_WL_034 | 0306900871 | 
+            | S_WLM_WL_035 | 0306900871 | 
+            | S_WLM_WL_038 | 0306900871 | 
+            | S_WLM_WL_039 | 0306900871 | 
+            | S_WLM_WL_041 | 0306900871 | 
+            | S_WLM_WL_042 | 0306900871 | 
+            | S_WLM_WL_043 | 0306900871 | 
+            | S_WLM_WL_044 | 0306900871 | 
+            | S_WLM_WL_055 | 0306900871 | 

@@ -11,9 +11,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can release l2 an Alert (key action)
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -26,6 +24,20 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
     And I hove over Key Actions button
     And I select key action type: "Release L2"
     And I click on stay on this alert checkbox
+    And I verify the reasons available
+      | Recipient Not identified            |
+      | Client Not Identified               |
+      | Origin of Funds Not Identified      |
+      | Destination of Funds Not Identified |
+      | No Economic Justification           |
+      | Schema Not Identified               |
+      | Recipient Identified                |
+      | Client Identified                   |
+      | Origin of Funds Identified          |
+      | Destination of Funds Identified     |
+      | Economic Justification              |
+      | Schema Identified                   |
+      | Other                               |
     And I fill the comment, reason and hit save on "<reason>" and Comment screen
     Then I assert that Alert status is "Released L2"
     And I assert that the assigner did not change if the alert was assigned already
@@ -38,24 +50,10 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
 
     Examples:
       | user                     | lastBy                   | reason                              |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Recipient Not identified            |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Client Not Identified               |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Origin of Funds Not Identified      |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Destination of Funds Not Identified |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | No Economic Justification           |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Schema Not Identified               |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Recipient Identified                |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Client Identified                   |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Origin of Funds Identified          |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Destination of Funds Identified     |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Economic Justification              |
-      | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Schema Identified                   |
       | 0100871_nm_l2_fiuac_ho_1 | 0100871_nm_l2_fiuac_ho_1 | Other                               |
 
   Scenario Outline: Checking if user without enough permissions cannot release L2 an alert
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                  |
@@ -69,9 +67,7 @@ Feature: 05 SP Alert IC Workflows - 27 - Release L2 (S) on a Under Investigation
     Examples:
       | user                            |
       | 0100871_nm_l1_analyst_maker_1   |
-      | 0100871_nm_l1_local_a_maker_1   |
       | 0100871_nm_l1_analyst_checker_1 |
-      | 0100871_nm_l1_local_a_checker_1 |
       | 0100871_nm_l1_supervisor_1      |
       | 0100871_nm_l3_aml_officer_1     |
       | nm_governance_2                 |

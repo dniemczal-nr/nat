@@ -5,6 +5,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.HashSet;
 import java.util.stream.Collectors;
 
 public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPage> {
@@ -18,17 +19,23 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     @FindBy(id = "Save")
     private WebElement saveButton;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__Sanctioned")
+    @FindBy(xpath = "//*[contains(@class, 'fieldspan_WLM__Sanctioned')]/label")
     private WebElement sanctionedFlag;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__PEP")
+    @FindBy(xpath = "(//label[contains(@for, 'checkbox_WLM__ReasonCommentFlags__WLM__PEP')])[2]")
     private WebElement pepFlag;
 
-    @FindBy(css = "#checkbox_WLM__ReasonCommentFlags__WLM__RCA")
+    @FindBy(xpath = "//*[contains(@id, 'WLM__ReasonCommentFlags__WLM__RCA')]/../label")
     private WebElement rcaFlag;
 
-    @FindBy(css = ".pairRight.fieldspan_WLM__OnOtherWatchList")
+    @FindBy(xpath = "(//label[contains(@for, 'checkbox_WLM__ReasonCommentFlags__WLM__PEP')])[2]")
     private WebElement otherFlag;
+
+    @FindBy(xpath = "//label[contains(text(), 'Stay on this alert')]")
+    private WebElement stayOnThisAlert;
+    
+    @FindBy(xpath = "//label[contains(text(), 'Get next alert')]")
+    private WebElement getNextAlert;
 
 
     public static ReasonAndCommentPage initAlertDetailsManualPage() {
@@ -48,6 +55,13 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         return this;
     }
 
+    public HashSet<String> getReasons() {
+        var selectOptions = new Select(reasonSelect).getOptions();
+        return selectOptions.stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toCollection(HashSet<String>::new));
+    }
+
     public ReasonAndCommentPage writeComment(String comment) {
         commentField.sendKeys(comment);
         return this;
@@ -58,15 +72,29 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
     }
 
     public void submitWorkflow() {
+        try {
+            stayOnThisAlert.click();
+        } catch (NoSuchElementException ignored) {
+            logger.info("Stay on this alert button not found");
+        }
         saveButton.click();
     }
 
+    public void submitWorkflowAndGetNextAlert() {
+        try {
+            getNextAlert.click();
+        } catch (NoSuchElementException ignored) {
+            logger.info("Get next alert button not found");
+        }
+        saveButton.click();
+    }
+    
     public void selectFlag(String flag) {
         switch (flag.toUpperCase()) {
-            case "ON OTHER WATCHLIST" -> otherFlag.click();
-            case "RCA" -> rcaFlag.click();
-            case "PEP" -> pepFlag.click();
-            case "SANCTIONED" -> sanctionedFlag.click();
+            case "ON OTHER WATCHLIST" -> utils.clickUsingJavascript(otherFlag);
+            case "RCA" -> utils.clickUsingJavascript(rcaFlag);
+            case "PEP" -> utils.clickUsingJavascript(pepFlag);
+            case "SANCTIONED" -> utils.clickUsingJavascript(sanctionedFlag);
             default -> {
             }
         }

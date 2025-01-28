@@ -29,7 +29,14 @@ public class StepDefs {
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
     }
-
+    
+    @When("^I log in as \"(.*)\" and navigate to All alerts page$")
+    public void iLogInAsAndNavigateToAllAlertsPage(String uname) {
+        iLogIntoNetRevealAs(uname);
+        iAmOnMainMenu();
+        iOpenMenuItem("Group Work->All Alerts");
+    }
+    
     @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAssertThatIAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginButtonText())
@@ -47,6 +54,12 @@ public class StepDefs {
     public void iLogIntoNetRevealAs(String userType) {
         SimpleSupport simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().iLogIntoNetRevealAs(userType, loginPage);
+    }
+
+    @When("Try adding note using genai")
+    public void tryAddingNoteUsingGenai() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
+        mainMenuPage.addNoteMalformed();
     }
 
     @Step

@@ -66,7 +66,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement searchButton;
     @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
     private WebElement updateCaseDetailsButton;
-    @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]/a")
     private WebElement currentAlertButton;
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
@@ -345,6 +345,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement disabledNextPageButton;
     @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
     private WebElement idFilterOfCustomersView;
+    @FindBy(xpath = "EIM_CaseEntitiesAlerts_interactiveListTable_EIM_CaseEntitiesAlerts_AlertID_filterCell_0")
+    private WebElement alertIdFilter;
 
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -449,7 +451,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickCurrentAlertButton() {
+        Utils.scrollBy(1500, driver);
         waits.waitForElementToBeClickableAndClick(currentAlertButton);
+    }
+    
+    public void clickOnCurrentAlertEditableButton(String alertId) {
+        Utils.scrollBy(1500, driver);
+        waits.waitForElementToBeClickableAndClick(By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + alertId + "')]"));
     }
 
     public void clickLinkAlertToTheCaseButton() {
@@ -656,7 +664,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void makeSureThatCaseHasDescription() {
-        if (descriptionField.getText().equals("")) {
+        if (descriptionField.getText().isEmpty()) {
             descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         }
     }
@@ -1745,6 +1753,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public String getAssignedByValue() {
         return assignedBy.getAttribute("value");
+    }
+
+    public void filterAlertsById(String id) {
+        alertIdFilter.clear();
+        alertIdFilter.sendKeys(id);
     }
 }
 

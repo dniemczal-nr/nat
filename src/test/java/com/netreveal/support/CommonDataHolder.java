@@ -5,6 +5,7 @@ import com.util.Config;
 import org.apache.logging.log4j.*;
 
 import java.util.HashSet;
+import java.util.HashMap;
 
 public class CommonDataHolder {
     private static final Logger logger = LogManager.getLogger();
@@ -22,8 +23,11 @@ public class CommonDataHolder {
     private String assignedToUser;
     private String assignedByUser;
     private String alertStatus;
+    private String mtMessage;
     private String secondAlertAssignee;
     private HashSet<Orgunit> orgunits;
+    private HashMap<String, String> parsedFields;
+    private String currentAlertId;
 
     private CommonDataHolder() {
         customerId = "";
@@ -32,6 +36,22 @@ public class CommonDataHolder {
         accounts = "";
         cusAccLink = "";
         numberOfMatchingReasons = 0;
+    }
+
+    public void setParsedFields(HashMap<String, String> parsedFields) {
+        this.parsedFields = parsedFields;
+    }
+
+    public HashMap<String, String> getParsedFields() {
+        return parsedFields;
+    }
+
+    public void setMtMessage(String mtMessage) {
+        this.mtMessage = mtMessage;
+    }
+
+    public String getMtMessage() {
+        return mtMessage;
     }
 
     public static CommonDataHolder getInstance() {
@@ -66,6 +86,10 @@ public class CommonDataHolder {
 
     public String getFirstLevelResponseWlmOutputQueueImiCib() {
         return Config.getWlmImiCibOutputOneQueueName();
+    }
+
+    public String getFirstLevelResponseWlmOutputQueueHo() {
+        return Config.getWlmHoOutputOneQueueName();
     }
 
     public String getCustomersBatch() {
@@ -137,11 +161,11 @@ public class CommonDataHolder {
     }
 
     public void setAssignedToUser(String assignedToUser) {
-        this.assignedToUser = assignedToUser;
+        this.assignedToUser = assignedToUser == null ? "" : assignedToUser;
     }
 
     public void setAssignedByUser(String assignedByUser) {
-        this.assignedByUser = assignedByUser;
+        this.assignedByUser = assignedByUser == null ? "" : assignedByUser;
     }
 
     public String getAssignedToUser() {
@@ -150,7 +174,7 @@ public class CommonDataHolder {
     }
 
     public String getAssignedByUser() {
-        logger.info("Setting alert assigner to: %s".formatted(firstAlertId));
+        logger.info("Fetching alert assigner as: %s".formatted(firstAlertId));
         return assignedByUser;
     }
 
@@ -180,5 +204,13 @@ public class CommonDataHolder {
 
     public void setOrgunits(HashSet<Orgunit> orgunits) {
         this.orgunits = orgunits;
+    }
+
+    public void setCurrentAlertId(String alertIdFromAlertManagement) {
+        this.currentAlertId = alertIdFromAlertManagement;
+    }
+
+    public String getCurrentAlertId() {
+        return currentAlertId;
     }
 }

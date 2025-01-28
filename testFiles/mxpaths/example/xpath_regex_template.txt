@@ -1,0 +1,4 @@
+foo	/CdtTrfTxInf/Cdtr/
+foo	/CdtTrfTxInf/CdtrAcct/
+foo	/CdtTrfTxInf/CdtrAgt/BrnchId/
+foo	/CdtTrfTxInf/CdtrAgt/FinInstnId/
