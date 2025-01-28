@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBV8_86 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@SNBV8_86 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_86
@@ -33,14 +33,14 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
-    And I enter value: "SNBV8-86" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8-86" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click button with label: "Request to Match"
     And I select key action type: "Assign"
     And I select value: "SSU Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SSU Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
@@ -72,7 +72,7 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I select value: "SSU Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB SSU Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #And I am searching for an alert with a remembered id on All Alerts Page
     #And I select the first not locked alert on All Alerts Page
     And I click button with label: "Save"
@@ -92,7 +92,7 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I select value: "SSU Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SSU Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "Assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #And I am searching for an alert with a remembered id on All Alerts Page
     And I click button with label: "Save"
     And I navigate to Alert Management on Alert Details Page
@@ -109,7 +109,7 @@ Feature: SNBV8-86 - Rename existing Workflow actions - Renamed key actions Reque
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     And I click button with label: "Investigation Required"
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     #Then I assert that following keys and values are present in audit log entries on Alert Details Page:

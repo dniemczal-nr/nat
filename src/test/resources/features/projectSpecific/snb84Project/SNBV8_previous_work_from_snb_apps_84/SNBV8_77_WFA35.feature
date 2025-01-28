@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBV8_77_35 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@SNBV8_77_35 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_77
@@ -34,7 +34,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -46,7 +46,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: System User"
-    And I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Investigation Needed   | REASON_CODE          |
@@ -64,7 +64,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -83,7 +83,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -93,7 +93,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     When I click button with label: "Ops Investigation Required (Close Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "Close Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
@@ -117,7 +117,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -129,7 +129,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: System User"
-    And I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Investigation Needed   | REASON_CODE          |
@@ -147,7 +147,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -166,7 +166,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -176,7 +176,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     When I click button with label: "Ops Investigation Required (Close Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "Close Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
@@ -200,7 +200,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -212,7 +212,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: System User"
-    And I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Investigation Needed   | REASON_CODE          |
@@ -230,7 +230,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "EIM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails110_spanicon"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -249,7 +249,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47"
@@ -259,7 +259,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Escalate to Sanctions (Close Requeste
     When I click button with label: "Ops Investigation Required (Close Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "Close Requested" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"

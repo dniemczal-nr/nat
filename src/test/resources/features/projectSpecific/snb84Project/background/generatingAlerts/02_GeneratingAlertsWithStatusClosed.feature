@@ -1,4 +1,4 @@
-#clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
+#mvn clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
 #snb_dev2 -Dcucumber.filter.tags=@SNBv8_GeneratingAlertsWithStatusClosed
 
 @SNBv8_GeneratingAlertsWithStatusClosed
@@ -9,13 +9,13 @@ Feature: Generating alerts with status Closed
     Given I open NetReveal Environment
 
   Scenario Outline: Prepare alert with status: Closed Requested
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field             | value          |
-      | Type/Sub-Type     | Operations WLM |
+      | Type/Sub-Type     | <type>         |
       | Date From         | 01/01/2000     |
       | Active/Inactive   | Active         |
       | Status            | New            |
@@ -24,17 +24,29 @@ Feature: Generating alerts with status Closed
     And I navigate to Alert Management on Alert Details Page
     And I am getting Alert ID from main content on Alert Details Page
     And I select key action "Request to Close" on Alert Details Page
-    And I search and select for "<assignedToUsername>" user in "Operations Supervisory Group" group on the Search EIM User Page
+    And I search and select for "<username1>" user in "<group1>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Close Requested" on Alert Details Page
-    When I select key action "Close Without Exclusion" on Alert Details Page
-    And I add and save comment on the Reason and Comment page
+    And I logout
+    And I log into NetReveal as "<user2>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I am clearing search criteria on All Alerts Page
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I select the first available alert on All Alerts Page
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "Stay on this alert"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
+    And I wait here for: "3" seconds
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    #And I click on Save button in Outcome popup on Alert Details Page
+    #And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is exactly "Closed" on Alert Details Page
 
     Examples:
-      | user  | assignedToUsername |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
-      | admin | System User        |
+      | user1            | user2           | username1                  | group1                       | type           |
+      #| opsinvestigator  | opssupervisor   | SNB Operations Supervisor* | Operations Supervisory Group | Operations WLM |
+      | ssuinvestigator  | ssusupervisor   | SSU Supervisor*            | SSU Supervisory Group        | SSU WLM        |
+      | samainvestigator | samasupervisor  | SNB SAMA Supervisor*       | SAMA Supervisory Group       | SAMA WLM       |

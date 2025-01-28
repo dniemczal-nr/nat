@@ -28,8 +28,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     And I hove over Key Actions button
     And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -52,39 +51,22 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Operations Supervisor Test User"
-    And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
+    And I add and save comment on the Reason and Comment page
     When I click button with label: "Escalate To Sanctions"
     And I enter value: "snb *" to text field: "USER_NAME"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test User"
-    When I enter value: "Test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "Test" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_EIM_Comment"
     And I click button with label: "Save"
 
     Examples:
       | domain         | source        |
       | Operations WLM | Single Lookup |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
       | Operations WLM | Real Time     |
       | Operations WLM | Single Lookup |
-      | Operations WLM | Single Lookup |
-      | Operations WLM | Real Time     |
       | Operations WLM | Real Time     |
       | Operations WLM | Single Lookup |
-      | Operations WLM | Single Lookup |
       | Operations WLM | Real Time     |
-      | Operations WLM | Real Time     |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
-      #| Operations WLM | Batch         |
       #| Operations WLM | Batch         |
       #| Operations WLM | Batch         |

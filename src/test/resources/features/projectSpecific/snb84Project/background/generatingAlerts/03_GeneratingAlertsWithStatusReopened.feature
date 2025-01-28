@@ -2,7 +2,7 @@
 
 @SNBv8_GeneratingAlertsWithStatusReopened
 
-Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status - NEW
+Feature: Generating alerts with status Reopened
 
   Background:
     Given I open NetReveal Environment
@@ -25,6 +25,7 @@ Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status - NEW
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | user  | reason |
-      | ssuinvestigator | Other  |
-      #| admin | Additional Investigation Required |
+      | user            | reason | type           |
+      | samasupervisor  | Other  | SAMA WLM       |
+      | ssusupervisor   | Other  | SSU WLM        |
+      | sanctsupervisor | Other  | Sanctions WLM  |

@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBV8_77_2 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@SNBV8_77_2 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_77
@@ -30,7 +30,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -46,7 +46,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Additional Investigation Required                 | REASON_CODE          |
       | Other                                             | REASON_CODE          |
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
@@ -69,7 +69,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -85,7 +85,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Additional Investigation Required                 | REASON_CODE          |
       | Other                                             | REASON_CODE          |
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
@@ -108,7 +108,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     #And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     #And I click element by id: "Search"
     #And I click on link with text: "System User"
-    #And I enter value: "SNBV8 77 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I enter value: "SNBV8 77 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #Then I see following values in dropdown field
     #  | VALUE                                             | DROPDOWN FIELD NAME  |
     #  | Alert ready for treatment                         | REASON_CODE          |
@@ -124,7 +124,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     #  | VALUE                                             | DROPDOWN FIELD NAME  |
     #  | Additional Investigation Required                 | REASON_CODE          |
     #  | Other                                             | REASON_CODE          |
-    #When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     #And I click button with label: "Save"
     #Then I assert that Alert status is "New" on Alert Details Page
@@ -147,7 +147,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -163,7 +163,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
@@ -186,7 +186,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 Assign-WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 Assign-WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -202,7 +202,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
@@ -225,7 +225,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     #And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     #And I click element by id: "Search"
     #And I click on link with text: "System User"
-    #And I enter value: "SNBV8 77 Assign-WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I enter value: "SNBV8 77 Assign-WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #Then I see following values in dropdown field
     #  | VALUE                                             | DROPDOWN FIELD NAME  |
     #  | Alert ready for treatment                         | REASON_CODE          |
@@ -241,7 +241,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Investigation Required
     #And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     #Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     #And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
-    #When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #When I enter value: "SNBV8 77 Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     #And I click button with label: "Save"
     #Then I assert that Alert status is "New" on Alert Details Page

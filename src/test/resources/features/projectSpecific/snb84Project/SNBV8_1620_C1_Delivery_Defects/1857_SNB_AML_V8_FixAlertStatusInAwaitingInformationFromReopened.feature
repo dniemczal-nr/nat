@@ -200,7 +200,7 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
       | user1            | user2          | username1                       | assignedToUser1                 | username2                     | assignedToUser2               | group1                   | group2                 |
       | samainvestigator | samasupervisor | SNB SAMA Investigator Test User | SNB SAMA Investigator Test User | SNB SAMA Supervisor Test User | SNB SAMA Supervisor Test User | SAMA Investigation Group | SAMA Supervisory Group |
 
-  Scenario Outline: Fix alert status in Awaiting Information test for user OPS
+  Scenario Outline: Fix alert status in Awaiting Information test for user SANCTIONS
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -256,5 +256,5 @@ Feature: SNBV8-1857 - Fix alert status in Awaiting Information From Reopened
     And I logout
 
     Examples:
-      | user1           | user2         | username1             | assignedToUser1                | username2                  | assignedToUser2                     | group1                         | group2                       |
-      | opsinvestigator | opssupervisor | SNB Ops Investigator* | SNB Ops Investigator Test User | SNB Operations Supervisor* | SNB Operations Supervisor Test User | Operations Investigation Group | Operations Supervisory Group |
+      | user1             | user2           | username1                   | assignedToUser1                      | username2                 | assignedToUser2                    | group1                        | group2                      |
+      | sanctinvestigator | sanctsupervisor | SNB Sanctions Investigator* | SNB Sanctions Investigator Test User | SNB Sanctions Supervisor* | SNB Sanctions Supervisor Test User | Sanctions Investigation Group | Sanctions Supervisory Group |

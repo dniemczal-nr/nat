@@ -22,7 +22,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     And I am getting Alert ID from main content on Alert Details Page
     And I click element by id: "WLM_ArchivedDocuments_New_EimInt_v47tab"
     And I click icon button with hint: "Add Document"
-    #Attach
+    # Attach a document
     And I attach document with name "<fileName>.<docType>" without clicking Save button on Alert Details Page
     Then I assert that Error message "There was an error uploading the file: <fileName>.<docType>" is not visible on Alert Details Page
     When I click button with label: "Save"
@@ -44,7 +44,7 @@ Feature: SNBV8-1999 - Fix attachment deleting option from Documents section
     And I am searching for an alert with a remembered id on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_ArchivedDocuments_New_EimInt_v47tab"
-    # delete
+    # Delete document
     When I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on Alert Details Page
 

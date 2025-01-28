@@ -1,4 +1,4 @@
-#clean verify -Dcucumber.filter.tags=@SNBV8_77_68 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@SNBV8_77_68 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_77
@@ -31,7 +31,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 assign Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -43,7 +43,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Request Info"
-    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Information Required   | REASON_CODE          |
@@ -55,7 +55,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Info Received"
-    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Information Received   | REASON_CODE          |
@@ -80,7 +80,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
-    And I enter value: "SNBV8 77 assign-WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 assign-WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
       | Alert ready for treatment                         | REASON_CODE          |
@@ -92,7 +92,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Request Info"
-    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Information Required   | REASON_CODE          |
@@ -104,7 +104,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Info Received"
-    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
       | Information Received   | REASON_CODE          |
@@ -129,7 +129,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     #And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     #And I click element by id: "Search"
     #And I click on link with text: "System User"
-    #And I enter value: "SNBV8 77 assign-WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I enter value: "SNBV8 77 assign-WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #Then I see following values in dropdown field
      # | VALUE                                             | DROPDOWN FIELD NAME  |
      # | Alert ready for treatment                         | REASON_CODE          |
@@ -141,7 +141,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     #And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     #And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     #When I click button with label: "Request Info"
-    #And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #Then I see following values in dropdown field
      # | VALUE                  | DROPDOWN FIELD NAME  |
      # | Information Required   | REASON_CODE          |
@@ -153,7 +153,7 @@ Feature: SNBV8-77 - SNB Workflow Actions - Request Info (from New) and  Info Rec
     #And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     #And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     #When I click button with label: "Info Received"
-    #And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    #And I enter value: "SNBV8 77 WFA Comment" to text field with Id: "SNB_WLM__ReasonAndCommentEdit__SNB_WLM_Comment"
     #Then I see following values in dropdown field
      # | VALUE                  | DROPDOWN FIELD NAME  |
      # | Information Received   | REASON_CODE          |
