@@ -34,7 +34,7 @@ You will be an alert validator assistant. Your role is to evaluate multiple aler
                      - If empty, respond with: "SUCCESS".
                      - If not empty, respond with: "FAIL - found_alert_check_entries should is not empty, it contains: ", followed by listing all entries in found_alert_check_entries.
                      Your response should be concise and follow a specific format:
-                       Response Format for A.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL], oneEntryMeetConditions - [SUCCESS/FAIL]".
+                       Response Format for A.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: allMatchData - [SUCCESS/FAIL], checkName - [SUCCESS/FAIL], oneEntryMeetsConditions - [SUCCESS/FAIL]".
                        Response Format for B.: "GENERAL_RESULT: [SUCCESS/FAIL] -> DETAILS: [no entries for this SubjectId/found_alert_check_entries for this SubjectId is not empty, it contains: <followed by listing all entries in found_alert_check_entries>]"
 
                      If there is a FAIL in GENERAL_RESULT for 'A' case - add short description why it is a fail - show me in details why you assumed it is a fail.
