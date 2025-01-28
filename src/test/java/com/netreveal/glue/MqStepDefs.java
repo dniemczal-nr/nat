@@ -4,7 +4,6 @@ import com.netreveal.support.FileWriterSupport;
 import com.netreveal.support.MqHandler;
 import com.netreveal.support.TestDataHandler;
 import com.util.Config;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -47,7 +46,7 @@ public class MqStepDefs {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
     }
 
-    @And("^I save the alert id from the response into a file \"(.*)\"$")
+    @Then("^I save the alert id from the response into a file \"(.*)\"$")
     public void iSaveTheAlertIdFromTheResponseIntoAFile(String arg0) {
         String alertId = mqHandler.getAlertId(response);
         FileWriterSupport.write( arg0 + ".txt", alertId);
