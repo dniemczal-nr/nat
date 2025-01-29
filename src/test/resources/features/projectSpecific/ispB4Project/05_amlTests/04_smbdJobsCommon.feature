@@ -3,6 +3,7 @@
 @B4AmlAll
 @B4AmlAll00037
 @B4AmlAll80030
+@B4AmlAll80061
 @B4AmlAllSmbdJobs
 
 Feature: 04 SMBD jobs processing
