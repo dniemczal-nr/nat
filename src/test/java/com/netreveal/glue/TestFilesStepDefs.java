@@ -316,10 +316,8 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(".", filename, "\n");
     }
 
-    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put "
-          + "it into the file$")
-    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit,
-                                                                              String edit) {
+    @When("^I create a customer with \"([^\"]*)\" from template, for \"([^\"]*)\", edit it with \"([^\"]*)\" and put it into the file$")
+    public void iCreateACustomerWithFromTemplateEditItWithAndPutItIntoTheFile(String prefix, String orgunit, String edit) {
         CustomerBatchGenerator batchGenerator = new CustomerBatchGenerator(Config.getCustomersTemplateBatch());
         batchGenerator.generateRowFromTemplate(edit);
         batchGenerator.randomizeIds(prefix);
