@@ -13,7 +13,7 @@ Feature: 05 Testing all scenarios - Detection check
       | <viewID> | <scenarioPrefix> |
 
     Examples:
-      | viewID              | scenarioPrefix |
+      | viewID             | scenarioPrefix |
       | GRO_DS01HO_P01     | DS01           |
       | GRO_DS01HO_P02     | DS01           |
       | GRO_DS02HO_P01_ACC | DS02           |
