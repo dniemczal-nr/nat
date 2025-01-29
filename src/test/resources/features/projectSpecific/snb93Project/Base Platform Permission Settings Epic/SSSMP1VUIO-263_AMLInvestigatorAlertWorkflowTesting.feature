@@ -88,7 +88,7 @@ Feature: SSSMP1VUIO-263-AML Investigator Alert Workflow permissions
     And I select key action type: "No Response"
     And I add and save comment on the Reason and Comment page
     And I see following values in dropdown field
-      | VALUE        | DROPDOWN FIELD NAME              |
+      | VALUE             | DROPDOWN FIELD NAME              |
       | <GroupName1>      | GROUP_ID                         |
     And I search and select for "%<Domain>%" user in "<GroupName1>" group on the Search EIM User Page
     And I assert that Alert status is "No Response"
