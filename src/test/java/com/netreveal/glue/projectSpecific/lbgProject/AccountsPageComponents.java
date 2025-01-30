@@ -16,24 +16,24 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class AccountsPageComponents extends Common {
 
     @When("^SearchAccountByAccountNumber \"([^\\\"]*)\"$")
-    public void searchAccountByAccountNumber(String AccountNumber) throws InterruptedException {
+    public void searchAccountByAccountNumber(String accountNumber) throws InterruptedException {
         Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Number, "Enter Account Number", AccountNumber);
+        Element.enterText(AccountsPage.input_Account_Number, "Enter Account Number", accountNumber);
         Element.click(AccountsPage.button_Search, "Search");
         while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountID1, AccountNumber, "Account ID", "Accounts");
+        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountID1, accountNumber, "Account ID", "Accounts");
     }
 
     @When("^SearchAccountByAccountName \"([^\\\"]*)\"$")
-    public void searchAccountByAccountName(String AccountName) {
+    public void searchAccountByAccountName(String accountName) {
         Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Name, "Enter Account Name", AccountName);
+        Element.enterText(AccountsPage.input_Account_Name, "Enter Account Name", accountName);
         Element.click(AccountsPage.button_Search, "Search");
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountName, AccountName, "Account Name",
+        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountName, accountName, "Account Name",
                 "Accounts");
     }
 
@@ -48,9 +48,9 @@ public class AccountsPageComponents extends Common {
     }
 
     @When("^SearchAccountByCustomerID \"([^\\\"]*)\"$")
-    public void searchAccountByCustomerID(String CustomerID) {
+    public void searchAccountByCustomerID(String customerID) {
         Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Customer_Id, "Enter Customer_Id", CustomerID);
+        Element.enterText(AccountsPage.input_Customer_Id, "Enter Customer_Id", customerID);
         Element.click(AccountsPage.button_Search, "Search");
         /*Element.scrolldown();
         List<WebElement> customer_list = Element.GetListOfAllElements(AccountsPage.table_cell_CustomerName);
@@ -644,7 +644,7 @@ public class AccountsPageComponents extends Common {
     }
 
     @Then("^CreateNewAlertFromAccountThroughMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewAlertFromAccountThroughMainAction(String alertDescription, String AlertTypeOrSubType, String AlertOrgUnit,
+    public void createNewAlertFromAccountThroughMainAction(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
             String reportingSortCode, String E2E, String category, String alertReason, String reportedBy,
             String alertype, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
@@ -652,7 +652,7 @@ public class AccountsPageComponents extends Common {
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, AlertTypeOrSubType, AlertOrgUnit,
+        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
                 reportingSortCode, E2E, category, alertReason, reportedBy, alertype, subCategory, dueDate, bureau,
                 consent);
     }

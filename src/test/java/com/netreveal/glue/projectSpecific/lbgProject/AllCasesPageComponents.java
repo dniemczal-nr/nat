@@ -7,13 +7,9 @@ import static org.junit.Assert.fail;
 
 import java.awt.AWTException;
 import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.awt.event.KeyEvent;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader; //added by BAE
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -22,30 +18,24 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.text.DateFormat; //added by BAE
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.netreveal.support.testData.*;
-import gherkin.deps.com.google.gson.Gson;
-import io.cucumber.messages.internal.com.google.gson.GsonBuilder;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.ClientProtocolException;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpHead;
 import org.apache.http.impl.client.HttpClientBuilder;
-import org.json.simple.JSONObject; //added by BAE
-import org.json.simple.parser.JSONParser; //added by BAE
+import org.json.simple.JSONObject;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -54,11 +44,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import com.beust.jcommander.internal.Console;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Allure;
@@ -73,215 +61,204 @@ public class AllCasesPageComponents extends Common {
 
     // Below method is modified by BAE for testdata
     @When("^SeachByCaseIDandVerify \"([^\\\"]*)\"$")
-    public void SeachByCaseIDandVerify(String CaseID)
+    public void searchByCaseIdAndVerify(String caseId)
             throws InterruptedException, IOException, ParseException, Throwable {
         Element.click(AllCasesPage.Clear_btn, "Clear ");
-        if (CaseID.startsWith("CaseID")) {
-            Constants.case_ID = CaseID;
+        if (caseId.startsWith("CaseID")) {
+            Constants.case_ID = caseId;
             System.out.println(Constants.case_ID);
             Constants.Case_Details = true;
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.input_Case_ID, "Case ID", Constants.getCase_ID());
-            CaseID = Constants.getCase_ID();
+            caseId = Constants.getCase_ID();
 
-        } else if (!CaseID.equals("")) {
-            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", CaseID);
-            Constants.case_ID = CaseID;
+        } else if (!caseId.equals("")) {
+            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", caseId);
+            Constants.case_ID = caseId;
         } else if (!Constants.case_ID.equals("")) {
             Element.enterText(AllCasesPage.input_Case_ID, "Case ID", Constants.case_ID);
         }
 
         Element.click(AllCasesPage.Serach_btn, "Search");
-//		VerifySerachResultsInTable(AllCasesPage.table_colum_Case_ID, CaseID, "Case ID");
-
+        //VerifySerachResultsInTable(AllCasesPage.table_colum_Case_ID, CaseID, "Case ID");
     }
 
     @When("^VerifyPriviousStatus \"([^\\\"]*)\"$")
-    public void VerifyPriviousStatus(String PreviousStatus) {
-        Reusable.VerifySerachResultsInTable(AllCasesPage.table_column_Privious_Status, PreviousStatus,
+    public void verifyPreviousStatus(String previousStatus) {
+        Reusable.VerifySerachResultsInTable(AllCasesPage.table_column_Privious_Status, previousStatus,
                 "Previous Status", "Cases");
     }
 
     @When("^SeachCaseByAlternateIDandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByAlternateIDandVerify(String AlternateID) throws InterruptedException {
-        Element.click(AllCasesPage.Clear_btn, "Crear button");
-        Element.enterText(AllCasesPage.input_Alternative_Identifier, "Alternate Case ID", AlternateID);
+    public void searchCaseByAlternateIdAndVerify(String alternateID) throws InterruptedException {
+        Element.click(AllCasesPage.Clear_btn, "Clear button");
+        Element.enterText(AllCasesPage.input_Alternative_Identifier, "Alternate Case ID", alternateID);
         Element.click(AllCasesPage.Serach_btn, "Search");
         if (!Element.IsDisplayed(AllCasesPage.table_column_Alternate_ID)) {
             Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
             Element.click(AllCasesPage.button_AlternateID, "Alternate ID");
-
         }
-        VerifySerachResultsInTable(AllCasesPage.table_column_Alternate_ID, AlternateID, "Alternate ID");
+        verifySeachResultsInTable(AllCasesPage.table_column_Alternate_ID, alternateID, "Alternate ID");
     }
 
-//Below method is modified by BAE for testdata
+    //Below method is modified by BAE for testdata
     @When("^SeachCaseByCaseIDandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByCaseIDandVerify(String CaseID)
+    public void searchCaseByCaseIdAndVerify(String caseID)
             throws InterruptedException, IOException, ParseException, Throwable {
         Element.click(AllCasesPage.Clear_btn, "Clear button");
-
-        if (CaseID.contains("CaseID")) {
-            Constants.case_ID = CaseID;
+        if (caseID.contains("CaseID")) {
+            Constants.case_ID = caseID;
             System.out.println(Constants.case_ID);
             Constants.Case_Details = true;
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.input_Case_ID, "Case ID", Constants.getCase_ID());
-            CaseID = Constants.getCase_ID();
-
-        } else if (!CaseID.equals("")) {
-            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", CaseID);
-            Constants.case_ID = CaseID;
+            caseID = Constants.getCase_ID();
+        } else if (!caseID.equals("")) {
+            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", caseID);
+            Constants.case_ID = caseID;
         } else if (!Constants.case_ID.equals("")) {
             Element.enterText(AllCasesPage.input_Case_ID, "Case ID", Constants.case_ID);
         }
-
         Element.click(AllCasesPage.Serach_btn, "Search");
-//		VerifySerachResultsInTable(AllCasesPage.table_colum_Case_ID, Constants.case_ID, "Case ID");
-
+        //VerifySerachResultsInTable(AllCasesPage.table_colum_Case_ID, Constants.case_ID, "Case ID");
     }
 
     @When("^SeachCaseByCaseNameandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByCaseNameandVerify(String CaseName) {
+    public void searchCaseByCaseNameAndVerify(String caseName) {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", CaseName);
+        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", caseName);
         Element.click(AllCasesPage.Serach_btn, "Search");
-//		VerifySerachResultsInTable(AllCasesPage.table_Colum_Case_Name, CaseName, "Case Name");
+        //verifySearchResultsInTable(AllCasesPage.table_Colum_Case_Name, CaseName, "Case Name");
 
     }
 
     @Then("^SeachCaseByCustomerNameandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByCustomerNameandVerify(String CUSTOMER_NAME) throws InterruptedException {
+    public void searchCaseByCustomerNameAndVerify(String customerName) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Customer_Name, "Customer Name", CUSTOMER_NAME);
+        Element.enterText(AllCasesPage.input_Customer_Name, "Customer Name", customerName);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-        boolean customer_found = false;
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = false;
         // System.out.println(search_table_rows.size());
-        for (int i = 0; i < search_table_rows.size(); i++) {
+        for (int i = 0; i < searchTableRows.size(); i++) {
             System.out.println("I : " + i);
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
             Element.waitFor(3000);
-            String cus_id = search_table_rows1.get(i).getText();
-            Element.javaScriptClickWebElement(search_table_rows1.get(i), "search result");
+            String cusId = searchTableRows1.get(i).getText();
+            Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
             Allure.step("Clicked Case ID " + cus_id);
 
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Customers);
-
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Customers);
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
+            for (j = 0; j < searchCustomer.size(); j++) {
                 System.out.println("J : " + j);
-                String customer = search_customer.get(j).getText();
-                if (customer.contains(CUSTOMER_NAME)) {
-                    customer_found = true;
+                String customer = searchCustomer.get(j).getText();
+                if (customer.contains(customerName)) {
+                    customerFound = true;
                     break;
                 }
             }
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
                 break;
             }
-
             Element.click(AllCasesPage.button_Back, "Back");
             break;
-
         }
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step(
-                    "Cases linked against customer name : '" + CUSTOMER_NAME + "' successfully displayed to the user");
+                    "Cases linked against customer name : '" + customerName + "' successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against customer
-            // Name:"+CRAFT_DB.getData("CUSTOMER_NAME")+ " successfully displayed to the
+            // Name:"+CRAFT_DB.getData("customerName")+ " successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-            fail("Cases linked against customer name : " + CUSTOMER_NAME + " not displayed to the user");
+            fail("Cases linked against customer name : " + customerName + " not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against customer
-            // Name:"+CRAFT_DB.getData("CUSTOMER_NAME")+ " not displayed to the user",
+            // Name:"+CRAFT_DB.getData("customerName")+ " not displayed to the user",
             // Status.FAIL);
         }
     }
 
     @Then("^SeachCaseByCustomerIdandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByCustomerIdandVerify(String CustomerID) throws InterruptedException {
+    public void searchCaseByCustomerIdAndVerify(String customerId) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Customer_Id, "Customer Id", CustomerID);
+        Element.enterText(AllCasesPage.input_Customer_Id, "Customer Id", customerId);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-        boolean customer_found = false;
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = false;
         // System.out.println(search_table_rows.size());
-        for (int i = 0; i < search_table_rows.size(); i++) {
+        for (int i = 0; i < searchTableRows.size(); i++) {
             System.out.println("I : " + i);
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
             Element.waitFor(3000);
-            String cus_id = search_table_rows1.get(i).getText();
-            Element.javaScriptClickWebElement(search_table_rows1.get(i), "search result");
-            Allure.step("Clicked Case ID " + cus_id);
+            String cusId = searchTableRows1.get(i).getText();
+            Element.javaScriptClickWebElement(searchTableRows1.get(i), "search result");
+            Allure.step("Clicked Case ID " + cusId);
 
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Customers);
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Customers);
 
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
+            for (j = 0; j < searchCustomer.size(); j++) {
                 System.out.println("J : " + j);
-                String customer = search_customer.get(j).getText();
-                if (customer.contains(CustomerID)) {
-                    customer_found = true;
+                String customer = searchCustomer.get(j).getText();
+                if (customer.contains(customerId)) {
+                    customerFound = true;
                     break;
                 }
             }
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
                 break;
             }
 
             Element.click(AllCasesPage.button_Back, "Back");
             break;
-
         }
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step(
-                    "Cases linked against customer name : '" + CustomerID + "' successfully displayed to the user");
+                    "Cases linked against customer name : '" + customerId + "' successfully displayed to the user");
         } else {
-            fail("Cases linked against customer name : " + CustomerID + " not displayed to the user");
+            fail("Cases linked against customer name : " + customerId + " not displayed to the user");
         }
     }
 
     @Then("^SeachCaseByAccountNameandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByAccountNameandVerify(String AccountName) throws InterruptedException {
+    public void searchCaseByAccountNameAndVerify(String accountName) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Account_Name, "Account Name", AccountName);
+        Element.enterText(AllCasesPage.input_Account_Name, "Account Name", accountName);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-
-        boolean customer_found = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = false;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
             Element.waitFor(3000);
-            String cus_id = search_table_rows1.get(i).getText();
-            search_table_rows1.get(i).click();
-            Allure.step("Clicked Case ID : " + cus_id);
+            String cusId = searchTableRows1.get(i).getText();
+            searchTableRows1.get(i).click();
+            Allure.step("Clicked Case ID : " + cusId);
             // CRAFT_Report.LogInfo("Customer ID","Clicked Case ID:"+cus_id,Status.PASS);
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Customers);
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Customers);
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
+            for (j = 0; j < searchCustomer.size(); j++) {
                 /*
                  * List<WebElement> search_customer1 =
                  * driver.findElements(AllCasesPage.link_Accounts);
@@ -292,30 +269,28 @@ public class AllCasesPageComponents extends Common {
                  * Element.click(AllCasesPage.button_Back, "Back"); }
                  */
 
-                String customer = search_customer.get(j).getText();
-                if (customer.contains(AccountName)) {
+                String customer = searchCustomer.get(j).getText();
+                if (customer.contains(accountName)) {
                     // customer_found = true;
                     break;
                 }
             }
             System.out.println("J:" + j);
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
-
             }
             // Element.click(AllCasesPage.button_Back, "Back");
             break;
         }
-
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step(
-                    "Cases linked against Account Name : '" + AccountName + "' successfully displayed to the user");
+                    "Cases linked against Account Name : '" + accountName + "' successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Account
             // Name:"+CRAFT_DB.getData("AccountName")+ " successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-            fail("Cases linked against Account Name : '" + AccountName + "' not displayed to the user");
+            fail("Cases linked against Account Name : '" + accountName + "' not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Account
             // Name:"+CRAFT_DB.getData("AccountName")+ " not displayed to the user",
             // Status.FAIL);
@@ -323,52 +298,48 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^SeachCaseByAccountIdandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByAccountIdandVerify(String AccountNumber) throws InterruptedException {
+    public void searchCaseByAccountIdAndVerify(String accountNumber) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Account_Id, "Account Id", AccountNumber);
+        Element.enterText(AllCasesPage.input_Account_Id, "Account Id", accountNumber);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-
-        boolean customer_found = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
-            String cus_id = search_table_rows1.get(i).getText();
-            search_table_rows1.get(i).click();
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = true;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+            String cusId = searchTableRows1.get(i).getText();
+            searchTableRows1.get(i).click();
             Allure.step("Clicked Customer ID");
             // CRAFT_Report.LogInfo("Customer ID","Clicked Customer
             // ID:"+cus_id,Status.PASS);
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Accounts);
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Accounts);
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
-                String customer = search_customer.get(j).getText();
-                if (customer.contains(AccountNumber)) {
-                    customer_found = true;
+            for (j = 0; j < searchCustomer.size(); j++) {
+                String customer = searchCustomer.get(j).getText();
+                if (customer.contains(accountNumber)) {
+                    customerFound = true;
                     break;
                 }
-
             }
             System.out.println("J:" + j);
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
                 break;
             }
             Element.click(AllCasesPage.button_Back, "Back");
         }
-
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step("Cases linked against Account ID");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Account
             // ID:"+CRAFT_DB.getData("AccountNumber")+ " successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-
-            fail("Cases linked against Account ID:" + AccountNumber + " not displayed to the user"); // modified by BAE
+            fail("Cases linked against Account ID:" + accountNumber + " not displayed to the user"); // modified by BAE
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Account
             // ID:"+CRAFT_DB.getData("AccountNumber")+ " not displayed to the user",
             // Status.FAIL);
@@ -376,52 +347,48 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^SeachCaseByEmployeeNameandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByEmployeeNameandVerify(String EmployeeName) throws InterruptedException {
+    public void searchCaseByEmployeeNameAndVerify(String employeeName) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Employee_Name, "Employee Name", EmployeeName);
+        Element.enterText(AllCasesPage.input_Employee_Name, "Employee Name", employeeName);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-
-        boolean customer_found = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
-            String cus_id = search_table_rows1.get(i).getText();
-            search_table_rows1.get(i).click();
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = false;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+            String cusId = searchTableRows1.get(i).getText();
+            searchTableRows1.get(i).click();
             Allure.step("Clicked Customer ID:\"+cus_id");
             // CRAFT_Report.LogInfo("Customer ID","Clicked Customer
             // ID:"+cus_id,Status.PASS);
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Employee);
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Employee);
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
-                String customer = search_customer.get(j).getText();
-                if (customer.contains(EmployeeName)) {
-                    customer_found = true;
+            for (j = 0; j < searchCustomer.size(); j++) {
+                String customer = searchCustomer.get(j).getText();
+                if (customer.contains(employeeName)) {
+                    customerFound = true;
                     break;
                 }
-
             }
             System.out.println("J:" + j);
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
                 break;
             }
             Element.click(AllCasesPage.button_Back, "Back");
             Element.waitForProcessingPopup();
         }
-
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step("Cases linked against Employee Name successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Employee
             // Name:"+CRAFT_DB.getData("EmployeeName")+ " successfully displayed to the
             // user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-
             fail("Cases linked against Employee Name not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Employee
             // Name:"+CRAFT_DB.getData("EmployeeName")+ " not displayed to the user",
@@ -430,31 +397,29 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^SeachCaseByEmployeeIDandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByEmployeeIDandVerify(String EmployeeID) throws InterruptedException {
+    public void searchCaseByEmployeeIdAndVerify(String employeeId) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_Linked_To)) {
             Element.click(AllCasesPage.expandbutton_Linked_To, "Linked to expand icon");
         }
-        Element.enterText(AllCasesPage.input_Employee_Id, "Employee ID", EmployeeID);
+        Element.enterText(AllCasesPage.input_Employee_Id, "Employee ID", employeeId);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_colum_Case_ID);
-
-        boolean customer_found = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
-            String cus_id = search_table_rows1.get(i).getText();
-            search_table_rows1.get(i).click();
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_colum_Case_ID);
+        boolean customerFound = true;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            List<WebElement> searchTableRows1 = driver.findElements(AllCasesPage.table_colum_Case_ID);
+            String cusId = searchTableRows1.get(i).getText();
+            searchTableRows1.get(i).click();
             Allure.step("Clicked Customer ID");
             // CRAFT_Report.LogInfo("Customer ID","Clicked Customer
             // ID:"+cus_id,Status.PASS);
             Element.click(AllCasesPage.link_subjects, "Subjects");
-            List<WebElement> search_customer = driver.findElements(AllCasesPage.link_Employee);
+            List<WebElement> searchCustomer = driver.findElements(AllCasesPage.link_Employee);
             int j;
-            for (j = 0; j < search_customer.size(); j++) {
-                String customer = search_customer.get(j).getText();
+            for (j = 0; j < searchCustomer.size(); j++) {
+                String customer = searchCustomer.get(j).getText();
                 Pattern r = Pattern.compile("\\(([^)]+)\\)");
-
                 // Now create matcher object.
                 String empid = "";
                 Matcher m = r.matcher(customer);
@@ -463,21 +428,19 @@ public class AllCasesPageComponents extends Common {
                 } else {
                     System.out.println("NO MATCH");
                 }
-                if (empid.equals(EmployeeID)) {
-                    customer_found = true;
+                if (empid.equals(employeeId)) {
+                    customerFound = true;
                     break;
                 }
-
             }
             System.out.println("J:" + j);
-            if (search_customer.size() - 1 == j && customer_found == false) {
+            if (searchCustomer.size() - 1 == j && customerFound == false) {
                 Element.click(AllCasesPage.button_Back, "Back");
                 break;
             }
             Element.click(AllCasesPage.button_Back, "Back");
         }
-
-        if (customer_found == true) {
+        if (customerFound == true) {
             Allure.step("Cases linked against Employee successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases linked against Employee
             // ID:"+CRAFT_DB.getData("EmployeeID")+ " successfully displayed to the user",
@@ -531,7 +494,7 @@ public class AllCasesPageComponents extends Common {
      */
 
     @When("^SeachCaseByTypeOrSubTypeAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByTypeOrSubTypeAndVerify(String TypeSubType) throws InterruptedException {
+    public void searchCaseByTypeOrSubTypeAndVerify(String typeSubType) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         /*
          * if (Element.IsDisplayed(AllCasesPage.expandbutton_OtherAttributes)) {
@@ -544,35 +507,33 @@ public class AllCasesPageComponents extends Common {
         if (Element.IsDisplayed(AllCasesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AllCasesPage.plusbutton_SupplementaryAttributes, "Other Attributes expand icon");
         }
-        Element.select(AllCasesPage.dropdown_Type_Sub_Type, "Type_Sub_Type", TypeSubType);
+        Element.select(AllCasesPage.dropdown_Type_Sub_Type, "Type_Sub_Type", typeSubType);
         Element.click(AllCasesPage.Serach_btn, "Search");
-        VerifySerachResultsInTable(AllCasesPage.table_column_Type_OR_Sub_Type, TypeSubType, "Type/Sub Type");
+        verifySearchResultsInTable(AllCasesPage.table_column_Type_OR_Sub_Type, typeSubType, "Type/Sub Type");
     }
 
     @When("^SeachCaseByOrgUnitAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByOrgUnitAndVerify(String ORGANIZATION_UNIT) throws InterruptedException {
+    public void searchCaseByOrgUnitAndVerify(String orgUnit) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-
         Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
         // Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To",
         // CRAFT_DB.getData("AssignedTo"));
         if (Element.IsDisplayed(AllCasesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AllCasesPage.plusbutton_SupplementaryAttributes, "Other Attributes expand icon");
         }
-        Element.select(AllCasesPage.dropdown_Org_unit, "Organization unit", ORGANIZATION_UNIT);
+        Element.select(AllCasesPage.dropdown_Org_unit, "Organization unit", orgUnit);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.waitFor(2000);
         if (!Element.IsDisplayed(AllCasesPage.table_column_Org_Unit)) {
             Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
             Element.click(AllCasesPage.button_Organization_Unit, "Org Unit");
-
         }
-        VerifySerachResultsInTable(AllCasesPage.table_column_Org_Unit, ORGANIZATION_UNIT, "ORGANIZATION UNIT");
+        verifySearchResultsInTable(AllCasesPage.table_column_Org_Unit, orgUnit, "ORGANIZATION UNIT");
     }
 
-//Below method is modified by BAE for testdata
+    //Below method is modified by BAE for testdata
     @When("^SeachCaseByStatusAndVerify \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SeachCaseByStatusAndVerify(String CreatedBetween, String CaseStatus)
+    public void searchCaseByStatusAndVerify(String createdBetween, String caseStatus)
             throws InterruptedException, IOException, ParseException, Throwable {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         /*
@@ -580,18 +541,16 @@ public class AllCasesPageComponents extends Common {
          * Element.click(AllCasesPage.expandbutton_OtherAttributes,
          * "Other Attributes expand icon"); }
          */
-        if (!CreatedBetween.equals("")) {
-            String CreatedDates = CreatedBetween;
-            String date[] = CreatedDates.split("-");
-
+        if (!createdBetween.equals("")) {
+            String CreatedDates = createdBetween;
+            String[] date = CreatedDates.split("-");
             Element.enterText(AllCasesPage.input_Created_Between_From, "Created Between From Date", date[0]);
             Element.submit(AllCasesPage.input_Created_Between_From);
             // Element.enterText(AllCasesPage.input_Created_Between_To, "Created Between To
             // Date", date[1]);
-
         } else {
             Constants.CreatedDates_Details = true;
-//			System.out.println(Constants.CreatedDates_Details);
+            // System.out.println(Constants.CreatedDates_Details);
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.input_Created_Between_From, "Created Between From Date",
@@ -604,7 +563,7 @@ public class AllCasesPageComponents extends Common {
             Element.javaScriptClick(AllDisclosuresPage.plus_btn_SuppAttributes1,
                     "SUPPLEMENTARY ATTRIBUTES plus button");
         }
-        Element.select(AllCasesPage.dropdown_Status, "Case Status", CaseStatus);
+        Element.select(AllCasesPage.dropdown_Status, "Case Status", caseStatus);
         Element.click(AllCasesPage.Serach_btn, "Search");
         /*
          * WebDriverWait wait = new WebDriverWait(driver, 30);
@@ -616,7 +575,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^SeachCaseByPriorityAndVerify$")
-    public void SeachCaseByPriorityAndVerify() throws InterruptedException {
+    public void searchCaseByPriorityAndVerify() throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_OtherAttributes)) {
             Element.click(AllCasesPage.expandbutton_OtherAttributes, "Other Attributes expand icon");
@@ -650,7 +609,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^SeachCaseByRiskAndVerify$")
-    public void SeachCaseByRiskAndVerify() throws InterruptedException {
+    public void searchCaseByRiskAndVerify() throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         if (Element.IsDisplayed(AllCasesPage.expandbutton_OtherAttributes)) {
             Element.click(AllCasesPage.expandbutton_OtherAttributes, "Other Attributes expand icon");
@@ -671,7 +630,6 @@ public class AllCasesPageComponents extends Common {
             // CRAFT_Report.LogInfo("Verify Risk Column ", "Risk column is not shown to the
             // user", Status.PASS);
         } else {
-
             fail("Risk column is  shown to the user");
             // CRAFT_Report.LogInfo("Verify Risk Column ", "Risk column is shown to the
             // user", Status.FAIL);
@@ -682,106 +640,97 @@ public class AllCasesPageComponents extends Common {
          * "Search");
          * VerifySerachResultsInTable(AllCasesPage.table_column_Risk,CRAFT_DB.getData(
          * "CaseRisk"),"Case Risk");
-         */ }
+         */
+    }
 
     @When("^SeachCaseByDescriptionAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByDescriptionAndVerify(String CASE_DESCRIPTION) throws InterruptedException {
+    public void searchCaseByDescriptionAndVerify(String caseDescription) throws InterruptedException {
         Element.click(AllCasesPage.Clear_btn, "Clear");
 
         Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
         if (Element.IsDisplayed(AllCasesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AllCasesPage.plusbutton_SupplementaryAttributes, "Other Attributes expand icon");
         }
-        Element.enterText(AllCasesPage.input_Description, "CASE DESCRIPTION", CASE_DESCRIPTION);
+        Element.enterText(AllCasesPage.input_Description, "CASE DESCRIPTION", caseDescription);
         Element.click(AllCasesPage.Serach_btn, "Search");
         if (!Element.IsDisplayed(AllCasesPage.table_column_Description)) {
             Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
             Element.check(AllCasesPage.checkbox_Discription, "Discription");
             Element.waitFor(2000);
         }
-        VerifySerachResultsInTable(AllCasesPage.table_column_Description, CASE_DESCRIPTION, "CASE DESCRIPTION");
+        verifySearchResultsInTable(AllCasesPage.table_column_Description, caseDescription, "CASE DESCRIPTION");
     }
 
     @When("^SeachCaseByAssignedToAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByAssignedToAndVerify(String AssignedTo) {
+    public void searchCaseByAssignedToAndVerify(String assignedTo) {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-        Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To", AssignedTo);
+        Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To", assignedTo);
         Element.click(AllCasesPage.Serach_btn, "Search");
         Element.scrolldown();
-        VerifySerachResultsInTable(AllCasesPage.table_column_Assigned_To, AssignedTo, "Assigned To");
+        verifySearchResultsInTable(AllCasesPage.table_column_Assigned_To, assignedTo, "Assigned To");
     }
 
     // Below method is modified by BAE to fetch data from Json file
     @Then("^SeachCaseByCreatedBetweenAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByCreatedBetweenAndVerify(String CreatedBetween)
+    public void searchCaseByCreatedBetweenAndVerify(String createdBetween)
             throws InterruptedException, IOException, Throwable {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-        Date from_date;
-        Date to_date;
-        String CreatedDates;
-        if (!CreatedBetween.equals("")) {
-            CreatedDates = CreatedBetween;
-            String date[] = CreatedDates.split("-");
-            from_date = format.parse(date[0]);
-            to_date = format.parse(date[1]);
+        Date fromDate;
+        Date toDate;
+        String createdDates;
+        if (!createdBetween.equals("")) {
+            createdDates = createdBetween;
+            String[] date = createdDates.split("-");
+            fromDate = format.parse(date[0]);
+            toDate = format.parse(date[1]);
             Element.enterText(AllCasesPage.input_Created_Between_From, "Created Between From Date",
-                    format.format(from_date));
-            Element.enterText(AllCasesPage.input_Created_Between_To, "Created Between To Date", format.format(to_date));
+                    format.format(fromDate));
+            Element.enterText(AllCasesPage.input_Created_Between_To, "Created Between To Date", format.format(toDate));
         } else {
             Constants.CreatedDates_Details = true;
-//			System.out.println(Constants.CreatedDates_Details);
+            //System.out.println(Constants.CreatedDates_Details);
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.input_Created_Between_From, "Created Between From Date",
                     Constants.getCreatedFrom());
             Element.enterText(AllCasesPage.input_Created_Between_To, "Created Between To Date",
                     Constants.getCreatedTo());
-            from_date = format.parse(Constants.getCreatedFrom());
-            to_date = format.parse(Constants.getCreatedTo());
-            CreatedDates = Constants.getCreatedFrom();
+            fromDate = format.parse(Constants.getCreatedFrom());
+            toDate = format.parse(Constants.getCreatedTo());
+            createdDates = Constants.getCreatedFrom();
         }
         Thread.sleep(2000);
-
         Element.javaScriptClick(AllCasesPage.Serach_btn, "Search");
         if (!Element.IsDisplayed(AllCasesPage.table_column_Created_On)) {
             Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
             Element.check(AllCasesPage.checkbox_Created_On, "Created On");
-
         }
         while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
             Element.waitFor(1000);
         }
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_column_Created_On);
-
-        boolean date_found = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            String tabledate = search_table_rows.get(i).getText();
-            Date created_date = format.parse(tabledate);
-
-            if (created_date.compareTo(from_date) >= 0 && created_date.compareTo(to_date) <= 0) {
-                date_found = true;
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_column_Created_On);
+        boolean dateFound = false;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            String tabledate = searchTableRows.get(i).getText();
+            Date createdDate = format.parse(tabledate);
+            if (createdDate.compareTo(fromDate) >= 0 && createdDate.compareTo(toDate) <= 0) {
+                dateFound = true;
             } else {
-                date_found = false;
+                dateFound = false;
                 break;
             }
-
         }
-
-        if (date_found == true) {
+        if (dateFound == true) {
             Allure.step(
-                    "Cases Marked against Created Between:" + CreatedDates + " successfully displayed to the user"); // modified
-                                                                                                                        // by
-                                                                                                                        // BAE
+                    "Cases Marked against Created Between:" + CreatedDates + " successfully displayed to the user"); // modified by BAE
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against Created
             // Between:"+CreatedDates+ " successfully displayed to the user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-
-            fail("Cases Marked against Created Between:" + CreatedDates + " not displayed to the user"); // modified by
-                                                                                                            // BAE
+            fail("Cases Marked against Created Between:" + CreatedDates + " not displayed to the user"); // modified by BAE
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked againstCreated
             // Between:"+CreatedDates+ " not displayed to the user", Status.FAIL);
         }
@@ -789,35 +738,34 @@ public class AllCasesPageComponents extends Common {
 
     // Below method is modified by BAE to fetch data from Json file
     @Then("^SeachCaseByClosedBetweenAndVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByClosedBetweenAndVerify(String ClosedBetween)
+    public void searchCaseByClosedBetweenAndVerify(String closedBetween)
             throws InterruptedException, IOException, Throwable {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-        Date from_date;
-        Date to_date;
-        String closed_dates;
-        if (!ClosedBetween.equals("")) {
-            closed_dates = ClosedBetween;
-            String date[] = closed_dates.split("-");
-            from_date = format.parse(date[0]);
-            to_date = format.parse(date[1]);
+        Date fromDate;
+        Date toDate;
+        String closedDates;
+        if (!closedBetween.equals("")) {
+            closedDates = closedBetween;
+            String[] date = closedDates.split("-");
+            fromDate = format.parse(date[0]);
+            toDate = format.parse(date[1]);
             Element.enterText(AllCasesPage.input_Closed_Between_From, "Closed Between From Date",
-                    format.format(from_date));
-            Element.enterText(AllCasesPage.input_Closed_Between_To, "Closed Between To Date", format.format(to_date));
+                    format.format(fromDate));
+            Element.enterText(AllCasesPage.input_Closed_Between_To, "Closed Between To Date", format.format(toDate));
         } else {
             Constants.CreatedDates_Details = true;
-//			System.out.println(Constants.CreatedDates_Details);
+            //System.out.println(Constants.CreatedDates_Details);
             JsonHandling.readJSON();
             Thread.sleep(2000);
             Element.enterText(AllCasesPage.input_Closed_Between_From, "Closed Between From Date",
                     Constants.getCreatedFrom());
             Element.enterText(AllCasesPage.input_Closed_Between_To, "Closed Between To Date", Constants.getCreatedTo());
-            from_date = format.parse(Constants.getCreatedFrom());
-            to_date = format.parse(Constants.getCreatedTo());
-            closed_dates = Constants.getCreatedFrom();
+            fromDate = format.parse(Constants.getCreatedFrom());
+            toDate = format.parse(Constants.getCreatedTo());
+            closedDates = Constants.getCreatedFrom();
         }
         Thread.sleep(2000);
-
         Element.javaScriptClick(AllCasesPage.Serach_btn, "Search");
         if (!Element.IsDisplayed(AllCasesPage.table_column_Closed_On)) {
             Element.click(AllCasesPage.button_Add_Remove_columns, "+/- Columns");
@@ -828,67 +776,58 @@ public class AllCasesPageComponents extends Common {
         }
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollTo(0, document.body.scrollHeight)", "");
-        List<WebElement> search_table_rows = driver.findElements(AllCasesPage.table_column_Closed_On);
-
-        boolean date_found = false;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            String tabledate = search_table_rows.get(i).getText();
-            Date created_date = format.parse(tabledate);
-
-            if (created_date.compareTo(from_date) >= 0 && created_date.compareTo(to_date) <= 0) {
-                date_found = true;
+        List<WebElement> searchTableRows = driver.findElements(AllCasesPage.table_column_Closed_On);
+        boolean dateFound = false;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            String tableDate = searchTableRows.get(i).getText();
+            Date createdDate = format.parse(tableDate);
+            if (createdDate.compareTo(fromDate) >= 0 && createdDate.compareTo(toDate) <= 0) {
+                dateFound = true;
             } else {
-                date_found = false;
+                dateFound = false;
                 break;
             }
-
         }
-
-        if (date_found == true) {
+        if (dateFound == true) {
             Allure.step(
-                    "Cases marked against Closed Between : " + closed_dates + " successfully displayed to the user");
+                    "Cases marked against Closed Between : " + closedDates + " successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against Closed
             // Between:"+closed_dates+ " successfully displayed to the user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-
-            fail("Cases marked against Closed Between : " + closed_dates + " not displayed to the user");
+            fail("Cases marked against Closed Between : " + closedDates + " not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against Closed
             // Between:"+closed_dates+ " not displayed to the user", Status.FAIL);
         }
     }
 
     @Then("^VerifySerachResultsInTable \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void VerifySerachResultsInTable(By table_column, String expectedData, String label) {
+    public void verifySearchResultsInTable(By tableColumn, String expectedData, String label) {
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         jse.executeScript("window.scrollBy(0,350)", "");
-        By table_column1 = table_column;
-        List<WebElement> search_table_rows = driver.findElements(table_column1);
+        By tableColumn1 = tableColumn;
+        List<WebElement> searchTableRows = driver.findElements(tableColumn1);
         Element.waitFor(5000);
-        boolean type_found = true;
-        for (int i = 0; i < search_table_rows.size(); i++) {
-            System.out.println(search_table_rows.size());
-            String type = search_table_rows.get(i).getText();
-
+        boolean typeFound = true;
+        for (int i = 0; i < searchTableRows.size(); i++) {
+            System.out.println(searchTableRows.size());
+            String type = searchTableRows.get(i).getText();
             if (type.equals(expectedData)) {
                 System.out.println("type:" + i + type);
-                type_found = true;
+                typeFound = true;
             } else {
                 System.out.println("type:" + type);
-                type_found = false;
+                typeFound = false;
                 break;
             }
-
         }
-
-        if (type_found == true) {
+        if (typeFound == true) {
             Allure.step(
                     "Cases marked against " + label + " : " + expectedData + " successfully displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against"
             // +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
             // Customers marked against chosen Tax Number successfully displayed to the user
         } else {
-
             fail("Cases marked against " + label + " : " + expectedData + " not displayed to the user");
             // CRAFT_Report.LogInfo("Verify Search Result", "Cases Marked against"
             // +label+":"+expectedData+ " not displayed to the user", Status.FAIL);
@@ -896,44 +835,42 @@ public class AllCasesPageComponents extends Common {
     }
 
     @When("^SeachCaseByMultipleNameandVerify \"([^\\\"]*)\"$")
-    public void SeachCaseByMultipleNameandVerify(String CaseName) {
+    public void searchCaseByMultipleNamesAndVerify(String caseName) {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", CaseName);
+        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", caseName);
         Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
         // Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To",
         // CRAFT_DB.getData("CaseName"));
         Element.click(AllCasesPage.Serach_btn, "Search");
-        Element.verifyText(AllCasesPage.table_Colum_Case_Name, "Verify Case ID", CaseName);
+        Element.verifyText(AllCasesPage.table_Colum_Case_Name, "Verify Case ID", caseName);
 
     }
 
     @When("^SearchCaseByAssignedTo \"([^\\\"]*)\"$")
-    public void SearchCaseByAssignedTo(String CaseName) {
+    public void sarchCaseByAssignedTo(String caseName) {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", CaseName);
-        Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To", CaseName);
+        Element.enterText(AllCasesPage.input_Case_Name, "Case Name", caseName);
+        Element.enterText(AllCasesPage.input_Assigned_To, "Assigned To", caseName);
         Element.click(AllCasesPage.Serach_btn, "Search");
-        Element.verifyText(AllCasesPage.table_Colum_Case_Name, "Verify Case ID", CaseName);
+        Element.verifyText(AllCasesPage.table_Colum_Case_Name, "Verify Case ID", caseName);
     }
 
     @When("^SearchFiveYearOldCasesData$")
-    public void SearchFiveYearOldCasesData() {
+    public void searchFiveYearOldCasesData() {
         Element.click(AllCasesPage.Clear_btn, "Clear");
         Element.enterText(AllCasesPage.input_Created_Between_From, "Creation From Date", Get.GetFiveYearOldDate());
         Element.click(AllCasesPage.Serach_btn, "Search");
     }
 
     @When("^SearchCaseByStatusAndDescription \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void SearchCaseByStatusAndDescription(String CreatedBetween, String CaseStatus) {
-
+    public void searchCaseByStatusAndDescription(String createdBetween, String caseStatus) {
         Element.click(AllCasesPage.Clear_btn, "Clear");
-        String CreatedDates = CreatedBetween;
-        String date[] = CreatedDates.split("-");
+        String createdDates = createdBetween;
+        String[] date = createdDates.split("-");
         Element.enterText(AllCasesPage.input_Created_Between_From, "Created Between From Date", date[0]);
         Element.click(AllDisclosuresPage.plus_btn_SuppAttributes1, "SUPPLEMENTARY ATTRIBUTES plus button");
-        Element.select(AllCasesPage.dropdown_Status, "Case Status", CaseStatus);
+        Element.select(AllCasesPage.dropdown_Status, "Case Status", caseStatus);
         Element.click(AllCasesPage.Serach_btn, "Search");
-
         // Element.click(AllCasesPage.Clear_btn, "Clear");
         /*
          * if (!Element.IsDisplayed(AllCasesPage.table_column_Description)) {
@@ -954,7 +891,6 @@ public class AllCasesPageComponents extends Common {
          * Element.click(AllCasesPage.plusbutton_SupplementaryAttributes,
          * "Supp Attributes expand icon"); }
          */
-
         // Element.enterText(AllCasesPage.input_Created_Between_To, "Created Between To
         // Date", date[1]);
         /* Element.select(AllCasesPage.dropdown_Status, "Case Status", CaseStatus); */
@@ -1005,39 +941,34 @@ public class AllCasesPageComponents extends Common {
      */
 
     @When("^FilterCaseByCaseStatus \"([^\\\"]*)\"$")
-    public void FilterCaseByCaseStatus(String CaseStatus) {
-        Element.enterText(AllCasesPage.input_Filter_CaseStatus, "Case Status in Filter Box", CaseStatus);
+    public void filterCaseByCaseStatus(String caseStatus) {
+        Element.enterText(AllCasesPage.input_Filter_CaseStatus, "Case Status in Filter Box", caseStatus);
         driver.findElement(AllCasesPage.input_Filter_CaseStatus).sendKeys(Keys.ENTER);
         Element.waitFor(2000);
-        VerifySerachResultsInTable(AllCasesPage.table_column_Staus, CaseStatus, "Case Staus");
+        verifySearchResultsInTable(AllCasesPage.table_column_Staus, caseStatus, "Case Staus");
     }
 
     @When("^AddNoteAndVerify \"([^\\\"]*)\"$")
-    public void AddNoteAndVerify(String AddNoteText) throws InterruptedException {
-
+    public void addNoteAndVerify(String addNoteText) throws InterruptedException {
         Element.scrolldown();
         Element.click(AllCasesPage.table_colum_Case_ID, "Case ID");
-
         Element.click(AllCasesPage.link_addNote, "Add Note");
         long currTime = System.currentTimeMillis();
-        Element.enterText(AllCasesPage.textarea_Comment_Text, "notes", AddNoteText + " " + currTime);
+        Element.enterText(AllCasesPage.textarea_Comment_Text, "notes", addNoteText + " " + currTime);
         Element.click(AllCasesPage.btn_addNote_Save_button, "Save Button");
         Element.scrolldown();
-        Element.verifyText(AllCasesPage.label_first_row_Note, "Verify Added Note", AddNoteText + " " + currTime);
+        Element.verifyText(AllCasesPage.label_first_row_Note, "Verify Added Note", addNoteText + " " + currTime);
     }
 
     @When("^AddNoteAndVerifySpellChecker$")
-    public void AddNoteAndVerifySpellChecker() throws InterruptedException {
+    public void addNoteAndVerifySpellChecker() throws InterruptedException {
         Element.click(AllCasesPage.table_colum_Case_ID, "Case Name");
-
         Element.click(AllCasesPage.link_addNote, "Add Note");
-
         Element.enterText(AllCasesPage.textarea_Comment_Text, "notes", "testt");
         String winHandleBefore = driver.getWindowHandle();
         Element.click(AllCasesPage.btn_addNote_Spell_Check, "Spell Check Button");
         Thread.sleep(5000);
         // Store the current window handle
-
         // Perform the operation that opens new window
         System.out.println(winHandleBefore);
         // Switch to new window opened
@@ -1045,7 +976,6 @@ public class AllCasesPageComponents extends Common {
             driver.switchTo().window(winHandle);
             System.out.println(winHandle);
         }
-
         // Perform the actions on new window
         Element.click(AllCasesPage.btn_addNote_ChangeAll, "Change All Button");
         // Close the new window, if that window no more required
@@ -1060,7 +990,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @When("^TestUpload$")
-    public void TestUpload() throws AWTException, InterruptedException, ClientProtocolException, IOException {
+    public void testUpload() throws AWTException, InterruptedException, ClientProtocolException, IOException {
         Element.click(By.linkText("C170901008"), "Link");
         Actions a = new Actions(driver);
         WebElement content = driver
@@ -1083,12 +1013,11 @@ public class AllCasesPageComponents extends Common {
         System.out.println("contentlenth" + contentlenth);
         // Thread.sleep(5000);
         Robot object = new Robot();
-
         object.keyRelease(KeyEvent.VK_ENTER);
     }
 
     @Then("^LinkCustomerToCase \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkCustomerToCase(String CustomerID, String SuccessMessage) throws InterruptedException {
+    public void linkCustomerToCase(String customerId, String successMessage) throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects"); // added by BAE
@@ -1099,29 +1028,25 @@ public class AllCasesPageComponents extends Common {
                 || Constants.CurrentUserRole.equals("ConsentL2") || Constants.CurrentUserRole.equals("CBL1")
                 || Constants.CurrentUserRole.equals("CBL2")) {
             Element.click(AllCasesPage.imgbutton_Link_Customer_To_Case, "Link Customer To Case");
-            Element.enterText(CustomersPage.input_Customer_ID, "Customer ID", CustomerID);
+            Element.enterText(CustomersPage.input_Customer_ID, "Customer ID", customerId);
             Element.click(CustomersPage.button_search, "Search");
-
             String text = Element.getText(CustomersPage.tablecell_select_Customer);
             Element.click(CustomersPage.tablecell_select_Customer, "Customer Name");
             if (Constants.MainSubject.equals("")) {
-
                 if (text.contains("Select")) {
                     Constants.MainSubject = text.split(":")[1].trim();
-
                 } else {
                     Constants.MainSubject = text.trim();
                 }
             }
             System.out.print(Constants.MainSubject);
-            Element.verifyTextContains(AllCasesPage.label_Success_Message, "Success Message", SuccessMessage);
+            Element.verifyTextContains(AllCasesPage.label_Success_Message, "Success Message", successMessage);
         } else {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_Customer_To_Case)) {
                 Allure.step("link icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the link icon", "link icon is not shown
                 // for"+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("link icon is shown");
                 // CRAFT_Report.LogInfo("Verify the link icon", "link icon is shown for
                 // "+Constants.CurrentUserRole, Status.FAIL);
@@ -1130,20 +1055,18 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^LinkCustomerToCase Other User$")
-    public void LinkCustomerToCase_Other_User() throws InterruptedException {
+    public void linkCustomerToCaseOtherUser() throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown , "Subjects");
         Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
         Element.click(AllCasesPage.listdropdown_Customers, "Customers");
-
         {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_Customer_To_Case)) {
                 Allure.step("link icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the link icon", "link icon is not shown
                 // for"+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("link icon is shown");
                 // CRAFT_Report.LogInfo("Verify the link icon", "link icon is shown for
                 // "+Constants.CurrentUserRole, Status.FAIL);
@@ -1152,35 +1075,29 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^UnLinkCustomerFromCase$")
-    public void UnLinkCustomerFromCase() throws InterruptedException {
+    public void unLinkCustomerFromCase() throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
         // Element.click(AllCasesPage.listdropdown_Customers, "Customers");
-
         if (Element.IsDisplayed(AllAlertsPage.table_row_Record_NotFound)) {
-            LinkCustomerToCase("CUST-CT-10101001", "CFG-20009 - Workflow action completed."); // parameter modified by
-                                                                                                // BAE
+            linkCustomerToCase("CUST-CT-10101001", "CFG-20009 - Workflow action completed."); // parameter modified by BAE
         }
-
-        List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_customer_ID);
-        for (int i = 0; i < customerlist.size(); i++) {
+        List<WebElement> customerList = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_customer_ID);
+        for (int i = 0; i < customerList.size(); i++) {
             List<WebElement> customerlists = Element.GetListOfAllElements(AllCasesPage.table_cell_customer_Unlink);
             Element.javaScriptClickWebElement(customerlists.get(0), "Unlink customer from the case");
             Element.waitFor(6000);
         }
-
         if (Element.IsDisplayed(AllAlertsPage.table_row_Record_NotFound)) {
             Allure.step("All  customer unlinked from the case");
-
         } else {
             fail("All  customer not unlinked from the case");
-
         }
     }
 
     @Then("^LinkEmployeeToCase \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkEmployeeToCase(String EmployeeID, String SuccessMessage) throws InterruptedException {
+    public void linkEmployeeToCase(String employeeId, String successMessage) throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
@@ -1192,19 +1109,16 @@ public class AllCasesPageComponents extends Common {
                 || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
             Element.click(AllCasesPage.imgbutton_Link_Employees_To_Case, "Employees");
             Element.click(EmployeesPage.button_Clear, "Clear");
-            Element.enterText(EmployeesPage.input_Employee_Id, "Employee ID", EmployeeID);
+            Element.enterText(EmployeesPage.input_Employee_Id, "Employee ID", employeeId);
             Element.click(EmployeesPage.button_search, "Search");
             Element.click(EmployeesPage.table_Select_Employee, "Employee Name");
-            Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", SuccessMessage); // uncommented
-                                                                                                                // by
-                                                                                                                // BAE
+            Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", successMessage); // uncommented by BAE
         } else {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_Employees_To_Case)) {
                 Allure.step("Link icon is disabled/not shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link icon is disabled/not shown
                 // for "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Link icon is shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link icon is shown for
                 // "+Constants.CurrentUserRole, Status.FAIL);
@@ -1213,15 +1127,13 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^LinkEmployeeToCase Other User$")
-    public void LinkEmployeeToCase_Other_User() throws InterruptedException {
-
+    public void linkEmployeeToCaseOtherUser() throws InterruptedException {
         {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_Employees_To_Case)) {
                 Allure.step("Link icon is disabled/not shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link icon is disabled/not shown
                 // for "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Link icon is shown");
                 // CRAFT_Report.LogInfo("Verify the Link icon", "Link icon is shown for
                 // "+Constants.CurrentUserRole, Status.FAIL);
@@ -1230,7 +1142,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^UnLinkEmployeeFromCase$")
-    public void UnLinkEmployeeFromCase() throws InterruptedException {
+    public void unLinkEmployeeFromCase() throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown , "Subjects");
@@ -1242,20 +1154,17 @@ public class AllCasesPageComponents extends Common {
         if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
                 || Constants.CurrentUserRole.equals("SupervisorUK")
                 || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-
-            List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_employee_ID);
-            for (int i = 0; i < customerlist.size(); i++) {
-                List<WebElement> customerlists = Element.GetListOfAllElements(AllCasesPage.table_cell_Employee_Unlink);
-                Element.javaScriptClickWebElement(customerlists.get(0), "Unlink employee from the case");
+            List<WebElement> customerList = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_employee_ID);
+            for (int i = 0; i < customerList.size(); i++) {
+                List<WebElement> customerLists = Element.GetListOfAllElements(AllCasesPage.table_cell_Employee_Unlink);
+                Element.javaScriptClickWebElement(customerLists.get(0), "Unlink employee from the case");
                 Element.waitFor(6000);
             }
-
             if (Element.IsDisplayed(AllAlertsPage.table_row_Record_NotFound)) {
                 Allure.step("All  employee unlinked from the case");
                 // CRAFT_Report.LogInfo("Validate Unlinking employee from the case", "All
                 // employee unlinked from the case", Status.PASS);
             } else {
-
                 fail("All  employee not unlinked from the case");
                 // CRAFT_Report.LogInfo("Validate Unlinking employee from the case", "All
                 // employee not unlinked from the case", Status.FAIL);
@@ -1274,8 +1183,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^UnLinkEmployeeFromCase Other User$")
-    public void UnLinkEmployeeFromCase_Other_User() throws InterruptedException {
-
+    public void unLinkEmployeeFromCaseOtherUser() throws InterruptedException {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown , "Subjects");
@@ -1287,7 +1195,6 @@ public class AllCasesPageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects"); // added by BAE
         Element.javaScriptClick(AllCasesPage.listdropdown_Employess, "Employees"); // added by BAE
         Element.waitForProcessingPopup();
-
         {
             if (!Element.IsDisplayed(AllCasesPage.table_cell_Employee_Unlink_disabled)) {
                 Allure.step("UnLink icon is disabled/not shown");
@@ -1302,7 +1209,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^AddAssociatedPartyToCase \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void AddAssociatedPartyToCase(String AssociatedPartyFirstName, String AssociatedPartyLastName)
+    public void addAssociatedPartyToCase(String associatedPartyFirstName, String associatedPartyLastName)
             throws InterruptedException {
         if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
                 || Constants.CurrentUserRole.equals("SupervisorUK")
@@ -1314,20 +1221,17 @@ public class AllCasesPageComponents extends Common {
             // //commented by BAE
             Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects"); // added by BAE
             Element.click(AllCasesPage.listdropdown_AssociatedParties, "Other Associated Parties");
-
             WebElement we = driver.findElement(AssociatedPartiesPage.button_Create_New_AssociatedPArty1);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
-
             WebElement we1 = driver.findElement(AssociatedPartiesPage.option_Personal_Associated_Party);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
-
             AssociatedPartiesComponents a = new AssociatedPartiesComponents();
             a.CreatePersonalAssociatedParty("Mr", "Yosuva", "", "Arulanthu", "", "Male", "Other", "SW Developer",
                     "India", "United Kingdom", "", "07/03/1993");
-            if (!AssociatedPartyFirstName.equals("")) {
-                Constants.AssociatedPartyName = AssociatedPartyFirstName + " " + AssociatedPartyLastName;
+            if (!associatedPartyFirstName.equals("")) {
+                Constants.AssociatedPartyName = associatedPartyFirstName + " " + associatedPartyLastName;
             }
             Element.enterText(AllAlertsPage.input_AssociatedPartyName_filterBox, "Associated Party Name",
                     Constants.AssociatedPartyName); // added by BAE
@@ -1342,7 +1246,6 @@ public class AllCasesPageComponents extends Common {
                 // Associated party button is not shown or disabled for
                 // "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Add Associated party button is shown or enabled");
                 // CRAFT_Report.LogInfo("Verify the Add Associated party button", "Add
                 // Associated party button is shown or enabled for "+Constants.CurrentUserRole,
@@ -1352,8 +1255,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^AddAssociatedPartyToCase Other User$")
-    public void AddAssociatedPartyToCase_other_User() throws InterruptedException {
-
+    public void addAssociatedPartyToCaseOtherUser() throws InterruptedException {
         {
             if (!Element.IsDisplayed(AssociatedPartiesPage.button_Create_New_AssociatedPArty)) {
                 Allure.step("Add Associated party button is not shown or disabled");
@@ -1361,7 +1263,6 @@ public class AllCasesPageComponents extends Common {
                 // Associated party button is not shown or disabled for
                 // "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Add Associated party button is shown or enabled");
                 // CRAFT_Report.LogInfo("Verify the Add Associated party button", "Add
                 // Associated party button is shown or enabled for "+Constants.CurrentUserRole,
@@ -1370,9 +1271,9 @@ public class AllCasesPageComponents extends Common {
         }
     }
 
-//Below method is modified by BAE for testdata
+    //Below method is modified by BAE for testdata
     @When("^LinkAssociatedPartyToCase \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkAssociatedPartyToCase(String AssociatedPartyFirstName, String AssociatedPartyLastName,
+    public void linkAssociatedPartyToCase(String associatedPartyFirstName, String associatedPartyLastName,
             String SuccessMessage) throws InterruptedException, IOException, ParseException, Throwable {
         // String associatedPartyName = AssociatedPartyFirstName + " " +
         // AssociatedPartyLastName;
@@ -1384,8 +1285,8 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.listdropdown_AssociatedParties, "Other Associated Parties");
         Element.click(AllCasesPage.imgbutton_Link_AssociatedParty_To_Case, "Link Associated Party");
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        if (!AssociatedPartyFirstName.equals("") && !AssociatedPartyLastName.equals("")) {
-            String associatedPartyName = AssociatedPartyFirstName + " " + AssociatedPartyLastName;
+        if (!associatedPartyFirstName.equals("") && !associatedPartyLastName.equals("")) {
+            String associatedPartyName = associatedPartyFirstName + " " + associatedPartyLastName;
             Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
                     associatedPartyName);
         } else {
@@ -1402,7 +1303,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^UnLinkAssociatedPartyFromCase$")
-    public void UnLinkAssociatedPartyFromCase() throws InterruptedException, IOException, ParseException, Throwable {
+    public void unLinkAssociatedPartyFromCase() throws InterruptedException, IOException, ParseException, Throwable {
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown , "Subjects");
@@ -1410,20 +1311,15 @@ public class AllCasesPageComponents extends Common {
         Element.click(AllCasesPage.listdropdown_AssociatedParties, "Other Associated Parties");
         Element.waitForProcessingPopup();
         if (!Element.IsDisplayed(AllAlertsPage.tabel_cell_AssociatedParty_Name)) {
-            LinkAssociatedPartyToCase("TestAuto", "AP4", "CFG-20009 - Workflow action completed."); // parameter
-                                                                                                    // modified by BAE
-
+            linkAssociatedPartyToCase("TestAuto", "AP4", "CFG-20009 - Workflow action completed."); // parameter modified by BAE
         }
-
-        List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_AssociatedParty_Name);
-        for (int i = 0; i < customerlist.size(); i++) {
-            List<WebElement> customerlists = Element
+        List<WebElement> customerList = Element.GetListOfAllElements(AllAlertsPage.tabel_cell_AssociatedParty_Name);
+        for (int i = 0; i < customerList.size(); i++) {
+            List<WebElement> customerLists = Element
                     .GetListOfAllElements(AllCasesPage.table_cell_AssociatedParty_Unlink);
             Element.waitFor(5000);
-            Element.javaScriptClickWebElement(customerlists.get(0), "Unlink Associated Party from Case");
-
+            Element.javaScriptClickWebElement(customerLists.get(0), "Unlink Associated Party from Case");
             Element.waitFor(11000);
-
         }
         Element.waitForProcessingPopup();
         if (Element.IsDisplayed(AllAlertsPage.table_row_Record_NotFound)) {
@@ -1431,7 +1327,6 @@ public class AllCasesPageComponents extends Common {
             // CRAFT_Report.LogInfo("Validate Unlinking Associated Party from the case",
             // "All Associated Party unlinked from the case", Status.PASS);
         } else {
-
             fail("All  Associated Party not unlinked from the case");
             // CRAFT_Report.LogInfo("Validate Unlinking Associated Party from the case",
             // "All Associated Party not unlinked from the case", Status.FAIL);
@@ -1439,22 +1334,21 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^LinkAccountsToCase \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void LinkAccountsToCase(String AccountNumber, String SuccessMessage) throws InterruptedException {
+    public void linkAccountsToCase(String accountNumber, String successMessage) throws InterruptedException {
         // Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
         // //commented by BAE
         Element.javaScriptClick(AllCasesPage.imgbutton_Entities_Dropdown, "Entities"); // added by BAE
         Element.click(AllCasesPage.listdropdown_Accounts, "Accounts form Entities list");
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
-
         if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
                 || Constants.CurrentUserRole.equals("SupervisorUK")
                 || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
             Element.click(AllCasesPage.imgbutton_Link_AccountToCase, "Link Account to the case");
-            Element.enterText(AccountsPage.input_Account_Number, "Account Number", AccountNumber);
+            Element.enterText(AccountsPage.input_Account_Number, "Account Number", accountNumber);
             Element.click(AccountsPage.button_Search, "Search");
             Element.click(AccountsPage.table_cell_AccountID, "Account Number");
-            Element.verifyText(AllCasesPage.label_Success_Message, "Success Message", SuccessMessage);
+            Element.verifyText(AllCasesPage.label_Success_Message, "Success Message", successMessage);
         } else {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_AccountToCase)) {
                 Allure.step("Link icon is not shown");
@@ -1472,7 +1366,6 @@ public class AllCasesPageComponents extends Common {
             if (text.contains("Select")) {
                 Constants.MainSubject = text.split(":")[1];
                 System.out.println(Constants.MainSubject);
-
             } else {
                 Constants.MainSubject = text;
             }
@@ -1480,12 +1373,11 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^LinkAccountsToCase Other User$")
-    public void LinkAccountsToCase_Other_User() throws InterruptedException {
+    public void linkAccountsToCaseOtherUser() throws InterruptedException {
         Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
         Element.click(AllCasesPage.listdropdown_Accounts, "Accounts form Entities list");
         Element.verifyText(AllCasesPage.link_Assemble_and_Case_Info, "Assemble and View Case Information",
                 "Assemble and View Case Information");
-
         {
             if (!Element.IsDisplayed(AllCasesPage.imgbutton_Link_AccountToCase)) {
                 Allure.step("Link icon is not shown");
@@ -1500,7 +1392,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^ChangeRelationshipTypeOfCustomer$")
-    public void ChangeRelationshipTypeOfCustomer() throws InterruptedException {
+    public void changeRelationshipTypeOfCustomer() throws InterruptedException {
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject Tab");
         // //commented by BAE
         Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject Tab"); // added by BAE
@@ -1532,15 +1424,13 @@ public class AllCasesPageComponents extends Common {
                 // enabled for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-
     }
 
     @Then("^ChangeRelationshipTypeOfCustomer Other User$")
-    public void ChangeRelationshipTypeOfCustomer_Other_User() throws InterruptedException {
+    public void changeRelationshipTypeOfCustomerOtherUser() throws InterruptedException {
         Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject Tab");
         Element.click(AllCasesPage.listdropdown_Customers, "Customers");
         Element.click(AllCasesPage.table_cell_LinkedAs, "Linked As Column bubble");
-
         {
             if (!Element.IsDisplayed(AllCasesPage.btn_LinkedAs_Save_button)) {
                 Allure.step("Save button is not shown or disabled");
@@ -1552,14 +1442,12 @@ public class AllCasesPageComponents extends Common {
                 // enabled for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-
     }
 
     @Then("^ChangeRelationshipTypeOfAssociatedParty$")
-    public void ChangeRelationshipTypeOfAssociatedParty() throws InterruptedException {
+    public void changeRelationshipTypeOfAssociatedParty() throws InterruptedException {
         Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
         Element.click(AllCasesPage.listdropdown_AssociatedParties, "Other Associated Parties");
-
         Element.click(AllCasesPage.table_cell_LinkedAs, "Linked As Column bubble");
         if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
                 || Constants.CurrentUserRole.equals("SupervisorUK")
@@ -1587,16 +1475,13 @@ public class AllCasesPageComponents extends Common {
                 // enabled for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-
     }
 
     @Then("^ChangeRelationshipTypeOfAssociatedParty Other User$")
-    public void ChangeRelationshipTypeOfAssociatedParty_Other_User() throws InterruptedException {
+    public void changeRelationshipTypeOfAssociatedPartyOtherUser() throws InterruptedException {
         Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
         Element.click(AllCasesPage.listdropdown_AssociatedParties, "Other Associated Parties");
-
         Element.click(AllCasesPage.table_cell_LinkedAs, "Linked As Column bubble");
-
         {
             if (!Element.IsDisplayed(AllCasesPage.btn_LinkedAs_Save_button_Disabled)) {
                 Allure.step("Save button is not shown or disabled");
@@ -1608,11 +1493,10 @@ public class AllCasesPageComponents extends Common {
                 // enabled for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-
     }
 
     @Then("^ChangeRelationshipTypeOfEmployee$")
-    public void ChangeRelationshipTypeOfEmployee() throws InterruptedException {
+    public void changeRelationshipTypeOfEmployee() throws InterruptedException {
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
         // //commented by BAE
         Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects"); // added by BAE
@@ -3840,7 +3724,7 @@ public class AllCasesPageComponents extends Common {
     }
 
     @Then("^VerifyEmail \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void VerifyEmail(String Name, String CUSTOMER_NAME) {
+    public void VerifyEmail(String Name, String customerName) {
         List<WebElement> emailtable = driver.findElements(AllCasesPage.table_cell_Email_Author);
         boolean outboundauthorfound = false;
         for (int j = 0; j < 2; j++) {
@@ -3869,7 +3753,7 @@ public class AllCasesPageComponents extends Common {
         boolean inboundauthorfound = false;
         for (int j = 0; j < 2; j++) {
             String author = emailtable1.get(j).getText();
-            if (author.contains(CUSTOMER_NAME)) {
+            if (author.contains(customerName)) {
                 inboundauthorfound = true;
                 break;
             }

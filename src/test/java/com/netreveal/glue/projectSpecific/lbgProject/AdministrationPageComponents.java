@@ -16,6 +16,7 @@ import io.cucumber.java.en.When;
 public class AdministrationPageComponents extends Common {
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" values present in ParameterValue ddn$")
     public void verifyValuesPresentInParameterValueDdn(String arg1, String arg2) throws Throwable {
+        //TODO rename arguments
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='DISCLOSURE_FILING_TYPE']//option"));
         String[] values = { arg1, arg2 };
         int count = 0;
@@ -29,11 +30,11 @@ public class AdministrationPageComponents extends Common {
             }
         }
         assertTrue(count == 2);
-
     }
 
     @When("^Select \"([^\"]*)\" in ddn$")
     public void selectInDdn(String arg1) throws Throwable {
+        //TODO rename arguments
         Element.select(AdminstrationPage.ddn_ParameterFillingValue, "ParameterValue", arg1);
         Element.javaScriptClick(AdminstrationPage.btn_Save, "Save");
 
@@ -41,13 +42,14 @@ public class AdministrationPageComponents extends Common {
 
     @When("^Search \"([^\"]*)\"$")
     public void search(String arg1) throws Throwable {
+        //TODO rename arguments
         Element.enterText(AdminstrationPage.input_Parameter, "Parameter", arg1);
         Element.javaScriptClick(AdminstrationPage.btn_Submit, "submit");
     }
 
     @When("^Verify in edit system parameter \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" label \\$ close save button is present$")
-    public void verifyInEditSystemParameterLabelCloseSaveButtonIsPresent(String arg1, String arg2,
-            String arg3) throws Throwable {
+    public void verifyInEditSystemParameterLabelCloseSaveButtonIsPresent(String arg1, String arg2, String arg3) throws Throwable {
+        //TODO rename arguments
         Element.javaScriptClick(AdminstrationPage.img_Edit, "Edit");
         String label1 = driver.findElement(By.xpath("(//label[text()='Parameter'])[2]")).getText().trim();
         String label2 = driver.findElement(By.xpath("//label[text()='Value']")).getText().trim();
@@ -59,11 +61,11 @@ public class AdministrationPageComponents extends Common {
         boolean close = Element.IsDisplayed(AdminstrationPage.btn_Close);
         assertTrue(save && close);
         Element.javaScriptClick(AdminstrationPage.btn_Close, "close");
-
     }
 
     @When("^Update the parameter \"([^\"]*)\"$")
     public void updateTheParameter(String arg1) throws Throwable {
+        //TODO rename arguments
         //WebDriverWait wait=new WebDriverWait(driver,30);
         //wait.until(ExpectedConditions.elementToBeClickable(AdminstrationPage.input_Parameter));
         Element.javaScriptClick(AdminstrationPage.img_Edit, "Edit");
@@ -95,19 +97,17 @@ public class AdministrationPageComponents extends Common {
     }
 
     @When("^SearchforUsers \"([^\"]*)\",\"([^\"]*)\" in ManageSubscribers$")
-    public void searchForUsersInManageSubscribers(String UserName, String InGroup) throws Throwable {
-        Element.enterText(AdminstrationPage.input_UserName, "UserName", UserName);
-        Element.select(AdminstrationPage.ddn_InGroup, "InGroup", InGroup);
+    public void searchForUsersInManageSubscribers(String userName, String inGroup) throws Throwable {
+        Element.enterText(AdminstrationPage.input_UserName, "UserName", userName);
+        Element.select(AdminstrationPage.ddn_InGroup, "InGroup", inGroup);
         Element.click(AllDisclosuresPage.button_Search, "search");
-
     }
 
     @Then("^verify matchinguser \"([^\"]*)\" is displayed$")
-    public void verifyMatchingUserIsDisplayed(String username) throws Throwable {
+    public void verifyMatchingUserIsDisplayed(String userName) throws Throwable {
         String name = Element.getText(AdminstrationPage.table_name);
-        assertTrue(username.equalsIgnoreCase(name));
+        assertTrue(userName.equalsIgnoreCase(name));
         Element.click(AdminstrationPage.table_name, "table_name");
-
     }
 
     @Then("^subscribe \"([^\"]*)\"$")
