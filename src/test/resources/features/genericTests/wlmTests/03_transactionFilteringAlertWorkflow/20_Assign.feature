@@ -17,8 +17,7 @@ Feature: WLM - TF - 020 - Alert - Assign
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
+    And I change search view to "View: Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                 |
       | Type/Sub-Type   | Transaction Filtering |
