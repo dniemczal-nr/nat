@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 054 - Possible True Hit on Possible True Hit
       | Status          | Possible True Hit     |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Possible true hit" on Alert Details Page
+    And I verify the reasons available
+      | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "To Be Escalated To L2"
     And I assert that Workflow completion success message is visible on Alert Details Page

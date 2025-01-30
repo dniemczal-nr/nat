@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 034 - Investigation Required on a False Posi
       | Status          | False Positive L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Investigation Required" on Alert Details Page
+    And I verify the reasons available
+      | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending L3 From L1"
     And I assert that Workflow completion success message is visible on Alert Details Page

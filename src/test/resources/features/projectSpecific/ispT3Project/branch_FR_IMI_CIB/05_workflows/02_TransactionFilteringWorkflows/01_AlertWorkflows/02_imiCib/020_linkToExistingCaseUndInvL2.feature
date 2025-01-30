@@ -40,6 +40,8 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
     And I select key action "Link to Existing Case" on Alert Details Page
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
+    And I verify the reasons available
+      | Regrouping of Alerts |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert

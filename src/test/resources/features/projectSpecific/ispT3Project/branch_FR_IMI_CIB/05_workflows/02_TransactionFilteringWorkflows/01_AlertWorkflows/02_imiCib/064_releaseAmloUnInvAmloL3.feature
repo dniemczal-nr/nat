@@ -23,6 +23,9 @@ Feature: 05 TF Alert IC Workflows - 064 - Release AMLO on Under Investigation AM
       | Status          | Under Investigation AMLO L3 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Release AMLO" on Alert Details Page
+    And I verify the reasons available
+      | Match Closed as False Positive and Excluded |
+      | Match Closed as False Positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released AMLO"
     And I assert that Workflow completion success message is visible on Alert Details Page

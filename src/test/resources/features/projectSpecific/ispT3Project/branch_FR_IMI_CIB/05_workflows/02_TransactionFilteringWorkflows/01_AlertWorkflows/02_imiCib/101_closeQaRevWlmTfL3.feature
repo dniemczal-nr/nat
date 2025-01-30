@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 101 - Close on QA Review (WLM TF) (L3) TF al
       | Status          | QA Review (WLM TF) (L3) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Close" on Alert Details Page
+    And I verify the reasons available
+      | Match Confirmed Release |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L3 (C)"
     And I assert that Workflow completion success message is visible on Alert Details Page

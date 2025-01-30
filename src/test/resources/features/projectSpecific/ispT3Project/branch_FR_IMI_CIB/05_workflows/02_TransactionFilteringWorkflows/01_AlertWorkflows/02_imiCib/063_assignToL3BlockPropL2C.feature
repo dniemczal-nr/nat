@@ -24,6 +24,8 @@ Feature: 05 TF Alert IC Workflows - 063 - Assign to L3 on a Block Proposed L2 (C
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L3" on Alert Details Page
     And I search for "0108684_tf_l3_%unction_2" user and select it in group on the Search EIM User Page
+    And I verify the reasons available
+      | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation L3"
     And I assert that Workflow completion success message is visible on Alert Details Page

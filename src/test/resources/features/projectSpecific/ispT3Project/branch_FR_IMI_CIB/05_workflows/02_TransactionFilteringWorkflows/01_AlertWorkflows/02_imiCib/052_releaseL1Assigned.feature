@@ -28,6 +28,9 @@ Feature: 05 TF Alert IC Workflows - 052 - Release L1 on Assigned TF alert
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action "Release L1" on Alert Details Page
+    And I verify the reasons available
+      | Match Closed as False Positive and Excluded |
+      | Match Closed as False Positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L1 (M)"
     And I assert that Workflow completion success message is visible on Alert Details Page

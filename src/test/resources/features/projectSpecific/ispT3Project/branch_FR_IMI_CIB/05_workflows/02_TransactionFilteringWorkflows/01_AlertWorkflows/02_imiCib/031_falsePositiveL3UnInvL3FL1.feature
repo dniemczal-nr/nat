@@ -23,6 +23,9 @@ Feature: 05 TF Alert IC Workflows - 031 - False Positive L3 on an Under Investig
       | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "False positive L3" on Alert Details Page
+    And I verify the reasons available
+      | No Match |
+      | Other    |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "False Positive L3 From L1"
     And I assert that Workflow completion success message is visible on Alert Details Page

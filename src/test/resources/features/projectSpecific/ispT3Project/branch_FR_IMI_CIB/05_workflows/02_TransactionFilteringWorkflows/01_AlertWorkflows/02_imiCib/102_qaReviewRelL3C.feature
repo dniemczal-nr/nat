@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 102 - QA Review on Released L3 (C) TF alert
       | Status          | Released L3 (C)       |
     And I select the first not locked alert on All Alerts Page
     And I select key action "QA Review" on Alert Details Page
+    And I verify the reasons available
+      | All |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "QA Review (WLM TF) (L3)"
     And I assert that Workflow completion success message is visible on Alert Details Page

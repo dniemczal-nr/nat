@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 073 - Review required L3 on False Positive L
       | Status          | False Positive L3 (M) (FL 2) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Review required L3" on Alert Details Page
+    And I verify the reasons available
+      | Further investigation required |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending Review L3 (C) (FL 2)"
     And I assert that Workflow completion success message is visible on Alert Details Page

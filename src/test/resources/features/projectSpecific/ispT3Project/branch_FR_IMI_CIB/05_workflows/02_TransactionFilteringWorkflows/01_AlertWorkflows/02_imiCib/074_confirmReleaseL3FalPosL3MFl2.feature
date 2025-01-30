@@ -23,6 +23,9 @@ Feature: 05 TF Alert IC Workflows - 074 - Confirm Release L3 on False Positive L
       | Status          | False Positive L3 (M) (FL 2) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Confirm Release L3" on Alert Details Page
+    And I verify the reasons available
+      | Match Closed as False Positive and Excluded |
+      | Match Closed as False Positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L3 (C)"
     And I assert that Workflow completion success message is visible on Alert Details Page

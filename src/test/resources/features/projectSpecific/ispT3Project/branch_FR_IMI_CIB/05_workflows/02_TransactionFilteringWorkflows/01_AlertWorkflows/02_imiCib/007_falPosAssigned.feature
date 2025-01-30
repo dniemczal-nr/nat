@@ -28,6 +28,9 @@ Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action "False positive" on Alert Details Page
+    And I verify the reasons available
+      | No Match |
+      | Other    |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "False Positive"
     And I assert that Workflow completion success message is visible on Alert Details Page

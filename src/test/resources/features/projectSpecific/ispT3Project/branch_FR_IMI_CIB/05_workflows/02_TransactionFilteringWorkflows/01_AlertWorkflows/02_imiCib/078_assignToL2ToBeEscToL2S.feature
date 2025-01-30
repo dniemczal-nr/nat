@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
       | Status          | To Be Escalated To L2 (S) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page
+    And I verify the reasons available
+      | Further investigation required |
     And I search for "0108684_tf_l2_fiuac%maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"

@@ -3,11 +3,8 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_026
-#  DEL-07 Chapter: 3.4.3.26
-#  DEL-07 Chapter: 3.4.3.27
-# Can be done by TF L1 Analyst Maker
-
-Feature: 05 TF Alert IC Workflows - 026 - Request information and info received on any active TF alert
+@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_027
+Feature: 05 TF Alert IC Workflows - 026 - Request information and info received on any active TF alert, then Info Received
 
   Background:
     Given I open NetReveal Environment
@@ -27,10 +24,14 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request Info" on Alert Details Page
+    And I verify the reasons available
+      | Further Information Required |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending RFI"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I select key action "Info Received" on Alert Details Page
+    And I verify the reasons available
+      | Information Received |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     And I assert that Alert status is "Pending"
     And I assert that Workflow completion success message is visible on Alert Details Page

@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 061 - Propose Block L2 on Release Proposed L
       | Status          | Release Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Propose Block L2" on Alert Details Page
+    And I verify the reasons available
+      | Suspected Match |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Proposed L2 (C)"
     And I assert that Workflow completion success message is visible on Alert Details Page

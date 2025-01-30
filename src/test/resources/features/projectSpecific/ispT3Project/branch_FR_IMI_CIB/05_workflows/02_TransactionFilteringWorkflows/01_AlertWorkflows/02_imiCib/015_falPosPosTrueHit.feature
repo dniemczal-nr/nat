@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 015 - False Positive on Possible True Hit TF
       | Status          | Possible True Hit     |
     And I select the first not locked alert on All Alerts Page
     And I select key action "False positive" on Alert Details Page
+    And I verify the reasons available
+      | Further investigation required |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending"
     And I assert that Workflow completion success message is visible on Alert Details Page

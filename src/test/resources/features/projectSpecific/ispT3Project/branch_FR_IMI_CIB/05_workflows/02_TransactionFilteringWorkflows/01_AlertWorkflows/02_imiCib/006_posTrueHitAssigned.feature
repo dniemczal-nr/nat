@@ -28,6 +28,8 @@ Feature: 05 TF Alert IC Workflows - 006 - Possible true hit on assigned TF alert
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action "Possible True Hit" on Alert Details Page
+    And I verify the reasons available
+      | Suspected Match |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Possible True Hit"
     And I assert that Workflow completion success message is visible on Alert Details Page

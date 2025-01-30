@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 110 - Reopen on QA Review (WLM TF) (L3 From 
       | Status          | QA Review (WLM TF) (L3 From L1) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
+    And I verify the reasons available
+      | Suspected Match |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L3 From L1"
     And I assert that Workflow completion success message is visible on Alert Details Page

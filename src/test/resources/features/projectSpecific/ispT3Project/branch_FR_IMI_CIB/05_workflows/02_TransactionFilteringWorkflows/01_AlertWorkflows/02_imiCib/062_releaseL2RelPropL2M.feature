@@ -23,6 +23,9 @@ Feature: 05 TF Alert IC Workflows - 062 - Release L2 on Release Proposed L2 (M) 
       | Status          | Release Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Release L2" on Alert Details Page
+    And I verify the reasons available
+      | Match Closed as False Positive and Excluded |
+      | Match Closed as False Positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L2"
     And I assert that Workflow completion success message is visible on Alert Details Page

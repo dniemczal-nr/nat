@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=@T3_05_SP_A_02 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_002 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib
@@ -26,7 +26,7 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
     And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
-    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -45,9 +45,7 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
-    And I verify the reasons available
-      | Investigation Needed |
-    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 

@@ -23,6 +23,9 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
       | Status          | Linked                |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Unlink" on Alert Details Page
+    And I verify the reasons available
+      | Irrelevant Re-groupment     |
+      | Creation of a Specific Case |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Workflow completion success message is visible on Alert Details Page

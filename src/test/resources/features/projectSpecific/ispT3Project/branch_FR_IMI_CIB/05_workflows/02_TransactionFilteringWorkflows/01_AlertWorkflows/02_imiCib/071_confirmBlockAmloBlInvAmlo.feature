@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 071 - Confirm Block AMLO on Block Investigat
       | Status          | Block Investigation AMLO |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Confirm Block AMLO" on Alert Details Page
+    And I verify the reasons available
+      | Confirmed as relevant |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Blocked AMLO"
     And I assert that Workflow completion success message is visible on Alert Details Page

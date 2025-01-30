@@ -32,6 +32,9 @@ Feature: 05 TF Alert IC Workflows - 036 - Link to Current Case on Possible True 
       | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page
+    And I verify the reasons available
+      | Regrouping of Alerts |
+      | Doubt Present        |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert

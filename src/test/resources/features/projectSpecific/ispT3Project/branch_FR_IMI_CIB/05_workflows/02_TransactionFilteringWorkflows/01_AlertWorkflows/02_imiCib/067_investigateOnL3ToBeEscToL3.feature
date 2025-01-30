@@ -23,6 +23,8 @@ Feature: 05 TF Alert IC Workflows - 067 - Investigate on L3 on To Be Escalated T
       | Status          | To Be Escalated To L3 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Investigate on L3" on Alert Details Page
+    And I verify the reasons available
+      | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L3 (M) (FL 2)"
     And I assert that Workflow completion success message is visible on Alert Details Page

@@ -22,7 +22,9 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
     And I select and remember multiple available checkbox on All Alerts Page
     And I click on assign alerts button on All Alerts Page
     And I search for "0108684_tf_l1_analyst_maker_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on "Investigation Needed" and Comment screen
+    And I verify the reasons available
+      | Investigation Needed |
+    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page

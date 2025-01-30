@@ -28,6 +28,9 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     And I select key action "Release L1 (S)" on Alert Details Page
+    And I verify the reasons available
+      | Confirmed false positive and Excluded |
+      | Confirmed false positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L1 (S)"
     And I assert that Workflow completion success message is visible on Alert Details Page
