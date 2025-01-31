@@ -23,6 +23,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
       | Active/Inactive | Active     |
       | Status          | New        |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
+    And I filter results by "Realtime Message ID" column with "<RT>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #MAKING ASSIGN ACTION ON ALERT
@@ -49,9 +50,9 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
 
 
     Examples:
-      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            | TypeSubType        | Group                                 |
-      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations | Payment Operations | Payment Operations Investigator Group |
-      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | Compliance Investigator Group         |
+      | users | Action | Action1             | Reason1                          | AuditFromStatus1    | AuditToStatus1        | Domain1            | TypeSubType        | RT                      | Group                                 |
+      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Payment Operations | Payment Operations | BEAST_REST_TEST_26      | Payment Operations Investigator Group |
+      | admin | Assign | Request Information | Transaction Information Required | Under Investigation | Information Requested | Compliance         | Compliance         | BEAST_REST_TEST_OFAC006 | Compliance Investigator Group         |
 
 
   Scenario Outline:  Verify if Request Information after No Response Action is taken
@@ -66,6 +67,7 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
       | Active/Inactive | Active                |
       | Status          | Information Requested |
     And I filter results by "Type/Sub-Type" column with "<TypeSubType>" value
+    And I filter results by "Realtime Message ID" column with "<RT>" value
     Then I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
     #Execute No Response action
@@ -96,6 +98,6 @@ Feature: SSSMP1VUIO-489-Confirm if an email message is sent for alerts with 'Inf
 
 
     Examples:
-      | users | Action      | Action1             | Reason1                          | AuditFromStatus1 | AuditToStatus1        | Domain1            | Group                                 | TypeSubType        |
-      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations | Payment Operations Investigator Group | Payment Operations |
-      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Compliance         | Compliance Investigator Group         | Compliance         |
+      | users | Action      | Action1             | Reason1                          | AuditFromStatus1 | AuditToStatus1        | Domain1            | RT                      | Group                                 | TypeSubType        |
+      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Payment Operations | BEAST_REST_TEST_26      | Payment Operations Investigator Group | Payment Operations |
+      | admin | No Response | Request Information | Transaction Information Required | No Response      | Information Requested | Compliance         | BEAST_REST_TEST_OFAC006 | Compliance Investigator Group         | Compliance         |
