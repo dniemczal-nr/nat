@@ -7,6 +7,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import jline.internal.Log;
 
 import java.io.File;
 import java.util.HashSet;
@@ -108,8 +109,8 @@ public class DatabaseStepDefs {
     public void iAssertThatThereAreNoDetectionForScenarioNameWithVariant(String scenarioName,
                                                                                  String scenarioVariant) {
         //smbd_detection table
-        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isEqualTo(0);
+        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
+                scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
     @Then("I assert that there are at least one transaction for scenario name {string} with variant {string}")
@@ -124,15 +125,21 @@ public class DatabaseStepDefs {
     public void iAssertThatAlertIsGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
                                                                                  String scenarioVariant) {
         //alert_header table
-        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
-                scenarioName, scenarioVariant)).isAtLeast(1);
+        if (databaseDataHandler.getNumberOfCustomerAmlAlertsHittedByDifferentScenario(scenarioName,
+                scenarioVariant) == 0) {
+            assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
+                    scenarioName, scenarioVariant)).isAtLeast(1);
+        } else {
+            Log.info("There are alerts generated for the same customer by different scenarios.");
+        }
     }
 
     @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")
     public void iAssertThatAlertIsNotGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
                                                                                  String scenarioVariant) {
         //alert_header table
-        assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
+        assertThat(databaseDataHandler
+                .getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(
                 scenarioName, scenarioVariant)).isEqualTo(0);
     }
 

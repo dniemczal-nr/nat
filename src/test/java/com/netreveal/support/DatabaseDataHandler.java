@@ -573,11 +573,47 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public int getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
+            String scenarioName, String scenarioVariant) {
+        String checkNameCond = "%" + scenarioName + "%";
+        String viewIdCond = checkNameCond + scenarioVariant + "%";
+        String query = String.format("  SELECT COUNT(*)\n"
+                + "FROM smbd_detection sd\n"
+                + "WHERE VIEW_ID LIKE '%s'\n"
+                + "  AND check_name LIKE '%s'\n"
+                + "  AND DETECTION_TIMESTAMP BETWEEN (\n"
+                + "      SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                + "      FROM AMLORCH_JOB_RUN\n"
+                + "      ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
+                + "      LIMIT 1\n"
+                + "  ) AND CURRENT_DATE", viewIdCond, checkNameCond);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public int getDetectionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
         String checkNameCond = "%" + scenarioName + "%";
         String viewIdCond = checkNameCond + scenarioVariant + "%";
-        String query = String.format("select count(*)\n"
-                + "from smbd_detection sd where VIEW_ID like '%s' and check_name like '%s'", viewIdCond, checkNameCond);
+        String query = String.format("  SELECT COUNT(*)\n"
+                + "FROM smbd_detection sd\n"
+                + "WHERE VIEW_ID LIKE '%s'\n"
+                + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
+    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
+                                                                                       String scenarioVariant) {
+        String firstReason = "%" + scenarioName + "%";
+        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
+                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
+                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                + "                     FROM AMLORCH_JOB_RUN\n"
+                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
+                + "                     LIMIT 1\n"
+                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
         netRevealDatabase.loadQueryResultSet(query);
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
@@ -592,11 +628,28 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public int getNumberOfCustomerAmlAlertsHittedByDifferentScenario(String scenarioName, String scenarioVariant) {
+        String alertIdentifier = "A%";
+        String firstReason = "%" + scenarioName + "%";
+        String customerSourceRefId =  firstReason + scenarioVariant + "%";
+        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE CUSTOMER_SOURCE_REF_ID LIKE '%s' "
+                + "AND ALERT_IDENTIFIER LIKE '%s' AND FIRST_REASON NOT LIKE '%s'", customerSourceRefId,
+                alertIdentifier, firstReason);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
         String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
+                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
+                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
+                + "                     FROM AMLORCH_JOB_RUN\n"
+                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
+                + "                     LIMIT 1\n"
+                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
     }
