@@ -927,9 +927,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on checkbox with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithName(String name) throws Throwable {
+
         String xpath = String.format(utils.getLocatorPropValue("XPATH_CHECKBOX"), name);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebDriverWait wait = new WebDriverWait(driver, 10);
+        try {
+            WebElement checkbox = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpath)));
+            checkbox.click();
+        } catch (ElementClickInterceptedException e) {
+            WebElement checkbox = driver.findElement(By.xpath(xpath));
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("arguments[0].click();", checkbox);
+        }
         iWaitForProcessingEnd();
     }
 
