@@ -41,7 +41,7 @@ Feature: SNBV8-2028 Fix audit logs to reflect PEP type
     Examples:
       | user  | assignToUser | group                        | comment                                                                                                                                                                                                                                                                  | cellNo | rowNo | section                      |
       | admin | System User  | Operations Supervisory Group | Customer flags updated. Values before action: On Sanctions List - Y, On PEP List - N, On Other Watch List - Y, RCA flag - N, PEP Type - FOREIGN. Values after action: On Sanctions List - Y, On PEP List - Y, On Other Watch List - Y, RCA flag - Y, PEP Type - DOMESTIC | 7      | 1     | WLM_AuditLogs_New_EimInt_v47 |
-  
+
   Scenario Outline: Verification for SSU Alerts
     When I log into NetReveal as "<user1>"
     And I am on Main Menu
