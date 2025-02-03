@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
+import com.netreveal.pages.menuItems.groupWork.QueryTeamAlertsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.ScenarioDataContainer;
@@ -23,6 +24,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
     private AllAlertsPage allAlertsPage;
+    private QueryTeamAlertsPage queryTeamAlertsPage;
     private AllCasesPage allCasesPage;
     private AllMinorGroupsPage allMinorGroupsPage;
     private CaseDetailsPage caseDetailsPage;
@@ -63,8 +65,19 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @When("^I am providing and submitting a search criteria on Query Team Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnQueryTeam(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
+        queryTeamAlertsPage.fillQueryAlertsFields(list);
+        queryTeamAlertsPage.clickSearch();
+        queryTeamAlertsPage.resetResultView();
+    }
+
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView("Watch List Manager");
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -143,6 +156,15 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
     }
 
+    @Then("^I add the \"(.*)\" column to the result section on all alerts if not visible$")
+    public void iAddTheColumnToTheResultSectionOnAllAlertsIfNotVisible(String column) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        if (!allAlertsPage.isColumnVisible(column)) {
+            allAlertsPage.selectColumnToBeVisible(column);
+        }
+        assertThat(allAlertsPage.isColumnVisible(column)).isTrue();
+    }
+
     @Then("^I dynamically filter based on All Alerts:$")
     public void iDynamicallyFilterBasedOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -165,6 +187,11 @@ public class GroupWorkStepDefs {
     @When("^I open alert in status \"(.*)\" on All Alerts Page$")
     public void iOpenAlertInStatusOnAllAlertsPage(String status) {
         allAlertsPage.openAlertInStatus(status);
+    }
+
+    @When("^I open first Alert on Query Team Alerts Page$")
+    public void iOpenFirstAlertOnQueryTeamAlertsPage() {
+        queryTeamAlertsPage.openAlert();
     }
 
     @When("^I am searching for alert with ID \"(.*)\" on all alerts page$")
@@ -1169,6 +1196,7 @@ public class GroupWorkStepDefs {
     @When("^I search remembered Alert on All Alerts Page$")
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
         allAlertsPage.searchRememberedAlert();
         allAlertsPage.clickSearch();
     }
@@ -1502,6 +1530,13 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("^I attach document with name \"(.*)\" on Alert Details Page$")
+    public void iAttachDocumentWithNameOnAlertDetailsPage(String fileName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillRequiredToAttachFileWithNameFields(fileName);
         alertDetailsManualPage.clickSave();
     }
 
@@ -1890,6 +1925,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectReason("Irrelevant Regroupment");
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue Assign action to user {string} from group {string}")
+    public void iContinueAssignActionToUserFromGroupOnAlertDetailsPage(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assignAlertToUserFromGroup(user, group);
     }
 
     @When("I continue unlinking action remembering a comment on AML Alert Details Page")
@@ -2358,6 +2399,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.searchForUserToAssignTo(user);
     }
 
+    @When("I search and select for {string} user in {string} group on the Search EIM User Page")
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user, String group) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserAndGroupToAssignTo(user, group);
+    }
+
     @When("I add and save comment on the Reason and Comment page")
     public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2384,6 +2431,12 @@ public class GroupWorkStepDefs {
 
     @When("I select the first not locked CDD Alert on the All Alerts Page")
     public void iSelectTheFirstNotLockedCddAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedCddAlert();
+    }
+
+    @When("I select the first not locked Wlm Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedWlmAlertOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstNotLockedCddAlert();
     }
