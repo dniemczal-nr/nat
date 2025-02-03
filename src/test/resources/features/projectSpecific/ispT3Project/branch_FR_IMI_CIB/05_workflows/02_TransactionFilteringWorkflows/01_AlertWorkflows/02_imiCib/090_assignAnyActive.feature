@@ -28,6 +28,9 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
     And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Pending"
+    And I assert TF alert is assigned by "System User"
+    And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -23,11 +23,14 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
       | Status          | To Be Escalated From L1 To L3 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L3" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_lo%er_maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L3 From L1"
+    And I assert TF alert is assigned by "0108684_tf_l1_local_aml_officer_maker_2"
+    And I assert TF alert is assigned to "System User"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -44,7 +47,7 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
       | Status          | To Be Escalated From L1 To L3 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L3" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_lo%er_maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L3 From L1"
 

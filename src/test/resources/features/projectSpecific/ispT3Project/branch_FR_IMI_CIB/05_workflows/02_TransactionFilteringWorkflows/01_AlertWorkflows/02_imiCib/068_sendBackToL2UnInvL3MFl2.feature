@@ -27,6 +27,7 @@ Feature: 05 TF Alert IC Workflows - 068 - Send back to L2 on Under Investigation
       | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

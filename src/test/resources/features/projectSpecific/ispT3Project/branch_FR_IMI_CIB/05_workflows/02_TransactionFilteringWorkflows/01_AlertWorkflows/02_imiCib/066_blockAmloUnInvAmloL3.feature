@@ -26,6 +26,7 @@ Feature: 05 TF Alert IC Workflows - 066 - Block AMLO on Under Investigation AMLO
     And I verify the reasons available
       | Confirmed as relevant |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I assert TF alert is last updated by "System User"
     Then I assert that Alert status is "Blocked AMLO"
     And I assert that Workflow completion success message is visible on Alert Details Page
 

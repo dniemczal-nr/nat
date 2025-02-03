@@ -24,9 +24,10 @@ Feature: 05 TF Alert IC Workflows - 003 - Assign to me a new TF alert
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to me" on Alert Details Page
     Then I assert that Alert status is "Assigned"
-    # reasons are not the part of this workflow, it does not redirect to reason and comment page
+    And I assert TF alert is last updated by "System User"
+    And I assert TF alert is assigned to "System User"
+    And I assert TF alert is assigned by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
-
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Assign to me action with a user with sufficient permissions (permission test)

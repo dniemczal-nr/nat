@@ -23,11 +23,14 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
       | Status          | To Be Escalated To L2 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l2_fiuac_ho_maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
+    And I assert TF alert is assigned by "System User" if was unassigned
+    And I assert TF alert is assigned to "0108684_tf_l2_fiuac_ho_maker_2" if was unassigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -44,7 +47,7 @@ Feature: 05 TF Alert IC Workflows - 053 - Assign To L2 on a To Be Escalated To L
       | Status          | To Be Escalated To L2 |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l2_fiuac_ho_maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
 

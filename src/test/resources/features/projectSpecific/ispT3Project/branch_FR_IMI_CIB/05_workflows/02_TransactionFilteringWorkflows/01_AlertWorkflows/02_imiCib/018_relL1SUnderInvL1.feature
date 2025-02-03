@@ -22,6 +22,7 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Active/Inactive | Active                 |
       | Status          | Under Investiagtion L1 |
     And I select the first not locked alert on All Alerts Page
+    And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
@@ -33,6 +34,11 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
       | Confirmed false positive              |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Released L1 (S)"
+    And I assert TF alert assigned by not changed if was assigned
+    And I assert TF alert assigned to not changed if was assigned
+    And I assert TF alert is assigned by "System User" if was unassigned
+    And I assert TF alert is assigned to "System User" if was unassigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -22,6 +22,7 @@ Feature: 05 TF Alert IC Workflows - 006 - Possible true hit on assigned TF alert
       | Active/Inactive | Active                |
       | Status          | Assigned              |
     And I select the first not locked alert on All Alerts Page
+    And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
@@ -32,8 +33,11 @@ Feature: 05 TF Alert IC Workflows - 006 - Possible true hit on assigned TF alert
       | Suspected Match |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Possible True Hit"
+    # ( Assigned to is not updated, assigned by is not updated ) if was assigned
+    And I assert TF alert assigned to not changed if was assigned
+    And I assert TF alert assigned by not changed if was assigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
-
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Possible true hit action with a user with sufficient permissions (permission test)

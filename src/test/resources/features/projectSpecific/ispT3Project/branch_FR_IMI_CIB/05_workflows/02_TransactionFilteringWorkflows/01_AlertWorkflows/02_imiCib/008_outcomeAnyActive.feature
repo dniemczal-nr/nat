@@ -22,12 +22,16 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
+    And I remember the TF assigned to and assigned by users
     And I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "New"
+    And I assert TF alert is last updated by "System User"
+    And I assert TF alert assigned by not changed
+    And I assert TF alert assigned to not changed
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

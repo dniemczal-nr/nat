@@ -23,11 +23,14 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
       | Status          | Pending L3 From L1    |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to AMLO" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l3_aml_function_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation AMLO From L1"
+    And I assert TF alert is assigned by "0108684_tf_l3_aml_function_2" if was unassigned
+    And I assert TF alert is assigned to "System User" if was unassigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
@@ -44,7 +47,7 @@ Feature: 05 TF Alert IC Workflows - 048 - Assign To AMLO on a Pending L3 From L1
       | Status          | Pending L3 From L1    |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to AMLO" on Alert Details Page
-    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l3_aml_function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation AMLO From L1"
 

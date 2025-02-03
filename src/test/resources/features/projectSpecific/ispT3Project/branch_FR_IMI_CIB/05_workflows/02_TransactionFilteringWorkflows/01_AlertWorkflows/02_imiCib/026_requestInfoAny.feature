@@ -34,6 +34,7 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
       | Information Received |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     And I assert that Alert status is "Pending"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

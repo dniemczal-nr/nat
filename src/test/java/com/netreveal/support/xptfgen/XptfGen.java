@@ -28,6 +28,7 @@ public class XptfGen {
         String envelope = FileReaderSupport.read(envelopeTemplateFile);
         assert xml != null : "xml is null";
         String result = envelope.replace("<foo></foo>", xml);
+        result = result.replace("<?xml version=\"1.0\" encoding=\"UTF-8\"?>", "");
         try (FileWriter fileWriter = new FileWriter(outputFile)) {
             fileWriter.write(result);
             return result;

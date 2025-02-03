@@ -33,6 +33,7 @@ Feature: 05 TF Alert IC Workflows - 007 - False positive on assigned TF alert
       | Other    |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "False Positive"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
 

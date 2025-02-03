@@ -29,6 +29,7 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert TF alert is last updated by "System User"
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Unlink on Linked action with a user with sufficient permissions (permission test)

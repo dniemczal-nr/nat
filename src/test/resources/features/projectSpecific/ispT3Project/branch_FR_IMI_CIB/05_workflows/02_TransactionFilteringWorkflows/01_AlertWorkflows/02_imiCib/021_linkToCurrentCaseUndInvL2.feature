@@ -39,6 +39,7 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
+    And I assert TF alert is last updated by "System User"
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   Scenario Outline: Testing Link to Existing Case action with a user with sufficient permissions (permission test)

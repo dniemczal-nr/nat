@@ -22,12 +22,18 @@ Feature: 05 TF Alert IC Workflows - 072 - Assign to AMLO on a Possible True Hit 
       | Active/Inactive | Active                   |
       | Status          | Possible True Hit L3 (M) |
     And I select the first not locked alert on All Alerts Page
+    And I remember the TF assigned to and assigned by users
     And I select key action "Assign to AMLO" on Alert Details Page
     And I verify the reasons available
       | Further investigation required |
     And I search for "0108684_tf_l3_%function_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Block Investigation AMLO"
+    And I assert TF alert assigned by not changed if was assigned
+    And I assert TF alert assigned to not changed if was assigned
+    And I assert TF alert is assigned by "System User" if was unassigned
+    And I assert TF alert is assigned to "System User" if was unassigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

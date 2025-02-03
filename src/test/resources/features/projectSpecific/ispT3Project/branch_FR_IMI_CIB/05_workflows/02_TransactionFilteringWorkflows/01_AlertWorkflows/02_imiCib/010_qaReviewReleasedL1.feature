@@ -27,6 +27,7 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
       | All |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "QA Review"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
 

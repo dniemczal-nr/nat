@@ -28,6 +28,9 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
     And I search for "0108684_tf_l2_fiuac%maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L2"
+    And I assert TF alert is assigned by "System User"
+    And I assert TF alert is assigned to "0108684_tf_l2_fiuac_ho_maker_2"
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

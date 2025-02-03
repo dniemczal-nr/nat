@@ -22,11 +22,17 @@ Feature: 05 TF Alert IC Workflows - 105 - Reopen on QA Review (WLM TF) (L3) TF a
       | Active/Inactive | Active                  |
       | Status          | QA Review (WLM TF) (L3) |
     And I select the first not locked alert on All Alerts Page
+    And I remember the TF assigned to and assigned by users
     And I select key action "Reopen" on Alert Details Page
     And I verify the reasons available
       | Suspected Match |
     And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
     Then I assert that Alert status is "Under Investigation L3 (M) (FL 2)"
+    And I assert TF alert assigned by not changed if was assigned
+    And I assert TF alert assigned to not changed if was assigned
+    And I assert TF alert is assigned by "System User" if was unassigned
+    And I assert TF alert is assigned to "System User" if was unassigned
+    And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
