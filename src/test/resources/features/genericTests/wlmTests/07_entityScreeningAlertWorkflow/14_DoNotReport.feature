@@ -3,12 +3,12 @@
 @Wlm
 @OOTB_WLM
 @WlmAlerts
-@WlmTf
-@WlmTfAlerts
+@WlmEs
+@WlmEsAlerts
 @08_UndoFail
 @QuickRegressionAlerts
 
-Feature: WLM - TS - 008 - Alert - Undo Fail key action
+Feature: WLM - ES - 008 - Alert - Undo Fail key action
 
   Background:
     Given I open NetReveal Environment

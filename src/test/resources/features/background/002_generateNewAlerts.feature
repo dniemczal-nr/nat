@@ -93,6 +93,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin |
 
   @GenerateEsAlerts
+    @WlmEsAlerts
   Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -106,15 +107,15 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users     | values                                         |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
-      | rbi-admin | GAZPROMBANK JOINT STOCK COMPANY                |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
+      | rbi-admin | FC BELSHINA BOBRUISK                           |
       | rbi-admin | CENTRAL BANK OF THE RUSSIAN FEDERATION         |
       | rbi-admin | VTB BANK PUBLIC JOINT STOCK COMPANY            |
-      | rbi-admin | PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA  |
+   #   | rbi-admin | PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA  |
       | rbi-admin | JOINT STOCK COMPANY RUSSIAN AGRICULTURAL BANK  |
       | rbi-admin | PROMSVYAZBANK PUBLIC JOINT STOCK COMPANY       |
       | rbi-admin | NATIONAL WEALTH FUND OF THE RUSSIAN FEDERATION |
@@ -124,6 +125,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | ROSSIISKAJA GAZETA                             |
       | rbi-admin | LIMITED LIABILITY COMPANY RSB-GROUP            |
       | rbi-admin | FC BELSHINA BOBRUISK                           |
+
 
 #  Scenario Outline: Generate RT REST Transaction Screening Alert
 #    When I log into NetReveal as "<users>"
