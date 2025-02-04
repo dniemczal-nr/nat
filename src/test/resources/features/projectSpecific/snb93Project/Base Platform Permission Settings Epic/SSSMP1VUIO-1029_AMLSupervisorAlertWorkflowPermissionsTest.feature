@@ -11,6 +11,26 @@ Feature: SSSMP1VUIO-1029-Test AML Supervisor Alert Workflow Permissions
   Background:
     Given I open NetReveal Environment
 
+  Scenario: Test Data Prerequisite
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I reset result view on All Alerts Page
+    And I am providing and submitting a search criteria in WLM view on All Alerts:
+      | field           | value               |
+      | Date From       | 01/05/2009          |
+      | Active/Inactive | Active              |
+    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "New" value
+    Then I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I select value: "AML Investigator Group" from dropdown list with name: "GROUP_ID"
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+
+
   Scenario Outline: Test Key Action for AML Supervisor in status Under Investigation + Release/Reject Requested
     When I log into NetReveal as "<users>"
     #Check if Request Information, Request Reject, Request Release actions are not available in Under Investigation
