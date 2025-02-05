@@ -22,5 +22,6 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                            | actionUser                          |
+      | user                            | actionUser                         |
       | aml_investigator                | SNB AML Investigator Test          |
+      | payment_ops_investigator        |                                    |

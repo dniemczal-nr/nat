@@ -35,3 +35,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Examples:
       | user                          | actionUser                  |
       | aml_investigator              | SNB AML Investigator Test   |
+      | payment_ops_investigator      |                             |

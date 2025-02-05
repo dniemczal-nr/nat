@@ -34,4 +34,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
 
     Examples:
       | user  |
-      | aml_investigator |
+      | aml_investigator         |
+      | payment_ops_investigator |
