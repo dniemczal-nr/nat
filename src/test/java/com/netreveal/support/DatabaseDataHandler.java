@@ -6,20 +6,17 @@ import com.netreveal.support.helperRecords.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
 
 public class DatabaseDataHandler {
     private static final Logger logger = LogManager.getLogger();
+    private static DatabaseDataHandler instance;
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private Utils utils = new Utils();
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.getInstance();
     private SimpleSupport simpleSupport;
-    private static DatabaseDataHandler instance;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private HashSet<Orgunit> orgunits;
 
@@ -86,20 +83,6 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putAlertCheckEntries(alertCheckEntryList);
     }
 
-    public void takeValueFromDbForStoredAlertId() {
-        String storedAlertIdentifier = scenarioDataContainer.getValue("alertId");
-        String query = "select \n"
-                      + "SNB_INFORMATION_REQUESTED_FLAG from ALERT_HEADER \n"
-                      + "where ALERT_IDENTIFIER = '{storedAlertIdentifier}'\n";
-        query = query.replace("{storedAlertIdentifier}", storedAlertIdentifier);
-        netRevealDatabase.loadQueryResultSet(query);
-
-        ArrayList<String> snbInformationRequestedFlag = netRevealDatabase.getSingleColumnValuesFromResultSet(
-                "SNB_INFORMATION_REQUESTED_FLAG");
-        List<AlertCheckEntry> alertCheckEntryList = new ArrayList<>();
-        scenarioDataContainer.putValue("snbInformationRequestedFlag", snbInformationRequestedFlag.get(0));
-    }
-
     public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
         String query = "SELECT \n"
                        + "  c.country_code as country_code,\n"
@@ -127,31 +110,33 @@ public class DatabaseDataHandler {
         String withs = "";
         withs = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? withs
                                                                           + ", alerts_with_action_in_audit_log as(\n"
-                                                                          + "        select ah.alert_key from alert_header ah\n"
-                                                                          + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                                                                          + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
+                + "        select ah.alert_key from alert_header ah\n"
+                + "        join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
+                + "        join workflow_actions wa on wa.id = wal.workflow_action_id\n"
                                                                           + "        where ww_domain_code = 'WLM_PEP'\n"
-                                                                          + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "        and wal.entity_name = 'WL AlertCheckEntry'\n"
                                                                           + "        and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionNotInAuditLog() + "%'\n"
                                                                           + "        )\n" : withs;
 
         String joins = "";
         joins = phantomAlertCheckEntry.getActionInAuditLog() != null ? joins
-                                                                       + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                                                                       + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
+                + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
+                + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
         conditions = phantomAlertCheckEntry.getAlertId() != null ? conditions + " and alert_identifier = '"
-                                                                   + phantomAlertCheckEntry.getAlertId() + "'\n" : conditions;
+                                                                   + phantomAlertCheckEntry.getAlertId() + "'\n" :
+                conditions;
         conditions = phantomAlertCheckEntry.getStatus() != null ? conditions + " and ws.name = '"
-                                                                  + phantomAlertCheckEntry.getStatus() + "'\n" : conditions;
+                                                                  + phantomAlertCheckEntry.getStatus() + "'\n" :
+                conditions;
         conditions = phantomAlertCheckEntry.getNumberOfMatches() != null ? conditions + " and wl_counts = "
                                                                            + phantomAlertCheckEntry.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionInAuditLog() != null ? conditions
-                                                                            + "and wal.entity_name = 'WL AlertCheckEntry'\n"
+                + "and wal.entity_name = 'WL AlertCheckEntry'\n"
                                                                             + "and wa.name like '%ZIC%" + phantomAlertCheckEntry.getActionInAuditLog() + "%'\n" : conditions;
         conditions = phantomAlertCheckEntry.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
-                                                                               + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
+                + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
                        + "select * from (\n"
@@ -274,43 +259,6 @@ public class DatabaseDataHandler {
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
-    public void getCountryList() {
-        netRevealDatabase.loadQueryResultSet("select * from COUNTRY");
-        ArrayList<String> countryCode = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_CODE");
-        ArrayList<String> countryName = netRevealDatabase.getSingleColumnValuesFromResultSet("COUNTRY_NAME");
-
-        for (int i = 0; i < countryCode.size(); i++) {
-            System.out.println(countryCode.get(i) + "," + countryName.get(i));
-        }
-
-        try (BufferedReader reader = new BufferedReader(new FileReader("testFiles/templates/countrylist.txt"))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                List<String> fileData = Arrays.asList(line.split(","));
-
-                boolean matchFound = false;
-                for (int i = 0; i < countryCode.size(); i++) {
-                    if (countryCode.get(i).equals(fileData.get(0)) && countryName.get(i).equals(fileData.get(1))) {
-                        System.out.println("Match found: " + countryCode.get(i) + " " + countryName.get(i));
-                        matchFound = true;
-                        break;
-                    }
-                }
-                if (!matchFound) {
-                    System.out.println("No match found for this condition");
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public ArrayList<String> getAlertHeaderSNBM() {
-        netRevealDatabase.loadQueryResultSet("select * from ALERT_HEADER");
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("WW_ORGUNIT_ID");
-    }
-
-
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {
@@ -339,7 +287,8 @@ public class DatabaseDataHandler {
                        + "and source_system = 'WLM BATCH'\n"
                        + "and lower(ah.batch_name) not like '%batchwatch%'\n"
                        + "and lower(ah.batch_name) like '%" + fullOrDelta + "%'\n"
-                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + 
+                       "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -409,7 +358,8 @@ public class DatabaseDataHandler {
                        + "where AH.subject_id in (" + inCondition + ")\n"
                        + "and source_system = 'WLM BATCH'\n"
                        + "and lower(ah.batch_name) like '%batchwatch%'\n"
-                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
+                       + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + 
+                       "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -557,22 +507,19 @@ public class DatabaseDataHandler {
         return orgunits;
     }
 
-    public HashSet<Orgunit> setOrgunits() throws SQLException {
-        String query = "select ORGUNIT_CODE,NAME,DESCRIPTION,DELETED from organization_units";
-        netRevealDatabase.loadQueryResultSet(query);
-        ResultSet resultSet = netRevealDatabase.getQueryResultSet();
-        resultSet.beforeFirst();
-        HashSet<Orgunit> orgunits = new HashSet<Orgunit>();
-        while (resultSet.next()) {
-            orgunits.add(new Orgunit(
-                            resultSet.getString("ORGUNIT_CODE"),
-                            resultSet.getString("NAME"),
-                            resultSet.getString("DESCRIPTION"),
-                            resultSet.getString("DELETED")
-                    )
-            );
-        }
-        return orgunits;
+    public boolean isListImportedLately(String listName) {
+        String queryImported = String.format(
+                "select " +
+                "case when count(1) <> '0' then 'True' else 'False' end as IS_IMPORTED " +
+                "from list_definition " +
+                "where list_definition_name = '%s' " +
+                "and import_start_timestamp > current_timestamp - 0.15 " +
+                "and import_completed_timestamp > import_start_timestamp",
+                listName);
+        boolean isImportedLately = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryImported, 
+                "IS_IMPORTED"));
+        logger.info("is imported lately: " + isImportedLately);
+        return isImportedLately;
     }
 
     public HashSet<Group> getRolesFromResults(String orgunit) throws SQLException {
@@ -600,5 +547,20 @@ public class DatabaseDataHandler {
                     resultSet.getString(4)));
         }
         return configuredGroups;
+    }
+
+    public boolean isListImportedWithErrors(String listName) {
+        String queryForError = String.format(
+                "select " +
+                "case when count(1) <> '0' then 'True' else 'False' end as ERROR " +
+                "from list_definition " +
+                "where list_definition_name = '%s' " +
+                "and import_state <> '-5'",
+                listName);
+        boolean isImportedWithErrors = Boolean.parseBoolean(executeSelectStatementAndGetSpecificColumn(queryForError,
+                "ERROR"));
+        logger.info("is imported with errors: " + isImportedWithErrors);
+        logger.info("is imported with errors: " + isImportedWithErrors);
+        return isImportedWithErrors;
     }
 }

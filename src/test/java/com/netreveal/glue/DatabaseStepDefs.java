@@ -7,13 +7,14 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.sql.SQLException;
 
 import static com.google.common.truth.Truth.*;
 
@@ -22,6 +23,7 @@ public class DatabaseStepDefs {
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+    private final Logger logger = LogManager.getLogger(this);
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -31,11 +33,6 @@ public class DatabaseStepDefs {
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler.storeExampleWlmAlertsData();
-    }
-
-    @Given("I get and store snbInformationRequestedFlag")
-    public void iGetAndStoreSnbInformationRequestedFlag() {
-        databaseDataHandler.takeValueFromDbForStoredAlertId();
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
@@ -57,7 +54,7 @@ public class DatabaseStepDefs {
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile(), testDataHandler.readLocalFile(
                         Config.getBatchwatchCustomerTestFilesPath() + File.separator
-                        + "lastBatchwatchCustomersPutDate.txt"));
+                                + "lastBatchwatchCustomersPutDate.txt"));
     }
 
     @When("I get from DB and store {string} alerts generated from remembered CUSTOMERS file after date from {string} "
@@ -177,56 +174,104 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query1 = String.format(
                 "UPDATE alert_header "
-                + "SET ww_status_id = ("
-                + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
-                + "), ww_status_code = '%1$s', "
-                + "ww_latest_action_reason_id = ("
-                + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
-                + "), WW_STATUS_ACTIVE_FLAG = '%3$s' "
-                + "where alert_key in ("
-                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                + ")", status, statusPrefix, statusActive);
+                        + "SET ww_status_id = ("
+                        + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
+                        + "), ww_status_code = '%1$s', "
+                        + "ww_latest_action_reason_id = ("
+                        + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
+                        + "), WW_STATUS_ACTIVE_FLAG = '%3$s' "
+                        + "where alert_key in ("
+                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                        + ")", status, statusPrefix, statusActive);
         databaseDataHandler.executeUpdateStatementAndCommit(query1);
 
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query2 = String.format(
                 "UPDATE WORKFLOW_WORKITEM "
-                + "SET status_id = ("
-                + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
-                + "), status_code = '%1$s', "
-                + "latest_action_reason_id = ("
-                + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
-                + ") where entity_key_num in ("
-                + "select w.entity_key_num from workflow_workitem w "
-                + "join alert_header ah on w.entity_key_num = ah.alert_key "
-                + "where ah.alert_key in ("
-                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                + ")"
-                + ") and entity_name = 'WL Alert'", status, statusPrefix);
+                        + "SET status_id = ("
+                        + "select ID from WORKFLOW_STATUSES where code = '%1$s' and deleted = 'N'"
+                        + "), status_code = '%1$s', "
+                        + "latest_action_reason_id = ("
+                        + "select ID from WORKFLOW_ACTION_REASONS where CODE = 'SRV001'"
+                        + ") where entity_key_num in ("
+                        + "select w.entity_key_num from workflow_workitem w "
+                        + "join alert_header ah on w.entity_key_num = ah.alert_key "
+                        + "where ah.alert_key in ("
+                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                        + ")"
+                        + ") and entity_name = 'WL Alert'", status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query2);
 
         databaseDataHandler = DatabaseDataHandler.getInstance();
         String query3 = String.format(
                 "update alert_reasons SET reason_outcome_id = 'R_WLM_WL_089' where alert_key in ("
-                + "select ar.alert_key from alert_reasons ar "
-                + "join alert_header ah on ar.alert_key = ah.alert_key "
-                + "where ah.alert_key in ("
-                + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
-                + ")"
-                + ")", status, statusPrefix);
+                        + "select ar.alert_key from alert_reasons ar "
+                        + "join alert_header ah on ar.alert_key = ah.alert_key "
+                        + "where ah.alert_key in ("
+                        + "select alert_key from alert_header where SUBJECT_ID like '%%NAT_W%%%2$s'"
+                        + ")"
+                        + ")", status, statusPrefix);
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
     @When("I fetch orgunits from the database")
-    public void iFetchOrgunitsFromTheDatabase() throws SQLException {
+    public void iFetchOrgunitsFromTheDatabase() {
         databaseDataHandler = DatabaseDataHandler.getInstance();
-        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.setOrgunits();
+        HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
     }
 
-    @When("I make database query for Country List")
-    public void iMakeDatabaseQuery() {
-        databaseDataHandler.getCountryList();
+    @Given("I check the number of delta screening signals from last 12 hours and store it")
+    public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                "select count(1) as SIGNALS from calendar_signal " +
+                "where signal_group_name = 'WLM Delta' " +
+                "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
     }
 
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
+          "seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
+                                                                                             String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = "select count(1) as SIGNALS from calendar_signal " +
+                       "where signal_group_name = 'WLM Delta' " +
+                       "and update_timestamp > current_timestamp - 0.5 " +
+                       "and deleted = 'Y'";
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        final int signalsIncrement = Integer.parseInt(numberOfSignals);
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+        ));
+        boolean isFinished = signals == previousSignals + signalsIncrement;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+            ));
+            isFinished = signals == previousSignals + signalsIncrement;
+        }
+        if (isFinished) {
+            logger.info("The WLM delta signals have been deleted.");
+            logger.info("Number of signals: " + signalsIncrement);
+        } else {
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
+                        " failed");
+            throw new Exception("Number of deleted WLM calendar signals has not increased.");
+        }
+    }
+
+    @Then("^The remembered customer has an open alert")
+    public void theRememberedCustomerHasAnOpenAlert() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'",
+                customerId);
+        String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        int alertCount = Integer.parseInt(results);
+        if (alertCount < 1) {
+            throw new AssertionError(String.format("Alerts not generated for the customer %s",
+                    CommonDataHolder.getInstance().getCustomerId()));
+        }
+    }
 }
