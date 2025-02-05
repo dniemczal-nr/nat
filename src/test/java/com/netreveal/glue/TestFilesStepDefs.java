@@ -1,10 +1,9 @@
 package com.netreveal.glue;
 
-import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
-import com.netreveal.support.batchgen.*;
+import com.netreveal.support.batchgen.CustomerBatchGenerator;
 import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -421,12 +420,8 @@ public class TestFilesStepDefs {
                                                                        String orgunit) {
         String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
-        try {
-            remoteServerOperations.putFileInRemoteDirectory(outputPath,
-                    Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
-        } catch (SftpException e) {
-            throw new RuntimeException(e);
-        }
+        remoteServerOperations.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
         File fileToRemove = new File(outputPath);
         fileToRemove.delete();
     }
@@ -435,4 +430,26 @@ public class TestFilesStepDefs {
     public void iDeleteTheFileFrom(String name, String filename) {
         testDataHandler.removeFileFromLocalDirectory(filename, name);
     }
+    
+    @Given("I set connection with BATCH server")
+    public void iSetConnectionWithBatchServer() {
+        remoteServerOperations.setConnection(Config.getBatchServerUserName(1), Config.getBatchServerHost(1),
+                Integer.parseInt(Config.getBatchServerPort(1)), Config.getBatchServerPrivateKeyLocalPath(1));
+    }
+
+    @Given("I set SFTP Channel connection with BATCH server")
+    public void iSetSftpChannelConnectionWithBatchServer() {
+        remoteServerOperations.setSftpChannelConnection();
+    }
+    
+    @When("^I copy file \"([^\"]*)\" into remote directory \"([^\"]*)\"$")
+    public void iCopyFileIntoRemoteDirectory(String inputFile, String outputPath) {
+        remoteServerOperations.putFileInRemoteDirectory(inputFile, outputPath);
+    }
+    
+    @When("^I create empty CCL file \"([^\"]*)\" and save it$")
+    public void iCreateAnEmptyCCLFileAndSaveIt(String filename) {
+        testDataHandler.createNewFile(".", filename, "\n");
+    }
+
 }

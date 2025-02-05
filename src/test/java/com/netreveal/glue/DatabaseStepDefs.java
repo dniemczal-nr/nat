@@ -7,6 +7,8 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.util.HashSet;
@@ -21,6 +23,7 @@ public class DatabaseStepDefs {
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = new Utils();
+    private final Logger logger = LogManager.getLogger(this);
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -216,5 +219,59 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.getInstance();
         HashSet<Orgunit> orgunitHashSet = databaseDataHandler.getOrgunits();
         CommonDataHolder.getInstance().setOrgunits(orgunitHashSet);
+    }
+
+    @Given("I check the number of delta screening signals from last 12 hours and store it")
+    public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
+        String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
+                "select count(1) as SIGNALS from calendar_signal " +
+                "where signal_group_name = 'WLM Delta' " +
+                "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
+    }
+
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
+          "seconds$")
+    public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
+                                                                                             String sSeconds) throws Exception {
+        Waits waits = new Waits();
+        int seconds = Integer.parseInt(sSeconds);
+        String query = "select count(1) as SIGNALS from calendar_signal " +
+                       "where signal_group_name = 'WLM Delta' " +
+                       "and update_timestamp > current_timestamp - 0.5 " +
+                       "and deleted = 'Y'";
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
+        final int signalsIncrement = Integer.parseInt(numberOfSignals);
+        int signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+        ));
+        boolean isFinished = signals == previousSignals + signalsIncrement;
+        for (int i = 0; i < seconds && !isFinished; i += 30) {
+            waits.waitForSeconds("30");
+            signals = Integer.parseInt(databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "SIGNALS"
+            ));
+            isFinished = signals == previousSignals + signalsIncrement;
+        }
+        if (isFinished) {
+            logger.info("The WLM delta signals have been deleted.");
+            logger.info("Number of signals: " + signalsIncrement);
+        } else {
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
+                        " failed");
+            throw new Exception("Number of deleted WLM calendar signals has not increased.");
+        }
+    }
+
+    @Then("^The remembered customer has an open alert")
+    public void theRememberedCustomerHasAnOpenAlert() {
+        databaseDataHandler = DatabaseDataHandler.getInstance();
+        String customerId = CommonDataHolder.getInstance().getCustomerId();
+        String query = String.format("select count(1) as alertCount from alert_header where subject_id = '%s'",
+                customerId);
+        String results = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "alertCount");
+        int alertCount = Integer.parseInt(results);
+        if (alertCount < 1) {
+            throw new AssertionError(String.format("Alerts not generated for the customer %s",
+                    CommonDataHolder.getInstance().getCustomerId()));
+        }
     }
 }

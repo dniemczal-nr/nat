@@ -3,6 +3,7 @@ package com.netreveal.pages;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.genai.GenAiApiOperations;
 import io.cucumber.datatable.DataTable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -173,5 +174,23 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             }
         }
         return true;
+    }
+
+    public void addNoteMalformed() {
+        String xpath = "//span[conatins(@id, 'addnotegeneric')]";
+        try {
+            WebElement addNote = driver.findElement(By.xpath(xpath));
+            addNote.click();
+        } catch (NoSuchElementException e) {
+            GenAiApiOperations ops = GenAiApiOperations.getGenAiApiOperations();
+            String pageSource = driver.getPageSource();
+            pageSource = pageSource.replaceAll("\\s", " ").replaceAll("\\n", "").replaceAll("\\t", "");
+            String mainMessage = "test";
+            String response = ops.sendMessage(mainMessage);
+            System.out.println(response);
+            xpath = response.replaceAll("`", "").replaceAll("\\n", "").replace("xpath", "").trim();
+            WebElement addNote = driver.findElement(By.xpath(xpath));
+            addNote.click();
+        }
     }
 }
