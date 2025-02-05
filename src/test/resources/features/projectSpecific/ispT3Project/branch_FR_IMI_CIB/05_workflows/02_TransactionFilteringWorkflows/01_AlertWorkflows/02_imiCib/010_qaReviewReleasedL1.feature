@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing QA Review on assigned alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,16 +23,17 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
       | Active/Inactive | Inactive              |
       | Status          | Released L1           |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "QA Review" on Alert Details Page
+    And I select key action "QA Review" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | All |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "QA Review"
     And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing QA Review action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -44,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
       | Active/Inactive | Inactive              |
       | Status          | Released L1           |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "QA Review" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "QA Review" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "QA Review"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -54,6 +56,7 @@ Feature: 05 TF Alert IC Workflows - 010 - QA Review on released L1 TF alert
       | 0108684_tf_qa_team_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform alert False positive on an Assigned Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

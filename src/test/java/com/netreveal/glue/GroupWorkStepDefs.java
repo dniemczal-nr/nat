@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.alert.OutcomePage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
+import com.netreveal.pages.alert.WlmRtAlertKeyActions;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -250,7 +251,7 @@ public class GroupWorkStepDefs {
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.openFirstNotLockedAlert();
+        allAlertsPage.openFirstNotLockedAlertFaster();
     }
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
@@ -1831,9 +1832,24 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        var holder = CommonDataHolder.getInstance();
-        holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
+        try {
+            var holder = CommonDataHolder.getInstance();
+            holder.setCurrentAlertId(alertDetailsManualPage.getAlertIdFromAlertManagement());
+        } catch (Exception e) {
+            System.err.println("Couldn't fetch alert id");
+        }
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
+    }
+
+
+    @When("I select key action {string} on Alert Details Page without remembering the alert ID")
+    public void iSelectKeyActionOnAlertDetailsPageWithoutRememberingTheAlertId(String keyAction) {
+        AlertDetailsManualPage.initAlertDetailsManualPage().selectAlertKeyActionWlm(keyAction);
+    }
+    
+    @When("I select key action {string} on Alert Details Page TF without remembering the alert ID")
+    public void iSelectKeyActionOnAlertDetailsPageTfWithoutRememberingTheAlertId(String keyAction) {
+        WlmRtAlertKeyActions.initAlertDetailsManualPage().clickKeyAction(keyAction);
     }
 
     @When("I select key action {string} on Case Details Page")

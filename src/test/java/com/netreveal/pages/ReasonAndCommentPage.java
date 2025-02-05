@@ -71,7 +71,7 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
         return writeComment("Test comment");
     }
 
-    public void submitWorkflow() {
+    public void submitWorkflowAndStayOnThisAlert() {
         try {
             stayOnThisAlert.click();
         } catch (NoSuchElementException ignored) {
@@ -98,5 +98,9 @@ public class ReasonAndCommentPage extends CommonNetRevealPage<ReasonAndCommentPa
             default -> {
             }
         }
+    }
+
+    public void submitWorkflow() {
+        saveButton.click();
     }
 }

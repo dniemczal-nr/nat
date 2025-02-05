@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Link to New Case on Possible True Hit L3 From L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,11 +23,11 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
       | Active/Inactive | Active                       |
       | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to New Case" on Alert Details Page
+    And I select key action "Link to New Case" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Doubt Present          |
       | Alert Must be Reported |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | NewCaseName           |
@@ -39,6 +40,7 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
     And I assert TF alert is last updated by "System User"
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Link to new Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -52,8 +54,8 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
       | Status          | Possible True Hit L3 From L1 |
     And I select the first not locked alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to New Case" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Link to New Case" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | NewCaseName           |
@@ -69,6 +71,7 @@ Feature: 05 TF Alert IC Workflows - 038 - Link to New Case on Possible True Hit 
       | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to New Case on an Possible True Hit L3 From L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

@@ -607,6 +607,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             counter++;
         }
     }
+    
+    public void openFirstNotLockedAlertFaster() {
+        try {
+            firstNotLockedAlert.click();
+        } catch (Exception e) {
+            utils.clickUsingJavascript(firstNotLockedAlert);
+        }
+    }
 
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";

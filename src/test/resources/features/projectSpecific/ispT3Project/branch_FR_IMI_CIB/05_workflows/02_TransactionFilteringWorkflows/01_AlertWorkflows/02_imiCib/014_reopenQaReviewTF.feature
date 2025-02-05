@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing Reopen on QA Review TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -23,10 +24,10 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
       | Status          | QA Review (WLM TF)    |
     And I select the first not locked alert on All Alerts Page
     And I remember the TF assigned to and assigned by users
-    And I select key action "Reopen" on Alert Details Page
+    And I select key action "Reopen" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Suspected Match |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert assigned to not changed if was assigned
@@ -36,6 +37,7 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing Reopen action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -48,8 +50,8 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
       | Active/Inactive | Active                |
       | Status          | QA Review (WLM TF)    |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Reopen" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Reopen" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending"
 
     Examples:
@@ -57,6 +59,7 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
       | 0108684_tf_qa_team_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform alert Reopen on a QA Review TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

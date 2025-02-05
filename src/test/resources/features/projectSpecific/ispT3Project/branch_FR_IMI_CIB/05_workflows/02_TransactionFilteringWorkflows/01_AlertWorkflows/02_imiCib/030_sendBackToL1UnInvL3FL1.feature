@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 030 - Send Back To L1 on an Under Investigat
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Send Back To L1 on an Under Investigation L3 From L1 TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,16 +23,17 @@ Feature: 05 TF Alert IC Workflows - 030 - Send Back To L1 on an Under Investigat
       | Active/Inactive | Active                         |
       | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Send back to L1" on Alert Details Page
+    And I select key action "Send back to L1" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | No Match |
       | Other    |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Assigned"
     And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Send Back To L1 on an Under Investigation L3 From L1 alert with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -44,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 030 - Send Back To L1 on an Under Investigat
       | Active/Inactive | Active                         |
       | Status          | Under Investigation L3 From L1 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Send back to L1" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Send back to L1" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Assigned"
 
     Examples:
@@ -53,6 +55,7 @@ Feature: 05 TF Alert IC Workflows - 030 - Send Back To L1 on an Under Investigat
       | 0108684_tf_l1_local_aml_officer_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform Send Back to L1 on an Under Investigation L3 From L1 TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Unlink on Linked TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,16 +23,17 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
       | Active/Inactive | Active                |
       | Status          | Linked                |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
+    And I select key action "Unlink" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Irrelevant Re-groupment     |
       | Creation of a Specific Case |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I assert TF alert is last updated by "System User"
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Unlink on Linked action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -44,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
       | Active/Inactive | Active                |
       | Status          | Linked                |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Unlink" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Unlink" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L2"
 
     Examples:
@@ -53,6 +55,7 @@ Feature: 05 TF Alert IC Workflows - 025 - Unlink on Linked TF alert
       | 0108684_tf_l2_fiuac_ho_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform Unlink on a Linked TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

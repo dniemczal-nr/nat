@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario: Testing Assign to L3 on Block Proposed L2 (M) TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,11 +23,11 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | Active/Inactive | Active                |
       | Status          | Block Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign to L3" on Alert Details Page
+    And I select key action "Assign to L3" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l3%aml_function_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Block Investigation L3"
     And I assert TF alert is assigned to "0108684_tf_l3_aml_function_2"
     And I assert TF alert is last updated by "System User"
@@ -34,6 +35,7 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Testing Assign to L3 on a Block Proposed L2 (M) alert with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -46,9 +48,9 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | Active/Inactive | Active                |
       | Status          | Block Proposed L2 (M) |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign to L3" on Alert Details Page
+    And I select key action "Assign to L3" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l3%aml_function_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Block Investigation L3"
 
     Examples:
@@ -57,6 +59,7 @@ Feature: 05 TF Alert IC Workflows - 060 - Assign to L3 on a Block Proposed L2 (M
       | 0108684_tf_l3_aml_function_1     |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Checking if user without enough permissions cannot Assign to L3 a Block Proposed L2 (M) TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

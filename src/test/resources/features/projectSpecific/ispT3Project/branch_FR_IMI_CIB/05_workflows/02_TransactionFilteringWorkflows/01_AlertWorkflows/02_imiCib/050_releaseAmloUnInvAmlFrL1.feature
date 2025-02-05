@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario: Testing Release AMLO on Under Investigation AMLO From L1 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -28,11 +29,11 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
-    And I select key action "Release AMLO" on Alert Details Page
+    And I select key action "Release AMLO" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Match Closed as False Positive and Excluded |
       | Match Closed as False Positive              |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Released AMLO"
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert assigned to not changed if was assigned
@@ -42,6 +43,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Testing Release AMLO on Under Investigation AMLO From L1 action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -59,8 +61,8 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
     And I select "(01)" as Outcome in Outcome Window on Alert Details Page
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
-    And I select key action "Release AMLO" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Release AMLO" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Released AMLO"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -69,6 +71,7 @@ Feature: 05 TF Alert IC Workflows - 050 - Release AMLO on Under Investigation AM
       | 0108684_tf_l3_aml_function_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_02
   Scenario Outline: Checking if user without enough permissions cannot perform alert Release AMLO on an Under Investigation AMLO From L1 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

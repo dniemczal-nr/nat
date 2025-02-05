@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 067 - Investigate on L3 on To Be Escalated T
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario: Testing Investigate on L3 on To Be Escalated To L3 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,15 +23,16 @@ Feature: 05 TF Alert IC Workflows - 067 - Investigate on L3 on To Be Escalated T
       | Active/Inactive | Active                |
       | Status          | To Be Escalated To L3 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Investigate on L3" on Alert Details Page
+    And I select key action "Investigate on L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | To be investigated |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L3 (M) (FL 2)"
     And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Testing Investigate on L3 on To Be Escalated To L3 alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -43,8 +45,8 @@ Feature: 05 TF Alert IC Workflows - 067 - Investigate on L3 on To Be Escalated T
       | Active/Inactive | Active                |
       | Status          | To Be Escalated To L3 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Investigate on L3" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "Investigate on L3" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L3 (M) (FL 2)"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -53,6 +55,7 @@ Feature: 05 TF Alert IC Workflows - 067 - Investigate on L3 on To Be Escalated T
       | 0108684_tf_l1_local_aml_officer_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Checking if user without enough permissions cannot perform Investigate on L3 on an To Be Escalated To L3 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

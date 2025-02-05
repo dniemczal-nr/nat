@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario: Testing Assign on Pending TF alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,11 +23,11 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Active/Inactive | Active                |
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
+    And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Investigation required |
     And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert is assigned by "System User"
     And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
@@ -34,6 +35,7 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario Outline: Testing Assign on active alerts with a user with sufficient permissions (initial status test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -46,9 +48,9 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Active/Inactive | Active                |
       | Status          | <status>              |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
+    And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "<status>"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -89,6 +91,7 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | 0108684_tf_qa_team_1                      | Pending RFI                       |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario Outline: Checking if user with enough permissions cannot perform Request Information on an inactive TF Alert (initial status test, negative)
     When I log in as "0108684_tf_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -119,6 +122,7 @@ Feature: 05 TF Alert IC Workflows - 090 - Assign on any active TF alert
       | Blocked and Freezed L3      |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_05
   Scenario Outline: Checking if user without enough permissions cannot perform Request Info on a Pending TF Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

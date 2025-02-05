@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Prepare the case to be linked (transaction filtering)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -25,6 +26,7 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing Link to Existing Case on Under Investigation L2 alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -37,18 +39,19 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | Active/Inactive | Active                 |
       | Status          | Under Investiagtion L2 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
     And I verify the reasons available
       | Regrouping of Alerts |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
     And I assert TF alert is last updated by "System User"
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing Link to Existing Case action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -61,10 +64,10 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
       | Active/Inactive | Active                 |
       | Status          | Under Investigation L2 |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Case" on Alert Details Page TF without remembering the alert ID
     And I am searching for all Cases in status "Under Investigation L2" and type "Transaction Filtering" on All Cases Page
     And I select the first available case on search for cases worfkflow screen
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
@@ -75,6 +78,7 @@ Feature: 05 TF Alert IC Workflows - 020 - Link to Existing Case on Under Investi
 
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform alert Link to Existing case on an Under Investigation L2 Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 069 - False positive L3 on Under Investigati
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario: Testing False positive L3 on Under Investigation L3 (M) (FL 2) alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,16 +23,17 @@ Feature: 05 TF Alert IC Workflows - 069 - False positive L3 on Under Investigati
       | Active/Inactive | Active                            |
       | Status          | Under Investigation L3 (M) (FL 2) |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "False positive L3" on Alert Details Page
+    And I select key action "False positive L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | No Match |
       | Other    |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "False Positive L3 (M) (FL 2)"
     And I assert TF alert is last updated by "System User"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Testing False positive L3 on Under Investigation L3 (M) (FL 2) alert action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -44,8 +46,8 @@ Feature: 05 TF Alert IC Workflows - 069 - False positive L3 on Under Investigati
       | Active/Inactive | Active                            |
       | Status          | Under Investigation L3 (M) (FL 2) |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "False positive L3" on Alert Details Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I select key action "False positive L3" on Alert Details Page TF without remembering the alert ID
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "False Positive L3 (M) (FL 2)"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -54,6 +56,7 @@ Feature: 05 TF Alert IC Workflows - 069 - False positive L3 on Under Investigati
       | 0108684_tf_l1_local_aml_officer_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_03
   Scenario Outline: Checking if user without enough permissions cannot perform False positive L3 on an Under Investigation L3 (M) (FL 2) Alert (permission test, negative)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

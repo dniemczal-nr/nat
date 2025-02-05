@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Checking if user with permissions can assign an Alert (key action)
     When I log in as "0108684_tf_l1_analyst_maker_1" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
@@ -24,7 +25,7 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
     And I search for "0108684_tf_l1_analyst_maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page

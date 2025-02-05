@@ -39,7 +39,9 @@
 		<CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
 	</AppHdr>
 	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<foo></foo>
+        <FIToFICstmrCdtTrf>
+            <foo></foo>
+        </FIToFICstmrCdtTrf>
 	</Document>
 </Body> ]]>  
 </Data>

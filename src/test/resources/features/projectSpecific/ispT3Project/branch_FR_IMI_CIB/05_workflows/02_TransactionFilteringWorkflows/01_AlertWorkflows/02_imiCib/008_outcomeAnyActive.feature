@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing outcome evaluation on any active status alert as admin (permissionless)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -35,6 +36,7 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing the Outcome action workflow for users with permissions on various active statuses (permission and initial status test)
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page

@@ -1,78 +1,112 @@
 package com.netreveal.glue;
 
-import static com.google.common.truth.Truth.assertThat;
-
-import com.netreveal.pages.alert.WlmRtAlertDetailsSwiftEimInt;
+import com.netreveal.pages.alert.WlmRtAlertDetailsSwiftEimIntDetailsSection;
+import com.netreveal.pages.alert.WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection;
 import com.netreveal.support.CommonDataHolder;
-
+import com.netreveal.support.helperRecords.AuditLogEntry;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.util.List;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class TfAlertsStepDefs {
-    private WlmRtAlertDetailsSwiftEimInt wlmRtAlertDetailsSwiftEimInt;
+    private final Logger logger = LogManager.getLogger();
+    private WlmRtAlertDetailsSwiftEimIntDetailsSection wlmRtAlertDetailsSwiftEimInt;
     private CommonDataHolder commonDataHolder;
 
     @When("I remember the TF assigned to and assigned by users")
     public void iRememberTheTfAssignedToAndAssignedByUsers() {
-        wlmRtAlertDetailsSwiftEimInt = new WlmRtAlertDetailsSwiftEimInt();
+        wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
         commonDataHolder = CommonDataHolder.getInstance();
         commonDataHolder.setAssignedByUser(wlmRtAlertDetailsSwiftEimInt.getAssignedBy());
         commonDataHolder.setAssignedToUser(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
     }
 
     /** The following methods are broken into atomic chunks, not to go into too many variations. */
-    /** TF ALERT DETAILS ASSERTIONS BEGIN */
-    @Then("I assert TF alert is assigned to \"([^\"]*)\"")
+    /**
+     * TF ALERT DETAILS ASSERTIONS BEGIN
+     */
+    @Then("^I assert TF alert is assigned to \"([^\"]*)\"$")
     public void iAssertTfAlertIsAssignedTo(String assignedTo) {
+        wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
         assertThat(assignedTo).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
     }
 
-    @Then("I assert TF alert is last updated by \"([^\"]*)\"")
+    @Then("^I assert TF alert is last updated by \"([^\"]*)\"$")
     public void iAssertTfAlertIsLastUpdatedBy(String lastUpdatedBy) {
+        wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
         assertThat(lastUpdatedBy).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
     }
 
-    @Then("I assert TF alert is assigned by \"([^\"]*)\"")
+    @Then("^I assert TF alert is assigned by \"([^\"]*)\"$")
     public void iAssertTfAlertIsAssignedBy(String assignedBy) {
+        wlmRtAlertDetailsSwiftEimInt = WlmRtAlertDetailsSwiftEimIntDetailsSection.initAlertDetailsManualPage();
         assertThat(assignedBy).isEqualTo(wlmRtAlertDetailsSwiftEimInt.getAssignedTo());
     }
 
-    @Then("I assert TF alert is assigned to \"([^\"]*)\" if was unassigned")
+    @Then("^I assert TF alert is assigned to \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedToIfWasUnassigned(String assignedTo) {
         if (commonDataHolder.getAssignedToUser().isEmpty()) {
             iAssertTfAlertIsAssignedTo(assignedTo);
         }
     }
 
-    @Then("I assert TF alert is assigned by \"([^\"]*)\" if was unassigned")
+    @Then("^I assert TF alert is assigned by \"([^\"]*)\" if was unassigned$")
     public void iAssertTfAlertIsAssignedByIfWasUnassigned(String assignedBy) {
         if (commonDataHolder.getAssignedByUser().isEmpty()) {
             iAssertTfAlertIsAssignedBy(assignedBy);
         }
     }
 
-    @Then("I assert TF alert assigned to not changed if was assigned")
+    @Then("^I assert TF alert assigned to not changed if was assigned$")
     public void iAssertTfAlertAssignedToNotChangedIfWasAssigned() {
         if (!commonDataHolder.getAssignedToUser().isEmpty()) {
             iAssertTfAlertIsAssignedTo(commonDataHolder.getAssignedToUser());
         }
     }
 
-    @Then("I assert TF alert assigned by not changed if was assigned")
+    @Then("^I assert TF alert assigned by not changed if was assigned$")
     public void iAssertTfAlertAssignedByNotChangedIfWasAssigned() {
         if (!commonDataHolder.getAssignedByUser().isEmpty()) {
             iAssertTfAlertIsAssignedBy(commonDataHolder.getAssignedByUser());
         }
     }
 
-    @Then("I assert TF alert assigned to not changed")
+    @Then("^I assert TF alert assigned to not changed$")
     public void iAssertTfAlertAssignedToNotChanged() {
         iAssertTfAlertIsAssignedTo(commonDataHolder.getAssignedToUser());
     }
 
-    @Then("I assert TF alert assigned by not changed")
+    @Then("^I assert TF alert assigned by not changed$")
     public void iAssertTfAlertAssignedByNotChanged() {
         iAssertTfAlertIsAssignedBy(commonDataHolder.getAssignedByUser());
+    }
+
+    @Then("I assert audit log contains the following entries")
+    public void iAssertAuditLogContainsTheFollowingEntries(List<String> expectedEntry) {
+        // expectedEntry will contain the comment, action, performedBy, from status, to status and
+        // reason.
+        // The order of the entries is important.
+        // Reason is actually not mandatory, so can be empty.
+        AuditLogEntry[] actualEntries =
+                WlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection
+                        .initWlmTfRtAlDetSwiftEimIntMatchFileAuditNoteEmailSection()
+                        .getAuditLogEntries();
+
+        boolean isEqual = false;
+        for (int i = 0; i < expectedEntry.size() && !isEqual; i++) {
+            logger.info("Current entry: {}", actualEntries[i]);
+            isEqual = actualEntries[i].comment().contains(expectedEntry.get(0));
+            isEqual = isEqual && actualEntries[i].action().contains(expectedEntry.get(1));
+            isEqual = isEqual && actualEntries[i].performedBy().contains(expectedEntry.get(2));
+            isEqual = isEqual && actualEntries[i].fromStatus().contains(expectedEntry.get(3));
+            isEqual = isEqual && actualEntries[i].toStatus().contains(expectedEntry.get(4));
+            isEqual = isEqual && actualEntries[i].reason().contains(expectedEntry.get(5));
+        }
     }
     /** TF ALERT DETAILS ASSERTIONS END */
 }

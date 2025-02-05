@@ -10,6 +10,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_smoke
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+  @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Testing Assign to L1 supervisor action with an admin user (more detailed workflow test)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -22,11 +23,11 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | Active/Inactive | Active                |
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign to L1 supervisor" on Alert Details Page
+    And I select key action "Assign to L1 supervisor" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be reviewed by supervisor |
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert TF alert is assigned by "0108684_tf_l1_supervisor_2"
     And I assert TF alert is assigned to "System User"
@@ -34,6 +35,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Testing Assign to L1 supervisor action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -46,9 +48,9 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | Active/Inactive | Active                |
       | Status          | Pending               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Assign" on Alert Details Page
+    And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
     And I search for "0108684_tf_l1_%rvisor_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason and hit save on Reason and Comment screen not providing reason
+    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Under Investigation L1"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
@@ -57,6 +59,7 @@ Feature: 05 TF Alert IC Workflows - 017 - Assign to L1 supervisor a Pending TF a
       | 0108684_tf_l1_supervisor_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
+    @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario Outline: Checking if user without enough permissions cannot perform Assign to L1 Supervisor on Pending alert
     When I log in as "<user>" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
