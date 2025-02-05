@@ -79,12 +79,16 @@ public class TestDataHandler {
             for (File file : files) {
                 if (file.isFile()) {
                     String fileName = file.getName();
-                    int underscoreIndex = fileName.indexOf('_');
+                    int dotIndex = fileName.lastIndexOf('.');
 
-                    if (underscoreIndex != -1) {
-                        String newFileName = fileName.substring(0, underscoreIndex + 1)
-                                + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
-                                + fileName.substring(underscoreIndex + 1);
+                    if (dotIndex != -1) {
+                        // Extract the base name and extension
+                        String baseName = fileName.substring(0, dotIndex);
+                        String extension = fileName.substring(dotIndex);
+
+                        // Construct the new file name
+                        String newFileName = baseName + scenarioDataContainer.getValue("envelopEndofdayPlusOne")
+                                + extension;
 
                         Path source = file.toPath();
                         Path destination = new File(directory, newFileName).toPath();
