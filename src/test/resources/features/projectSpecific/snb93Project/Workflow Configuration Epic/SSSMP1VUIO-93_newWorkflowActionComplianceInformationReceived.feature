@@ -10,7 +10,7 @@ Feature: SSSMP1VUIO-93-Workflow Action Compliance Information Received (from Inf
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify WFA Escalation Requested (from No Response) works as expected
+  Scenario Outline: Verify WFA Compliance Information Received (from Information Requested) works as expected
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
