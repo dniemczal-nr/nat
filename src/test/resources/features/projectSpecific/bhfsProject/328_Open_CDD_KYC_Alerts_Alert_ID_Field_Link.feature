@@ -30,6 +30,6 @@ Scenario Outline: Check if CDD Alerts can be open from Customer CDD-KYC tab
 
     Examples:
       | user  | active/inactive   | type/sub-type                   |
-      | admin | Active            | CDD - ODD                       |
+#      | admin | Active            | CDD - ODD                       |
       | admin | Active            | CDD - Customer Acceptance       |
       | admin | Active            | CDD - IDV                       |

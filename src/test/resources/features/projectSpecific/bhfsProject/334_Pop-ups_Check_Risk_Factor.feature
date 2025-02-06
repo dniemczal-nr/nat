@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@334_Pop-ups_Check_Risk_Factor"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @334_Pop-ups_Check_Risk_Factor

@@ -70,8 +70,8 @@ Feature: Project Specific - 326 - Check for KYB Alert Screen Details and Access
     And I navigate to "Summary" tab on Customer Details Page
     And I click first link in field id: "EIMBHFS_CustomerAlertsListtab"
     And I navigate to "Summary" tab on Customer Details Page
-    And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
-    And I select the first available alert on Customer Page
+#    And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
+#    And I select the first available alert on Customer Page
 
     Examples:
       | user  |

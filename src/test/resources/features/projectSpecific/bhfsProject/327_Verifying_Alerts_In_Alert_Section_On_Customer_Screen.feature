@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@327_Verifying_Alerts_In_Alert_Section_On_Customer_Screen"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @327_Verifying_Alerts_In_Alert_Section_On_Customer_Screen

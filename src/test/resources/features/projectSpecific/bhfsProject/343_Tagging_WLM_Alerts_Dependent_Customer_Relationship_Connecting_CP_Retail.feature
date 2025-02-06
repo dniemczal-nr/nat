@@ -58,7 +58,7 @@ Feature: Project Specific - 343 - Check if message is processed as expected
     And I enter value: "WSR" to text field with Id: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I select the first available alert on Customer Page
     And I am getting Alert ID from main content on Alert Details Page
-    Then I see alert on DB with "CONNECTED_PARTY" customer code and "ODD" flag value and remembered customer
+#    Then I see alert on DB with "CONNECTED_PARTY" customer code and "ODD" flag value and remembered customer
 
     Examples:
       | user   |

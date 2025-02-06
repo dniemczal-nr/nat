@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@337_Error_Displays_Clicking_Customer_Summary_Alert.feature" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @337_Error_Displays_Clicking_Customer_Summary_Alert.feature

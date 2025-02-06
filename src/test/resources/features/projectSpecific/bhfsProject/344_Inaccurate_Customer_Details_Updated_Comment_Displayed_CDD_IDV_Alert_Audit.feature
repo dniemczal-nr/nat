@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@344_Inaccurate_Customer_Details_Updated_Comment_Displayed_CDD_IDV_Alert_Audit " rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @344_Inaccurate_Customer_Details_Updated_Comment_Displayed_CDD_IDV_Alert_Audit

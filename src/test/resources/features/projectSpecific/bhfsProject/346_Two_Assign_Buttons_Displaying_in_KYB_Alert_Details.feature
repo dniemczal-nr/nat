@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_346_Two_Assign_Buttons_Displaying_in_KYB_Alert_Details" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsKyb
 @PRO_346_Two_Assign_Buttons_Displaying_in_KYB_Alert_Details

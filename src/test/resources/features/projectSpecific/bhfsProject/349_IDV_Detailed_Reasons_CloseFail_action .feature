@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@349_IDV_Detailed_Reasons_CloseFail_action" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @349_IDV_Detailed_Reasons_CloseFail_action
