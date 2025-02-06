@@ -32,3 +32,4 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Examples:
       | user  |
       | aml_investigator |
+      | aml_supervisor |

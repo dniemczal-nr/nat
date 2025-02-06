@@ -35,3 +35,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Examples:
       | user  |
       | aml_investigator |
+      | aml_supervisor |

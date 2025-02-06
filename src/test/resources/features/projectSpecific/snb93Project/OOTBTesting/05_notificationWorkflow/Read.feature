@@ -22,3 +22,4 @@ Feature:  Permissions - 181 - Notifications - Read
     Examples:
       | user              |
       | aml_investigator |
+      | aml_supervisor |

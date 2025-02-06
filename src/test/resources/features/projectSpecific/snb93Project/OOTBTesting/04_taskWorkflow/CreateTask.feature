@@ -29,3 +29,4 @@ Feature:  OOTB - Tasks - Create Task
     Examples:
       | user              |
       | aml_investigator  |
+      | aml_supervisor  |

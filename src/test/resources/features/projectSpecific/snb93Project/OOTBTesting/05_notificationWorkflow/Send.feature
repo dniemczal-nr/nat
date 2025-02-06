@@ -24,3 +24,4 @@ Feature:  Permissions - 180 - Notifications - Send
     Examples:
       | user                            | actionUser                          |
       | aml_investigator                | SNB AML Investigator Test          |
+      | aml_supervisor                | SNB AML Supervisor Test          |
