@@ -24,8 +24,8 @@ Feature: Project Specific - 395 - EDD - EDD Incomplete - Recommend to Reject
       | Type/Sub-Type        | CDD - ODD        |
       | Status               | EDD Under Review |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Recommend to Reject" on Alert Details Page
-    And I select user "l3" to whom the Case will be assigned on Case Details Page
+    When I select key action "EDD Incomplete - Recommend to Reject" on Alert Details Page
+    And I select user "l5" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 #    When I click on Audit button on Case Details Page
