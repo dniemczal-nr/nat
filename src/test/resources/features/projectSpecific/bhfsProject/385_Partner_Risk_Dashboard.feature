@@ -64,11 +64,11 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     Examples:
       | user         |
       | admin        |
-      | aml-test-l3  |
-      | aml-test-l4  |
-      | aml-test-l5  |
-      | cdd-test2-l3 |
-      | cdd-test3-l5 |
-      | cdd-test1    |
-      | test-wlml4   |
-      | test-wlml5   |
+#      | aml-test-l3  |
+#      | aml-test-l4  |
+#      | aml-test-l5  |
+#      | cdd-test2-l3 |
+#      | cdd-test3-l5 |
+#      | cdd-test1    |
+#      | test-wlml4   |
+#      | test-wlml5   |

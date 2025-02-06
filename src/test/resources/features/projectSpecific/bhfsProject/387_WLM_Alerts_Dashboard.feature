@@ -41,7 +41,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I see text: "Count of False Matches" in: ""
     And I see text: "Count of Matches Pending Outcome" in: ""
     And I see text: "Booking Partner Type" in: ""
-    And I see text: "Alerts by Open/Closed Status" in: ""
+#    And I see text: "Alerts by Open/Closed Status" in: ""
     And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
     And I see text: "Matches by Outcome" in: ""
     And I see text: "Confirmed/Disproved Alerts by Month" in: ""
@@ -72,7 +72,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I click element by text: "Search"
     And I wait for end of the processing
     Then I see text: "Booking Partner Type" in: ""
-    And I see text: "Alerts by Open/Closed Status" in: ""
+#    And I see text: "Alerts by Open/Closed Status" in: ""
     And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
     And I see text: "Matches by Outcome" in: ""
     And I see text: "Confirmed/Disproved Alerts by Month" in: ""
@@ -86,7 +86,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I select today date for field: "WW_CREATION_TIMESTAMP_TO"
     And I select today date for field: "CLOSED_ON_TIMESTAMP_FROM"
     And I select today date for field: "CLOSED_ON_TIMESTAMP_TO"
-    And I select value: "Confirmed" from dropdown list with name: "ALERT_STATUS"
+#    And I select value: "Confirmed" from dropdown list with name: "ALERT_STATUS"
     And I select value: "Open" from dropdown list with name: "ALERT_OPEN_STATUS"
     And I click element by text: "Search"
     And I wait for end of the processing

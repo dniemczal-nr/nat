@@ -7,7 +7,7 @@
 @BHFS-4856
 @screenshot
 
-Feature: Project Specific - 377 - Check alert in DB after creation and Assign to me
+Feature: Project Specific - 378 - Check alert in DB after creation and Assign to me
 
   Background:
     Given I open NetReveal Environment
