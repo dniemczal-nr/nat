@@ -121,14 +121,6 @@ public class DatabaseStepDefs {
                 .isAtLeast(1);
     }
 
-    @When("I sum customers contributions")
-    public void iSumCustomersContributions(String scenarioName,
-                                                                                   String scenarioVariant) {
-        //v_sm_transactions table
-        assertThat(databaseDataHandler.getTransactionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isAtLeast(1);
-    }
-
     @Then("I assert that alert is generated for scenario name {string} with variant {string} and customer")
     public void iAssertThatAlertIsGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
                                                                                  String scenarioVariant) {
