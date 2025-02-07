@@ -22,4 +22,4 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Examples:
       | user             |
       | aml_investigator |
-      | aml_supervisor |
+      | aml_supervisor   |

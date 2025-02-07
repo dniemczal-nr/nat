@@ -33,6 +33,6 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Then I assert that task is deleted on Overdue Task Page
 
     Examples:
-      | user  |
+      | user             |
       | aml_investigator |
-      | aml_supervisor |
+      | aml_supervisor   |
