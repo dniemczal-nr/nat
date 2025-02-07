@@ -11,7 +11,7 @@ Feature: Test for CDD detection
   # - test steps to download current configuration
   # - GenAI -  analyse risk model and configuration
   # - Check if detection is performed currently - db query?
-  
+
   @Metro_Background
     @MetroBatchLoading_Detection_CDD
     @Metro_CleaningBatchLocalDirectory
@@ -43,3 +43,8 @@ Feature: Test for CDD detection
     Examples:
       | directory     |
       | detection/cdd |
+
+  @test1
+  Scenario: Check if customer was hitted under correct check and contribution
+    Then I assert that customer was hitted by correct check name and has correct contribution with using CddDetection.csv file
+

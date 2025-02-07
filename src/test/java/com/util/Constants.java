@@ -116,6 +116,8 @@ public class Constants {
     public static final String sSqlQueriesFolderPath = sTestDataFolderPath + "/sqlQueries";
     public static final String sBatchTestFilesFolderPath = sTestDataFolderPath + "/batch";
     public static final String sBatchwatchTestFilesFolderPath = sTestDataFolderPath + "/batchwatch";
+
+    public static final String sDetectionTestFilesFolderPath = sTestDataFolderPath + "/detection";
     public static final String sDownloadDirectory = System.getProperty("user.dir") + File.separator + "envFiles"
             + File.separator + "browser"  + File.separator + "tmp" + File.separator + "downloads";
 

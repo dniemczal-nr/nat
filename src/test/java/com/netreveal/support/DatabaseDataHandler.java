@@ -3,9 +3,16 @@ package com.netreveal.support;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 import com.netreveal.support.helperRecords.*;
+import com.util.Config;
+import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -571,6 +578,67 @@ public class DatabaseDataHandler {
                 + "where v.source_txn_unique_id like '%s'", whereVariable);
         netRevealDatabase.loadQueryResultSet(query);
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
+    public int getCustomersCddContributions(String customerId) {
+        String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("sum").get(0));
+    }
+
+    public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
+        String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        try {
+            return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("contribution")
+                    .get(0));
+        } catch (IndexOutOfBoundsException e) {
+            return -1;
+        }
+    }
+
+    public void compareCustomerCddContributionUsingCddDetectionCsvFile() throws IOException {
+        List<String> errorMessages = new ArrayList<>();
+        String errorMessage;
+        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
+                + File.separator  + "CddDetection.csv"));
+        String line;
+        // Read and ignore header line
+        br.readLine();
+
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+
+            if (values.length < 3) {
+                continue; // skip if the line does not have enough values
+            }
+
+            String customerId = values[0].replaceAll("\"", "").trim();
+            String checkName = values[1].replaceAll("\"", "").trim();
+            int expectedContribution = Integer.parseInt(values[2].replaceAll("\"", "").trim());
+
+            int actualContribution = getCustomerCddContributionForDesiredCheckName(customerId, checkName);
+
+            // Compare the actual result from the database with the expected contribution from CSV
+            if (actualContribution == expectedContribution) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (actualContribution == -1) {
+                errorMessage = "No entry in database for: " + customerId + ", checkName: " + checkName;
+                errorMessages.add(errorMessage);
+                Log.info(errorMessage);
+            } else {
+                errorMessage = "Mismatch for customerId: " + customerId + ", checkName: " + checkName
+                        + ". Expected: " + expectedContribution + ", Actual: " + actualContribution;
+                errorMessages.add(errorMessage);
+                Log.info(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            Assert.fail("There were mismatches found:\n" + String.join("\n", errorMessages));
+        }
     }
 
     public int getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
