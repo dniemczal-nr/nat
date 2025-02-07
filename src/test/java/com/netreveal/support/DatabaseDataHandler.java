@@ -601,8 +601,8 @@ public class DatabaseDataHandler {
     }
 
     public void compareCustomerCddContributionUsingCddDetectionCsvFile() throws IOException {
-        List<String> errorMessages = new ArrayList<>();
-        String errorMessage;
+        List<String[]> errorMessages = new ArrayList<>();
+        //String errorMessage;
         BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
                 + File.separator  + "CddDetection.csv"));
         String line;
@@ -623,21 +623,42 @@ public class DatabaseDataHandler {
             int actualContribution = getCustomerCddContributionForDesiredCheckName(customerId, checkName);
 
             // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
             if (actualContribution == expectedContribution) {
                 Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
             } else if (actualContribution == -1) {
-                errorMessage = "No entry in database for: " + customerId + ", checkName: " + checkName;
-                errorMessages.add(errorMessage);
-                Log.info(errorMessage);
+                reason = "No customer in db";
             } else {
-                errorMessage = "Mismatch for customerId: " + customerId + ", checkName: " + checkName
-                        + ". Expected: " + expectedContribution + ", Actual: " + actualContribution;
+                reason = "Expected and actual contributions are not equal";
+            }
+            String[] errorMessage = new String[] {
+                    customerId,
+                    checkName,
+                    String.valueOf(expectedContribution),
+                    String.valueOf(actualContribution),
+                    reason
+            };
+            if (!(actualContribution == expectedContribution)) {
                 errorMessages.add(errorMessage);
-                Log.info(errorMessage);
             }
         }
         if (!errorMessages.isEmpty()) {
-            Assert.fail("There were mismatches found:\n" + String.join("\n", errorMessages));
+            StringBuilder report = new StringBuilder();
+            String format = "| %-30s | %-20s | %-10s | %-10s | %-30s |%n";
+            String headerFormat = "+--------------------------------+----------------------+------------+------------+"
+                    + "--------------------------------+%n";
+
+            report.append(String.format(headerFormat));
+            report.append("| customerId                     | checkName            | Expected   | Actual     "
+                    + "| Reason                         |%n");
+            report.append(String.format(headerFormat));
+
+            for (String[] error : errorMessages) {
+                report.append(String.format(format, error[0], error[1], error[2], error[3], error[4]));
+            }
+
+            report.append(String.format(headerFormat));
+            Assert.fail("There were mismatches found: \n" + report.toString());
         }
     }
 
