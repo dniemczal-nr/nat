@@ -184,6 +184,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
 
+    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_NAME')]")
+    private WebElement linkedSubjectNameInput;
+
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
 
@@ -412,6 +415,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(value);
+                        break;
+                    case "Subject Name":
+                        waits.waitForElementVisibility(linkedSubjectNameInput);
+                        linkedSubjectNameInput.clear();
+                        linkedSubjectNameInput.sendKeys(value);
                         break;
                     case "Customer Pep Status":
                         waits.waitForElementVisibility(customerPepStatusDropDown);
@@ -1048,6 +1056,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void searchRememberedAlert() {
         resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
         clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
@@ -1120,6 +1129,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
                 } else if (isNotLockedAndReadyToAssign) {
                     getAlertId(i);
+
+                    waits.waitForProcessingToFinish(processingTable);
                     waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMeHyperlink));
                     found = true;
                     break;

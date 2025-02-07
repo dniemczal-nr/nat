@@ -14,13 +14,13 @@ Feature: SNBV8-2028 Fix audit logs to reflect PEP type
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field               | value          |
-      | Type/Sub-Type       | Operations WLM |
-      | Date From           | 01/01/2000     |
-      | Assignment Status   | Unassigned     |
-      | Active/Inactive     | Active         |
-      | Status              | New            |
-      | Customer Pep Status | No             |
+      | field             | value          |
+      | Type/Sub-Type     | Operations WLM |
+      | Date From         | 01/01/2000     |
+      | Assignment Status | Unassigned     |
+      | Subject Name      | George Adamson |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
     And I will remember First Available Alert Id on All Alerts Page
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
@@ -75,21 +75,21 @@ Feature: SNBV8-2028 Fix audit logs to reflect PEP type
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field               | value      |
-      | Type/Sub-Type       | SSU WLM    |
-      | Date From           | 01/01/2000 |
-      | Assignment Status   | Unassigned |
-      | Active/Inactive     | Active     |
-      | Status              | New        |
-      | Customer Pep Status | No         |
+      | field             | value          |
+      | Date From         | 01/01/2000     |
+      | Assignment Status | Unassigned     |
+      | Subject Name      | Brooke Holland |
+      | Active/Inactive   | Active         |
+      | Status            | New            |
+      | Type/Sub-Type     | SSU WLM        |
     And I will remember First Available Alert Id on All Alerts Page
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
     And I search and select for "<assignToUser>" user in "<group>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
-    When I get Alert ID from main content on WLM Alert Details Page
     Then I logout
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
@@ -118,22 +118,22 @@ Feature: SNBV8-2028 Fix audit logs to reflect PEP type
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Watch List Manager" on All Alerts Page
+    And I am clearing search criteria on All Alerts Page
     And I am providing and submitting a search criteria on All Alerts:
-      | field               | value      |
-      | Type/Sub-Type       | SAMA WLM   |
-      | Date From           | 01/01/2000 |
-      | Assignment Status   | Unassigned |
-      | Active/Inactive     | Active     |
-      | Status              | New        |
-      | Customer Pep Status | No         |
+      | field             | value      |
+      | Date From         | 01/01/2000 |
+      | Assignment Status | Unassigned |
+      | Subject Name      | Jon Snow   |
+      | Active/Inactive   | Active     |
+      | Status            | New        |
+      | Type/Sub-Type     | SAMA WLM   |
     And I will remember First Available Alert Id on All Alerts Page
     And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I select key action "Request to Match" on Alert Details Page
     And I search and select for "<assignToUser>" user in "<group>" group on the Search EIM User Page Supervisor Only
     And I add and save comment on the Reason and Comment page
     Then I assert that Alert status is "Match Requested" on Alert Details Page
-    When I get Alert ID from main content on WLM Alert Details Page
-    Then I logout
+    And I logout
     When I log into NetReveal as "<user2>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
