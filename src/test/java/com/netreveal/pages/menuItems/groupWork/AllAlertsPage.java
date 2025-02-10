@@ -112,6 +112,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Type/Sub')]")
     private WebElement typeSubTypeFilterInput;
 
+    @FindBy(xpath = "//select[contains(@id,'PEP_FLAG')]")
+    private WebElement customerPepStatusDropDown;
+
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
@@ -180,6 +183,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@name, 'SOURCE_REF_ID')]")
     private WebElement linkedSubjectRefIdInput;
+
+    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_NAME')]")
+    private WebElement linkedSubjectNameInput;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -409,6 +415,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(linkedSubjectRefIdInput);
                         linkedSubjectRefIdInput.clear();
                         linkedSubjectRefIdInput.sendKeys(value);
+                        break;
+                    case "Subject Name":
+                        waits.waitForElementVisibility(linkedSubjectNameInput);
+                        linkedSubjectNameInput.clear();
+                        linkedSubjectNameInput.sendKeys(value);
+                        break;
+                    case "Customer Pep Status":
+                        waits.waitForElementVisibility(customerPepStatusDropDown);
+                        utils.chooseValueFromSelectDropdown(customerPepStatusDropDown, value);
                         break;
                     case "Assignment Status":
                         if (value.equalsIgnoreCase("unassigned")) {
@@ -1041,6 +1056,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void searchRememberedAlert() {
         resetResultView();
+        waits.waitForProcessingToFinish(processingTable);
         clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
@@ -1113,6 +1129,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
                 } else if (isNotLockedAndReadyToAssign) {
                     getAlertId(i);
+
+                    waits.waitForProcessingToFinish(processingTable);
                     waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMeHyperlink));
                     found = true;
                     break;
