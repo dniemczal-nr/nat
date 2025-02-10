@@ -338,6 +338,113 @@ public class DatabaseStepDefs {
         databaseDataHandler.executeUpdateStatementAndCommit(query3);
     }
 
+    @When("^I update workflow statuses to \"([^\"]*)\" for transactions with 57_bic pointing to it$")
+    public void iUpdateWorkflowStatusesToForTransactionsWith57bicPointingToIt(String status) {
+        String startString = status.substring(status.length() - 3);
+        String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+        String query1 = """
+                UPDATE
+                    alert_header
+                SET
+                    ww_status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    ww_status_code = '%1$s',
+                    ww_latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    ),
+                    WW_STATUS_ACTIVE_FLAG = '%3$s'
+                where
+                    alert_key in (
+                        select
+                            alert_key
+                        from
+                            alert_header
+                        where
+                            at_txn_57_bic like '%2$s%%'
+                    )""".formatted(status, startString, statusActive);
+        databaseDataHandler.executeUpdateStatementAndCommit(query1);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+
+        String query2 = """
+                UPDATE
+                    WORKFLOW_WORKITEM
+                SET
+                    status_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_STATUSES
+                        where
+                            code = '%1$s'
+                            and deleted = 'N'
+                    ),
+                    status_code = '%1$s',
+                    latest_action_reason_id = (
+                        select
+                            ID
+                        from
+                            WORKFLOW_ACTION_REASONS
+                        where
+                            CODE = 'SRV001'
+                    )
+                where
+                    entity_key_num in (
+                        select
+                            w.entity_key_num
+                        from
+                            workflow_workitem w
+                            join alert_header ah on w.entity_key_num = ah.alert_key
+                        where
+                            alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    at_txn_57_bic like '%2$s%%'
+                            )
+                    )
+                    and entity_name = 'WL Alert'""".formatted(status, startString);
+        databaseDataHandler.executeUpdateStatementAndCommit(query2);
+
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query3 = """
+                update
+                    alert_reasons
+                SET
+                    reason_outcome_id = 'R_WLM_WL_089'
+                where
+                    alert_key in (
+                        select
+                            ar.alert_key
+                        from
+                            alert_reasons ar
+                            join alert_header ah on ar.alert_key = ah.alert_key
+                        where
+                            ah.alert_key in (
+                                select
+                                    alert_key
+                                from
+                                    alert_header
+                                where
+                                    at_txn_57_bic like '%2$s%%'
+                            )
+                    )""".formatted(status, startString);
+        databaseDataHandler.executeUpdateStatementAndCommit(query3);
+    }
+
     @When("I fetch orgunits from the database")
     public void iFetchOrgunitsFromTheDatabase() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

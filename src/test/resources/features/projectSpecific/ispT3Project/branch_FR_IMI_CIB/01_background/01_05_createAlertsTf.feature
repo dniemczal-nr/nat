@@ -16,5 +16,5 @@ Feature: 01 Background - 05 - Create Transaction Filtering Alerts
     And I insert file "<filename>" from "<filepath>" with correct end of day into "<path>" orgunit directory
 
     Examples:
-      | filename                  | filepath                                      | path            |
-      | batchwatch_ISP-Madrid.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | pathPlaceholder |
+      | filename                  | filepath                                      | path                                                      |
+      | batchwatch_ISP-Madrid.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | /opt/netreveal_batch/conf/wlm/batchwatch/SWIFT@SWIFT_FLTS |
