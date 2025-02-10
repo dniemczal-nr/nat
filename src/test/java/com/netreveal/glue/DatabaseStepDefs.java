@@ -342,6 +342,7 @@ public class DatabaseStepDefs {
     public void iUpdateWorkflowStatusesToForTransactionsWith57bicPointingToIt(String status) {
         String startString = status.substring(status.length() - 3);
         String statusActive = StatusInformationHelper.getStatusActiveFlag(status);
+        databaseDataHandler =  DatabaseDataHandler.initDatabaseDataHandler();
         String query1 = """
                 UPDATE
                     alert_header

@@ -13,8 +13,10 @@ Feature: 01 Background - 05 - Create Transaction Filtering Alerts
     And I open NetReveal Environment
     Given I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
-    And I insert file "<filename>" from "<filepath>" with correct end of day into "<path>" orgunit directory
+    And I copy file "<file>" into remote directory "<path>"
+    And I copy file "<file>.flag" into remote directory "<path>"
 
     Examples:
-      | filename                  | filepath                                      | path                                                      |
-      | batchwatch_ISP-Madrid.txt | ./testFiles/ispt3/background/workflow_IMICIB/ | /opt/netreveal_batch/conf/wlm/batchwatch/SWIFT@SWIFT_FLTS |
+      | file                                                                    | path                                                      |
+      | ./testFiles/ispt3/background/workflow_IMICIB/batchwatch_ISP-Madrid.txt  | /opt/netreveal_batch/conf/wlm/batchwatch/SWIFT@SWIFT_FLTS |
+      | ./testFiles/ispt3/background/workflow_IMICIB/batchwatch_ISP-Madrid2.txt | /opt/netreveal_batch/conf/wlm/batchwatch/SWIFT@SWIFT_FLTS |
