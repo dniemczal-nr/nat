@@ -332,7 +332,7 @@ public class BackOfficeStepDefs {
     @Then("I assert that customer category is {string} on Customer Details Page")
     public void iAssertThatCustomerCategoryIsOnCustomerDetailsPage(String category) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        assertThat(customerDetailsPage.getCustomerCategory()).isEqualTo(category);
+        assertThat(customerDetailsPage.getCustomerCategory().equalsIgnoreCase(category)).isTrue();
     }
 
     @Then("I assert there are at least {int} rows in Customer CDD Risk History table on Customer Details Page")

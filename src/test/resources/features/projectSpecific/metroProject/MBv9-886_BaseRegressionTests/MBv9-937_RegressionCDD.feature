@@ -17,26 +17,12 @@ Feature: Regression testing CDD
   Background:
     Given I open NetReveal Environment
 
-  @Metro_Background
-    @Metro_CleaningBatchLocalDirectory
-    @MetroBatchLoading
-    @MetroBaseRegression_CDD_Action
-  Scenario Outline: Cleaning local batch directory
-    When I rename all files in "<directory>" local batch directory by removing incremented endofday
-    And I remove envelope file from "<directory>" local batch directory
-    And I remove envelope flag file from "<directory>" local batch directory
-
-    Examples:
-      | directory |
-      | MBv9-937  |
-
   @MetroBaseRegression_CDD_Action
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Scenario Manager"
     And I click on the Configuration in Production on CDD Scenario Manager Page
-    And I get number of configuration currently in Production on CDD Configuration Page
     And I click on the "Overview" tab on CDD Configuration Page
     Then I assert that scenarios are on or off on CDD Configuration Page
       | field                       | value |
@@ -68,7 +54,6 @@ Feature: Regression testing CDD
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD"
     And I click on the Risk Model Currently in Production on Risk Model Manager CDD Page
-    And I get the Risk Model Currently in Production text on Risk Model Manager CDD Page
     Then I assert that below Risk Model Table is present on Risk Model Manager CDD Page
       | Org Unit | Customer Type | Entity Name | Risk Level Name | Low Score | High Score | Review Period (days) |
       | Shared   |               | CustomerCDD | Low             | 0.0       | 174.0      | 0                    |
@@ -93,6 +78,8 @@ Feature: Regression testing CDD
     And I navigate to "CDD Risk" tab on Customer Details Page
     And I submit customer for rescore with "Customer data modified" reason and "<comment>" comment on Customer Details Page
     Then I assert that last rescore appeared on Customer Details Page
+    When I get the Risk Model Currently in Production
+    And I get number of configuration currently in Production
     And I make sure that customer has the same risk model than currently in production on Customer Details Page
     And I make sure that customer has the same configuration than currently in production on Customer Details Page
     And I logout
@@ -111,6 +98,8 @@ Feature: Regression testing CDD
     And I select the first available Customer on Customers Page
      # Is correct risk model and correct configuration id?
     And I navigate to "CDD Risk" tab on Customer Details Page
+    And I get the Risk Model Currently in Production
+    And I get number of configuration currently in Production
     Then I make sure that customer has the same risk model than currently in production on Customer Details Page
     And I make sure that customer has the same configuration than currently in production on Customer Details Page
     # Is alert generated?
@@ -140,8 +129,15 @@ Feature: Regression testing CDD
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchLoading
+    @MetroBatchLoading_CDD
+    @MetroBatchLoading_CDD_BaseRegression
   Scenario Outline: Batch Rescore
-    When I check if there are no undeleted calendar signals to proceed batch processing
+    # Prerequirements
+    When I rename all files in "<directory>" local batch directory by removing incremented endofday
+    And I remove envelope file from "<directory>" local batch directory
+    And I remove envelope flag file from "<directory>" local batch directory
+    And I check if there are no undeleted calendar signals to proceed batch processing
+    # Test
     And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
@@ -160,7 +156,8 @@ Feature: Regression testing CDD
       | MBv9-937  |
 
   @MetroBaseRegression_CDD_Validation
-    @MetroBatchValidation
+    @MetroBatchValidation_CDD
+    @MetroBatchValidation_CDD_BaseRegression
   Scenario Outline: Checking batch rescore on UI
     When I log into NetReveal as "<user>"
     And I am on Main Menu

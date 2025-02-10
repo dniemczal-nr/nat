@@ -19,16 +19,8 @@ public class RiskModelManagerCddPage extends CommonNetRevealPage<RiskModelManage
             + "[contains(@class, 'RiskModelID')]//a)[1]")
     private WebElement riskModelCurrentlyInProduction;
 
-    @FindBy(xpath = "(//span[contains(text(),'Currently in production')]//ancestor::td//preceding-sibling::td"
-            + "[contains(@class, 'RiskModelID')]//a//span)[1]")
-    private WebElement riskModelCurrentlyInProductionText;
-
     public void clickRiskModelCurrentlyInProduction() {
         waits.waitForElementToBeClickableAndClick(riskModelCurrentlyInProduction);
-    }
-
-    public void getRiskModelCurrentlyInProductionText() {
-        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", riskModelCurrentlyInProductionText.getText());
     }
 
     public void presentRiskModelTable(List<Map<String, String>> mapList) {

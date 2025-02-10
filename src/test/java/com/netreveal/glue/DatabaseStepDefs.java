@@ -113,6 +113,22 @@ public class DatabaseStepDefs {
                 scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
+    @When("I get the Risk Model Currently in Production")
+    public void iGetTheRiskModelCurrentlyInProduction() {
+        databaseDataHandler.getRiskModelCurrentlyInProduction();
+    }
+
+    @When("I get number of configuration currently in Production")
+    public void iGetNumberOfConfigurationCurrentlyInProduction() {
+        databaseDataHandler.getCddConfigurationCurrentlyInProduction();
+    }
+
+    @Then("^I assert that data source check \"(.*)\" is active$")
+    public void iAssertThatDataSourceCheckIsActive(String checkName) {
+        assertThat(databaseDataHandler.checkIfGivenDataSourceCheckExistInDbAndItIsActive(checkName))
+                .isEqualTo(1);
+    }
+
     @Then("I assert that there are at least one transaction for scenario name {string} with variant {string}")
     public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String scenarioName,
                                                                                  String scenarioVariant) {

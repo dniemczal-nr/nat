@@ -12,21 +12,16 @@ Feature: Test for CDD detection
   # - GenAI -  analyse risk model and configuration
   # - Check if detection is performed currently - db query?
 
-  @Metro_Background
-    @MetroBatchLoading_Detection_CDD
-    @Metro_CleaningBatchLocalDirectory
-  Scenario Outline: Cleaning local batch directory
+  @MetroBatchLoading_Detection_CDD
+    @MetroBatchLoading_CDD
+    @MetroBatchLoading_CDD_Detection
+  Scenario Outline: Loading data for detection CDD
+    # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-
-    Examples:
-      | directory     |
-      | detection/cdd |
-
-  @MetroBatchLoading_Detection_CDD
-  Scenario Outline: Loading data for detection CDD
-    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check if there are no undeleted calendar signals to proceed batch processing
+    # Test
     And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server

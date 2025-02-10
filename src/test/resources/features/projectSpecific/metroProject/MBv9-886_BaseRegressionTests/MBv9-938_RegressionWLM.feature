@@ -56,51 +56,32 @@ Feature: Regression testing WLM
       | admin | Worldcheck     | WC APPLICABLE SOCA GROUP      |
       | admin | Worldcheck     | WC APPLICABLE SANCTIONS GROUP |
 
-  @Metro_Background
-    @Metro_CleaningBatchLocalDirectory
-    @MetroBatchLoading
-    @MetroBaseRegression_WLM_Action
-  Scenario Outline: Cleaning local batch directory
-    When I rename all files in "<directory>" local batch directory by removing incremented endofday
-    And I remove envelope file from "<directory>" local batch directory
-    And I remove envelope flag file from "<directory>" local batch directory
-
-    Examples:
-      | directory |
-      | MBv9-938  |
-
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Confirmation that WLM configuration is loaded correctly - checks
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
-    And I select data source "<dataSource>" on Data Source Checks Page
-    And I filter results by "Check Name" column with "<checkName>" value
-    Then I assert that data source check "<checkName>" is visible and switched on on Data Source Checks Page
-    And I logout
+    Then I assert that data source check "<checkName>" is active
 
     Examples:
-      | user  | dataSource | checkName                                                 |
-      | admin | SWIFT      | Receiver or Sender BIC                                    |
-      | admin | SWIFT      | Intermediary BIC                                          |
-      | admin | SWIFT      | 50_IL_na                                                  |
-      | admin | SWIFT      | 51_SWIFT_Country_iso                                      |
-      | admin | SWIFT      | 51_SWIFT_Country                                          |
-      | admin | SWIFT      | 52_SWIFT_Country_iso                                      |
-      | admin | SWIFT      | 70_WC_text                                                |
-      | admin | SWIFT      | 59_WC_na_Vessel                                           |
-      | admin | SWIFT      | ASOP_benname_am_59_na_32_amount                           |
-      | admin | SWIFT      | ASOP_remname_benname_50_na_59_na                          |
-      | admin | SWIFT      | ASOP_benacc_remname_59_bic_50_na                          |
-      | admin | Subject    | Delta Subject Name and Country against WC SIE             |
-      | admin | Subject    | Delta Subject Name and Country against WC SOE             |
-      | admin | Subject    | Delta Subject Name and DOB against InternalList           |
-      | admin | Subject    | Delta Subject Name and DOBS against WC Appl Sanctions     |
-      | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
-      | admin | Subject    | Delta Subject Name and DOBS and CTRY against WC PEPs      |
-      | admin | Subject    | Full Subject Name and DOBS against WC Appl Sanctions      |
-      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
-      | admin | Subject    | Full Subject Name and DOBS and CTRY against WC PEPs       |
+      | checkName                                                 |
+      | Receiver or Sender BIC                                    |
+      | Intermediary BIC                                          |
+      | 50_IL_na                                                  |
+      | 51_SWIFT_Country_iso                                      |
+      | 51_SWIFT_Country                                          |
+      | 52_SWIFT_Country_iso                                      |
+      | 70_WC_text                                                |
+      | 59_WC_na_Vessel                                           |
+      | ASOP_benname_am_59_na_32_amount                           |
+      | ASOP_remname_benname_50_na_59_na                          |
+      | ASOP_benacc_remname_59_bic_50_na                          |
+      | Delta Subject Name and Country against WC SIE             |
+      | Delta Subject Name and Country against WC SOE             |
+      | Delta Subject Name and DOB against InternalList           |
+      | Delta Subject Name and DOBS against WC Appl Sanctions     |
+      | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
+      | Delta Subject Name and DOBS and CTRY against WC PEPs      |
+      | Full Subject Name and DOBS against WC Appl Sanctions      |
+      | Full Subject Name and DOBS and CTRY against WC Appl SOCA  |
+      | Full Subject Name and DOBS and CTRY against WC PEPs       |
 
   @MetroBaseRegression_WLM_Action
   Scenario Outline: Batchwatch
@@ -128,16 +109,23 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | dataSource | batchFileName           | dataSourceTransformer                | fieldSepChar |
+      | user  | dataSource | batchFileName         | dataSourceTransformer                | fieldSepChar |
       # Delta Subject Name and Country against WC SOE
-      | admin | Subject    | SubjectBWMBv9-938_2.txt | Generic Separated Values Transformer | Pipe         |
+      | admin | Subject    | SubjectBWMBv9-938.txt | Generic Separated Values Transformer | Pipe         |
       # 52_SWIFT_Country_iso
-      | admin | SWIFT      | SWIFTBWMBv9-938_2.txt   | Generic Separated Values Transformer | Pipe         |
+      | admin | SWIFT      | SWIFTBWMBv9-938.txt   | Generic Separated Values Transformer | Pipe         |
 
   @MetroBaseRegression_WLM_Action
     @MetroBatchLoading
+    @MetroBatchLoading_WLM
+    @MetroBatchLoading_WLM_BaseRegression
   Scenario Outline: Batch Rescore
-    When I check if there are no undeleted calendar signals to proceed batch processing
+    # Prerequirements
+    When I rename all files in "<directory>" local batch directory by removing incremented endofday
+    And I remove envelope file from "<directory>" local batch directory
+    And I remove envelope flag file from "<directory>" local batch directory
+    And I check if there are no undeleted calendar signals to proceed batch processing
+    # Test
     And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
@@ -212,7 +200,7 @@ Feature: Regression testing WLM
       | admin | TA-1370-002 |
 
   @MetroBaseRegression_WLM_Validation
-  @MetroBatchValidation
+    @MetroBatchValidation
   Scenario Outline: Checking batch alerts generation
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -250,7 +238,7 @@ Feature: Regression testing WLM
     Then I assert that there is at least one record for datasource "<dataSource>" in All Batches Alerts tab on All Screening Batches Page
 
     Examples:
-      | user  | dataSource | batchFileName           |
+      | user  | dataSource | batchFileName         |
       # Delta Subject Name and Country against WC SOE
       | admin | Subject    | SubjectBWMBv9-938.txt |
       # 52_SWIFT_Country_iso

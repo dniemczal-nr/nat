@@ -52,12 +52,6 @@ public class ScenarioManagerStepDefs {
         cddConfigurationPage.checkPresenceOfDataFieldInQueryBuilder(dataField);
     }
 
-    @When("I get number of configuration currently in Production on CDD Configuration Page")
-    public void iGetNumberOfConfigurationCurrentlyInProductionOnConfigurationPage() {
-        cddConfigurationPage = CddConfigurationPage.initCddConfigurationPage();
-        cddConfigurationPage.getConfigurationNumber();
-    }
-
     @Then("I assert that scenarios are on or off on CDD Configuration Page")
     public void iAssertThatScenariosAreOnOrOffOnConfigurationPage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -76,11 +70,5 @@ public class ScenarioManagerStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         riskModelManagerCddPage = RiskModelManagerCddPage.initRiskModelManagerCddPage();
         riskModelManagerCddPage.presentRiskModelTable(list);
-    }
-
-    @When("I get the Risk Model Currently in Production text on Risk Model Manager CDD Page")
-    public void iGetTheRiskModelCurrentlyInProductionTextOnRiskModelManagerCddPage() {
-        riskModelManagerCddPage = RiskModelManagerCddPage.initRiskModelManagerCddPage();
-        riskModelManagerCddPage.getRiskModelCurrentlyInProductionText();
     }
 }

@@ -301,6 +301,28 @@ public class DatabaseDataHandler {
                 .getSingleColumnValuesFromResultSet("log_message_args").get(0));
     }
 
+    public void getRiskModelCurrentlyInProduction() {
+        String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("id").get(0)));
+    }
+
+    public void getCddConfigurationCurrentlyInProduction() {
+        String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
+                + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("id").get(0)));
+    }
+
+    public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
+        String query = String.format("SELECT COUNT(*) FROM CHECK_DEFINITION WHERE IS_DELETED=0 AND ACTIVE = -2 "
+                + "AND CHECK_NAME = '%s'\n", checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {
