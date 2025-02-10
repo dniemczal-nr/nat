@@ -27,11 +27,19 @@ Feature: 05 TF Alert IC Workflows - 029 - Assign To L3 on a To Be Escalated From
     And I search for "0108684_tf_l1_lo%er_maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | To be investigated |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Under Investigation L3 From L1"
     And I assert TF alert is assigned by "0108684_tf_l1_local_aml_officer_maker_2"
     And I assert TF alert is assigned to "System User"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                   |
+      | Assign to L3                   |
+      | System User                    |
+      | To Be Escalated From L1 To L3  |
+      | Under Investigation L3 From L1 |
+      | To be investigated             |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

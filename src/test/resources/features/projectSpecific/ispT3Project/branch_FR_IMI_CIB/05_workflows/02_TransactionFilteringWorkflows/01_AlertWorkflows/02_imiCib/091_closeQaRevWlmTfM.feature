@@ -26,9 +26,17 @@ Feature: 05 TF Alert IC Workflows - 091 - Close on QA Review (WLM TF) (M) TF ale
     And I select key action "Close" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Match Confirmed Release |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Match Confirmed Release" and Comment screen
     Then I assert that Alert status is "Released L1 (M)"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment            |
+      | Close                   |
+      | System User             |
+      | QA Review (WLM TF) (M)  |
+      | Released L1 (M)         |
+      | Match Confirmed Release |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

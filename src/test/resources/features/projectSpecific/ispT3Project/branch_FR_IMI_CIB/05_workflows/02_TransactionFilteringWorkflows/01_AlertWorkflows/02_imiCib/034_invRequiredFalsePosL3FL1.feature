@@ -26,9 +26,17 @@ Feature: 05 TF Alert IC Workflows - 034 - Investigation Required on a False Posi
     And I select key action "Investigation Required" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | To be investigated |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "To be investigated" and Comment screen
     Then I assert that Alert status is "Pending L3 From L1"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment              |
+      | Investigation Required    |
+      | System User               |
+      | False Positive L3 From L1 |
+      | Pending L3 From L1        |
+      | To be investigated        |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

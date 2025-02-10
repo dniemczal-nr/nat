@@ -24,14 +24,12 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-#    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
-    And I search for "System User" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Investigation Needed |
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Assigned"
-    And I assert TF alert is last updated by "System User"
-#    And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
+    And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
     And I assert TF alert is assigned to "System User"
     And I assert TF alert is assigned by "System User"
     And I assert audit log contains the following entries
@@ -41,12 +39,10 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
       | New                  |
       | Assigned             |
       | Investigation Needed |
-#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
-    @temp_test
   Scenario Outline: Testing Assign action with a user with sufficient permissions (permission test)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -60,16 +56,14 @@ Feature: 05 TF Alert IC Workflows - 002 - Assign a new TF alert
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page TF without remembering the alert ID
-    And I search for "System User" user and select it in group on the Search EIM User Page
-#    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
+    And I search for "0108684_tf_l1_%maker_2" user and select it in group on the Search EIM User Page
     And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
     Then I assert that Alert status is "Assigned"
     And I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-#      | 0108684_tf_l1_analyst_maker_1 |
+      | user                          |
+      | 0108684_tf_l1_analyst_maker_1 |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01

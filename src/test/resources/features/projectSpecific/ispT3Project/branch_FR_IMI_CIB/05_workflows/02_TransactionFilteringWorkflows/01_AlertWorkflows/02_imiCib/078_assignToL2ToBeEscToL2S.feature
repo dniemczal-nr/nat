@@ -24,14 +24,22 @@ Feature: 05 TF Alert IC Workflows - 078 - Assign to L2 on a To Be Escalated To L
       | Status          | To Be Escalated To L2 (S) |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign to L2" on Alert Details Page TF without remembering the alert ID
+    And I search for "0108684_tf_l2_fiuac%maker_2" user and select it in group on the Search EIM User Page
     And I verify the reasons available
       | Further investigation required |
-    And I search for "0108684_tf_l2_fiuac%maker_2" user and select it in group on the Search EIM User Page
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Under Investigation L2"
     And I assert TF alert is assigned by "System User"
     And I assert TF alert is assigned to "0108684_tf_l2_fiuac_ho_maker_2"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                   |
+      | Assign to L2                   |
+      | System User                    |
+      | To Be Escalated To L2 (S)      |
+      | Under Investigation L2         |
+      | Further investigation required |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

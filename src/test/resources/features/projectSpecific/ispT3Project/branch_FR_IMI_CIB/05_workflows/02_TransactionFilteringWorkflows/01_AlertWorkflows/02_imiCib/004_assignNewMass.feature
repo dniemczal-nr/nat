@@ -12,7 +12,7 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01
   Scenario: Checking if user with permissions can assign an Alert (key action)
-    When I log in as "0108684_tf_l1_analyst_maker_1" and navigate to All alerts page
+    When I log in as "admin" and navigate to All alerts page
     And I change search view to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field           | value                 |
@@ -31,9 +31,17 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
     And I change search view to "Generic" on All Alerts Page
     And I search for the first remembered alert on All alerts screen and open it
     Then I assert that Alert status is "Assigned"
-    And I assert TF alert is last updated by "0108684_tf_l1_analyst_maker_1"
+    And I assert TF alert is last updated by "System User"
     And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
-    And I assert TF alert is assigned by "0108684_tf_l1_analyst_maker_1"
+    And I assert TF alert is assigned by "System User"
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Assign               |
+      | System User          |
+      | New                  |
+      | Assigned             |
+      | Investigation Needed | 
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -42,4 +50,12 @@ Feature: 05 TF Alert IC Workflows - 004 - Assign a new TF alert (mass action)
     And I assert TF alert is last updated by "0108684_tf_l1_analyst_maker_1"
     And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_2"
     And I assert TF alert is assigned by "0108684_tf_l1_analyst_maker_1"
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Assign               |
+      | System User          |
+      | New                  |
+      | Assigned             |
+      | Investigation Needed | 
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 

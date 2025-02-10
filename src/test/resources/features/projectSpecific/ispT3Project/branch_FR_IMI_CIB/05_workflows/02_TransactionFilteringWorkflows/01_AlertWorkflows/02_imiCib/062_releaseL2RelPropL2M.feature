@@ -28,13 +28,21 @@ Feature: 05 TF Alert IC Workflows - 062 - Release L2 on Release Proposed L2 (M) 
     And I verify the reasons available
       | Match Closed as False Positive and Excluded |
       | Match Closed as False Positive              |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Match Closed as False Positive" and Comment screen
     Then I assert that Alert status is "Released L2"
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is assigned to "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                   |
+      | Release L2                     |
+      | System User                    |
+      | Release Proposed L2 (M)        |
+      | Released L2                    |
+      | Match Closed as False Positive |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

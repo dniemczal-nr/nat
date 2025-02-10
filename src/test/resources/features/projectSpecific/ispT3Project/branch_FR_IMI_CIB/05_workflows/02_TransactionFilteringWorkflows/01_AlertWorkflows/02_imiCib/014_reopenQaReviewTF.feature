@@ -27,13 +27,21 @@ Feature: 05 TF Alert IC Workflows - 014 - Reopen on QA Review TF alert
     And I select key action "Reopen" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Suspected Match |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is assigned to "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment       |
+      | Reopen             |
+      | System User        |
+      | QA Review (WLM TF) |
+      | Pending            |
+      | Suspected Match    |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

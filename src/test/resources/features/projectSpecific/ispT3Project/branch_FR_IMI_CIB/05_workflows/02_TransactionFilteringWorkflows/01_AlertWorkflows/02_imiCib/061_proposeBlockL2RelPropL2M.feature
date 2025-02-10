@@ -26,9 +26,17 @@ Feature: 05 TF Alert IC Workflows - 061 - Propose Block L2 on Release Proposed L
     And I select key action "Propose Block L2" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Suspected Match |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Block Proposed L2 (C)"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment            |
+      | Propose Block L2        |
+      | System User             |
+      | Release Proposed L2 (M) |
+      | Block Proposed L2 (C)   |
+      | Suspected Match         |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -32,6 +32,14 @@ Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass
     And I search for the first remembered alert on All alerts screen and open it
     And I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment       |
+      | QA Review          |
+      | System User        |
+      | Released L1        |
+      | QA Review (WLM TF) |
+      | All                |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I change search view to "Generic" on All Alerts Page
@@ -39,3 +47,11 @@ Feature: 05 TF Alert IC Workflows - 011 - QA review a released L1 TF alert (mass
     And I search for the second remembered alert on All alerts screen and open it
     Then I assert that Alert status is "QA Review (WLM TF)"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Assign               |
+      | System User          |
+      | New                  |
+      | Assigned             |
+      | Investigation Needed |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |

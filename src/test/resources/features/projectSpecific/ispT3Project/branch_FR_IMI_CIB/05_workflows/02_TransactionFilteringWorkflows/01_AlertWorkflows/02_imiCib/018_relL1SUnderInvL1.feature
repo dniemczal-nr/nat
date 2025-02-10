@@ -33,13 +33,21 @@ Feature: 05 TF Alert IC Workflows - 018 - Release L1 (S) on Under Investigation 
     And I verify the reasons available
       | Confirmed false positive and Excluded |
       | Confirmed false positive              |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Confirmed false positive" and Comment screen
     Then I assert that Alert status is "Released L1 (S)"
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert is assigned by "System User" if was unassigned
     And I assert TF alert is assigned to "System User" if was unassigned
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment             |
+      | Release L1 (S)           |
+      | System User              |
+      | Under Investigation L1   |
+      | Released L1 (S)          |
+      | Confirmed false positive |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -24,4 +24,12 @@ Feature: 05 TF Alert IC Workflows - 005 - Assign to me a new TF alert (mass acti
     And I assert TF alert is last updated by "0108684_tf_l1_analyst_maker_1"
     And I assert TF alert is assigned to "0108684_tf_l1_analyst_maker_1"
     And I assert TF alert is assigned by "0108684_tf_l1_analyst_maker_1"
+    And I assert audit log contains the following entries
+      |                      |
+      | Assign to me         |
+      | System User          |
+      | New                  |
+      | Assigned             |
+      | Investigation Needed |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 

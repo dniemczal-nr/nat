@@ -26,9 +26,17 @@ Feature: 05 TF Alert IC Workflows - 015 - False Positive on Possible True Hit TF
     And I select key action "False positive" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further investigation required |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Further investigation required" and Comment screen
     Then I assert that Alert status is "Pending"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                   |
+      | False positive                 |
+      | System User                    |
+      | Possible True Hit              |
+      | Pending                        |
+      | Further investigation required |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -27,15 +27,30 @@ Feature: 05 TF Alert IC Workflows - 026 - Request information and info received 
     And I select key action "Request Info" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Further Information Required |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Further Information Required" and Comment screen
     Then I assert that Alert status is "Pending RFI"
     And I assert that Workflow completion success message is visible on Alert Details Page
     And I select key action "Info Received" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Information Received |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Information Received" and Comment screen
     And I assert that Alert status is "Pending"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                 |
+      | Request Info                 |
+      | System User                  |
+      | Pending                      |
+      | Pending RFI                  |
+      | Further Information Required |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Info Received        |
+      | System User          |
+      | Pending RFI          |
+      | Pending              |
+      | Information Received |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -27,7 +27,7 @@ Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigatio
     And I verify the reasons available
       | Doubt Present          |
       | Alert Must be Reported |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Alert Must be Reported" and Comment screen
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | NewCaseName           |
@@ -38,6 +38,14 @@ Feature: 05 TF Alert IC Workflows - 019 - Link to New Case on Under Investigatio
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment           |
+      | Link to New Case       |
+      | System User            |
+      | Under Investigation L2 |
+      | Linked                 |
+      | Alert Must be Reported |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01

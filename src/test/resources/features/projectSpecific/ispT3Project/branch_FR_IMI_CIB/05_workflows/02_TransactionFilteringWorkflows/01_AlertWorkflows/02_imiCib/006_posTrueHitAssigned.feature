@@ -38,6 +38,14 @@ Feature: 05 TF Alert IC Workflows - 006 - Possible true hit on assigned TF alert
     And I assert TF alert assigned to not changed if was assigned
     And I assert TF alert assigned by not changed if was assigned
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Possible true hit    |
+      | System User          |
+      | Assigned             |
+      | Possible True Hit    |
+      | Suspected Match      |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

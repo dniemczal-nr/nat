@@ -33,6 +33,14 @@ Feature: 05 TF Alert IC Workflows - 008 - Outcome on any active TF alert
     And I assert TF alert is last updated by "System User"
     And I assert TF alert assigned by not changed
     And I assert TF alert assigned to not changed
+    And I assert audit log contains the following entries
+      | Test comment         |
+      | Outcome              |
+      | System User          |
+      | New                  |
+      | New                  |
+      | (01)                 |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

@@ -36,11 +36,19 @@ Feature: 05 TF Alert IC Workflows - 021 - Link to Current Case on Under Investig
     And I verify the reasons available
       | Doubt Present        |
       | Regrouping of Alerts |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Regrouping of Alerts" and Comment screen
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I am going back to current Alert
     And I assert that Alert status is "Linked"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment           |
+      | Link to Current Case   |
+      | System User            |
+      | Under Investigation L2 |
+      | Linked                 |
+      | Regrouping of Alerts   |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
     @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full_01

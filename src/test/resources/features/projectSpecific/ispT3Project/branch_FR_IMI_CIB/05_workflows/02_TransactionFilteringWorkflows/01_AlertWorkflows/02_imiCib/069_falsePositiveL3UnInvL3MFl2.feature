@@ -27,9 +27,17 @@ Feature: 05 TF Alert IC Workflows - 069 - False positive L3 on Under Investigati
     And I verify the reasons available
       | No Match |
       | Other    |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Other" and Comment screen
     Then I assert that Alert status is "False Positive L3 (M) (FL 2)"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                      |
+      | False positive L3                 |
+      | System User                       |
+      | Under Investigation L3 (M) (FL 2) |
+      | False Positive L3 (M) (FL 2)      |
+      | Other                             |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full

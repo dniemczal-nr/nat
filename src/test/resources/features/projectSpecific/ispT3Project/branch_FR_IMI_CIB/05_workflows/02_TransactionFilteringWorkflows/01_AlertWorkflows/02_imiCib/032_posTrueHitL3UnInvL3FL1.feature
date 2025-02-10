@@ -26,9 +26,17 @@ Feature: 05 TF Alert IC Workflows - 032 - Possible True Hit L3 on an Under Inves
     And I select key action "Possible true hit L3" on Alert Details Page TF without remembering the alert ID
     And I verify the reasons available
       | Suspected Match |
-    And I fill the comment, reason, save not providing reason or choosing radio on Reason and Comment Screen
+    And I fill the comment, reason and hit save on "Suspected Match" and Comment screen
     Then I assert that Alert status is "Possible True Hit L3 From L1"
     And I assert TF alert is last updated by "System User"
+    And I assert audit log contains the following entries
+      | Test comment                   |
+      | Possible true hit L3           |
+      | System User                    |
+      | Under Investigation L3 From L1 |
+      | Possible True Hit L3 From L1   |
+      | Suspected Match                |
+#        | comment       | action                | performedBy | fromStatus      | toStatus                 | reason |
     And I assert that Workflow completion success message is visible on Alert Details Page
 
   @ISPT3_branch_FR_IMI_CIB_05_workflows_02_TFWorkflows_01_AlertWorkflows_02_imiCib_full
