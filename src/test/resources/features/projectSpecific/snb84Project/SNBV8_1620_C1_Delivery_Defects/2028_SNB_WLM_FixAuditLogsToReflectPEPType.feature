@@ -3,7 +3,7 @@
 @SNBv8_1620_C1DeliveryDefects
 @SNBv8_2028_SNB_WLM_FixAuditLogsToReflectPEPType
 
-Feature: SNBV8-2028 Fix audit logs to reflect PEP type
+Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
 
   Background:
     Given I open NetReveal Environment
