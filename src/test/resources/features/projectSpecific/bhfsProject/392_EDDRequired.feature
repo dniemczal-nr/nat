@@ -25,7 +25,7 @@ Feature: Project Specific - 392 - EDD - EDD Required
       | Status               | EDD Recommended |
     And I select the first not locked alert on All Alerts Page
     When I select key action "EDD Required" on Alert Details Page
-    And I select user "l3" to whom the Case will be assigned on Case Details Page
+    And I select user "cdd l3" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 #    When I click on Audit button on Case Details Page

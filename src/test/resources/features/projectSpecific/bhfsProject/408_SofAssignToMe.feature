@@ -25,7 +25,6 @@ Feature: Project Specific - 408 - SOF/SOW - Assign to Me
       | Status               | <status>      |
     And I select the first not locked alert on All Alerts Page
     When I select key action "Assign to Me" on Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:

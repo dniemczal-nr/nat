@@ -84,7 +84,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_paginate')]")
     private WebElement previousNextButton;
 
-    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
     private WebElement userNameButton;
 
     @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
