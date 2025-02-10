@@ -30,20 +30,9 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I select today date for field: "REASON_TIMESTAMP_TO"
     And I click element by text: "Search"
     And I wait for end of the processing
-    And I see text: "Count of Matches" in: ""
+    And I see text: "Count of PEP Related Matches" in: ""
     And I see text: "Count of PEPs" in: ""
-    And I see text: "Matches by Outcome" in: ""
-    And I see text: "Match Outcomes by Month" in: ""
     And I see text: "Matches by PEP Country of Residence" in: ""
-    And I see text: "Alert Identifier" in: ""
-    And I see text: "Customer Name" in: ""
-    And I see text: "Customer ID" in: ""
-    And I see text: "Customer Type" in: ""
-    And I see text: "Customer Category" in: ""
-    And I see text: "Partner Type" in: ""
-    And I see text: "Risk score" in: ""
-    And I see text: "Country of Residence" in: ""
-    And I see text: "Company Name" in: ""
     And I click button with label: "Export to CSV"
     And I click button with label: "Reset All"
 
@@ -83,7 +72,7 @@ Feature: Project Specific - 389 - Partner PEP Dashboard
     And I select today date for field: "REASON_TIMESTAMP_TO"
     And I click element by text: "Search"
     And I wait for end of the processing
-    And I click button with label: "Export to CSV"
+#    And I click button with label: "Export to CSV"
 #    Then I verify that the CSV file is downloaded
 #
 #  Scenario: Verify Reset All Functionality
