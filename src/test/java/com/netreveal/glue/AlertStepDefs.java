@@ -266,7 +266,6 @@ public class AlertStepDefs {
         assertThat(alertAuditLogPage.getDomainAlertStatus().contains(message)).isTrue();
     }
 
-
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
