@@ -256,8 +256,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-
-
     @When("^I click element by id: \"([^\"]*)\"$")
     public void iClickElementById(String elementId) throws Throwable {
         waits.waitForElementVisibility(By.id(elementId));
@@ -591,13 +589,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         element.click();
     }
 
-    @When("I click CLOSE button$")
-
+    @When("I click close button$")
     public void iClickCloseButton() {
         List<WebElement> elements = driver.findElements(By.className("ui-dialog-titlebar-close"));
         elements.get(0).click();
     }
-
 
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
@@ -657,7 +653,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((RemoteWebElement)element).setFileDetector(detector);
         element.sendKeys(file.getAbsolutePath());
     }
-
 
     @When("^I clear filters on interactive section$")
     public void iClearFiltersOnInteractiveSection() throws Throwable {
@@ -1500,22 +1495,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I confirm value: \"([^\"]*)\" is not available in multi-choice dropdown list with name: \"([^\"]*)\"$")
     public void iConfirmValueIsNotAvailableInMultiChoiceDropdownListWithName(String value, String listName) throws Throwable {
-
         Boolean isElementPresent;
         WebDriverWait wait = new WebDriverWait(driver, 40);
-
         String dropdownPath = ".//select[@name='" + listName + "']/following-sibling::div//input[@type='text']";
         By dropdown = By.xpath(dropdownPath);
-
         waits.waitForElementVisibility(dropdown);
-
         WebElement dropdownElement = driver.findElement(dropdown);
         wait.until(ExpectedConditions.elementToBeClickable(dropdownElement));
         dropdownElement.click();
-
         String valuePath = ".//select[@name='" + listName + "']/..//div[@class='chosen-drop']//li[text()='"
                 + utils.getOrConvertValue(value) + "']";
-
         try {
             wait.until(ExpectedConditions.elementToBeClickable(driver.findElement(By.xpath(valuePath))));
             isElementPresent = true;
@@ -1524,7 +1513,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         assert !isElementPresent;
     }
-
 
     @When("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
@@ -1698,8 +1686,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-
-    @Then("^I am able to see the below options in the \"([^\"]*)\" list$")
+    @Then("^I see the below options in the \"([^\"]*)\" list$")
     public void iAmAbleToSeeTheBelowOptionsInTheList(String listName, DataTable expectedOptions) throws Throwable {
         List<String> dropdownOptions = expectedOptions.asList(String.class);
         String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
@@ -1759,9 +1746,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             assertEquals("Actual value doesn't match expected for key: " + expectedKey, expectedValue, actualValue);
         }
     }
-
-
-
 
     @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {

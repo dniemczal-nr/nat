@@ -82,7 +82,6 @@ public class MyWorkStepDefs {
         assertThat(myAlertsPage.isColumnVisible(column)).isTrue();
     }
 
-
     @When("^I make sure that Search My Alerts section is maximized$")
     public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
         assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();

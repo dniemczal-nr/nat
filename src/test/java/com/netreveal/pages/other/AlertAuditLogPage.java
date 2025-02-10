@@ -40,11 +40,6 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     private WebElement lastToAlertStatus;
     @FindBy(xpath = "//td[contains(@class, 'cell_SNB_WLM_Domain')]")
     private WebElement domainValue;
-
-
-
-
-
     @FindBy(xpath = "//button[contains(text(), 'Done')]")
     private WebElement doneButton;
 
