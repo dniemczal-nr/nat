@@ -1,0 +1,50 @@
+#clean verify -Dcucumber.filter.tags=@SSSMP1VUIO-237 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=snb93nds.qa2.ui.1.fs.caws.local -Dapplication.port=9080
+
+@Background
+
+@snb_apps_93
+@SSSMP1VUIO-237
+@snb_apps_93_1.3.0
+
+Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissions
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Verify if Payment Operations Investigator can perform Assign and Request Release and Request Reject from Under Investigation and does not see Investigation Required action after that
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+
+    #MAKING ASSIGN ACTION ON ALERT
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+
+    #CONFIRM KEY ACTION AVAILABILITY IN UNDER INVESTIGATION
+    When I hove over Key Actions button
+    And I assert that Key Action "Request Information" is present on Alert Details Page
+    And I assert that Key Action "Request Reject" is present on Alert Details Page
+    And I assert that Key Action "Request Release" is present on Alert Details Page
+    And I assert that Key Action "Request Escalation" is present on Alert Details Page
+
+    Examples:
+      | alerts | users                     | GroupName                            |   Domain            |
+      | W%     | payment_ops_investigator  | Payment Operations Investigator Group|   Payment Operations|
+
+
+
