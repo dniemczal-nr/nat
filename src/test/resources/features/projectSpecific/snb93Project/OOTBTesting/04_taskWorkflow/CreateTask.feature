@@ -27,6 +27,6 @@ Feature:  OOTB - Tasks - Create Task
     Then I assert that new Overdue Task is created on Overdue Tasks Page
 
     Examples:
-      | user                     |
-      | aml_investigator         |
-      | payment_ops_investigator |
+      | user             |
+      | aml_investigator |
+      | aml_supervisor   |

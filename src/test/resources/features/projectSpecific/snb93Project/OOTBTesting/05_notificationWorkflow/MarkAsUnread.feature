@@ -20,6 +20,6 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
 
     Examples:
-      | user                     |
-      | aml_investigator         |
-      | payment_ops_investigator |
+      | user             |
+      | aml_investigator |
+      | aml_supervisor   |
