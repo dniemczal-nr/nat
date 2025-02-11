@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags=@ISPT3_branch_FR_IMI_CIB_01_background_01_08 -Dbrowser=chrome -Dapplication.environment=QA3 -Dapplication.hostname=ui-lb.qa1.ispwlm.fs.caws.local -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @T3Background
-@ISPT3_branch_FR_IMI_CIB_01_background
-@ISPT3_branch_FR_IMI_CIB_01_background_01_08
+@ISPT3_branch_FR_IMI_CIB_01_background_TF
+@ISPT3_branch_FR_IMI_CIB_01_background_TF_01_08
 
 Feature: 01 Background - 08 - Update transaction filtering cases
 
