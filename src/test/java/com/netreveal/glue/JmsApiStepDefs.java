@@ -1,0 +1,67 @@
+package com.netreveal.glue;
+
+import com.util.Config;
+import io.cucumber.java.en.When;
+import com.ibm.msg.client.jms.JmsConnectionFactory;
+import com.ibm.msg.client.jms.JmsFactoryFactory;
+import com.ibm.msg.client.wmq.WMQConstants;
+
+import javax.jms.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class JmsApiStepDefs {
+
+    @When("I send xml RT messages via JMS API from file {string}")
+    public void iSendXmlRtMessagesViaJMSApiFromFile(String messagesFileName) {
+        JMSContext context = null;
+        List<String> messages = readMessagesFromFile(messagesFileName);
+        try {
+            // Factory setup
+            JmsFactoryFactory factoryFactory = JmsFactoryFactory.getInstance(WMQConstants.WMQ_PROVIDER);
+            JmsConnectionFactory connectionFactory = factoryFactory.createConnectionFactory();
+
+            // Connection properties
+            connectionFactory.setStringProperty(WMQConstants.WMQ_HOST_NAME, Config.getFullHostname("MQ"));
+            connectionFactory.setIntProperty(WMQConstants.WMQ_PORT, Integer.parseInt(Config.getMqPort()));
+            connectionFactory.setStringProperty(WMQConstants.WMQ_CHANNEL, Config.getMqChannel());
+            connectionFactory.setIntProperty(WMQConstants.WMQ_CONNECTION_MODE, WMQConstants.WMQ_CM_CLIENT);
+            connectionFactory.setStringProperty(WMQConstants.WMQ_QUEUE_MANAGER, Config.getQManager());
+
+            // Create a JMS context
+            context = connectionFactory.createContext(JMSContext.AUTO_ACKNOWLEDGE);
+
+            // Define the queue
+            Queue queue = context.createQueue("queue:///" + Config.getWlmImiCibInputQueueName());
+
+            // Producer and message sending
+            JMSProducer producer = context.createProducer();
+
+            // Iterate and send each message
+            for (String message : messages) {
+                producer.send(queue, message);
+                System.out.println("Sent message: " + message);
+            }
+
+        } catch (JMSException e) {
+            e.printStackTrace();
+        } finally {
+            if (context != null) {
+                context.close();
+            }
+        }
+    }
+
+    private List<String> readMessagesFromFile(String filename) {
+        try {
+            return Files.lines(Paths.get(filename))
+                    .collect(Collectors.toList());
+        } catch (IOException e) {
+            e.printStackTrace();
+            return List.of();
+        }
+    }
+}

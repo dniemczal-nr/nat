@@ -156,6 +156,12 @@
             <version>2.2.224</version>
             <scope>test</scope>
         </dependency>
+        <!-- For JMS operations -->
+        <dependency>
+            <groupId>com.ibm.mq</groupId>
+            <artifactId>com.ibm.mq.allclient</artifactId>
+            <version>9.4.0.5</version>
+        </dependency>
     </dependencies>
     <repositories>
         <repository>

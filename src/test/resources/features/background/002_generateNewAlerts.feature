@@ -69,28 +69,16 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
+    @WIP
   @GenerateTsAlerts
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu
-    And I open menu item: "Services Manager->Send Test Message"
-    And I enter test file: "testFiles/templates/template.txt" to text field with Id: "acq_send_realtime_message_section__acq_message_text"
-    And I click element by id: "acq_send_realtime_message_sectionacq_send_realtime_jms_message_button1_spanicon"
+    And I send xml RT messages via JMS API from file "./testFiles/templates/template.txt"
 
     Examples:
       | users     |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
-      | rbi-admin |
+      | admin |
 
   @GenerateEsAlerts
     @WlmEsAlerts
