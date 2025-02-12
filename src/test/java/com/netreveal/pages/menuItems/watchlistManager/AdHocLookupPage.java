@@ -29,7 +29,7 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
     @FindBy(xpath = "//div[contains(@class, 'dialog ui-corner')]")
     private WebElement listOfAlertsPopup;
 
-    @FindBy(xpath = "//span[contains(@class,'ocessingGroup')]//select[contains(@id, 'ataSourc')]")
+    @FindBy(xpath = "//select[contains(@id, 'PG_ID')]")
     private WebElement processingGroupDropdown;
 
     @FindBy(xpath = "//span[contains(@class,'ataSourc')]//select[contains(@id, 'ataSourc')]")
