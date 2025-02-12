@@ -71,7 +71,7 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Tagging   |
 
   @MetroBaseRegression_AML_Action
-    @MetroAML_Stage2
+    @MetroAML_Stage3
   Scenario Outline: Check if AML configuration is accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -86,11 +86,11 @@ Feature: Regression testing AML
       | admin |
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection
