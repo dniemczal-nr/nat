@@ -837,7 +837,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isWorkflowSuccessMsgPresent() {
-        String path = "//p[contains(text(), 'Workflow action completed')]";
+        String path = "//p[contains(text(), 'Workflow action completed')] | "
+                + "//div[contains(@class, 'ab-notification success')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
