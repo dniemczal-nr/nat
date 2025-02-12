@@ -16,7 +16,6 @@ Feature: Project Specific - 393 - EDD - Request EDD
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I make sure that select view is set to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value        |
       | Created Between/From | 01/01/2020   |
