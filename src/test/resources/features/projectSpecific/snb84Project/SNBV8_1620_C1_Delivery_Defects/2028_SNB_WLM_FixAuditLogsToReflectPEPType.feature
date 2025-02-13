@@ -123,7 +123,7 @@ Feature: SNBV8-2028 - Fix audit logs to reflect PEP type
       | field             | value      |
       | Date From         | 01/01/2000 |
       | Assignment Status | Unassigned |
-      | Subject Name      | Jon Snow   |
+      | Subject Name      | Grace MUGABE |
       | Active/Inactive   | Active     |
       | Status            | New        |
       | Type/Sub-Type     | SAMA WLM   |
