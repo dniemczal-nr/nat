@@ -213,16 +213,16 @@ Feature: Regression testing WLM
     And I logout
 
     Examples:
-      | user  | customerId    |
+      | user  | customerId  |
       # Delta Subject Name and DOBS and CTRY against WC Special Interest
-      | admin | TA-1147-001_1 |
+      | admin | TA-1147-001 |
       # Delta Subject Name and DOBS against WC Appl Sanctions
-      | admin | TA-1147-002_1 |
-      | admin | TA-938-001_1  |
+      | admin | TA-1147-002 |
+      | admin | TA-938-001  |
       # Delta Subject Name and DOBS and CTRY against WC PEPs
-      | admin | TA-938-002_1  |
+      | admin | TA-938-002  |
       # Delta Subject Name and DOB against InternalList
-      | admin | TA-1370-001_1 |
+      | admin | TA-1370-001 |
 
     # TO DO : fix issue with SWIFT messages
 

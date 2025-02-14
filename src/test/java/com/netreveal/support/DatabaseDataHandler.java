@@ -9,10 +9,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -593,13 +590,59 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
-    public int getTransactionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
-        String query = String.format("select count(*) from v_sm_transactions v \n"
-                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
-                + "where v.source_txn_unique_id like '%s'", whereVariable);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    public void checkTransactionsAmountForScenarioNameAndVariant(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        //String errorMessage;
+        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
+                + File.separator + fileName));
+        String line;
+        // Read and ignore header line
+        br.readLine();
+
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+
+            if (values.length < 3) {
+                continue; // skip if the line does not have enough values
+            }
+
+            String scenarioName = values[0].replaceAll("\"", "").trim();
+            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+            String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
+            String query = String.format("select count(*) from v_sm_transactions v \n"
+                    + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
+                    + "where v.source_txn_unique_id like '%s'", whereVariable);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfTransactions = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if (numberOfTransactions < 1) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            Assert.fail("No transactions found (V_SM_TRANSACTIONS table): \n"
+                    + reportBuilderForAmlDetections(errorMessages).toString());
+        }
+    }
+
+
+    public StringBuilder reportBuilderForAmlDetections(List<String[]> list) {
+        StringBuilder report = new StringBuilder();
+        String format = "| %-30s | %-20s  |%n";
+        String headerFormat = "+--------------------------------+----------------------+%n";
+
+        report.append(String.format(headerFormat));
+        report.append("| scenarioName                   | scenarioVariant             |%n");
+        report.append(String.format(headerFormat));
+
+        for (String[] error : list) {
+            report.append(String.format(format, error[0], error[1]));
+        }
+        return report.append(String.format(headerFormat));
     }
 
     public int getCustomersCddContributions(String customerId) {
@@ -702,15 +745,53 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
-    public int getDetectionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String checkNameCond = "%" + scenarioName + "%";
-        String viewIdCond = checkNameCond + scenarioVariant + "%";
-        String query = String.format("  SELECT COUNT(*)\n"
-                + "FROM smbd_detection sd\n"
-                + "WHERE VIEW_ID LIKE '%s'\n"
-                + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    public void checkDetectionsAmount(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        //String errorMessage;
+        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
+                + File.separator + fileName));
+        String line;
+        // Read and ignore header line
+        br.readLine();
+
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+
+            if (values.length < 3) {
+                continue; // skip if the line does not have enough values
+            }
+
+            String scenarioName = values[0].replaceAll("\"", "").trim();
+            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+            String checkNameCond = "%" + scenarioName + "%";
+            String viewIdCond = checkNameCond + scenarioVariant + "%";
+            String query = String.format("  SELECT COUNT(*)\n"
+                    + "FROM smbd_detection sd\n"
+                    + "WHERE VIEW_ID LIKE '%s'\n"
+                    + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfDetections = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
+                    || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                errorMessages.add(errorMessage);
+            } //else {
+            //  Assert.fail("Invalid file.");
+            //}
+        }
+        if (!errorMessages.isEmpty()) {
+            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                Assert.fail("No detections found (SMBD_DETECTION table): \n"
+                        + reportBuilderForAmlDetections(errorMessages).toString());
+            } else {
+                Assert.fail("Detection found for negative cases (SMBD_DETECTION table): \n"
+                        + reportBuilderForAmlDetections(errorMessages).toString());
+            }
+        }
     }
 
     public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
@@ -729,14 +810,54 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
-    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(String scenarioName,
-                                                                                       String scenarioVariant) {
-        String firstReason = "%" + scenarioName + "%";
-        String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        //String errorMessage;
+        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
+                + File.separator + fileName));
+        String line;
+        // Read and ignore header line
+        br.readLine();
+
+        while ((line = br.readLine()) != null) {
+            String[] values = line.split(",");
+
+            if (values.length < 3) {
+                continue; // skip if the line does not have enough values
+            }
+
+            String scenarioName = values[0].replaceAll("\"", "").trim();
+            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+
+            if (getNumberOfCustomerAmlAlertsHittedByDifferentScenario(scenarioName, scenarioVariant) == 0 ) {
+                String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+                        + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+                netRevealDatabase.loadQueryResultSet(query);
+                int numberOfAlerts = Integer.parseInt(netRevealDatabase
+                        .getSingleColumnValuesFromResultSet("count").get(0));
+                String[] errorMessage = new String[] {
+                        scenarioName,
+                        scenarioVariant,
+                };
+                if ((numberOfAlerts < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
+                        || (numberOfAlerts > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                    errorMessages.add(errorMessage);
+                } //else {
+                //  Assert.fail("Invalid file.");
+                //}
+            }
+            if (!errorMessages.isEmpty()) {
+                if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                    Assert.fail("No alerts found (ALERT_HEADER table): \n"
+                            + reportBuilderForAmlDetections(errorMessages).toString());
+                } else {
+                    Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
+                            + reportBuilderForAmlDetections(errorMessages).toString());
+                }
+            }
+        }
     }
 
     public int getNumberOfCustomerAmlAlertsHittedByDifferentScenario(String scenarioName, String scenarioVariant) {

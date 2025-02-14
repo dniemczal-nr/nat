@@ -40,6 +40,7 @@ Feature: Test for CDD detection
       | detection/cdd |
 
 
+  @Metro_Detection_CDD_Validation
   Scenario: Check if customer was hitted under correct check and contribution
-    Then I assert that customer was hitted by correct check name and has correct contribution with using CddDetection.csv file
+    Then I check CDD detection using CddDetection.csv file
 

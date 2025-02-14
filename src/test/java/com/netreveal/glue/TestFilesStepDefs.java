@@ -70,10 +70,8 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
     }
 
-    @Then("I assert that customer was hitted by correct check name and has correct contribution with using "
-            + "CddDetection.csv file")
-    public void iAssertThatCustomerWasHittedByCorrectCheckNameAndHasCorrectContributionWithUsingCddDetectionFile()
-            throws IOException {
+    @Then("I check CDD detection using CddDetection.csv file")
+    public void iCheckCddDetectionUsingCddDetectionCsvFile() throws IOException {
         databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile();
     }
 

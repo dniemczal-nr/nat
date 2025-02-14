@@ -44,6 +44,9 @@ Feature: Regression testing AML
       | directory |
       | MBv9-932  |
 
+    # TO DO:
+    # Checking entries in tables: ACCOUNT_MONITORING_LIST, METRO_HRKeywords
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
     @Metro_RunSmbd
@@ -66,6 +69,8 @@ Feature: Regression testing AML
       | 2024-06-16 | AML_Profiling |
       | 2024-06-19 | AML_Profiling |
       | 2024-06-23 | AML_Profiling |
+      | 2024-06-24 | AML_Profiling |
+      | 2024-06-26 | AML_Profiling |
       | 2024-06-30 | AML_Profiling |
       | 2024-06-30 | AML_Detection |
       | 2024-06-30 | AML_Tagging   |

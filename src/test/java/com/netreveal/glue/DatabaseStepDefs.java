@@ -7,9 +7,9 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import jline.internal.Log;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -97,20 +97,9 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
-    @Then("I assert that there are at least one detection for scenario name {string} with variant {string}")
-    public void iAssertThatThereAreAtLeastOneDetectionForScenarioNameWithVariant(String scenarioName,
-                                                                                 String scenarioVariant) {
-        //smbd_detection table
-        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isAtLeast(1);
-    }
-
-    @Then("I assert that there are no detection for scenario name {string} with variant {string}")
-    public void iAssertThatThereAreNoDetectionForScenarioNameWithVariant(String scenarioName,
-                                                                                 String scenarioVariant) {
-        //smbd_detection table
-        assertThat(databaseDataHandler.getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
-                scenarioName, scenarioVariant)).isEqualTo(0);
+    @Then("I check AML detections amount with file {string}")
+    public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
+        databaseDataHandler.checkDetectionsAmount(fileName);
     }
 
     @When("I get the Risk Model Currently in Production")
@@ -129,25 +118,14 @@ public class DatabaseStepDefs {
                 .isEqualTo(1);
     }
 
-    @Then("I assert that there are at least one transaction for scenario name {string} with variant {string}")
-    public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String scenarioName,
-                                                                                 String scenarioVariant) {
-        //v_sm_transactions table
-        assertThat(databaseDataHandler.getTransactionsAmountForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isAtLeast(1);
+    @Then("I assert that there are at least one transaction in file {string}")
+    public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String fileName) throws IOException {
+        databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
     }
 
-    @Then("I assert that alert is generated for scenario name {string} with variant {string} and customer")
-    public void iAssertThatAlertIsGeneratedForScenarioNameWithVariantAndCustomer(String scenarioName,
-                                                                                 String scenarioVariant) {
-        //alert_header table
-        if (databaseDataHandler.getNumberOfCustomerAmlAlertsHittedByDifferentScenario(scenarioName,
-                scenarioVariant) == 0) {
-            assertThat(databaseDataHandler.getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(
-                    scenarioName, scenarioVariant)).isAtLeast(1);
-        } else {
-            Log.info("There are alerts generated for the same customer by different scenarios.");
-        }
+    @Then("I assert that alert is generated based on file {string}")
+    public void iAssertThatAlertIsGeneratedBasedOnFile(String fileName) throws IOException {
+        databaseDataHandler.checkNumberOfGeneratedAlertsForSmbd(fileName);
     }
 
     @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")
