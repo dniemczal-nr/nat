@@ -629,7 +629,6 @@ public class DatabaseDataHandler {
         }
     }
 
-
     public StringBuilder reportBuilderForAmlDetections(List<String[]> list) {
         StringBuilder report = new StringBuilder();
         String format = "| %-30s | %-20s  |%n";
@@ -779,9 +778,7 @@ public class DatabaseDataHandler {
             if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
                     || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
                 errorMessages.add(errorMessage);
-            } //else {
-            //  Assert.fail("Invalid file.");
-            //}
+            }
         }
         if (!errorMessages.isEmpty()) {
             if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
@@ -844,9 +841,7 @@ public class DatabaseDataHandler {
                 if ((numberOfAlerts < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
                         || (numberOfAlerts > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
                     errorMessages.add(errorMessage);
-                } //else {
-                //  Assert.fail("Invalid file.");
-                //}
+                } 
             }
             if (!errorMessages.isEmpty()) {
                 if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
