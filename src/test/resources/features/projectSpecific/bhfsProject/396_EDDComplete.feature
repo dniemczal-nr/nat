@@ -24,7 +24,7 @@ Feature: Project Specific - 396 - EDD - EDD Complete
       | Status               | EDD Under Review |
     And I select the first not locked alert on All Alerts Page
     When I select key action "EDD Complete" on Alert Details Page
-    And I select user "cdd l3" to whom the Case will be assigned on Case Details Page
+    And I select user "cdd l5" to whom the Case will be assigned on Case Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 #    When I click on Audit button on Case Details Page
