@@ -1300,11 +1300,12 @@ public class Queries {
     }
 
     public static boolean hasTheBatchTransactionGeneratedAnAlert(String txnId) throws SQLException {
-        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
-                + "WHERE \n"
-                + "ah.at_id in \n"
-                + "(select ID from alerting_transaction at where at.content like \n"
-                + "'%transaction_identification = " + txnId + "%')\n";
+        String strSelect = "SELECT Count(*) \n"
+                + "from \n"
+                + "(SELECT nvl(GET_LARGESTRING(at.CONTENT_LARGESTRING_ID),at.content) as content \n"
+                + "FROM ALERT_HEADER ah  \n"
+                + "join alerting_transaction at on ah.at_id=at.id) \n"
+                + "WHERE content like '%transaction_identification = " + txnId + "%'\n";
         int alerts = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
