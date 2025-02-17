@@ -4,12 +4,12 @@ import com.netreveal.support.glue.LoginHelper;
 import com.netreveal.support.pages.*;
 import io.qameta.allure.Step;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SimpleSupport {
 
@@ -288,5 +288,33 @@ public class SimpleSupport {
         }
         formatBuilder.append("%n");
         return formatBuilder.toString();
+    }
+
+    public List<String[]> readCsv(String filePath) throws IOException {
+        List<String[]> data = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+
+            // Read and ignore the header line
+            br.readLine();
+
+            // Read each line from the CSV file
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(",");
+
+                // Optionally check if the line has at least a certain number of columns
+                if (values.length < 3) {
+                    continue; // skip if the line does not have enough values
+                }
+
+                // Process and trim each value if necessary
+                for (int i = 0; i < values.length; i++) {
+                    values[i] = values[i].replaceAll("\"", "").trim();
+                }
+
+                data.add(values);
+            }
+        }
+        return data;
     }
 }

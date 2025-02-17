@@ -592,22 +592,13 @@ public class DatabaseDataHandler {
 
     public void checkTransactionsAmountForScenarioNameAndVariant(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
-        //String errorMessage;
-        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
-                + File.separator + fileName));
-        String line;
-        // Read and ignore header line
-        br.readLine();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
 
-        while ((line = br.readLine()) != null) {
-            String[] values = line.split(",");
-
-            if (values.length < 3) {
-                continue; // skip if the line does not have enough values
-            }
-
-            String scenarioName = values[0].replaceAll("\"", "").trim();
-            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
             String query = String.format("select count(*) from v_sm_transactions v \n"
                     + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
@@ -653,36 +644,25 @@ public class DatabaseDataHandler {
 
     public void compareCustomerCddContributionUsingCddDetectionCsvFile() throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
-        //String errorMessage;
-        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
-                + File.separator  + "CddDetection.csv"));
-        String line;
-        // Read and ignore header line
-        br.readLine();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection.csv");
 
-        while ((line = br.readLine()) != null) {
-            String[] values = line.split(",");
-
-            if (values.length < 3) {
-                continue; // skip if the line does not have enough values
-            }
-
-            String customerId = values[0].replaceAll("\"", "").trim();
-            String checkName = values[1].replaceAll("\"", "").trim();
-            int expectedContribution = Integer.parseInt(values[2].replaceAll("\"", "").trim());
-
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            int expectedContribution = Integer.parseInt(dataRow[2]);
             int actualContribution = getCustomerCddContributionForDesiredCheckName(customerId, checkName);
-
             // Compare the actual result from the database with the expected contribution from CSV
             String reason = null;
             if (actualContribution == expectedContribution) {
                 Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
             } else if (actualContribution == -1) {
-                reason = "No customer in db";
+                reason = "No customer in db or this check is not provided for given customer type";
             } else {
                 reason = "Expected and actual contributions are not equal";
             }
-            String[] errorMessage = new String[] {
+            String[] errorMessage = new String[]{
                     customerId,
                     checkName,
                     String.valueOf(expectedContribution),
@@ -693,10 +673,10 @@ public class DatabaseDataHandler {
                 errorMessages.add(errorMessage);
             }
         }
+
         if (!errorMessages.isEmpty()) {
             String[] headerColumns = {"customerId", "checkName", "expectedContribution", "actualContribution",
                     "Reason"};
-            simpleSupport = new SimpleSupport();
             String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
             Assert.fail("There were mismatches found: \n" + report);
         }
@@ -722,22 +702,13 @@ public class DatabaseDataHandler {
 
     public void checkDetectionsAmount(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
-        //String errorMessage;
-        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
-                + File.separator + fileName));
-        String line;
-        // Read and ignore header line
-        br.readLine();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
 
-        while ((line = br.readLine()) != null) {
-            String[] values = line.split(",");
-
-            if (values.length < 3) {
-                continue; // skip if the line does not have enough values
-            }
-
-            String scenarioName = values[0].replaceAll("\"", "").trim();
-            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String checkNameCond = "%" + scenarioName + "%";
             String viewIdCond = checkNameCond + scenarioVariant + "%";
             String query = String.format("  SELECT COUNT(*)\n"
@@ -787,22 +758,13 @@ public class DatabaseDataHandler {
 
     public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
-        //String errorMessage;
-        BufferedReader br = new BufferedReader(new FileReader(Config.getDetectionTestFilesPath()
-                + File.separator + fileName));
-        String line;
-        // Read and ignore header line
-        br.readLine();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
 
-        while ((line = br.readLine()) != null) {
-            String[] values = line.split(",");
-
-            if (values.length < 3) {
-                continue; // skip if the line does not have enough values
-            }
-
-            String scenarioName = values[0].replaceAll("\"", "").trim();
-            String scenarioVariant = values[1].replaceAll("\"", "").trim();
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
 
