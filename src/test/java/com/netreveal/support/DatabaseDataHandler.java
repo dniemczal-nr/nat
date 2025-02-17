@@ -622,6 +622,56 @@ public class DatabaseDataHandler {
         }
     }
 
+    public void checkIfRiskModelWasAssignedCorrectly() throws IOException {
+        simpleSupport = new SimpleSupport();
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection.csv");
+        List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "RiskModel.csv");
+        List<String[]> errorMessages = new ArrayList<>();
+
+        for (String[] cddEntry: cddData) {
+            String customerId = cddEntry[0].replaceAll("\"", "").trim();
+
+            //Queries
+            String queryForOrgUnitCode = String.format("SELECT ORGUNIT_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                    customerId);
+            String queryForCustType = String.format("SELECT CUSTOMER_TYPE_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                    customerId);
+            String queryForRisk = String.format("SELECT RISK_LEVEL FROM RISK_LEVEL WHERE ID = "
+                    + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+
+            //Getting values from queries
+            netRevealDatabase.loadQueryResultSet(queryForOrgUnitCode);
+            String orgUnitCode = netRevealDatabase.getSingleColumnValuesFromResultSet("ORGUNIT_CODE").get(0);
+            netRevealDatabase.loadQueryResultSet(queryForCustType);
+            String custType = netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_TYPE_CODE")
+                    .get(0);
+            netRevealDatabase.loadQueryResultSet(queryForRisk);
+            String actualRisk = netRevealDatabase.getSingleColumnValuesFromResultSet("RISK_LEVEL").get(0);
+
+            String[] riskModelEntry = simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
+
+            if (riskModelEntry != null) {
+                double lowScore = Double.parseDouble(riskModelEntry[3]);
+                double highScore = Double.parseDouble(riskModelEntry[4]);
+
+                int actualContribution = getCustomersCddContributions(customerId);
+
+                if (actualContribution < lowScore || actualContribution > highScore) {
+                    String riskRange = lowScore + " - " + highScore;
+                    errorMessages.add(new String[]{customerId, actualRisk, Integer.toString(actualContribution),
+                            riskRange});
+                }
+            }
+        }
+        if (!(errorMessages.isEmpty())) {
+            String[] headerColumns = {"id", "risk", "contribution", "range for customer risk"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("Risk is not scored properly for below customers' data: \n" + report);
+        }
+    }
+
     public int getCustomersCddContributions(String customerId) {
         String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
                         + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);

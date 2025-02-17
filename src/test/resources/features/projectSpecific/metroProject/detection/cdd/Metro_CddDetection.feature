@@ -44,3 +44,7 @@ Feature: Test for CDD detection
   Scenario: Check if customer was hitted under correct check and contribution
     Then I check CDD detection using CddDetection.csv file
 
+  @Metro_Detection_CDD_Validation
+    @RiskModelValidation
+  Scenario: Check if Risk was scored properly
+    Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file

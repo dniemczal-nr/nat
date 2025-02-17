@@ -290,6 +290,20 @@ public class SimpleSupport {
         return formatBuilder.toString();
     }
 
+    public String[] findRiskModelEntry(List<String[]> riskModelData, String orgUnit, String custType, String custRisk) {
+        for (String[] riskModelEntry : riskModelData) {
+            String modelOrgUnit = riskModelEntry[0];
+            String modelCustType = riskModelEntry[1];
+            String risk = riskModelEntry[2];
+
+            if (modelOrgUnit.equals(orgUnit) && modelCustType.equals(custType)
+                    && risk.equals(custRisk)) {
+                return riskModelEntry;
+            }
+        }
+        return null; // No matching risk model entry found
+    }
+
     public List<String[]> readCsv(String filePath) throws IOException {
         List<String[]> data = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {

@@ -97,6 +97,11 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
+    @Then("I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file")
+    public void iCheckIfRiskWasScoredInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile() throws IOException {
+        databaseDataHandler.checkIfRiskModelWasAssignedCorrectly();
+    }
+
     @Then("I check AML detections amount with file {string}")
     public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
         databaseDataHandler.checkDetectionsAmount(fileName);
