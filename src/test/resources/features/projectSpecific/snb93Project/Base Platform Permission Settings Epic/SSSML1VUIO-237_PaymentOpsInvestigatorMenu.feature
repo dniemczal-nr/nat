@@ -70,8 +70,7 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
     And I open menu item: "My Work->Home"
     And I am on Main Menu
     And I assert that menu item: "My Work->Get Next TF Alert" "is" available
-    And I am on Main Menu
-    And I assert that menu item: "Watchlist Manager" "is" available
+
 
 
     Examples:
@@ -113,6 +112,8 @@ Feature: SSSMP1VUIO-237-Payment Operation Investigator Menu permissions
     And I am on Main Menu
     And I assert that menu item: "Group Work->All Screening Batches" "is not" available
     And I open menu item: "Group Work->All Alerts"
+    And I am on Main Menu
+    And I assert that menu item: "Watchlist Manager" "is not" available
     And I am on Main Menu
     And I assert that menu item: "Back Office" "is not" available
     And I am on Main Menu
