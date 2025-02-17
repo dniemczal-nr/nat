@@ -19,7 +19,7 @@ Feature: 146 - CSS - Post processing to reduce poor quality alerts for individua
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     Then I open menu item: "Group Work->All Alerts"
-    When I switch to CSS Watchlist Manager view on All Alerts page
+    And I switch All Alerts screen view to "Generic"
     And I search for alert with "<expectedCustomerId>" on All Alert Page
     And I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Customer Unique Id is matching the "<expectedCustomerId>" on the Alert Details Page

@@ -30,7 +30,7 @@ Feature: 181 Mass Close Script To Close Low Quality Alerts
     Then I assert that I see alert in status "Closed By System" on Alert Details screen
     Then I assert that latest entry in the Audit Log contains following data on CSS Batch Alert Details screen:
       | Action | From Status | To Status        | Reason |
-      |        | L1 Closed   | Closed By System | Close  |
+      |        | L1 New   | Closed By System | Close  |
     And I am on Main Menu
     And I log out
 

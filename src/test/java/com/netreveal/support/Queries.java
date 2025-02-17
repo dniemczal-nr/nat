@@ -1202,29 +1202,34 @@ public class Queries {
             throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM \n"
-                    + "check_definition cd, \n"
-                    + "wlm_rule_alert wra, \n"
-                    + "alerting_transaction at, \n"
-                    + "alert_header ah, \n"
-                    + "alert_match am, \n"
-                    + "check_reason cr, \n"
-                    + "list_check lc, \n"
-                    + "LIST_WITH_DATA_SOURCE_CHECK lwdsc, \n"
-                    + "LIST_INDEX li \n"
-                    + "where \n"
-                    + "cd.id = wra.check_definition_id \n"
-                    + "and wra.transaction_id = at.id \n"
-                    + "and at.id = ah.at_id \n"
-                    + "and am.wlm_rule_alert_id = wra.id \n"
-                    + "and am.check_reason_id = cr.id \n"
-                    + "and cr.id = lc.check_reason_id \n"
-                    + "and lc.id = lwdsc.list_check_id \n"
-                    + "and lwdsc.list_index_id = li.id \n"
-                    + "and lc.check_definition_id = cd.id \n"
-                    + "and ah.at_id in \n"
-                    + "(select ID from alerting_transaction at where at.content like \n"
-                    + "'%transaction_identification = " + transactionIdentification + "%')\n";
+            String selectStr = "SELECT DISTINCT \n"
+                    + "    cd.CHECK_NAME, \n"
+                    + "    cr.NAME as INDEX_NAME \n"
+                    + "FROM \n"
+                    + "    check_definition cd\n"
+                    + "JOIN \n"
+                    + "    wlm_rule_alert wra ON cd.id = wra.check_definition_id \n"
+                    + "JOIN \n"
+                    + "    alerting_transaction at ON wra.transaction_id = at.id\n"
+                    + "JOIN \n"
+                    + "    alert_header ah ON at.id = ah.at_id \n"
+                    + "JOIN \n"
+                    + "    alert_match am ON am.wlm_rule_alert_id = wra.id \n"
+                    + "JOIN \n"
+                    + "    check_reason cr ON am.check_reason_id = cr.id \n"
+                    + "JOIN \n"
+                    + "    list_check lc ON cr.id = lc.check_reason_id AND lc.check_definition_id = cd.id \n"
+                    + "JOIN \n"
+                    + "    LIST_WITH_DATA_SOURCE_CHECK lwdsc ON lc.id = lwdsc.list_check_id \n"
+                    + "JOIN \n"
+                    + "    LIST_INDEX li ON lwdsc.list_index_id = li.id \n"
+                    + "LEFT JOIN \n"
+                    + "    largestring_part lp ON at.CONTENT_LARGESTRING_ID = lp.largestring_id\n"
+                    + "WHERE \n"
+                    + "    COALESCE(lp.part_value, at.content) LIKE '%transaction_identification = "
+                    + transactionIdentification + "%'\n"
+                    + "ORDER BY \n"
+                    + "    cd.CHECK_NAME, cr.NAME";
             ResultSet resultSet = stmt.executeQuery(selectStr);
             return resultSetToMaps(resultSet);
         }
@@ -1300,11 +1305,12 @@ public class Queries {
     }
 
     public static boolean hasTheBatchTransactionGeneratedAnAlert(String txnId) throws SQLException {
-        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
-                + "WHERE \n"
-                + "ah.at_id in \n"
-                + "(select ID from alerting_transaction at where at.content like \n"
-                + "'%transaction_identification = " + txnId + "%')\n";
+        String strSelect = "SELECT Count(*) \n"
+                + "from \n"
+                + "(SELECT nvl(GET_LARGESTRING(at.CONTENT_LARGESTRING_ID),at.content) as content \n"
+                + "FROM ALERT_HEADER ah  \n"
+                + "join alerting_transaction at on ah.at_id=at.id) \n"
+                + "WHERE content like '%transaction_identification = " + txnId + "%'\n";
         int alerts = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
