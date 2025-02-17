@@ -624,24 +624,11 @@ public class DatabaseDataHandler {
             }
         }
         if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
             Assert.fail("No transactions found (V_SM_TRANSACTIONS table): \n"
-                    + reportBuilderForAmlDetections(errorMessages).toString());
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
-    }
-
-    public StringBuilder reportBuilderForAmlDetections(List<String[]> list) {
-        StringBuilder report = new StringBuilder();
-        String format = "| %-30s | %-20s  |%n";
-        String headerFormat = "+--------------------------------+----------------------+%n";
-
-        report.append(String.format(headerFormat));
-        report.append("| scenarioName                   | scenarioVariant             |%n");
-        report.append(String.format(headerFormat));
-
-        for (String[] error : list) {
-            report.append(String.format(format, error[0], error[1]));
-        }
-        return report.append(String.format(headerFormat));
     }
 
     public int getCustomersCddContributions(String customerId) {
@@ -707,22 +694,11 @@ public class DatabaseDataHandler {
             }
         }
         if (!errorMessages.isEmpty()) {
-            StringBuilder report = new StringBuilder();
-            String format = "| %-30s | %-20s | %-10s | %-10s | %-30s |%n";
-            String headerFormat = "+--------------------------------+----------------------+------------+------------+"
-                    + "--------------------------------+%n";
-
-            report.append(String.format(headerFormat));
-            report.append("| customerId                     | checkName            | Expected   | Actual     "
-                    + "| Reason                         |%n");
-            report.append(String.format(headerFormat));
-
-            for (String[] error : errorMessages) {
-                report.append(String.format(format, error[0], error[1], error[2], error[3], error[4]));
-            }
-
-            report.append(String.format(headerFormat));
-            Assert.fail("There were mismatches found: \n" + report.toString());
+            String[] headerColumns = {"customerId", "checkName", "expectedContribution", "actualContribution",
+                    "Reason"};
+            simpleSupport = new SimpleSupport();
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
         }
     }
 
@@ -781,12 +757,14 @@ public class DatabaseDataHandler {
             }
         }
         if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
             if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
                 Assert.fail("No detections found (SMBD_DETECTION table): \n"
-                        + reportBuilderForAmlDetections(errorMessages).toString());
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             } else {
                 Assert.fail("Detection found for negative cases (SMBD_DETECTION table): \n"
-                        + reportBuilderForAmlDetections(errorMessages).toString());
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
             }
         }
     }
@@ -841,15 +819,17 @@ public class DatabaseDataHandler {
                 if ((numberOfAlerts < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
                         || (numberOfAlerts > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
                     errorMessages.add(errorMessage);
-                } 
+                }
             }
             if (!errorMessages.isEmpty()) {
+                String[] headerColumns = {"scenarioName", "scenarioVariant"};
+                simpleSupport = new SimpleSupport();
                 if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
                     Assert.fail("No alerts found (ALERT_HEADER table): \n"
-                            + reportBuilderForAmlDetections(errorMessages).toString());
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
                 } else {
                     Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
-                            + reportBuilderForAmlDetections(errorMessages).toString());
+                            +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
                 }
             }
         }
