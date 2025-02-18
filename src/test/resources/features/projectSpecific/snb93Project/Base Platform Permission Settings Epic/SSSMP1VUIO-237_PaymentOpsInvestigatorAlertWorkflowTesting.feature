@@ -151,7 +151,7 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
       | alerts | users                    | GroupName                             | Domain             |
       | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations |
 
-  Scenario Outline: Verify if Payment Operations Investigator can perform Assign, Request Release, Request Reject and Request Escalation from No Response.
+  Scenario Outline: Verify if Payment Operations Investigator can perform Request Release, Request Information and Request Escalation from No Response.
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
