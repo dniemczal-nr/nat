@@ -7,10 +7,8 @@
 Feature: Test for CDD detection
 
   # TODO:
-  # - test steps to download current risk model
-  # - test steps to download current configuration
   # - GenAI -  analyse risk model and configuration
-  # - Check if detection is performed currently - db query?
+  # Test data for Risk Account check
 
   @MetroBatchLoading_Detection_CDD
     @MetroBatchLoading_CDD
