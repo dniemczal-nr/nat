@@ -48,3 +48,8 @@ Feature: Test for CDD detection
     @RiskModelValidation
   Scenario: Check if Risk was scored properly
     Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
+
+  @Metro_Detection_CDD_Validation
+  @AlertGenerationValidation
+  Scenario: Check alert generation
+    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from CddDetection.csv file

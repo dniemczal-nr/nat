@@ -102,6 +102,13 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkIfRiskModelWasAssignedCorrectly();
     }
 
+    @Then("I check if generation of CDD alerts is in accordance with Risk Model for customers from "
+            + "CddDetection.csv file")
+    public void iCheckIfGenerationOfCddAlertsIsInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile()
+            throws IOException {
+        databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag();
+    }
+
     @Then("I check AML detections amount with file {string}")
     public void iCheckAmlDetectionsAmountWithFile(String fileName) throws IOException {
         databaseDataHandler.checkDetectionsAmount(fileName);
