@@ -78,7 +78,20 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
     Examples:
       | users     |
-      | admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+      | rbi-admin |
+
 
   @GenerateEsAlerts
     @WlmEsAlerts
