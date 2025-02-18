@@ -45,7 +45,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     #Request Reject action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -61,6 +63,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Reject Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
+    And I assert that Key Action "Reject" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     #Request Release action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -76,6 +82,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
+    And I assert that Key Action "Release" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     #Request Escalation action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -92,6 +102,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     #No Response action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -150,7 +163,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
     And I click element by id: "Save"
     And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
     #Request Release action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -166,6 +181,10 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Release Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
+    And I assert that Key Action "Release" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
     #Request Escalation action
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -182,6 +201,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Escalation Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
 
 
     Examples:
