@@ -8,12 +8,12 @@ Feature: Test for CDD detection
 
   # TODO:
   # - GenAI -  analyse risk model and configuration
-  # Test data for Risk Account check
 
-  @MetroBatchLoading_Detection_CDD
     @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_Detection
-  Scenario Outline: Loading data for detection CDD
+    @DataLoading_CDD_Detection
+    @DataLoading_CDD_Detection_Batch
+  Scenario Outline: Loading data for detection CDD - Batch
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
@@ -37,13 +37,21 @@ Feature: Test for CDD detection
       | directory     |
       | detection/cdd |
 
+  @DataLoading_CDD_Detection
+  @DataLoading_CDD_Detection_Realtime
+  Scenario Outline: Loading data for detection CDD - RealTime
+    When I send xml RT messages via REST API from file "<fileName>" and store Response Info
+
+    Examples:
+      | fileName         |
+      | CddDetection.txt |
 
   @Metro_Detection_CDD_Validation
   Scenario: Check if customer was hitted under correct check and contribution
     Then I check CDD detection using CddDetection.csv file
 
   @Metro_Detection_CDD_Validation
-    @RiskModelValidation
+  @RiskModelValidation
   Scenario: Check if Risk was scored properly
     Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
 
