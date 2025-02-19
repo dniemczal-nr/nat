@@ -1,0 +1,45 @@
+<Message>
+    <Id><![CDATA[TESTID0002]]]></Id>
+    <Type><![CDATA[XML]]></Type>
+    <Sequence><![CDATA[Daily-EXTERNAL_ALERT-Data]]></Sequence>
+    <Data><![CDATA[<txn>
+    <RunDate>20190725</RunDate>
+    <RunTimestamp>20190725172045</RunTimestamp>
+    <AlertIdentifier>ExternalAlert0234432</AlertIdentifier>
+    <Reason>EA07 - PBM2 Deviation from known credit pattern</Reason>
+    <Priority>3</Priority>
+    <AlertScore></AlertScore>
+    <RiskWeighting></RiskWeighting>
+    <DomainCode>AML-EXTERNAL</DomainCode>
+    <OrgUnitCode>PMNO</OrgUnitCode>
+    <AlertText>EA07 - PBM2 Deviation from known credit pattern</AlertText>
+    <CustomerSourceUniqueId>25701050000</CustomerSourceUniqueId>
+    <CustomerSourceRefId>25701050000</CustomerSourceRefId>
+    <CustomerName>MOHAMED AKLI</CustomerName>
+    <CustomerSegment>BU</CustomerSegment>
+    <CustomerOrgunitCode>PMNO</CustomerOrgunitCode>
+    <AccountSourceUniqueId>ACCTEST-533-20090105</AccountSourceUniqueId>
+    <AccountSourceRefId>REFACCTEST53320090105</AccountSourceRefId>
+    <AccountSegment></AccountSegment>
+    <AccountName>LACY NAN OLEARY(532)</AccountName>
+    <SourceTxnUniqueId>TXN-142-20090105</SourceTxnUniqueId>
+    <SourceTxnNum>TXN-NUM-142-20090105</SourceTxnNum>
+    <CardSourceUniqueId></CardSourceUniqueId>
+    <CardSourceRefId></CardSourceRefId>
+    <BranchId></BranchId>
+    <EmployeeId></EmployeeId>
+    <EmployeeName></EmployeeName>
+    <EmployeeOrgunitCode></EmployeeOrgunitCode>
+    <ExtSourceUniqueId>ExternalAlert0234432</ExtSourceUniqueId>
+    <ExtSourceAppName></ExtSourceAppName>
+    <ExtAssignedToGroup></ExtAssignedToGroup>
+    <ExtReportedBy></ExtReportedBy>
+    <ExtStatus></ExtStatus>
+    <ExtCreatedBy></ExtCreatedBy>
+    <ExtCreationTimestamp>20190725172045</ExtCreationTimestamp>
+    <ExtStatusTimestamp>20190725172045</ExtStatusTimestamp>
+    <ExtDomain></ExtDomain>
+    <ExtOrgUnit></ExtOrgUnit>
+  </txn>
+  ]]></Data>
+</Message>
