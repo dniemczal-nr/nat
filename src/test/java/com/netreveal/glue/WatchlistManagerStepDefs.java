@@ -83,12 +83,6 @@ public class WatchlistManagerStepDefs {
         listsPage.confirmRebuildingIndexes();
     }
 
-    @Then("^I assert that data source check \"(.*)\" is visible and switched on on Data Source Checks Page$")
-    public void iAssertThatDataSourceCheckIsVisibleAndSwitchedOnOnDataSourceChecksPage(String dataSource) {
-        dataSourceChecksPage = DataSourceChecksPage.initDataSourceChecks();
-        assertThat(dataSourceChecksPage.isDataSourceCheckVisibleAndSwitchedOn(dataSource)).isTrue();
-    }
-
     @When("^I enter following values to datasource fields on Ad Hoc Lookup Page: \"(.*)\"$")
     public void iEnterFollowingValuesToDatasourceFieldsOnAdHocLookupPage(String sMap) {
         adHocLookupPage = adHocLookupPage.initAdHocLookupPage();

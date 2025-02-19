@@ -17,23 +17,17 @@ Feature: Regression testing AML
   Background:
     Given I open NetReveal Environment
 
-  @Metro_Background
-    @Metro_CleaningBatchLocalDirectory
-    @MetroBaseRegression_AML_Action
+  @MetroBaseRegression_AML_Action
     @MetroAML_Stage1
-  Scenario Outline: Cleaning local batch directory
+    @MetroBatchLoading_AML
+    @MetroBatchLoading_AML_BaseRegression
+  Scenario Outline: Batch Rescore
+    # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-
-    Examples:
-      | directory |
-      | MBv9-932  |
-
-  @MetroBaseRegression_AML_Action
-    @MetroAML_Stage1
-  Scenario Outline: Batch Rescore
-    When I check if there are no undeleted calendar signals to proceed batch processing
+    And I check if there are no undeleted calendar signals to proceed batch processing
+    # Test
     And I check & store CURRENTDAY date in NetReveal DB
     And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
@@ -49,6 +43,9 @@ Feature: Regression testing AML
     Examples:
       | directory |
       | MBv9-932  |
+
+    # TO DO:
+    # Checking entries in tables: ACCOUNT_MONITORING_LIST, METRO_HRKeywords
 
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
@@ -72,12 +69,14 @@ Feature: Regression testing AML
       | 2024-06-16 | AML_Profiling |
       | 2024-06-19 | AML_Profiling |
       | 2024-06-23 | AML_Profiling |
+      | 2024-06-24 | AML_Profiling |
+      | 2024-06-26 | AML_Profiling |
       | 2024-06-30 | AML_Profiling |
       | 2024-06-30 | AML_Detection |
       | 2024-06-30 | AML_Tagging   |
 
   @MetroBaseRegression_AML_Action
-    @MetroAML_Stage2
+    @MetroAML_Stage3
   Scenario Outline: Check if AML configuration is accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -92,11 +91,11 @@ Feature: Regression testing AML
       | admin |
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage3
+  @MetroAML_Stage4
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

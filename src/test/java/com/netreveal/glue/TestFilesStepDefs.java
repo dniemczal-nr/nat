@@ -70,6 +70,11 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
     }
 
+    @Then("I check CDD detection using CddDetection.csv file")
+    public void iCheckCddDetectionUsingCddDetectionCsvFile() throws IOException {
+        databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile();
+    }
+
     @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
     public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
         testDataHandler.changeTimestampInCustomerFile(directoryName);

@@ -3,9 +3,13 @@ package com.netreveal.support;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 import com.netreveal.support.helperRecords.*;
+import com.util.Config;
+import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
 
+import java.io.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -294,6 +298,28 @@ public class DatabaseDataHandler {
                 .getSingleColumnValuesFromResultSet("log_message_args").get(0));
     }
 
+    public void getRiskModelCurrentlyInProduction() {
+        String query = "SELECT ID FROM RISK_MODEL WHERE CURRENT_PRODUCTION = 1";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("riskModelCurrentlyInProduction", String.valueOf(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("id").get(0)));
+    }
+
+    public void getCddConfigurationCurrentlyInProduction() {
+        String query = "SELECT ID FROM SCENARIO_MODEL WHERE CURRENT_PRODUCTION = 1 AND APPLICATION_DOMAIN_ID = "
+                + "(SELECT ID FROM apps.domains WHERE NAME = 'CDD - Customer Acceptance')\n";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("cddConfCurrentlyInProdNum", String.valueOf(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("id").get(0)));
+    }
+
+    public int checkIfGivenDataSourceCheckExistInDbAndItIsActive(String checkName) {
+        String query = String.format("SELECT COUNT(*) FROM CHECK_DEFINITION WHERE IS_DELETED=0 AND ACTIVE = -2 "
+                + "AND CHECK_NAME = '%s'\n", checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate,
                                                                             String fullOrDelta) {
@@ -564,13 +590,192 @@ public class DatabaseDataHandler {
         executeUpdateStatementAndCommit(insertAmlorchJobRunBaseQuery);
     }
 
-    public int getTransactionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
-        String query = String.format("select count(*) from v_sm_transactions v \n"
-                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
-                + "where v.source_txn_unique_id like '%s'", whereVariable);
+    public void checkTransactionsAmountForScenarioNameAndVariant(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String whereVariable = "%" + scenarioName + "%" + scenarioVariant + "%";
+            String query = String.format("select count(*) from v_sm_transactions v \n"
+                    + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code \n"
+                    + "where v.source_txn_unique_id like '%s'", whereVariable);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfTransactions = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if (numberOfTransactions < 1) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("No transactions found (V_SM_TRANSACTIONS table): \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+    }
+
+    public String[] navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(String customerId)
+            throws IOException {
+        simpleSupport = new SimpleSupport();
+        //Queries
+        String queryForOrgUnitCode = String.format("SELECT ORGUNIT_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                customerId);
+        String queryForCustType = String.format("SELECT CUSTOMER_TYPE_CODE FROM CUSTOMERS WHERE CUSTOMER_ID ='%s'",
+                customerId);
+        String queryForRisk = String.format("SELECT RISK_LEVEL FROM RISK_LEVEL WHERE ID = "
+                + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
+
+        //Getting values from queries
+        netRevealDatabase.loadQueryResultSet(queryForOrgUnitCode);
+        String orgUnitCode = netRevealDatabase.getSingleColumnValuesFromResultSet("ORGUNIT_CODE").get(0);
+        netRevealDatabase.loadQueryResultSet(queryForCustType);
+        String custType = netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_TYPE_CODE").get(0);
+        netRevealDatabase.loadQueryResultSet(queryForRisk);
+        String actualRisk = netRevealDatabase.getSingleColumnValuesFromResultSet("RISK_LEVEL").get(0);
+
+        List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "RiskModel.csv");
+        return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
+    }
+
+    public void checkIfRiskModelWasAssignedCorrectly() throws IOException {
+        simpleSupport = new SimpleSupport();
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection.csv");
+        List<String[]> errorMessages = new ArrayList<>();
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String[] riskModelEntry =
+                    navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(customerId);
+
+            if (riskModelEntry != null) {
+                double lowScore = Double.parseDouble(riskModelEntry[3]);
+                double highScore = Double.parseDouble(riskModelEntry[4]);
+
+                int actualContribution = getCustomersCddContributions(customerId);
+
+                if (actualContribution < lowScore || actualContribution > highScore) {
+                    String riskRange = lowScore + " - " + highScore;
+                    errorMessages.add(new String[]{customerId, riskModelEntry[2], Integer.toString(actualContribution),
+                            riskRange});
+                }
+            }
+        }
+        if (!(errorMessages.isEmpty())) {
+            String[] headerColumns = {"id", "risk", "contribution", "range for customer risk"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("Risk is not scored properly for below customers' data: \n" + report);
+        }
+    }
+
+    public void checkIfAlertGenerationIsConsistentWithGenerateAlertFlag() throws IOException {
+        simpleSupport = new SimpleSupport();
+        List<String[]> cddData = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection.csv");
+        List<String[]> errorMessages = new ArrayList<>();
+        for (String[] dataRow : cddData) {
+            String customerId = dataRow[0].replaceAll("\"", "").trim();
+            String[] riskModelEntry =
+                    navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(customerId);
+            if (riskModelEntry != null) {
+                String generateAlertFlag = riskModelEntry[5];
+                String cddAlertId = "CDDRT%";
+                String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE ALERT_IDENTIFIER LIKE '%s' "
+                        + "AND CUSTOMER_ID = '%s'", cddAlertId, customerId);
+                netRevealDatabase.loadQueryResultSet(query);
+                int numberOfAlerts = Integer.parseInt(netRevealDatabase
+                        .getSingleColumnValuesFromResultSet("count").get(0));
+                String reason;
+                if (generateAlertFlag.equals("Y") && numberOfAlerts == 0) {
+                    reason = "Alert should have been generated but it was not";
+                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                            reason});
+                } else if (generateAlertFlag.equals("N") && numberOfAlerts > 0) {
+                    reason = "Alert should not have been generated but it was";
+                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                            reason});
+                } else if (!(generateAlertFlag.equals("N")) && (!(generateAlertFlag.equals("Y")))) {
+                    reason = "Generate alert flag has invalid value. It should be Y/N";
+                    errorMessages.add(new String[]{customerId, generateAlertFlag, Integer.toString(numberOfAlerts),
+                            reason});
+                } else {
+                    reason = "Alert generation is consistent with generate alert flag";
+                }
+            }
+        }
+        if (!(errorMessages.isEmpty())) {
+            String[] headerColumns = {"customerId", "generateAlertFlag", "numberOfCddAlerts", "reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("Generation of alerts was inconsistent with data in Risk Model: \n" + report);
+        }
+    }
+
+    public int getCustomersCddContributions(String customerId) {
+        String query = String.format("SELECT SUM(Contribution) FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
         netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("sum").get(0));
+    }
+
+    public int getCustomerCddContributionForDesiredCheckName(String customerId, String checkName) {
+        String query = String.format("SELECT CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        try {
+            return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("contribution")
+                    .get(0));
+        } catch (IndexOutOfBoundsException e) {
+            return -1;
+        }
+    }
+
+    public void compareCustomerCddContributionUsingCddDetectionCsvFile() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "CddDetection.csv");
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            int expectedContribution = Integer.parseInt(dataRow[2]);
+            int actualContribution = getCustomerCddContributionForDesiredCheckName(customerId, checkName);
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (actualContribution == expectedContribution) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (actualContribution == -1) {
+                reason = "No customer in db or this check is not provided for given customer type";
+            } else {
+                reason = "Expected and actual contributions are not equal";
+            }
+            String[] errorMessage = new String[]{
+                    customerId,
+                    checkName,
+                    String.valueOf(expectedContribution),
+                    String.valueOf(actualContribution),
+                    reason
+            };
+            if (!(actualContribution == expectedContribution)) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "checkName", "expectedContribution", "actualContribution",
+                    "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
     }
 
     public int getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
@@ -591,15 +796,44 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
-    public int getDetectionsAmountForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String checkNameCond = "%" + scenarioName + "%";
-        String viewIdCond = checkNameCond + scenarioVariant + "%";
-        String query = String.format("  SELECT COUNT(*)\n"
-                + "FROM smbd_detection sd\n"
-                + "WHERE VIEW_ID LIKE '%s'\n"
-                + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    public void checkDetectionsAmount(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String checkNameCond = "%" + scenarioName + "%";
+            String viewIdCond = checkNameCond + scenarioVariant + "%";
+            String query = String.format("  SELECT COUNT(*)\n"
+                    + "FROM smbd_detection sd\n"
+                    + "WHERE VIEW_ID LIKE '%s'\n"
+                    + "  AND check_name LIKE '%s'\n", viewIdCond, checkNameCond);
+            netRevealDatabase.loadQueryResultSet(query);
+            int numberOfDetections = Integer.parseInt(netRevealDatabase
+                    .getSingleColumnValuesFromResultSet("count").get(0));
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+            };
+            if ((numberOfDetections < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
+                    || (numberOfDetections > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant"};
+            simpleSupport = new SimpleSupport();
+            if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                Assert.fail("No detections found (SMBD_DETECTION table): \n"
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            } else {
+                Assert.fail("Detection found for negative cases (SMBD_DETECTION table): \n"
+                        + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+            }
+        }
     }
 
     public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariantOnlyFromLastSmbdRun(String scenarioName,
@@ -618,14 +852,45 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
-    public int getNumberOfAlertsGeneratedAndLinkedToACustomerForScenarioNameAndVariant(String scenarioName,
-                                                                                       String scenarioVariant) {
-        String firstReason = "%" + scenarioName + "%";
-        String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
+    public void checkNumberOfGeneratedAlertsForSmbd(String fileName) throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+
+            if (getNumberOfCustomerAmlAlertsHittedByDifferentScenario(scenarioName, scenarioVariant) == 0 ) {
+                String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
+                        + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'", firstReason, customerSourceRefId);
+                netRevealDatabase.loadQueryResultSet(query);
+                int numberOfAlerts = Integer.parseInt(netRevealDatabase
+                        .getSingleColumnValuesFromResultSet("count").get(0));
+                String[] errorMessage = new String[] {
+                        scenarioName,
+                        scenarioVariant,
+                };
+                if ((numberOfAlerts < 1 && fileName.equalsIgnoreCase("AmlDetection_positive.csv"))
+                        || (numberOfAlerts > 0 && fileName.equalsIgnoreCase("AmlDetection_negative.csv"))) {
+                    errorMessages.add(errorMessage);
+                }
+            }
+            if (!errorMessages.isEmpty()) {
+                String[] headerColumns = {"scenarioName", "scenarioVariant"};
+                simpleSupport = new SimpleSupport();
+                if (fileName.equalsIgnoreCase("AmlDetection_positive.csv")) {
+                    Assert.fail("No alerts found (ALERT_HEADER table): \n"
+                            + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                } else {
+                    Assert.fail("Alert found for negative cases (ALERT_HEADER table): \n"
+                            +  simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+                }
+            }
+        }
     }
 
     public int getNumberOfCustomerAmlAlertsHittedByDifferentScenario(String scenarioName, String scenarioVariant) {
