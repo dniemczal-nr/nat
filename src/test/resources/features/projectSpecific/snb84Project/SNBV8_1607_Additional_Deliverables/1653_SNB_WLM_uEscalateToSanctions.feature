@@ -2,7 +2,7 @@
 
   # covered by @SNBv8_1752 - irrelevant
 
-Feature: Check if Operation Supervisor is able to perform workflow action SNB_WLM_uEscalateToSanctions
+Feature: SNBV8-1653 - Check if Operation Supervisor is able to perform workflow action SNB_WLM_uEscalateToSanctions
 
   Background:
     Given I open NetReveal Environment

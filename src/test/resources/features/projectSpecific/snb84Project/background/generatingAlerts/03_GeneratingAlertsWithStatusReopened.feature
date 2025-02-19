@@ -13,7 +13,7 @@ Feature: Generating alerts with status Reopened
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value          |
-      | Type/Sub-Type   | SSU WLM |
+      | Type/Sub-Type   | <type>         |
       | Date From       | 01/01/2000     |
       | Active/Inactive | Inactive       |
       | Status          | Closed         |
