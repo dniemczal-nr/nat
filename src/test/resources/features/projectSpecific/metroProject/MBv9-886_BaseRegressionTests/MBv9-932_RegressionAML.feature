@@ -47,6 +47,10 @@ Feature: Regression testing AML
     # TO DO:
     # Checking entries in tables: ACCOUNT_MONITORING_LIST, METRO_HRKeywords
 
+  # Scenario DS02a
+  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
+    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
+
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
     @Metro_RunSmbd

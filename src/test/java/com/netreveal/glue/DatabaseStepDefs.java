@@ -33,6 +33,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.storeExampleWlmAlertsData();
     }
 
+    @When("I insert value into ACCOUNT_MONITORING_LIST table if it is empty")
+    public void iInsertValueIntoAccountMonitoringListTableIfItIsEmpty() {
+        databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
+    }
+
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);

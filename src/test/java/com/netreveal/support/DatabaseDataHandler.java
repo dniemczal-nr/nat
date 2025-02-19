@@ -622,6 +622,17 @@ public class DatabaseDataHandler {
         }
     }
 
+    public void insertRowIntoAccountMonitoringListIfItIsEmpty() {
+        String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
+        netRevealDatabase.loadQueryResultSet(validationQuery);
+        if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
+            String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
+                    + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, COMMENTS, ORGANISATIONAL_UNIT) "
+                    + "VALUES ('AML_DS02a_P1_ACC_001',1003, '2028-01-01', 'Test DS02a P1', 'METRO')";
+            executeUpdateStatementAndCommit(insertQuery);
+        }
+    }
+
     public String[] navigateToCorrectRowInRiskModelCsvFileBasedOnCustomersFromCddDetectionCsv(String customerId)
             throws IOException {
         simpleSupport = new SimpleSupport();
@@ -634,16 +645,20 @@ public class DatabaseDataHandler {
                 + "(SELECT CALCULATED_RISK_ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s')", customerId);
 
         //Getting values from queries
-        netRevealDatabase.loadQueryResultSet(queryForOrgUnitCode);
-        String orgUnitCode = netRevealDatabase.getSingleColumnValuesFromResultSet("ORGUNIT_CODE").get(0);
-        netRevealDatabase.loadQueryResultSet(queryForCustType);
-        String custType = netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_TYPE_CODE").get(0);
-        netRevealDatabase.loadQueryResultSet(queryForRisk);
-        String actualRisk = netRevealDatabase.getSingleColumnValuesFromResultSet("RISK_LEVEL").get(0);
+        try {
+            netRevealDatabase.loadQueryResultSet(queryForOrgUnitCode);
+            String orgUnitCode = netRevealDatabase.getSingleColumnValuesFromResultSet("ORGUNIT_CODE").get(0);
+            netRevealDatabase.loadQueryResultSet(queryForCustType);
+            String custType = netRevealDatabase.getSingleColumnValuesFromResultSet("CUSTOMER_TYPE_CODE").get(0);
+            netRevealDatabase.loadQueryResultSet(queryForRisk);
+            String actualRisk = netRevealDatabase.getSingleColumnValuesFromResultSet("RISK_LEVEL").get(0);
 
-        List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
-                + File.separator + "RiskModel.csv");
-        return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
+            List<String[]> riskModel = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                    + File.separator + "RiskModel.csv");
+            return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
+        } catch (IndexOutOfBoundsException e) {
+            return null;
+        }
     }
 
     public void checkIfRiskModelWasAssignedCorrectly() throws IOException {
@@ -667,6 +682,8 @@ public class DatabaseDataHandler {
                     errorMessages.add(new String[]{customerId, riskModelEntry[2], Integer.toString(actualContribution),
                             riskRange});
                 }
+            } else {
+                errorMessages.add(new String[]{customerId, "-", "-", "No customer in db"});
             }
         }
         if (!(errorMessages.isEmpty())) {
@@ -709,6 +726,8 @@ public class DatabaseDataHandler {
                 } else {
                     reason = "Alert generation is consistent with generate alert flag";
                 }
+            } else {
+                errorMessages.add(new String[]{customerId, "-", "-", "No customer in db"});
             }
         }
         if (!(errorMessages.isEmpty())) {
