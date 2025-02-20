@@ -30,6 +30,7 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     Then I assert that task is deleted on Overdue Task Page
 
     Examples:
-      | user             |
-      | aml_investigator |
-      | aml_supervisor   |
+      | user                    |
+      | aml_investigator        |
+      | aml_supervisor          |
+      | payment_ops_investigator|
