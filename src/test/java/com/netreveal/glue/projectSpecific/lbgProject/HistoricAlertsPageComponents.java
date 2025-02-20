@@ -22,12 +22,10 @@ import static org.junit.Assert.fail;
 //import cucumber.api.java.en.When;
 
 //import gherkin.lexer.Hi;
-import groovy.util.IFileNameFinder;
 
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -50,7 +48,6 @@ import java.io.IOException;
 import java.text.DateFormat;
 
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -576,8 +573,8 @@ public class HistoricAlertsPageComponents extends Common {
 
 			}
 			WebDriverWait wait = new WebDriverWait(driver, (60));
-			wait.until(ExpectedConditions.elementToBeClickable(ReportBuilderPage.tab_DetailedView));
-			Element.javaScriptClick(ReportBuilderPage.tab_DetailedView, "DetailedView");
+			wait.until(ExpectedConditions.elementToBeClickable(ReportBuilderPage.tabDetailedView));
+			Element.javaScriptClick(ReportBuilderPage.tabDetailedView, "DetailedView");
 
 			csvReader = new CSVReader(new FileReader("C:\\Users\\Administrator\\Downloads\\Detailed View.csv"));
 			while ((csvCell = csvReader.readNext()) != null) {
@@ -1895,7 +1892,7 @@ public void previous_Status(String PreviousStatus) throws Throwable {
 	  if (!text.equalsIgnoreCase(Constants.case_ID)) {
 		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
 	}
-  String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousStatus);
+  String previousStatus= Element.getText(ReportBuilderPage.tableCellPreviousStatus);
 assertEquals(PreviousStatus, previousStatus);
 	
 }
@@ -1905,7 +1902,7 @@ public void previousprevious_Status(String PreviousStatus) throws Throwable {
 	  if (!text.equalsIgnoreCase(Constants.case_ID)) {
 		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
 	}
-  String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousPreviousStatus);
+  String previousStatus= Element.getText(ReportBuilderPage.tableCellPreviousPreviousStatus);
 assertEquals(PreviousStatus, previousStatus);
 	
 }
