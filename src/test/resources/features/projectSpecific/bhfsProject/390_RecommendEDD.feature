@@ -43,3 +43,4 @@ Feature: Project Specific - 390 - EDD - Recommend EDD
       | admin |
       | admin |
       | admin |
+      | admin |

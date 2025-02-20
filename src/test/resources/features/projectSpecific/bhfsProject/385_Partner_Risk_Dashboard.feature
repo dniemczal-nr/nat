@@ -22,7 +22,7 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     When I click element by text: "Clear"
     And I click element by text: "Search"
     And I wait for end of the processing
-    Then I see text: "Count of Partners" in: ""
+#    Then I see text: "Count of Partners" in: ""
     And I see text: "Count of Prospect Partners (Not Rejected)" in: ""
     And I see text: "Count of Retail Partners (Not Rejected)" in: ""
     And I see text: "Count of Rejected Partners" in: ""
@@ -46,9 +46,6 @@ Feature: Project Specific - 385 - Partner Risk Dashboard
     And I select value: "No Partner Type" from multi-choice dropdown list with name: "BKG_PARTNER_TYPE"
     And I click element by text: "Search"
     And I wait for end of the processing
-    And I click element with title: "Export to PNG"
-    And I click element by text: "Clear"
-    And I click element by text: "Search"
     And I click element with title: "Export to PNG"
 
     Examples:

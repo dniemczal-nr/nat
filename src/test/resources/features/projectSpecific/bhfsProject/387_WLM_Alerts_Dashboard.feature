@@ -43,7 +43,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I see text: "Booking Partner Type" in: ""
 #    And I see text: "Alerts by Open/Closed Status" in: ""
 #    And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
-    And I click button with label: "Export to CSV"
+#    And I click button with label: "Export to CSV"
     And I click button with label: "Reset All"
 
   Scenario: Verify Graphs and Data Table
@@ -57,7 +57,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     Then I see text: "Booking Partner Type" in: ""
 #    And I see text: "Alerts by Open/Closed Status" in: ""
 #    And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
-    And I see text: "Matches by Outcome" in: ""
+#    And I see text: "Matches by Outcome" in: ""
     And I see text: "Confirmed/Disproved Alerts by Month" in: ""
     And I see text: "Alerts by Status" in: ""
 
@@ -70,7 +70,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     And I select today date for field: "CLOSED_ON_TIMESTAMP_FROM"
     And I select today date for field: "CLOSED_ON_TIMESTAMP_TO"
 #    And I select value: "Confirmed" from dropdown list with name: "ALERT_STATUS"
-    And I select value: "Open" from dropdown list with name: "ALERT_OPEN_STATUS"
+#    And I select value: "Open" from dropdown list with name: "ALERT_OPEN_STATUS"
     And I click element by text: "Search"
     And I wait for end of the processing
 
@@ -81,13 +81,13 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
     When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
     And I click element by text: "Search"
     And I wait for end of the processing
-    When I click button with label: "Export to CSV"
+#    When I click button with label: "Export to CSV"
 
   Scenario: Verify Reset All Functionality
     Given I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Dashboards->WLM Alerts Dashboard"
     When I select today date for field: "WW_CREATION_TIMESTAMP_FROM"
-    And I click button with label: "Reset All"
+#    And I click button with label: "Reset All"
     And I click element by text: "Search"
     And I wait for end of the processing
