@@ -22,7 +22,7 @@ Feature: Project Specific - 254 - Testing mass Disprove action on New alerts - A
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
-    And I select value: "<status id>" from multi-choice dropdown list with name: "STATUS_ID"
+    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "Search"
     And I wait here for: "2" seconds
