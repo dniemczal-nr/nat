@@ -11,27 +11,9 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Move some alerts to Under Investigation and No Response status for this feature to run without errors.
+  Scenario Outline: Verify if Payment Operations Investigator can perform Request Release and Request Reject from Under Investigation and No Response.
     When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    #From New to Under Investigation, 4 required
-    #1
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    #2
+    #Request Reject from Under Investigation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
@@ -43,158 +25,6 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    #3
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    #4
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    #New to No Response, 3 required
-    #1
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    And I select key action type: "Request Information"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
-    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-    And I click element by id: "Save"
-    And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-    #2
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    And I select key action type: "Request Information"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
-    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-    And I click element by id: "Save"
-    And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-    #3
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Assign"
-    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
-    And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "Under Investigation"
-    And I select key action type: "Request Information"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
-    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-    And I click element by id: "Save"
-    And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-
-    Examples:
-      | alerts | users | GroupName                             | Domain             |
-      | W%     | admin | Payment Operations Investigator Group | Payment Operations |
-
-  Scenario Outline: Verify if Payment Operations Investigator can perform Assign, Request Release, Request Reject and Request Escalation from Under Investigation.
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click button with label: "Select View"
-    And I click on link with text: "Watch List Manager"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "New" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    #MAKING ASSIGN ACTION ON ALERT
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
@@ -203,31 +33,6 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    #Request Information action
-    And I select key action type: "Request Information"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I see following values in dropdown field
-      | VALUE                         | DROPDOWN FIELD NAME              |
-      | Query Team Group              | GROUP_ID                         |
-    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
-    And I wait here for: "5" seconds
-    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
-    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
-    And I click element by id: "Save"
-    And I assert that Alert status is "Information Requested"
-    And I hove over Key Actions button
-    And I assert that Key Action "Information Received" is not present on Alert Details Page
-    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
-    #Request Reject action
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "Under Investigation" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
     And I select key action type: "Request Reject"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
@@ -237,15 +42,26 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Reject" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-    #Request Release action
+    #Request Release from Under Investigation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "Under Investigation" value
+    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
     And I wait here for: "5" seconds
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -256,83 +72,26 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-    #Request Escalation action
+    #Request Release from No Response
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "Under Investigation" value
+    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "Request Escalation"
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Escalation Requested"
-    And I hove over Key Actions button
-    And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
-    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-    #No Response action
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "Information Requested" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
-    And I select key action type: "No Response"
-    And I add and save comment on the Reason and Comment page
-    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "No Response"
-
-    Examples:
-      | alerts | users                    | GroupName                             | Domain             |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations |
-
-  Scenario Outline: Verify if Payment Operations Investigator can perform No Response from Information Received.
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "No Response" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
     And I select key action type: "Assign"
     And I see following values in dropdown field
       | VALUE                                 | DROPDOWN FIELD NAME |
       | <GroupName>                           | GROUP_ID            |
     And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    And I assert that Alert status is "No Response"
+    And I assert that Alert status is "Under Investigation"
     Then I assert that Workflow completion success message is visible on Alert Details Page
-
-    Examples:
-      | alerts | users                    | GroupName                             | Domain             |
-      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations |
-
-  Scenario Outline: Verify if Payment Operations Investigator can perform Request Release, Request Information and Request Escalation from No Response.
-    When I log into NetReveal as "<users>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "No Response" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
-    And I hove over Key Actions button
     And I select key action type: "Request Information"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
@@ -347,16 +106,11 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I hove over Key Actions button
     And I assert that Key Action "Information Received" is not present on Alert Details Page
     And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
-    #Request Release action
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am clearing search criteria on All Alerts Page
-    And I reset result view on All Alerts Page
-    And I am searching for alert with ID "<alerts>" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "No Response" value
-    And I select the first not locked Wlm Alert on the All Alerts Page
-    And I wait here for: "5" seconds
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "No Response"
     And I select key action type: "Request Release"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
@@ -366,16 +120,183 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
     And I assert that Key Action "Compliance Investigation Required" is not present on Alert Details Page
     And I assert that Key Action "Release" is not present on Alert Details Page
     And I assert that Key Action "Investigation Required" is not present on Alert Details Page
-    #Request Escalation action
+
+    Examples:
+      | alerts | users                    | GroupName                             | Domain             |
+      | W%     | payment_ops_investigator | Payment Operations Investigator Group | Payment Operations |
+
+  Scenario Outline: Verify if Payment Operations Investigator can perform Request Information from Under Investigation and No Response, and No response from Information Received.
+    When I log into NetReveal as "<users>"
+    #Request Information from Under Investigation
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "<alerts>" on all alerts page
     And I filter results by "Type/Sub-Type" column with "<Domain>" value
-    And I filter results by "Status" column with "No Response" value
+    And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME              |
+      | Query Team Group              | GROUP_ID                         |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I wait here for: "5" seconds
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    #No Response from Information Requested
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "No Response"
+    #Request Information from No Response
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME              |
+      | Query Team Group              | GROUP_ID                         |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I wait here for: "5" seconds
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "No Response"
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME              |
+      | Query Team Group              | GROUP_ID                         |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I wait here for: "5" seconds
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+
+    Examples:
+      | alerts | users                    |  Domain             | GroupName                             |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group |
+
+
+  Scenario Outline: Verify if Payment Operations Investigator can perform Request Escalation from Under Investigation and No Response.
+    When I log into NetReveal as "<users>"
+    #Request Escalation from Under Investigation
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I wait here for: "5" seconds
+    And I hove over Key Actions button
+    And I select key action type: "Request Escalation"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "Payment Operations Supervisor Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Escalation Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Escalate to Compliance" is not present on Alert Details Page
+    And I assert that Key Action "Investigation Required" is not present on Alert Details Page
+    #Request Escalation from No Response
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | <GroupName>                           | GROUP_ID            |
+    And I search and select for "%<Domain>%" user in "<GroupName>" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select key action type: "Request Information"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I see following values in dropdown field
+      | VALUE                         | DROPDOWN FIELD NAME              |
+      | Query Team Group              | GROUP_ID                         |
+    And I search and select for "%System%" user in "Query Team Group" group on the Search EIM User Page
+    And I wait here for: "5" seconds
+    And I enter value: "test@mail.ai" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailToUser_ReqTxnInfo_1"
+    And I enter value: "Testing email" to text field with Id: "SNB_WLM_ComposeAlertEmail__WLM_EmailMessageBody_ReqTxnInfo_1"
+    And I click element by id: "Save"
+    And I assert that Alert status is "Information Requested"
+    And I hove over Key Actions button
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I search and select for "%System%" user in "Payment Operations Investigator Group" group on the Search EIM User Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "No Response"
     And I hove over Key Actions button
     And I select key action type: "Request Escalation"
     And I add and save comment on the Reason and Comment page staying on the current Alert
@@ -388,8 +309,5 @@ Feature: SSSMP1VUIO-237-Payment Operations Investigator Alert Workflow permissio
 
 
     Examples:
-      | alerts | users                    |  Domain             |
-      | W%     | payment_ops_investigator |  Payment Operations |
-
-
-
+      | alerts | users                    |  Domain             | GroupName                             |
+      | W%     | payment_ops_investigator |  Payment Operations | Payment Operations Investigator Group |
