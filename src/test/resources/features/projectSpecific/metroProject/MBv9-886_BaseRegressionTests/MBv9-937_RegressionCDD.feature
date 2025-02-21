@@ -17,6 +17,9 @@ Feature: Regression testing CDD
   Background:
     Given I open NetReveal Environment
 
+    # To Do:
+   # - changing customer id
+
   @MetroBaseRegression_CDD_Action
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"
@@ -89,6 +92,7 @@ Feature: Regression testing CDD
       | admin | Test auto MBv9-937 |
 
   @MetroBaseRegression_CDD_Action
+    @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Running RT message with High risk PROSPECT data
     When I send xml RT messages via REST API from file "<messageName>" and store Response Info
     And I log into NetReveal as "<user>"
@@ -111,11 +115,12 @@ Feature: Regression testing CDD
     And I logout
 
     Examples:
-      | user  | messageName           | customerId  |
-      | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
+      | user  | messageName           | customerId     |
+      | admin | Customer_MBv9-937.txt | TA_MBv9_937_20 |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchValidation
+    @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Unlocking customer when needed
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -124,13 +129,14 @@ Feature: Regression testing CDD
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_937 |
+      | user  | customerId     |
+      | admin | TA_MBv9_937_20 |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchLoading
     @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_BaseRegression
+    @MetroBaseRegression_CDD_CustLoading
   Scenario Outline: Batch Rescore
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -177,6 +183,6 @@ Feature: Regression testing CDD
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_937 |
+      | user  | customerId     |
+      | admin | TA_MBv9_937_20 |
 

@@ -3,6 +3,8 @@ package com.netreveal.support;
 import com.netreveal.support.pages.AlertCheckEntry;
 import com.netreveal.support.pages.User;
 import com.netreveal.support.helperRecords.*;
+import com.opencsv.CSVReader;
+import com.opencsv.exceptions.CsvValidationException;
 import com.util.Config;
 import jline.internal.Log;
 import org.apache.logging.log4j.LogManager;
@@ -10,8 +12,11 @@ import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 
 import java.io.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class DatabaseDataHandler {
@@ -626,9 +631,11 @@ public class DatabaseDataHandler {
         String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
         netRevealDatabase.loadQueryResultSet(validationQuery);
         if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
-            String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
+            String insertQuery = String.format("INSERT INTO ACCOUNT_MONITORING_LIST "
                     + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, COMMENTS, ORGANISATIONAL_UNIT) "
-                    + "VALUES ('AML_DS02a_P1_ACC_001',1003, '2028-01-01', 'Test DS02a P1', 'METRO')";
+                    + "VALUES ('AML_DS02a_P1_ACC_001',1003, '%s', 'Test DS02a P1', 'METRO')", dateString);
             executeUpdateStatementAndCommit(insertQuery);
         }
     }
@@ -658,6 +665,33 @@ public class DatabaseDataHandler {
             return simpleSupport.findRiskModelEntry(riskModel, orgUnitCode, custType, actualRisk);
         } catch (IndexOutOfBoundsException e) {
             return null;
+        }
+    }
+
+    public void addEntriesToMetroHrKeywordsIfItIsEmpty() throws SQLException, IOException, CsvValidationException {
+        String query = "SELECT COUNT(*) FROM METRO_HRKEYWORDS";
+        netRevealDatabase.loadQueryResultSet(query);
+        if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
+            String insertSQL = "INSERT INTO METRO_HRKEYWORDS (metro_hr_keyword_id, metro_keyword, metro_keyword_note, "
+                    + "metro_keyword_added) VALUES (?, ?, ?, ?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertSQL);
+            CSVReader csvReader = new CSVReader(new FileReader(Config.getSqlQueriesFolderPath()
+                    + File.separator + "METRO_HRKEYWORDS.csv"));
+            String[] values;
+            csvReader.readNext(); // Skip the header row
+            while ((values = csvReader.readNext()) != null) {
+                preparedStatement.setInt(1, Integer.parseInt(values[0]));
+                preparedStatement.setString(2, values[1]);
+                preparedStatement.setString(3, values[2]);
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                String dateString = sdf.format(java.sql.Date.valueOf(values[3]));
+                preparedStatement.setString(4, dateString);
+
+                preparedStatement.addBatch(); // Add to batch for execution
+            }
+            preparedStatement.executeBatch(); // Execute batch insert
+            logger.info("Data inserted successfully.");
         }
     }
 

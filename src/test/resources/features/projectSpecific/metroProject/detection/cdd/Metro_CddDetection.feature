@@ -7,12 +7,17 @@
 Feature: Test for CDD detection
 
   # TODO:
+  # Test data:
+    # 1. Real time message: Customer prospect
+    # 2. Batch: Customer retail - overwriting RT data
+  # - Validation of check name text
   # - GenAI -  analyse risk model and configuration
 
     @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_Detection
     @DataLoading_CDD_Detection
     @DataLoading_CDD_Detection_Batch
+      @Metro_CDD_Detection_Action
   Scenario Outline: Loading data for detection CDD - Batch
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -39,6 +44,7 @@ Feature: Test for CDD detection
 
   @DataLoading_CDD_Detection
   @DataLoading_CDD_Detection_Realtime
+    @Metro_CDD_Detection_Action
   Scenario Outline: Loading data for detection CDD - RealTime
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
 

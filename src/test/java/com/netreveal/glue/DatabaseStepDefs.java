@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.Orgunit;
+import com.opencsv.exceptions.CsvValidationException;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
@@ -10,6 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -36,6 +38,12 @@ public class DatabaseStepDefs {
     @When("I insert value into ACCOUNT_MONITORING_LIST table if it is empty")
     public void iInsertValueIntoAccountMonitoringListTableIfItIsEmpty() {
         databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
+    }
+
+    @When("I insert values into METRO_HRKEYWORDS table if it is empty")
+    public void iInsertValuesIntoMetroHrkeywordsTableIfItIsEmpty() throws CsvValidationException, SQLException,
+            IOException {
+        databaseDataHandler.addEntriesToMetroHrKeywordsIfItIsEmpty();
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
