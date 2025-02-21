@@ -39,22 +39,22 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement imgbutton_Delete;
 
 	@FindBy(xpath = "//img[@alt='Link another Alert to the Task']")
-	public static WebElement imgbutton_Link_Alert;
+	public static WebElement imgButtonLinkAlert;
 
 	@FindBy(xpath = "//img[@alt='My Tasks']")
 	public static WebElement imgbutton_My_Task;
 
 	// table
 	@FindBy(xpath = "//td[contains(@class,'Description') or contains(@class,'urlLink')]/a")
-	public static WebElement table_cell_Description;
+	public static WebElement tableCellDescription;
 
-	public static By table_cell_Description1 = By.xpath("//td[contains(@class,'Description') or contains(@class,'urlLink')]/a");
+	public static By tableCellDescription1 = By.xpath("//td[contains(@class,'Description') or contains(@class,'urlLink')]/a");
 
 	@FindBy(xpath = "//img[@alt='Remove the task link from the Alert']")
-	public static WebElement table_cell_Unlink;
+	public static WebElement tableCellUnlink;
 
 	@FindBy(xpath = "//img[@alt='Remove the task link from the Alert' and contains(@class,'disabled')]")
-	public static WebElement table_cell_Unlink_disabled;
+	public static WebElement tableCellUnlinkDisabled;
 
 	@FindBy(xpath = "//td[contains(@class,'Task_SOURCE')]")
 	public static WebElement table_cell_Source;
@@ -65,7 +65,7 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 
 	// link
 	@FindBy(xpath = "//a[text()='Linked To Alert(s)']")
-	public static WebElement link_Link_To_Alerts;
+	public static WebElement linkLinkToAlerts;
 
 	@FindBy(xpath = "//span[text()='Mark as Done']")
 	public static WebElement link_MarkAs_Done;

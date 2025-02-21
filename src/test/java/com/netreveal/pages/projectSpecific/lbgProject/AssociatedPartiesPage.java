@@ -6,18 +6,17 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.WebElement;
 
 import org.openqa.selenium.support.FindBy;
 
 
 //import com.netreveal.resuable.Constants;
 //import com.netreveal.resuable.Element;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
+
 
 public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	@FindBy(xpath = "//a[text()='Associated Party (Personal) Summary']|//a[text()='Other Associated Parties']")
-	public static WebElement tabs_AssociatedParty;
+	public static WebElement tabAssociatedParty;
 
 	@FindBy(xpath = "//a[text()='Subjects']")
 	public static WebElement tabs_Subject;
@@ -25,7 +24,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	/*****************************************Input Field Objects*******************************************************************/
 // Core Attributes input fields
 	@FindBy(name = "ASSOCIATED_PARTY_NAME")
-	public static WebElement input_Associated_PartyName;
+	public static WebElement inputAssociatedPartyName;
 
 	@FindBy(name = "TAX_NUMBER")
 	public static WebElement input_Tax_Number;
@@ -120,13 +119,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement button_Clear;
 
 	@FindBy(id = "Search_spanicon")
-	public static WebElement button_Search;
+	public static WebElement buttonSearch;
 
 	@FindBy(xpath = "//*[@id='LBG_EIM_AlertSubjects_AssociatedPartiesLBG_EIM_AlertAssocParties_CreateNewParty4_spanicon']/img")
 	public static WebElement button_Create_New_AssociatedPArty;
 
 	@FindBy(xpath = "//img[contains(@alt,'Create Associated Party')]")
-	public static WebElement button_Create_New_AssociatedPArty1;
+	public static WebElement buttonCreateNewAssociatedParty1;
 
 	@FindBy(xpath = "//*[@id='LBG_EIM_AlertSubjects_AssociatedPartiesLBG_EIM_AlertAssocParties_CreateNewParty4_dd_icon']")
 	public static WebElement button_Create_New_AssociatedPArty2;
@@ -135,13 +134,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement button_Create_New_AssociatedPArty3;
 
 	@FindBy(xpath = "//*[@id='LBG_EIM_AlertSubjects_AssociatedPartiesLBG_EIM_AlertAssocParties_NavigateToSearch_12']")
-	public static WebElement button_Create_New_AssociatedPArty_Disabled;
+	public static WebElement buttonCreateNewAssociatedPartyDisabled;
 
 	@FindBy(xpath = "//a[@title='Save']")
 	public static WebElement button_Save;
 
 	@FindBy(xpath = "//a[@title='Link another Associated Party' and contains(@class,'disabledButton')]")
-	public static WebElement button_Save_Disbled;
+	public static WebElement buttonSaveDisabled;
 
 	@FindBy(xpath = "//img[contains(@src,'Copy')]")
 	public static WebElement button_Copy;
@@ -204,7 +203,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement option_Personal_Associated_Party;
 
 	@FindBy(xpath = "//a[contains(@title,'Create Personal Associated Party') and contains(@id,'CreateNewParty1')]")
-	public static WebElement option_Personal_Associated_Party1;
+	public static WebElement optionPersonalAssociatedParty1;
 
 	@FindBy(xpath = "//*[@id='LBG_EIM_AlertSubjects_AssociatedPartiesLBG_EIM_ALertSubject_AddCorporateAPLBG_EIM_AlertAssocParties_CreateNewParty2']")
 	public static WebElement option_Corporate_Associated_Party;
@@ -259,9 +258,9 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement table_Cell_TaxNumber;
 
 	@FindBy(xpath = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a")
-	public static WebElement table_cell_Name;
+	public static WebElement tableCellName;
 
-	public static By table_cell_Name1 = By.xpath("//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a");
+	public static By tableCellName1 = By.xpath("//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a");
 
 	@FindBy(xpath = "//td[contains(@class,'OCCUPATION')]")
 	public static WebElement table_cell_occupation;
@@ -393,23 +392,23 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement currentAlert_subjectLink;
 
 	@FindBy(xpath = "//a[text()='Associated Party (Personal) Summary']|//a[text()='Counterparties']")
-	public static WebElement tabs_CounterParty;
+	public static WebElement tabCounterparty;
 
 
 		@FindBy(xpath = "//img[@alt='Link Counterparty']")
-		public static WebElement link_CounterParty;
+		public static WebElement linkCounterparty;
 
 		@FindBy(xpath = "(//input[@type='checkbox'])[2]")
-		public static WebElement selectCPCheckbox;
+		public static WebElement selectCpCheckbox;
 
 		@FindBy(xpath = "//img[@alt='Link to Current Alert']")
-		public static WebElement linkTOCurrentAlert;
+		public static WebElement linkToCurrentAlert;
 
 		@FindBy(xpath = "//a[contains(@id,'AlertCP_MakeMain_')]")
-		public static WebElement makeMainCP;
+		public static WebElement makeMainCp;
 
 		@FindBy(xpath = "//td[contains(@class,'AlertCP_IsMain')]//*")
-		public static WebElement table_IsMainCp;
+		public static WebElement tableIsMainCp;
 
 		@FindBy(xpath = "//li/a[text()='Alerts']")
 		public static WebElement alert_Tab;
@@ -478,13 +477,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement createCaseOnSelectedAP;
 
 		@FindBy(xpath = "//a[text()='Other Associated Parties']")
-		public static WebElement assosiatedPartyTab;
+		public static WebElement associatedPartyTab;
 
 		@FindBy(xpath = "//a[text()='Customers' and contains(@id,'CaseAssociatedCustomerstab')]")
-		public static WebElement customerTab;
+		public static WebElement customersTab;
 
 		@FindBy(xpath = "//a[text()='Counterparties' and contains(@id,'CaseCounterpartiestab')]")
-		public static WebElement counterPartyTab;
+		public static WebElement counterpartyTab;
 
 		@FindBy(xpath = "//img[@alt='Linked As']")
 		public static WebElement makeCustomerAsMainBubble;

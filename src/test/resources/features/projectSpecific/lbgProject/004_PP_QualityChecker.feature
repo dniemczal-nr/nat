@@ -16,9 +16,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 002_Quality Checker_Alert_Close(Alert QA to Close Non Suspicious)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    Then CloseAlert
+    And Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    Then Close Alert
     And Logout
 
     Examples: 
@@ -29,9 +29,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 003_Quality Checker User_Add Document Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then AddAttachmentToAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Add attachment to Alert
     And Logout
 
     Examples: 
@@ -42,8 +42,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 004_Quality Checker User_Send Email (single action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
     Then NavigateToAlertContentsEmail
     And SendEmail
     And Logout
@@ -138,7 +138,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 011_Quality Checker_Case_ Send Notification
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    Then SendNotification Other User
+    Then Send notification other user
     And Logout
 
   @NGTM-15988 @Regression
@@ -158,13 +158,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 013_Quality Checker_Create Case_ Account Details_Cases
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByCustomerID "<CustomerID>"
-    And OpenAccount
-    Then CreateCaseAccountDetails Other User
+    And Search Account by Customer ID "<CUSTOMER ID>"
+    And Open Account
+    Then Create Case from account details Other User
     And Logout
 
     Examples: 
-      | CustomerID       |
+      | CUSTOMER ID       |
       | CUST-CT-10101001 |
 
   @NGTM-12774 @Regression
@@ -313,9 +313,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 026_Quality Checker User_Link Transactions to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then LinkTransactionToAlert Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Link transaction to Alert other user
     And Logout
 
     Examples: 
@@ -333,9 +333,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 028_Quality Checker User_Link Employee to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then LinkEmployeeToAlert Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Link employee to Alert other user
     And Logout
 
     Examples: 
@@ -346,8 +346,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 029_Quality Checker User_Link Associated Party to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And SelectThreeAssociatedPartyFromSearchResult
@@ -362,9 +362,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 030_Quality Checker User_Link Associated Party to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then LinkAssociatedPartyToAlert Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Link associated party to Alert other user
     And Logout
 
     Examples: 
@@ -375,10 +375,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 031_Quality Checker User_Unlink Customer from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
+    And Search Alert by created between date "CurrentDate"
     #And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    Then UnLinkCustomerFromAlert Other User
+    And Open Alert
+    Then Unlink customer from Alert other user
     And Logout
 
     Examples: 
@@ -391,15 +391,15 @@ Feature: Validate the navigations of Netreveal application
     #Given User logs into Netreveal Application PP L1UKUser
     #When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     #Then SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    #When OpenAlert
+    #When Open Alert
     #Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    #And SearchAlertByActiveStatus "<CreatedBetween>"
+    #And Search Alert by active status "<CreatedBetween>"
     #And SearchAlertByAlertID "<AlertID>"
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert    
-    Then UnLinkAccountFromAlert Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert    
+    Then Unlink account from Alert other user
     And Logout
 
     Examples: 
@@ -416,9 +416,9 @@ Feature: Validate the navigations of Netreveal application
     # And Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then UnLinktransactionFromAlert Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Unlink Transaction from Alert other user
     And Logout
 
     Examples: 
@@ -429,9 +429,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 034_Quality Checker User_Unlink Employee from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then UnLinkEmployeeFromAlert Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Unlink employee from Alert other user
     And Logout
 
     Examples: 
@@ -448,9 +448,9 @@ Feature: Validate the navigations of Netreveal application
     #And Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then UnLinkAssociatedPartyFromAlert Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Unlink associated party from Alert other user
     And Logout
 
     Examples: 
@@ -461,9 +461,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 036_Quality Checker User_Change Relationship Type Transaction Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then ChangeRelationshipTypeOfAlertTransaction Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Change relationship type of Alert transaction other user
     And Logout
 
     Examples: 
@@ -474,9 +474,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 037_Quality Checker User_Change Relationship Type Account Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then ChangeRelationshipTypeOfAlertAccount Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Change relationship type of Alert account other user
     And Logout
 
     Examples: 
@@ -487,9 +487,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 038_Quality Checker User_Make Main Customer Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then MakeCustomerAsMainCustomer Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Make customer a main customer other user
     And Logout
 
     Examples: 
@@ -500,9 +500,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 039_Quality Checker User_Make Main Employee Negative_Alert Workflow
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByCreatedBetweenDate "CurrentDate"
-    And OpenAlert
-    Then MakeEmployeeAsMainCustomer Other User
+    And Search Alert by created between date "CurrentDate"
+    And Open Alert
+    Then Make employee a main customer other user
     And Logout
 
     Examples: 
@@ -529,7 +529,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And OpenAssociatedParty
-    And LinkAssociatedPartyToAlert Other User Summary View
+    And Link associated party to Alert other user summary view
     And Logout
 
     Examples: 
@@ -553,22 +553,22 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 043_Quality Checker User_Case_Link Account to a New Case (Single Action)(Account Details page)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToBackOfficeAndAccounts
-    Then SearchAccountByAccountName "<AccountName>"
-    And OpenAccount
-    And LinkAccountsToNewCase To Other Customer Summary Screen
+    Then Search Account by Account Name "<accountName>"
+    And Open Account
+    And Link accounts to new case to other customer summary screen
     And Logout
 
     Examples: 
-      | AccountName |
+      | accountName |
       | Test User 1 |
 
   @NGTM-10728 @Regression
   Scenario Outline: 044_Quality Checker User_Link Account(s) to New Alert(Account Details page)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToBackOfficeAndAccounts
-    Then SearchAccountByAccountName "<AccountName>"
-    And OpenAccount
-    And LinkAccountsToNewAlert To Other Customer Summary Screen
+    Then Search Account by Account Name "<AccountName>"
+    And Open Account
+    And Link accounts to new alert to other customer summary screen
     And Logout
 
     Examples: 
@@ -580,8 +580,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToBackOfficeAndTransactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And OpenTranscation
-    And LinkTransactionToAlert Other User Summary Screen
+    And Open Transcation
+    And Link transaction to Alert other user summary screen
     Then Logout
 
     Examples: 
@@ -618,9 +618,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 048_Quality Checker User_Alert_Link Customer to New Alert  Via Tree View
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkCustomerToAlertViaTreeView Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link customer to Alert via tree view other user
     And Logout
 
     Examples: 
@@ -631,9 +631,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 049_Quality Checker_Alert_Add Note (Positive)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then AddNoteToAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Add note to Alert
     And Logout
 
     Examples: 
@@ -658,7 +658,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
-    And QAReview
+    And QA review
     And Logout
 
     Examples: 
@@ -669,9 +669,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 052_Quality Checker_Alert_QA Review
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    Then QAReview
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    Then QA review
     And Logout
 
     Examples: 
@@ -682,10 +682,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 053_Quality Checker_Alert_Reopen (Alert QA to Triage)
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    Then QAReview
-    Then ReOpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    Then QA review
+    Then Reopen Alert
     And Logout
 
     Examples: 

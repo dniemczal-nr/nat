@@ -3,9 +3,7 @@ package com.netreveal.glue.projectSpecific.lbgProject;
 //import com.netreveal.pageobjects.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 //import com.netreveal.resuable.Constants;
 //import com.netreveal.resuable.Element;
 
@@ -17,15 +15,12 @@ import org.openqa.selenium.interactions.Actions;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import java.io.IOException;
-import java.sql.Driver;
 import java.text.ParseException;
 import java.util.List;
 
@@ -107,7 +102,7 @@ public class HomePageComponents extends Common {
 		Element.click(HomePage.main_menu_icon, "Menu");
 			Element.waitFor(1000);
 			Element.click(HomePage.main_menu_My_Work, "My Work");
-			Element.click(HomePage.main_menu_My_Alerts, "My Alerts");
+			Element.click(HomePage.mainMenuMyAlerts, "My Alerts");
 			Element.click(HomePage.main_menu_Create_Alerts, "Create Alerts");
 	}
 
@@ -125,7 +120,7 @@ public class HomePageComponents extends Common {
 		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
 		Element.waitFor(1000);
 		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
-		Element.javaScriptClick(HomePage.main_menu_My_Alerts, "My Alerts");
+		Element.javaScriptClick(HomePage.mainMenuMyAlerts, "My Alerts");
 		Element.javaScriptClick(HomePage.main_menu_My_Active_Alerts, "My Active Alerts");
 	}
 
@@ -414,7 +409,7 @@ public class HomePageComponents extends Common {
 
 		Element.click(HomePage.main_menu_icon, "Menu");
 		Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		if (Constants.CurrentUserRole.equalsIgnoreCase("Admin")) {
+		if (Constants.currentUserRole.equalsIgnoreCase("Admin")) {
 			assertTrue(Element.IsDisplayed((HomePage.main_menu_Transaction_Volume_And_Values)));
 			Element.click(HomePage.main_menu_Transaction_Volume_And_Values, "TransactionVolumeAndValues");
 		} else {
@@ -454,7 +449,7 @@ public class HomePageComponents extends Common {
 @When("^GetNextAlert$")
 public void getnextalert() throws Throwable {
 	Element.click(HomePage.button_Get_Next_Alert, "Get_Next_Alert");
-	Element.verifyText(AllCasesPage.label_Success_Message, "Sucess Message", "CFG-20009 - Workflow action completed.");	
+	Element.verifyText(AllCasesPage.labelSuccessMessage, "Sucess Message", "CFG-20009 - Workflow action completed.");
 
 }
 

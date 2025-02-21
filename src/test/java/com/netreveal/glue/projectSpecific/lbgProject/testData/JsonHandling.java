@@ -23,7 +23,7 @@ public class JsonHandling {
 			Object obj = jsonParser.parse(reader);
 			JSONObject jsobj = (JSONObject) obj;
 
-			if (Constants.AP_Details) {
+			if (Constants.apDetails) {
 				String PartyName = (String) jsobj.get("associatedPartyName");
 				String PartyFName = (String) jsobj.get("associatedPartyFirstName");
 				Constants.setAssociatedPartyFirstName(PartyFName);
@@ -36,7 +36,7 @@ public class JsonHandling {
 //			System.out.println(Constants.getTaxNo());
 
 			}
-			if (Constants.CreatedDates_Details) {
+			if (Constants.createdDatesDetails) {
 				String createdFrom = (String) jsobj.get("CreatedFrom");
 				Constants.setCreatedFrom(createdFrom.replaceAll("-", "/"));
 //				System.out.println(Constants.getCreatedFrom());
@@ -44,24 +44,24 @@ public class JsonHandling {
 				Constants.setCreatedTo(createdTo.replaceAll("-", "/"));
 //			System.out.println(Constants.getCreatedTo());
 			}
-			if (Constants.Alert_Details) {
+			if (Constants.alertDetails) {
 				for (int i = 1; i < 13; i++) {
-					if (("AlertID " + i).equalsIgnoreCase(Constants.alert_ID)) {
+					if (("AlertID " + i).equalsIgnoreCase(Constants.alertId)) {
 						String Alert_ID = (String) jsobj.get("AlertID " + i);
 						System.out.println(Alert_ID);
 						Thread.sleep(2000);
-						Constants.setAlert_ID(Alert_ID);
+						Constants.setAlertId(Alert_ID);
 						break;
 					}
 				}
 			}
-			if (Constants.Case_Details) {
+			if (Constants.caseDetails) {
 				for (int i = 1; i < 9; i++) {
-					if (("CaseID " + i).equalsIgnoreCase(Constants.case_ID)) {
+					if (("CaseID " + i).equalsIgnoreCase(Constants.caseId)) {
 						String Case_ID = (String) jsobj.get("CaseID " + i);
 						System.out.println(Case_ID);
 						Thread.sleep(2000);
-						Constants.setCase_ID(Case_ID);
+						Constants.setCaseId(Case_ID);
 						break;
 					}
 				}
@@ -95,7 +95,7 @@ public class JsonHandling {
 			Object obj = jsonParser.parse(reader);
 			JSONObject jsobj = (JSONObject) obj;
 
-			if (!Constants.case_ID.isEmpty()) {
+			if (!Constants.caseId.isEmpty()) {
 				jsobj.put("CreatedFrom", Constants.CreatedFrom.replaceAll("/", "-"));
 				String createdFrom = (String) jsobj.get("CreatedFrom");
 				System.out.println(createdFrom.replaceAll("-", "/"));
@@ -106,15 +106,15 @@ public class JsonHandling {
 
 				for (int i = 0; i < 8-1; i++) {
 					int count = i;
-					String[] case_ID = Constants.case_ID.split(",");
+					String[] case_ID = Constants.caseId.split(",");
 					jsobj.put("CaseID " + count, case_ID[i]);
 					
 				}
 			}else
-			if (!Constants.alert_ID.isEmpty()) {
+			if (!Constants.alertId.isEmpty()) {
 				for (int i = 0; i < 12; i++) {
 					int count = i + 1;
-					String[] alert_ID = Constants.alert_ID.split(",");
+					String[] alert_ID = Constants.alertId.split(",");
 					System.out.println("For " + count + " " +alert_ID[i].toString());
 					jsobj.put("AlertID " + count, alert_ID[i]);
 				}

@@ -1,40 +1,38 @@
 package com.netreveal.glue.projectSpecific.lbgProject.reusable;
 
-import org.openqa.selenium.By;
-
 public class Constants {
 
-	public static String case_ID = "";
-	public static String alert_ID = "";
-	public static String alert_ID1="";
+	public static String caseId = "";
+	public static String alertId = "";
+	public static String alertId1 ="";
 	public static String alert_Assigned_To = "";
 	public static String MinorGroupName = "";
 	public static String MinorGroupID = "";
-	public static String NotificationMessage = "";
+	public static String notificationMessage = "";
 	public static String TaskDescription = "";
 	public static String Customers = "";
-	public static String Accounts = "";
-	public static String Transactions = "";
-	public static String CurrentUserRole = "";
+	public static String accounts = "";
+	public static String transactions = "";
+	public static String currentUserRole = "";
 	public static String CurrentUserName = "";
 	public static String DisclosureId = "";
 	public static String logout = "";
-	public static String AlertAction = "";
+	public static String alertAction = "";
 //below new variables added by BAE
 	public static String AssociatedPartyName;
 	public static String AssociatedPartyFirstName;
 	public static String AssociatedPartyLastName;
 	public static String Name;
-	public static String OriginatorId;
+	public static String originatorId;
 	public static String BeneficiaryId;
 	public static String TaxNo;
 	public static String CreatedFrom;
 	public static String CreatedTo;
-	public static boolean AP_Details = false;
+	public static boolean apDetails = false;
 	public static boolean Query_Details = false;
-	public static boolean Case_Details = false;
-	public static boolean Alert_Details = false;
-	public static boolean CreatedDates_Details = false;
+	public static boolean caseDetails = false;
+	public static boolean alertDetails = false;
+	public static boolean createdDatesDetails = false;
 	public static String CounterParties="";
 	public static String status ="";
 	//-------------------->Below new variables are added due NCA changes.   
@@ -56,11 +54,11 @@ public class Constants {
 	public static String genderByValue2 = "";
 	public static String Asso_genderByValue = "";
 	public static String Asso_genderByValue2 = "";
-	public static String Alert_Type="";
+	public static String alertType ="";
 	public static String Query="";
 	public static String MainSubject="";
 	public static String OtherCustomer="";
-	public static String Number="";
+	public static String number ="";
 	public static String Number1="";
 	public static String RequestDefenceorThresholdVariation="";
 	public static String expDate="";
@@ -81,24 +79,24 @@ public class Constants {
     public static String CustomerName="";
     public static String ActionDate = "";
 
-	public static String getCase_ID() {
-		return case_ID;
+	public static String getCaseId() {
+		return caseId;
 	}
 	public static String getQuery() {
 		return Query;
 	}
-	public static void setCase_ID(String Case_ID) {
-		case_ID = Case_ID;
+	public static void setCaseId(String Case_ID) {
+		caseId = Case_ID;
 	}
 	public static void setQuery(String query) {
 		Query = query;
 	}
-	public static String getAlert_ID() {
-		return alert_ID;
+	public static String getAlertId() {
+		return alertId;
 	}
 
-	public static void setAlert_ID(String Alert_ID) {
-		alert_ID = Alert_ID;
+	public static void setAlertId(String Alert_ID) {
+		alertId = Alert_ID;
 	}
 
 	public static String getMinorGroupName() {
@@ -126,19 +124,19 @@ public class Constants {
 	}
 
 	public static String getAccounts() {
-		return Accounts;
+		return accounts;
 	}
 
 	public static void setAccounts(String accounts) {
-		Accounts = accounts;
+		Constants.accounts = accounts;
 	}
 
 	public static String getTransactions() {
-		return Transactions;
+		return transactions;
 	}
 
 	public static void setTransactions(String transactions) {
-		Transactions = transactions;
+		Constants.transactions = transactions;
 	}
 
 	public static String getAssociatedPartyName() {

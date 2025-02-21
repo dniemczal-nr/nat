@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.WebElement;
 
 public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 
@@ -19,7 +18,7 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 	public static WebElement input_Alternative_Identifier;
 
 	@FindBy(xpath = "//*[@name='CASE_NAME']")
-	public static WebElement input_case_name;
+	public static WebElement inputCaseName;
 
 	@FindBy(xpath = "//*[@id='LBG_AML_CaseDetails_v32_ManSAR_UK__LBG_AML__CaseName_Edit_v32']")
 	public static WebElement input_case_name1;
@@ -35,7 +34,7 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 	public static WebElement text_area_case_description;
 
 	@FindBy(xpath = "//*[@name='CASE_DESCRIPTION']")
-	public static WebElement text_area_case_description1;
+	public static WebElement textAreaCaseDescription1;
 
 	@FindBy(xpath = "//span[contains(@class,'pairRight fieldspan_LBG_AML_CaseAge_RO_v32 ')]")
 	public static WebElement text_area_case_age;
@@ -73,17 +72,17 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 	public static WebElement btn_CreateCaseHomePage;
 
 	@FindBy(id = "Continue_spanicon")
-	public static WebElement button_Continue;
+	public static WebElement buttonContinue;
 
 	@FindBy(id = "Save_spanicon")
-	public static WebElement button_Save;
+	public static WebElement buttonSave;
 
 	@FindBy(xpath = "//span[text()='Update Case Details']")
 	public static WebElement button_Update_Case_Details;
 
 	// label
 	@FindBy(className = "success")
-	public static WebElement label_sucess_message;
+	public static WebElement labelSuccessMessage;
 
 	@FindBy(xpath = "//span[contains(@class,'TypeSubType') and contains(@class,'Right')]")
 	public static WebElement label_type_subType;

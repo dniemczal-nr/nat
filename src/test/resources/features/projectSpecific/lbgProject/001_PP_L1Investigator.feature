@@ -20,8 +20,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    And UnLinkCustomerFromAlert "<CustomerID>"
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    And Unlink customer from Alert "<CustomerID>"
     Then Logout
 
     Examples: 
@@ -33,7 +33,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     Then Logout
 
     Examples: 
@@ -44,13 +44,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 004_Investigator L1_Alert_Link Associated Partie(s) to Current Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties    
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And SelectThreeAssociatedPartyFromSearchResult
     And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
-    And VerifyLinkedAssociatedPartyFromAlert
+    And Verify linked associated party from Alert
     Then Logout
 
     Examples: 
@@ -61,9 +61,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 005_Investigator L1_Alert_Add Note
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddNoteToAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add note to Alert
     Then Logout
 
     Examples: 
@@ -74,9 +74,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 006_Investigator L1_Alert_CreateORAdd Associated Party
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     Then Logout
 
     Examples: 
@@ -87,12 +87,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 007_Investigator L1_Alert_Send Notification
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When SelectThreeAlert "<AlertID>"
-    And SendNotificationL2 "<Name>","<SuccessMessage>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Select three Alerts "<AlertID>"
+    And Send notification L2 "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L2UKUser
-    Then ValidateNotificationSent
+    Then Validate notification sent
     And Logout
 
     Examples: 
@@ -104,7 +104,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -120,7 +120,7 @@ Feature: Validate the navigations of Netreveal application
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     And LinkTransactionToCurrentAlert "<SuccessMessage>"
-    And VerifyLinkedTransactionFromAlert
+    And Verify linked transaction from Alert
     Then Logout
 
     Examples: 
@@ -132,8 +132,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
-    And UnLinktransactionFromAlert "<TransactionID>"
+    And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
+    And Unlink transaction from Alert "<TransactionID>"
     And Logout
 
     Examples: 
@@ -145,8 +145,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
-    And ChangeRelationshipTypeOfAlertTransaction
+    And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
+    And Change relationship type of Alert transaction
     And Logout
 
     Examples: 
@@ -157,10 +157,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 012_Investigator L1_Alert_Change Relationship Type of Account
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    When OpenAlert
-    Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
-    And ChangeRelationshipTypeOfAlertAccount
+    Then Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    When Open Alert
+    Then Link account to Alert "<AccountNumber>","<SuccessMessage>"
+    And Change relationship type of Alert account
     And Logout
 
     Examples: 
@@ -171,10 +171,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 013_Investigator L1_Alert_Make Main Customer
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    And MakeCustomerAsMainCustomer
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    And Make customer a main customer
     And Logout
 
     Examples: 
@@ -185,10 +185,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 014_Investigator L1_Alert_Make Main Employee
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
-    And MakeEmployeeAsMainCustomer "<SuccessMessage>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
+    And Make employee a main customer "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -199,9 +199,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 015_Investigator L1_Alert_Unlink
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
-    When OpenAlert
-    And UnlinkAlertFromCase
+    Then Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    When Open Alert
+    And Unlink Alert from case
     And Logout
 
     Examples: 
@@ -212,9 +212,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 016_Investigator L1_Alert_Add Document
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddAttachmentToAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add attachment to Alert
     Then Logout
 
     Examples: 
@@ -315,10 +315,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     Then LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
@@ -361,14 +361,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 027_Investigator L1_Case_Link Account(s) to New Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    And LinkAccountsToNewCase "<SuccessMessage>"
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    And Link accounts to new case "<SuccessMessage>"
     And ValidateAccountDetailsInCase
     Then Logout
 
     Examples: 
-      | Branch_Name | SuccessMessage                         |
+      | BranchName | SuccessMessage                         |
       | BRANCH 0012 | CFG-20009 - Workflow action completed. |
 
   @NGTM-10462 @Regression
@@ -395,13 +395,13 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    Then LinkAccountsToCurrentCase
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    Then Link accounts to current case
     And Logout
 
     Examples: 
-      | CreatedBetween        | CaseStatus          | Branch_Name |
+      | CreatedBetween        | CaseStatus          | BranchName |
       | 11/11/2021-11/11/2021 | Under Investigation | BRANCH 0012 |
 
   @NGTM-10505 @Regression
@@ -410,10 +410,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
@@ -446,14 +446,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 032_Investigator L1_Case_Link Account(s) to Existing Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    And LinkAccountsToExistingCase "<SuccessMessage>"
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    And Link accounts to existing case "<SuccessMessage>"
     And ValidateAccountDetailsInCase
     Then Logout
 
     Examples: 
-      | Branch_Name | SuccessMessage                         |
+      | BranchName | SuccessMessage                         |
       | BRANCH 0012 | CFG-20009 - Workflow action completed. |
 
   @NGTM-10559 @Regression
@@ -548,10 +548,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
@@ -582,10 +582,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     Then UnLinkAssociatedPartyFromCase
@@ -635,10 +635,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And AddNoteAndVerify "<AddNoteText>"    
@@ -701,11 +701,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10083 @Regression
   Scenario Outline: 048_Investigator L1_Notification_Create Notification
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    Then SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    Then Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    Then ValidateNotificationSent
+    Then Validate notification sent
     And Logout
 
     Examples: 
@@ -1279,8 +1279,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 098_Investigator L1_Alert_Link Account to Current Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
     #And NavigateToBackOfficeAndAccounts
     #And SearchAccountBySortCode "<Bank_Sort_Code>"
     #And OpenAccount
@@ -1295,10 +1295,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 099_Investigator L1_Alert_Unlink Customer From Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    And UnLinkCustomerFromAlert "<CustomerID>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    And Unlink customer from Alert "<CustomerID>"
     Then Logout
 
     Examples: 
@@ -1309,10 +1309,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 100_Investigator L1_Alert_Unlink Account From Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
-    And UnLinkAccountFromAlert "<CustomerID>","<AccountNumber>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link account to Alert "<AccountNumber>","<SuccessMessage>"
+    And Unlink account from Alert "<CustomerID>","<AccountNumber>"
     Then Logout
 
     Examples: 
@@ -1323,10 +1323,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 101_Investigator L1_Alert_Unlink Associated Party From Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
-    And UnLinkAssociatedPartyFromAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Unlink associated party from Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     Then Logout
 
     Examples: 
@@ -1339,16 +1339,16 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
-    And LinkAlertToNewCase 
+    And Link Alert to new case 
     Then Logout    
 
     Examples: 
@@ -1359,10 +1359,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 103_Investigator L1_Alert_Link to Existing Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertsToExistingCase "<CaseID>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to existing case "<CaseID>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout
 
     Examples: 
@@ -1376,10 +1376,10 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout
 
     Examples: 
@@ -1392,8 +1392,8 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts    
-    And SearchAlertByAlertID ""
-    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    And Search Alert by Alert ID ""
+    And Click assign to me and verify "<SuccessMessage>"
     Then Logout
 
     Examples: 
@@ -1404,10 +1404,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 106_Investigator_L1_Unlink Employee From Alert
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
-    And UnLinkEmployeeFromAlert "<EmployeeID>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link employee to Alert "<EmployeeID>","<SuccessMessage>"
+    And Unlink employee from Alert "<EmployeeID>"
     Then Logout
 
     Examples: 
@@ -1417,11 +1417,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10537 @Regression
   Scenario Outline: 107_Delete Notifications for L1
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     Then DeleteNotification "<SuccessMessage>"
     And Logout
 
@@ -1432,11 +1432,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10656 @Regression
   Scenario Outline: 108_undelete a notification for L1
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     And DeleteNotification "<SuccessMessage>"
     And UnDeleteNotification "<SuccessMessage>"
     Then Logout
@@ -1448,11 +1448,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10682 @Regression
   Scenario Outline: 109_Mark as UnRead for L1
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     And ReadNotification
     Then MarkNotificationAsUnRead
     And Logout
@@ -1467,8 +1467,8 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts    
-    And SearchAlertByAlertID ""
-    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    And Search Alert by Alert ID ""
+    And Click assign to me and verify "<SuccessMessage>"
     Then Logout
 
     Examples: 
@@ -1479,8 +1479,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 111_Investigator L1_AML Alert_Close as non suspicious
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
     And RequestCloseAlert "<AssignedTo>","<Groups>"
     Then Logout
 
@@ -1492,9 +1492,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 112_Investigator L1_AML Alert_Link to New Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And LinkAlertToNewCase
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Link Alert to new case
     Then Logout
 
     Examples: 
@@ -1505,11 +1505,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 113_Investigator L1_AML Alert_Link to New Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And SelectThreeAlert "<AlertID>"
-    And LinkAlertToNewCaseMass
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Select three Alerts "<AlertID>"
+    And Link Alert to new case mass
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout
 
     Examples: 
@@ -1522,16 +1522,16 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
-    And ClickKeyAction "Link to Existing Case"    
+    And Click key action "Link to Existing Case"    
     And SeachByCaseIDandVerify ""
     And OpenExistingCaseToLink
     And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""   
@@ -1548,21 +1548,21 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated   
-    And ClickKeyAction "Link to Existing Case"    
+    And Click key action "Link to Existing Case"    
     And SeachByCaseIDandVerify ""
     And OpenExistingCaseToLink
     And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout    
 
     Examples: 
@@ -1576,18 +1576,18 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated   
-    And LinkAlertToExistingCase "<SuccessMessage>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Link Alert to existing case "<SuccessMessage>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout    
 
     Examples: 
@@ -1601,20 +1601,20 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""   
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by Alert ID ""
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout    
 
     Examples: 
@@ -1628,18 +1628,18 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated     
-    And LinkAlertToCurrentCase "<SuccessMessage>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Link Alert to current case "<SuccessMessage>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout    
 
     Examples: 
@@ -1654,8 +1654,8 @@ Feature: Validate the navigations of Netreveal application
     And NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomerByCustomerID "<CustomerID>"
     And CreateAlertOnCustomer
-    And MakeCustomerAsMainCustomer
-    And LinkRelatedAlertToCurrentCase
+    And Make customer a main customer
+    And Link related Alert to current case
     Then Logout
 
     Examples: 
@@ -1668,20 +1668,20 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated 
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""  
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by Alert ID ""
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
     Then Logout    
 
     Examples: 
@@ -1692,9 +1692,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 121_Investigator L1_AML Alert_Unlink
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And UnlinkAlertFromCase
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Unlink Alert from case
     Then Logout
 
     Examples: 
@@ -1716,11 +1716,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10085 @Regression
   Scenario Outline: 123_Create Notifications for L1
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     And Logout
     And User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     Then Logout
 
     Examples: 
@@ -1733,10 +1733,10 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
-    And ClickKeyAction "Move to Pending"
+    And Click key action "Move to Pending"
     When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
-    When ClickKeyAction "Info Received"
+    When Click key action "Info Received"
     And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     Then AssignCase "<Name>"
@@ -1820,11 +1820,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10716 @Regression
   Scenario Outline: 129_Mark as Read for L1
     Given User logs into Netreveal Application PP L1UKUser
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     Then ReadNotification
     And Logout
 

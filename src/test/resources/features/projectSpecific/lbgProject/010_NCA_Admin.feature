@@ -430,7 +430,7 @@ Feature: Validate the navigations of Netreveal application
     And Verify Technical Status Request Failure tab is present
 
   #----------------------->Author Prasanth  BAE
-  #Pre-requisite : (Main menu > Administration > Disclosure Filing Auto or Manual >Parameter Value is set to Manual. 
+  #Pre-requisite : (Main menu > Administration > Disclosure Filing Auto or Manual >Parameter Value is set to Manual.ï¿½
   #Note once the value is set. Reload the application.)
  @LBGAML-25584 @LBGAML-20104 @Drop4
   Scenario Outline: TC007-NCA Workflow and Process Permissions_3_Permissions_Manual_Manually Submit file and Update SAR ID
@@ -648,7 +648,7 @@ Feature: Validate the navigations of Netreveal application
 
     Examples: 
       | User               | Date/Time  | password1 | SuccessMessage                         | errormessage                       | password     | search1            | search2            | search3            | search4  | search5                    | search6                    |
-      | l2investigatorfmuk | 10/12/2016 | Password1 | CFG-20009 - Workflow action completed. | is not allowed in the search term. | LBGPassword1 | ÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàá | ÝÞßàáâãäåæçèéêëìíî | âãäåæçèéêëìíîïðñòó | #$%@<>?: | ABCDEFGHIJKLMNOPQRSTUVWXYZ | abcdefghijklmnopqrstuvwxyz |
+      | l2investigatorfmuk | 10/12/2016 | Password1 | CFG-20009 - Workflow action completed. | is not allowed in the search term. | LBGPassword1 | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ | #$%@<>?: | ABCDEFGHIJKLMNOPQRSTUVWXYZ | abcdefghijklmnopqrstuvwxyz |
 
   #------------------------------------------------ Sprint 104---------------------------------------------------------------
   #----------------------->Author Prasanth  BAE
@@ -670,7 +670,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Admin user has missing  CB transactions link under Entities_7_Alert
     Given User logs into Netreveal Application"<username>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
+    And Search Alert by active status "<CreatedBetween>"
     And verify CBTransaction option is present in Entities
     And verify CBTransaction is present
     And Logout
@@ -716,7 +716,7 @@ Feature: Validate the navigations of Netreveal application
     And Search"<Queue>"and Verify "<Queue>"inManageQueues
     Then verify QueueDetails CompletedExpression "<query>"
     And verify QueueDetails "<Queue>","Alert Queue","AML","Exp - <Queue>"
-    And subscribe "<Queue>"
+    And Subscribe "<Queue>"
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndCBAlert
@@ -728,9 +728,9 @@ Feature: Validate the navigations of Netreveal application
     And Logout
     Given User logs into Netreveal Application lbgdev User
     When NavigateToAdministationAndQueuingandRoutingAndManageSubscribers
-    And SearchforUsers "<UserName>"," " in ManageSubscribers
-    Then verify matchinguser "<UserName>" is displayed
-    And unsubscribe "<Queue>"
+    And Search for users "<UserName>"," " in Manage Subscribers
+    Then Verify matching user "<UserName>" is displayed
+    And Unsubscribe "<Queue>"
    
     Examples: 
       | username     | UserName                                      | InGroup                         | QueueName        |  | Queue                                           | query   | Expression                                |

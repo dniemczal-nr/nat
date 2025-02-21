@@ -15,100 +15,88 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class AccountsPageComponents extends Common {
 
-    @When("^SearchAccountByAccountNumber \"([^\\\"]*)\"$")
+    @When("^Search Account by Account Number \"([^\\\"]*)\"$")
     public void searchAccountByAccountNumber(String accountNumber) throws InterruptedException {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Number, "Enter Account Number", accountNumber);
-        Element.click(AccountsPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputAccountNumber, "Enter Account Number", accountNumber);
+        Element.click(AccountsPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountID1, accountNumber, "Account ID", "Accounts");
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellAccountId1, accountNumber, "Account ID", "Accounts");
     }
 
-    @When("^SearchAccountByAccountName \"([^\\\"]*)\"$")
+    @When("^Search Account by Account Name \"([^\\\"]*)\"$")
     public void searchAccountByAccountName(String accountName) {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Name, "Enter Account Name", accountName);
-        Element.click(AccountsPage.button_Search, "Search");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputAccountName, "Enter Account Name", accountName);
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_AccountName, accountName, "Account Name",
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellAccountName, accountName, "Account Name",
                 "Accounts");
     }
 
-    @When("^SearchAccountByCustomerName \"([^\\\"]*)\"$")
+    @When("^Search Account by Customer Name \"([^\\\"]*)\"$")
     public void searchAccountByCustomerName(String customerName) {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Customer_Name, "Enter Customer_Name", customerName);
-        Element.click(AccountsPage.button_Search, "Search");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputCustomerName, "Enter Customer_Name", customerName);
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
         Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_CustomerName, customerName, "Customer Name",
                 "Accounts");
     }
 
-    @When("^SearchAccountByCustomerID \"([^\\\"]*)\"$")
-    public void searchAccountByCustomerID(String customerID) {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Customer_Id, "Enter Customer_Id", customerID);
-        Element.click(AccountsPage.button_Search, "Search");
-        /*Element.scrolldown();
-        List<WebElement> customer_list = Element.GetListOfAllElements(AccountsPage.table_cell_CustomerName);
-        for (int i = 0; i < customer_list.size(); i++) {
-            customer_list = Element.GetListOfAllElements(AccountsPage.table_cell_CustomerName);
-            String cusotmer_name = customer_list.get(i).getText();
-            Element.clickWebElement(customer_list.get(i), "Customer Name " + cusotmer_name);
-            Element.verifyText(AllAlertsPage.label_Customer_ID, "Cusotmer ID", CustomerID);
-            Element.click(HomePage.button_Back, "Back");
-            Element.scrolldown();
-        }*/
+    @When("^Search Account by Customer ID \"([^\\\"]*)\"$")
+    public void searchAccountByCustomerId(String customerId) {
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputCustomerId, "Enter Customer_Id", customerId);
+        Element.click(AccountsPage.buttonSearch, "Search");
     }
 
-    @When("^SearchAccountByBranchName \"([^\\\"]*)\"$")
+    @When("^Search Account by Branch Name \"([^\\\"]*)\"$")
     public void searchAccountByBranchName(String branchName) throws InterruptedException {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Branch_Name, "Enter Branch_Name", branchName);
-        Element.click(AccountsPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputBranchName, "Enter Branch_Name", branchName);
+        Element.click(AccountsPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+            while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
-            accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
-            Element.click(AccountsPage.imgbutton_ViewFullDetails, "View Full Details");
-
-            Element.verifyText(AccountsPage.link_BranchName, "Branch Name", branchName);
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
+            Element.verifyText(AccountsPage.linkBranchName, "Branch Name", branchName);
+            Element.click(HomePage.buttonBack, "Back");
             Thread.sleep(4000);
-            Element.click(HomePage.button_Back, "Back"); //line uncommented by BAE
+            Element.click(HomePage.buttonBack, "Back");
             Element.scrolldown();
             break;
         }
     }
 
-    @When("^SearchAccountBySortCode \"([^\\\"]*)\"$")
+    @When("^Search Account by Sort Code \"([^\\\"]*)\"$")
     public void searchAccountBySortCode(String bankSortCode) throws InterruptedException {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        System.out.println("SortCode:" + bankSortCode);
-        Element.enterText(AccountsPage.input_Sort_Code, "Enter Sort_Code", bankSortCode);
-        Element.click(AccountsPage.button_Search, "Search");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputSortCode, "Enter Sort_Code", bankSortCode);
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.waitForProcessingPopup1();
         Element.scrolldown();
         boolean tax = false;
-        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
             if (!Element.IsDisplayed(CustomersPage.lockedNotification)) {
-                Element.click(AccountsPage.imgbutton_ViewFullDetails, "View Full Details");
-                String relManagerName = Element.getText(AccountsPage.label_SortCode);
+                Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
+                String relManagerName = Element.getText(AccountsPage.labelSortCode);
                 if (relManagerName.contains(bankSortCode.replaceAll("%", ""))) {
                     tax = true;
                 } else {
@@ -121,233 +109,171 @@ public class AccountsPageComponents extends Common {
             } else {
                 fail("Sort Code not displayed to the user");
             }
-            //Element.verifyText(AccountsPage.label_SortCode, "Sort Code", Bank_Sort_Code);
-            Element.click(HomePage.button_Back, "Back");
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(HomePage.buttonBack, "Back");
+            Element.click(HomePage.buttonBack, "Back");
 
             break;
         }
-        //Thread.sleep(4000);
-        //Element.scrolldown();
-
     }
 
-    @When("^SearchAccountByRelationshipManger \"([^\\\"]*)\"$")
+    @When("^Search Account by Relationship Manager \"([^\\\"]*)\"$")
     public void searchAccountByRelationshipManger(String relationshipManager) {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Relationship_Manger, "Enter Relationship_Manger", relationshipManager);
-        Element.click(AccountsPage.button_Search, "Search");
-
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputRelationshipManager, "Enter Relationship_Manger", relationshipManager);
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
         WebDriverWait wait = new WebDriverWait(driver, (30));
-        //wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
-
-        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
-            Element.click(AccountsPage.imgbutton_ViewFullDetails, "View Full Details");
-
-            Element.verifyText(AccountsPage.link_Relationship_Manager, "Relationship_Manger", relationshipManager);
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
+            Element.verifyText(AccountsPage.linkRelationshipManager, "Relationship_Manger", relationshipManager);
+            Element.click(HomePage.buttonBack, "Back");
             break;
-            /*Element.click(HomePage.button_Back, "Back");
-            Element.scrolldown();
-            while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
-                Element.waitFor(1000);
-            }
-            if (i == 1) {
-                break;
-            }
-
-             */
         }
     }
 
-    @When("^SearchAccountByAccountType \"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Search Account by Account Type \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchAccountByAccountType(String bankSortCode, String accountType) throws InterruptedException {
-
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Sort_Code, "Enter Sort_Code", bankSortCode);
-        if (Element.IsDisplayed(AccountsPage.plusbutton_OtherAccountAttributes)) {
-            Element.click(AccountsPage.plusbutton_OtherAccountAttributes, "Click Plus button");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputSortCode, "Enter Sort_Code", bankSortCode);
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+            Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
-        Element.select(AccountsPage.dropdown_Account_Type, "Enter Account_Type", accountType);
-        Element.click(AccountsPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.select(AccountsPage.dropdownAccountType, "Enter Account_Type", accountType);
+        Element.click(AccountsPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.table_cell_AccountType, accountType, "Account Type",
+        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
                 "Accounts");
     }
 
-    @When("^SearchAccountByOrganizationUnit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void searchAccountByOrganizationUnit(String AccountNumber, String organizationUnit) throws InterruptedException {
-        if (Element.IsDisplayed(AccountsPage.plusbutton_OtherAccountAttributes)) {
-            Element.click(AccountsPage.plusbutton_OtherAccountAttributes, "Click Plus button");
+    @When("^Search Account by Organization Unit \"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    public void searchAccountByOrganizationUnit(String accountNumber, String organizationUnit) throws InterruptedException {
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+            Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Number, "Enter Account Number", AccountNumber);
-        Element.select(AccountsPage.dropdown_organizationUnit, "Enter organizationUnit", organizationUnit);
-        Element.click(AccountsPage.button_Search, "Search");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputAccountNumber, "Enter Account Number", accountNumber);
+        Element.select(AccountsPage.dropdownOrganizationUnit, "Enter organizationUnit", organizationUnit);
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
-            Element.click(AccountsPage.imgbutton_ViewFullDetails, "View Full Details");
-
-            Element.verifyText(AccountsPage.label_Org_Unit, "organizationUnit", organizationUnit);
-            Element.click(HomePage.button_Back, "Back");
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(AccountsPage.imgButtonViewFullDetails, "View Full Details");
+            Element.verifyText(AccountsPage.labelOrgUnit, "organizationUnit", organizationUnit);
+            Element.click(HomePage.buttonBack, "Back");
+            Element.click(HomePage.buttonBack, "Back");
             Element.scrolldown();
         }
     }
 
-    @When("^SearchAccountByOpenFor \"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Search Account by Open For \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchAccountByOpenFor(String bankSortCode, String openFor) throws InterruptedException {
-
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Sort_Code, "Enter Sort_Code", bankSortCode);
-        if (Element.IsDisplayed(AccountsPage.plusbutton_OtherAccountAttributes)) {
-            Element.click(AccountsPage.plusbutton_OtherAccountAttributes, "Click Plus button");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputSortCode, "Enter Sort_Code", bankSortCode);
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+            Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
-        Element.select(AccountsPage.dropdown_Open_For, "Enter Open_For", openFor);
-        Element.click(AccountsPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.select(AccountsPage.dropdownOpenFor, "Enter Open_For", openFor);
+        Element.click(AccountsPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(9000);
         }
         Element.scrolldown();
-        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+        List<WebElement> accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
         for (int i = 0; i < accountsList.size(); i++) {
-            accountsList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
+            accountsList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
             String accId = accountsList.get(i).getText();
             Element.javaScriptClickWebElement(accountsList.get(i), "Account Id " + accId);
-            Element.verifyText(AccountsPage.label_Open_For, "Open_For", openFor);
-            Element.click(HomePage.button_Back, "Back");
+            Element.verifyText(AccountsPage.labelOpenFor, "Open_For", openFor);
+            Element.click(HomePage.buttonBack, "Back");
             Element.scrolldown();
             break;
         }
     }
 
-    @When("^SearchAccountByDormantFlag \"([^\\\"]*)\"$")
+    @When("^Search Account by Dormant Flag \"([^\\\"]*)\"$")
     public void searchAccountByDormantFlag(String accountNumber) throws InterruptedException {
-        if (Element.IsDisplayed(AccountsPage.plusbutton_OtherAccountAttributes)) {
-            Element.click(AccountsPage.plusbutton_OtherAccountAttributes, "Click Plus button");
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+            Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Account_Number, "Enter Account Number", accountNumber);
-        Element.click(AccountsPage.checkbox_Dormant_Flag, "Dormant Flag ");
-        Element.click(AccountsPage.button_Search, "Search");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputAccountNumber, "Enter Account Number", accountNumber);
+        Element.click(AccountsPage.checkboxDormantFlag, "Dormant Flag ");
+        Element.click(AccountsPage.buttonSearch, "Search");
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTable(AccountsPage.table_cell_Dormant_Account, "Y", "Account Type", "Accounts");
+        Reusable.VerifySerachResultsInTable(AccountsPage.tableCellDormantAccount, "Y", "Account Type", "Accounts");
     }
 
-    @When("^SelectThreeAccountFromSearchResult$")
-    public void selectThreeAccountFromSearchResult() {
-        List<WebElement> accountCheckboxList = Element.GetListOfAllElements(CustomersPage.table_column_checkBox1);
-        List<WebElement> accountIdList = Element.GetListOfAllElements(AccountsPage.table_cell_AccountID);
-        Constants.Accounts = "";
+    @When("^Select three accounts from search result$")
+    public void selectThreeAccountsFromSearchResult() {
+        List<WebElement> accountCheckboxList = Element.GetListOfAllElements(CustomersPage.tableColumnCheckbox1);
+        List<WebElement> accountIdList = Element.GetListOfAllElements(AccountsPage.tableCellAccountId);
+        Constants.accounts = "";
         for (int i = 0; i < 3; i++) {
             String accountId = accountIdList.get(i).getText();
-            Constants.Accounts = Constants.Accounts + accountId + "|";
-            // checkbox_list.get(i).click();
+            Constants.accounts = Constants.accounts + accountId + "|";
             Element.javaScriptClickWebElement(accountCheckboxList.get(i), "Check Box of " + accountId);
-
         }
-
     }
 
-    @Then("^LinkAccountsToCurrentCase$")
+    @Then("^Link accounts to current case$")
     public void linkAccountsToCurrentCase() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK")) {
-            if (Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentCase)) {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK")) {
+            if (Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
                 Allure.step("Link to Current Case Icon is disabled");
-                Element.javaScriptClick(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentCase, "Link to case");
+                Element.javaScriptClick(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase, "Link to case");
             } else {
                 fail("Link to Current Case Icon is not disabled");
-                // CRAFT_Report.LogInfo("Verify Link to Current Case Icon", "Link to Current
-                // Case Icon is not disabled", Status.FAIL);
             }
         } else {
-            if (!Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentCase)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentCase)) {
                 Allure.step("Link to  Current Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Case icon", "Link to Current
-                // Case icon is not shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
                 fail("Link to  Current Case icon is shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Case icon", "Link to Current
-                // Case icon is shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-        // Element.click(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentCase1,
-        // "Link selected account(s) to the current case");
-
-        // Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action
-        // Completed Text", successMessage);
     }
 
-    @Then("^LinkAccountsToCurrentCaseMass$")
-    public void linkAccountsToCurrentCaseMass() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK")) {
-            if (Element.IsDisplayed(AccountsPage.imgbutton_Link_To_Case)) {
-                Element.MouseOver(AccountsPage.imgbutton_Link_To_Case, "MainActionButton");
-                Element.click(AccountsPage.dropdown_LinkAccToCurrentCase,"Link to Current Case");
-                Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", "CFG-20009 - Workflow action completed.");
+    @Then("^Link accounts to current case Mass Action$")
+    public void linkAccountsToCurrentCaseMassAction() throws InterruptedException {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK")) {
+            if (Element.IsDisplayed(AccountsPage.imgButtonLinkToCase)) {
+                Element.MouseOver(AccountsPage.imgButtonLinkToCase, "MainActionButton");
+                Element.click(AccountsPage.dropdownLinkAccToCurrentCase,"Link to Current Case");
+                Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", "CFG-20009 - Workflow action completed.");
                 Allure.step("Link to Current case is completed successfully");
-                // CRAFT_Report.LogInfo("Verify Link to Current Case Icon", "Link to Current
-                // Case Icon is disabled", Status.PASS);
             } else {
                 fail("Link to Current Case is not completed");
-                // CRAFT_Report.LogInfo("Verify Link to Current Case Icon", "Link to Current
-                // Case Icon is not disabled", Status.FAIL);
             }
         } else {
-            if (!Element.IsDisplayed(AccountsPage.dropdown_LinkAccToCurrentCase)) {
+            if (!Element.IsDisplayed(AccountsPage.dropdownLinkAccToCurrentCase)) {
                 Allure.step("Link to  Current Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Case icon", "Link to Current
-                // Case icon is not shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
                 fail("Link to  Current Case icon is shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Case icon", "Link to Current
-                // Case icon is shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-        // Element.click(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentCase1,
-        // "Link selected account(s) to the current case");
-
-        // Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action
-        // Completed Text", successMessage);
     }
 
-    @Then("^LinkAccountsToCurrentAlert$")
+    @Then("^Link accounts to current alert$")
     public static void linkAccountsToCurrentAlert() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            /* if (!Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentAlert)) {
-                Allure.step("Link to Current Alert Icon is hidden for \"+Constants.CurrentUserRole");
-            } else {
-                fail("Link to Current Alert Icon is not hidden for \"+Constants.CurrentUserRole");
-            }
-        } else {
-            if (!Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentAlert)) {
-                Allure.step("Link to  Current Alert icon is not shown for \"+Constants.CurrentUserRole");
-            } else {
-                fail("Link to  Current Alert icon is shown for  \"+Constants.CurrentUserRole");
-            }
-        }*/
-
-            WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
-            WebElement we1 = AccountsPage.Disable_LinkToCurrentAlert;
-
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            WebElement we = AccountsPage.mouseoverLinkingSingleCaseOrAlert;
+            WebElement we1 = AccountsPage.disableLinkToCurrentAlert;
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             Thread.sleep(5000);
@@ -355,357 +281,284 @@ public class AccountsPageComponents extends Common {
             Thread.sleep(5000);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
             Thread.sleep(5000);
-
-
-            //Element.click(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentAlert, "Link selected account(s) to the current Alert");
-
-            // Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action
-            // Completed Text", CRAFT_DB.getData("successMessage"));
         }
     }
 
-    @Then("^LinkAccountsToCurrentAlert Other User$")
+    @Then("^Link accounts to current alert Other User$")
     public void linkAccountsToCurrentAlertOtherUser() throws InterruptedException {
         {
-            if (!Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentAlert)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToCurrentAlert)) {
                 Allure.step("Link to  Current Alert icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Alert icon", "Link to
-                // Current Alert icon is not shown for "+Constants.CurrentUserRole,
-                // Status.PASS);
             } else {
-
                 fail("Link to  Current Alert icon is shown for  \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to Current Alert icon", "Link to
-                // Current Alert icon is shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
-
-        Element.click(AccountsPage.imgbuttoon_LinkSelectedAccountsToCurrentAlert,
+        Element.click(AccountsPage.imgButtonLinkSelectedAccountsToCurrentAlert,
                 "Link selected account(s) to the current Alert");
-
-        // Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action
-        // Completed Text", CRAFT_DB.getData("successMessage"));
     }
 
-    @Then("^LinkAccountsToNewCase \"([^\\\"]*)\"$")
+    @Then("^Link accounts to new case \"([^\\\"]*)\"$")
     public void linkAccountsToNewCase(String successMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            //Element.MouseOver(AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts, "Create case on selected Associated Parties");
-            //Element.click(AccountsPage.option_Create_Case_AML_Suspicious_Accounts, "AML - Suspicious Activity");
-
-            WebElement we = AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts;
-            WebElement we1 = AccountsPage.option_Create_Case_AML_Suspicious_Accounts;
-
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            WebElement we = AccountsPage.imgButtonCreateCaseForSelectedAccounts;
+            WebElement we1 = AccountsPage.optionCreateCaseAmlSuspiciousAccounts;
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript,we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript,we1);
             ((JavascriptExecutor)driver).executeScript("arguments[0].click();",we1);
-
-
-
-
-
-            Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", successMessage);
+            Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         } else {
-            if (!Element.IsDisplayed(AccountsPage.imgbutton_Create_Case_FOr_Selected_Accounts)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonCreateCaseForSelectedAccounts)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
-                // shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Create Case icon is shown for  \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is
-                // shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @Then("^LinkAccountsToNewCase To Other Customer Summary Screen$")
+    @Then("^Link accounts to new case to other customer summary screen$")
     public void linkAccountsToNewCaseToOtherCustomerSummaryScreen() throws InterruptedException {
-        WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
-        WebElement we1 = AccountsPage.Disable_LinkToNewCase;
-
+        WebElement we = AccountsPage.mouseoverLinkingSingleCaseOrAlert;
+        WebElement we1 = AccountsPage.disableLinkToNewCase;
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         Thread.sleep(5000);
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
         Thread.sleep(5000);
-
-        if (Constants.CurrentUserRole.equals("SupervisorUK")) {
+        if (Constants.currentUserRole.equals("SupervisorUK")) {
             ((JavascriptExecutor)driver).executeScript("arguments[0].click();",we1);
             Thread.sleep(5000);
-
-            Element.enterText(CreateCasePage.text_area_caseDescription1, "Enter Case Description", "caseDescription");
-            Element.click(CreateCasePage.button_Continue, "Click Continue");
-            Element.click(CreateCasePage.button_Save, "Click Save");
-            Element.verifyText(CreateCasePage.label_sucess_message, "Verify Success Message", "CFG-20009 - Workflow action completed.");
+            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "caseDescription");
+            Element.click(CreateCasePage.buttonContinue, "Click Continue");
+            Element.click(CreateCasePage.buttonSave, "Click Save");
+            Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message", "CFG-20009 - Workflow action completed.");
         } else {
-
-            if (Element.IsEnabled(AccountsPage.Disable_LinkToNewCase)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewCase)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
-
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
             }
         }
-
     }
 
-    @Then("^LinkAccountsToNewAlert To Other Customer Summary Screen$")
+    @Then("^Link accounts to new alert to other customer summary screen$")
     public void linkAccountsToNewAlertToOtherCustomerSummaryScreen() throws InterruptedException {
-        WebElement we = AccountsPage.mousehoverLinkingSingleCaseorAlert;
-        WebElement we1 = AccountsPage.Disable_LinkToNewAlert;
-
+        WebElement we = AccountsPage.mouseoverLinkingSingleCaseOrAlert;
+        WebElement we1 = AccountsPage.disableLinkToNewAlert;
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         Thread.sleep(5000);
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
         Thread.sleep(5000);
-
-        if (Constants.CurrentUserRole.equals("SupervisorUK")) {
+        if (Constants.currentUserRole.equals("SupervisorUK")) {
             ((JavascriptExecutor)driver).executeScript("arguments[0].click();",we1);
             Thread.sleep(5000);
-
-            Element.enterText(CreateAlertPage.textarea_Alert_Description, "Type Alert Description", "Alert_Description");
-            Element.click(CreateAlertPage.btn_continue, "Click Continue Button");
-            Element.enterText(CreateAlertPage.input_Reporting_Sort_Code2, "Enter Reporting Sort code", "111111");
-            Element.click(CreateAlertPage.btn_Save, "Click Save");
-            Element.verifyText(CreateAlertPage.label_success, "Verify Alert creation", "CFG-20009 - Workflow action completed.");
+            Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", "Alert_Description");
+            Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
+            Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", "111111");
+            Element.click(CreateAlertPage.buttonSave, "Click Save");
+            Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation", "CFG-20009 - Workflow action completed.");
         } else {
-
-            if (Element.IsEnabled(AccountsPage.Disable_LinkToNewAlert)) {
+            if (Element.IsEnabled(AccountsPage.disableLinkToNewAlert)) {
                 Allure.step("Link icon is disabled shown for \"+Constants.CurrentUserRole");
-
             } else {
                 fail("Link icon is not disabled for  \"+Constants.CurrentUserRole");
             }
         }
-
     }
 
-
-
-
-
-    @Then("^LinkAccountsToNewAlert \"([^\\\"]*)\"$")
+    @Then("^Link accounts To new alert \"([^\\\"]*)\"$")
     public void linkAccountsToNewAlert(String successMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            Element.click(AccountsPage.imgbutton_Create_Alert_FOr_Selected_Accounts,
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            Element.click(AccountsPage.imgButtonCreateAlertForSelectedAccounts,
                     "Create Alert on selected Associated Parties");
-            Element.click(AccountsPage.option_Create_Alert_AML_MAnual_SAR, "AML - Manual SAR");
-            Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", successMessage);
+            Element.click(AccountsPage.optionCreateAlertAmlManualSAR, "AML - Manual SAR");
+            Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", successMessage);
         } else {
-            if (!Element.IsDisplayed(AccountsPage.imgbutton_Create_Alert_FOr_Selected_Accounts)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonCreateAlertForSelectedAccounts)) {
                 Allure.step("Create Alert icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Alert icon", "Create Alert icon is
-                // not shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
-
                 fail("Create Alert icon is shown for  \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Alert icon", "Create Alert icon is
-                // shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @Then("^LinkAccountsToExistingCase \"([^\\\"]*)\"$")
+    @Then("^Link accounts to existing case \"([^\\\"]*)\"$")
     public void linkAccountsToExistingCase(String successMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            Element.click(AccountsPage.imgbuttoon_LinkSelectedAccountsToExistingCase,
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            Element.click(AccountsPage.imgButtonLinkSelectedAccountsToExistingCase,
                     "Link Associated Parties to an existing case");
-            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
-            Element.click(AllCasesPage.Serach_btn, "Search");
-            Element.click(AllCasesPage.table_column_Select_Case, "Select Case");
-            Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", successMessage);
+            Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
+            Element.click(AllCasesPage.searchButton, "Search");
+            Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
+            Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", successMessage);
         } else {
-            if (!Element.IsDisplayed(AccountsPage.imgbuttoon_LinkSelectedAccountsToExistingCase)) {
+            if (!Element.IsDisplayed(AccountsPage.imgButtonLinkSelectedAccountsToExistingCase)) {
                 Allure.step("Link to existing Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Link to existing Case icon", "Link to
-                // existing Case icon is not shown for "+Constants.CurrentUserRole,
-                // Status.PASS);
             } else {
-
                 fail("Link to existing Case icon is shown");
-                // CRAFT_Report.LogInfo("Verify the Link to existing Case icon", "Link to
-                // existing Case icon is shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @Then("^CreateCaseAccountDetails$")
-    public void createCaseAccountDetails() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            Element.click(AccountsPage.account_details_Create_Case, "Create Case on this Account");
+    @Then("^Create Case from account details$")
+    public void createCaseFromAccountDetails() throws InterruptedException {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            Element.click(AccountsPage.accountDetailsCreateCase, "Create Case on this Account");
             CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase("Automation Case Name",
                     "Automation Case Discription", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } else {
-            if (!Element.IsDisplayed(AccountsPage.account_details_Create_Case)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateCase)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
-                // shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
                 fail("Create Case icon is shown");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is
-                // shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @Then("^CreateCaseAccountDetails Other User$")
-    public void createCaseAccountDetailsOtherUser() throws InterruptedException {
-
+    @Then("^Create Case from account details Other User$")
+    public void createCaseFromAccountDetailsOtherUser() throws InterruptedException {
         {
-            if (!Element.IsDisplayed(AccountsPage.account_details_Create_Case)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateCase)) {
                 Allure.step("Create Case icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is not
-                // shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
                 fail("Create Case icon is shown");
-                // CRAFT_Report.LogInfo("Verify the Create Case icon", "Create Case icon is
-                // shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @Then("^CreateAlertAccountDetails$")
-    public void createAlertAccountDetails() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            Element.click(TransactionsPage.link_Alerts, "Alerts Tab");
-            Element.click(AccountsPage.account_details_Create_Alert, "Create an Alert on this Account");
+    @Then("^Create Alert from account details$")
+    public void createAlertFromAccountDetails() throws InterruptedException {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            Element.click(TransactionsPage.linkAlerts, "Alerts Tab");
+            Element.click(AccountsPage.accountDetailsCreateAlert, "Create an Alert on this Account");
             CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                     "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
                     "Large cash withdrawal amount(s)", "", "No","");
         } else {
-            if (!Element.IsDisplayed(AccountsPage.account_details_Create_Alert)) {
+            if (!Element.IsDisplayed(AccountsPage.accountDetailsCreateAlert)) {
                 Allure.step("Create Alert icon is not shown for \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Alert icon", "Create Alert icon is
-                // not shown for "+Constants.CurrentUserRole, Status.PASS);
             } else {
                 fail("Create Alert icon is shown for  \"+Constants.CurrentUserRole");
-                // CRAFT_Report.LogInfo("Verify the Create Alert icon", "Create Alert icon is
-                // shown for "+Constants.CurrentUserRole, Status.FAIL);
             }
         }
     }
 
-    @When("^OpenAccount$")
+    @When("^Open Account$")
     public void openAccount() {
-        Constants.Accounts = Element.getText(AccountsPage.table_cell_AccountID1);
-        Element.click(AccountsPage.table_cell_AccountID1, "Account ID " + Constants.Accounts);
+        Constants.accounts = Element.getText(AccountsPage.tableCellAccountId1);
+        Element.click(AccountsPage.tableCellAccountId1, "Account ID " + Constants.accounts);
     }
 
-    @When("^OpenTranscation$")
-    public void openTranscation() {
-        Constants.Transactions = Element.getText(TransactionsPage.table_cell_Transaction_Id);
-        Element.javaScriptClick(TransactionsPage.table_cell_Transaction_Id, "Transcation ID " + Constants.Transactions);
+    @When("^Open Transaction$")
+    public void openTransaction() {
+        Constants.transactions = Element.getText(TransactionsPage.tableCellTransactionId);
+        Element.javaScriptClick(TransactionsPage.tableCellTransactionId, "Transaction ID " + Constants.transactions);
     }
 
-    @When("^Search account by \"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Search Account by \"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void searchAccountBy(String BranchName, String accountType) throws InterruptedException {
-        Element.click(AccountsPage.button_Clear, "Clear");
-        Element.enterText(AccountsPage.input_Branch_Name, "Enter Branch_Name", BranchName);
-        if (Element.IsDisplayed(AccountsPage.plusbutton_OtherAccountAttributes)) {
-            Element.click(AccountsPage.plusbutton_OtherAccountAttributes, "Click Plus button");
+        Element.click(AccountsPage.buttonClear, "Clear");
+        Element.enterText(AccountsPage.inputBranchName, "Enter Branch_Name", BranchName);
+        if (Element.IsDisplayed(AccountsPage.plusButtonOtherAccountAttributes)) {
+            Element.click(AccountsPage.plusButtonOtherAccountAttributes, "Click Plus button");
         }
-        Element.select(AccountsPage.dropdown_Account_Type, "Enter Account_Type", accountType);
-        Element.click(AccountsPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.select(AccountsPage.dropdownAccountType, "Enter Account_Type", accountType);
+        Element.click(AccountsPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.table_cell_AccountType, accountType, "Account Type",
+        Reusable.VerifySerachResultsInTableIgnoreCase(AccountsPage.tableCellAccountType, accountType, "Account Type",
                 "Accounts");
         if (Element.IsDisplayed(CustomersPage.errorText)) {
             fail("Error message displayed for the counterparty search");
         }
     }
 
-    @Then("^CreateNewAlertFromAccount \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
-    public void createNewAlertFromAccount(String alertDescription, String alertTypeOrSubType, String AlertOrgUnit,
-            String ReportingSortCode, String E2E, String Category, String alertReason, String reportedBy,
+    @Then("^Create new Alert from account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    public void createNewAlertFromAccount(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
             String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.alertTabCP, "Alert Tab");
+        Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
         Element.javaScriptClick(CustomersPage.createAlertOnAccount, "New Alert");
-        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, AlertOrgUnit,
-                ReportingSortCode, E2E, Category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
+        CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
-    @Then("^CreateNewAlertFromAccountThroughMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @Then("^Create new Alert from account through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewAlertFromAccountThroughMainAction(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String E2E, String category, String alertReason, String reportedBy,
-            String alertype, String subCategory, String dueDate, String bureau, String consent)
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
+            String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewAlertFromMain, "Create NewAlert FromMain");
         CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
-                reportingSortCode, E2E, category, alertReason, reportedBy, alertype, subCategory, dueDate, bureau,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
-    @When("^SelectAccountCheckBoxFromResults$")
+    @When("^Select Account checkbox from results$")
     public void selectAccountCheckBoxFromResults() {
         Element.waitFor(2000);
         Element.waitForProcessingPopup();
         Element.scrolldown();
-        Element.javaScriptClick(AccountsPage.selectAccountcheckbox, "Select checkbox");
+        Element.javaScriptClick(AccountsPage.selectAccountCheckbox, "Select checkbox");
     }
 
-    @Then("^CreateNewAlertFromSelectedAccount \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @Then("^Create new Alert from selected account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewAlertFromSelectedAccount(String alertDescription, String alertTypeOrSubType, String alertOrgUnit,
-            String reportingSortCode, String E2E, String category, String alertReason, String reportedBy,
+            String reportingSortCode, String e2e, String category, String alertReason, String reportedBy,
             String alertType, String subCategory, String dueDate, String bureau, String consent)
             throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createAlertOnSelectedAccount, "Create NewAlert From Selected Account");
         CreateAlertPageComponents.CreateAlertAndVerify(alertDescription, alertTypeOrSubType, alertOrgUnit,
-                reportingSortCode, E2E, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
+                reportingSortCode, e2e, category, alertReason, reportedBy, alertType, subCategory, dueDate, bureau,
                 consent);
     }
 
-    @When("^CreateNewCaseFromAccount \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Create new Case from account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewCaseFromAccount(String caseName, String caseDescription,
             String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(2000);
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.createCaseAcnt, "createNewCase");
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
-    @When("^CreateNewCaseFromAccountThroughMainAction \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Create new Case from account through main action \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewCaseFromAccountThroughMainAction(String caseName, String caseDescription,
             String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.customerMainAction, "Main Action");
         Element.waitFor(1000);
         Element.javaScriptClick(CustomersPage.createNewCaseFromMain, "Create New Case FromMain");
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 
-    @When("^CreateNewCaseFromSelectedAccount \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
+    @When("^Create new Case from selected account \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void createNewCaseFromSelectedAccount(String caseName, String caseDescription,
             String organizationUnit, String typeSubType, String successMessage) throws InterruptedException {
         Element.scrolldown();
         Element.waitFor(1000);
         Element.javaScriptClick(AccountsPage.createCaseOnSelectedAccount, "Create New Case From Selected Account");
         Element.waitFor(1000);
-        CreateCasePageComponents createCasePageComponents = new CreateCasePageComponents();
-        createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
+        CreateCasePageComponents.VerifyMandatoryFieldsAndCreateCase(caseName,caseDescription,organizationUnit,typeSubType,successMessage);
     }
 }

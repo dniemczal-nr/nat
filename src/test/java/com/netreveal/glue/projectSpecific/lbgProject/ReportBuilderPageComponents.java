@@ -6,42 +6,30 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.List;
 
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import io.qameta.allure.Allure;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.Row;
 //import org.apache.poi.xssf.usermodel.XSSFSheet;
 //import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.beust.jcommander.internal.Console;
 //import com.cucumber.listener.Reporter;
 //import com.netreveal.pageobjects.AllAlertsPage;
 //import com.netreveal.pageobjects.AllCasesPage;
@@ -59,7 +47,7 @@ import com.beust.jcommander.internal.Console;
 //import commonFunctions.Common;
 //import cucumber.api.java.en.Then;
 //import cucumber.api.java.en.When;
-import junit.framework.Assert;
+
 
 public class ReportBuilderPageComponents extends Common {
 
@@ -161,7 +149,7 @@ public class ReportBuilderPageComponents extends Common {
 		String alertId = Element.getText(ReportBuilderPage.table_AlertId);
 		String FmBookEntity = Element.getText(ReportBuilderPage.table_FmBookEntity);
 		assertEquals(FmBookEntity, "LBCM");
-		assertEquals(alertId, Constants.alert_ID);
+		assertEquals(alertId, Constants.alertId);
 	}
 	
 	@When("^Generate the report with the set criterias \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
@@ -520,7 +508,7 @@ public class ReportBuilderPageComponents extends Common {
 			}
 		}
 		String alertID = Element.getText(By.xpath(AlertIDFMdashboardDynamic));
-		Constants.alert_ID = alertID;
+		Constants.alertId = alertID;
 		Element.click(By.xpath(AlertIDFMdashboardDynamic), "AlertID");
 		Element.waitFor(2000);
 		String alertIDFromHeader = Element.getText(AllAlertsPage.alertDetailsHeader);
@@ -574,7 +562,7 @@ public class ReportBuilderPageComponents extends Common {
 		Element.waitFor(2000);
 		Element.click(ReportBuilderPage.descendingSort, "Descending");
 		Element.waitFor(1000);
-		String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", Constants.case_ID);
+		String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", Constants.caseId);
 //		String caseStatus = ReportBuilderPage.caseStatusDVReport.replaceAll("X", "C240101748");
 		JavascriptExecutor je = (JavascriptExecutor) driver;
 		je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(caseStatus)));
@@ -593,7 +581,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
 		//Element.waitFor(6000);
 		int[] columnIndices = { 0, 5 };		
-		String[] searchData = { Constants.case_ID, status };
+		String[] searchData = { Constants.caseId, status };
 //		String[] searchData = { "C240101741", status };
 		boolean found = false;
 		try (BufferedReader br = new BufferedReader(
@@ -637,7 +625,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.waitFor(6000);
 		int[] columnIndices = { 0, 32 };
 //		String[] searchData = { "C240101741", decision };
-		String[] searchData = { Constants.case_ID, decision };
+		String[] searchData = { Constants.caseId, decision };
 		boolean found = false;
 		try (BufferedReader br = new BufferedReader(
 				new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
@@ -662,7 +650,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.descendingSort, "Descending");
 		Element.waitFor(1000);
 //		String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", "C240101748");
-		String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", Constants.case_ID);		
+		String latestDescision = ReportBuilderPage.latestDecisionDVReport.replaceAll("X", Constants.caseId);
 		JavascriptExecutor je = (JavascriptExecutor) driver;
 		je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(latestDescision)));
 		String decisionUI = driver.findElement(By.xpath(latestDescision)).getText();
@@ -692,7 +680,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
 		//Element.waitFor(6000);
 		int[] columnIndices = { 0, 33 };		
-		String[] searchData = { Constants.case_ID, decision };
+		String[] searchData = { Constants.caseId, decision };
 		boolean found = false;
 		try (BufferedReader br = new BufferedReader(
 				new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {
@@ -717,7 +705,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.descendingSort, "Descending");
 		Element.waitFor(1000);
 //		String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", "C240101748");
-		String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", Constants.case_ID);		
+		String decisionChanged = ReportBuilderPage.decisionChangeDVReport.replaceAll("X", Constants.caseId);
 		JavascriptExecutor je = (JavascriptExecutor) driver;
 		je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(decisionChanged)));
 		String caseStatusUI = driver.findElement(By.xpath(decisionChanged)).getText();
@@ -748,7 +736,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.descendingSort, "Descending");
 		Element.waitFor(1000);
 //		String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", "C240101748");
-		String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", Constants.case_ID);		
+		String reason = ReportBuilderPage.latestPendingReasonDVReport.replaceAll("X", Constants.caseId);
 		JavascriptExecutor je = (JavascriptExecutor) driver;
 		je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(reason)));
 		String reasonUI = driver.findElement(By.xpath(reason)).getText();
@@ -777,7 +765,7 @@ public class ReportBuilderPageComponents extends Common {
 		//Element.click(ReportBuilderPage.export_detailView, "ExportDetailView");
 		//Element.waitFor(6000);
 		int[] columnIndices = { 0, 34 };		
-		String[] searchData = { Constants.case_ID, decision };
+		String[] searchData = { Constants.caseId, decision };
 		boolean found = false;
 		try (BufferedReader br = new BufferedReader(
 				new FileReader("C:\\Users\\Administrator\\Downloads\\- Detailed View.csv"))) {

@@ -4,19 +4,13 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 import java.awt.Color;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.time.Duration;
 import java.util.List;
 import java.util.StringTokenizer;
-import java.util.concurrent.TimeUnit;
 
 //import com.netreveal.pageobjects.HomePage;
 
@@ -43,13 +37,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 //import SupportLibraries.CRAFT_Report;
 //import SupportLibraries.CRAFT_Report.Status;
 //import commonFunctions.Common;
-import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
-import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import junit.framework.Assert;
+
 
 public class Element extends Common {
 	public static void validateText(WebElement element, String label, String expectedText) {
@@ -756,12 +744,12 @@ public class Element extends Common {
 
 	public static void waitForProcessingPopup() {
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing1));
 	}
 
 	public static void waitForProcessingPopup1() {
 		WebDriverWait wait = new WebDriverWait(driver, (30));
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing1));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing1));
 	}
 
 	/// In release 2.3.1 -

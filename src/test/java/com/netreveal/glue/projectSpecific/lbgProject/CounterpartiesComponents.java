@@ -19,14 +19,14 @@ import static org.junit.Assert.fail;
 public class CounterpartiesComponents extends Common {
     @When("^SearchByCounterpartyID \"([^\\\"]*)\"$")
     public void SearchByCounterpartyID(String ID) {
-        Element.click(CustomersPage.button_Clear, "Clear");
+        Element.click(CustomersPage.buttonClear, "Clear");
         if (ID.equals("")) {
-            Element.enterText(CounterPartiesPage.input_Counterparty_ID, "Counterparty ID", Constants.OriginatorId);
+            Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", Constants.originatorId);
 
         } else {
-            Element.enterText(CounterPartiesPage.input_Counterparty_ID, "Counterparty ID", ID);
+            Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", ID);
         }
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         // Element.hitEnterButton(CustomersPage.input_Customer_ID);
         // VerifySearchResultsInTable(CounterPartiesPage.tablecell_ID, ID, "Counterparty
@@ -85,14 +85,14 @@ public class CounterpartiesComponents extends Common {
 
     @Then("^MakeCounterpartyAsMain$")
     public void MakeCustomerAsMainCustomer() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK") || Constants.CurrentUserRole.equals("CBL2")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
-            String main = Element.getText(AllAlertsPage.table_cell_Make_Main_Customer);
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("CBL2")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
+            String main = Element.getText(AllAlertsPage.tableCellMakeMainCustomer);
             // String main_falg
             // Element.getColor(AllAlertsPage.table_cell_MainCustomer_Flag);
             if (main.equals("Make Main") && !main.equals("Yes")) {
-                Element.click(AllAlertsPage.table_cell_Make_Main_Customer, "Make Main");
+                Element.click(AllAlertsPage.tableCellMakeMainCustomer, "Make Main");
 
             } else {
                 Allure.step("Customer Already Main customer for this alert");
@@ -100,7 +100,7 @@ public class CounterpartiesComponents extends Common {
                 // customer for this alert", Status.PASS);
             }
         } else {
-            if (!Element.IsDisplayed(AllAlertsPage.table_cell_Make_Main_Customer)) {
+            if (!Element.IsDisplayed(AllAlertsPage.tableCellMakeMainCustomer)) {
                 Allure.step("Make Main hyperlinkn is not shown or disabled");
                 // CRAFT_Report.LogInfo("Verify the Make Main hyperlink", "Make Main hyperlinkn
                 // is not shown or disabled for "+Constants.CurrentUserRole, Status.PASS);
@@ -114,14 +114,14 @@ public class CounterpartiesComponents extends Common {
 
     @When("^SearchByCounterpartyName \"([^\\\"]*)\"$")
     public void SearchByCounterpartyName(String name) {
-        Element.click(CustomersPage.button_Clear, "Clear");
+        Element.click(CustomersPage.buttonClear, "Clear");
         if (name.equals("")) {
             Element.enterText(CounterPartiesPage.input_Counterparty_Name, "Counterparty Name", Constants.Name);
         } else {
 
             Element.enterText(CounterPartiesPage.input_Counterparty_Name, "Counterparty Name", name);
         }
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         // Element.hitEnterButton(CustomersPage.input_Customer_ID);
         // VerifySearchResultsInTable(CounterPartiesPage.tablecell_ID, ID, "CounterpartyID");
@@ -190,9 +190,9 @@ public class CounterpartiesComponents extends Common {
     @Then("^Link Counter Party \"([^\"]*)\"$")
     public void link_Counter_Party(String id) throws Throwable {
         Element.click(CounterPartiesPage.img_linkExistingCP, "link exixting cp");
-        Element.click(CustomersPage.button_Clear, "Clear");
-        Element.enterText(CounterPartiesPage.input_Counterparty_ID, "Counterparty ID", id);
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonClear, "Clear");
+        Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", id);
+        Element.click(CustomersPage.buttonSearch, "Search");
 
         List<WebElement> counterparty_customerList = Element.GetListOfAllElements(CustomersPage.table_CounterPartyName);
 
@@ -205,7 +205,7 @@ public class CounterpartiesComponents extends Common {
 
     @Then("^verify selected cp is linked as main subject$")
     public void verify_selected_cp_is_linked_as_main_subject() throws Throwable {
-        Element.check(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject");
+        Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         boolean flag = false;
         List<WebElement> list = Element.GetListOfAllElements(CounterPartiesPage.tablecell_Name);
@@ -228,7 +228,7 @@ public class CounterpartiesComponents extends Common {
 
     @Then("^verify selected cp is linked as Evidence$")
     public void verify_selected_cp_is_linked_as_Evidence() throws Throwable {
-        Element.check(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject");
+        Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         boolean flag = false;
         List<WebElement> list = Element.GetListOfAllElements(CounterPartiesPage.tablecell_Name);
@@ -262,13 +262,13 @@ public class CounterpartiesComponents extends Common {
         Element.click(CounterPartiesPage.subjectTabCP, "SubjectTab");
         Element.click(CounterPartiesPage.linkCP, "LinkCP");
         Element.waitFor(2000);
-        Element.click(CustomersPage.button_Clear, "Clear");
-        Element.enterText(CounterPartiesPage.input_Counterparty_ID, "Counterparty ID", ID);
+        Element.click(CustomersPage.buttonClear, "Clear");
+        Element.enterText(CounterPartiesPage.inputCounterpartyId, "Counterparty ID", ID);
         if (Element.IsDisplayed(CounterPartiesPage.supplementaryAttributeExpand)) {
             Element.click(CounterPartiesPage.supplementaryAttributeExpand, "Supplementary Attributes expand");
         }
         Element.select(CounterPartiesPage.dropdown_Country, "CountryName", CountryName);
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
     }
 
@@ -294,7 +294,7 @@ public class CounterpartiesComponents extends Common {
             String ReportingSortCode, String E2E, String Category, String Alert_Reason, String Reported_By,
             String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
-        Element.javaScriptClick(CustomersPage.alertTabCP, "Alert Tab");
+        Element.javaScriptClick(CustomersPage.alertTabCp, "Alert Tab");
         Element.javaScriptClick(CustomersPage.createAlertOnCP, "New Alert");
         CreateAlertPageComponents.CreateAlertAndVerify(Alert_Description, AlertTypeOrSubType, AlertOrgUnit,
                 ReportingSortCode, E2E, Category, Alert_Reason, Reported_By, Alert_Type, Sub_Category, Due_Date, Bureau,
@@ -324,7 +324,7 @@ public class CounterpartiesComponents extends Common {
         Element.waitFor(1000);
         unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);
         while(unlocked==true) {
-            Element.click(AllAlertsPage.BTN_BackLink, "Back");
+            Element.click(AllAlertsPage.buttonBackLink, "Back");
             Element.waitFor(2000);
             selectCounterParty(i);
             unlocked=Element.IsDisplayed(CustomersPage.lockedCustomerMsg);

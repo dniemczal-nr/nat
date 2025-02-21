@@ -7,9 +7,7 @@ import com.netreveal.glue.projectSpecific.lbgProject.reusable.Element;
 //import SeleniumHelper.SeleniumHelper;
 //import SupportLibraries.CRAFT_DB;
 //import  *.commonFunctions.Common;
-import com.netreveal.glue.projectSpecific.lbgProject.*;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 
@@ -65,7 +63,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsInvestigatorL1UK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 		public void LoginAsInvestigatorL1UK(String L1UKUserName,String L1UKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="InvestigatorL1UK";
+		Constants.currentUserRole ="InvestigatorL1UK";
 		Constants.CurrentUserName="Automation InvestigatorL1UK";
 		String username=L1UKUserName;
 		String password=L1UKPassword;
@@ -74,7 +72,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsInvestigatorL2UK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsInvestigatorL2UK(String L2UKUserName,String L2UKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="InvestigatorL2UK";
+		Constants.currentUserRole ="InvestigatorL2UK";
 		Constants.CurrentUserName="Automation InvestigatorUKL2";
 		String username=L2UKUserName;
 		String password=L2UKPassword;
@@ -83,7 +81,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsSupervisorUK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsSupervisorUK(String SupervisorUKUserName,String SupervisorUKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="SupervisorUK";
+		Constants.currentUserRole ="SupervisorUK";
 		Constants.CurrentUserName="Automation SupervisorUK";
 		String username=SupervisorUKUserName;
 		String password=SupervisorUKPassword;
@@ -92,7 +90,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsFrontLineManagerrUK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsFrontLineManagerrUK(String FrontLineManagerUKUserName,String FrontLineManagerUKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="FrontLineManagerrUK";
+		Constants.currentUserRole ="FrontLineManagerrUK";
 		Constants.CurrentUserName="Automation FrontLineManagerUK";
 		String username=FrontLineManagerUKUserName;
 		String password=FrontLineManagerUKPassword;
@@ -101,7 +99,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsQualityCheckingUK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsQualityCheckingUK(String QACheckUKUserName,String QACheckUKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="QualityCheckingUK";
+		Constants.currentUserRole ="QualityCheckingUK";
 		String username=QACheckUKUserName;
 		String password=QACheckUKPassword;
 		Login("autoqualitycheckuk","Automation123","Login to NetReveal");
@@ -109,7 +107,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsSystemAdmin \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsSystemAdmin(String SystemAdminUserName,String SystemAdminPassword) throws InterruptedException {
-		Constants.CurrentUserRole="SystemAdmin";
+		Constants.currentUserRole ="SystemAdmin";
 		String username=SystemAdminUserName;
 		String password=SystemAdminPassword;
 		Login("admin","Oct@2019","Login to NetReveal");
@@ -117,7 +115,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsAdmin \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsAdmin(String AdminUserName,String AdminPassword) throws InterruptedException {
-		Constants.CurrentUserRole="EIMAdmin";
+		Constants.currentUserRole ="EIMAdmin";
 		String username=AdminUserName;
 		String password=AdminPassword;
 		Login("admin","Oct@2019","Login to NetReveal");
@@ -125,7 +123,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsReadonly \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsReadonly(String ReadOnlyUKUserName,String ReadOnlyUKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="Readonly";
+		Constants.currentUserRole ="Readonly";
 		String username=ReadOnlyUKUserName;
 		String password=ReadOnlyUKPassword;
 		Login("autoreadonlyuk","Automation123","Login to NetReveal");
@@ -133,7 +131,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsReadonlyAddNote \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsReadonlyAddNote(String ReadOnlyAddNoteUserName,String ReadOnlyAddNotePAssword) throws InterruptedException {
-		Constants.CurrentUserRole="ReadonlyAddNote";
+		Constants.currentUserRole ="ReadonlyAddNote";
 		String username=ReadOnlyAddNoteUserName;
 		String password=ReadOnlyAddNotePAssword;
 		Login("autoreadonlyaddnote","Automation123","Login to NetReveal");
@@ -141,7 +139,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsTeamManagerUK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsTeamManagerUK(String TeamMangerUKUserName,String TeamMangerUKPassword) throws InterruptedException {
-		Constants.CurrentUserRole="TeamManagerUK";
+		Constants.currentUserRole ="TeamManagerUK";
 		Constants.CurrentUserName="Automation TeamManagerUK";
 		String username=TeamMangerUKUserName;
 		String password=TeamMangerUKPassword;
@@ -150,7 +148,7 @@ public class LoginPageComponents extends Common
 	
 	@When("^LoginAsMIUK \"([^\\\"]*)\",\"([^\\\"]*)\"$")
 	public void LoginAsMIUK(String MIUserName,String MIPassword) throws InterruptedException {
-		Constants.CurrentUserRole="MIUK";
+		Constants.currentUserRole ="MIUK";
 		String username=MIUserName;
 		String password=MIPassword;
 		Login("MIUserName","MIPassword","Login to NetReveal");

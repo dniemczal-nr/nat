@@ -21,7 +21,7 @@ public class CreateCasePageComponents extends Common {
     @Then("^VerifyMandatoryFieldsAndCreateCase \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void VerifyMandatoryFieldsAndCreateCase(String CASE_NAME, String CASE_DESCRIPTION,
             String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("QualityCheckingUK")) {
+        if (Constants.currentUserRole.equals("QualityCheckingUK")) {
             if (!Element.IsDisplayed(TransactionsPage.imgbutton_Link_to_new_case)) {
                 Allure.step("New Case icon is not shown");
                 // CRAFT_Report.LogInfo("Verify the New Case icon", "New Case icon is not shown
@@ -33,18 +33,18 @@ public class CreateCasePageComponents extends Common {
             }
         } else {
 
-            Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", CASE_NAME);
-            Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", CASE_DESCRIPTION);
+            Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
+            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
             Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
-            Element.click(CreateCasePage.button_Continue, "Click Continue");
+            Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
             // Element.select(CreateCasePage.ddn_consent, "Consent Type", consent);
-            Element.click(CreateCasePage.button_Save, "Click Save");
+            Element.click(CreateCasePage.buttonSave, "Click Save");
             String header_text = Element.getText(CreateCasePage.header_text);
             String[] s2 = header_text.split(":");
-            Constants.case_ID = s2[2].replace(" ", "");
-            System.out.println(Constants.case_ID);
+            Constants.caseId = s2[2].replace(" ", "");
+            System.out.println(Constants.caseId);
 //			Element.verifyText(CreateCasePage.label_sucess_message, "Verify Success Message", SuccessMessage);
             Allure.step("Case Created Successfully");
         }
@@ -63,7 +63,7 @@ public class CreateCasePageComponents extends Common {
         String org_unit = "United Kingdom";
         String type="AML - Financial Markets";
         Element.enterText(CreateCasePage.input_case_name1, "Case Name", case_name);
-        Element.enterText(CreateCasePage.text_area_case_description1, "Case Discription", case_description);
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Case Discription", case_description);
         Element.enterText(CreateCasePage.input_Alternative_Identifier, "Alternate ID", alertnamte_id);
         Element.enterText(CreateCasePage.input_Due_Date, "Due Date", due_date);
 //		Element.select(CreateCasePage.dropdown_CASE_RISK, "Case Risk", risk);
@@ -74,7 +74,7 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.button_Update_Case_Details, "Update Case Details");
 
         String updated_case_name = Element.getTextByValue(CreateCasePage.input_case_name1);
-        String updated_case_description = Element.getText(CreateCasePage.text_area_case_description1);
+        String updated_case_description = Element.getText(CreateCasePage.textAreaCaseDescription1);
         String updated_alertname_id = Element.getTextByValue(CreateCasePage.input_Alternative_Identifier);
         String updated_due_date = Element.getTextByValue(CreateCasePage.input_Due_Date);
 
@@ -110,11 +110,11 @@ public class CreateCasePageComponents extends Common {
 
     @When("^VerifyCaseCreation$")
     public void VerifyCaseCreation() {
-        Element.verifyText(CreateCasePage.label_sucess_message, "Verify Caee creation",
+        Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Caee creation",
                 "CFG-20009 - Workflow action completed.");
         String header_text = Element.getText(CreateCasePage.header_text);
         String[] s1 = header_text.split(":");
-        Constants.case_ID = s1[2].replace(" ", "");
+        Constants.caseId = s1[2].replace(" ", "");
     }
 
     @When("^NavigateToContentsDisclosures$")
@@ -160,7 +160,7 @@ public class CreateCasePageComponents extends Common {
          * collapsible_btn=driver.findElement(AllCasesPage.imgbutton_Entities_Dropdown);
          * action.moveToElement(collapsible_btn).build().perform();
          */
-        Element.MouseOver(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
+        Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listdropdown_Accounts, "Accounts form Entities list");
     }
 
@@ -171,7 +171,7 @@ public class CreateCasePageComponents extends Common {
          * collapsible_btn=driver.findElement(AllCasesPage.imgbutton_Entities_Dropdown);
          * action.moveToElement(collapsible_btn).build().perform();
          */
-        Element.MouseOver(AllCasesPage.imgbutton_Entities_Dropdown, "Entities");
+        Element.MouseOver(AllCasesPage.imgButtonEntitiesDropdown, "Entities");
         Element.click(AllCasesPage.listdropdown_Transactions, "Transactions form Entities list");
     }
 
@@ -243,22 +243,22 @@ public class CreateCasePageComponents extends Common {
     public static void CreateCaseTestData(String CASE_NAME, String CASE_DESCRIPTION, String ORGANIZATION_UNIT,
             String TypeSubType, String AlternativeIdentifier, String Category, String SubCategory, String Bureau,
             String SuccessMessage) {
-        Element.enterText(CreateCasePage.input_case_name, "Enter Case Name", CASE_NAME);
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", CASE_DESCRIPTION);
+        Element.enterText(CreateCasePage.inputCaseName, "Enter Case Name", CASE_NAME);
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
         Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
         Element.enterText(CreateCasePage.input_Alternative_Identifier, "Alternative Identifier", AlternativeIdentifier);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.verifyText(CreateCasePage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
         Element.select(CreateCasePage.dropdown_Category, "Select Category", Category);
         Element.select(CreateCasePage.dropdown_Sub_Category, "Select Sub Category", SubCategory);
         Element.select(CreateCasePage.dropdown_Bureau, "Bureau", Bureau);
-        Element.click(CreateCasePage.button_Save, "Click Save");
+        Element.click(CreateCasePage.buttonSave, "Click Save");
 
         String header_text = Element.getText(CreateCasePage.header_text);
         String[] s2 = header_text.split(":");
-        Constants.case_ID = s2[2].replace(" ", "");
-        Element.verifyText(CreateCasePage.label_sucess_message, "Verify Success Message", SuccessMessage);
+        Constants.caseId = s2[2].replace(" ", "");
+        Element.verifyText(CreateCasePage.labelSuccessMessage, "Verify Success Message", SuccessMessage);
         Allure.step("Case Created Successfully");
 
     }
@@ -266,29 +266,29 @@ public class CreateCasePageComponents extends Common {
 //---------------------------->NCA Changes    Updated by BAE
     @When("^Create case \"([^\"]*)\" and \"([^\"]*)\"$")
     public void create_case_and(String TypeSubType, String Consent) throws Throwable {
-        Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", "Test");
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", "Automation case");
+        Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", "Test");
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Automation case");
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
         // Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization
         // Unit", ORGANIZATION_UNIT);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
         Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
-        Element.click(CreateCasePage.button_Save, "Click Save");
+        Element.click(CreateCasePage.buttonSave, "Click Save");
         String header_text = Element.getText(CreateCasePage.header_text);
         String[] s2 = header_text.split(":");
-        Constants.case_ID = s2[2].replace(" ", "");
+        Constants.caseId = s2[2].replace(" ", "");
 
     }
 
     @When("^LinkCounterPartyToCase \"([^\"]*)\"$")
     public void linkcounterpartytocase(String CounterPartyName) throws Throwable {
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllCasesPage.link_CounterParties, "Other counter Parties");
         Element.click(AllCasesPage.linkcase_counterparty, "Linkcase counterParty");
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
         Element.enterText(AssociatedPartiesPage.Type_counterpartyName, "Counter Party Name", CounterPartyName);
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         String text = Element.getText(AssociatedPartiesPage.select_Table_counter_1);
         Element.click(AssociatedPartiesPage.select_Table_counter_1, "Associated_PartyName");
         if (Constants.MainSubject.equals("")) {
@@ -307,14 +307,14 @@ public class CreateCasePageComponents extends Common {
     @When("^Create case from selected Customer\"([^\"]*)\",\"([^\"]*)\"$")
     public void create_case_from_selected_Customer(String TypeSubType, String Consent) throws Throwable {
         Element.javaScriptClick(CreateCasePage.img_CreateCaseOnCustomer, "Case");
-        Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", "Test");
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", "Automation case");
+        Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", "Test");
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Automation case");
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
 //	Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
 
         Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
-        Element.click(CreateCasePage.button_Save, "Click Save");
+        Element.click(CreateCasePage.buttonSave, "Click Save");
 
     }
 
@@ -323,7 +323,7 @@ public class CreateCasePageComponents extends Common {
         Element.javaScriptClick(By.xpath("//span[text()='Update Consent']"), "Consent");
         Element.enterText(By.xpath("//textarea[@name='COMMENT']"), "Comment", "Test");
         Element.click(AllDisclosuresPage.button_Save, "Save");
-        Element.verifyText(AllDisclosuresPage.Label_errorMsg, "SuccessMessage", arg1);
+        Element.verifyText(AllDisclosuresPage.labelErrorMsg, "SuccessMessage", arg1);
     }
 
     @When("^link CP to New Case \"([^\"]*)\",\\\"([^\\\"]*)\\\"$")
@@ -331,12 +331,12 @@ public class CreateCasePageComponents extends Common {
         Element.click(CounterPartiesPage.table_column_checkBox, "First CounterParty");
         Constants.CounterParties = Element.getText(CounterPartiesPage.tablecell_Name);
         Element.click(CounterPartiesPage.img_createCaseOnAssociatedCP, "create new Case");
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", "Link CP to New Case");
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Link CP to New Case");
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.select(CreateCasePage.ddn_consent, "Consent Type", consent);
 
-        Element.click(CreateCasePage.button_Save, "Click Save");
+        Element.click(CreateCasePage.buttonSave, "Click Save");
 
     }
 
@@ -370,7 +370,7 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.selectAlertCheckBox, "selectAlertCheckBox");
         Element.click(CreateCasePage.createCaseFromSelCus, "createCaseFromSelCus");
         Element.waitFor(1000);
-        Element.click(CreateCasePage.button_Save, "button_Save");
+        Element.click(CreateCasePage.buttonSave, "button_Save");
         Element.waitFor(1000);
         CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
         createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
@@ -385,7 +385,7 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.selectAlertCheckBox, "selectAlertCheckBox");
         Element.click(CreateCasePage.createCaseFromSelCus, "createCaseFromSelCus");
         Element.waitFor(1000);
-        Element.click(CreateCasePage.button_Save, "button_Save");
+        Element.click(CreateCasePage.buttonSave, "button_Save");
         Element.waitFor(1000);
         CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
         createCasePageComponents.VerifyMandatoryFieldsAndCreateCase(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType,SuccessMessage);
@@ -398,15 +398,15 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.selectAlertCheckBox, "selectAlertCheckBox");
         Element.click(CreateCasePage.createCaseFromSelCus, "createCaseFromSelCus");
         Element.waitFor(1000);
-        Element.click(CreateCasePage.button_Save, "button_Save");
+        Element.click(CreateCasePage.buttonSave, "button_Save");
         Element.waitFor(1000);
-        Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", CASE_NAME);
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", CASE_DESCRIPTION);
+        Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
         Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.waitFor(1000);
-        Element.click(CreateCasePage.button_Save, "button_Save");
+        Element.click(CreateCasePage.buttonSave, "button_Save");
         if (Element.IsDisplayed(CreateCasePage.warningMessage)) {
             System.out.println("warning displayed as expected");
             Allure.step("warning displayed as expected");
@@ -419,24 +419,24 @@ public class CreateCasePageComponents extends Common {
     @Then("^VerifyMandatoryFieldsAndCreateConsentCase \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void VerifyMandatoryFieldsAndCreateConsentCase(String CASE_NAME, String CASE_DESCRIPTION,
             String ORGANIZATION_UNIT, String TypeSubType, String SuccessMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("QualityCheckingUK")) {
+        if (Constants.currentUserRole.equals("QualityCheckingUK")) {
             if (!Element.IsDisplayed(TransactionsPage.imgbutton_Link_to_new_case)) {
                 Allure.step("New Case icon is not shown");
             } else {
                 fail("New Case icon is shown");
             }
         } else {
-            Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", CASE_NAME);
-            Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", CASE_DESCRIPTION);
+            Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
+            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
             Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
-            Element.click(CreateCasePage.button_Continue, "Click Continue");
+            Element.click(CreateCasePage.buttonContinue, "Click Continue");
              Element.select(CreateCasePage.ddn_consent, "Consent Type", "Consent");
-            Element.click(CreateCasePage.button_Save, "Click Save");
+            Element.click(CreateCasePage.buttonSave, "Click Save");
             String header_text = Element.getText(CreateCasePage.header_text);
             String[] s2 = header_text.split(":");
-            Constants.case_ID = s2[2].replace(" ", "");
-            System.out.println("CaseID: "+ Constants.case_ID);
+            Constants.caseId = s2[2].replace(" ", "");
+            System.out.println("CaseID: "+ Constants.caseId);
 //			Element.verifyText(CreateCasePage.label_sucess_message, "Verify Success Message", SuccessMessage);
             Allure.step("Case Created Successfully");
         }
@@ -451,7 +451,7 @@ public class CreateCasePageComponents extends Common {
         Element.click(CreateCasePage.selectAlertCheckBox, "selectAlertCheckBox");
         Element.click(CreateCasePage.createCaseFromSelCus, "createCaseFromSelCus");
         Element.waitFor(1000);
-        Element.click(CreateCasePage.button_Save, "button_Save");
+        Element.click(CreateCasePage.buttonSave, "button_Save");
         Element.waitFor(1000);
         CreateCasePageComponents createCasePageComponents=new CreateCasePageComponents();
         createCasePageComponents.createCaseWithoutVerify(CASE_NAME,CASE_DESCRIPTION,ORGANIZATION_UNIT,TypeSubType);
@@ -461,11 +461,11 @@ public class CreateCasePageComponents extends Common {
     @Then("^createCaseWithoutVerify \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public static void createCaseWithoutVerify(String CASE_NAME, String CASE_DESCRIPTION,
             String ORGANIZATION_UNIT, String TypeSubType) throws InterruptedException {
-            Element.enterText(CreateCasePage.input_case_name, " Enter Case Name", CASE_NAME);
-            Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", CASE_DESCRIPTION);
+            Element.enterText(CreateCasePage.inputCaseName, " Enter Case Name", CASE_NAME);
+            Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
             Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
             Element.select(CreateCasePage.dropdown_orgnization_unit, "Select Organization Unit", ORGANIZATION_UNIT);
-            Element.click(CreateCasePage.button_Continue, "Click Continue");
-            Element.click(CreateCasePage.button_Save, "Click Save");
+            Element.click(CreateCasePage.buttonContinue, "Click Continue");
+            Element.click(CreateCasePage.buttonSave, "Click Save");
     }
 }

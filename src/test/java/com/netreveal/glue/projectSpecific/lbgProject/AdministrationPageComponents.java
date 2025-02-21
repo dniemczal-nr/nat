@@ -12,83 +12,72 @@ import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-
 public class AdministrationPageComponents extends Common {
+
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\" values present in ParameterValue ddn$")
-    public void verifyValuesPresentInParameterValueDdn(String arg1, String arg2) throws Throwable {
-        //TODO rename arguments
+    public void verifyValuesPresentInParameterValueDdn(String firstExpectedValue, String secondExpectedValue) throws Throwable {
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='DISCLOSURE_FILING_TYPE']//option"));
-        String[] values = { arg1, arg2 };
+        String[] values = { firstExpectedValue, secondExpectedValue };
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
             for (int j = 0; j < values.length; j++) {
                 if (elements.get(i).getText().contains(values[j])) {
-                    System.out.println(values[j]);
                     count++;
                 }
-
             }
         }
         assertTrue(count == 2);
     }
 
     @When("^Select \"([^\"]*)\" in ddn$")
-    public void selectInDdn(String arg1) throws Throwable {
-        //TODO rename arguments
-        Element.select(AdminstrationPage.ddn_ParameterFillingValue, "ParameterValue", arg1);
-        Element.javaScriptClick(AdminstrationPage.btn_Save, "Save");
-
+    public void selectInDdn(String parameterValue) throws Throwable {
+        Element.select(AdminstrationPage.dropdownParameterFillingValue, "ParameterValue", parameterValue);
+        Element.javaScriptClick(AdminstrationPage.buttonSave, "Save");
     }
 
     @When("^Search \"([^\"]*)\"$")
-    public void search(String arg1) throws Throwable {
-        //TODO rename arguments
-        Element.enterText(AdminstrationPage.input_Parameter, "Parameter", arg1);
-        Element.javaScriptClick(AdminstrationPage.btn_Submit, "submit");
+    public void search(String searchTerm) throws Throwable {
+        Element.enterText(AdminstrationPage.inputParameter, "Parameter", searchTerm);
+        Element.javaScriptClick(AdminstrationPage.buttonSubmit, "submit");
     }
 
     @When("^Verify in edit system parameter \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" label \\$ close save button is present$")
-    public void verifyInEditSystemParameterLabelCloseSaveButtonIsPresent(String arg1, String arg2, String arg3) throws Throwable {
-        //TODO rename arguments
-        Element.javaScriptClick(AdminstrationPage.img_Edit, "Edit");
+    public void verifyInEditSystemParameterLabelCloseSaveButtonIsPresent(String parameter, String value, String description) throws Throwable {
+        Element.javaScriptClick(AdminstrationPage.imgEdit, "Edit");
         String label1 = driver.findElement(By.xpath("(//label[text()='Parameter'])[2]")).getText().trim();
         String label2 = driver.findElement(By.xpath("//label[text()='Value']")).getText().trim();
         String label3 = driver.findElement(By.xpath("//label[text()='Description']")).getText().trim();
-        assertEquals(label1, arg1);
-        assertEquals(label2, arg2);
-        assertEquals(label3, arg3);
-        boolean save = Element.IsDisplayed(AdminstrationPage.btn_Save);
-        boolean close = Element.IsDisplayed(AdminstrationPage.btn_Close);
+        assertEquals(label1, parameter);
+        assertEquals(label2, value);
+        assertEquals(label3, description);
+        boolean save = Element.IsDisplayed(AdminstrationPage.buttonSave);
+        boolean close = Element.IsDisplayed(AdminstrationPage.buttonClose);
         assertTrue(save && close);
-        Element.javaScriptClick(AdminstrationPage.btn_Close, "close");
+        Element.javaScriptClick(AdminstrationPage.buttonClose, "close");
     }
 
     @When("^Update the parameter \"([^\"]*)\"$")
-    public void updateTheParameter(String arg1) throws Throwable {
-        //TODO rename arguments
-        //WebDriverWait wait=new WebDriverWait(driver,30);
-        //wait.until(ExpectedConditions.elementToBeClickable(AdminstrationPage.input_Parameter));
-        Element.javaScriptClick(AdminstrationPage.img_Edit, "Edit");
-
-        Element.clearText(AdminstrationPage.input_value);
-        Element.enterText(AdminstrationPage.input_value, "Value", arg1);
-        Element.javaScriptClick(AdminstrationPage.btn_Save, "save");
+    public void updateTheParameter(String value) throws Throwable {
+        Element.javaScriptClick(AdminstrationPage.imgEdit, "Edit");
+        Element.clearText(AdminstrationPage.inputValue);
+        Element.enterText(AdminstrationPage.inputValue, "Value", value);
+        Element.javaScriptClick(AdminstrationPage.buttonSave, "save");
     }
 
     @When("^Navigate To Reports Tab$")
     public void navigateToReportsTab() throws Throwable {
-        Element.click(AdminstrationPage.tab_Reports, "Reports");
+        Element.click(AdminstrationPage.tabReports, "Reports");
     }
 
     @Then("^verify delete button is enabled$")
     public void verifyDeleteButtonIsEnabled() throws Throwable {
-        Constants.Number = Element.getText(AdminstrationPage.table_ReportId);
-        Element.click(AdminstrationPage.btn_delete, "Delete");
-        Element.click(AdminstrationPage.btn_ok, "ok");
-        List<WebElement> list = Element.GetListOfAllElements(AdminstrationPage.table_ReportId1);
+        Constants.number = Element.getText(AdminstrationPage.tableReportId);
+        Element.click(AdminstrationPage.buttonDelete, "Delete");
+        Element.click(AdminstrationPage.buttonOk, "ok");
+        List<WebElement> list = Element.GetListOfAllElements(AdminstrationPage.tableReportId1);
         boolean flag = true;
         for (WebElement x : list) {
-            if (x.getText().equals(Constants.Number)) {
+            if (x.getText().equals(Constants.number)) {
                 flag = false;
                 break;
             }
@@ -96,24 +85,24 @@ public class AdministrationPageComponents extends Common {
         assertTrue(flag);
     }
 
-    @When("^SearchforUsers \"([^\"]*)\",\"([^\"]*)\" in ManageSubscribers$")
+    @When("^Search for users \"([^\"]*)\",\"([^\"]*)\" in Manage Subscribers$")
     public void searchForUsersInManageSubscribers(String userName, String inGroup) throws Throwable {
-        Element.enterText(AdminstrationPage.input_UserName, "UserName", userName);
-        Element.select(AdminstrationPage.ddn_InGroup, "InGroup", inGroup);
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.enterText(AdminstrationPage.inputUserName, "UserName", userName);
+        Element.select(AdminstrationPage.dropdownInGroup, "InGroup", inGroup);
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
     }
 
-    @Then("^verify matchinguser \"([^\"]*)\" is displayed$")
+    @Then("^Verify matching user \"([^\"]*)\" is displayed$")
     public void verifyMatchingUserIsDisplayed(String userName) throws Throwable {
-        String name = Element.getText(AdminstrationPage.table_name);
+        String name = Element.getText(AdminstrationPage.tableName);
         assertTrue(userName.equalsIgnoreCase(name));
-        Element.click(AdminstrationPage.table_name, "table_name");
+        Element.click(AdminstrationPage.tableName, "table_name");
     }
 
-    @Then("^subscribe \"([^\"]*)\"$")
+    @Then("^Subscribe \"([^\"]*)\"$")
 public void subscribe(String name) throws Throwable {
-        List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkBox_TableSubscriber1);
-        List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_Subscriber1);
+        List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkboxTableSubscriber1);
+        List<WebElement> queuenames = driver.findElements(AdminstrationPage.tableNameSubscriber1);
         for (int i = 0; i < queuenames.size(); i++) {
             int m = i + 1;
             String text = queuenames.get(i).getText();
@@ -122,16 +111,16 @@ public void subscribe(String name) throws Throwable {
             }
             if (name.equals(" ")) {
                 checkbox.get(i).click();
-                Element.click(AdminstrationPage.btn_subscribe, "subscribe");
+                Element.click(AdminstrationPage.buttonSubscribe, "subscribe");
             }
         }
-        Element.click(AdminstrationPage.btn_subscribe, "subscribe");
+        Element.click(AdminstrationPage.buttonSubscribe, "subscribe");
     }
 
-    @Then("^unsubscribe \"([^\"]*)\"$")
+    @Then("^Unsubscribe \"([^\"]*)\"$")
 public void unsubscribe(String name) throws Throwable {
-        List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkBox_TableUnSubscriber1);
-        List<WebElement> queuenames = driver.findElements(AdminstrationPage.table_name_UnSubscriber1);
+        List<WebElement> checkbox = driver.findElements(AdminstrationPage.checkboxTableUnsubscriber1);
+        List<WebElement> queuenames = driver.findElements(AdminstrationPage.tableNameUnsubscriber1);
         for (int i = 0; i < queuenames.size(); i++) {
             String text = queuenames.get(i).getText();
             if (text.equalsIgnoreCase(name)) {
@@ -139,10 +128,9 @@ public void unsubscribe(String name) throws Throwable {
             }
             if (name.equals("")) {
                 checkbox.get(i).click();
-                Element.click(AdminstrationPage.btn_Unsubscribe, "Unsubscribe,");
+                Element.click(AdminstrationPage.buttonUnsubscribe, "Unsubscribe,");
             }
         }
-        Element.click(AdminstrationPage.btn_Unsubscribe, "Unsubscribe,");
+        Element.click(AdminstrationPage.buttonUnsubscribe, "Unsubscribe,");
     }
-
 }

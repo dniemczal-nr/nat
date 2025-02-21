@@ -7,304 +7,299 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
-import java.util.List;
-
 
 public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER' and @type='text']")
-    public static WebElement input_Alert_ID;
+    public static WebElement inputAlertId;
 
     @FindBy(name = "CUSTOMER_NAME")
-    public static WebElement input_Customer_Name;
+    public static WebElement inputCustomerName;
 
     @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')]")
-    public static WebElement table_cell_AssinedTo;
+    public static WebElement tableCellAssignedTo;
 
     @FindBy(xpath = "//div[text()='Processing...']")
-    public static WebElement popup_processing;
+    public static WebElement popupProcessing;
 
-    public static By popup_processing1 = By.xpath("//div[text()='Processing...']");
+    public static By popupProcessing1 = By.xpath("//div[text()='Processing...']");
 
     @FindBy(id = "LBG_EIM_SearchAllAlerts_LinkedTo")
-    public static WebElement plus_btn_LinkedTo;
+    public static WebElement plusButtonLinkedTo;
 
     @FindBy(xpath = "//a[@id='LBG_EIM_SearchAllAlerts_SupplementaryAttributes' and contains(@class,'collapse collapsed')]")
-    public static WebElement plus_btn_Supplementary_Attributes;
+    public static WebElement plusButtonSupplementaryAttributes;
 
     @FindBy(name = "ORGUNIT_ID")
-    public static WebElement dropdown_Org_unit;
+    public static WebElement dropdownOrgUnit;
 
     @FindBy(xpath = "//select[@name='ACTIVE_FLAG']")
-    public static WebElement dropdown_Active_Status;
+    public static WebElement dropdownActiveStatus;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_MyAlertsSearchResults_interactiveListTable_LBG_EIM_AlertStatusResourceKey_1_filterCell']/span/button")
-    public static WebElement btn_dropdown_Status;
+    public static WebElement buttonDropdownStatus;
 
     @FindBy(name = "DOMAIN_ID")
-    public static WebElement dropdown_Type_Or_Sub_Type;
+    public static WebElement dropdownTypeOrSubType;
 
     @FindBy(name = "SOURCE_SYSTEM")
-    public static WebElement dropdown_Source;
+    public static WebElement dropdownSource;
 
     @FindBy(xpath = "//select[@name='STATUS_ID']")
-    public static WebElement dropdown_Status;
+    public static WebElement dropdownStatus;
 
 
     @FindBy(xpath = "//td[contains(@class,'ORGUNIT')]")
-    public static WebElement table_cell_Org_Unit;
+    public static WebElement tableCellOrgUnit;
 
     @FindBy(xpath = "//td[contains(@class,'EMPLOYEE_NAME')]/a")
-    public static WebElement table_cell_Main_Employee_Name;
+    public static WebElement tableCellMainEmployeeName;
 
     @FindBy(xpath = "//span[contains(@class,'EmployeeId') and contains(@class,'Right')]")
-    public static WebElement label_Employee_ID;
+    public static WebElement labelEmployeeId;
 
     @FindBy(xpath = "//*[text()='Today']")
     public static WebElement todayButton;
 
     @FindBy(xpath = "//a[text()='Alert Management']")
-    public static WebElement link_Alert_Management;
+    public static WebElement linkAlertManagement;
 
     @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
-    public static WebElement plus_button_People_And_Date;
+    public static WebElement plusButtonPeopleAndDate;
 
     @FindBy(xpath = "//span[contains(@class,'AlertClosedOn') and contains(@class,'Right')]")
-    public static WebElement label_Closed_On;
+    public static WebElement labelClosedOn;
 
     @FindBy(xpath = "//*[contains(@src,'back.png')]")
-    public static WebElement button_Back;
+    public static WebElement buttonBack;
 
     @FindBy(id = "back")
-    public static WebElement button_Back1;
+    public static WebElement buttonBack1;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_SCORE')]")
     public static WebElement table_cell_Score;
 
     @FindBy(xpath = "//span[contains(@class,'LastUpdatedOn') and contains(@class,'Right')]")
-    public static WebElement label_Last_Updated_On;
+    public static WebElement labelLastUpdatedOn;
 
     @FindBy(xpath = "//td[contains(@class,'PRIORITY')]/span")
-    public static WebElement table_cell_Priority;
+    public static WebElement tableCellPriority;
 
     @FindBy(xpath = "//td[contains(@class,'CREATION_TIMESTAMP')]")
     public static WebElement table_cell_Created_On;
 
     @FindBy(xpath = "//span[contains(@class,'AssignedBy') and contains(@class,'Right')]")
-    public static WebElement label_Assigned_By;
+    public static WebElement labelAssignedBy;
 
-    public static By table_cell_Customer_Name = By.xpath("//td[contains(@class,'CUSTOMER_NAME')]/a");
+    public static By tableCellCustomerName = By.xpath("//td[contains(@class,'CUSTOMER_NAME')]/a");
 
     @FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
-    public static WebElement table_cell_Customer_Name1;
+    public static WebElement tableCellCustomerName1;
 
     @FindBy(xpath = "//span[contains(@class,'LBG_EIM_CorpSummary_CustRefID ')]")
     public static WebElement label_Customer_ID;
 
     @FindBy(xpath = "//span[contains(@class,'pairRight fieldspan_AML__CustomerName_RO_v32')]")
-    public static WebElement label_Customer_Name;
+    public static WebElement labelCustomerName;
 
     @FindBy(xpath = ".//td[contains(@class,'CASE_IDENTIFIER')]/a")
-    public static WebElement table_cell_Case_ID;
+    public static WebElement tableCellCaseId;
 
     @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
-    public static WebElement input_Filter_Description;
+    public static WebElement inputFilterDescription;
 
     public static By lockSymbol = By.xpath("//*[@class=' ROW_LOCK']//img");
 
     @FindBy(xpath = "//span[contains(@id,'UnlinkAlert')]")
-    public static WebElement btn_Unlink;
+    public static WebElement buttonUnlink;
 
-    public static By table_cell_Case_ID1 = By.xpath(".//td[contains(@class,'CASE_IDENTIFIER')]/a");
+    public static By tableCellCaseId1 = By.xpath(".//td[contains(@class,'CASE_IDENTIFIER')]/a");
 
     @FindBy(xpath = "//a[@id='LBG_EIM_AlertKeyActiontab']")
-    public static WebElement val_AlertKeyActions;
+    public static WebElement valAlertKeyActions;
 
     @FindBy(xpath = "//span[text()='Link to New Case']")
-    public static WebElement btn_Link_To_New_Case;
+    public static WebElement buttonLinkToNewCase;
 
     @FindBy(xpath = "//img[@alt='Link selected alert(s) to the current case']")
-    public static WebElement btn_Link_To_Current_Case_Mass;
+    public static WebElement buttonLinkToCurrentCaseMass;
 
     public static By btn_Link_To_Existing_Case1   = By.xpath("//span[text()='Link to Existing Case']");
 
-    public static By table_cell_Status = By.xpath("//td[contains(@class,'STATUS_RESOURCE_KEY')]");
-    public static By table_cell_checkBox = By.xpath("//td[contains(@class,'check')]//label");
+    public static By tableCellStatus = By.xpath("//td[contains(@class,'STATUS_RESOURCE_KEY')]");
+    public static By tableCellCheckbox = By.xpath("//td[contains(@class,'check')]//label");
 
     @FindBy(xpath = "//*[@id='LBG_EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3_spanicon' and text()='Entities']")
-    public static WebElement imgbutton_Entities_Dropdown1;
+    public static WebElement imgButtonEntitiesDropdown1;
 
     @FindBy(xpath = "//td[contains(@class,'STATUS_RESOURCE_KEY')]")
-    public static WebElement table_cell_Status1;
+    public static WebElement tableCellStatus1;
 
-    public static By table_cell_Related_Alerts_Alert_ID = By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]");
+    public static By tableCellRelatedAlertsAlertId = By.xpath("//td[contains(@class,'ALERT_IDENTIFIER')]");
 
     @FindBy(xpath = "//*[contains(@id,'AlertKeyAction')]|//*[contains(@id,'CaseKeyAction')]")
-    public static WebElement tab_AlertKeyActions;
+    public static WebElement tabAlertKeyActions;
 
     @FindBy(xpath = "//a[contains(@id,'AlertInformation') and contains(@id,'tab')]")
-    public static WebElement link_Assemble_and_Alert_Info;
+    public static WebElement linkAssembleAndAlertInfo;
 
     @FindBy(xpath = "//img[@alt='Link Customer To Alert']")
-    public static WebElement imgbutton_Link_Customer_To_Alert;
+    public static WebElement imgButtonLinkCustomerToAlert;
 
 
     @FindBy(xpath = "//td[contains(@class,'CHANGE_MAIN_EMPLOYEE')]/a")
-    public static WebElement table_cell_Make_Main_Employee;
+    public static WebElement tableCellMakeMainEmployee;
 
     @FindBy(xpath = "//td[contains(@class,' IS_MAIN_EMPLOYEE')]")
     public static WebElement table_cell_MainEmployee_Flag;
 
     @FindBy(xpath = "//a//span[text()='Employees']")
-    public static WebElement listdropdown_Employees;
+    public static WebElement listDropdownEmployees;
 
     @FindBy(xpath = "//td[contains(@class,'UNLINK_IMG_SRC')]/span[contains(@class,'disabled')]|//a[@class='disabledButton iconbutton right']")
-    public static WebElement imgbutton_UnLink_disabled;
-
-
-    public static By listdropdown_Empoyees1 = By.xpath("//a//span[text()='Employees']");
+    public static WebElement imgButtonUnlinkDisabled;
 
     @FindBy(id = "LBG_EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_spanicon")
-    public static WebElement imgbutton_Subjects_Dropdown;
+    public static WebElement imgButtonSubjectsDropdown;
 
     @FindBy(xpath = "//a//span[text()='Customers' and contains(@id,'AssembleViewAlertInformation')]")
-    public static WebElement listdropdown_Customers;
+    public static WebElement listDropdownCustomers;
 
     @FindBy(xpath = "//td[contains(@class,'CHANGE_MAIN_CUSTOMER')]/a|//a[text()='Make Main']")
-    public static WebElement table_cell_Make_Main_Customer;
+    public static WebElement tableCellMakeMainCustomer;
 
     @FindBy(xpath = "//img[@alt='Link Customer']")
-    public static WebElement imgbutton_LinkCustomer_Treeview;
+    public static WebElement imgButtonLinkCustomerTreeView;
 
     @FindBy(xpath = "//a[contains(@class,'disabled')]//img[@alt='Link Customer']")
-    public static WebElement imgbutton_LinkCustomer_Treeview_disabled;
+    public static WebElement imgButtonLinkCustomerTreeViewDisabled;
 
     @FindBy(xpath = "//span[text()='Entities']/img")
-    public static WebElement imgbutton_Entities_Dropdown;
+    public static WebElement imgButtonEntitiesDropdown;
 
     @FindBy(xpath = "//span[text()='Entities']/img/../../following-sibling::a/../following-sibling::ul//a[span='Related Alerts']/span")
-    public static WebElement listdropdown_RelatedAlerts;
+    public static WebElement listDropdownRelatedAlerts;
 
     // Ensure uniqueness in field naming for duplicates
     @FindBy(xpath = "//span[text()='Link to Existing Case']")
-    public static WebElement btn_Link_To_Existing_Case;
+    public static WebElement buttonLinkToExistingCase;
 
     @FindBy(xpath = "//span[text()='Link to Current Case']")
-    public static WebElement btn_Link_To_Current_Case;
+    public static WebElement buttonLinkToCurrentCase;
 
     // Optionally rename or handle duplicates if they're intended separately
     @FindBy(xpath = "//span[text()='Link to Existing Case']")
     public static WebElement btn_Link_To_Existing_Case_Alt;
 
     @FindBy(xpath = "//a[text()='Current Alerts']")
-    public static WebElement imgbutton_CurrentAlerts;
+    public static WebElement imgButtonCurrentAlerts;
 
     @FindBy(xpath = "//img[@alt='Link alert(s) to an existing case']")
-    public static WebElement btn_Link_To_Existing_Case_Mass;
+    public static WebElement buttonLinkToExistingCaseMass;
 
     @FindBy(id = "LBG_AML__uLinkAlertToNewCaseToBeInvestigatedStatus_spanicon")
-    public static WebElement btn_LinkAlertToNewCase;
+    public static WebElement buttonLinkAlertToNewCase;
 
     @FindBy(xpath = "//input[@value='C']")
-    public static WebElement radio_btn_Go_to_case_details;
+    public static WebElement radioButtonGoToCaseDetails;
 
     @FindBy(id = "Save_spanicon")
-    public static WebElement btn_Save;
+    public static WebElement buttonSave;
 
     @FindBy(xpath = "//span/img[@alt='Link alert(s) to a new case']")
-    public static WebElement btn_Link_To_New_Case_Mass;
+    public static WebElement buttonLinkToNewCaseMass;
 
-    public static By table_rows_Alert_Table = By
+    public static By tableRowsAlertTable = By
             .xpath("//table[@id='EIM_AlertsSearchResults_interactiveListTable']//tbody//tr");
 
     public static By btn_Alert_status_dropdown    = By.xpath("//*[@id='LBG_EIM_AlertEntitiesRelatedAlerts_1_interactiveListTable_EIM_AlertStatusResourceKey_filterCell']/span/button");
 
     @FindBy(xpath = "//*[@id='LBG_EIM_AlertEntitiesRelatedAlerts_1_interactiveListTable_EIM_AlertStatusResourceKey_filterCell']/span/button")
-    public static WebElement btn_Alert_status_dropdown1;
+    public static WebElement buttonAlertStatusDropdown1;
 
-    public static By status_dropdown_Value_Closed = By.xpath(
+    public static By statusDropdownValueClosed = By.xpath(
             "//table[@id='EIM_AlertsSearchResults_interactiveListTable']//thead/tr[1]/td[@id='EIM_AlertsSearchResults_interactiveListTable_EIM_AlertStatusResourceKey_filterCell']//ul//li[@class='ui-menu-item' and a='Closed']/a");
-    public static By table_cell_Consent_Status = By.xpath("//td[contains(@class,'CONSENT')]");
+    public static By tableCellConsentStatus = By.xpath("//td[contains(@class,'CONSENT')]");
 
-    public static By table_cell_Created_On1 = By.xpath("//td[contains(@class,'CREATION_TIMESTAMP')]");
+    public static By tableCellCreatedOn1 = By.xpath("//td[contains(@class,'CREATION_TIMESTAMP')]");
 
-    public static By table_cell_Score1 = By.xpath("//td[contains(@class,'ALERT_SCORE')]");
+    public static By tableCellScore1 = By.xpath("//td[contains(@class,'ALERT_SCORE')]");
 
-    public static By table_cell_Main_Employee_Name1 = By.xpath("//td[contains(@class,'EMPLOYEE_NAME')]/a");
+    public static By tableCellMainEmployeeName1 = By.xpath("//td[contains(@class,'EMPLOYEE_NAME')]/a");
 
     @FindBy(name = "CASE_IDENTIFIER")
-    public static WebElement input_Case_ID;
+    public static WebElement inputCaseId;
 
     @FindBy(name = "CUSTOMER_SOURCE_REF_ID")
-    public static WebElement input_customer_ID;
+    public static WebElement inputCustomerId;
 
     @FindBy(name = "CREATION_TIMESTAMP_FROM")
-    public static WebElement input_Created_Between_From;
+    public static WebElement inputCreatedBetweenFrom;
 
     @FindBy(xpath = "//input[contains(@id,'_TO')]|//input[contains(@name,'CREATION_TIMESTAMP_TO')]")
-    public static WebElement input_Created_Between_To;
+    public static WebElement inputCreatedBetweenTo;
 
     @FindBy(name = "LATEST_ACTION_TIMESTAMP_FROM")
-    public static WebElement input_Last_Updated_Between_From;
+    public static WebElement inputLastUpdatedBetweenFrom;
 
     @FindBy(xpath = "//input[@name='ACTION_DATE_TO']|//input[@name='LATEST_ACTION_TIMESTAMP_TO']")
-    public static WebElement input_Last_Updated_Between_To;
+    public static WebElement inputLastUpdatedBetweenTo;
 
     @FindBy(name = "CLOSED_ON_TIMESTAMP_FROM")
-    public static WebElement input_Closed_Between_From;
+    public static WebElement inputClosedBetweenFrom;
 
     @FindBy(name = "CLOSED_ON_TIMESTAMP_TO")
-    public static WebElement input_Closed_Between_To;
+    public static WebElement inputClosedBetweenTo;
 
     @FindBy(name = "CASE_NAME")
-    public static WebElement input_Case_Name;
+    public static WebElement inputCaseName;
 
     @FindBy(name = "ALTERNATE_CASE_ID")
     public static WebElement input_Alternate_ID;
 
     @FindBy(name = "allAlerts.ASSIGNED_TO")
-    public static WebElement input_Assigned_To;
+    public static WebElement inputAssignedTo;
 
     @FindBy(name = "allAlerts.ASSIGNED_BY")
-    public static WebElement input_Assigned_By;
+    public static WebElement inputAssignedBy;
 
     @FindBy(name = "EMPLOYEE_NAME")
-    public static WebElement input_Main_Employee_Name;
+    public static WebElement inputMainEmployeeName;
 
     @FindBy(name = "EMPLOYEE_ID")
-    public static WebElement input_Main_Employee_Id;
+    public static WebElement inputMainEmployeeId;
 
     @FindBy(name = "ALERT_SCORE_FROM")
-    public static WebElement input_Alert_Score_From;
+    public static WebElement inputAlertScoreFrom;
 
     @FindBy(name = "ALERT_SCORE_TO")
-    public static WebElement input_Alert_Score_To;
+    public static WebElement inputAlertScoreTo;
 
     @FindBy(xpath = "//div[@class='ab-notification success']")
-    public static WebElement label_Success_Message;
+    public static WebElement labelSuccessMessage;
 
     @FindBy(name = "DUE_DATE")
-    public static WebElement input_Due_Date;
+    public static WebElement inputDueDate;
 
     @FindBy(xpath = ".//input[contains(@id,'AlertId')]| //input[@title='Alert Identifier']")
-    public static WebElement input_AlertID_filterBox;
+    public static WebElement inputAlertIdFilterBox;
 
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefId')]")
-    public static WebElement input_CustomerID_filterBox;
+    public static WebElement inputCustomerIdFilterBox;
 
     @FindBy(xpath = "//input[contains(@id,'EmpEmployeeId')]")
-    public static WebElement input_EmplopyeeID_filterBox;
+    public static WebElement inputEmplopyeeIdFilterBox;
 
     @FindBy(xpath = "//input[contains(@id,'AccountsrcID')]")
-    public static WebElement input_Account_filterBox;
+    public static WebElement inputAccountFilterBox;
 
     // Continue similarly for all other By locators...
 
     @FindBy(id = "clear")
-    public static WebElement btn_Clear;
+    public static WebElement buttonClear;
 
     @FindBy(xpath = "//*[@id='Search_spanicon']")
-    public static WebElement btn_Search;
+    public static WebElement buttonSearch;
 
     @FindBy(xpath = "//span[text()='Assign']")
     public static WebElement button_Assign;
@@ -321,19 +316,19 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement collapsibleButtonsOuter;
 
     @FindBy(name = "COMMENT")
-    public static WebElement text_area_Comment;
+    public static WebElement textAreaComment;
 
 
     @FindBy(name = "COMMENT_TEXT")
-    public static WebElement textarea_Comment_Text;
+    public static WebElement textAreaCommentText;
 
     @FindBy(name = "PRIORITY")
-    public static WebElement dropdown_Priority;
+    public static WebElement dropdownPriority;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]//a|//td[contains(@class,'SELECT_ALERT')]//a")
-    public static WebElement table_cell_Alert_ID;
+    public static WebElement tableCellAlertId;
 
-    public static By table_cell_Alert_ID1= By
+    public static By tableCellAlertId1 = By
             .xpath("//td[contains(@class,'ALERT_IDENTIFIER')]//a|//td[contains(@class,'SELECT_ALERT')]//a");
 
     // Continue similarly for other table cell locators...
@@ -359,7 +354,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static String getAlertType = "//select[@name='ALERT_TYPE']//option[contains(text(),'X') and @selected]";
 
     @FindBy(xpath = "//a[text()='Commentary']")
-    public static WebElement imgbutton_addCommentary;
+    public static WebElement imgButtonAddCommentary;
 
     @FindBy(xpath = "//img[@alt='Send Notification']")
     public static WebElement imageSendNotification;
@@ -377,19 +372,19 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement createNewAlertFromSelectCards;
 
     @FindBy(xpath = "//td[contains(@class,'IS_MAIN_CUSTOMER')]")
-    public static WebElement table_cell_get_MainSub_AParty;
+    public static WebElement tableCellGetMainSubAParty;
 
     @FindBy(xpath = "//a[contains(@id,'AssociatedPartiesChangeMainCust')]")
-    public static WebElement makeMainAssosiatePartLink;
+    public static WebElement makeMainAssociatedPartyLink;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_AlertCardstab' and text()='Cards']")
-    public static WebElement listDropDown_Entites_Cards;
+    public static WebElement listDropdownEntitesCards;
 
     @FindBy(xpath = "//img[@alt='Link a card to the Alert']")
-    public static WebElement img_button_linkCardToAlert;
+    public static WebElement imgButtonLinkCardToAlert;
 
     @FindBy(name = "ISSUED_DATE_TO")
-    public static WebElement input_issuedDate_Card;
+    public static WebElement inputIssuedDateCard;
 
     @FindBy(xpath = "//td[contains(@class,'SELECT_CARD')]/a")
     public static WebElement selectCard;
@@ -422,7 +417,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement actionPerformedBy;
 
     @FindBy(xpath = "(//td[contains(@class,'AuditLog_Reason')]/span)[1]")
-    public static WebElement audtitReaon;
+    public static WebElement auditReason;
 
     @FindBy(xpath = "(//td[contains(@class,'AuditActionDate')]/span)[1]")
     public static WebElement alertAuditDate;
@@ -437,7 +432,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement alertActionPerformedBy;
 
     @FindBy(xpath = "(//td[contains(@class,'AuditReason')]/span)[1]")
-    public static WebElement alertAudtitReaon;
+    public static WebElement alertAuditReason;
 
     public static String updateTextInPage = "//*[text()='X']";
 
@@ -472,13 +467,13 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement getLinkedAsText;
 
     @FindBy(xpath = "//td[contains(@class,'LBG_EIM_CaseCounterparty_LinkedAs')]/span")
-    public static WebElement getLinkTextCP;
+    public static WebElement getLinkTextCp;
 
     @FindBy(xpath = "//*[contains(@id,'ChangeCustomerAssociationTypeLBG')]//span[text()='Save']")
     public static WebElement saveCustomerLinkedType;
 
     @FindBy(xpath = "//*[contains(@id,'ChangeCounterpartyAssociationTypeLBG')]//span[text()='Save']")
-    public static WebElement saveCPLinkedType;
+    public static WebElement saveCpLinkedType;
 
     @FindBy(xpath = "//a/*[text()='Customers']")
     public static WebElement selectCustomerFromDropDown;
@@ -514,18 +509,11 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     @FindBy(xpath = "//div[@class='cs-heading-navigation']//h1")
     public static WebElement getHeadingText;
 
-
-    @FindBy(id = "LBG_EIM_AlertsSearchResults_interactiveListTable_LBG_EIM_AlertShortDescription_filterCell_0")
-    public static WebElement tableFilterDescription;
-
-    @FindBy(xpath = "//div[contains(@class,'success')]")
-    public static WebElement labelNotificationSuccessMessage;
-
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')]/a")
     public  static WebElement alertResults;
 
     @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENTIFIER')])[1]/a")
-    public static WebElement selectAlertID;
+    public static WebElement selectAlertId;
 
     @FindBy(xpath = "(//td[contains(@class,'AuditToStatus')]//*)[1]")
     public static WebElement auditToStatus;
@@ -539,7 +527,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static By getColumns1 = By.xpath(".//td[contains(@class,'CASE_IDENTIFIER')]/a");
 
     @FindBy(xpath = "//tr[contains(@class,'dc-table-row')]//td[3]/a")
-    public static WebElement alertIDfromTableFromDashboard;
+    public static WebElement alertIdFromTableFromDashboard;
 
     @FindBy(xpath = "//div[contains(@class,'heading-navigation')]//h1")
     public static WebElement alertDetailsHeader;
@@ -548,13 +536,13 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement noRowsFound;
 
         @FindBy(xpath = "//img[@alt='Link Employee']")
-        public static WebElement imgbutton_Link_Employees_To_Alert;
+        public static WebElement imgButtonLinkEmployeesToAlert;
 
         @FindBy(xpath = "//td[contains(@class,'UNLINK_IMG_SRC')]/a")
-        public static WebElement imgbutton_UnLink;
+        public static WebElement imgButtonUnlink;
 
         @FindBy(xpath = "//span[contains(@id,'LinkedAs') and text()='Save']")
-        public static WebElement btn_LinkedAs_Save_button;
+        public static WebElement buttonLinkedAsSaveButton;
 
         @FindBy(xpath = "//span[text()='Assign']")
         public static WebElement btn_Assign;
@@ -567,10 +555,10 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
         public static WebElement btn_LinkCustomers;
 
         @FindBy(xpath = "//*[contains(@id,'GROUP_ID')]")
-        public static WebElement dropdown_InGroup;
+        public static WebElement dropdownInGroup;
 
         @FindBy(name = "LINK_CODE")
-        public static WebElement dropdown_Linked_As;
+        public static WebElement dropdownLinkedAs;
 
         @FindBy(name = "DOMAIN_ID")
         public static WebElement dropdown_TypeORSubType;
@@ -579,120 +567,115 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
         public static WebElement dropdown_Alert_Type;
 
         @FindBy(name = "USER_NAME")
-        public static WebElement input_UserName;
+        public static WebElement inputUserName;
 
 
         @FindBy(name = "CUSTOMER_NAME")
-        public static WebElement input_Main_Customer_Name;
-
-        // ...
+        public static WebElement inputMainCustomerName;
 
         @FindBy(xpath = "//td[contains(@class,'EMPLOYEE_ID')]")
-        public static WebElement tabel_cell_employee_ID;
-
-        @FindBy(xpath = "//a//span[text()='Employees']")
-        public static WebElement listdropdown_Empoyees;
+        public static WebElement tableCellEmployeeId;
 
         @FindBy(xpath = "//img[@alt='Link an account to the Alert']")
-        public static WebElement imgbutton_Link_AccountToAlert;
+        public static WebElement imgButtonLinkAccountToAlert;
 
         @FindBy(xpath = "//a[span='Accounts']/span")
-        public static WebElement listdropdown_Accounts;
+        public static WebElement listDropdownAccounts;
 
 
         @FindBy(xpath = "//*[@id='LBG_EIM_EntityAlertTransactionstab' and text()='Transactions']")
-        public static WebElement listdropdown_Transactions;
+        public static WebElement listDropdownTransactions;
 
         @FindBy(xpath = "//img[@alt='Link another transaction to the Alert']")
-        public static WebElement imgbutton_Link_TransactionToAlert;
+        public static WebElement imgButtonLinkTransactionToAlert;
 
         @FindBy(xpath = "//input[contains(@id,'TransactionSourceId')]")
-        public static WebElement input_Transaction_filterBox;
+        public static WebElement inputTransactionFilterBox;
 
         @FindBy(xpath = "//*[@id='LBG_EIM_AlertEntitiesAccounttab' and text()='Accounts']")
-        public static WebElement listdropdown_Accounts1;
+        public static WebElement listDropdownAccounts1;
         // ...
 
         @FindBy(xpath = "//img[@alt='Link another Associated Party']")
-        public static WebElement imgbutton_Link_AssociatedParty_To_Alert;
+        public static WebElement imgButtonLinkAssociatedPartyToAlert;
 
         @FindBy(xpath = "//a[contains(@class,'disabled')]//img[contains(@src,'Link.png')]")
-        public static WebElement imgbutton_Link_Disbled;
+        public static WebElement imgButtonLinkDisabled;
 
         @FindBy(xpath = "//*[@id='LBG_EIM_AlertSubjects_AssociatedPartiestab']")
-        public static WebElement listdropdown_OtherAssociatedParties;
+        public static WebElement listDropdownOtherAssociatedParties;
 
         @FindBy(xpath = "//img[@alt='Link Associated Party']")
-        public static WebElement imgbutton_Link_AssociatedParty_Treeview;
+        public static WebElement imgButtonLinkAssociatedPartyTreeView;
 
         @FindBy(xpath = "//input[contains(@id,'AssociatedPartiesName')]")
-        public static WebElement input_AssociatedPartyName_filterBox;
+        public static WebElement inputAssociatedPartyNameFilterBox;
 
         @FindBy(xpath = "//span[text()='Close']")
-        public static WebElement button_Close;
+        public static WebElement buttonClose;
 
         @FindBy(name = "REASON_CODE")
-        public static WebElement dropdown_Reason;
+        public static WebElement dropdownReason;
 
         @FindBy(xpath = "//a[contains(@title,'Go back to Alert')]/span")
-        public static WebElement link_toolbar_AlertID;
+        public static WebElement linkToolbarAlertId;
 
         @FindBy(xpath = "//span[contains(@id,'Reopen')]")
-        public static WebElement button_ReOpen;
+        public static WebElement buttonReopen;
 
         @FindBy(xpath = "//span[contains(@id,'ToBeInvestigated')]")
-        public static WebElement button_To_Be_Investigated;
+        public static WebElement buttonToBeInvestigated;
 
 
     @FindBy(xpath = "//span[contains(@id,'AlertUpdate') and text()='Save']")
-    public static WebElement button_Save_Alert_Details;
+    public static WebElement buttonSaveAlertDetails;
 
 
     @FindBy(xpath = "//span[contains(@class,'minMaxButton')]")
-    public static WebElement minMaxButton_Search_MyAlerts1;
+    public static WebElement minMaxButtonSearchMyAlerts1;
 
     @FindBy(xpath = "//img[contains(@alt,'Send') and( contains(@alt,'Notification') or contains(@alt,'notification'))]")
-    public static WebElement imgbutton_Send_Notifications;
+    public static WebElement imgButtonSendNotification;
 
     @FindBy(xpath = "//td[contains(@class,'UserName') or contains(@class,'userName') ]/a")
-    public static WebElement link_UserName_SearchResult;
+    public static WebElement linkUserNameSearchResult;
 
     @FindBy(xpath = "//td[contains(@class,'LINK_TYPE')]/a")
-    public static WebElement table_cell_LinkedAs_bubble;
+    public static WebElement tableCellLinkedAsBubble;
 
     @FindBy(xpath = "//td[contains(@class,'LINK_TYPE')]")
-    public static WebElement table_cell_LinkedAs;
+    public static WebElement tableCellLinkedAs;
 
     @FindBy(xpath = "//span[text()='Content']//img")
-    public static WebElement imgbutton_Content_Dropdown;
+    public static WebElement imgButtonContentDropdown;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_View_AlertContentNotestab']")
-    public static WebElement listdropdown_Notes;
+    public static WebElement listDropdownNotes;
 
     @FindBy(xpath = "//img[@alt='Add a note to Alert']")
-    public static WebElement imgbutton_addNote;
+    public static WebElement imgButtonAddNote;
 
     @FindBy(xpath = "//span[contains(@id,'AddNote') and text()='Save']")
-    public static WebElement btn_addNote_Save_button;
+    public static WebElement buttonAddNoteSaveButton;
 
     @FindBy(xpath = "//td[contains(@class,'cell_LBG_EIM_AlertNote')]")
-    public static WebElement table_cell_Note;
+    public static WebElement tableCellNote;
 
     @FindBy(xpath = "//a[text()='Attached Files']")
-    public static WebElement link_Attached_Files;
+    public static WebElement linkAttachedFiles;
 
     @FindBy(xpath = "//a[span='Attached Files']/span")
-    public static WebElement listdropdown_Attached_Files;
+    public static WebElement listDropdownAttachedFiles;
 
 
     @FindBy(xpath = "//img[@alt='Alert Tasks']")
-    public static WebElement imgbutton_Tasks;
+    public static WebElement imgButtonTasks;
 
     @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')]/a")
-    public static WebElement table_cell_AssinedTo_Link;
+    public static WebElement tableCellAssignedToLink;
 
     @FindBy(xpath = "//td[contains(@class,'SELECT_ALERT')]/a|//a[contains(@title,'Alert Identifier')]")
-    public static WebElement table_cell__Select_Alert;
+    public static WebElement tableCellSelectAlert;
 
     @FindBy(xpath = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]")
     public static WebElement tabel_cell_customer_ID;
@@ -704,109 +687,106 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement table_cell_Transaction_ID;
 
     @FindBy(xpath = "//span[text()='QA Review']")
-    public static WebElement button_QAReview;
+    public static WebElement buttonQaReview;
 
     @FindBy(xpath = "//*[@id='ui-datepicker-div']/div[contains(@class,'buttonpane')]/button[text()='Today']")
-    public static WebElement btn_Calendar_Today;
+    public static WebElement buttonCalendarToday;
 
     @FindBy(id = "LBG_EIM_AlertsSearchResults_interactiveListTable_LBG_EIM_AlertShortDescription_filterCell_0")
-    public static WebElement table_filter_description;
+    public static WebElement tableFilterDescription;
 
     @FindBy(xpath = "//td[contains(@class,'DESCRIPTION')]")
     public static WebElement table_cell_Alert_Desc;
 
     @FindBy(xpath = "//label[text()='Stay on this alert']")
-    public static WebElement radio_btn_Stay_On_This_Alert;
+    public static WebElement radioButtonStayOnThisAlert;
 
     @FindBy(xpath = "//span[text()='Close as Non Suspicious']|//span[text()='Close Non-Suspicious']")
     public static WebElement btn_CloseAs_Non_Suspicious;
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
-    public static WebElement label_Notification_Success_Message;
+    public static WebElement labelNotificationSuccessMessage;
 
     @FindBy(xpath = "//*[text()='Update Consent']")
-    public static WebElement Button_UpdateConsent;
+    public static WebElement buttonUpdateConsent;
 
     @FindBy(xpath = "//div[normalize-space()='Alert Identifier']")
     public static WebElement table_cell_consent_AlertID;
 
-    public static By table_cell_consent_AlertID1 = By.xpath("//div[normalize-space()='Alert Identifier']");
+    public static By tableCellConsentAlertId1 = By.xpath("//div[normalize-space()='Alert Identifier']");
 
     @FindBy(xpath = "//a[text()='Open AML Alerts']")
-    public static WebElement imgbutton_OpenAMLAlerts;
+    public static WebElement imgButtonOpenAmlAlerts;
 
     @FindBy(xpath = "//img[contains(@alt,'Go back to Alert')]")
-    public static WebElement img_AlertDetails;
+    public static WebElement imgAlertDetails;
 
     @FindBy(xpath = "//img[@alt='Print Summary']")
-    public static WebElement img_Print;
+    public static WebElement imgPrint;
 
     @FindBy(xpath = "//img[@alt='My Alerts']")
-    public static WebElement img_MyAlert;
+    public static WebElement imgMyAlert;
 
     @FindBy(xpath = "//a[text()='Trade Summary']")
-    public static WebElement Tab_TradeSummary;
+    public static WebElement tabTradeSummary;
 
     @FindBy(xpath = "//*[text()='Assign to me']")
-    public static WebElement Link_AssignToMe;
+    public static WebElement linkAssignToMe;
 
     @FindBy(xpath = "//span[contains(@class,'pairRight fieldspan_LBG_AML__Consent_Static')]")
-    public static WebElement text_verify_consent;
+    public static WebElement textVerifyConsent;
 
     @FindBy(xpath = "//*[text()='People And Dates']/..//a[@title='Expand']")
-    public static WebElement PlusButton_PeopleAndDates;
+    public static WebElement plusButtonPeopleAndDates;
 
     @FindBy(xpath = "//span[@class='pairRight fieldspan_LBG_AML__AssignedTo_RO_v32 ']//span")
-    public static WebElement text_AssignedTo;
+    public static WebElement textAssignedTo;
 
     @FindBy(xpath = "//*[text()='Create Case - Manage Customer']")
-    public static WebElement Button_CreateCase_ManageCustomer;
+    public static WebElement buttonCreateCaseManageCustomer;
 
     @FindBy(xpath = "//*[text()='Search for Alerts by Account/Scenario']")
-    public static WebElement Button_SearchForAlertsByAccountOrScenario;
+    public static WebElement buttonSearchForAlertsByAccountOrScenario;
 
     @FindBy(xpath = "//input[@name='REASON_NAME']")
-    public static WebElement Input_Scenario;
+    public static WebElement inputScenario;
 
 
         @FindBy(xpath = "//*[text()='Reporting Sort Code']")
-        public static WebElement Field_ReportingSortCode;
+        public static WebElement fieldReportingSortCode;
 
         @FindBy(xpath = "//a[@title='Select to change a view or reset view to default']")
-        public static WebElement Button_ResetViewToDefault;
+        public static WebElement buttonResetViewToDefault;
 
         @FindBy(xpath = "//*[contains(@title,'Status')]")
-        public static WebElement input_Alert_status_dropdown;
+        public static WebElement inputAlertStatusDropdown;
 
         @FindBy(xpath = "//*[text()='Alert Status']")
-        public static WebElement Field_AlertStatus;
+        public static WebElement fieldAlertStatus;
 
         @FindBy(xpath = "//a[@title='Select to clear or hide/show filters']")
-        public static WebElement Button_SelectToClearorHideShowFilters;
+        public static WebElement buttonSelectToClearOrHideShowFilters;
 
         @FindBy(xpath = "//*[text()='Created On']")
-        public static WebElement label_Created_On;
+        public static WebElement labelCreatedOn;
 
         @FindBy(xpath = "//*[text()='Alert Management']")
-        public static WebElement Tab_AlertManagement;
+        public static WebElement tabAlertManagement;
 
         @FindBy(xpath = "//*[contains(@class,'ab-icon-arrow-left')]")
-        public static WebElement BTN_BackLink;
+        public static WebElement buttonBackLink;
 
         @FindBy(xpath = "//span[@class='pairRight fieldspan_LBG_AMLCB__Consent_Static ']")
-        public static WebElement Text_NilConsent;
-
-        @FindBy(xpath = "//*[text()='Update Consent']")
-        public static WebElement BTN_UpdateConsent;
+        public static WebElement textNilConsent;
 
         @FindBy(name = "REASON_CODE")
-        public static WebElement DropDown_ConsentReason;
+        public static WebElement dropdownConsentReason;
 
         @FindBy(id = "LBG_EIM_ReasonAndCommentEdit__LBG_EIM_Comment_1")
-        public static WebElement TextBox_ConsentDescription;
+        public static WebElement textBoxConsentDescription;
 
         @FindBy(id = "Save")
-        public static WebElement BTN_SaveConsent;
+        public static WebElement buttonSaveConsent;
 
         @FindBy(xpath = "//td[contains(@class,'STATUS_RESOURCE')]")
         public static WebElement getAlertStatus;
@@ -827,22 +807,22 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
         public static WebElement table_IsMainCp;
 
 
-        public static String Link_ConsentAlertID = "//span[contains(@class,'pairRight fieldspan_AML__Consent_Static')]//*[text()='X']";
+        public static String linkConsentAlertId = "//span[contains(@class,'pairRight fieldspan_AML__Consent_Static')]//*[text()='X']";
 
         @FindBy(id = "back")
         public static WebElement backToconsentAlert;
-    public static By table_cell_Transaction_ID1 = By.xpath("//td[contains(@class,'SOURCE_TXN_NUM')]/a");
+    public static By tableCellTransactionId1 = By.xpath("//td[contains(@class,'SOURCE_TXN_NUM')]/a");
 
-        public static By tabel_cell_customer_ID1 = By.xpath("//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]");
+        public static By tableCellCustomerId1 = By.xpath("//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]");
 
-        public static String AlertDetails_AlertID="//*[contains(@class,'navigation')]//*[contains(text(),'X')]";
+        public static String AlertDetailsAlertId ="//*[contains(@class,'navigation')]//*[contains(text(),'X')]";
 
-    public static By table_cell_Alert_Desc1 = By.xpath("//td[contains(@class,'DESCRIPTION')]"); // new xpath added by BAE
+    public static By tableCellAlertDesc1 = By.xpath("//td[contains(@class,'DESCRIPTION')]"); // new xpath added by BAE
 
-    public static By table_cell_Account_Id1 = By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
+    public static By tableCellAccountId1 = By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
 
         @FindBy(xpath = "//*[text()='Subjects']//img")
-        public static WebElement imgButtno_Subjects;
+        public static WebElement imgButtonSubjects;
 
 
         @FindBy(xpath = "//a[@id='LBG_EIM_AirwayBillCounterpartyContenttab']")
@@ -850,19 +830,19 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
 
 
         @FindBy(xpath = "//*[text()='Reset to Default View']")
-        public static WebElement Button_ResetToDefaultView;
+        public static WebElement buttonResetToDefaultView;
 
         @FindBy(xpath = "//*[text()='Clear Filters']")
-        public static WebElement Button_ClearFilters;
+        public static WebElement buttonClearFilters;
 
         @FindBy(xpath = "//span[contains(@class,'AssignedTo')]//span")
-        public static WebElement label_Assigned_To;
+        public static WebElement labelAssignedTo;
 
         @FindBy(xpath = "//*[@id='ab-notification-description' and contains(text(),'has been locked by user')]")
-        public static WebElement Link_UserLocked;
+        public static WebElement linkUserLocked;
 
         @FindBy(xpath = "(//*[contains(@class,'REASON_RAISED_ON_NAME')])[3]")
-        public static WebElement Text_CounterParty;
+        public static WebElement textCounterParty;
 
 
 

@@ -24,10 +24,10 @@ public class CreateAlertPageComponents extends Common {
             String Alert_Type, String Sub_Category, String Due_Date, String Bureau, String consent)
             throws InterruptedException {
         Constants.AlertTypeOrSubType = AlertTypeOrSubType;
-        Element.enterText(CreateAlertPage.textarea_Alert_Description, "Type Alert Description", Alert_Description);
-        Element.select(CreateAlertPage.dropdown_TypeORSubType, "Select Type/Sub Type", AlertTypeOrSubType);
+        Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", Alert_Description);
+        Element.select(CreateAlertPage.dropdownTypeOrSubType, "Select Type/Sub Type", AlertTypeOrSubType);
         Element.select(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
-        Element.click(CreateAlertPage.btn_continue, "Click Continue Button");
+        Element.click(CreateAlertPage.buttonContinue, "Click Continue Button");
         Element.verifyText(CreateAlertPage.label_WorkFlow_Step_Count, "Verify Work Flow Step", "Workflow step 2 of 2");
         // Element.enterText(CreateAlertPage.input_Alert_Score, "Alert Score",
         // CRAFT_DB.getData("AlertScore"));
@@ -42,7 +42,7 @@ public class CreateAlertPageComponents extends Common {
             // Element.click(CreateAlertPage.button_Reporting_Sort_Code, "Select Reporting
             // Sort code");
             Thread.sleep(1000);
-            Element.enterText(CreateAlertPage.input_Reporting_Sort_Code2, "Enter Reporting Sort code",
+            Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code",
                     ReportingSortCode);
             // Element.click(CreateAlertPage.dropdown_Reporting_Sort_Code_Results, "Select
             // first result");
@@ -50,14 +50,14 @@ public class CreateAlertPageComponents extends Common {
         }
         if (E2E.equalsIgnoreCase("Y") && AlertTypeOrSubType.equals("AML - Manual SAR")
                 && AlertOrgUnit.equals("United Kingdom")) {
-            Element.select(CreateAlertPage.dropdown_Alert_category, "Category", Category);
+            Element.select(CreateAlertPage.dropdownAlertCategory, "Category", Category);
             Element.select(CreateAlertPage.dropdown_Alert_Reason, "Alert Reason", Alert_Reason);
             Element.enterText(CreateAlertPage.field_Reported_By, "Reported By", Reported_By);
-            Element.select(CreateAlertPage.dropdown_Alert_Type, "Alert Type", Alert_Type);
+            Element.select(CreateAlertPage.dropdownAlertType, "Alert Type", Alert_Type);
             // Consent = Not Applicable
             Element.select(CreateAlertPage.dropdown_Consent, "Consent dropdown menu", "Not Applicable");
-            Element.select(CreateAlertPage.dropdown_Sub_Category, "Sub Category", Sub_Category);
-            Element.enterText(AllAlertsPage.input_Due_Date, "Due Date", Due_Date);
+            Element.select(CreateAlertPage.dropdownSubCategory, "Sub Category", Sub_Category);
+            Element.enterText(AllAlertsPage.inputDueDate, "Due Date", Due_Date);
             if (!ReportingSortCode.equals("")) {
                 // Element.click(CreateAlertPage.button_Reporting_Sort_Code, "Select Reporting
                 // Sort code");
@@ -88,7 +88,7 @@ public class CreateAlertPageComponents extends Common {
                     "TMU North Generated:       Unable to read form");
         }
         if(AlertTypeOrSubType.equals("AML - Financial Markets")) {
-            Element.select(CreateAlertPage.dropdown_Alert_Type, "Alert Type", "AML - Financial Markets");
+            Element.select(CreateAlertPage.dropdownAlertType, "Alert Type", "AML - Financial Markets");
         }
         if (!AlertOrgUnit.equals("Islands/Gibraltar")) {
             Element.select(CreateAlertPage.dropdown_Consent, "Consent", consent);
@@ -96,11 +96,11 @@ public class CreateAlertPageComponents extends Common {
         if(!Bureau.equals("")) {
             Element.select(CreateAlertPage.dropdown_Bureau, "Bureau dropdown menu", Bureau);
         }
-        Element.click(CreateAlertPage.btn_Save, "Click Save");
+        Element.click(CreateAlertPage.buttonSave, "Click Save");
         if (!ReportingSortCode.equals("")) {
             // Element.verifyTextContains(CreateAlertPage.button_Reporting_Sort_Code,
             // "Verify Reporting Sort Code",CRAFT_DB.getData("ReportingSortCode"));
-            String sortcode = Element.getTextByValue(CreateAlertPage.input_Reporting_Sort_Code2);
+            String sortcode = Element.getTextByValue(CreateAlertPage.inputReportingSortCode2);
             if (sortcode.equals(ReportingSortCode)) {
                 Allure.step("matches with expected sort code");
             } else {
@@ -115,19 +115,19 @@ public class CreateAlertPageComponents extends Common {
 //		System.out.println(s1[2]);
 //		Constants.alert_ID = s1[2].replace(" ", "");
 
-        if (Constants.alert_ID.equals("")) {
-            Constants.alert_ID = alertId;
-            System.out.println(Constants.alert_ID);
+        if (Constants.alertId.equals("")) {
+            Constants.alertId = alertId;
+            System.out.println(Constants.alertId);
         } else {
             if(AlertTypeOrSubType.equals("AML - Financial Markets")) {
-                Constants.alert_ID = alertId;
+                Constants.alertId = alertId;
             }
-            Constants.alert_ID1 = alertId;
-            System.out.println(Constants.alert_ID1);
+            Constants.alertId1 = alertId;
+            System.out.println(Constants.alertId1);
         }
-        Element.verifyText(CreateAlertPage.label_success, "Verify Alert creation",
+        Element.verifyText(CreateAlertPage.labelSuccess, "Verify Alert creation",
                 "CFG-20009 - Workflow action completed.");
-        Allure.step("Generated Alert ID is " + Constants.alert_ID);
+        Allure.step("Generated Alert ID is " + Constants.alertId);
         if (E2E.equalsIgnoreCase("Y") && AlertTypeOrSubType.equals("AML - Manual SAR")
                 && AlertOrgUnit.equals("United Kingdom")) {
 //			VerifyE2EAlert("002_FLM_Alert_Link Account to New Alert", "AML - Suspicious Activity", "United Kingdom",
@@ -137,17 +137,17 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^VerifyAssignedToForNewAlerts$")
     public void VerifyAssignedToForNewAlerts() throws InterruptedException {
-        if (Element.IsDisplayed(AllAlertsPage.plus_button_People_And_Date)) {
-            Element.click(AllAlertsPage.plus_button_People_And_Date, "plus_button_People_And_Date");
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
-        Element.verifyText(AllAlertsPage.label_Assigned_To, "Assigned To", " ");
+        Element.verifyText(AllAlertsPage.labelAssignedTo, "Assigned To", " ");
     }
 
     @When("^VerifyAttachment$")
     public static void VerifyAttachment() {
-        Element.click(AllAlertsPage.imgbutton_Content_Dropdown, "Contents");
-        Element.click(AllAlertsPage.listdropdown_Attached_Files, "Attached Files");
-        Element.click(AllAlertsPage.link_Attached_Files, "Attached Files");
+        Element.click(AllAlertsPage.imgButtonContentDropdown, "Contents");
+        Element.click(AllAlertsPage.listDropdownAttachedFiles, "Attached Files");
+        Element.click(AllAlertsPage.linkAttachedFiles, "Attached Files");
         Element.verifyText(AllCasesPage.link_Document_Name, "Document Name", "Test.txt");
     }
 
@@ -156,7 +156,7 @@ public class CreateAlertPageComponents extends Common {
         // click select and option
         Element.click(CreateAlertPage.new_txt_Reporting_Sort_Code, "Reporting Sort code");
         Element.enterText(CreateAlertPage.new_txt_Reporting_Sort_Code, "Reporting Sort code", ReportingSortCode);
-        Element.click(AllAlertsPage.button_Save_Alert_Details, "Save");
+        Element.click(AllAlertsPage.buttonSaveAlertDetails, "Save");
         // Element.click(CreateAlertPage.dropdown_Reporting_Sort_Code_Results, "Select
         // first result");
         String sortcode = Element.getTextByValue(CreateAlertPage.new_txt_Reporting_Sort_Code);
@@ -179,22 +179,22 @@ public class CreateAlertPageComponents extends Common {
     @When("^AssignAlert \"([^\\\"]*)\"$")
     public void AssignAlert(String Name) throws InterruptedException {
 
-        if (Constants.CurrentUserRole.equals("SupervisorUK") || Constants.CurrentUserRole.equals("FrontLineManagerUK")
-                || Constants.CurrentUserRole.equals("TeamManagerUK") || Constants.CurrentUserRole.equals("")) {
+        if (Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("FrontLineManagerUK")
+                || Constants.currentUserRole.equals("TeamManagerUK") || Constants.currentUserRole.equals("")) {
 
-            String assignedTo = Element.getText(AllAlertsPage.label_Assigned_To);
+            String assignedTo = Element.getText(AllAlertsPage.labelAssignedTo);
             System.out.println("Assigned To:" + assignedTo);
             Element.click(AllAlertsPage.button_Assign, "Assign");
-            Element.select(AllAlertsPage.dropdown_Reason, "Reason", "Alert to be Assigned");
-            Element.enterText(AllAlertsPage.text_area_Comment, "Comment", "Assigning this alert to another user");
-            Element.click(AllAlertsPage.btn_Save, "Save");
+            Element.select(AllAlertsPage.dropdownReason, "Reason", "Alert to be Assigned");
+            Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Assigning this alert to another user");
+            Element.click(AllAlertsPage.buttonSave, "Save");
             String name = Name;
             if (Name.equalsIgnoreCase("")) {
                 name = Constants.CurrentUserName;
             }
 
-            Element.enterText(AllAlertsPage.input_UserName, "User Name", name);
-            Element.click(AllAlertsPage.btn_Search, "Search");
+            Element.enterText(AllAlertsPage.inputUserName, "User Name", name);
+            Element.click(AllAlertsPage.buttonSearch, "Search");
             /*
              * List<WebElement>
              * names=Element.GetListOfAllElements(AllAlertsPage.link_UserName_SearchResult);
@@ -203,14 +203,14 @@ public class CreateAlertPageComponents extends Common {
              *
              * } }
              */
-            Element.click(AllAlertsPage.link_UserName_SearchResult, "User name:" + name);
+            Element.click(AllAlertsPage.linkUserNameSearchResult, "User name:" + name);
 
-            if (Element.IsDisplayed(AllAlertsPage.link_Alert_Management)) {
-                Element.click(AllAlertsPage.link_Alert_Management, "Alert Management");
-                Element.click(AllAlertsPage.plus_button_People_And_Date, "plus_button_People_And_Date");
+            if (Element.IsDisplayed(AllAlertsPage.linkAlertManagement)) {
+                Element.click(AllAlertsPage.linkAlertManagement, "Alert Management");
+                Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
             } else {
-                if (Element.IsDisplayed(AllAlertsPage.plus_button_People_And_Date)) {
-                    Element.click(AllAlertsPage.plus_button_People_And_Date, "plus_button_People_And_Date");
+                if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+                    Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
                 }
             }
 
@@ -222,7 +222,7 @@ public class CreateAlertPageComponents extends Common {
              * "plus_button_People_And_Date"); } }
              */
 
-            String updatedUSername = Element.getText(AllAlertsPage.label_Assigned_To);
+            String updatedUSername = Element.getText(AllAlertsPage.labelAssignedTo);
             if (updatedUSername.equals(name)) {
 
                 Allure.step(
@@ -237,8 +237,8 @@ public class CreateAlertPageComponents extends Common {
                 // CRAFT_Report.LogInfo("Validate whether alert assigned to "+name, "Alert not
                 // assigned to "+name, Status.FAIL);
             }
-        } else if (Constants.CurrentUserRole.equals("InvestigatorL1UK")
-                || Constants.CurrentUserRole.equals("InvestigatorL2UK")) {
+        } else if (Constants.currentUserRole.equals("InvestigatorL1UK")
+                || Constants.currentUserRole.equals("InvestigatorL2UK")) {
             if (!Element.IsDisplayed(AllAlertsPage.button_Assign)) {
                 Allure.step("Validate Assign button from Key Actions: Assign button not shown to the user"); // modified
                                                                                                                         // by
@@ -275,15 +275,15 @@ public class CreateAlertPageComponents extends Common {
          * break; } }
          */
 //		L2  user added  by Muthu on 10/08/23
-        if (Constants.CurrentUserRole.equals("SupervisorUK") || Constants.CurrentUserRole.equals("FrontLineManagerUK")
-                || Constants.CurrentUserRole.equals("TeamManagerUK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")|| Constants.CurrentUserRole.equals("")) {
+        if (Constants.currentUserRole.equals("SupervisorUK") || Constants.currentUserRole.equals("FrontLineManagerUK")
+                || Constants.currentUserRole.equals("TeamManagerUK") || Constants.currentUserRole.equals("InvestigatorL2UK")|| Constants.currentUserRole.equals("")) {
             Element.click(AllAlertsPage.button_Assign, "Assign");
-            Element.enterText(AllAlertsPage.text_area_Comment, "Comment", "Test");
-            Element.click(AllAlertsPage.btn_Save, "Save");
-            Element.enterText(AllAlertsPage.input_UserName, "User Name", Name);
-            Element.click(AllAlertsPage.btn_Search, "Search");
+            Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
+            Element.click(AllAlertsPage.buttonSave, "Save");
+            Element.enterText(AllAlertsPage.inputUserName, "User Name", Name);
+            Element.click(AllAlertsPage.buttonSearch, "Search");
             String username = AssignedTo;
-            Element.click(AllAlertsPage.link_UserName_SearchResult, "User name:" + username);
+            Element.click(AllAlertsPage.linkUserNameSearchResult, "User name:" + username);
         } else {
             if (!Element.IsDisplayed(AllAlertsPage.button_Assign)) {
 
@@ -301,12 +301,12 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^ValidateAssignedAlerts \"([^\\\"]*)\"$")
     public void ValidateAssignedAlerts(String Name) {
-        String alerts[] = Constants.alert_ID.split(",");
+        String alerts[] = Constants.alertId.split(",");
         for (int i = 0; i < alerts.length; i++) {
-            Element.click(AllAlertsPage.btn_Clear, "Clear");
-            Element.enterText(AllAlertsPage.input_AlertID_filterBox, "Alert ID Filter Box", alerts[i]);
-            Element.click(AllAlertsPage.btn_Search, "Search");
-            Element.verifyText(AllAlertsPage.table_cell_AssinedTo, "Assigned To", Name);
+            Element.click(AllAlertsPage.buttonClear, "Clear");
+            Element.enterText(AllAlertsPage.inputAlertIdFilterBox, "Alert ID Filter Box", alerts[i]);
+            Element.click(AllAlertsPage.buttonSearch, "Search");
+            Element.verifyText(AllAlertsPage.tableCellAssignedTo, "Assigned To", Name);
         }
     }
 
@@ -314,12 +314,12 @@ public class CreateAlertPageComponents extends Common {
     public void RequestCloseAlert(String AssignedTo, String Groups) throws InterruptedException {
         // Element.click(CreateAlertPage.tab_AlertKeyActions, "Alert Key Actions Tab");
         Actions action = new Actions(driver);
-        WebElement collapsible_btn = driver.findElement(AllAlertsPage.tab_AlertKeyActions);
+        WebElement collapsible_btn = driver.findElement(AllAlertsPage.tabAlertKeyActions);
         action.moveToElement(collapsible_btn).build().perform();
 
         Element.click(AllAlertsPage.button_Request_Close, "Request Clsoe");
-        Constants.AlertAction = "Request Close";
-        Element.enterText(AllAlertsPage.input_UserName, "User Name", AssignedTo);
+        Constants.alertAction = "Request Close";
+        Element.enterText(AllAlertsPage.inputUserName, "User Name", AssignedTo);
         if (Groups.equals("")) {
             Element.selectByIndex(CreateAlertPage.dropdown_group_ID, "Group", 1);
         } else {
@@ -327,10 +327,10 @@ public class CreateAlertPageComponents extends Common {
         }
         Element.click(CreateAlertPage.button_Search, "Search");
         Element.click(AllAlertsPage.table_cell_UserName, "UserName");
-        Element.enterText(AllAlertsPage.text_area_Comment, "Comment",
+        Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Alert Already Investigated.So I am closing this Alert");
-        Element.click(CreateAlertPage.btn_Save, "Save");
-        String actual_status = Element.getText(AllAlertsPage.val_AlertKeyActions).split(":")[0];
+        Element.click(CreateAlertPage.buttonSave, "Save");
+        String actual_status = Element.getText(AllAlertsPage.valAlertKeyActions).split(":")[0];
         if (actual_status.equals("Close Requested")) {
             Allure.step("Alert status mached with expected value Close Requested");
             // CRAFT_Report.LogInfo("Verify Alert Status", "Alert status matched with
@@ -341,14 +341,14 @@ public class CreateAlertPageComponents extends Common {
             // CRAFT_Report.LogInfo("Verify Alert Status", "Alert status not matched with
             // expected value Close Requested", Status.FAIL);
         }
-        if (Element.IsDisplayed(AllAlertsPage.plus_button_People_And_Date)) {
-            Element.click(AllAlertsPage.plus_button_People_And_Date, "plus_button_People_And_Date");
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
 //		Element.verifyText(AllAlertsPage.label_Assigned_To, "Assigned To", AssignedTo);
     }
     @When("^CloseAlertAsNoNSuspicious$")
     public void CloseAlertAsNoNSuspicious() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK")) {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK")) {
             if (!Element.IsDisplayed(AllAlertsPage.btn_CloseAs_Non_Suspicious)) {
                 Allure.step("Close As Non Suspicious Button not shown to the user");
             } else {
@@ -357,11 +357,11 @@ public class CreateAlertPageComponents extends Common {
             return;
         }
         Element.click(AllAlertsPage.btn_CloseAs_Non_Suspicious, "Close as Non Suspicious");
-        Element.enterText(AllAlertsPage.text_area_Comment, "Comment",
+        Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Nothing To Report.So I am closing this alert as non Suspicious");
-         Element.click(AllAlertsPage.radio_btn_Stay_On_This_Alert, "Stay On this Alert");
-        Element.click(CreateAlertPage.btn_Save, "Save");
-        Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text",
+         Element.click(AllAlertsPage.radioButtonStayOnThisAlert, "Stay On this Alert");
+        Element.click(CreateAlertPage.buttonSave, "Save");
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text",
                 "CFG-20009 - Workflow action completed.");
 //		String actual_text = Element.getText(AllAlertsPage.val_AlertKeyActions);
         /*
@@ -391,14 +391,14 @@ public class CreateAlertPageComponents extends Common {
         // return;
 
         Element.click(AllAlertsPage.btn_CloseAs_Non_Suspicious, "Close as Non Suspicious");
-        Element.enterText(AllAlertsPage.text_area_Comment, "Comment",
+        Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Nothing To Report.So I am closing this alert as non Suspicious");
 //		Element.click(AllAlertsPage.radio_btn_Stay_On_This_Alert, "Stay On this Alert");
-        Element.click(CreateAlertPage.btn_Save, "Save");
-        if (!Element.IsDisplayed(AllAlertsPage.tab_AlertKeyActions)) {
-            Element.click(AllAlertsPage.link_toolbar_AlertID,"AlertId");
+        Element.click(CreateAlertPage.buttonSave, "Save");
+        if (!Element.IsDisplayed(AllAlertsPage.tabAlertKeyActions)) {
+            Element.click(AllAlertsPage.linkToolbarAlertId,"AlertId");
         }
-        String actual_status = Element.getText(AllAlertsPage.tab_AlertKeyActions).split(":")[0];
+        String actual_status = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
 
         if (actual_status.contains("Closed")) {
 
@@ -416,7 +416,7 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^CloseAlertAsNoNSuspicious2$")
     public void CloseAlertAsNoNSuspicious2() throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK")) {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK")) {
             if (!Element.IsDisplayed(AllAlertsPage.btn_CloseAs_Non_Suspicious)) {
                 Allure.step("Close As Non Suspicious Button not shown to the user");
             } else {
@@ -425,26 +425,26 @@ public class CreateAlertPageComponents extends Common {
             return;
         }
         Element.click(AllAlertsPage.btn_CloseAs_Non_Suspicious, "Close as Non Suspicious");
-        Element.enterText(AllAlertsPage.text_area_Comment, "Comment",
+        Element.enterText(AllAlertsPage.textAreaComment, "Comment",
                 "Automation - closing this alert as non Suspicious");
-        Element.click(CreateAlertPage.btn_Save, "Save");
+        Element.click(CreateAlertPage.buttonSave, "Save");
 
-        Constants.alert_ID = Element.getText(AllAlertsPage.table_cell_Alert_ID);
-        Element.click(AllAlertsPage.table_cell_Alert_ID, "Alert ID " + Constants.alert_ID);
+        Constants.alertId = Element.getText(AllAlertsPage.tableCellAlertId);
+        Element.click(AllAlertsPage.tableCellAlertId, "Alert ID " + Constants.alertId);
     }
 
     @When("^AssignedToCheck$")
     public void AssignedToCheck() throws InterruptedException {
-        if (Element.IsDisplayed(AllAlertsPage.plus_button_People_And_Date)) {
-            Element.click(AllAlertsPage.plus_button_People_And_Date, "plus_button_People_And_Date");
+        if (Element.IsDisplayed(AllAlertsPage.plusButtonPeopleAndDate)) {
+            Element.click(AllAlertsPage.plusButtonPeopleAndDate, "plus_button_People_And_Date");
         }
-        Element.verifyText(AllAlertsPage.label_Assigned_To, "Assigned To", " ");
+        Element.verifyText(AllAlertsPage.labelAssignedTo, "Assigned To", " ");
 
     }
 
     @When("^VerifyToBeInvestigatedAlertStatus$")
     public void VerifyToBeInvestigatedAlertStatus() {
-        String actual_status = Element.getText(AllAlertsPage.tab_AlertKeyActions).split(":")[0];
+        String actual_status = Element.getText(AllAlertsPage.tabAlertKeyActions).split(":")[0];
         System.out.println(actual_status);
         if (actual_status.equals("To Be Investigated")) {
             Allure.step("Alert status matched with expected value To Be Investigated");
@@ -461,7 +461,7 @@ public class CreateAlertPageComponents extends Common {
     public static void NavigateToAlertContentsEmail() {
         // Element.click(AllAlertsPage.imgbutton_Content_Dropdown, "Content");
         // //commented by BAE
-        Element.javaScriptClick(AllAlertsPage.imgbutton_Content_Dropdown, "Content"); // added by BAE
+        Element.javaScriptClick(AllAlertsPage.imgButtonContentDropdown, "Content"); // added by BAE
         Element.click(AllCasesPage.listdropdown_Email, "Email from Content List");
         Element.click(AllCasesPage.link_Email_Tab, "Email Tab");
     }
@@ -474,7 +474,7 @@ public class CreateAlertPageComponents extends Common {
 
     @Then("^QuickCreateAlertFromHomePage$")
     public void QuickCreateAlertFromHomePage() {
-        Element.MouseOverForMenu(CreateAlertPage.btn_QuickCreateAlertHomePage, "Quick Create Alert Icon");
+        Element.MouseOverForMenu(CreateAlertPage.buttonQuickCreateAlertHomePage, "Quick Create Alert Icon");
         Element.click(CreateAlertPage.btn_QuickCreateManualSARAlert, "Quick Create Alert");
         String caseType = Element.getText(CreateCasePage.label_type_subType);
         if (caseType.equals("AML - Manual SAR")) {
@@ -494,7 +494,7 @@ public class CreateAlertPageComponents extends Common {
         String[] s1 = header_text.split(":");
         System.out.println(header_text);
         System.out.println(s1[2]);
-        Constants.alert_ID = s1[2].replace(" ", "");
+        Constants.alertId = s1[2].replace(" ", "");
     }
 
     @Then("^VerifyE2EAlert \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -503,14 +503,14 @@ public class CreateAlertPageComponents extends Common {
     public static void VerifyE2EAlert(String Alert_Description, String AlertTypeOrSubType, String AlertOrgUnit,
             String Bureau, String Category, String Alert_Reason, String Reported_By, String Alert_Type,
             String Sub_Category, String ReportingSortCode, String Due_Date) {
-        Element.verifyTextareaText(CreateAlertPage.textarea_Alert_Description, "Type Alert Description",
+        Element.verifyTextareaText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description",
                 Alert_Description);
         Element.verifyText(AllAlertsPage.label_Type_Sub_Type, "Select Type/Sub Type", AlertTypeOrSubType);
         Element.verifyTextContains(CreateAlertPage.dropdown_orgnization_unit, "Select Org Unit", AlertOrgUnit);
         Element.verifyTextContains(CreateAlertPage.dropdown_Consent, "Verify Consent = Not Applicable",
                 "Not Applicable");
         Element.verifyTextContains(CreateAlertPage.dropdown_Bureau, "Verify Bureau Value", Bureau);
-        Element.verifyTextContains(AllAlertsPage.tab_AlertKeyActions, "Verify Alert Status", "To Be Investigated");
+        Element.verifyTextContains(AllAlertsPage.tabAlertKeyActions, "Verify Alert Status", "To Be Investigated");
         // Verify additional checkboxes
         // Expand Manual Sar Details
 
@@ -533,7 +533,7 @@ public class CreateAlertPageComponents extends Common {
                 "TMU North Generated:       Unable to read form");
 
         // Verify Dropdown Menus
-        Element.verifyTextContains(CreateAlertPage.dropdown_Alert_category, "Category", Category);
+        Element.verifyTextContains(CreateAlertPage.dropdownAlertCategory, "Category", Category);
         Element.verifyText(AllAlertsPage.label_Alert_Reason, "Alert Reason", Alert_Reason);
         // verify Reported By
         String reportedBy = Element.getTextByValue(CreateAlertPage.field_Reported_By);
@@ -548,10 +548,10 @@ public class CreateAlertPageComponents extends Common {
             // CRAFT_Report.LogInfo("Verify Reported By field", "Reported By field
             // incorrectly populated", Status.FAIL);
         }
-        Element.verifyTextContains(CreateAlertPage.dropdown_Alert_Type, "Alert Type", Alert_Type);
-        Element.verifyTextContains(CreateAlertPage.dropdown_Sub_Category, "Sub Category", Sub_Category);
+        Element.verifyTextContains(CreateAlertPage.dropdownAlertType, "Alert Type", Alert_Type);
+        Element.verifyTextContains(CreateAlertPage.dropdownSubCategory, "Sub Category", Sub_Category);
         // Need to Verify newly create alert is unassigned
-        String dueDate = Element.getTextByValue(AllAlertsPage.input_Due_Date);
+        String dueDate = Element.getTextByValue(AllAlertsPage.inputDueDate);
         if (dueDate.equals(Due_Date)) {
 
             Allure.step("Due Date field correctly populated");
@@ -566,8 +566,8 @@ public class CreateAlertPageComponents extends Common {
         Element.verifyTextContains(CreateAlertPage.button_Reporting_Sort_Code, "Verify Reporting Sort Code",
                 ReportingSortCode);
         // Verify document is attached
-        Element.click(AllAlertsPage.imgbutton_Content_Dropdown, "Contents");
-        Element.click(AllAlertsPage.listdropdown_Attached_Files, "Attached Files tab");
+        Element.click(AllAlertsPage.imgButtonContentDropdown, "Contents");
+        Element.click(AllAlertsPage.listDropdownAttachedFiles, "Attached Files tab");
         VerifyAttachment();
 
     }
@@ -578,9 +578,9 @@ public class CreateAlertPageComponents extends Common {
         assertTrue(Element.IsDisplayed(AllAlertsPage.btn_CloseAs_Non_Suspicious));
         Element.javaScriptClick(AllAlertsPage.btn_CloseAs_Non_Suspicious, "CloseAs_Non_Suspicious");
         Element.select(CreateAlertPage.dropdown_Alert_Reason, "Reason", ddn);
-        Element.enterText(NCADisclosureManagementPage.text_comment, "Comment", "TestAutomation");
-        Element.javaScriptClick(NCADisclosureManagementPage.btn_Save, "save");
-        Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", SuccessMessage);
+        Element.enterText(NCADisclosureManagementPage.textComment, "Comment", "TestAutomation");
+        Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "save");
+        Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Suucess Message", SuccessMessage);
 
     }
 
@@ -592,12 +592,12 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Link Counter Party To Current Alert \"([^\"]*)\"$")
     public void link_Counter_Parties_To_Current_Alert(String CounterPartyName) throws Throwable {
-        Element.check(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject");
+        Element.check(AllCasesPage.imgButtonSubjectsDropdown, "Subject");
         Element.click(AllCasesPage.link_CounterParties, "CounterParty Tab");
         Element.click(AllCasesPage.linkcase_counterparty, "link Arrow");
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
         Element.enterText(AssociatedPartiesPage.Type_counterpartyName, "Counter Party Name", CounterPartyName);
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         Element.click(CounterPartiesPage.table_column_checkBox, "First CounterParty");
         Element.click(CounterPartiesPage.img_linkToCurrentAlert, "link to current Alert");
 
@@ -608,9 +608,9 @@ public class CreateAlertPageComponents extends Common {
         if (Element.IsDisplayed(AllCasesPage.Button_Customer_Decision_Complete_AtLeast1Exit)) {
             Element.click(AllCasesPage.Button_Customer_Decision_Complete_AtLeast1Exit,
                     "Customer_Decision_Complete_AtLeast1Exit");
-            Constants.AlertAction = "Customer Decision Complete (Atlease one Exits)";
-            Element.enterText(NCADisclosureManagementPage.text_comment, "Comment", "Testing Practice");
-            Element.javaScriptClick(NCADisclosureManagementPage.btn_Save, "Save");
+            Constants.alertAction = "Customer Decision Complete (Atlease one Exits)";
+            Element.enterText(NCADisclosureManagementPage.textComment, "Comment", "Testing Practice");
+            Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         }else {
             fail("Customer_Decision_Complete_AtLeast1Exit Keyaction is not displayed");
         }
@@ -628,19 +628,19 @@ public class CreateAlertPageComponents extends Common {
 
     @When("^Unlink$")
     public void unlink() throws Throwable {
-        Element.click(AllCasesPage.imgbutton_Entities_Dropdown, "Entited");
-        Element.click(AllCasesPage.tab_CurrentAlert, "CurrentAlert");
-        Element.click(AllAlertsPage.table_cell_Alert_ID, "AlertID");
-        Element.click(AllAlertsPage.btn_Unlink, "UnLink");
-        Element.enterText(AllAlertsPage.text_area_Comment, "Comment", "Test");
-        Element.click(AllAlertsPage.btn_Save, "save");
+        Element.click(AllCasesPage.imgButtonEntitiesDropdown, "Entited");
+        Element.click(AllCasesPage.tabCurrentAlert, "CurrentAlert");
+        Element.click(AllAlertsPage.tableCellAlertId, "AlertID");
+        Element.click(AllAlertsPage.buttonUnlink, "UnLink");
+        Element.enterText(AllAlertsPage.textAreaComment, "Comment", "Test");
+        Element.click(AllAlertsPage.buttonSave, "save");
 
     }
 
     @When("^SelectGroupAndMatchingUser \"([^\\\"]*)\", \"([^\\\"]*)\"$")
     public void SelectGroupAndMatchingUser(String Group, String MatchginUser) {
-        Element.select(AllAlertsPage.dropdown_InGroup, "Select Role", Group);
-        Element.click(AllAlertsPage.btn_Search, "Search");
+        Element.select(AllAlertsPage.dropdownInGroup, "Select Role", Group);
+        Element.click(AllAlertsPage.buttonSearch, "Search");
         String matchginUserElement=AllAlertsPage.actionButton.replaceAll("X", MatchginUser);
         By matchginUserSelect=By.xpath(matchginUserElement);
         Element.click(matchginUserSelect, "MatchginUser");

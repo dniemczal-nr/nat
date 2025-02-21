@@ -82,7 +82,7 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement expand_btn_Accounts;
 
 	@FindBy(xpath = "//*[text()='Search']")
-	public static WebElement button_Search;
+	public static WebElement buttonSearch;
 
 	public static String keyActionStatus = "//*[text()='X']";
 
@@ -655,7 +655,7 @@ public class AllDisclosuresPage extends CommonNetRevealPage<HomePage> {
 			public static WebElement Expanded_ProhibitedActs;
 
 			@FindBy(xpath = "//p[@id='ab-notification-description']")
-			public static WebElement Label_errorMsg;
+			public static WebElement labelErrorMsg;
 
 			@FindBy(xpath = "//label[text()='Count of Other Parties']//parent::span//following-sibling::span//span")
 			public static WebElement Label_countOfOtherParties;

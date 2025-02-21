@@ -38,7 +38,7 @@ Feature: Validate the navigations of Netreveal application
     And validate Address Details
     And Validate Reporting Details"<RequestDefence>"
     Then Verify the error msg for without Selecting any glossary code
-    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written € and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
+    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written ï¿½ and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
     And Save without case Narrative & verify error msg
     And In Reason Validation verify error msg for more than 8000 and minimum 200 charcters in Narrative Field
     And Verify maximum Glossary code limit 5
@@ -66,7 +66,7 @@ Feature: Validate the navigations of Netreveal application
     And validate Address Details
     And Validate Reporting Details"<RequestDefence>"
     Then Verify the error msg for without Selecting any glossary code
-    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written € and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
+    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written ï¿½ and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
     And Save without case Narrative & verify error msg
     And In Reason Validation verify error msg for more than 8000 and minimum 200 charcters in Narrative Field
     And Verify maximum Glossary code limit 5
@@ -93,7 +93,7 @@ Feature: Validate the navigations of Netreveal application
     And validate Address Details
     And Validate Reporting Details"<RequestDefence>"
     Then Verify the error msg for without Selecting any glossary code
-    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written € and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
+    And Verify error msg for Non acceptable spl character in case Narrative"Glossary Codes: XXF1XXWikipedia is a multilingual free online encyclopedia written ï¿½ and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as WikipediansWikipedia is a multilingual free online encyclopedia written and maintained by a community of volunteers through open collaboration and a wiki-based editing system. Its editors are known as Wikipedians."
     And Save without case Narrative & verify error msg
     And In Reason Validation verify error msg for more than 8000 and minimum 200 charcters in Narrative Field
     And Verify maximum Glossary code limit 5
@@ -4391,7 +4391,7 @@ And Logout
     And SearchDisclosureByDisclosureID ""
     And Update "<SARID>"
 	And Verify Disclosure Status"Reported and Closed"
-	And Verify alert status"Linked"
+	And Verify Alert status "Linked"
    
     Examples: 
       | Consent | DisclosureStatus           | SARID  | CustomerType | CustomerName | CaseType               | AlertTypeOrSubType1         | AlertId | ReportingSortCode | SuccessMessage                           | RequestDefence |
@@ -4421,7 +4421,7 @@ And Logout
     And LinkAssociatedPartyToCase "<CustomerName1>","<CustomerType>"
     And LinkAssociatedPartyToCase "<CustomerName2>","<CustomerType>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
+    Then Search Alert by Alert ID "<AlertId>"
     And Logout 
     Examples: 
       | UserName           | Password  | AlertId | CustomerType1 | CustomerType | CustomerName1 | CustomerName2 | Alert_Description                                | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AssociatedPartyFirstName | AssociatedPartyFirstName1 | AssociatedPartyLastName | SuccessMessage                         |
@@ -4435,7 +4435,7 @@ And Logout
     And SearchAssociatedParty "<CustomerName>","<CustomerType>"
     And QuickCreateAlertFromHomePage
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
+    Then Search Alert by Alert ID "<AlertId>"
 And Logout 
     Examples: 
       | UserName           | Password  | AlertId | CustomerType1 | CustomerType | CustomerName | CustomerName2 | Alert_Description                                | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | AssociatedPartyFirstName | AssociatedPartyFirstName1 | AssociatedPartyLastName | SuccessMessage                         |
@@ -4449,7 +4449,7 @@ And Logout
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","Consent"
     Given User logs into Netreveal Application"<UserName1>","<Password>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
+    Then Search Alert by Alert ID "<AlertId>"
     #And Create case "<TypeSubType>" and "<Consent>"
     And KeyActionUpdateConsent "<SuccessMessage>"
 
@@ -4617,11 +4617,11 @@ And Logout
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    And UpdateConsent "<Reason>"
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<>"
-    Then ClickAssignToMeAndVerify "<Message>"
+    And Search Alert by Alert ID "<>"
+    Then Click assign to me and verify "<Message>"
     And Logout
 
     # Then Verify CloseAs_Non_Suspicious Key action is present"<Reason>","<>"
@@ -4636,12 +4636,12 @@ And Logout
     Given User logs into Netreveal Application CBL2User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And LinkCounterPartyToCase "<CounterPartyName>"
     And MakeCounterpartyAsMain
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName>"
 
     Examples: 
       | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | CustomerID       | SuccessMessage                         |
@@ -4653,12 +4653,12 @@ And Logout
     Given User logs into Netreveal Application CBL2User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     And LinkCounterPartyToCase "<CounterPartyName>"
     And MakeCounterpartyAsMain
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName>"
 
     Examples: 
       | AlertId | CreatedBetween | AssociatedPartyFirstName | AssociatedPartyLastName | SuccessMessage                         |  | CounterPartyName | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | CustomerID       | SuccessMessage                         |
@@ -4694,16 +4694,16 @@ And Logout
     Given User logs into Netreveal Application CBL2User
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And LinkCounterPartyToCase "<CounterPartyName>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName1>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName1>"
     And LinkCounterPartyToCase "<CounterPartyName>"
     And MakeCounterpartyAsMain
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName>"
 
     Examples: 
       | CounterPartyName | CounterPartyName1 | AlertId | Alert_Description                                              | AlertTypeOrSubType        | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | CustomerID       | SuccessMessage                         |
@@ -4714,12 +4714,12 @@ And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And Click Assign KeyAction "<UserName>","<user>"
     Given User logs into Netreveal Application PP L2UKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName>"
     And Logout
 
     Examples: 
@@ -4731,12 +4731,12 @@ And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    And LinkAssociatedPartyToAlert "<AssociatePartyName>","","<SuccessMessage>"
+    And Link associated party to Alert "<AssociatePartyName>","","<SuccessMessage>"
     And Click Assign KeyAction "<UserName>","<user>"
     Given User logs into Netreveal Application PP L2UKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<MainCustomer>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<MainCustomer>"
     And Logout
 
     Examples: 
@@ -4752,8 +4752,8 @@ And Logout
     And Click Assign KeyAction "<UserName>","<user>"
     Given User logs into Netreveal Application PP L2UKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByAlertID "<AlertId>"
-    And verify main counterparty is displayed "<CounterPartyName>"
+    Then Search Alert by Alert ID "<AlertId>"
+    And Verify main counterparty is displayed "<CounterPartyName>"
     And Logout
 
     Examples: 

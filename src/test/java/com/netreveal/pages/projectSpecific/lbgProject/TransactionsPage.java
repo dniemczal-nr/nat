@@ -4,11 +4,10 @@ package com.netreveal.pages.projectSpecific.lbgProject;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 //import com.netreveal.resuable.Element;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
+
 
 public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 
@@ -78,7 +77,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 
 	// Checkboxes
 	@FindBy(xpath = "//td/input[@type='checkbox']")
-	public static WebElement checkbox_transaction;
+	public static WebElement checkboxTransaction;
 
 	@FindBy(xpath = "//span[text()='Teller ID']/preceding-sibling::input")
 	public static WebElement checkbox_Teller_Id;
@@ -140,10 +139,10 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 
 	/*************************************** Button *************************************************************************/
 	@FindBy(id = "clear_spanicon")
-	public static WebElement button_Clear;
+	public static WebElement buttonClear;
 
 	@FindBy(id = "Search_spanicon")
-	public static WebElement button_Search;
+	public static WebElement buttonSearch;
 
 	@FindBy(xpath = ".//a[span='Save View']")
 	public static WebElement button_Save_View;
@@ -182,7 +181,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement imgbutton_Link_to_new_alert;
 
 	@FindBy(xpath = "//span/img[@alt='Link to Current Alert']|//img[contains(@alt,' current alert')]")
-	public static WebElement imgbutton_Link_to_current_alert;
+	public static WebElement imgButtonLinkToCurrentAlert;
 
 	@FindBy(xpath = "//a[contains(@id,'EIMBD_Search_TxnAttributesPartition_1')]")
 	public static WebElement plusbutton_Other_Transaction_Attribute;
@@ -199,7 +198,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 
 	// Table cells
 	@FindBy(xpath = ".//table//td[contains(@class,'TXN_NUM')]/a")
-	public static WebElement table_cell_Transaction_Id;
+	public static WebElement tableCellTransactionId;
 
 	@FindBy(xpath = ".//table[contains(@id,'TransactionsSearchResults')]//tbody/tr/td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
 	public static WebElement table_cell_Account_Id;
@@ -217,7 +216,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement link_Cases;
 
 	@FindBy(xpath = "//a[text()='Alerts']")
-	public static WebElement link_Alerts;
+	public static WebElement linkAlerts;
 
 
 	@FindBy(id = "LBG_EIMBD_TransactionsSearchResultsLBG_EIM_MatchTxnNewCase1_spanicon")
@@ -233,7 +232,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement imgbutton_Link_to_currentcase;
 
 	@FindBy(xpath = "//input[contains(@name,'TXN_NUM')]")
-	public static WebElement input_Transaction_Id;
+	public static WebElement inputTransactionId;
 
 	@FindBy(xpath = "//a[text()='List View']")
 	public static WebElement Tab_ListView;

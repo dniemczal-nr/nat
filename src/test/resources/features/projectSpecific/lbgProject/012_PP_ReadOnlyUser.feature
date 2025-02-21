@@ -4,9 +4,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 001_Read Only_Alert_Add Note
     Given User logs into Netreveal Application PP ReadOnlyAddNoteUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    Then AddNoteToAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    Then Add note to Alert
     And Logout
 
     Examples: 
@@ -208,7 +208,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 015_Read Only_Case_ Send Notification
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SendNotification Other User
+    Then Send notification other user
     And Logout
 
   @NGTM-15981 @Regression
@@ -228,9 +228,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 017_Read Only_Create Case_ Account Details_Cases
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByAccountName "<AccountName>"
-    And OpenAccount
-    Then CreateCaseAccountDetails Other User
+    And Search Account by Account Name "<AccountName>"
+    And Open Account
+    Then Create Case from account details Other User
     And Logout
 
     Examples: 
@@ -296,9 +296,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 022_Read Only User_Link Employee (Single Action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlertReadOnly
-    Then LinkEmployeeToAlert Other User
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert read only
+    Then Link employee to Alert other user
     And Logout
 
     Examples: 
@@ -309,9 +309,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 023_Read Only User_Add Document Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    And AddAttachmentToAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    And Add attachment to Alert
     Then Logout
 
     Examples: 
@@ -322,9 +322,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 024_Read Only User_Create (Add) Associated Party Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    And AddAssociatedPartyToAlert Other User "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    And Add associated party to Alert other user "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     Then Logout
 
     Examples: 
@@ -335,8 +335,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 025_Read Only User_Send Email (single action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
     And NavigateToAlertContentsEmail
     Then SendEmailOther User
     And Logout
@@ -349,8 +349,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 026_Read Only User_Send Email (mass action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And SelectThreeAlert "<AlertID>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Select three Alerts "<AlertID>"
     Then SendEmailMassAction
     And Logout
 
@@ -362,16 +362,16 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 027_Read Only User_Send Notification Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SendNotification Other User
+    Then Send notification other user
     And Logout
 
   @NGTM-13925 @Regression
   Scenario Outline: 028_Read Only User_Link Customer to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    Then LinkCustomerToAlertViaTreeView Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    Then Link customer to Alert via tree view other user
     And Logout
 
     Examples: 
@@ -382,9 +382,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 029_Read Only User_Link Account to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    Then LinkAccountToAlert Other User "<AccountNumber>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    Then Link account to Alert other user "<AccountNumber>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -395,16 +395,16 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 030_Read Only User_Link Account to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToBackOfficeAndAccounts
-    Then LinkAccountsToCurrentAlert Other User
+    Then Link accounts to current alert Other User
     And Logout
 
   @NGTM-13928 @Regression
   Scenario Outline: 031_Read Only User_Link Transactions to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    Then LinkTransactionToAlert Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    Then Link transaction to Alert other user
     And Logout
 
     Examples: 
@@ -422,8 +422,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 033_Read Only User_Link Associated Party to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And SelectThreeAssociatedPartyFromSearchResult
@@ -438,9 +438,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 034_Read Only User_Unlink Customer from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then UnLinkCustomerFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Unlink customer from Alert other user
     And Logout
 
     Examples: 
@@ -451,9 +451,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 035_Read Only User_Link Associated Party to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlertReadOnly
-    Then LinkAssociatedPartyToAlert Other User
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert read only
+    Then Link associated party to Alert other user
     And Logout
 
     Examples: 
@@ -464,9 +464,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 036_Read Only User_Unlink Transaction from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then UnLinkEmployeeFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Unlink employee from Alert other user
     And Logout
 
     Examples: 
@@ -483,9 +483,9 @@ Feature: Validate the navigations of Netreveal application
     #And Logout
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then UnLinkAccountFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Unlink account from Alert other user
     And Logout
 
     Examples: 
@@ -496,9 +496,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 038_Read Only User_Change Relationship Type Transaction Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then ChangeRelationshipTypeOfAlertTransaction Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Change relationship type of Alert transaction other user
     And Logout
 
     Examples: 
@@ -515,9 +515,9 @@ Feature: Validate the navigations of Netreveal application
     #And Logout
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then UnLinkAssociatedPartyFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Unlink associated party from Alert other user
     And Logout
 
     Examples: 
@@ -528,9 +528,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 040_Read Only User_Unlink Employee from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then UnLinkEmployeeFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Unlink employee from Alert other user
     And Logout
 
     Examples: 
@@ -541,9 +541,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 041_Read Only User_Make Main Employee Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then MakeEmployeeAsMainCustomer Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Make employee a main customer other user
     And Logout
 
     Examples: 
@@ -554,9 +554,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 042_Read Only User_Make Main Customer Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then MakeCustomerAsMainCustomer Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Make customer a main customer other user
     And Logout
 
     Examples: 
@@ -600,9 +600,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 046_Read Only User_Change Relationship Type Account Negative_Alert Workflow
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlertReadOnly
-    Then ChangeRelationshipTypeOfAlertAccount Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert read only
+    Then Change relationship type of Alert account other user
     And Logout
 
     Examples: 
@@ -672,9 +672,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 052_Read Only User_Link Customer to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     Then Logout
 
     Examples: 
