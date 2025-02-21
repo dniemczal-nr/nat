@@ -6,6 +6,7 @@
 @Permission-OOTB
 @snb_apps_93_1.3.0
 
+
 Feature:  OOTB - Notes and Files - Add and delete files
 
   Background:
@@ -31,6 +32,7 @@ Feature:  OOTB - Notes and Files - Add and delete files
     And I assert that I can see any element with text "Test Comment For Adding File"
     And I delete first attached document using trash icon on Alert Details Page
     And I assert that Workflow completion success message is visible on Alert Details Page
+    And I wait here for: "5" seconds
     And I assert that I cannot see any element with the following texts
       | Test Comment For Adding File |
 
