@@ -26,5 +26,3 @@ Feature:  Permissions - 180 - Notifications - Send
       | aml_investigator         | SNB Payment Operations I%Test |
       | aml_supervisor           | SNB AML Supervisor Test       |
       | payment_ops_investigator | SNB Payment Operations I%Test |
-
-    And I change search view to "<any>" on All Alerts Page
