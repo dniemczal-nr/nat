@@ -5,6 +5,7 @@
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_1.3.0
+@POLIGON2
 
 Feature:  Permissions - 180 - Notifications - Send
 
@@ -22,7 +23,9 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                     | actionUser                      |
-      | aml_investigator         | %SNB Payment Operations I%Test% |
-      | aml_supervisor           | SNB AML Supervisor Test         |
-      | payment_ops_investigator | SNB Payment Operations Inv%Test |
+      | user                     | actionUser                    |
+      | aml_investigator         | SNB Payment Operations I%Test |
+      | aml_supervisor           | SNB AML Supervisor Test       |
+      | payment_ops_investigator | SNB Payment Operations I%Test |
+
+    And I change search view to "<any>" on All Alerts Page
