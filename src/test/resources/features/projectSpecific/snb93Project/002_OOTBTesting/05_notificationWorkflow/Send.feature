@@ -5,7 +5,6 @@
 @snb_apps_93
 @Permission-OOTB
 @snb_apps_93_1.3.0
-@POLIGON2
 
 Feature:  Permissions - 180 - Notifications - Send
 
