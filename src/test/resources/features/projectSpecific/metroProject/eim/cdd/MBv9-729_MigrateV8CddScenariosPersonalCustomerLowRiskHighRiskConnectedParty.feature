@@ -17,8 +17,8 @@ Feature: Test: Migrate v8 CDD scenarios Personal Customer Low Risk + High Risk C
     When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
 
     Examples:
-      | messageName       | customerId  |
-      | Test_MBv9_729.txt | TA_MBv9_729 |
+      | messageName       | customerId    |
+      | Test_MBv9_729.txt | TA_MBv9_729_6 |
 
   Scenario Outline: Checking if score is performed properly
     When I am getting high score for risk "Low" and orgunit "Metro" for risk model currently in production
@@ -30,9 +30,10 @@ Feature: Test: Migrate v8 CDD scenarios Personal Customer Low Risk + High Risk C
     And I navigate to "CDD Risk" tab on Customer Details Page
     Then I assert that customer has a proper risk with exclusion of connected party on Customer Details Page
     When I navigate to "Subjects" tab on Customer Details Page
-    Then I assert that party with id: "<connPartyId>" and risk: "High" is linked to the customer on Customer Details Page
+    # Overwritten by MBV9-1839
+    Then I assert that party with id: "<connPartyId>" and risk: "Medium" is linked to the customer on Customer Details Page
     And I logout
 
     Examples:
-      | user  | customerId  | connPartyId      |
-      | admin | TA_MBv9_729 | TA_MBv9_729_CONN |
+      | user  | customerId    | connPartyId        |
+      | admin | TA_MBv9_729_6 | TA_MBv9_729_6_CONN |

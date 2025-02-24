@@ -627,16 +627,24 @@ public class DatabaseDataHandler {
         }
     }
 
-    public void insertRowIntoAccountMonitoringListIfItIsEmpty() {
+    public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
         String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
         netRevealDatabase.loadQueryResultSet(validationQuery);
         if (Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0)) == 0) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
             String dateString = sdf.format(java.sql.Date.valueOf("2028-01-01"));
-            String insertQuery = String.format("INSERT INTO ACCOUNT_MONITORING_LIST "
-                    + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, COMMENTS, ORGANISATIONAL_UNIT) "
-                    + "VALUES ('AML_DS02a_P1_ACC_001',1003, '%s', 'Test DS02a P1', 'METRO')", dateString);
-            executeUpdateStatementAndCommit(insertQuery);
+            String insertQuery = "INSERT INTO ACCOUNT_MONITORING_LIST "
+                    + "(ACCOUNT_ID, LIST_ID, EXPIRY_DATE, CREATION_TIMESTAMP, COMMENTS, ORGANISATIONAL_UNIT) "
+                    + "VALUES (?,?,?,?,?,?)";
+            Connection connection = netRevealDatabase.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(insertQuery);
+            preparedStatement.setString(1, "AML_DS02a_P1_ACC_001");
+            preparedStatement.setInt(2, 1003);
+            preparedStatement.setString(3, dateString);
+            preparedStatement.setString(4, "2025-01-27 00:00:00");
+            preparedStatement.setString(5, "Test DS02a P1");
+            preparedStatement.setString(6, "METRO");
+            preparedStatement.executeUpdate();
         }
     }
 

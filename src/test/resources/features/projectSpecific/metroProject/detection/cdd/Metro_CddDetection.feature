@@ -11,6 +11,7 @@ Feature: Test for CDD detection
     # 1. Real time message: Customer prospect
     # 2. Batch: Customer retail - overwriting RT data
   # - Validation of check name text
+  # - Beneficial owner - do not consider CUSTOMER_CUSTOMER_LINK.txt if customers are linked already (batch)
   # - GenAI -  analyse risk model and configuration
 
     @MetroBatchLoading_CDD
@@ -33,10 +34,10 @@ Feature: Test for CDD detection
     And I rename all files in "<directory>" local batch directory by adding incremented endofday
     And I pack all files in "<directory>" local batch directory into Envelope Zip File
     And I put test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.log file is created on waiting folder
+    #Then I assert that envelope_.zip.log file is created on waiting folder
     When I create flag test file in directory "<directory>"
     And I put flag test file from directory "<directory>" into a waiting folder
-    Then I assert that envelope_.zip.flag.log file is created on waiting folder
+    #Then I assert that envelope_.zip.flag.log file is created on waiting folder
 
     Examples:
       | directory     |

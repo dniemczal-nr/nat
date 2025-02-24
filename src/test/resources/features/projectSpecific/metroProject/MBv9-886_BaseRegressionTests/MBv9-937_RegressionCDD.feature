@@ -116,7 +116,7 @@ Feature: Regression testing CDD
 
     Examples:
       | user  | messageName           | customerId     |
-      | admin | Customer_MBv9-937.txt | TA_MBv9_937_20 |
+      | admin | Customer_MBv9-937.txt | TA_MBv9_937_21 |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchValidation
@@ -130,7 +130,7 @@ Feature: Regression testing CDD
 
     Examples:
       | user  | customerId     |
-      | admin | TA_MBv9_937_20 |
+      | admin | TA_MBv9_937_21 |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchLoading
@@ -184,5 +184,5 @@ Feature: Regression testing CDD
 
     Examples:
       | user  | customerId     |
-      | admin | TA_MBv9_937_20 |
+      | admin | TA_MBv9_937_21 |
 

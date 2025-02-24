@@ -17,8 +17,8 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
 
     Examples:
-      | messageName       | customerId  |
-      | Test_MBv9_800.txt | TA_MBv9_800 |
+      | messageName       | customerId    |
+      | Test_MBv9_800.txt | TA_MBv9_800_2 |
 
   Scenario Outline: Confirmation that PlaceofBirth and TaxNumberIssuedBy are visible on Query Builder
     When I log into NetReveal as "<user>"
@@ -40,8 +40,8 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_800 |
+      | user  | customerId    |
+      | admin | TA_MBv9_800_2 |
 
   Scenario Outline: Checking if score is performed properly
     When I log into NetReveal as "<user>"
@@ -55,5 +55,5 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_800 |
+      | user  | customerId    |
+      | admin | TA_MBv9_800_2 |

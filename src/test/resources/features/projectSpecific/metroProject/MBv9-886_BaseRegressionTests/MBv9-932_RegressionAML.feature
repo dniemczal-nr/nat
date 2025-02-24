@@ -44,9 +44,6 @@ Feature: Regression testing AML
       | directory |
       | MBv9-932  |
 
-    # TO DO:
-    # Checking entries in tables: ACCOUNT_MONITORING_LIST
-
   # Scenario DS02a
   Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
     When I insert value into ACCOUNT_MONITORING_LIST table if it is empty

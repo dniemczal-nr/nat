@@ -36,7 +36,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I insert value into ACCOUNT_MONITORING_LIST table if it is empty")
-    public void iInsertValueIntoAccountMonitoringListTableIfItIsEmpty() {
+    public void iInsertValueIntoAccountMonitoringListTableIfItIsEmpty() throws SQLException {
         databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
     }
 
