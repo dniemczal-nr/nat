@@ -75,6 +75,11 @@ public class TestFilesStepDefs {
         databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile();
     }
 
+    @When("I am changing customer id in xml message for incrementing one in file {string}")
+    public void iAmChangingCustomerIdInXmlMessageForIncrementingOneInFile(String fileName) throws IOException {
+        testDataHandler.incrementCustomerIdFromMessageFile(fileName);
+    }
+
     @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
     public void iChangeTimestampInCustomerFileInLocalBatchDirectoryForEndofdayPlusOne(String directoryName) {
         testDataHandler.changeTimestampInCustomerFile(directoryName);

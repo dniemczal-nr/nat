@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -526,6 +527,50 @@ public class TestDataHandler {
         } catch (IOException e) {
             System.err.println("An error occurred while creating the file.");
             e.printStackTrace();
+        }
+    }
+
+    public void incrementCustomerIdFromMessageFile(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        List<String> lines = Files.readAllLines(Paths.get(filePath));
+        List<String> updatedLines = new ArrayList<>();
+
+        for (String line: lines) {
+            Pattern pattern = Pattern.compile("<CustomerSourceUniqueId>(.*?)</CustomerSourceUniqueId>");
+            Matcher matcher = pattern.matcher(line);
+            if (matcher.find()) {
+                String customerId = matcher.group(1);
+                logger.info("Original Customer ID: " + customerId);
+
+                // Extract prefix and number
+                Pattern idPattern = Pattern.compile("(.+?)-(\\d+)$");
+                Matcher idMatcher = idPattern.matcher(customerId);
+
+                if (idMatcher.find()) {
+                    String prefix = idMatcher.group(1);
+                    int number = Integer.parseInt(idMatcher.group(2));
+                    int newNumber = number + 1;
+                    String newCustomerId = prefix + "-" + newNumber;
+
+                    // Customer id in db is restricted to 32 characters
+                    if (newCustomerId.length() > 31) {
+                        newNumber = 0;
+                        newCustomerId = prefix + "-" + newNumber;
+                        logger.info("Due to exceeding of 32 characters for customer id, incremented number has been "
+                                + "reseted to 0. Please clean database");
+                    }
+                    scenarioDataContainer.putValue("incrementedNumber", String.valueOf(newNumber));
+                    logger.info("New Customer ID: " + newCustomerId);
+
+                    // Use replaceAll to replace all occurrences of the customerId
+                    line = line.replaceAll(Pattern.quote(customerId), Matcher.quoteReplacement(newCustomerId));
+
+                    // Write the updated content to a new file
+                    updatedLines.add(line);
+                    Files.write(Paths.get(filePath), updatedLines);
+                    logger.info("File " + fileName + "was updated successfully.");
+                }
+            }
         }
     }
 

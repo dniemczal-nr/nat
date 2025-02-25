@@ -39,6 +39,13 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById(customerId);
     }
 
+    @When("I am searching for customer with id {string} and incremented number on Customers Page")
+    public void iAmSearchingForCustomerWithIdAndIncrementedNumberOnCustomersPage(String customerId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerById(customerId + "-" + scenarioDataContainer
+                .getValue("incrementedNumber"));
+    }
+
     @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")
     public void iMakeSureThatCustomerHasDifferentRiskModelThanCurrentlyInProductionOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
@@ -318,6 +325,15 @@ public class BackOfficeStepDefs {
     public void iAssertThatPartyWithIdAndRiskIsLinkedToTheCustomerOnCustomerDetailsPage(String connPartyId,
                                                                                          String connPartyRisk) {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isPartyWithIdAndRiskLinkedToTheCustomer(connPartyId, connPartyRisk)).isTrue();
+    }
+
+    @Then("I assert that party with id: {string} and incremented number and risk: {string} is linked to the customer "
+            + "on Customer Details Page")
+    public void iAssertThatPartyWithIdAndIncrementedNumberAndRiskIsLinkedToTheCustomerOnCustomerDetailsPage(
+            String customerId, String connPartyRisk) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        String connPartyId = customerId + "-" + scenarioDataContainer.getValue("incrementedNumber") + "_CONN";
         assertThat(customerDetailsPage.isPartyWithIdAndRiskLinkedToTheCustomer(connPartyId, connPartyRisk)).isTrue();
     }
 

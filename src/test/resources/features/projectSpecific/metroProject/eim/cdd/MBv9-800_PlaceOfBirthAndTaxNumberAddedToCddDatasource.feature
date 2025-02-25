@@ -13,13 +13,6 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Providing customer
-    When I send xml RT message via REST API from file "<messageName>" and store Response Info if there is no records in database table "CUSTOMERS" using condition "CUSTOMER_ID='<customerId>'"
-
-    Examples:
-      | messageName       | customerId    |
-      | Test_MBv9_800.txt | TA_MBv9_800_2 |
-
   Scenario Outline: Confirmation that PlaceofBirth and TaxNumberIssuedBy are visible on Query Builder
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -32,22 +25,13 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
       | user  |
       | admin |
 
-  Scenario Outline: Unlocking customer when needed
-    When I log into NetReveal as "<user>"
-    And I am on Main Menu
-    And I open menu item: "Administration->Operations->Lock Manager"
-    And I search for locked customerId "<customerId>" and unlock it if it is needed on Lock Manager Page
-    And I logout
-
-    Examples:
-      | user  | customerId    |
-      | admin | TA_MBv9_800_2 |
-
   Scenario Outline: Checking if score is performed properly
-    When I log into NetReveal as "<user>"
+    When I am changing customer id in xml message for incrementing one in file "<messageName>"
+    And I send xml RT messages via REST API from file "<messageName>" and store Response Info
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" on Customers Page
+    And I am searching for customer with id "<customerId>" and incremented number on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     Then I assert that value "Morocco" was triggered for check name "Country Risk" in Score Contributions on Customer Details Page
@@ -55,5 +39,5 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     And I logout
 
     Examples:
-      | user  | customerId    |
-      | admin | TA_MBv9_800_2 |
+      | user  | customerId  | messageName       |
+      | admin | TA_MBv9_800 | Test_MBv9_800.txt |

@@ -121,6 +121,15 @@ public class AdministrationStepDefs {
         lockManagerPage.searchForCustomerIdAndDeleteIt(customerId);
     }
 
+    @When("I search for locked customerId {string} with incremented number and unlock it if it is needed "
+            + "on Lock Manager Page")
+    public void iSearchForLockedCustomerIdWithIncrementedNumberAndUnlockItIfItIsNeededOnLockManagerPage(
+            String customerId) {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForCustomerIdAndDeleteIt(customerId + "-" + scenarioDataContainer
+                .getValue("incrementedNumber"));
+    }
+
     @Then("I assert that group {string} is present in the Groups table on Groups Page")
     public void iAssertThatGroupIsPresentInTheGroupsTableOnGroupsPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
