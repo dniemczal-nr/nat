@@ -37,3 +37,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | aml_investigator        |
       | aml_supervisor          |
       | payment_ops_investigator|
+      | payment_ops_supervisor  |
+      | compliance_investigator |

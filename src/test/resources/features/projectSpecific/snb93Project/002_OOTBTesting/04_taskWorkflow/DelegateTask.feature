@@ -17,23 +17,34 @@ Feature:  Permissions - 179 - Tasks - Delegate
     And I open menu item: "My Work->My Tasks->Daily View"
     And I create a new Daily Task if there is no Daily Task added on Daily Tasks Page
     And I access first Task by clicking Task description on Daily Tasks Page
-    And I delegate Task to "<actionUser>" on Daily Tasks Page
-    Then I assert that task is delegate to "<actionUser>" on Daily Tasks Page
+    And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
+    And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
+    And I click button with label: "Search"
+    And I click on link with text: "System User"
+    Then I assert that task is delegate to "System User" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Weekly View"
     And I create a new Weekly Task if there is no Weekly Task added on Weekly Tasks Page
     And I access first Weekly Task by clicking Task description on Weekly Tasks Page
-    And I delegate Weekly Task to "<actionUser>" on Weekly Tasks Page
-    Then I assert that Weekly task is delegate to "<actionUser>" on Weekly Tasks Page
+    And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
+    And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
+    And I click button with label: "Search"
+    And I click on link with text: "System User"
+    Then I assert that task is delegate to "System User" on Daily Tasks Page
     When I am on Main Menu
     And I open menu item: "My Work->My Tasks->Overdue"
     And I create a new Overdue Task if there is no Overdue Task added on Overdue Tasks Page
     And I access first Overdue Task by clicking Task description on Overdue Tasks Page
-    And I delegate Overdue Task to "<actionUser>" on Overdue Tasks Page
-    Then I assert that Overdue task is delegate to "<actionUser>" on Overdue Tasks Page
+    And I click element by id: "EIM_EditWeeklyTaskEIM_DelegateWeeklyTaskTo2"
+    And I enter value: "%System%" to text field with Id: "EIM_searchEIMUser_2__EIM_searchEIMUser_userName_1"
+    And I click button with label: "Search"
+    And I click on link with text: "System User"
+    Then I assert that task is delegate to "System User" on Daily Tasks Page
 
     Examples:
-      | user                     | actionUser                               |
-      | aml_investigator         | SNB AML Investigator Test                |
-      | aml_supervisor           | SNB AML Supervisor Test                  |
-      | payment_ops_investigator | SNB Payment Operations Investigator Test |
+      | user                    |
+      | aml_investigator        |
+      | aml_supervisor          |
+      | payment_ops_investigator|
+      | payment_ops_supervisor  |
+      | compliance_investigator |

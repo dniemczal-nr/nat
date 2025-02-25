@@ -35,6 +35,9 @@ Feature:  OOTB - Mass Actions - Add Note, Task, Email, Notification and Export C
       | SNB_WLM_MyAlertsSearchResultsSNB_WLM_MyAlertsExport10_spanicon         |
 
     Examples:
-      | user             |
-      | aml_investigator |
-      | aml_supervisor   |
+      | user                      |
+      | aml_investigator          |
+      | aml_supervisor            |
+      | payment_ops_investigator  |
+      | payment_ops_supervisor    |
+      | compliance_investigator   |

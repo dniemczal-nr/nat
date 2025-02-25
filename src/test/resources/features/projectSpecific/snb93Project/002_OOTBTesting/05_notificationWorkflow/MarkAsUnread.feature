@@ -24,3 +24,5 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | aml_investigator        |
       | aml_supervisor          |
       | payment_ops_investigator|
+      | payment_ops_supervisor  |
+      | compliance_investigator |
