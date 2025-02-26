@@ -106,6 +106,54 @@
                                 <IBAN>DE89370400440532013000</IBAN>
                             </Id>
                         </CdtrAcct>
+<!--                        This one is Exclusive with Cdtr and CdtrAcct-->
+<!--                        <CdtrAgt>-->
+<!--                            <FinInstnId>-->
+<!--                                <BICFI>COBADEFFXXX</BICFI>-->
+<!--                                <Nm>Commerzbank</Nm>-->
+<!--                            </FinInstnId>-->
+<!--                        </CdtrAgt>-->
+<!--                        <CdtrAgtAcct>-->
+<!--                            <Id>-->
+<!--                                <IBAN>FR12834597619056387456</IBAN>-->
+<!--                            </Id>-->
+<!--                        </CdtrAgtAcct>-->
+<!--                        <CdtrSchmeId>-->
+<!--                            <CtctDtls>-->
+<!--                                <Nm>Visteroid</Nm>-->
+<!--                            </CtctDtls>-->
+<!--                        </CdtrSchmeId>-->
+<!--                        <Dbtr>-->
+<!--                            <Agt>-->
+<!--                                <FinInstnId>-->
+<!--                                    <Nm>Intesa Sanpaolo</Nm>-->
+<!--                                </FinInstnId>-->
+<!--                                <BrnchId>-->
+<!--                                    <Nm>ISP</Nm>-->
+<!--                                </BrnchId>-->
+<!--                            </Agt>-->
+<!--                        </Dbtr>-->
+<!--                        <MndtRltdInf>-->
+<!--                            <DrctDbtMndt>-->
+<!--                                <AmdmntInfDtls>-->
+<!--                                    <OrgnlCdtrAgt>-->
+<!--                                        <FinInstnId>-->
+<!--                                            <Nm>NamemaN</Nm>-->
+<!--                                        </FinInstnId>-->
+<!--                                    </OrgnlCdtrAgt>-->
+<!--                                </AmdmntInfDtls>-->
+<!--                            </DrctDbtMndt>-->
+<!--                        </MndtRltdInf>-->
+                        <UltmtCdtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <Nm>Google</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>Google INQ</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </UltmtCdtr>
                     </OrgnlTxRef>
                 </Initn>
             </Undrlyg>
