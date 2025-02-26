@@ -27,8 +27,7 @@ public class LoginStepDefs extends Common {
 
 	@Given("^User logs into Netreveal Application PP L1UKUser$")
 	public void user_logs_into_Netreveal_Application_PP_L1UKUser() throws Throwable {
-		String role = "InvestigatorL1UK";
-		Constants.CurrentUserRole = role;
+        Constants.CurrentUserRole = "InvestigatorL1UK";
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -44,7 +43,6 @@ public class LoginStepDefs extends Common {
 			} catch (Exception e) {
 				visibilityOfElement(HomePage.User_Icon);
 				HomePageComponents.Logout();
-
 			}
 		}
 		visibilityOfElement(HomePage.User_Icon);
@@ -53,8 +51,7 @@ public class LoginStepDefs extends Common {
 
 	@Given("^User logs into Netreveal Application PP L2UKUser$")
 	public void user_logs_into_Netreveal_Application_PP_L2UKUser() throws Throwable {
-		String role = "InvestigatorL2UK";
-		Constants.CurrentUserRole = role;
+        Constants.CurrentUserRole = "InvestigatorL2UK";
 		Constants.CurrentUserName = "L2 Investigator UK";
 		driver = getDriver();
 		url = property.getProperty("URL");

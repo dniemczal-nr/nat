@@ -57,8 +57,6 @@ public class HomePageComponents extends Common {
 	public void NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts() {
 
 		Element.click(HomePage.main_menu_icon, "Menu");
-		// Element.waitFor(1000);
-		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
 		Element.click(HomePage.main_menu_Group_Work, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_Search_All_Alerts, "Search All Alerts");
@@ -72,7 +70,6 @@ public class HomePageComponents extends Common {
 			new AllAlertsPageComponents().OpenAlert();
 			new CreateAlertPageComponents().CloseAlertAsNoNSuspicious2();
 		}
-
 	}
 
 	@When("^NavigateToGroupWorkAndAllDisclosures$")

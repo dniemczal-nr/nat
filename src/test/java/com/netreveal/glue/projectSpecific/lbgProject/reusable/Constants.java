@@ -1,6 +1,5 @@
 package com.netreveal.glue.projectSpecific.lbgProject.reusable;
 
-import org.openqa.selenium.By;
 
 public class Constants {
 
@@ -20,7 +19,7 @@ public class Constants {
 	public static String DisclosureId = "";
 	public static String logout = "";
 	public static String AlertAction = "";
-//below new variables added by BAE
+
 	public static String AssociatedPartyName;
 	public static String AssociatedPartyFirstName;
 	public static String AssociatedPartyLastName;
@@ -37,8 +36,7 @@ public class Constants {
 	public static boolean CreatedDates_Details = false;
 	public static String CounterParties="";
 	public static String status ="";
-	//-------------------->Below new variables are added due NCA changes.   
-	//-------------------->Updated by BAE
+
 	public static String email="";
 	public static String CurrentAddress="";
 	public static String CurrentAddress1="";
@@ -152,13 +150,7 @@ public class Constants {
 	public static String getTaxNo() {
 		return TaxNo;
 	}
-	// public static void setTaxNo(String taxNo) {
-	// TaxNo = taxNo;
-	// }
-	// public static String AssociatedPartyName="";
-	// public static String TaxNo="";
 
-	// below new functions added by BAE
 	public static void setTaxNo(String AssociatedPartyTaxNumber) {
 		TaxNo = AssociatedPartyTaxNumber;
 	}
@@ -179,22 +171,18 @@ public class Constants {
 		AssociatedPartyLastName = associatedPartyLastName;
 	}
 
-	//added by BAE
 	public static String getCreatedFrom() {
 		return CreatedFrom;
 	}
 
-	//added by BAE
 	public static void setCreatedFrom(String created_from) {
 		CreatedFrom = created_from;
 	}
 
-	//added by BAE
 	public static String getCreatedTo() {
 		return CreatedTo;
 	}
 
-	//added by BAE
 	public static void setCreatedTo(String created_to) {
 		CreatedTo = created_to;
 	}

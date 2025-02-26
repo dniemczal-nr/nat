@@ -19,6 +19,7 @@ import java.util.Collections;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
+import com.netreveal.support.Waits;
 import io.qameta.allure.Allure;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
@@ -48,22 +49,18 @@ import io.cucumber.java.en.When;
 public class Common{
 	
 	public static WebDriver driver;
-    public  WebDriverWait wait;
+    public WebDriverWait wait;
+	public static Waits waits;
     public Properties property;
 
 	public WebDriver getDriver() throws IOException {
-
-		//------->Microsoft Edge driver
-		//------->Author prasanth
 		property = new Properties();
-		//updatedToDynamicPath #Viknesh
 		String projectPath = System.getProperty("user.dir");
 		String relativePath = "\\src\\main\\resources\\Netreveal.properties";
 		String fullPath = projectPath + relativePath;
 		FileInputStream file = new FileInputStream(fullPath);
 		property.load(file);
-		String flag=property.getProperty("HeadlessFlag");
-		boolean bool=Boolean.parseBoolean(flag);
+		String flag = property.getProperty("HeadlessFlag");
 		System.setProperty("webdriver.edge.driver", "C:\\Tools\\msedgedriver.exe");
 		String tempDirectory="C:/Program Files";
 		EdgeOptions option=new EdgeOptions();
@@ -75,7 +72,6 @@ public class Common{
 		}
 		option.setCapability("ms:edgeOptions","{\"loggingPrefs\": {\"browser\":\"OFF\", \"driver\": \"OFF\"}}");
 		driver =new EdgeDriver(option);
-		//driver.manage().deleteAllCookies();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
 	return driver;
@@ -174,8 +170,6 @@ public class Common{
 		String DBConnectionURL = property.getProperty("ConnectionURL");
 		String user = property.getProperty("DBUserName");
 		String password = property.getProperty("DBPassword");
-		//Class.forName("oracle .jdbc.OracleDriver");
-//		connection(DBConnectionURL, user, password);
 		Connection connection = DriverManager.getConnection(DBConnectionURL, user, password);
 		System.out.println("Connected to Oracle Database");	
 		return connection;

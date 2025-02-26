@@ -1,32 +1,17 @@
 package com.netreveal.glue.projectSpecific.lbgProject.reusable;
 
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 import java.awt.Color;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.time.Duration;
 import java.util.List;
 import java.util.StringTokenizer;
-import java.util.concurrent.TimeUnit;
-
-//import com.netreveal.pageobjects.HomePage;
 
 import org.apache.commons.io.FileUtils;
-//import org.apache.poi.ss.usermodel.Sheet;
-//import org.apache.poi.ss.usermodel.Workbook;
-//import org.apache.poi.*;
-//import org.apache.poi.ss.usermodel.Sheet;
-//import org.apache.poi.ss.usermodel.Workbook;
-//import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -37,19 +22,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-//import com.netreveal.pageobjects.AllAlertsPage;
-
-//import SeleniumHelper.SeleniumHelper;
-//import SupportLibraries.CRAFT_Report;
-//import SupportLibraries.CRAFT_Report.Status;
-//import commonFunctions.Common;
-import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
-import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-import junit.framework.Assert;
 
 public class Element extends Common {
 	public static void validateText(WebElement element, String label, String expectedText) {
@@ -59,13 +31,10 @@ public class Element extends Common {
 		while (attempts < 2) {
 			try {
 				JavascriptExecutor je = (JavascriptExecutor) driver;
-//				WebElement element = driver.findElement(by);
 				je.executeScript("arguments[0].scrollIntoView(true);", element);
 				text = element.getText();
 				if (text.equals(expectedText))
-
 					found = true;
-
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
@@ -82,7 +51,6 @@ public class Element extends Common {
 		} else {
 			// CRAFT_Report.LogInfo("Verify "+label, "Captured value "+text+" is not matched
 			// with expected value:"+expectedText, Status.FAIL);
-
 		}
 	}
 
@@ -90,7 +58,6 @@ public class Element extends Common {
 		String text;
 		try {
 			text = ele.getText().trim();
-
 		} catch (Exception e) {
 			WebDriverWait wait = new WebDriverWait(driver, (30));
 			wait.ignoring(StaleElementReferenceException.class).ignoring(NoSuchElementException.class)
@@ -113,7 +80,6 @@ public class Element extends Common {
 				waitFor(2000);
 			}
 			attempts++;
-
 		}
 		return text;
 	}
@@ -132,7 +98,6 @@ public class Element extends Common {
 				waitFor(2000);
 			}
 			attempts++;
-
 		}
 		return text;
 	}
@@ -143,13 +108,11 @@ public class Element extends Common {
 		} catch (Exception e) {
 			// TODO: handle exception
 		}
-
 	}
 
 	public static void enterText(WebElement element, String label, String inputValue) {
 		boolean found = false;
 		int attempts = 0;
-
 		while (attempts < 2) {
 			try {
 				element.clear();
@@ -160,7 +123,6 @@ public class Element extends Common {
 				// e.printStackTrace();
 			} catch (Exception e) {
 				waitFor(2000);
-				// e.printStackTrace();
 			}
 			attempts++;
 		}
@@ -175,7 +137,6 @@ public class Element extends Common {
 	public static void hitEnterButton(WebElement element) {
 		boolean found = false;
 		int attempts = 0;
-
 		while (attempts < 2) {
 			try {
 				element.clear();
@@ -203,18 +164,15 @@ public class Element extends Common {
 	public static void click(WebElement element, String label) {
 		boolean found = false;
 		int attempts = 0;
-
 		while (attempts < 2) {
 			try {
-
-				element.click();
+				waits.waitForElementToBeClickableAndClick(element);
 				found = true;
-
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
 			} catch (Exception e) {
-				waitFor(2000);
+				waits.waitForMilliseconds(2000);
 			}
 			attempts++;
 
@@ -269,8 +227,7 @@ public class Element extends Common {
 		wait.ignoring(NoSuchElementException.class).ignoring(ElementNotInteractableException.class)
 				.ignoring(StaleElementReferenceException.class)
 				.withMessage("List of WebElement is not getting...." + by);
-		List<WebElement> list = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
-		return list;
+        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(by));
 	}
 
 	public static void clickWebElement(WebElement webelement, String label) {
@@ -280,24 +237,13 @@ public class Element extends Common {
 			try {
 				System.out.println("attempt:" + attempts);
 				attempts++;
-				/*
-				 * if(SeleniumHelper.browser.contains("chrome")) {
-				 * 
-				 * WebElement element=webelement;
-				 * je.executeScript("arguments[0].scrollIntoView(true);",element); }
-				 */
-				new WebDriverWait(driver, (30)).until(ExpectedConditions.visibilityOf(webelement));
-				webelement.click();
+				waits.waitForElementToBeClickableAndClick(webelement);
 				found = true;
 
 				break;
 			} catch (StaleElementReferenceException e) {
 				waitFor(1000);
 			} catch (WebDriverException e) {
-				/*
-				 * if(attempts==1) { je.executeScript("scroll(250, 0)"); } else {
-				 * je.executeScript("scroll(0, 250)"); }
-				 */
 				e.printStackTrace();
 			}
 
@@ -344,11 +290,8 @@ public class Element extends Common {
 			attempts++;
 		}
 		if (found) {
-
 		} else {
-
 		}
-
 	}
 
 	public static void check(WebElement element, String label) {
@@ -357,15 +300,12 @@ public class Element extends Common {
 
 		while (attempts < 2) {
 			try {
-//				new WebDriverWait(driver, (30))
-//						.until(ExpectedConditions.visibilityOfElementLocated(by));
 				if (element.isSelected()) {
 					System.out.println("Element Checked");
 				} else {
-					element.click();
+					waits.waitForElementToBeClickableAndClick(element);
 				}
 				found = true;
-
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
@@ -392,7 +332,6 @@ public class Element extends Common {
 		while (attempts < 2) {
 			try {
 				JavascriptExecutor je = (JavascriptExecutor) driver;
-//				WebElement element = driver.findElement(by);
 				je.executeScript("arguments[0].scrollIntoView(true);", element);
 				try {
 					text = element.getText();
@@ -402,22 +341,16 @@ public class Element extends Common {
 					text = element.getText().replace("\n", " ");
 					found = true;
 				}
-
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
 			}
-
 			catch (Exception e) {
 				waitFor(2000);
 			}
 			attempts++;
 		}
-		if (found & text.equals(expectedText)) {
-			assertTrue(true);
-		} else {
-			assertTrue(false);
-		}
+        assertTrue(found & text.equals(expectedText));
 	}
 
 	public static void verifyTextContains(WebElement element, String label, String expectedText) {
@@ -427,16 +360,14 @@ public class Element extends Common {
 		while (attempts < 2) {
 			try {
 				JavascriptExecutor je = (JavascriptExecutor) driver;
-//				WebElement element = driver.findElement(by);
 				je.executeScript("arguments[0].scrollIntoView(true);", element);
-				text =element.getText().replace("\n", " ");
+				text = element.getText().replace("\n", " ");
 				found = true;
 
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
 			}
-
 			catch (Exception e) {
 				waitFor(2000);
 			}
@@ -448,7 +379,6 @@ public class Element extends Common {
 		} else {
 			// CRAFT_Report.LogInfo("Verify "+label, "Captured value "+text+" is not
 			// contains expected value:"+expectedText, Status.FAIL);
-
 		}
 	}
 
@@ -460,7 +390,6 @@ public class Element extends Common {
 			try {
 				text = element.getAttribute("value").replace("\n", " ");
 				found = true;
-
 				break;
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
@@ -484,13 +413,11 @@ public class Element extends Common {
 		int attempts = 0;
 		while (attempts < 2) {
 			try {
-				Select s = new Select(element);
-				s.deselectByVisibleText(VisibleTextValue);
-
+				Select select = new Select(element);
+				select.deselectByVisibleText(VisibleTextValue);
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
 			}
-
 			catch (Exception e) {
 				waitFor(2000);
 			}
@@ -526,17 +453,15 @@ public class Element extends Common {
 				waitFor(2000);
 			}
 			attempts++;
-
 		}
-		String s1 = text.substring(5);
-		StringTokenizer st = new StringTokenizer(s1);
+		String substring = text.substring(5);
+		StringTokenizer st = new StringTokenizer(substring);
 		int r = Integer.parseInt(st.nextToken(",").trim());
 		int g = Integer.parseInt(st.nextToken(",").trim());
 		int b = Integer.parseInt(st.nextToken(",").trim());
 		Color c = new Color(r, g, b);
-		String color_code = "#" + Integer.toHexString(c.getRGB()).substring(2);
 
-		return color_code;
+        return "#" + Integer.toHexString(c.getRGB()).substring(2);
 	}
 
 	public static String getTextColor(WebElement element) {
@@ -559,8 +484,7 @@ public class Element extends Common {
 		int r = Integer.parseInt(st.nextToken(",").trim());
 		int g = Integer.parseInt(st.nextToken(",").trim());
 		int b = Integer.parseInt(st.nextToken(",").trim());
-		String hex = String.format("#%02X%02X%02X", r, g, b);
-		return hex;
+        return String.format("#%02X%02X%02X", r, g, b);
 	}
 
 	public static boolean IsDisplayed(WebElement element) {
@@ -569,7 +493,6 @@ public class Element extends Common {
 			wait.ignoring(NoSuchElementException.class)
 					.ignoring(ElementNotInteractableException.class)
 					.withMessage("Element not found...." + element);
-
 			WebElement until = wait.until(ExpectedConditions.visibilityOf(element));
 			return until.isDisplayed();
 		} catch (TimeoutException e) {
@@ -578,48 +501,31 @@ public class Element extends Common {
 	}
 
 	public static boolean IsEnabled(WebElement element) {
-
 		boolean found = false;
 		for (int i = 0; i < 2; i++) {
 			try {
-				/*
-				 * WebDriverWait wait = new WebDriverWait(driver, 1); WebElement element =
-				 * wait.until(ExpectedConditions.elementToBeClickable(by));
-				 */
 				found = element.isEnabled();
-
-			} catch (NoSuchElementException e) {
+			} catch (NoSuchElementException | TimeoutException e) {
 				found = false;
-			} catch (TimeoutException e) {
-				found = false;
-
 			}
-
-			if (found) {
+            if (found) {
 				break;
 			} else {
 				Element.waitFor(500);
 			}
 		}
 		return found;
-
 	}
 
 	public static boolean IsSelected(WebElement element) {
-
 		boolean found = true;
 		for (int i = 0; i < 2; i++) {
 			try {
 				found = element.isSelected();
-
-			} catch (NoSuchElementException e) {
+			} catch (NoSuchElementException | TimeoutException e) {
 				found = false;
-				// return found;
-			} catch (TimeoutException e) {
-				found = false;
-				// return found;
 			}
-			if (found) {
+            if (found) {
 				break;
 			} else {
 				Element.waitFor(1000);
@@ -630,9 +536,7 @@ public class Element extends Common {
 	}
 
 	public static void IsPresent(WebElement element, String label) {
-
 		int attempts = 0;
-
 		while (attempts < 2) {
 			try {
 				element.isDisplayed();
@@ -643,14 +547,11 @@ public class Element extends Common {
 				// CRAFT_Report.LogInfo("Verify "+label, label+" is not Displayed to the user",
 				// Status.FAIL);
 			}
-
 			attempts++;
 		}
-
 	}
 
 	public static void IsPresentAndMandatory(WebElement element, String label) {
-
 		int attempts = 0;
 		String color = "";
 		while (attempts < 2) {
@@ -663,7 +564,6 @@ public class Element extends Common {
 				// CRAFT_Report.LogInfo("Verify "+label, label+" is not Displayed to the user",
 				// Status.FAIL);
 			}
-
 			attempts++;
 		}
 		if (color.equals("#ffffcc")) {
@@ -676,9 +576,7 @@ public class Element extends Common {
 	}
 
 	public static void Wait(WebElement element) {
-
 		int attempts = 0;
-
 		while (attempts < 2) {
 			try {
 				try {
@@ -692,14 +590,11 @@ public class Element extends Common {
 			} catch (StaleElementReferenceException e) {
 				// TODO: handle exception
 			}
-
 			catch (Exception e) {
 				waitFor(2000);
 			}
 			attempts++;
-
 		}
-
 	}
 
 	public static void screenShot(String path) throws IOException {
@@ -751,7 +646,6 @@ public class Element extends Common {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 	}
 
 	public static void waitForProcessingPopup() {
@@ -766,44 +660,13 @@ public class Element extends Common {
 
 	/// In release 2.3.1 -
 	public static void MouseOver(WebElement element, String label) {
-		/*
-		 * Actions actions = new Actions(driver); WebElement we=driver.findElement(by);
-		 * actions.moveToElement(we).perform(); //CRAFT_Report.LogInfo("Click "+label,
-		 * "Clicked on "+label, Status.PASS); Element.waitFor(1500); Element.click(by,
-		 * label);
-		 */
-
-		/*
-		 * WebElement we=driver.findElement(by); String mouseOverScript =
-		 * "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}"
-		 * ; ((JavascriptExecutor) driver).executeScript(mouseOverScript,we);
-		 * Element.waitFor(1500);
-		 * ((JavascriptExecutor)driver).executeScript("arguments[0].click();",we);
-		 */
-//		WebElement element = driver.findElement(by);
-		// Create a new Actions object
 		Actions actions = new Actions(driver);
-		// Move the mouse over the element
 		actions.moveToElement(element).build().perform();
-//		WebElement element = driver.findElement(by);
-//		JavascriptExecutor executor = (JavascriptExecutor) driver;
-//		executor.executeScript("arguments[0].click();", element);
-
 	}
 
 	public static void MouseOverForMenu(WebElement element, String label) {
-		/*
-		 * Actions actions = new Actions(driver); WebElement we=driver.findElement(by);
-		 * actions.moveToElement(we).perform(); //CRAFT_Report.LogInfo("Click "+label,
-		 * "Clicked on "+label, Status.PASS); Element.waitFor(1500);
-		 */
-
-//		WebElement we = driver.findElement(by);
 		String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
 		((JavascriptExecutor) driver).executeScript(mouseOverScript, element);
-		// Element.waitFor(1500);
-		// ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we);
-
 	}
 
 	public static void isChecked(WebElement element, String label) {
@@ -862,7 +725,6 @@ public class Element extends Common {
 				} else {
 					// CRAFT_Report.LogInfo("Verify "+label, "Captured value "+text+" is not matched
 					// with expected value:"+expectedText, Status.FAIL);
-
 				}
 				break;
 			} catch (StaleElementReferenceException e) {
@@ -871,7 +733,6 @@ public class Element extends Common {
 				waitFor(2000);
 			}
 			attempts++;
-
 		}
 		return text;
 	}
@@ -906,20 +767,19 @@ public class Element extends Common {
 			}
 			attempts++;
 		}
-
 	}
 
 	public static void submit(By locator) {
 		driver.findElement(locator).sendKeys(Keys.ENTER);
 	}
 
-	public static String getAttributeValue(By plus_btn_SuppAttributes1, String value) {
-		return driver.findElement(plus_btn_SuppAttributes1).getAttribute(value);
+	public static String getAttributeValue(By element, String value) {
+		return driver.findElement(element).getAttribute(value);
 
 	}
 
 	public static String getPageTitle(String title) throws FrameWorkException {
-		WebDriverWait wait =new WebDriverWait(driver, (10));
+		WebDriverWait wait = new WebDriverWait(driver, (10));
 		if(wait.until(ExpectedConditions.titleContains(title))) {
 		return driver.getTitle();
 		}else
