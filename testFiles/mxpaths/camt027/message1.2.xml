@@ -119,6 +119,14 @@
                             <IBAN>DE75512108001245126199</IBAN>
                         </Id>
                     </InstgRmbrsmntAgtAcct>
+                    <InstdRmbrsmntAgt>
+                        <FinInstnId>
+                            <Nm>YourDogsName</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>YourCatsName</Nm>
+                        </BrnchId>
+                    </InstdRmbrsmntAgt>
                 </CoverCrrctn>
             </CoverDtls>
             <InstrForAssgne>
