@@ -50,10 +50,15 @@
                 <Assgne>
                     <Agt>
                         <FinInstnId>
-                            <ClrSysMmbId>
-                                <MmbId>123456</MmbId>
-                            </ClrSysMmbId>
+                            <Nm>assignee_name /Assgnmt/Assgne/Agt/BrnchId/Nm</Nm>
+                            <PstlAdr/>
+                            <Othr>
+                                <Id>Some id</Id>
+                            </Othr>
                         </FinInstnId>
+                        <BrnchId>
+                            <Nm>assignee_name</Nm>
+                        </BrnchId>
                     </Agt>
                 </Assgne>
                 <CreDtTm>2024-03-15T14:30:00</CreDtTm>
