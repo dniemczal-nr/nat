@@ -112,12 +112,17 @@
                     <InstgRmbrsmntAgt>
                         <FinInstnId>
                             <BICFI>DEUTDEFFXXX</BICFI>
+                            <Nm>HerMajesty</Nm>
                         </FinInstnId>
+                        <BrnchId>
+                            <Nm>HisMajesty</Nm>
+                        </BrnchId>
                     </InstgRmbrsmntAgt>
                     <InstgRmbrsmntAgtAcct>
                         <Id>
                             <IBAN>DE75512108001245126199</IBAN>
                         </Id>
+                        <Nm>Mister Claude 3.8</Nm>
                     </InstgRmbrsmntAgtAcct>
                     <InstdRmbrsmntAgt>
                         <FinInstnId>
@@ -127,6 +132,12 @@
                             <Nm>YourCatsName</Nm>
                         </BrnchId>
                     </InstdRmbrsmntAgt>
+                    <InstdRmbrsmntAgtAcct>
+                        <Id>
+                            <IBAN>IR19023487129503672845</IBAN>
+                        </Id>
+                        <Nm>NotTheirName</Nm>
+                    </InstdRmbrsmntAgtAcct>
                 </CoverCrrctn>
             </CoverDtls>
             <InstrForAssgne>
