@@ -84,7 +84,7 @@
             </Case>
             <Undrlyg>
                 <Initn>
-                <OrgnlGrpInf>
+                    <OrgnlGrpInf>
                         <OrgnlMsgId>MSG20240315001</OrgnlMsgId>
                         <OrgnlMsgNmId>camt.054.001.08</OrgnlMsgNmId>
                     </OrgnlGrpInf>
@@ -96,6 +96,9 @@
                         <Cdtr>
                             <Pty>
                                 <Nm>Creditor Inc.</Nm>
+                                <CtctDtls>
+                                    <Nm>Creditor Inkorporated</Nm>
+                                </CtctDtls>
                             </Pty>
                         </Cdtr>
                         <CdtrAcct>
