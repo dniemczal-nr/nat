@@ -1,0 +1,299 @@
+<Body>
+    <EimHdr>
+        <CustomeValues>
+            <AssignedUnit>ISPP</AssignedUnit>
+            <CutOff>13/02/2026 12:20:13</CutOff>
+        </CustomeValues>
+        <MessageValues>
+            <Direction>O</Direction>
+        </MessageValues>
+    </EimHdr>
+    <AppHdr>
+        <Fr>
+            <FIId>
+                <FinInstnId>
+                    <BICFI>ISPP</BICFI>
+                    <ClrSysMmbId>
+                        <MmbId>Parisian Bank</MmbId>
+                    </ClrSysMmbId>
+                </FinInstnId>
+            </FIId>
+        </Fr>
+        <To>
+            <FIId>
+                <FinInstnId>
+                    <BICFI>ISPP</BICFI>
+                    <ClrSysMmbId>
+                        <MmbId>Behdad</MmbId>
+                    </ClrSysMmbId>
+                </FinInstnId>
+            </FIId>
+        </To>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <MsgDefIdr>camt.027.001.10</MsgDefIdr>
+        <BizSvc>bsp.philpass.01</BizSvc>
+        <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+    </AppHdr>
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.027.001.10"
+              xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:camt.027.001.10 schema.xsd"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <ClmNonRct>
+            <Assgnmt>
+                <Id>ID001</Id>
+                <Assgnr>
+                    <Agt>
+                        <FinInstnId>
+                            <BICFI>BNPAFRPPXXX</BICFI>
+                        </FinInstnId>
+                    </Agt>
+                </Assgnr>
+                <Assgne>
+                    <Agt>
+                        <FinInstnId>
+                            <ClrSysMmbId>
+                                <MmbId>123456</MmbId>
+                            </ClrSysMmbId>
+                        </FinInstnId>
+                    </Agt>
+                </Assgne>
+                <CreDtTm>2024-03-15T14:30:00</CreDtTm>
+            </Assgnmt>
+            <Case>
+                <Id>CS123456789</Id>
+                <Cretr>
+                    <Pty>
+                        <Nm>John Doe Corporation</Nm>
+                        <PstlAdr>
+                            <Ctry>FR</Ctry>
+                            <AdrLine>24 Rue de la Paix</AdrLine>
+                        </PstlAdr>
+                    </Pty>
+                </Cretr>
+                <ReopCaseIndctn>false</ReopCaseIndctn>
+            </Case>
+            <Undrlyg>
+                <Initn>
+                <OrgnlGrpInf>
+                        <OrgnlMsgId>MSG20240315001</OrgnlMsgId>
+                        <OrgnlMsgNmId>camt.054.001.08</OrgnlMsgNmId>
+                    </OrgnlGrpInf>
+                    <OrgnlInstdAmt Ccy="EUR">1500.00</OrgnlInstdAmt>
+                    <ReqdExctnDt>
+                        <DtTm>2024-03-18T00:00:00</DtTm>
+                    </ReqdExctnDt>
+                    <OrgnlTxRef>
+                        <Cdtr>
+                            <Pty>
+                                <Nm>Creditor Inc.</Nm>
+                            </Pty>
+                        </Cdtr>
+                        <CdtrAcct>
+                            <Id>
+                                <IBAN>DE89370400440532013000</IBAN>
+                            </Id>
+                        </CdtrAcct>
+                    </OrgnlTxRef>
+                </Initn>
+            </Undrlyg>
+            <CoverDtls>
+                <MssngCoverInd>true</MssngCoverInd>
+                <CoverCrrctn>
+                    <InstgRmbrsmntAgt>
+                        <FinInstnId>
+                            <BICFI>DEUTDEFFXXX</BICFI>
+                        </FinInstnId>
+                    </InstgRmbrsmntAgt>
+                    <InstgRmbrsmntAgtAcct>
+                        <Id>
+                            <IBAN>DE75512108001245126199</IBAN>
+                        </Id>
+                    </InstgRmbrsmntAgtAcct>
+                </CoverCrrctn>
+            </CoverDtls>
+            <InstrForAssgne>
+                <Cd>HOLD</Cd>
+                <InstrInf>Verify account status before proceeding</InstrInf>
+            </InstrForAssgne>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <AddtrlEntryInf>additional_entry_information</AddtrlEntryInf>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <AddtlTrstnInf>additional_entry_information</AddtlTrstnInf>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <CityOfBirt>additional_entry_information</CityOfBirt>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Ctry>additional_entry_information</Ctry>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <CtryOfBirth>additional_entry_information</CtryOfBirth>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <CtryOfRes>additional_entry_information</CtryOfRes>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <CtrySubDvsn>additional_entry_information</CtrySubDvsn>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Dept>additional_entry_information</Dept>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Desc>additional_entry_information</Desc>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <DstrctNm>additional_entry_information</DstrctNm>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <ElctrncAdr>additional_entry_information</ElctrncAdr>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Flr>additional_entry_information</Flr>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <InstrForDbtrAgt>additional_entry_information</InstrForDbtrAgt>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <ISIN>additional_entry_information</ISIN>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <LEI>additional_entry_information</LEI>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <PrvcOfBirth>additional_entry_information</PrvcOfBirth>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <PstBx>additional_entry_information</PstBx>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <PstCd>additional_entry_information</PstCd>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Room>additional_entry_information</Room>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Sgntr>additional_entry_information</Sgntr>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <StrtNm>additional_entry_information</StrtNm>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <SubDept>additional_entry_information</SubDept>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <TwnLctnNm>additional_entry_information</TwnLctnNm>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <TwnNm>additional_entry_information</TwnNm>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <AddtlNtfcnInf>additional_entry_information</AddtlNtfcnInf>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <AddtlInf>additional_entry_information</AddtlInf>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <AnyBIC>additional_entry_information</AnyBIC>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <BldgNb>additional_entry_information</BldgNb>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <BldgNm>additional_entry_information</BldgNm>
+                </Envlp>
+            </SplmtryData>
+            <SplmtryData>
+                <PlcAndNm>Additional Information</PlcAndNm>
+                <Envlp>
+                    <Ustrd>additional_entry_information</Ustrd>
+                </Envlp>
+            </SplmtryData>
+        </ClmNonRct>
+    </Document>
+</Body>
