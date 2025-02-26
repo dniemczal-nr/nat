@@ -20,7 +20,7 @@ Feature:  OOTB - Notes and Files - Add Note
     And I am clearing search criteria on All Alerts Page
     And I reset result view on All Alerts Page
     And I am searching for alert with ID "W%" on all alerts page
-    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
     And I filter results by "Status" column with "New" value
     And I select the first not locked Wlm Alert on the All Alerts Page
     And I wait here for: "5" seconds
@@ -29,6 +29,9 @@ Feature:  OOTB - Notes and Files - Add Note
     And I assert that new Note is created on Alert Details Page
 
     Examples:
-      | user             |
-      | aml_investigator |
-      | aml_supervisor   |
+      | user                      | Domain                |
+      | aml_investigator          | AML                   |
+      | aml_supervisor            | AML                   |
+      | payment_ops_investigator  | Payment Operations    |
+      | payment_ops_supervisor    | Payment Operations    |
+      | compliance_investigator   | Compliance            |

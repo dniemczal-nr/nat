@@ -34,3 +34,5 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | aml_investigator        |
       | aml_supervisor          |
       | payment_ops_investigator|
+      | payment_ops_supervisor  |
+      | compliance_investigator |

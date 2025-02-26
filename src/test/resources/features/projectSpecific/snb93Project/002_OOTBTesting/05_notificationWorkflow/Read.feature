@@ -24,3 +24,5 @@ Feature:  Permissions - 181 - Notifications - Read
       | aml_investigator        |
       | aml_supervisor          |
       | payment_ops_investigator|
+      | payment_ops_supervisor  |
+      | compliance_investigator |

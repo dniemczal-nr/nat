@@ -15,14 +15,18 @@ Feature:  Permissions - 180 - Notifications - Send
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Sent Items"
-    And I send Notification to "<actionUser>" on Sent Items Notification Page
-    Then I assert that Notification is sent on Sent Items Notification Page
+    And I click button with label: "Send Notification"
+    And I enter value: "<search>" to text field with Id: "EIM_searchEIMUser_4__EIM_searchEIMUser_userName_7"
+    And I click button with label: "Search"
+    And I click on link with text: "<actionUser>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                     | actionUser                    |
-      | aml_investigator         | SNB Payment Operations I%Test |
-      | aml_supervisor           | SNB AML Supervisor Test       |
-      | payment_ops_investigator | SNB Payment Operations I%Test |
+      | user                     | actionUser                                  |  search                |
+      | aml_investigator         | SNB AML Investigator Test                   |  %AML%                 |
+      | aml_supervisor           | SNB AML Supervisor Test                     |  %AML%                 |
+      | payment_ops_investigator | SNB Payment Operations Inv%Test             |  %Payment%             |
+      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
+      | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
