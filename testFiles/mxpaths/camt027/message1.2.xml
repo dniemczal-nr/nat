@@ -75,10 +75,9 @@
                 <Cretr>
                     <Pty>
                         <Nm>John Doe Corporation</Nm>
-                        <PstlAdr>
-                            <Ctry>FR</Ctry>
-                            <AdrLine>24 Rue de la Paix</AdrLine>
-                        </PstlAdr>
+                        <CtctDtls>
+                            <Nm>CrctDtlsNameJohn</Nm>
+                        </CtctDtls>
                     </Pty>
                 </Cretr>
                 <ReopCaseIndctn>false</ReopCaseIndctn>
