@@ -153,6 +153,18 @@
                         </MndtRltdInf>
                         <RmtInf>
                             <Strd>
+                                <Invcr>
+                                    <Nm>Some Invcr name</Nm>
+                                    <CtctDtls>
+                                        <Nm>Some CrctDtls Invcr Name</Nm>
+                                    </CtctDtls>
+                                </Invcr>
+                                <Invcee>
+                                    <Nm>Some Invcee name</Nm>
+                                    <CtctDtls>
+                                        <Nm>Some CrctDtls Invcee Name</Nm>
+                                    </CtctDtls>
+                                </Invcee>
                                 <GrnshmtRmt>
                                     <Tp>
                                         <CdOrPrtry>
