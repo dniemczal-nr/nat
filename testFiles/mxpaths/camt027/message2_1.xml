@@ -165,6 +165,18 @@
                                         <Nm>Some CrctDtls Invcee Name</Nm>
                                     </CtctDtls>
                                 </Invcee>
+                                <TaxRmt>
+                                    <Dbtr>
+                                        <Authstn>
+                                            <Nm>Authstn name of debtor</Nm>
+                                        </Authstn>
+                                    </Dbtr>
+                                    <UltmtDbtr>
+                                        <Authstn>
+                                            <Nm>Authstn name of U debtor</Nm>
+                                        </Authstn>
+                                    </UltmtDbtr>
+                                </TaxRmt>
                                 <GrnshmtRmt>
                                     <Tp>
                                         <CdOrPrtry>
