@@ -151,6 +151,29 @@
                                 </AmdmntInfDtls>
                             </DrctDbtMndt>
                         </MndtRltdInf>
+                        <RmtInf>
+                            <Strd>
+                                <GrnshmtRmt>
+                                    <Tp>
+                                        <CdOrPrtry>
+                                            <Prtry>Some random text</Prtry>
+                                        </CdOrPrtry>
+                                    </Tp>
+                                    <Grnshee>
+                                        <Nm>Some Grnshee name</Nm>
+                                        <CtctDtls>
+                                            <Nm>Some CrctDtls Grnshee Name</Nm>
+                                        </CtctDtls>
+                                    </Grnshee>
+                                    <GrnshmtAdmstr>
+                                        <Nm>Some Grnshmt Admstr Name</Nm>
+                                        <CtctDtls>
+                                            <Nm>Some CrctDtls Grnshmt Admstr Name</Nm>
+                                        </CtctDtls>
+                                    </GrnshmtAdmstr>
+                                </GrnshmtRmt>
+                            </Strd>
+                        </RmtInf>
                         <Dbtr>
                             <Agt>
                                 <FinInstnId>
