@@ -9,6 +9,7 @@ Feature: 01 Background - 05 - Create Transaction Filtering Alerts
 
   @ISPT3_branch_FR_IMI_CIB_01_background_TF
     @ISPT3_branch_FR_IMI_CIB_01_background_TF_01_05
+    @temp_test
   Scenario Outline: I put Transaction Filtering batch files into the batchwatch directory
     And I open NetReveal Environment
     Given I set connection with BATCH server

@@ -3,7 +3,6 @@
 @T3Workflows
 @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_01_example
 @ISPT3_branch_FR_IMI_CIB_07_wlmTfRegression_01_example_01
-
 Feature: Generate messages based on xpaths and tempaltes
   #BOILERPLATE
   Background:
@@ -24,21 +23,20 @@ Feature: Generate messages based on xpaths and tempaltes
     And I save the alert id from the response into a file "<alertIdFile>"
 
     Examples:
-      | xpath                                              | regex                                     | xpaths      | template                               | output      | orgunit | containing | outputQueue  | alertIdFile |
-      | testFiles/mxpaths/example/xpath_regex_template.txt | testFiles/mxpaths/example/xpath_regex.txt | output2.txt | testFiles/mxpaths/example/template.txt | output3.txt | newyork | any        | newyorkQueue | alertId.txt |
+      | xpath                                              | regex                                     | xpaths      | template                               | output      | orgunit                       | containing    | outputQueue                   | alertIdFile |
+      | testFiles/mxpaths/example/xpath_regex_template.txt | testFiles/mxpaths/example/xpath_regex.txt | output2.txt | testFiles/mxpaths/example/template.txt | output3.txt | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 | idplaceholder | QLTNNF0.DATAGRAM.GWO.ISOBOUI1 | alertId     |
 
-
-  Scenario Outline: Open alert and verify parsed fields
+  Scenario Outline: Sending an MT message using Send test message interface, and validating the results
     When I log into NetReveal as "admin"
-    And I read the alert ID from the file "<alertIdFile>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I change search view to "Generic" on All Alerts Page
-    And I search for the first remembered alert on All alerts screen and open it
-    And I read the expected datasources from file "<datasourcesFile>"
-    And I read the actual datasources from the alert
-    Then I assert that the expected datasources are equal to the actual datasources
+    And I open menu item: "Watchlist Manager->Test Message"
+    And I change the data source on test message screen to "<data_source>"
+    And I read the swift message from file "<swift_message_file>"
+    And I enter the swift message to the message text area
+    And I submit the test message wlm
+    Then I read and remember all of the parsed fields
+    Then I verify that the fields expected in the "<fieldsFilename>" are present
 
     Examples:
-      | alertIdFile |
-      | alertId.txt |
+      | data_source        | swift_message_file | fieldsFilename      |
+      | GenericTransaction | output3.txt        | fieldsMxMessageTest |

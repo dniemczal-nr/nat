@@ -15,8 +15,8 @@
   </Appenders>
   <Loggers>
     <Root level="trace">
-      <AppenderRef ref="Console" level="DEBUG" />
-      <AppenderRef ref="FileLogger" level="DEBUG" />
+      <AppenderRef ref="Console" level="TRACE" />
+      <AppenderRef ref="FileLogger" level="TRACE" />
     </Root>
   </Loggers>
 </Configuration>

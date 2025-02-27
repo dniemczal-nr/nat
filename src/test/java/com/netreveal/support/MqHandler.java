@@ -42,7 +42,7 @@ public class MqHandler {
         session.close();
         connection.close();
     }
-    
+
     public MessageEnumerationWrapper getMessages(String queueNm) throws JMSException {
         MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setHostName(hostname);
@@ -79,7 +79,13 @@ public class MqHandler {
         return latestMessageContaining;
     }
 
-    public String getAlertId(String response) {
-        return response.substring(response.indexOf("<identifier>") + 12, response.indexOf("</identifier>"));
+    public String getAlertId(String response) throws Exception {
+        System.out.println("Response: " + response);
+        int startIndex = response.indexOf("<identifier>");
+        int endIndex = response.indexOf("</identifier>");
+        if (startIndex == -1 || endIndex == -1) {
+            throw new Exception("Response does not contain an identifier or not sent");
+        }
+        return response.substring(startIndex + 12, endIndex);
     }
 }

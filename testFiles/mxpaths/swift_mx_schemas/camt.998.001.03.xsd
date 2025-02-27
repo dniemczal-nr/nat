@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:camt.998.001.03" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:camt.998.001.03">
+    <xs:element name="Document">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="CshMgmtPrtryMsg">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="MsgHdr">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element type="string" name="MsgId"/>
+                                        <xs:element type="dateTime" name="CreDtTm"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="PrtryData">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element type="string" name="Tp"/>
+                                        <xs:element type="string" name="Data"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:anyAttribute/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,7 +1,8 @@
 package com.netreveal.support.xptfgen;
 
-import java.io.FileOutputStream;
 import com.netreveal.support.FileReaderSupport;
+
+import java.io.FileOutputStream;
 
 public class XpathGeneratorRegexParsers {
     public void generateXpathFiles(String... args) {
@@ -16,7 +17,6 @@ public class XpathGeneratorRegexParsers {
             for (String row : regexData.split("\n")) {
                 String parsedName = row.split("\t")[0];
                 String tagName = row.split("\t")[1].replace("/", "").replace("$", "");
-
                 String[] xpaths = xpathTemplate.split("\n");
                 int i = 1;
                 for (String xpath : xpaths) {

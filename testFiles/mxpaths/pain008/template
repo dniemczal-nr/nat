@@ -1,15 +1,11 @@
-<Message>
-    <Id>MX200011</Id>
-    <Type>SWIFT-MX</Type>
-    <Sequence>WLMAGS_GenericTransaction_RT_JMS</Sequence>
-<Data><![CDATA[<Body>
+<Body>
 	<EimHdr>
 		<CustomeValues>
 			<AssignedUnit>ISPP</AssignedUnit>
-			<CutOff>DD/MM/YYYY HH:MM:SS</CutOff>
+			<CutOff>13/02/2026 12:20:13</CutOff>
 		</CustomeValues>
 		<MessageValues>
-			<Direction>O</Direction>  (Optional)
+			<Direction>O</Direction>
 		</MessageValues>
 	</EimHdr>
 	<AppHdr>
@@ -33,16 +29,14 @@
 				</FinInstnId>
 			</FIId>
 		</To>
-		<BizMsgIdr>TEST_PACS008_EIMHDR_32</BizMsgIdr>
-		<MsgDefIdr>pacs.008.001.10</MsgDefIdr>
+		<BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+		<MsgDefIdr>pain.008.001.11</MsgDefIdr>
 		<BizSvc>bsp.philpass.01</BizSvc>
 		<CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
 	</AppHdr>
-	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.10 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-        <FIToFICstmrCdtTrf>
+	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.008.001.11" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pain.008.001.11 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <CstmrDrctDbtInitn>
             <foo></foo>
-        </FIToFICstmrCdtTrf>
+        </CstmrDrctDbtInitn>
 	</Document>
-</Body> ]]>  
-</Data>
-</Message>
+</Body>

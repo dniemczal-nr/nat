@@ -1,0 +1,42 @@
+<Body>
+	<EimHdr>
+		<CustomeValues>
+			<AssignedUnit>ISPP</AssignedUnit>
+			<CutOff>13/02/2026 12:20:13</CutOff>
+		</CustomeValues>
+		<MessageValues>
+			<Direction>O</Direction>
+		</MessageValues>
+	</EimHdr>
+	<AppHdr>
+		<Fr>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Parisian Bank</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</Fr>
+		<To>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Behdad</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</To>
+		<BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+		<MsgDefIdr>pain.008.001.11</MsgDefIdr>
+		<BizSvc>bsp.philpass.01</BizSvc>
+		<CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+	</AppHdr>
+	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.008.001.11" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pain.008.001.11 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <CstmrDrctDbtInitn>
+            <PmtInf><ChrgsAcctAgt><FinInstnId><Nm>charges_agent_name_1</Nm></FinInstnId><BrnchId><Nm>branch_identification_name_1</Nm></BrnchId></ChrgsAcctAgt><DrctDbtTxInf><UltmtCdtr><Nm>ultimate_creditor_name_1</Nm><CtctDtls><Nm>ultimate_creditor_contact_details_name_1</Nm></CtctDtls></UltmtCdtr><RmtInf><Strd><TaxRmt><UltmtDbtr><Authstn><Nm>remittance_tax_ultimate_debtor_authorization_1</Nm></Authstn></UltmtDbtr><Dbtr><Authstn><Nm>remittance_tax_debtor_authorization_1</Nm></Authstn></Dbtr></TaxRmt><Invcee><Nm>invoicee_name_1</Nm><CtctDtls><Nm>invoicee_contact_details_name_1</Nm></CtctDtls></Invcee><Invcr><CtctDtls><Nm>invoicer_contact_details_name_1</Nm></CtctDtls><Nm>invoicer_name_1</Nm></Invcr><GrnshmtRmt><Grnshee><CtctDtls><Nm>garnishee_name_1</Nm></CtctDtls><Nm>remittance_garnishee_name_1</Nm></Grnshee><GrnshmtAdmstr><CtctDtls><Nm>garnishment_admin_name_1</Nm></CtctDtls><Nm>remittance_garnish_adm_name_1</Nm></GrnshmtAdmstr></GrnshmtRmt></Strd></RmtInf><UltmtDbtr><Nm>ultimate_debtor_name_1</Nm><CtctDtls><Nm>ultimate_debtor_contact_details_name_1</Nm></CtctDtls></UltmtDbtr><DbtrAcct><Nm>debtor_account_name_1</Nm></DbtrAcct><Dbtr><CtctDtls><Nm>debtor_contact_details_name_1</Nm></CtctDtls><Nm>debtor_name_1</Nm></Dbtr><RltdRmtInf><RmtLctnDtls><PstlAdr><Nm>remittance_location_name_1</Nm></PstlAdr></RmtLctnDtls></RltdRmtInf><DrctDbtTx><MndtRltdInf><AmdmntInfDtls><OrgnlCdtrSchmeId><CtctDtls><Nm>original_creditor_scheme_contact_details_name_1</Nm></CtctDtls><Nm>original_creditor_scheme_name_1</Nm></OrgnlCdtrSchmeId><OrgnlDbtr><Nm>original_debtor_name_1</Nm><CtctDtls><Nm>original_debtor_contact_details_name_1</Nm></CtctDtls></OrgnlDbtr><OrgnlCdtrAgtAcct><Nm>original_creditor_agent_acc_name_1</Nm></OrgnlCdtrAgtAcct><OrgnlDbtrAcct><Nm>original_debtor_acc_name_1</Nm></OrgnlDbtrAcct><OrgnlDbtrAgt><BrnchId><Nm>original_debtor_acc_name_2</Nm></BrnchId><FinInstnId><Nm>original_debtor_agent_name_1</Nm></FinInstnId></OrgnlDbtrAgt><OrgnlDbtrAgtAcct><Nm>original_debtor_agent_acc_name_1</Nm></OrgnlDbtrAgtAcct><OrgnlCdtrAgt><FinInstnId><Nm>original_creditor_agent_name_1</Nm></FinInstnId><BrnchId><Nm>original_creditor_agent_name_2</Nm></BrnchId></OrgnlCdtrAgt></AmdmntInfDtls></MndtRltdInf><CdtrSchmeId><CtctDtls><Nm>original_creditor_scheme_contact_details_name_2</Nm></CtctDtls><Nm>original_creditor_scheme_name_2</Nm></CdtrSchmeId></DrctDbtTx><RgltryRptg><Authrty><Nm>regulatory_reporting_authority_name_1</Nm></Authrty></RgltryRptg><DbtrAgtAcct><Nm>debtor_agent_acc_name_1</Nm></DbtrAgtAcct><DbtrAgt><FinInstnId><Nm>debtor_agent_name_1</Nm></FinInstnId><BrnchId><Nm>debtor_agent_name_2</Nm></BrnchId></DbtrAgt><Tax><Dbtr><Authstn><Nm>debtor_authorisation_name_1</Nm></Authstn></Dbtr></Tax></DrctDbtTxInf><UltmtCdtr><CtctDtls><Nm>ultimate_creditor_contact_details_name_2</Nm></CtctDtls><Nm>ultimate_creditor_contact_details_name_3</Nm></UltmtCdtr><CdtrSchmeId><CtctDtls><Nm>creditor_schema_name_1</Nm></CtctDtls><Nm>creditor_schema_name_2</Nm></CdtrSchmeId><Cdtr><Nm>creditor_name_1</Nm><CtctDtls><Nm>creditor_contact_details_name_1</Nm></CtctDtls></Cdtr><CdtrAcct><Nm>creditor_contact_details_1</Nm></CdtrAcct><ChrgsAcct><Nm>charges_account_name_1</Nm></ChrgsAcct><CdtrAgt><FinInstnId><Nm>creditor_agent_name_1</Nm></FinInstnId><BrnchId><Nm>creditor_agent_name_2</Nm></BrnchId></CdtrAgt><CdtrAgtAcct><Nm>creditor_agent_account_name_1</Nm></CdtrAgtAcct></PmtInf><GrpHdr><InitgPty><CtctDtls><Nm>initiator_contact_details_name_1</Nm></CtctDtls><Nm>initiator_name_1</Nm></InitgPty><FwdgAgt><BrnchId><Nm>forwarding_agent_name_1</Nm></BrnchId><FinInstnId><Nm>forwarding_agent_name_2</Nm></FinInstnId></FwdgAgt></GrpHdr>
+        </CstmrDrctDbtInitn>
+	</Document>
+</Body>

@@ -1,11 +1,13 @@
 package com.netreveal.glue;
 
+import com.netreveal.support.CommonDataHolder;
 import com.netreveal.support.FileWriterSupport;
 import com.netreveal.support.MqHandler;
 import com.netreveal.support.TestDataHandler;
 import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
 
 import javax.jms.JMSException;
 
@@ -33,11 +35,13 @@ public class MqStepDefs {
 
     @Then("^I save the response for containing \"(.*)\" on queue \"(.*)\"$")
     public void iSaveTheResponseForContainingOnQueue(String containing, String queue) throws JMSException {
-        response = mqHandler.getMsgContaining(mqHandler.getMessages(queue), containing);
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, inputQueueName, userId, userPwd);
+        CommonDataHolder.getInstance().setMxResponse(mqHandler.getMsgContaining(mqHandler.getMessages(queue), containing));
     }
     
     @Then("^I save the response for \"([^\"]+)\"$")
     public void iSaveTheResponseFor(String containing) throws JMSException {
+        mqHandler = new MqHandler(hostname, port, channel, queueManager, inputQueueName, userId, userPwd);
         response = mqHandler.getMsgContaining(mqHandler.getMessages(outSloOneQueue), containing);
     }
 
@@ -48,7 +52,14 @@ public class MqStepDefs {
 
     @Then("^I save the alert id from the response into a file \"(.*)\"$")
     public void iSaveTheAlertIdFromTheResponseIntoAFile(String arg0) {
-        String alertId = mqHandler.getAlertId(response);
+        String alertId;
+        try {
+            alertId = mqHandler.getAlertId(CommonDataHolder.getInstance().getMxResponse());
+        } catch (Exception e) {
+            LogManager.getLogger().error(e.getMessage());
+            e.printStackTrace();
+            throw new AssertionError("Alert ID not found in response");
+        }
         FileWriterSupport.write( arg0 + ".txt", alertId);
     }
 }

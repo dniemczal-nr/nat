@@ -1,0 +1,42 @@
+<Body>
+	<EimHdr>
+		<CustomeValues>
+			<AssignedUnit>ISPP</AssignedUnit>
+			<CutOff>13/02/2026 12:20:13</CutOff>
+		</CustomeValues>
+		<MessageValues>
+			<Direction>O</Direction>
+		</MessageValues>
+	</EimHdr>
+	<AppHdr>
+		<Fr>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Parisian Bank</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</Fr>
+		<To>
+			<FIId>
+				<FinInstnId>
+					<BICFI>ISPP</BICFI>
+					<ClrSysMmbId>
+						<MmbId>Behdad</MmbId>
+					</ClrSysMmbId>
+				</FinInstnId>
+			</FIId>
+		</To>
+		<BizMsgIdr>TEST_PACS009_EIMHDR_32</BizMsgIdr>
+		<MsgDefIdr>pacs.009.001.11</MsgDefIdr>
+		<BizSvc>bsp.philpass.01</BizSvc>
+		<CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+	</AppHdr>
+	<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.11" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.11 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <FICdtTrf>
+            <CdtTrfTxInf><UndrlygCstmrCdtTrf><RmtInf><Strd><Invcr><PstlAdr><AddtlTrstnInf>additional_transaction_information_1_1</AddtlTrstnInf><InstrForDbtrAgt>Instruction_For_Debtor_Agent_1_1</InstrForDbtrAgt><CityOfBirth>city_of_birth_1_1</CityOfBirth><ISIN>ISIN_1_1</ISIN><AddtlNtfcnInf>additional_notification_information_1_1</AddtlNtfcnInf><Desc>description_1_1</Desc><IBAN>IBAN_1_1</IBAN><Ustrd>unstructured_1_1</Ustrd><ElctrncAdr>electronic_address_1_1</ElctrncAdr><LEI>LEI_1_1</LEI><AddtlEntryInf>additional_entry_information_1_1</AddtlEntryInf><BICFI>BICFI_1_1</BICFI><PrvcOfBirth>province_of_birth_1_1</PrvcOfBirth><Sgntr>signature_1_1</Sgntr><AddtlInf>additional_information_1_1</AddtlInf><AddtlRmtInf>additional_remittance_information_1_1</AddtlRmtInf><CtryOfRes>country_of_residence_1_1</CtryOfRes><Id>identification_1_1</Id><StrtNm>address_line_1_1</StrtNm><AdrLine>address_line_1_5</AdrLine><TwnNm>address_line_1_57</TwnNm><PstCd>address_line_1_13</PstCd><Room>address_line_1_17</Room><PstBx>address_line_1_21</PstBx><BldgNm>address_line_1_25</BldgNm><Flr>address_line_1_29</Flr><BldgNb>address_line_1_33</BldgNb><DstrctNm>address_line_1_37</DstrctNm><SubDept>address_line_1_41</SubDept><Dept>address_line_1_45</Dept><CtrySubDvsn>address_line_1_49</CtrySubDvsn><TwnLctnNm>address_line_1_53</TwnLctnNm><Ctry>address_line_1_61</Ctry><AnyBIC>AnyBIC_1_1</AnyBIC><CtryOfBirth>country_of_birth_1_1</CtryOfBirth><InstrInf>Instruction_Information_1_1</InstrInf></PstlAdr></Invcr><Invcee><PstlAdr><AddtlTrstnInf>additional_transaction_information_1_2</AddtlTrstnInf><InstrForDbtrAgt>Instruction_For_Debtor_Agent_1_2</InstrForDbtrAgt><CityOfBirth>city_of_birth_1_2</CityOfBirth><ISIN>ISIN_1_2</ISIN><AddtlNtfcnInf>additional_notification_information_1_2</AddtlNtfcnInf><Desc>description_1_2</Desc><IBAN>IBAN_1_2</IBAN><Ustrd>unstructured_1_2</Ustrd><ElctrncAdr>electronic_address_1_2</ElctrncAdr><LEI>LEI_1_2</LEI><AddtlEntryInf>additional_entry_information_1_2</AddtlEntryInf><BICFI>BICFI_1_2</BICFI><PrvcOfBirth>province_of_birth_1_2</PrvcOfBirth><Sgntr>signature_1_2</Sgntr><AddtlInf>additional_information_1_2</AddtlInf><AddtlRmtInf>additional_remittance_information_1_2</AddtlRmtInf><CtryOfRes>country_of_residence_1_2</CtryOfRes><Id>identification_1_2</Id><StrtNm>address_line_1_2</StrtNm><AdrLine>address_line_1_6</AdrLine><TwnNm>address_line_1_58</TwnNm><PstCd>address_line_1_14</PstCd><Room>address_line_1_18</Room><PstBx>address_line_1_22</PstBx><BldgNm>address_line_1_26</BldgNm><Flr>address_line_1_30</Flr><BldgNb>address_line_1_34</BldgNb><DstrctNm>address_line_1_38</DstrctNm><SubDept>address_line_1_42</SubDept><Dept>address_line_1_46</Dept><CtrySubDvsn>address_line_1_50</CtrySubDvsn><TwnLctnNm>address_line_1_54</TwnLctnNm><Ctry>address_line_1_62</Ctry><AnyBIC>AnyBIC_1_2</AnyBIC><CtryOfBirth>country_of_birth_1_2</CtryOfBirth><InstrInf>Instruction_Information_1_2</InstrInf></PstlAdr></Invcee><GrnshmtRmt><Grnshee><PstlAdr><AddtlTrstnInf>additional_transaction_information_1_3</AddtlTrstnInf><InstrForDbtrAgt>Instruction_For_Debtor_Agent_1_3</InstrForDbtrAgt><CityOfBirth>city_of_birth_1_3</CityOfBirth><ISIN>ISIN_1_3</ISIN><AddtlNtfcnInf>additional_notification_information_1_3</AddtlNtfcnInf><Desc>description_1_3</Desc><IBAN>IBAN_1_3</IBAN><Ustrd>unstructured_1_3</Ustrd><ElctrncAdr>electronic_address_1_3</ElctrncAdr><LEI>LEI_1_3</LEI><AddtlEntryInf>additional_entry_information_1_3</AddtlEntryInf><BICFI>BICFI_1_3</BICFI><PrvcOfBirth>province_of_birth_1_3</PrvcOfBirth><Sgntr>signature_1_3</Sgntr><AddtlInf>additional_information_1_3</AddtlInf><AddtlRmtInf>additional_remittance_information_1_3</AddtlRmtInf><CtryOfRes>country_of_residence_1_3</CtryOfRes><Id>identification_1_3</Id><StrtNm>address_line_1_3</StrtNm><AdrLine>address_line_1_7</AdrLine><TwnNm>address_line_1_59</TwnNm><PstCd>address_line_1_15</PstCd><Room>address_line_1_19</Room><PstBx>address_line_1_23</PstBx><BldgNm>address_line_1_27</BldgNm><Flr>address_line_1_31</Flr><BldgNb>address_line_1_35</BldgNb><DstrctNm>address_line_1_39</DstrctNm><SubDept>address_line_1_43</SubDept><Dept>address_line_1_47</Dept><CtrySubDvsn>address_line_1_51</CtrySubDvsn><TwnLctnNm>address_line_1_55</TwnLctnNm><Ctry>address_line_1_63</Ctry><AnyBIC>AnyBIC_1_3</AnyBIC><CtryOfBirth>country_of_birth_1_3</CtryOfBirth><InstrInf>Instruction_Information_1_3</InstrInf></PstlAdr></Grnshee><GrnshmtAdmstr><PstlAdr><AddtlTrstnInf>additional_transaction_information_1_4</AddtlTrstnInf><InstrForDbtrAgt>Instruction_For_Debtor_Agent_1_4</InstrForDbtrAgt><CityOfBirth>city_of_birth_1_4</CityOfBirth><ISIN>ISIN_1_4</ISIN><AddtlNtfcnInf>additional_notification_information_1_4</AddtlNtfcnInf><Desc>description_1_4</Desc><IBAN>IBAN_1_4</IBAN><Ustrd>unstructured_1_4</Ustrd><ElctrncAdr>electronic_address_1_4</ElctrncAdr><LEI>LEI_1_4</LEI><AddtlEntryInf>additional_entry_information_1_4</AddtlEntryInf><BICFI>BICFI_1_4</BICFI><PrvcOfBirth>province_of_birth_1_4</PrvcOfBirth><Sgntr>signature_1_4</Sgntr><AddtlInf>additional_information_1_4</AddtlInf><AddtlRmtInf>additional_remittance_information_1_4</AddtlRmtInf><CtryOfRes>country_of_residence_1_4</CtryOfRes><Id>identification_1_4</Id><StrtNm>address_line_1_4</StrtNm><AdrLine>address_line_1_8</AdrLine><TwnNm>address_line_1_60</TwnNm><PstCd>address_line_1_16</PstCd><Room>address_line_1_20</Room><PstBx>address_line_1_24</PstBx><BldgNm>address_line_1_28</BldgNm><Flr>address_line_1_32</Flr><BldgNb>address_line_1_36</BldgNb><DstrctNm>address_line_1_40</DstrctNm><SubDept>address_line_1_44</SubDept><Dept>address_line_1_48</Dept><CtrySubDvsn>address_line_1_52</CtrySubDvsn><TwnLctnNm>address_line_1_56</TwnLctnNm><Ctry>address_line_1_64</Ctry><AnyBIC>AnyBIC_1_4</AnyBIC><CtryOfBirth>country_of_birth_1_4</CtryOfBirth><InstrInf>Instruction_Information_1_4</InstrInf></PstlAdr></GrnshmtAdmstr></GrnshmtRmt></Strd></RmtInf></UndrlygCstmrCdtTrf></CdtTrfTxInf>
+        </FICdtTrf>
+	</Document>
+</Body>

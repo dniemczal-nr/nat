@@ -8,9 +8,9 @@
     <name>NAT Framework</name>
     <description>NetReveal Automation Test Framework</description>
 
-    <prerequisites>
-        <maven>3.1.1</maven>
-    </prerequisites>
+<!--    <prerequisites>-->
+<!--        <maven>3.1.1</maven>-->
+<!--    </prerequisites>-->
     <scm>
         <connection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</connection>
         <developerConnection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</developerConnection>

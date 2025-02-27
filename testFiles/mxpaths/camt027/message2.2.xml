@@ -232,14 +232,6 @@
                                     <Nm>Debtor Accounts Payable</Nm>
                                 </CtctDtls>
                             </Pty>
-<!--                            <Agt>-->
-<!--                                <FinInstnId>-->
-<!--                                    <Nm>Debtor Agent Bank</Nm>-->
-<!--                                </FinInstnId>-->
-<!--                                <BrnchId>-->
-<!--                                    <Nm>Debtor Agent Branch</Nm>-->
-<!--                                </BrnchId>-->
-<!--                            </Agt>-->
                         </Dbtr>
                         <DbtrAcct>
                             <Id>

@@ -4,17 +4,14 @@ import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
 import com.netreveal.pages.menuItems.watchlistManager.SendTestMessageWlmPage;
 import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
-import com.netreveal.support.CommonDataHolder;
-import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -62,8 +59,27 @@ public class WatchlistManagerStepDefs {
     public void iVerifyThatTheExpectedFieldsArePresent(List<String> expectedFieldTable) {
         for (String expectedField : expectedFieldTable.get(0).split(",")) {
             logger.debug("Expected field: " + expectedField);
-            String key = expectedField.split(":")[0];
-            String value = expectedField.split(":")[1];
+            String key = expectedField.split(":")[0].trim();
+            String value = expectedField.split(":")[1].trim();
+            logger.debug("Expected key: " + key);
+            logger.debug("Expected value: " + value);
+            logger.debug("Actual values for that key: " + CommonDataHolder.getInstance().getParsedFields().get(key));
+            // This should not be needed, because we don't expect to have the key without any value assigned.
+            // However, I'll keep that commented out for now. If we need to add it, we can uncomment it.
+            // assertThat(CommonDataHolder.getInstance().getParsedFields().containsKey(key)).isTrue();
+            assertThat(CommonDataHolder.getInstance().getParsedFields().get(key)).contains(value);
+        }
+    }
+    
+    @Then("^I verify that the fields expected in the \"(.*)\" are present$")
+    public void iVerifyThatTheFieldsExpectedInTheArePresent(String fileName) {
+        String expectedFields = FileReaderSupport.read(fileName);
+        String key = "";
+        String value = "";
+        for (String expectedField: expectedFields.split("\n")) {
+            logger.debug("Expected field: " + expectedField);
+            key = expectedField.split(":")[0].trim();
+            value = expectedField.split(":")[1].trim();
             logger.debug("Expected key: " + key);
             logger.debug("Expected value: " + value);
             logger.debug("Actual values for that key: " + CommonDataHolder.getInstance().getParsedFields().get(key));
@@ -125,7 +141,7 @@ public class WatchlistManagerStepDefs {
         String testText = utils.getTextWithUniqueTimestamp("Test");
         modelRepositoryPage.fillProcessingGroupNameField(processingGroupName);
         modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
-                + testText + ")");
+                                                                    + testText + ")");
         modelRepositoryPage.clickSaveButtonInCreationPopup();
     }
 

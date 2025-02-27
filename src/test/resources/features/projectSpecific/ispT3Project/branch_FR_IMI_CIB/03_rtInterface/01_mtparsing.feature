@@ -18,7 +18,7 @@ Feature: 03 Rt Interface - 01 - Parsing MT message template
         And I submit the test message wlm
         Then I read and remember all of the parsed fields
         And I verify that the expected fields are present
-            | <fields> | 
+            | <fields> |
 
         Examples:
             | data_source | swift_message_file                             | fields                                            |
