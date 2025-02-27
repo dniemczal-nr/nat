@@ -1,0 +1,305 @@
+<Body>
+    <EimHdr>
+        <CustomeValues>
+            <AssignedUnit>0306900871</AssignedUnit>
+            <CutOff>13/02/2026 12:20:13</CutOff>
+        </CustomeValues>
+        <MessageValues>
+            <Direction>O</Direction>
+        </MessageValues>
+    </EimHdr>
+    <AppHdr>
+        <Fr>
+            <FIId>
+                <FinInstnId>
+                    <BICFI>ISPP</BICFI>
+                    <ClrSysMmbId>
+                        <MmbId>Parisian Bank</MmbId>
+                    </ClrSysMmbId>
+                </FinInstnId>
+            </FIId>
+        </Fr>
+        <To>
+            <FIId>
+                <FinInstnId>
+                    <BICFI>ISPP</BICFI>
+                    <ClrSysMmbId>
+                        <MmbId>Behdad</MmbId>
+                    </ClrSysMmbId>
+                </FinInstnId>
+            </FIId>
+        </To>
+        <BizMsgIdr>TEST_PACS004_EIMHDR_32</BizMsgIdr>
+        <MsgDefIdr>camt.027.001.10</MsgDefIdr>
+        <BizSvc>bsp.philpass.01</BizSvc>
+        <CreDt>2023-07-07T09:47:05.842+08:00</CreDt>
+    </AppHdr>
+    <Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.027.001.10"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:camt.027.001.10 schema.xsd">
+        <ClmNonRct>
+            <Assgnmt>
+                <Id>ASSIGNMENT123</Id>
+                <Assgnr>
+                    <Pty>
+                        <Nm>Assigner Corporation</Nm>
+                        <CtctDtls>
+                            <Nm>Assigner Contact Dept</Nm>
+                        </CtctDtls>
+                    </Pty>
+                </Assgnr>
+                <Assgne>
+                    <Pty>
+                        <Nm>Assignee Bank Ltd</Nm>
+                        <CtctDtls>
+                            <Nm>Claims Department</Nm>
+                        </CtctDtls>
+                    </Pty>
+                </Assgne>
+                <CreDtTm>2024-03-18T15:30:00Z</CreDtTm>
+            </Assgnmt>
+
+            <Case>
+                <Id>CASE-987654</Id>
+                <Cretr>
+                    <Agt>
+                        <FinInstnId>
+                            <Nm>Global Credit Bank</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>Creditor Main Branch</Nm>
+                        </BrnchId>
+                    </Agt>
+                </Cretr>
+                <ReopCaseIndctn>false</ReopCaseIndctn>
+            </Case>
+
+            <Undrlyg>
+                <Initn>
+                    <OrgnlGrpInf>
+                        <OrgnlMsgId>ORIGINAL_MSG_001</OrgnlMsgId>
+                        <OrgnlMsgNmId>pacs.008.001.08</OrgnlMsgNmId>
+                    </OrgnlGrpInf>
+
+                    <!-- Original Transaction Reference -->
+                    <OrgnlTxRef>
+                        <CdtrSchmeId>
+                            <Nm>Creditor Scheme Name</Nm>
+                            <CtctDtls>
+                                <Nm>Scheme Contact</Nm>
+                            </CtctDtls>
+                        </CdtrSchmeId>
+                        <SttlmInf>
+                            
+                            <SttlmMtd>COVE</SttlmMtd>
+                            <SttlmAcct>
+                                <Id>
+                                    <IBAN>DE12345678901234567890</IBAN>
+                                </Id>
+                                <Nm>Settlement Account</Nm>
+                            </SttlmAcct>
+                            <InstgRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>Instructing Reimbursement Bank</Nm>
+                                </FinInstnId>
+                            </InstgRmbrsmntAgt>
+                            <InstgRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>FN12345678901234567892</IBAN>
+                                </Id>
+                            </InstgRmbrsmntAgtAcct>
+                            <InstdRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>Instructed Reimbursement Bank</Nm>
+                                </FinInstnId>
+                            </InstdRmbrsmntAgt>
+                            <InstdRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>DN12345678901234567891</IBAN>
+                                </Id>
+                                <Nm>Instructed Agent Account</Nm>
+                            </InstdRmbrsmntAgtAcct>
+                            <ThrdRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>Third Reimbursement Bank</Nm>
+                                </FinInstnId>
+                            </ThrdRmbrsmntAgt>
+                            <ThrdRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>FN12345678901234567893</IBAN>
+                                </Id>
+                                <Nm>Third Agent Account</Nm>
+                            </ThrdRmbrsmntAgtAcct>
+                        </SttlmInf>
+                        <!-- Mandate Information -->
+                        <MndtRltdInf>
+                            <DrctDbtMndt>
+                                <AmdmntInfDtls>
+                                    <OrgnlCdtrSchmeId>
+                                        <Nm>Original Scheme Name</Nm>
+                                        <CtctDtls>
+                                            <Nm>Original Scheme Contact</Nm>
+                                        </CtctDtls>
+                                    </OrgnlCdtrSchmeId>
+                                    <OrgnlCdtrAgt>
+                                        <FinInstnId>
+                                            <Nm>Original Creditor Bank</Nm>
+                                        </FinInstnId>
+                                        <BrnchId>
+                                            <Nm>Original Creditor Branch</Nm>
+                                        </BrnchId>
+                                    </OrgnlCdtrAgt>
+                                    <OrgnlCdtrAgtAcct>
+                                        <Id>
+                                            <IBAN>FN12345678901234567894</IBAN>
+                                        </Id>
+                                        <Nm>Original Creditor Account</Nm>
+                                    </OrgnlCdtrAgtAcct>
+                                    <OrgnlDbtr>
+                                        <Nm>Original Debtor Name</Nm>
+                                    </OrgnlDbtr>
+                                    <OrgnlDbtrAgt>
+                                        <FinInstnId>
+                                            <Nm>Original Debtor Agent</Nm>
+                                        </FinInstnId>
+                                    </OrgnlDbtrAgt>
+                                </AmdmntInfDtls>
+                            </DrctDbtMndt>
+                        </MndtRltdInf>
+                        <!-- Remittance Information -->
+                        <RmtInf>
+                            <Strd>
+                                <Invcr>
+                                    <Nm>Invoice Corp</Nm>
+                                    <CtctDtls>
+                                        <Nm>Billing Department</Nm>
+                                    </CtctDtls>
+                                </Invcr>
+                                <Invcee>
+                                    <Nm>Invoice Recipient</Nm>
+                                    <CtctDtls>
+                                        <Nm>Accounts Receivable</Nm>
+                                    </CtctDtls>
+                                </Invcee>
+                                <TaxRmt>
+                                    <Dbtr>
+                                        <Authstn>
+                                            <Nm>Tax Debtor Auth</Nm>
+                                        </Authstn>
+                                    </Dbtr>
+                                    <UltmtDbtr>
+                                        <Authstn>
+                                            <Nm>Ultimate Tax Debtor</Nm>
+                                        </Authstn>
+                                    </UltmtDbtr>
+                                </TaxRmt>
+                                <GrnshmtRmt>
+                                    <Tp>
+                                        <CdOrPrtry>
+                                            <Prtry>Test text</Prtry>
+                                        </CdOrPrtry>
+                                    </Tp>
+                                    <Grnshee>
+                                        <Nm>Garnishee Corporation</Nm>
+                                        <CtctDtls>
+                                            <Nm>Garnishee Legal Dept</Nm>
+                                        </CtctDtls>
+                                    </Grnshee>
+                                    <GrnshmtAdmstr>
+                                        <Nm>Garnish Administrator</Nm>
+                                        <CtctDtls>
+                                            <Nm>Admin Contact</Nm>
+                                        </CtctDtls>
+                                    </GrnshmtAdmstr>
+                                </GrnshmtRmt>
+
+
+
+                            </Strd>
+                        </RmtInf>
+                        <UltmtDbtr>
+                            <Pty>
+                                <Nm>Original Debtor Corp</Nm>
+                                <CtctDtls>
+                                    <Nm>Debtor Contact</Nm>
+                                </CtctDtls>
+                            </Pty>
+                        </UltmtDbtr>
+                        <Dbtr>
+                            <Pty>
+                                <Nm>Debtor Corporation</Nm>
+                                <CtctDtls>
+                                    <Nm>Debtor Accounts Payable</Nm>
+                                </CtctDtls>
+                            </Pty>
+<!--                            <Agt>-->
+<!--                                <FinInstnId>-->
+<!--                                    <Nm>Debtor Agent Bank</Nm>-->
+<!--                                </FinInstnId>-->
+<!--                                <BrnchId>-->
+<!--                                    <Nm>Debtor Agent Branch</Nm>-->
+<!--                                </BrnchId>-->
+<!--                            </Agt>-->
+                        </Dbtr>
+                        <DbtrAcct>
+                            <Id>
+                                <IBAN>DE75512108001245126199</IBAN>
+                            </Id>
+                            <Nm>Debtor Account Name</Nm>
+                        </DbtrAcct>
+                        <DbtrAgt>
+                            <FinInstnId>
+                                <Nm>Debtor Agent Bank</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>Debtor Agent Branch</Nm>
+                            </BrnchId>
+                        </DbtrAgt>
+                        <Cdtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <Nm>Creditor Agent Bank</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>Creditor Agent Branch</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </Cdtr>
+                        <CdtrAcct>
+                            <Id>
+                                <IBAN>DE89370400440532013000</IBAN>
+                            </Id>
+                            <Nm>Creditor Account Name</Nm>
+                        </CdtrAcct>
+                        <UltmtCdtr>
+                            <Pty>
+                                <Nm>Final Beneficiary</Nm>
+                                <CtctDtls>
+                                    <Nm>Beneficiary Contact</Nm>
+                                </CtctDtls>
+                            </Pty>
+                        </UltmtCdtr>
+                    </OrgnlTxRef>
+                </Initn>
+            </Undrlyg>
+
+            <CoverDtls>
+                <MssngCoverInd>true</MssngCoverInd>
+                <CoverCrrctn>
+                    <InstdRmbrsmntAgt>
+                        <FinInstnId>
+                            <Nm>Cover Correction Bank</Nm>
+                        </FinInstnId>
+                    </InstdRmbrsmntAgt>
+                </CoverCrrctn>
+            </CoverDtls>
+
+            <SplmtryData>
+                <PlcAndNm>Additional Details</PlcAndNm>
+                <Envlp>
+                    <CustomField>Audit Trail Information</CustomField>
+                </Envlp>
+            </SplmtryData>
+        </ClmNonRct>
+    </Document>
+</Body>
