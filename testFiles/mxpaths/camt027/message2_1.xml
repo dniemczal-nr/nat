@@ -99,6 +99,61 @@
                                 <Nm>Some other name</Nm>
                             </CtctDtls>
                         </CdtrSchmeId>
+                        <SttlmInf>
+                            <SttlmMtd>CLRG</SttlmMtd>
+                            <SttlmAcct>
+                                <Id>
+                                    <IBAN>IR00000000000000000005</IBAN>
+                                </Id>
+                                <Nm>original_creditor_agent_name123m</Nm>
+                            </SttlmAcct>
+                            <InstgRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>original_creditor_agent_name123</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>original_creditor_agent_name123m</Nm>
+                                </BrnchId>
+                            </InstgRmbrsmntAgt>
+                            <InstgRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>IR00000000000000000005</IBAN>
+                                </Id>
+                                <Nm>original_creditor_agent_name123m</Nm>
+                            </InstgRmbrsmntAgtAcct>
+                            <InstdRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>original_creditor_agent_name123</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>original_creditor_agent_name123m</Nm>
+                                </BrnchId>
+                            </InstdRmbrsmntAgt>
+                            <InstdRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>IR00000000000000000005</IBAN>
+                                </Id>
+                                <Nm>original_creditor_agent_name123m</Nm>
+                            </InstdRmbrsmntAgtAcct>
+                            <ThrdRmbrsmntAgt>
+                                <FinInstnId>
+                                    <Nm>original_creditor_agent_name123</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>original_creditor_agent_name123m</Nm>
+                                </BrnchId>
+                            </ThrdRmbrsmntAgt>
+                            <ThrdRmbrsmntAgtAcct>
+                                <Id>
+                                    <IBAN>IR00000000000000000005</IBAN>
+                                </Id>
+                                <Nm>original_creditor_agent_name123m</Nm>
+                            </ThrdRmbrsmntAgtAcct>
+                        </SttlmInf>
+                        
+                        
+                        
+                        
                         <MndtRltdInf>
                             <DrctDbtMndt>
                                 <AmdmntInfDtls>
