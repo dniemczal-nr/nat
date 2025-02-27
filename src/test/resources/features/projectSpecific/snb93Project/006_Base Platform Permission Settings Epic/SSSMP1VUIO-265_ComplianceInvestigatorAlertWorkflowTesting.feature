@@ -33,7 +33,7 @@ Feature: SSSMP1VUIO-265-Compliance Investigator Alert Workflow permissions
     And I assert that Alert status is "Under Investigation"
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
-    And I search and select for "%%" user in "Compliance Supervisor Group" group on the Search EIM User Page
+    And I search and select for "%_%" user in "Compliance Supervisor Group" group on the Search EIM User Page
     And I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "<ExpectedStatus>"
     #Negative test to ensure Release/Reject action is not available for Compliance Investigator

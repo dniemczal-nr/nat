@@ -79,4 +79,9 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
+    public boolean isDesribedNotificationPresent(String notificationText) {
+        String path = "//td[contains(@class,'FirstLineOfNotification')]//span[contains(text(),'" + notificationText + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
 }
