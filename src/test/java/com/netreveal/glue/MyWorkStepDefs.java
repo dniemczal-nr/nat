@@ -537,7 +537,7 @@ public class MyWorkStepDefs {
         assertThat(sentItemsPage.isNotificationPresent()).isTrue();
     }
 
-    @Then("^I assert that \"([^\"]*)\" is sent on Sent Items Notification Page$")
+    @Then("^I assert that Notification with \"([^\"]*)\" is sent on Sent Items Notification Page$")
     public void iAssertThatNotificationIsSentOnSentItemsNotificationPage(String notificationText) {
         sentItemsPage = SentItemsPage.initSentItemsPage();
         assertThat(sentItemsPage.isDesribedNotificationPresent(notificationText)).isTrue();
