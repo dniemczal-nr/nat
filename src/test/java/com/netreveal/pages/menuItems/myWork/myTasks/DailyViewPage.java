@@ -58,7 +58,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
     private WebElement listOfTaskSection;
 
-    @FindBy(xpath = "//a[@title='Go To Next Page ']")
+    @FindBy(xpath = "//a[@title='Go To Next Page']")
     private WebElement nextPageButton;
 
     @FindBy(xpath = "//div[@id='load']")
