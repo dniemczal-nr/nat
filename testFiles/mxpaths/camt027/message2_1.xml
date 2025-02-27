@@ -43,14 +43,14 @@
                 <Assgnr>
                     <Agt>
                         <FinInstnId>
-                            <Nm>assigner_name	/Assgnmt/Assgnr/Agt/FinInstnId/Nm</Nm>
+                            <Nm>assigner_name /Assgnmt/Assgnr/Agt/FinInstnId/Nm</Nm>
                             <PstlAdr/>
                             <Othr>
                                 <Id>Some id</Id>
                             </Othr>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>assigner_name	/Assgnmt/Assgnr/Agt/BrnchId/Nm</Nm>
+                            <Nm>assigner_name /Assgnmt/Assgnr/Agt/BrnchId/Nm</Nm>
                         </BrnchId>
                     </Agt>
                 </Assgnr>
@@ -74,9 +74,9 @@
                 <Id>CS123456789</Id>
                 <Cretr>
                     <Pty>
-                        <Nm>creditor_name	/Case/Cretr/Pty/Nm</Nm>
+                        <Nm>creditor_name /Case/Cretr/Pty/Nm</Nm>
                         <CtctDtls>
-                            <Nm>creditor_name	/Case/Cretr/Pty/CtctDtls/Nm</Nm>
+                            <Nm>creditor_name /Case/Cretr/Pty/CtctDtls/Nm</Nm>
                         </CtctDtls>
                     </Pty>
                 </Cretr>
@@ -93,6 +93,108 @@
                         <DtTm>2024-03-18T00:00:00</DtTm>
                     </ReqdExctnDt>
                     <OrgnlTxRef>
+                        <CdtrSchmeId>
+                            <Nm>Some yet another name</Nm>
+                            <CtctDtls>
+                                <Nm>Some other name</Nm>
+                            </CtctDtls>
+                        </CdtrSchmeId>
+                        <MndtRltdInf>
+                            <DrctDbtMndt>
+                                <AmdmntInfDtls>
+                                    <OrgnlCdtrSchmeId>
+                                        <Nm>Some yet another name</Nm>
+                                        <CtctDtls>
+                                            <Nm>original_creditor_schema_name123123ctDtls/Nm</Nm>
+                                        </CtctDtls>
+                                    </OrgnlCdtrSchmeId>
+                                    <OrgnlCdtrAgt>
+                                        <FinInstnId>
+                                            <Nm>original_creditor_agent_name123</Nm>
+                                        </FinInstnId>
+                                        <BrnchId>
+                                            <Nm>original_creditor_agent_name123m</Nm>
+                                        </BrnchId>
+                                    </OrgnlCdtrAgt>
+                                    <OrgnlCdtrAgtAcct>
+                                        <Id>
+                                            <IBAN>IR00000000000000000005</IBAN>
+                                        </Id>
+                                        <Nm>original_creditor_agent_name123m</Nm>
+                                    </OrgnlCdtrAgtAcct>
+                                    <OrgnlDbtr>
+                                        <Nm>original_debtor_name_123</Nm>
+                                        <CtctDtls>
+                                            <Nm>Original dbtor name</Nm>
+                                        </CtctDtls>
+                                    </OrgnlDbtr>
+                                    <OrgnlDbtrAcct>
+                                        <Id>
+                                            <IBAN>IR00000000000000000006</IBAN>
+                                        </Id>
+                                        <Nm>original_debtor_namein initn</Nm>
+                                    </OrgnlDbtrAcct>
+                                    <OrgnlDbtrAgt>
+                                        <FinInstnId>
+                                            <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm</Nm>
+                                        </FinInstnId>
+                                        <BrnchId>
+                                            <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm</Nm>
+                                        </BrnchId>
+                                    </OrgnlDbtrAgt>
+                                    <OrgnlDbtrAgtAcct>
+                                        <Id>
+                                            <IBAN>IR00000000000000000003</IBAN>
+                                        </Id>
+                                        <Nm>creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm</Nm>
+                                    </OrgnlDbtrAgtAcct>
+                                </AmdmntInfDtls>
+                            </DrctDbtMndt>
+                        </MndtRltdInf>
+                        <Dbtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/FinInstnId/Nm</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/Dbtr/Agt/BrnchId/Nm</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </Dbtr>
+                        <DbtrAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000003</IBAN>
+                            </Id>
+                            <Nm>creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm</Nm>
+                        </DbtrAcct>
+                        <DbtrAgt>
+                            <FinInstnId>
+                                <Nm>debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/FinInstnId/Nm</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgt/BrnchId/Nm</Nm>
+                            </BrnchId>
+                        </DbtrAgt>
+                        <DbtrAgtAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000004</IBAN>
+                            </Id>
+                            <Nm>debtor_agent_name /Undrlyg/Initn/OrgnlTxRef/DbtrAgtAcct/Nm</Nm>
+                        </DbtrAgtAcct>
+                        <CdtrAgt>
+                            <FinInstnId>
+                                <Nm>creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/FinInstnId/Nm</Nm>
+                            </FinInstnId>
+                            <BrnchId>
+                                <Nm>creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgt/BrnchId/Nm</Nm>
+                            </BrnchId>
+                        </CdtrAgt>
+                        <CdtrAgtAcct>
+                            <Id>
+                                <IBAN>IR00000000000000000002</IBAN>
+                            </Id>
+                            <Nm>creditor_agent_name /Undrlyg/Initn/OrgnlTxRef/CdtrAgtAcct/Nm</Nm>
+                        </CdtrAgtAcct>
                         <Cdtr>
                             <Pty>
                                 <Nm>Creditor Inc.</Nm>
@@ -126,10 +228,10 @@
                     <InstgRmbrsmntAgt>
                         <FinInstnId>
                             <BICFI>DEUTDEFFXXX</BICFI>
-                            <Nm>instructing_reimbursement_agent_name	/CoverDtls/CoverCrrctn/InstgRmbrsmntAgt/FinInstnId/Nm</Nm>
+                            <Nm>instructing_reimbursement_agent_name</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>instructing_reimbursement_agent_name	/CoverDtls/CoverCrrctn/InstgRmbrsmntAgt/BrnchId/Nm</Nm>
+                            <Nm>instructing_reimbursement_agent_name</Nm>
                         </BrnchId>
                     </InstgRmbrsmntAgt>
                     <InstgRmbrsmntAgtAcct>
@@ -140,10 +242,10 @@
                     </InstgRmbrsmntAgtAcct>
                     <InstdRmbrsmntAgt>
                         <FinInstnId>
-                            <Nm>instructed_reimbursement_agent_name	/CoverDtls/CoverCrrctn/InstdRmbrsmntAgt/FinInstnId/Nm</Nm>
+                            <Nm>instructed_reimbursement_agent_name</Nm>
                         </FinInstnId>
                         <BrnchId>
-                            <Nm>instructed_reimbursement_agent_name	/CoverDtls/CoverCrrctn/InstdRmbrsmntAgt/BrnchId/Nm</Nm>
+                            <Nm>instructed_reimbursement_agent_name</Nm>
                         </BrnchId>
                     </InstdRmbrsmntAgt>
                     <InstdRmbrsmntAgtAcct>
@@ -173,145 +275,145 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <CityOfBirt>city_of_birth	/CityOfBirth$</CityOfBirt>
+                    <CityOfBirt>city_of_birth /CityOfBirth$</CityOfBirt>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Ctry>address_line	/Ctry$</Ctry>
+                    <Ctry>address_line /Ctry$</Ctry>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <CtryOfBirth>country_of_birth	/CtryOfBirth$</CtryOfBirth>
+                    <CtryOfBirth>country_of_birth /CtryOfBirth$</CtryOfBirth>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <CtryOfRes>country_of_residence	/CtryOfRes$</CtryOfRes>
+                    <CtryOfRes>country_of_residence /CtryOfRes$</CtryOfRes>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <CtrySubDvsn>address_line	/CtrySubDvsn$</CtrySubDvsn>
+                    <CtrySubDvsn>address_line /CtrySubDvsn$</CtrySubDvsn>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Dept>address_line	/Dept$</Dept>
+                    <Dept>address_line /Dept$</Dept>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Desc>description	/Desc$</Desc>
+                    <Desc>description /Desc$</Desc>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <DstrctNm>address_line	/DstrctNm$</DstrctNm>
+                    <DstrctNm>address_line /DstrctNm$</DstrctNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <ElctrncAdr>electronic_address	/ElctrncAdr$</ElctrncAdr>
+                    <ElctrncAdr>electronic_address /ElctrncAdr$</ElctrncAdr>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Flr>address_line	/Flr$</Flr>
+                    <Flr>address_line /Flr$</Flr>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <IBAN>IBAN	/IBAN$</IBAN>
+                    <IBAN>IBAN /IBAN$</IBAN>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Id>identification	/Id$</Id>
+                    <Id>identification /Id$</Id>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <InstrForDbtrAgt>instruction_for_debtor_agent	/InstrForDbtrAgt$</InstrForDbtrAgt>
+                    <InstrForDbtrAgt>instruction_for_debtor_agent /InstrForDbtrAgt$</InstrForDbtrAgt>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <ISIN>ISIN	/ISIN$</ISIN>
+                    <ISIN>ISIN /ISIN$</ISIN>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <LEI>LEI	/LEI$</LEI>
+                    <LEI>LEI /LEI$</LEI>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <PrvcOfBirth>province_of_birth	/PrvcOfBirth$</PrvcOfBirth>
+                    <PrvcOfBirth>province_of_birth /PrvcOfBirth$</PrvcOfBirth>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <PstBx>address_line	/PstBx$</PstBx>
+                    <PstBx>address_line /PstBx$</PstBx>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <PstCd>address_line	/PstCd$</PstCd>
+                    <PstCd>address_line /PstCd$</PstCd>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Room>address_line	/Room$</Room>
+                    <Room>address_line /Room$</Room>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <Sgntr>signature	/Sgntr$</Sgntr>
+                    <Sgntr>signature /Sgntr$</Sgntr>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <StrtNm>address_line	/StrtNm$</StrtNm>
+                    <StrtNm>address_line /StrtNm$</StrtNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <SubDept>address_line	/SubDept$</SubDept>
+                    <SubDept>address_line /SubDept$</SubDept>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <TwnLctnNm>address_line	/TwnLctnNm$</TwnLctnNm>
+                    <TwnLctnNm>address_line /TwnLctnNm$</TwnLctnNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <TwnNm>address_line	/TwnNm$</TwnNm>
+                    <TwnNm>address_line /TwnNm$</TwnNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -335,7 +437,7 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <InstrInf>instruction_information	/InstrInf$</InstrInf>
+                    <InstrInf>instruction_information /InstrInf$</InstrInf>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -353,13 +455,13 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <BldgNb>address_line	/BldgNb$</BldgNb>
+                    <BldgNb>address_line /BldgNb$</BldgNb>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <BldgNm>address_line	/BldgNm$</BldgNm>
+                    <BldgNm>address_line /BldgNm$</BldgNm>
                 </Envlp>
             </SplmtryData>
             <SplmtryData>
@@ -371,7 +473,7 @@
             <SplmtryData>
                 <PlcAndNm>Additional Information</PlcAndNm>
                 <Envlp>
-                    <BICFI>BICFI	/BICFI$</BICFI>
+                    <BICFI>BICFI /BICFI$</BICFI>
                 </Envlp>
             </SplmtryData>
         </ClmNonRct>
