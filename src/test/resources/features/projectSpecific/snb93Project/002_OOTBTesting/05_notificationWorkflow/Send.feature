@@ -19,14 +19,19 @@ Feature:  Permissions - 180 - Notifications - Send
     And I enter value: "<search>" to text field with Id: "EIM_searchEIMUser_4__EIM_searchEIMUser_userName_7"
     And I click button with label: "Search"
     And I click on link with text: "<actionUser>"
+    And I enter value: "Test Notification" to text field with Id: "EIM_NewNotificationDetails__EIM_Notification_1"
+    And I click button with label: "Send"
+    And I wait here for: "3" seconds
+    And I assert that Notification with "Test Notification" is sent on Sent Items Notification Page
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
-    Then I assert that Notification is sent on Inbox Notification Page
+    And I wait here for: "3" seconds
+    Then I assert that Notification with "Test Notification" is sent on Inbox Notification Page
 
     Examples:
       | user                     | actionUser                                  |  search                |
       | aml_investigator         | SNB AML Investigator Test                   |  %AML%                 |
       | aml_supervisor           | SNB AML Supervisor Test                     |  %AML%                 |
-      | payment_ops_investigator | SNB Payment Operations Inv%Test             |  %Payment%             |
+      | payment_ops_investigator | SNB Payment Operations Investigator         |  %Payment%             |
       | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
       | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
