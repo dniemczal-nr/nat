@@ -150,10 +150,6 @@
                                 <Nm>original_creditor_agent_name123m</Nm>
                             </ThrdRmbrsmntAgtAcct>
                         </SttlmInf>
-                        
-                        
-                        
-                        
                         <MndtRltdInf>
                             <DrctDbtMndt>
                                 <AmdmntInfDtls>
@@ -253,6 +249,16 @@
                                 </GrnshmtRmt>
                             </Strd>
                         </RmtInf>
+                        <UltmtDbtr>
+                            <Agt>
+                                <FinInstnId>
+                                    <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/FinInstnId/Nm</Nm>
+                                </FinInstnId>
+                                <BrnchId>
+                                    <Nm>debtor_name /Undrlyg/Initn/OrgnlTxRef/UltmtDbtr/Agt/BrnchId/Nm</Nm>
+                                </BrnchId>
+                            </Agt>
+                        </UltmtDbtr>
                         <Dbtr>
                             <Agt>
                                 <FinInstnId>
