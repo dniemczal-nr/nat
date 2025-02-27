@@ -61,7 +61,13 @@ public class DatabaseDataHandler {
     }
 
     public int getNumberOfSmbdDetections() {
-        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM SMBD_DETECTION");
+        netRevealDatabase.loadQueryResultSet("SELECT COUNT(*) FROM SMBD_DETECTIONSELECT COUNT(*) FROM SMBD_DETECTION "
+                + "WHERE DETECTION_TIMESTAMP BETWEEN (\n"
+                + "                                     SELECT DATE(DETECTION_TIMESTAMP - INTERVAL '1 day')\n"
+                + "                                     FROM SMBD_DETECTION\n"
+                + "                                    ORDER BY DETECTION_TIMESTAMP DESC\n"
+                + "                                     LIMIT 1\n"
+                + "                                 ) AND CURRENT_DATE");
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 

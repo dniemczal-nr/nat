@@ -107,7 +107,7 @@ public class RemoteServerStepDefs {
     }
 
     @Then("I assert that envelope_.zip.log file is created on waiting folder")
-    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
+    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() {
         assertThat(remoteServerOperations.isEnvelopeZipLogFilePresentOnBatchServer()).isTrue();
     }
 

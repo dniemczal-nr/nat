@@ -7,8 +7,11 @@ import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.TestDataHandler;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.io.IOException;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -26,6 +29,7 @@ public class BackOfficeStepDefs {
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
     public void iAmSearchingForAllCustomersOnCustomersPage() {
@@ -39,11 +43,11 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerById(customerId);
     }
 
-    @When("I am searching for customer with id {string} and incremented number on Customers Page")
-    public void iAmSearchingForCustomerWithIdAndIncrementedNumberOnCustomersPage(String customerId) {
+    @When("I am searching for customer from message {string} with incremented number on Customers Page")
+    public void iAmSearchingForCustomerFromMessageWithIncrementedNumberOnCustomersPage(String fileName)
+            throws IOException {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerById(customerId + "-" + scenarioDataContainer
-                .getValue("incrementedNumber"));
+        customersPage.findCustomerById(testDataHandler.getCustomerIdFromMessageData(fileName));
     }
 
     @Then("I make sure that customer has different risk model than currently in production on Customer Details Page")

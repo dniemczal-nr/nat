@@ -14,10 +14,7 @@ import com.prowidesoftware.swift.model.mt.mt1xx.MT103;
 import java.io.*;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -106,7 +103,7 @@ public class TestDataHandler {
         }
     }
 
-    public boolean fileWithNameExistsInDownloadsDirectory(String fileName ) {
+    public boolean fileWithNameExistsInDownloadsDirectory(String fileName) {
         String path = Config.getDownloadDirectory() + File.separator + fileName;
         File file = new File(path);
         return file.exists();
@@ -185,7 +182,7 @@ public class TestDataHandler {
     }
 
     public void changeTimestampInCustomerFile(String directoryName) {
-        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName +  File.separator
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
                 + "CUSTOMERS_.txt";
         try {
             String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
@@ -530,47 +527,75 @@ public class TestDataHandler {
         }
     }
 
-    public void incrementCustomerIdFromMessageFile(String fileName) throws IOException {
+    public void incrementCustomerIdInMessageFile(String fileName) throws IOException {
         String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
-        List<String> lines = Files.readAllLines(Paths.get(filePath));
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementCustomerIdCddDetectionFile() throws IOException {
+        String filePath = Config.getDetectionTestFilesPath() + File.separator + "CddDetection.csv";
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementCustomerIdInBatchFiles(String directoryName) throws IOException {
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        DirectoryStream<Path> directoryStream = Files.newDirectoryStream(Paths.get(filePath));
+        for (Path path : directoryStream) {
+            if (Files.isRegularFile(path)) {
+                incrementData(path);
+            }
+        }
+    }
+
+    public void incrementData(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
         List<String> updatedLines = new ArrayList<>();
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
 
-        for (String line: lines) {
-            Pattern pattern = Pattern.compile("<CustomerSourceUniqueId>(.*?)</CustomerSourceUniqueId>");
+        for (String line : lines) {
             Matcher matcher = pattern.matcher(line);
-            if (matcher.find()) {
-                String customerId = matcher.group(1);
-                logger.info("Original Customer ID: " + customerId);
-
-                // Extract prefix and number
-                Pattern idPattern = Pattern.compile("(.+?)-(\\d+)$");
-                Matcher idMatcher = idPattern.matcher(customerId);
-
-                if (idMatcher.find()) {
-                    String prefix = idMatcher.group(1);
-                    int number = Integer.parseInt(idMatcher.group(2));
+            StringBuffer updatedLine = new StringBuffer();
+            while (matcher.find()) {
+                String matchedString = matcher.group(1);
+                Pattern numberPattern = Pattern.compile("-(\\d+)");
+                Matcher numberMatcher = numberPattern.matcher(matchedString);
+                if (numberMatcher.find()) {
+                    // Get the current number and increment it
+                    int number = Integer.parseInt(numberMatcher.group(1));
                     int newNumber = number + 1;
-                    String newCustomerId = prefix + "-" + newNumber;
 
-                    // Customer id in db is restricted to 32 characters
-                    if (newCustomerId.length() > 31) {
+                    // Construct the new string
+                    String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+
+                    // Check if the new string exceeds 31 characters
+                    if (newString.length() > 31) {
                         newNumber = 0;
-                        newCustomerId = prefix + "-" + newNumber;
+                        newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
                         logger.info("Due to exceeding of 32 characters for customer id, incremented number has been "
                                 + "reseted to 0. Please clean database");
                     }
-                    scenarioDataContainer.putValue("incrementedNumber", String.valueOf(newNumber));
-                    logger.info("New Customer ID: " + newCustomerId);
-
-                    // Use replaceAll to replace all occurrences of the customerId
-                    line = line.replaceAll(Pattern.quote(customerId), Matcher.quoteReplacement(newCustomerId));
-
-                    // Write the updated content to a new file
-                    updatedLines.add(line);
-                    Files.write(Paths.get(filePath), updatedLines);
-                    logger.info("File " + fileName + "was updated successfully.");
+                    matcher.appendReplacement(updatedLine, newString);
                 }
             }
+            matcher.appendTail(updatedLine);
+            // Add the updated line to the list
+            updatedLines.add(updatedLine.toString());
+        }
+        // Write the updated lines to a new file (or overwrite the existing one)
+        Files.write(path, updatedLines);
+        logger.info("File " + path.getFileName() + " updated successfully.");
+    }
+
+    public String getCustomerIdFromMessageData(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        String fileContent = new String(Files.readAllBytes(Paths.get(filePath)));
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+        Matcher matcher = pattern.matcher(fileContent);
+        if (matcher.find()) {
+            System.out.println(matcher.group(1));
+            return matcher.group(1);
+        } else {
+            return null;
         }
     }
 

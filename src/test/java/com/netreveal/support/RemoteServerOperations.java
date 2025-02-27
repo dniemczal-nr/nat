@@ -67,32 +67,16 @@ public class RemoteServerOperations {
         }
     }
 
-    public boolean isEnvelopeZipLogFilePresentOnBatchServer() throws SftpException {
-        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
-        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
-        ChannelSftp.LsEntry[] fileArray = files.stream()
-                .filter(entry -> entry.getFilename().equals("envelope_" + scenarioDataContainer
-                        .getValue("envelopEndofdayPlusOne") + ".zip.log")).toArray(ChannelSftp.LsEntry[]::new);
-
-        if (fileArray.length > 0) {
-            return true;
-        } else {
-            return false;
-        }
+    public boolean isEnvelopeZipLogFilePresentOnBatchServer() {
+        return waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.log",
+                3);
     }
 
     public boolean isEnvelopeZipFlagLogFilePresentOnBatchServer() throws SftpException {
-        sftpChannel.cd(Config.getAcquisitionWaitingFolderOnBatchServerPath());
-        Vector<ChannelSftp.LsEntry> files = sftpChannel.ls(Config.getAcquisitionWaitingFolderOnBatchServerPath());
-        ChannelSftp.LsEntry[] fileArray = files.stream()
-                .filter(entry -> entry.getFilename().equals("envelope_" + scenarioDataContainer
-                        .getValue("envelopEndofdayPlusOne") + ".zip.flag.log")).toArray(ChannelSftp.LsEntry[]::new);
-
-        if (fileArray.length > 0) {
-            return true;
-        } else {
-            return false;
-        }
+        return waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag.log",
+                3);
     }
 
     public String getLatestEndofdayFromEnvelopeLogFiles() throws SftpException {

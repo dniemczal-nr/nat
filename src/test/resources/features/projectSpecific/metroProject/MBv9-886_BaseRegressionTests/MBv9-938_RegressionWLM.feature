@@ -75,7 +75,8 @@ Feature: Regression testing WLM
       | ASOP_benacc_remname_59_bic_50_na                          |
       | Delta Subject Name and Country against WC SIE             |
       | Delta Subject Name and Country against WC SOE             |
-      | Delta Subject Name and DOB against InternalList           |
+      #MBV9-396
+      | Delta Subject Name and DOB against SubjectInternalList    |
       | Delta Subject Name and DOBS against WC Appl Sanctions     |
       | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
       | Delta Subject Name and DOBS and CTRY against WC PEPs      |

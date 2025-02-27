@@ -77,7 +77,18 @@ public class TestFilesStepDefs {
 
     @When("I am changing customer id in xml message for incrementing one in file {string}")
     public void iAmChangingCustomerIdInXmlMessageForIncrementingOneInFile(String fileName) throws IOException {
-        testDataHandler.incrementCustomerIdFromMessageFile(fileName);
+        testDataHandler.incrementCustomerIdInMessageFile(fileName);
+    }
+
+    @When("I am changing customer id in batch files for incrementing one in directory {string}")
+    public void iAmChangingCustomerIdInBatchFilesForIncrementingOneInDirectory(String directoryName)
+            throws IOException {
+        testDataHandler.incrementCustomerIdInBatchFiles(directoryName);
+    }
+
+    @When("I am changing customer id in cdd detection file for incrementing one in directory")
+    public void iAmChangingCustomerIdInCddDetectionFileForIncrementingOneInDirectory() throws IOException {
+        testDataHandler.incrementCustomerIdCddDetectionFile();
     }
 
     @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")

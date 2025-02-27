@@ -99,7 +99,7 @@ Feature: Regression testing CDD
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" and incremented number on Customers Page
+    And I am searching for customer from message "<messageName>" with incremented number on Customers Page
     And I select the first available Customer on Customers Page
      # Is correct risk model and correct configuration id?
     And I navigate to "CDD Risk" tab on Customer Details Page
@@ -116,8 +116,8 @@ Feature: Regression testing CDD
     And I logout
 
     Examples:
-      | user  | messageName           | customerId  |
-      | admin | Customer_MBv9-937.txt | TA_MBv9_937 |
+      | user  | messageName           |
+      | admin | Customer_MBv9-937.txt |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchValidation
@@ -126,12 +126,12 @@ Feature: Regression testing CDD
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Operations->Lock Manager"
-    And I search for locked customerId "<customerId>" with incremented number and unlock it if it is needed on Lock Manager Page
+    And I search for locked customer from message "<messageName>" with incremented number and unlock it if it is needed on Lock Manager Page
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_937 |
+      | user  | messageName           |
+      | admin | Customer_MBv9-937.txt |
 
   @MetroBaseRegression_CDD_Action
     @MetroBatchLoading
@@ -143,6 +143,7 @@ Feature: Regression testing CDD
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
+    And I am changing customer id in batch files for incrementing one in directory "<directory>"
     And I check if there are no undeleted calendar signals to proceed batch processing
     # Test
     And I check & store CURRENTDAY date in NetReveal DB
@@ -169,7 +170,7 @@ Feature: Regression testing CDD
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" and incremented number on Customers Page
+    And I am searching for customer from message "<messageName>" with incremented number on Customers Page
     And I select the first available Customer on Customers Page
     # Expected: new rescore
     And I navigate to "CDD Risk" tab on Customer Details Page
@@ -184,6 +185,6 @@ Feature: Regression testing CDD
     And I logout
 
     Examples:
-      | user  | customerId  |
-      | admin | TA_MBv9_937 |
+      | user  | messageName           |
+      | admin | Customer_MBv9-937.txt |
 
