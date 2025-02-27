@@ -33,3 +33,4 @@ Feature:  OOTB - Tasks - Create Task
       | payment_ops_investigator|
       | payment_ops_supervisor  |
       | compliance_investigator |
+      | ssu_investigator        |
