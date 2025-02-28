@@ -40,3 +40,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User  |
       | compliance_investigator  | SNB Compliance Investigator Test User        |
       | ssu_investigator         | SSU Investigator Testing                     |
+      | ssu_supervisor           | SSU Supervisor Test User                    |

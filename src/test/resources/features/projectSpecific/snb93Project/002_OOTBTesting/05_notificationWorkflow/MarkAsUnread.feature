@@ -15,15 +15,25 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Notifications->Inbox"
+    #Create a notification for testing
+    And I click button with label: "Send Notification"
+    And I enter value: "<search>" to text field with Id: "EIM_searchEIMUser_4__EIM_searchEIMUser_userName_7"
+    And I click button with label: "Search"
+    And I click on link with text: "<actionUser>"
+    And I enter value: "Test Notification" to text field with Id: "EIM_NewNotificationDetails__EIM_Notification_1"
+    And I click button with label: "Send"
+    And I wait here for: "3" seconds
+    #Mark notification as unread
     And I access first available Notification on Inbox Notification Page
     And I mark Notification as unread on Inbox Notification Page
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
 
     Examples:
-      | user                    |
-      | aml_investigator        |
-      | aml_supervisor          |
-      | payment_ops_investigator|
-      | payment_ops_supervisor  |
-      | compliance_investigator |
-      | ssu_investigator        |
+      | user                     | actionUser                                  |  search                |
+      | aml_investigator         | SNB AML Investigator Test                   |  %AML%                 |
+      | aml_supervisor           | SNB AML Supervisor Test                     |  %AML%                 |
+      | payment_ops_investigator | SNB Payment Operations Investigator         |  %Payment%             |
+      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
+      | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
+      | ssu_investigator         | SSU Investigator Testing                    |  %SSU%                 |
+      | ssu_supervisor           | SSU Supervisor Test User                    |  %SSU%                 |
