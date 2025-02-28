@@ -39,3 +39,4 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | payment_ops_investigator|
       | payment_ops_supervisor  |
       | compliance_investigator |
+      | ssu_investigator        |

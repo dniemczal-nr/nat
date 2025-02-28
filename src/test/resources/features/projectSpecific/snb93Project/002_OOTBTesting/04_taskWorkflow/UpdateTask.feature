@@ -33,9 +33,10 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user                    | actionUser                                   |
-      | aml_investigator        | SNB AML Investigator Test                    |
-      | aml_supervisor          | SNB AML Supervisor Test                      |
-      | payment_ops_investigator| SNB Payment Operations Investigator Test     |
-      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |
-      | compliance_investigator  | SNB Compliance Investigator Test User       |
+      | user                     | actionUser                                   |
+      | aml_investigator         | SNB AML Investigator Test                    |
+      | aml_supervisor           | SNB AML Supervisor Test                      |
+      | payment_ops_investigator | SNB Payment Operations Investigator Test     |
+      | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User  |
+      | compliance_investigator  | SNB Compliance Investigator Test User        |
+      | ssu_investigator         | SSU Investigator Testing                     |
