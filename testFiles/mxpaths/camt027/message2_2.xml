@@ -41,57 +41,43 @@
             <Assgnmt>
                 <Id>ID001</Id>
                 <Assgnr>
-                    <Agt>
-                        <FinInstnId>
-                            <Nm>assigner_name /Assgnmt/Assgnr/Agt/FinInstnId/Nm</Nm>
-                            <PstlAdr/>
-                            <Othr>
-                                <Id>Some id</Id>
-                            </Othr>
-                        </FinInstnId>
-                        <BrnchId>
-                            <Nm>assigner_name /Assgnmt/Assgnr/Agt/BrnchId/Nm</Nm>
-                        </BrnchId>
-                    </Agt>
+                    <Pty>
+                        <Nm>cree Vlad</Nm>
+                        <CtctDtls>
+                            <Nm>creditor_name Vladdy</Nm>
+                        </CtctDtls>
+                    </Pty>
                 </Assgnr>
                 <Assgne>
-                    <Agt>
-                        <FinInstnId>
-                            <Nm>assignee_name /Assgnmt/Assgne/Agt/FinInstnId/Nm</Nm>
-                            <PstlAdr/>
-                            <Othr>
-                                <Id>Some id</Id>
-                            </Othr>
-                        </FinInstnId>
-                        <BrnchId>
-                            <Nm>assignee_name /Assgnmt/Assgne/Agt/BrnchId/Nm</Nm>
-                        </BrnchId>
-                    </Agt>
+                    <Pty>
+                        <Nm>cree Vlad</Nm>
+                        <CtctDtls>
+                            <Nm>creditor_name Vladdy</Nm>
+                        </CtctDtls>
+                    </Pty>
                 </Assgne>
                 <CreDtTm>2024-03-15T14:30:00</CreDtTm>
             </Assgnmt>
             <Case>
                 <Id>CS123456789</Id>
                 <Cretr>
-                    <Pty>
-                        <Nm>creditor_name /Case/Cretr/Pty/Nm</Nm>
-                        <CtctDtls>
-                            <Nm>creditor_name /Case/Cretr/Pty/CtctDtls/Nm</Nm>
-                        </CtctDtls>
-                    </Pty>
+                    <Agt>
+                        <FinInstnId>
+                            <Nm>original_creditor_agent_name123</Nm>
+                        </FinInstnId>
+                        <BrnchId>
+                            <Nm>original_creditor_agent_name123m</Nm>
+                        </BrnchId>
+                    </Agt>
                 </Cretr>
                 <ReopCaseIndctn>false</ReopCaseIndctn>
             </Case>
             <Undrlyg>
-                <Initn>
+                <IntrBk>
                     <OrgnlGrpInf>
                         <OrgnlMsgId>MSG20240315001</OrgnlMsgId>
                         <OrgnlMsgNmId>camt.054.001.08</OrgnlMsgNmId>
                     </OrgnlGrpInf>
-                    <OrgnlInstdAmt Ccy="EUR">1500.00</OrgnlInstdAmt>
-                    <ReqdExctnDt>
-                        <DtTm>2024-03-18T00:00:00</DtTm>
-                    </ReqdExctnDt>
                     <OrgnlTxRef>
                         <CdtrSchmeId>
                             <Nm>Some yet another name</Nm>
@@ -328,7 +314,7 @@
                             </Agt>
                         </UltmtCdtr>
                     </OrgnlTxRef>
-                </Initn>
+                </IntrBk>
             </Undrlyg>
             <CoverDtls>
                 <MssngCoverInd>true</MssngCoverInd>
