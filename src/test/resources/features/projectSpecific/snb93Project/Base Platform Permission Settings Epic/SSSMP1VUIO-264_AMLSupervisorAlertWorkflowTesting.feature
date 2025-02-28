@@ -11,7 +11,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Preparing Alerts for the Test
+  Scenario Outline: Preparing Reject Requested and Release Requested alerts
     #Supervisor needs 1 alert in "Request Release" and in "Request Reject" status each
     #Once "Release" and "Reject" action will be fully working he will need 2 alerts in those statuses, so please uncomment the lines at the bottom of this scenario
  #1 Searching new alerts as admin
@@ -30,27 +30,86 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
  #2 Perform initial assign action for the alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE        | DROPDOWN FIELD NAME |
+      | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     And I assert that Alert status is "Under Investigation"
- #3 Moving alert to Reject Requested or Release Requested status
+ #3 Moving alert to Reject Requested, Release Requested statuses
     And I select key action type: "<Action>"
     And I add and save comment on the Reason and Comment page staying on the current Alert
     And I see following values in dropdown field
-      | VALUE                | DROPDOWN FIELD NAME |
-      | AML Supervisor Group | GROUP_ID            |
-    And I search and select for "%System%" user in "AML Supervisor Group" group on the Search EIM User Page
+      | VALUE   | DROPDOWN FIELD NAME |
+      | <Group> | GROUP_ID            |
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
     And I assert that Alert status is "<Status>"
 
     Examples:
-      | Alerts | Domain | Action           | Status |
-      | W%     | AML     | Request Reject | Reject Requested |
-      | W%     | AML     | Request Release | Release Requested |
-      #| W%     | AML     | Request Reject | Reject Requested |
-      #| W%     | AML     | Request Release | Release Requested |
+      | Alerts | Domain | Action              | Status                | Group                |
+      | W%     | AML    | Request Reject      | Reject Requested      | AML Supervisor Group |
+      | W%     | AML    | Request Release     | Release Requested     | AML Supervisor Group |
+      #| W%     | AML     | Request Reject | Reject Requested | AML Supervisor Group |
+      #| W%     | AML     | Request Release | Release Requested | AML Supervisor Group |
 
+
+  Scenario Outline: Preparing Information Requested alerts
+   #1 Searching new alerts as admin
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "<Alerts>" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "<Domain>" value
+    And I filter results by "Status" column with "New" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+ #2 Perform initial assign action for the alert
+    And I select key action type: "Assign"
+    And I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | AML Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    And I assert that Alert status is "Under Investigation"
+ #3 Moving alerts to Information Requested statuses
+    And I hove over Key Actions button
+    And I select key action type: "<Action>"
+    And I select value: "No" from dropdown list with name: "SEND_EMAIL_FLAG"
+    And I add and save comment on the Reason and Comment page staying on the current Alert
+    And I search and select for "%System%" user in "<Group>" group on the Search EIM User Page
+    And I assert that Alert status is "<Status>"
+
+    Examples:
+      | Alerts | Domain | Action              | Status                | Group                |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group     |
+      | W%     | AML    | Request Information | Information Requested | Query Team Group     |
+
+
+
+  Scenario: Preparing No Response alert
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "W%" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "Information Requested" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I hove over Key Actions button
+    And I select key action type: "No Response"
+    And I add and save comment on the Reason and Comment page
+    And I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | AML Investigator Group | GROUP_ID            |
+    And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
+    And I assert that Alert status is "No Response"
 
 
   Scenario Outline: Verify if AML Supervisor can perform Assign action from the New and any other statuses
@@ -70,7 +129,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
  #2 Checking Assign action on the New alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE       | DROPDOWN FIELD NAME |
+      | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -79,7 +138,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
   #3 Checking Assign action on the Under Investigation alert
     And I select key action type: "Assign"
     And I see following values in dropdown field
-      | VALUE       | DROPDOWN FIELD NAME |
+      | VALUE                  | DROPDOWN FIELD NAME |
       | AML Investigator Group | GROUP_ID            |
     And I search and select for "%System%" user in "AML Investigator Group" group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
@@ -121,9 +180,46 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
     And I logout
 
     Examples:
-      | Alerts | Domain | Status           | Action |
-      | W%     | AML     | Reject Requested | Reject  |
-      | W%     | AML     | Release Requested | Release  |
+      | Alerts | Domain | Status            | Action  |
+      | W%     | AML    | Reject Requested  | Reject  |
+      | W%     | AML    | Release Requested | Release |
+
+  Scenario: Verify if AML Supervisor can't see any actions on "Information Requested" and "No Response" alerts
+   #1 Information Requested alert check
+    When I log into NetReveal as "aml_supervisor"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "W%" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "Information Requested" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I assert that Key Action "Assign" is present on Alert Details Page
+    And I assert that Key Action "No Response" is not present on Alert Details Page
+    And I assert that Key Action "Information Received" is not present on Alert Details Page
+    And I assert that Key Action "Compliance Information Received" is not present on Alert Details Page
+    #2 No Response alert check
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I am clearing search criteria on All Alerts Page
+    And I reset result view on All Alerts Page
+    And I am searching for alert with ID "W%" on all alerts page
+    And I filter results by "Type/Sub-Type" column with "AML" value
+    And I filter results by "Status" column with "No Response" value
+    And I select the first not locked Wlm Alert on the All Alerts Page
+    And I wait here for: "5" seconds
+    And I assert that Key Action "Assign" is present on Alert Details Page
+    And I assert that Key Action "Request Reject" is not present on Alert Details Page
+    And I assert that Key Action "Request Information" is not present on Alert Details Page
+    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
+    And I assert that Key Action "Request Release" is not present on Alert Details Page
+
 
   #Scenario Outline: Verify if AML Supervisor can perform Reject and Release actions
   #This below can be uncommented and modified once https://netreveal.atlassian.net/browse/SSSMP1VUIO-1061 is done
