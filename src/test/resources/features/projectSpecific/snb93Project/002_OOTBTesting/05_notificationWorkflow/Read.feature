@@ -26,3 +26,4 @@ Feature:  Permissions - 181 - Notifications - Read
       | payment_ops_investigator|
       | payment_ops_supervisor  |
       | compliance_investigator |
+      | ssu_investigator        |
