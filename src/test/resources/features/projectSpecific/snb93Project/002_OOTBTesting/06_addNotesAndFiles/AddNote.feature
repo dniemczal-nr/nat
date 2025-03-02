@@ -36,3 +36,4 @@ Feature:  OOTB - Notes and Files - Add Note
       | payment_ops_supervisor    | Payment Operations    |
       | compliance_investigator   | Compliance            |
       | ssu_investigator          | SSU                   |
+      | ssu_supervisor            | SSU                   |

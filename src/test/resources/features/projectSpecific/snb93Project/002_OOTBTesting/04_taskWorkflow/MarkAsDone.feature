@@ -37,3 +37,4 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
       | payment_ops_supervisor  |
       | compliance_investigator |
       | ssu_investigator        |
+      | ssu_supervisor          |

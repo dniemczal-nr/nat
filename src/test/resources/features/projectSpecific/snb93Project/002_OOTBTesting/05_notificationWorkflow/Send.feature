@@ -36,3 +36,4 @@ Feature:  Permissions - 180 - Notifications - Send
       | payment_ops_supervisor   | SNB Payment Operations Supervisor Test User |  %Payment%             |
       | compliance_investigator  | SNB Compliance Investigator Test User       |  %Compliance%          |
       | ssu_investigator         | SSU Investigator Testing                    |  %SSU%                 |
+      | ssu_supervisor           | SSU Supervisor Test User                    |  %SSU%                 |

@@ -34,6 +34,7 @@ Feature: SSSMP1VUIO-262-Payment Ops Supervisor Alert Workflow permissions
     And I assert that Key Action "Request Reject" is not present on Alert Details Page
     And I assert that Key Action "Request Release" is not present on Alert Details Page
     And I assert that Key Action "Request Information" is not present on Alert Details Page
+    And I assert that Key Action "Request Escalation" is not present on Alert Details Page
 
     Examples:
       | users                  | Alerts    |  Domain                |
