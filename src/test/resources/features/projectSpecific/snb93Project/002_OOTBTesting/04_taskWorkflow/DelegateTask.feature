@@ -49,3 +49,4 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | payment_ops_supervisor  |
       | compliance_investigator |
       | ssu_investigator        |
+      | ssu_supervisor          |
