@@ -14,7 +14,7 @@
                                     </xs:restriction>
                                 </xs:simpleType>
                             </xs:element>
-                            <xs:element name="CutOff" minOccurs="1" maxOccurs="1">
+                            <xs:element name="CutOff" minOccurs="0" maxOccurs="1">
                                 <xs:simpleType>
                                     <xs:restriction base="xs:string">
                                         <xs:pattern value="\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}"/>
