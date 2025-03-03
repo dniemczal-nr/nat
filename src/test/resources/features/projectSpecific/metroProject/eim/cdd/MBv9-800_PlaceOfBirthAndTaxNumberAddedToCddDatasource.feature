@@ -31,7 +31,7 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for customer with id "<customerId>" and incremented number on Customers Page
+    And I am searching for customer from message "<messageName>" with incremented number on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "CDD Risk" tab on Customer Details Page
     Then I assert that value "Morocco" was triggered for check name "Country Risk" in Score Contributions on Customer Details Page
@@ -39,5 +39,5 @@ Feature: Test: Place of Birth and Tax Number added to CDD Datasource
     And I logout
 
     Examples:
-      | user  | customerId  | messageName       |
-      | admin | TA_MBv9_800 | Test_MBv9_800.txt |
+      | user  | messageName       |
+      | admin | Test_MBv9_800.txt |
