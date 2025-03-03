@@ -17,9 +17,6 @@ Feature: Regression testing CDD
   Background:
     Given I open NetReveal Environment
 
-    # To Do:
-   # - changing customer id
-
   @MetroBaseRegression_CDD_Action
   Scenario Outline: Confirmation that configuration is loaded correctly - Processing model
     When I log into NetReveal as "<user>"

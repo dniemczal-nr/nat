@@ -592,7 +592,6 @@ public class TestDataHandler {
         Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
         Matcher matcher = pattern.matcher(fileContent);
         if (matcher.find()) {
-            System.out.println(matcher.group(1));
             return matcher.group(1);
         } else {
             return null;

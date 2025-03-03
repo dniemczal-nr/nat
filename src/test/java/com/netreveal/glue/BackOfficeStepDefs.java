@@ -332,12 +332,12 @@ public class BackOfficeStepDefs {
         assertThat(customerDetailsPage.isPartyWithIdAndRiskLinkedToTheCustomer(connPartyId, connPartyRisk)).isTrue();
     }
 
-    @Then("I assert that party with id: {string} and incremented number and risk: {string} is linked to the customer "
-            + "on Customer Details Page")
-    public void iAssertThatPartyWithIdAndIncrementedNumberAndRiskIsLinkedToTheCustomerOnCustomerDetailsPage(
-            String customerId, String connPartyRisk) {
+    @Then("I assert that party with id from message: {string} and incremented number and risk: {string} is linked "
+            + "to the customer on Customer Details Page")
+    public void iAssertThatPartyWithIdFromMessageAndIncrementedNumberAndRiskIsLinkedToTheCustomerOnCustomerDetailsPage(
+            String fileName, String connPartyRisk) throws IOException {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        String connPartyId = customerId + "-" + scenarioDataContainer.getValue("incrementedNumber") + "_CONN";
+        String connPartyId = testDataHandler.getCustomerIdFromMessageData(fileName) + "_CONN";
         assertThat(customerDetailsPage.isPartyWithIdAndRiskLinkedToTheCustomer(connPartyId, connPartyRisk)).isTrue();
     }
 
