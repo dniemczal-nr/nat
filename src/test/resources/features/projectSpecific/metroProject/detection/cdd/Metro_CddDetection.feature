@@ -8,14 +8,16 @@ Feature: Test for CDD detection
 
   # TODO:
   # Test data:
-    # 1. Real time message: Customer prospect
     # 2. Batch: Customer retail - overwriting RT data
   # - Validation of check name text
+  # - Dimension - adding validation of this to risk model method
   # - GenAI -  analyse risk model and configuration
+
+  # RT Message
 
   @DataLoading_CDD_Detection
     @DataLoading_CDD_Detection_Realtime
-    @Metro_CDD_Detection_Action
+    @Metro_CDD_Detection_Realtime
   Scenario Outline: Loading data for detection CDD - RealTime
     When I am changing customer id in xml message for incrementing one in file "<fileName>"
     When I send xml RT messages via REST API from file "<fileName>" and store Response Info
@@ -25,18 +27,31 @@ Feature: Test for CDD detection
       | CddDetection.txt |
 
   @Metro_Detection_CDD_Action
+  @DataLoading_CDD_Detection_Realtime
   Scenario: Preparing CddDetection.csv file - incrementing customer id
     When I am changing customer id in cdd detection file for incrementing one in directory
 
-  @Metro_Detection_CDD_Validation
+  @Metro_Detection_CDD_Validation_Realtime
   Scenario: Check if customer was hitted under correct check and contribution
     Then I check CDD detection using CddDetection.csv file
+
+  @Metro_Detection_CDD_Validation_Realtime
+  @RiskModelValidation
+  Scenario: Check if Risk was scored properly
+    Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
+
+  @Metro_Detection_CDD_Validation_Realtime
+  @AlertGenerationValidation
+  Scenario: Check alert generation
+    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from CddDetection.csv file
+
+    # Batch
 
     @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_Detection
     @DataLoading_CDD_Detection
     @DataLoading_CDD_Detection_Batch
-      @Metro_CDD_Detection_Action
+      @Metro_CDD_Detection_Action_Batch
   Scenario Outline: Loading data for detection CDD - Batch
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
@@ -62,18 +77,16 @@ Feature: Test for CDD detection
       | directory     |
       | detection/cdd |
 
-  @Metro_Detection_CDD_Validation
-  @test2
+  @Metro_Detection_CDD_Validation_Batch
   Scenario: Check if customer was hitted under correct check and contribution
     Then I check CDD detection using CddDetection.csv file
 
-
-  @Metro_Detection_CDD_Validation
+  @Metro_Detection_CDD_Validation_Batch
   @RiskModelValidation
   Scenario: Check if Risk was scored properly
     Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
 
-  @Metro_Detection_CDD_Validation
+  @Metro_Detection_CDD_Validation_Batch
   @AlertGenerationValidation
   Scenario: Check alert generation
     Then I check if generation of CDD alerts is in accordance with Risk Model for customers from CddDetection.csv file
