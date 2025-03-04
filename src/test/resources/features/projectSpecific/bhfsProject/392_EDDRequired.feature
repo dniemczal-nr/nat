@@ -17,11 +17,11 @@ Feature: Project Specific - 392 - EDD - EDD Required
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     When I am providing and submitting a search criteria on All Alerts:
-      | field                | value           |
-      | Created Between/From | 01/01/2020      |
-      | Active/Inactive      | Active          |
-      | Type/Sub-Type        | CDD - ODD       |
-      | Status               | EDD Recommended |
+      | field                | value                     |
+      | Created Between/From | 01/01/2020                |
+      | Active/Inactive      | Active                    |
+      | Type/Sub-Type        | CDD - Customer Acceptance |
+      | Status               | EDD Recommended           |
     And I select the first not locked alert on All Alerts Page
     When I select key action "EDD Required" on Alert Details Page
     And I select user "cdd l3" to whom the Case will be assigned on Case Details Page
