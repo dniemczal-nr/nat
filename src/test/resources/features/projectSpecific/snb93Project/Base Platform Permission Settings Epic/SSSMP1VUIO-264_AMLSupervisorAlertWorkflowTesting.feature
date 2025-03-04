@@ -13,7 +13,7 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
 
   Scenario Outline: Preparing Reject Requested and Release Requested alerts
     #Supervisor needs 1 alert in "Request Release" and in "Request Reject" status each
-    #Once "Release" and "Reject" action will be fully working he will need 2 alerts in those statuses, so please uncomment the lines at the bottom of this scenario
+    #Once "Release" and "Reject" action will be fully working he will need 2 more alerts in those statuses, which can be achieved by adding 2 more examples at the bottom of this scenario
  #1 Searching new alerts as admin
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -48,8 +48,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Alert Workflow permissions
       | Alerts | Domain | Action              | Status                | Group                |
       | W%     | AML    | Request Reject      | Reject Requested      | AML Supervisor Group |
       | W%     | AML    | Request Release     | Release Requested     | AML Supervisor Group |
-      #| W%     | AML     | Request Reject | Reject Requested | AML Supervisor Group |
-      #| W%     | AML     | Request Release | Release Requested | AML Supervisor Group |
 
 
   Scenario Outline: Preparing Information Requested alerts
