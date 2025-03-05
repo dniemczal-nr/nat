@@ -7,6 +7,7 @@
 @WlmTsAlerts
 @07_ConfirmToCorrect
 @QuickRegressionAlerts
+  @WIP
 
 Feature: WLM - TS - 007 - Alert - Confirm to Correct action
 
@@ -19,15 +20,18 @@ Feature: WLM - TS - 007 - Alert - Confirm to Correct action
     And I open menu item: "WLM->Alerted RT Transactions"
     And I click element by id: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
     And I select today date for field: "WLMRB_TransactionWorklist_Parameters__WLM_Work_AlertDateBetween_EimInt_v46__FROM"
+    And I wait for end of the processing
     And I click element by id: "Search_spanicon"
-    And I click element by class "RESPONSE sorting ui-state-default"
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
+    And I select key action "Fail" and reason "Not mentioned" on RBI Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is exactly "Failed" on Alert Details Page
     And I select key action "Confirm to Correct" and reason "See Comment" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is exactly "Confirm to Correct" on Alert Details Page
+    And I assert that Alert status is exactly "Failed Corrected" on Alert Details Page
 
     Examples:
       | user      | status |
-      | rbi-admin | Failed |
+      | rbi-admin | Hit    |

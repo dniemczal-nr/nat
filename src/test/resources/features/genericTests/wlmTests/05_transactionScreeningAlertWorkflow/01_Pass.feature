@@ -23,7 +23,7 @@ Feature: WLM - TS - 001 - Alert - Pass key action
     And I enter value: "<status>" to text field with title: "Consolidated Status"
     And I select the first not locked Transaction on Alerted RT Transactions
     And I select the first not locked "<status>" alert on Alerted RT Transactions
-    And I select key action "Pass" and reason "See Comment" on RBI Alert Details Page
+    And I select key action "Pass" and reason "True Positive" on RBI Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Passed" on Alert Details Page
 

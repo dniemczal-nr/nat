@@ -4,7 +4,7 @@
 @GenerateNewAlerts
 @QuickRegressionAlerts
 
-Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
+Feature: QA Data - Generate Alerts
 
   Background:
     Given I open NetReveal Environment
@@ -69,8 +69,8 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | rbi-admin | HASSAN ALIYANI   |
       | rbi-admin | HASSAN ALIYANI   |
 
-    @WIP
   @GenerateTsAlerts
+
   Scenario Outline: Generate RT JMS Transaction Screening Alert
     When I log into NetReveal as "<users>"
     And I am on Main Menu

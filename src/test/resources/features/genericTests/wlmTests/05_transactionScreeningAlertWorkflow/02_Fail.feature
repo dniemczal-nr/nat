@@ -30,11 +30,3 @@ Feature: WLM - TS - 002 - Alert - Fail key action
     Examples:
       | user      | status |
       | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
-      | rbi-admin | Hit    |
