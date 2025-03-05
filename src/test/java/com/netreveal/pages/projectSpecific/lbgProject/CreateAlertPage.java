@@ -40,7 +40,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement dropdown_orgnization_unit;
 
 		@FindBy(name = "GROUP_ID")
-		public static WebElement dropdown_group_ID;
+		public static WebElement dropdownGroupId;
 
 		@FindBy(name = "AL_DOM_REP_REASON_CODE_PARENT")
 		public static WebElement dropdownAlertCategory;
@@ -89,7 +89,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement btn_QuickCreateManualSARAlert;
 
 		@FindBy(id = "Search_spanicon")
-		public static WebElement button_Search;
+		public static WebElement buttonSearch;
 
 		//Label Related Objects
 		@FindBy(className = "pairLeft")

@@ -146,7 +146,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement button_View_Full_Details;
 
 	@FindBy(xpath = "//*[@id='back']")
-	public static WebElement button_Back;
+	public static WebElement buttonBack;
 
 	@FindBy(xpath = "//span[text()='+/- Columns']")
 	public static WebElement button_addRemoveColumns;
@@ -164,7 +164,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement imgbuttoon_CreateCaseOnSelectedCustomers;
 
 	@FindBy(xpath = "//a/span/img[@alt='Create Alert on selected customer(s)']")
-	public static WebElement imgbutton_CreateAlertOnSelectCustomers;
+	public static WebElement imgButtonCreateAlertOnSelectCustomers;
 
 	@FindBy(xpath = "//span/img[@alt='Link selected customer(s) to the current case']")
 	public static WebElement imgbuttoon_LinkSelectedCustomersToCurrentCase;
@@ -242,7 +242,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement link_EmployeeFlag;
 
 	@FindBy(xpath = "//*[text()='Content']")
-	public static WebElement link_Content;
+	public static WebElement linkContent;
 
 	@FindBy(xpath = "//li[a='Disclosures']/a")
 	public static WebElement link_Disclosures;
@@ -255,20 +255,20 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 // public static static By Btn_AddPassport_Save=By.id("EIM_AddPassport_2EIM_CreateAssociatedInfoStep2_141_spanicon");
 
 	@FindBy(xpath = "//a[@title='Add Address']")
-	public static WebElement Btn_AddAddress;
+	public static WebElement buttonAddAddress;
 
 	// public static static By Btn_AddAddress_Save=By.xpath("//a[@title='Save']//span");
 	@FindBy(xpath = "//span[text()='Copy']")
-	public static WebElement btn_Copy;
+	public static WebElement buttonCopy;
 
 	@FindBy(xpath = "//a[@id='LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddPhoneNoItem_1EIM_AssocInfo_AddInfoItem_17']")
 	public static WebElement Button_addPhoneNumber;
 
 	@FindBy(xpath = "//span[@class='ab-icon ab-icon-arrow-left']")
-	public static WebElement back_Arrow;
+	public static WebElement backArrow;
 
 	@FindBy(xpath = "//a[text()='Subjects']")
-	public static WebElement Subject;
+	public static WebElement subject;
 
 	@FindBy(id = "ab-notification-description")
 	public static WebElement errorMsg;
@@ -277,25 +277,25 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement btn_NextPage;
 
 	@FindBy(xpath = "//div[contains(@id,'Passport')]//a[@title='Save']")
-	public static WebElement btn_PassportSave;
+	public static WebElement buttonPassportSave;
 
 	@FindBy(xpath = "//div[contains(@id,'OtherSt')]//a[@title='Save']")
-	public static WebElement btn_OtherStandardSave;
+	public static WebElement buttonOtherStandardSave;
 
 	@FindBy(xpath = "//a[text()='Associated Information']")
 	public static WebElement tabAssociatedInformation;
 
 	@FindBy(xpath = "//a[text()='Biographical Summary']")
-	public static WebElement tab_BiographicalSummary;
+	public static WebElement tabBiographicalSummary;
 
 	@FindBy(xpath = "//div[@id='dAddresses']//div//a")
 	public static WebElement Address_treeView;
 
 	@FindBy(xpath = "//div[contains(@id,'AssociatedInformation')]//a[@title='Save']")
-	public static WebElement edit_Save;
+	public static WebElement editSave;
 
 	@FindBy(xpath = "//div[@id='dAddresses']//img")
-	public static WebElement edit_Address;
+	public static WebElement editAddress;
 
 	@FindBy(xpath = "//input[@name='ADDRESSLINE1']")
 	public static WebElement edit_line1;
@@ -304,20 +304,20 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement edit_Type;
 
 	@FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']//option[@selected]")
-	public static WebElement edit_typeSelected;
+	public static WebElement editTypeSelected;
 
 	@FindBy(xpath = "//select[@name='CURRENTADDRESS']//option[@selected]")
-	public static WebElement edit_CurrentAddressSelected;
+	public static WebElement editCurrentAddressSelected;
 
 	@FindBy(xpath = "//span[text()=\"Delete\"]")
-	public static WebElement edit_Delete;
+	public static WebElement editDelete;
 
 	@FindBy(xpath = "//div[@id='dEmail Addresses']//img")
-	public static WebElement edit_Email;
+	public static WebElement editEmail;
 
 	// public static static By Email_Save=By.xpath("//div[contains(@id,'NewAssociatedInformationEmail')]//span[text()=\"Save\"]");
 	@FindBy(xpath = "//div[@id='dPhones']//img")
-	public static WebElement Edit_phone;
+	public static WebElement editPhone;
 
 	@FindBy(xpath = "//a[@id='popup_LBG_EIM_AssocInfo_PhoneNodebranch0__LBG_EIM_NODETITLE__LBG_EIM_EditAssociatedInformationPhoneNumber_4']")
 	public static WebElement Edit_Number;
@@ -335,13 +335,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement disclosurestep4;
 
 	@FindBy(xpath = "//span[@class='cs-icon cs-icon-delete']|//button[@title='Close']")
-	public static WebElement link_Close;
+	public static WebElement linkClose;
 
 	@FindBy(xpath = "//span[text()=\"Email Address\"]")
 	public static WebElement link_AddEmail;
 
 	@FindBy(xpath = "//span[text()='Other (Standard)']")
-	public static WebElement link_AddOtherStandard;
+	public static WebElement linkAddOtherStandard;
 
 	@FindBy(xpath = "//span[text()='Other Identification']")
 	public static WebElement link_AddOtherIdentification;
@@ -350,13 +350,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement link_AddPassport;
 
 	@FindBy(id = "LBG_EIM_AssocInfo_TreeViewEIM_AssocInfo_AddInfoItem_11_spanicon")
-	public static WebElement img_AddItem;
+	public static WebElement imgAddItem;
 
 	@FindBy(xpath = "//div[@id='dOther Identification']//img")
 	public static WebElement img_OtherIdentification;
 
 	@FindBy(xpath = "//a[contains(@id,'EditPassport')]")
-	public static WebElement img_EditPassPort;
+	public static WebElement imgEditPassport;
 
 	@FindBy(xpath = "//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]")
 	public static WebElement list_CustomersName;
@@ -368,10 +368,10 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement treeView_Passport;
 
 	@FindBy(xpath = "//input[@name='ADDRESSLINE1']")
-	public static WebElement input_AddAddress_line1;
+	public static WebElement inputAddressLine1;
 
 	@FindBy(xpath = "//input[@name='ADDRESSLINE2']")
-	public static WebElement input_AddAddress_line2;
+	public static WebElement inputAddressLine2;
 
 	@FindBy(xpath = "//input[@name='ADDRESSLINE3']")
 	public static WebElement input_AddAddress_line3;
@@ -392,7 +392,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement input_To;
 
 	@FindBy(xpath = "//input[@name='EMAIL']")
-	public static WebElement input_Email;
+	public static WebElement inputEmail;
 
 	@FindBy(xpath = "//input[contains(@id,'Value')]")
 	public static WebElement input_InformationValue; // updated on 24/08/2022
@@ -425,16 +425,16 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement input_SettlementDateTo;
 
 	@FindBy(xpath = "//select[@name='COUNTRYOFISSUE']")
-	public static WebElement dropdown_CountryIssue;
+	public static WebElement dropdownCountryOfIssue;
 
 	@FindBy(xpath = "//select[@name='CONSENT']")
 	public static WebElement dropdown_Consent;
 
 	@FindBy(xpath = "//select[@name='ADDRESS_TYPE_CODE']")
-	public static WebElement dropdown_AddAddress_Type;
+	public static WebElement dropdownAddAddressType;
 
 	@FindBy(xpath = "//select[@name='CURRENTADDRESS']")
-	public static WebElement dropdown_CurrentAddress;
+	public static WebElement dropdownCurrentAddress;
 
 	@FindBy(xpath = "//select[@name='CURRENT_EMAIL_FLAG']")
 	public static WebElement dropdown_CurrentAddressEmail;
@@ -443,13 +443,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement dropdown_EmailType;
 
 	@FindBy(xpath = "//select[@name='STYPE']")
-	public static WebElement dropdown_InformationType;
+	public static WebElement dropdownInformationType;
 
 	@FindBy(xpath = "//select[@name='ID_TYPE']")
 	public static WebElement dropdown_IdType;
 
 	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]//option[@selected='selected']")
-	public static WebElement edit_ddn_CountryOfIssueSelected;
+	public static WebElement editDropdownCountryOfIssueSelected;
 
 	@FindBy(xpath = "//select[@id='LBG_EIM_NewAssociatedInformationPhoneNumber_2__BUSINESSUSE']")
 	public static WebElement dropdown_Num_perBus;
@@ -458,7 +458,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement dropdown_edit_perBus;
 
 	@FindBy(xpath = "//select[@name='PHONETYPE']")
-	public static WebElement dropdown_Edit_NumberType;
+	public static WebElement dropdownEditNumberType;
 
 	@FindBy(xpath = "//select[@id='LBG_EIM_ChangeCustomerToCustomerAssociation__RELATED_AS']")
 	public static WebElement dropdown_relatedas;
@@ -467,13 +467,13 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement PersonalorBusiness_Selected;
 
 	@FindBy(xpath = "//select[@name='PHONETYPE']//option[@selected]")
-	public static WebElement Numtype_Selected;
+	public static WebElement numberTypeSelected;
 
 	@FindBy(xpath = "//label[text()='Nationality']//parent::span//following-sibling::span//span")
-	public static WebElement label_Nationality;
+	public static WebElement labelNationality;
 
 	@FindBy(xpath = "//label[text()='Select All']")
-	public static WebElement checkbox_CustomerAll;
+	public static WebElement checkboxCustomerAll;
 
 	@FindBy(xpath = "/html[1]/body[1]/table[1]/tbody[1]/tr[3]/td[1]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/form[1]/div[1]/div[4]/table[1]/tbody[1]/tr[1]/td[4]/a[1]")
 	public static WebElement Table_cust1;
@@ -483,25 +483,22 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 
 	// Updated on 02/09/2022
 	@FindBy(xpath = "//span[text()='Driving License']")
-	public static WebElement Button_addDrivingLicence;
+	public static WebElement buttonAddDrivingLicense;
 
 	@FindBy(xpath = "//a[@title='Cancel']")
-	public static WebElement btn_cancel;
-
-	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]")
-	public static WebElement dropdown_CountryofIssue;
+	public static WebElement buttonCancel;
 
 	@FindBy(xpath = "//input[@name='NUMBERID']")
-	public static WebElement input_DLnumber;
+	public static WebElement inputDrivingLicenseNumber;
 
 	@FindBy(xpath = "(//a[contains(@id,'EditOtherStd')]//img)[1]")
-	public static WebElement Edit_OtherStd;
+	public static WebElement editOtherStd;
 
 	@FindBy(xpath = "//div[@id='dOther - Standard']//a")
 	public static WebElement treeView_OtherStd;
 
 	@FindBy(xpath = "//div[@id='dDriving Licenses']//img")
-	public static WebElement Edit_DrivingLicence;
+	public static WebElement editDrivingLicense;
 
 	@FindBy(xpath = "//div[@id='dDriving Licenses']//div//a")
 	public static WebElement DLTreeView;
@@ -510,30 +507,30 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement input_VAT_NUMBER;
 
 	@FindBy(xpath = "//td[contains(@class,'check')]//label")
-	public static WebElement table_column_checkBox; // xpath modified by BAE
+	public static WebElement tableColumnCheckBox; // xpath modified by BAE
 
 	public static By tableColumnCheckbox1 = By.xpath("//td[contains(@class,'check')]//label");
 
 	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
-	public static WebElement tablecell_CutomerName;
+	public static WebElement tableCellCustomerName;
 
 	@FindBy(xpath = "(//*[text()='Save'])[2]")
-	public static WebElement edit_Save1;
+	public static WebElement editSave1;
 
 	@FindBy(xpath = "(//*[text()='Save'])[3]")
-	public static WebElement edit_Save2;
+	public static WebElement editSave2;
 
 	@FindBy(xpath = "//span[contains(@id,'SaveAssociatedInformationPhone')] | //span[contains(@id,'_CreateAssociatedInfoStep2')]")
 	public static WebElement edit_PhoneSave;
 
 	@FindBy(xpath = "//select[contains(@name,'COUNTRY')]")
-	public static WebElement dropdown_Nationality;
+	public static WebElement dropdownNationality;
 
 	@FindBy(xpath = "//span[text()='Entities']//img")
-	public static WebElement Tab_Entities;
+	public static WebElement tabEntities;
 
 	@FindBy(xpath = "//a[text()='Current Alerts']")
-	public static WebElement Tab_Current_Alerts;
+	public static WebElement tabCurrentAlerts;
 
 	@FindBy(xpath = "//span[text()='CB Transactions']")
 	public static WebElement Tab_CBTransaction;
@@ -542,7 +539,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement tabAlerts;
 
 	@FindBy(xpath = "//a[text()='Cases *']")
-	public static WebElement Tab_Cases;
+	public static WebElement tabCases;
 
 	@FindBy(xpath = "//a[text()='Trades']")
 	public static WebElement Tab_Trades;
@@ -785,7 +782,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement caseTab;
 
 		@FindBy(xpath = "//img[@alt='Create a new case on Associated Party']")
-		public static WebElement createCaseAP;
+		public static WebElement createCaseAp;
 
 		@FindBy(xpath = "//img[@alt='Create a new case on counterparty']")
 		public static WebElement createCaseCP;

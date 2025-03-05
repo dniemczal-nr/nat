@@ -158,7 +158,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "Close as Non Suspicious"
-    And Fill the mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
+    And Fill mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
     And Navigate to Alert details
     And Logout
     Given User logs into Netreveal Application"<UserName3>"
@@ -167,12 +167,12 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by Alert ID ""
     And Open Alert
     And Click key action "QA Review"
-    And Fill the mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
+    And Fill mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
     And Navigate to Alert details
     Then Verify whether "Alert QA: Key Actions" is present
     And Verify whether "Close" is present
     When Click key action "Reopen"
-    And Fill the mandatory action comment fields and click on save "Additional Information Received", "Reopen", ""
+    And Fill mandatory action comment fields and click on save "Additional Information Received", "Reopen", ""
     Then Verify whether "Triage: Key Actions" is present
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
@@ -516,9 +516,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC01_Add note to Non-consent Inactive Cases for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -530,9 +530,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC54-Add note to Non-consent Inactive Cases for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -544,9 +544,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC53-TMENDURE-16450-Add note to Non-consent Inactive Cases for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -558,9 +558,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC52-TMENDURE-16450-Add note to Non-consent Inactive Cases for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -572,9 +572,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC51-TMENDURE-16450-Add note to Non-consent Inactive Cases for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -586,9 +586,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC50-TMENDURE-16450-Add note to Non-consent Inactive Cases for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -600,9 +600,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC48-TMENDURE-16450-Add note to Non-consent Active Cases for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -614,9 +614,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC54-Add note to Non-consent Inactive Cases for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -628,9 +628,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC53-TMENDURE-16450-Add note to Non-consent Inactive Cases for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -642,9 +642,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC52-TMENDURE-16450-Add note to Non-consent Inactive Cases for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -656,9 +656,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC51-TMENDURE-16450-Add note to Non-consent Inactive Cases for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -670,9 +670,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC50-TMENDURE-16450-Add note to Non-consent Inactive Cases for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -852,9 +852,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC27-TMENDURE-16450-Add note to Consent Inactive Cases for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -866,9 +866,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC26-TMENDURE-16450-Add note to Consent-pre Event Inactive Cases for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -880,9 +880,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC25-TMENDURE-16450-Add note to Consent Inactive Cases for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -894,9 +894,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC24-TMENDURE-16450-Add note to Consent Inactive Cases for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -908,9 +908,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC23-TMENDURE-16450-Add note to Consent Inactive Cases for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -922,9 +922,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC22-TMENDURE-16450-Add note to Consent Inactive Cases for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -936,9 +936,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC20-TMENDURE-16450-Add note to Consent Active Cases for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -950,9 +950,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC19-TMENDURE-16450-Add note to Consent Active Cases for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -964,9 +964,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC18-TMENDURE-16450-Add note to Consent Active Cases for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -978,9 +978,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC17-TMENDURE-16450-Add note to Consent Active Cases for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -992,9 +992,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC16-TMENDURE-16450-Add note to Consent Active Cases for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1006,9 +1006,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC15-TMENDURE-16450-Add note to Consent Active Cases for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsentPreEvent
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent pre event
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1190,9 +1190,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC50-TMENDURE-15118-QA user with Case status Order Received-Reported and Closed add document
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1289,9 +1289,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC42-TMENDURE-15118-TM user with Case status Order Received-Reported and Closed add note
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1303,9 +1303,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC41-TMENDURE-15118-TM user with Case status DAML Granted Reported and Closed add note
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1318,9 +1318,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC40-TMENDURE-15118-TM user with Case status Order Received-Reported and Closed add document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1333,9 +1333,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC39-TMENDURE-15118-TM user with Case status DAML Granted Reported and Closed add document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1404,9 +1404,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC32-TMENDURE-15118-TL user with Case status Order Received-Reported and Closed add note
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1419,9 +1419,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC30-TMENDURE-15118-TL user with Case status Order Received-Reported and Closed add document
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1433,9 +1433,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC29-TMENDURE-15118-TL user with Case status DAML Granted Reported and Closed add document
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1475,9 +1475,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC24-TMENDURE-15118-Consent TL UK Add Note to Inactive Case
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1489,9 +1489,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC23-TMENDURE-15118-Consent TL UK Add Document to Inactive Case
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1531,9 +1531,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC20-TMENDURE-15118-Consent TL UK Add Note to Case
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1545,9 +1545,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC19-TMENDURE-15118-Consent TL UK Add Document to Case
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1588,9 +1588,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC14-TMENDURE-15118-L2 user with Case status Order Received-Reported and Closed add document
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1602,9 +1602,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC13-TMENDURE-15118-L2 user with Case status DAML Granted Reported and Closed add document
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1644,9 +1644,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC08-TMENDURE-15118-Consent L2 UK Add Note to Inactive Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1658,9 +1658,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC07-TMENDURE-15118-Consent L2 UK Add Document to Inactive Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1700,9 +1700,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC04-TMENDURE-15118-Consent L2 UK Add Note to Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddNoteAndVerify "<AddNoteText>"
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add note and verify "<AddNoteText>"
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1714,9 +1714,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC01-TMENDURE-15118-Consent L2 UK Add Document
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
-    And AddDocumentToCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
+    And Add document to case
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1728,13 +1728,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC74_Add a case of Case Type =AML-Suspicious Activity to an Alert with no Consent through  Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1745,13 +1745,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC73_Add a case of Case Type =AML-Suspicious Activity to an Alert with Consent=Consent -Pre Event through  Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1762,13 +1762,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC72_Add a case of Case Type =AML-Suspicious Activity to an Alert with Consent=Consent  through  Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1779,13 +1779,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC71_Add a case of Case Type =AML-Manual SAR to an Alert with no Consent through  Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsent
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1796,13 +1796,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC70_Add a case of Case Type =AML-Manual SAR to an Alert with Consent=Consent -Pre Event through  Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1813,13 +1813,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC69_Add a case of Case Type =AML-Manual SAR to an Alert with Consent=Consent  through Link to Current Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCase
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent
     And Link Alert to current case "<SuccessMessage>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1834,7 +1834,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
     And Link my Alerts to existing case consent "<CaseID>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     #Ensure CaseID should be Consent case.
@@ -1849,7 +1849,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link my Alerts to existing case consent "<CaseID>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     #Ensure CaseID should be NON Consent case.
@@ -1864,7 +1864,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent
     And Link my Alerts to existing case consent "<CaseID>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     #Ensure CaseID should be NON Consent case.
@@ -1879,7 +1879,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
     And Link my Alerts to existing case consent "<CaseID>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     #Ensure CaseID should be Consent case.
@@ -1894,7 +1894,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link my Alerts to existing case consent "<CaseID>"
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     #Ensure CaseID should be NON Consent case.
@@ -1910,7 +1910,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link Alert to new case
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1924,7 +1924,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent
     And Link Alert to new case
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1938,7 +1938,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert
     And Link Alert to new case
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1952,7 +1952,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent pre event
     And Link Alert to new case
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -1966,7 +1966,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
     And Open Alert consent
     And Link Alert to new case
-    And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
+    And Search case by case ID and verify consent status "<Status>"
     Then Logout
 
     Examples: 
@@ -2082,8 +2082,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC08-TMENDURE-15817-No QA available for status Under Investigation
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2095,8 +2095,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC07-TMENDURE-15817-No QA available for status Disclosure in Progress
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2108,8 +2108,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC-06-TMENDURE-15817- Case in status Reported and Closed
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2121,8 +2121,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC05-TMENDURE-15817-Case in status Order Received- Reported and Closed
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2134,8 +2134,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC04-TMENDURE-15817-Case in status DAML Granted- Reported and Closed
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2147,8 +2147,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC03-TMENDURE-15817-Case in status DAML in Moratorium
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2160,8 +2160,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC01-TMENDURE-15817-Case in status DAML Requested
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
-    And OpenCaseConsents
+    And Search case by type or subtype and status "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
+    And Open case consent
     And VerifyNoQAinKeyActions
     Then Logout
 

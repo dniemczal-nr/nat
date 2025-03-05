@@ -18,12 +18,12 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And RequestCloseCase "<Name>","<Groups>"
+    And Request Close case "<Name>","<Groups>"
     And Logout
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
     #And CloseCase Other User "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
@@ -35,10 +35,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 003_Read Only_Cases_Add Document
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
     And NavigateToContentsAttachedFiles
-    And AddDocumentToCase
+    And Add document to case
     Then Logout
 
     Examples: 
@@ -49,8 +49,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 004_Read Only_Case_Close
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
     #Then CloseCase Other User "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
@@ -63,19 +63,19 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCase
-    Then CaseQAReview Other User
+    And Search case by case ID and verify "<CaseID>"
+    And Open case
+    Then Case QA Review other user
     And Logout
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCaseReadOnly
-    And ReopenCase Other User
+    And Search case by case ID and verify "<CaseID>"
+    And Open case read only
+    And Reopen case other user
     Then Logout
 
     Examples: 
@@ -86,9 +86,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 006_Read Only_Case_Reopen
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    And ReopenCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    And Reopen case other user
     Then Logout
 
     Examples: 
@@ -99,14 +99,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 007_Read Only_Case_Information Received
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then MoveCaseToPendingState
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Move case to Pending state
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
-    And OpenCaseReadOnly
-    Then MoveCaseToPendingToUnderInvestigationStateUsingInfoReceived Other User
+    And Search case by case ID and verify "<CaseID>"
+    And Open case read only
+    Then Move case from Pending to Under Investigation state using Info Received other user
     Then Logout
 
     Examples: 
@@ -117,9 +117,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 008_Read Only_Case_Move To Pending
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then MoveCaseToPendingState Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Move case to Pending state other user
     And Logout
 
     Examples: 
@@ -130,9 +130,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 009_Read Only_Cases_Change Case Type_Sub-Type
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then ChangeCaseTypeAndSubType Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Change case type and subtype other user
     And Logout
 
     Examples: 
@@ -143,9 +143,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 010_Read Only_Cases_Add Associated Party
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then AddAssociatedPartyToCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Add associated party to case other user
     And Logout
 
     Examples: 
@@ -156,9 +156,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 011_Read Only_Case_ Link to Another Case_Single Action
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then LinkCaseFromRelatedCasesTab Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Link case from related cases tab other user
     And Logout
 
     Examples: 
@@ -169,9 +169,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 012_Read Only_Cases_Link Customer (Single Action)
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then LinkCustomerToCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Link customer to case other user
     And Logout
 
     Examples: 
@@ -182,9 +182,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 013_Read Only_Case_ Link to Another Case_Mass Action
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    Then LinkSelectedCaseToCurrentCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select three cases
+    Then Link selected case to current case other user
     And Logout
 
     Examples: 
@@ -241,10 +241,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 018_Read Only_Case_ Send Email
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
     Then NavigateToContentsEmail
-    And SendEmailOther User
+    And Send email other user
     And Logout
 
     Examples: 
@@ -268,9 +268,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 020_Read Only_Case_ Change Relationship_Customer
     Given User logs into Netreveal Application PP ReadOnlyUKUserName   
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"    
-    And OpenCaseReadOnly
-    Then ChangeRelationshipTypeOfCustomer Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"    
+    And Open case read only
+    Then Change relationship type of customer other user
     And Logout
     
     Examples: 
@@ -282,9 +282,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 021_Read Only_Case_ Change Relationship_Employee
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"        
-    And OpenCaseReadOnly
-    Then ChangeRelationshipTypeOfEmployee Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"        
+    And Open case read only
+    Then Change relationship type of employee other user
     And Logout
 
     Examples: 
@@ -338,7 +338,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
     And NavigateToAlertContentsEmail
-    Then SendEmailOther User
+    Then Send email other user
     And Logout
 
     Examples: 
@@ -351,7 +351,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by active status "<CreatedBetween>"
     And Select three Alerts "<AlertID>"
-    Then SendEmailMassAction
+    Then Send email mass action
     And Logout
 
     Examples: 
@@ -425,9 +425,9 @@ Feature: Validate the navigations of Netreveal application
     And Search Alert by active status "<CreatedBetween>"
     And Open Alert read only
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToCurrentAlert Other User
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to current Alert other user
     Then Logout
 
     Examples: 
@@ -587,9 +587,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 045_Read Only_Cases_Link Account to New Case (Single Action)
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then LinkAccountsToCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Link accounts to case other user
     And Logout
 
     Examples: 
@@ -613,9 +613,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 047_Read Only_Cases_Link Employee to New Case (Single Action)
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then LinkEmployeeToCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then Link employee to case other user
     And Logout
 
     Examples: 
@@ -640,15 +640,15 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 050_Read Only_Cases_UnLink Employee (Single Action) Negative_Case Workflow
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link employee to case "<EmployeeID>","<SuccessMessage>"
     And Logout
     Given User logs into Netreveal Application PP ReadOnlyUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCaseReadOnly
-    Then UnLinkEmployeeFromCase Other User
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case read only
+    Then UnLink employee from case other user
     And Logout
 
     Examples: 
@@ -659,9 +659,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 051_Read Only_Case_ Change Relationship_Associated Party
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCreatedBetweenAndVerify "<CreatedBetween>"
-    And OpenCase
-    And ChangeRelationshipTypeOfAssociatedParty Other User
+    And Search case by created between and verify "<CreatedBetween>"
+    And Open case
+    And Change relationship type of associated party other user
     Then Logout
 
     Examples: 

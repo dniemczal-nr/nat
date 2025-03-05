@@ -302,7 +302,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement buttonSearch;
 
     @FindBy(xpath = "//span[text()='Assign']")
-    public static WebElement button_Assign;
+    public static WebElement buttonAssign;
 
     @FindBy(xpath = "//span[text()='Reopen']")
     public static WebElement button_Reopen;
@@ -393,10 +393,10 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement selectCustomerTab;
 
     @FindBy(xpath = "//*[@id='LBG_EIM_CaseEntitiesCardstab' and text()='Cards']")
-    public static WebElement case_Entites_Cards;
+    public static WebElement caseEntitesCards;
 
     @FindBy(xpath = "//img[@alt='Link a card to the case']")
-    public static WebElement img_button_linkCardToCase;
+    public static WebElement imgButtonLinkCardToCase;
 
     public static String actionButton = "//a/*[text()='X']";
     public static String fromToStatusAuditLog = "//td[contains(@class,'FromStatus')]/*[text()='X']//parent::td//parent::tr//td[contains(@class,'ToStatus')]/*[text()='Y']";
@@ -678,13 +678,13 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
     public static WebElement tableCellSelectAlert;
 
     @FindBy(xpath = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]")
-    public static WebElement tabel_cell_customer_ID;
+    public static WebElement tableCellCustomerId;
 
     @FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a")
     public static WebElement table_cell_Account_Id;
 
     @FindBy(xpath = "//td[contains(@class,'SOURCE_TXN_NUM')]/a")
-    public static WebElement table_cell_Transaction_ID;
+    public static WebElement tableCellTransactionId;
 
     @FindBy(xpath = "//span[text()='QA Review']")
     public static WebElement buttonQaReview;
@@ -842,7 +842,7 @@ public class AllAlertsPage extends CommonNetRevealPage<HomePage> {
         public static WebElement linkUserLocked;
 
         @FindBy(xpath = "(//*[contains(@class,'REASON_RAISED_ON_NAME')])[3]")
-        public static WebElement textCounterParty;
+        public static WebElement textCounterparty;
 
 
 

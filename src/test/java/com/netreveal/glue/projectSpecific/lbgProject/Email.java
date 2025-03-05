@@ -15,9 +15,6 @@ import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-
 
 
 public  class Email extends Common{
@@ -68,8 +65,8 @@ public  class Email extends Common{
 			sb.append(line);
 
 			}	
-		System.out.print(Constants.DisclosureId);
-		Assert.assertTrue(sb.toString().contains(Constants.DisclosureId));
+		System.out.print(Constants.disclosureId);
+		Assert.assertTrue(sb.toString().contains(Constants.disclosureId));
 
 
 	}
@@ -114,8 +111,8 @@ public void LaunchMailboxForSendingApprovedDisclosureFile() throws Throwable {
 		sb.append(line);
 
 		}	
-	System.out.print(Constants.DisclosureId);
-	Assert.assertTrue(sb.toString().contains(Constants.DisclosureId));
+	System.out.print(Constants.disclosureId);
+	Assert.assertTrue(sb.toString().contains(Constants.disclosureId));
 
 }
 

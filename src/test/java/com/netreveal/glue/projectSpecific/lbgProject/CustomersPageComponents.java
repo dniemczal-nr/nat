@@ -41,7 +41,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import junit.framework.Assert;
 import com.fasterxml.jackson.databind.JsonNode;
 
-public class CustomersPageComponenets extends Common {
+public class CustomersPageComponents extends Common {
        
     @When("^SearchCustomerByCustomerID \"([^\\\"]*)\"$")
     public void SearchCustomerByCustomerID(String CustomerID) {
@@ -121,10 +121,10 @@ public class CustomersPageComponenets extends Common {
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
             Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
             String branch_name = Element.getText(CustomersPage.link_Branch_Name);
@@ -135,7 +135,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             // Element.click(CustomersPage.button_Back, "Back");
             Element.waitFor(2000);
             break;
@@ -162,10 +162,10 @@ public class CustomersPageComponenets extends Common {
         Element.enterText(CustomersPage.input_Relationship_Manager, "Relationship Manager", Relationship_Manager);
         Element.click(CustomersPage.buttonSearch, "Search");
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             search_table_rowss.get(i).click();
             Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
             String rel_manager_name = Element.getText(CustomersPage.link_RelationshipManagerName);
@@ -175,8 +175,8 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
-            Element.click(CustomersPage.button_Back, "Back"); // uncommented by BAE
+            Element.click(CustomersPage.buttonBack, "Back");
+            Element.click(CustomersPage.buttonBack, "Back"); // uncommented by BAE
             break;
         }
         if (tax == true) {
@@ -204,10 +204,10 @@ public class CustomersPageComponenets extends Common {
         Element.waitForProcessingPopup();
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = false;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
             Element.waitForProcessingPopup();
             if(!Element.IsDisplayed(CustomersPage.lockedNotification)) {
@@ -220,7 +220,7 @@ public class CustomersPageComponenets extends Common {
                 tax = false;
             }
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             // Element.click(CustomersPage.button_Back, "Back");
             Element.waitForProcessingPopup();
             break;
@@ -251,10 +251,10 @@ public class CustomersPageComponenets extends Common {
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             search_table_rowss.get(i).click();
             String[] summary = Element.getText(CustomersPage.label_Customer_Summary).split(" ");
             String cus_type = summary[0];
@@ -263,7 +263,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
         }
         if (tax == true) {
 
@@ -293,10 +293,10 @@ public class CustomersPageComponenets extends Common {
         Element.waitFor(2000);
         // Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
             String org_unit = Element.getText(CustomersPage.label_Org_Unit);
 
@@ -305,7 +305,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
 
         }
         if (tax == true) {
@@ -381,10 +381,10 @@ public class CustomersPageComponenets extends Common {
             Element.waitFor(1000);
         }
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = false;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
@@ -396,7 +396,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
             /*
              * WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -432,10 +432,10 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_SANCTIONED, "Sanctioned status", SanctionedStatus);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
@@ -450,7 +450,7 @@ public class CustomersPageComponenets extends Common {
                 // CRAFT_Report.LogInfo("Validate Sanctioned Status", "Sanctioned Status not
                 // shown as expected", Status.FAIL);
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
         }
         if (tax) {
@@ -480,10 +480,10 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_ON_OTHER_WATCH_LIST, "On Other Watchlist", OnOtherWatchlist);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
@@ -495,7 +495,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
 
         }
@@ -526,10 +526,10 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_BANKRUPT, "Bankrupt", Bankrupt);
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "Search result");
 
             Element.click(CustomersPage.link_CDD_KYC_Tab, "CDD/KYC Risk Factors Tab");
@@ -542,7 +542,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
         }
         if (tax == true) {
@@ -590,10 +590,10 @@ public class CustomersPageComponenets extends Common {
         Element.javaScriptClick(CustomersPage.checkbox_Only_Include_Employees, "Only Include Employess check box");
         Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean tax = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tablecell_CutomerName);
+            List<WebElement> search_table_rowss = driver.findElements(CustomersPage.tableCellCustomerName);
             Element.javaScriptClickWebElement(search_table_rowss.get(i), "results");
 
             // Element.click(CustomersPage.button_View_Full_Details, "View Full Details");
@@ -605,7 +605,7 @@ public class CustomersPageComponenets extends Common {
             } else {
                 tax = false;
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
         }
         if (tax == true) {
@@ -633,10 +633,10 @@ public class CustomersPageComponenets extends Common {
         }
         Element.select(CustomersPage.dropdown_Customer_For, "Customer For ", CustomerFor);
         Element.click(CustomersPage.buttonSearch, "Search");
-        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+        List<WebElement> search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
         boolean customer_associated = true;
         for (int i = 0; i < search_table_rows.size(); i++) {
-            search_table_rows = driver.findElements(CustomersPage.tablecell_CutomerName);
+            search_table_rows = driver.findElements(CustomersPage.tableCellCustomerName);
             search_table_rows.get(i).click();
 
             String association_date = Element.getText(CustomersPage.label_Customer_Association_Date).replace(" ", "");
@@ -706,7 +706,7 @@ public class CustomersPageComponenets extends Common {
                     customer_associated = false;
                 }
             }
-            Element.click(CustomersPage.button_Back, "Back");
+            Element.click(CustomersPage.buttonBack, "Back");
             break;
         }
         if (customer_associated == true) {
@@ -727,8 +727,8 @@ public class CustomersPageComponenets extends Common {
 
     @When("^ValidateDisclosureTableHeaders$")
     public void ValidateDisclosureTableHeaders() {
-        Element.click(CustomersPage.tablecell_CutomerName, "Customer Name");
-        Element.click(CustomersPage.link_Content, "Content");
+        Element.click(CustomersPage.tableCellCustomerName, "Customer Name");
+        Element.click(CustomersPage.linkContent, "Content");
         Element.click(CustomersPage.link_Disclosures, "disclosures");
         Element.verifyText(AllCasesPage.table_header_Disclosure_ID, "Disclosure ID", "Disclosure ID");
         Element.verifyText(AllCasesPage.table_header_Disclosure_DateCreated, "Date Created", "Date Created");
@@ -745,9 +745,9 @@ public class CustomersPageComponenets extends Common {
 
     @When("^SelectThreeCustomerFromSearchResult$")
     public void SelectThreeCustomerFromSearchResult() {
-        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
+        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
         List<WebElement> customer_id_list = Element.GetListOfAllElements(CustomersPage.tableCellCustomerId);
-        Constants.Customers = "";
+        Constants.customers = "";
         for (int i = 0; i < 3; i++) {
             String customer_id = customer_id_list.get(i).getText();
             /*
@@ -755,7 +755,7 @@ public class CustomersPageComponenets extends Common {
              */
             // checkbox_list.get(i).click();
             Element.javaScriptClickWebElement(customer_checkbox_list.get(i), "Check Box of " + customer_id);
-            Constants.Customers = Constants.Customers + customer_id + ",";
+            Constants.customers = Constants.customers + customer_id + ",";
             /* } */
         }
     }
@@ -934,8 +934,8 @@ public class CustomersPageComponenets extends Common {
 
     @When("^CreateAlertOnCustomer$")
     public void CreateAlertOnCustomer() throws InterruptedException {
-        Element.click(CustomersPage.table_column_checkBox, "Check Box of Customer");
-        Element.click(CustomersPage.imgbutton_CreateAlertOnSelectCustomers,
+        Element.click(CustomersPage.tableColumnCheckBox, "Check Box of Customer");
+        Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
         CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
@@ -947,7 +947,7 @@ public class CustomersPageComponenets extends Common {
     public void LinkCustomersToNewAlert() throws InterruptedException {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.selectAll, "Check Box");
-        Element.click(CustomersPage.imgbutton_CreateAlertOnSelectCustomers,
+        Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
         CreateAlertPageComponents.CreateAlertAndVerify("002_FLM_Alert_Link Account to New Alert",
                 "AML - Suspicious Activity", "United Kingdom", "111111", "", "Cash", "", "", "",
@@ -995,8 +995,8 @@ public class CustomersPageComponenets extends Common {
     @When("^ClickThroughCustomer$")
     public void ClickThroughCustomer() {
         Element.scrolldown();
-        Constants.Customers = Element.getText(CustomersPage.tableCellCustomerId);
-        Element.click(CustomersPage.tablecell_CutomerName, "CustomerName " + Constants.Customers);
+        Constants.customers = Element.getText(CustomersPage.tableCellCustomerId);
+        Element.click(CustomersPage.tableCellCustomerName, "CustomerName " + Constants.customers);
     }
 
     @When("^CreateNewCaseOnCustomerViaCustomerDetails$")
@@ -1052,27 +1052,27 @@ public class CustomersPageComponenets extends Common {
 
     @When("^OpenCustomer$")
     public void OpenCustomer() {
-            String name = Element.getText(CustomersPage.tablecell_CutomerName);
+            String name = Element.getText(CustomersPage.tableCellCustomerName);
             try {
                 String customerid = Element.getText(CustomersPage.tableCellCustomerId);
-                Constants.Customers = customerid;
+                Constants.customers = customerid;
             } catch (Exception e) {
                 // TODO: handle exception
             }
-            Element.click(CustomersPage.tablecell_CutomerName, "Customer Name " + name);
+            Element.click(CustomersPage.tableCellCustomerName, "Customer Name " + name);
 
     }
 
     @When("^SelectOneCustomerFromSearchResult$")
     public void SelectOneCustomerFromSearchResult() {
         WebDriverWait wait =new WebDriverWait(driver,(60));
-        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
+        List<WebElement> customer_checkbox_list = Element.GetListOfAllElements(CustomersPage.tableColumnCheckBox);
         wait.until(ExpectedConditions.visibilityOfAllElements(customer_checkbox_list));
         List<WebElement> customer_id_list = Element.GetListOfAllElements(CustomersPage.tableCellCustomerId);
-        Constants.Customers = customer_id_list.get(0).getText();
+        Constants.customers = customer_id_list.get(0).getText();
 //		Element.javaScriptClick(CustomersPage.table_column_checkBox, "customer_id");
         Element.javaScriptClickWebElement(customer_checkbox_list.get(0), "customer_id");
-        System.out.println(Constants.Customers);
+        System.out.println(Constants.customers);
 
     }
 
@@ -1084,7 +1084,7 @@ public class CustomersPageComponenets extends Common {
 
         Element.click(CustomersPage.imgbuttoon_CreateCaseOnSelectedCustomers, "Create case on selected customer(s)");
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "CASE_DESCRIPTION");
-        Element.select(AllCasesPage.dropdown_Type_Sub_Type, "Type_Sub_Type", TypeSubType);
+        Element.select(AllCasesPage.dropdownTypeSubType, "Type_Sub_Type", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.select(CustomersPage.dropdown_Consent, "Consent", Consent);
         Element.click(CreateCasePage.buttonSave, "Click Save");
@@ -1099,10 +1099,10 @@ public class CustomersPageComponenets extends Common {
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.selectAll, "Check Box");
 
-        Element.click(CustomersPage.imgbutton_CreateAlertOnSelectCustomers,
+        Element.click(CustomersPage.imgButtonCreateAlertOnSelectCustomers,
                 "Image icon:Create Alert on Selected Customers");
         Element.enterText(CreateAlertPage.textAreaAlertDescription, "Type Alert Description", "Alert_Description");
-        Element.select(AllCasesPage.dropdown_Type_Sub_Type, "Type_Sub_Type", TypeSubType);
+        Element.select(AllCasesPage.dropdownTypeSubType, "Type_Sub_Type", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.enterText(CreateAlertPage.inputReportingSortCode2, "Enter Reporting Sort code", "111111");
         Element.select(CustomersPage.dropdown_Consent, "Consent", Consent);
@@ -1135,8 +1135,8 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
         WebDriverWait wait =new WebDriverWait(driver,(60));
-        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tablecell_CutomerName));
-        Element.javaScriptClick(CustomersPage.tablecell_CutomerName, "Customer");
+        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
+        Element.javaScriptClick(CustomersPage.tableCellCustomerName, "Customer");
 
     }
 
@@ -1156,13 +1156,13 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
         WebDriverWait wait =new WebDriverWait(driver,(60));
-        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tablecell_CutomerName));
-        if (Constants.MainSubject.equalsIgnoreCase("")) {
-            Constants.MainSubject = Element.getText(CustomersPage.tablecell_CutomerName);
+        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
+        if (Constants.mainSubject.equalsIgnoreCase("")) {
+            Constants.mainSubject = Element.getText(CustomersPage.tableCellCustomerName);
         } else {
-            Constants.OtherCustomer = Element.getText(CustomersPage.tablecell_CutomerName);
+            Constants.otherCustomer = Element.getText(CustomersPage.tableCellCustomerName);
         }
-        Element.javaScriptClick(CustomersPage.tablecell_CutomerName, "Customer");
+        Element.javaScriptClick(CustomersPage.tableCellCustomerName, "Customer");
 
 }
 
@@ -1175,13 +1175,13 @@ public class CustomersPageComponenets extends Common {
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
         WebDriverWait wait =new WebDriverWait(driver,(60));
-        Constants.MainSubject = Element.getText(CustomersPage.tablecell_CutomerName);
+        Constants.mainSubject = Element.getText(CustomersPage.tableCellCustomerName);
 
         int next = limit / 20;
         limit = limit % 20;
         for (int i = 0; i < next; i++) {
-            wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(CustomersPage.tablecell_CutomerName));
-            Element.javaScriptClick(CustomersPage.checkbox_CustomerAll, "CustomerList");
+            wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(CustomersPage.tableCellCustomerName));
+            Element.javaScriptClick(CustomersPage.checkboxCustomerAll, "CustomerList");
             Element.scrolldown();
             Element.javaScriptClick(CustomersPage.btn_NextPage, "NextPage");
             Element.scrollUp();
@@ -1202,11 +1202,11 @@ public class CustomersPageComponenets extends Common {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.click(CustomersPage.img_OtherIdentification, "Image_OtherInformation");
-        boolean btnDelete = Element.IsDisplayed(CustomersPage.edit_Delete);
-        boolean btnSave = Element.IsDisplayed(CustomersPage.edit_Save);
+        boolean btnDelete = Element.IsDisplayed(CustomersPage.editDelete);
+        boolean btnSave = Element.IsDisplayed(CustomersPage.editSave);
         assertTrue(!btnSave && !btnDelete);
         Element.screenShot("C:\\LBGAutomationPack_08Nov\\LBGPackage_16May2022\\target\\ScreenShots\\ReadOnly");
-        Element.click(CustomersPage.link_Close, "Close");
+        Element.click(CustomersPage.linkClose, "Close");
 
     }
 
@@ -1215,9 +1215,9 @@ public class CustomersPageComponenets extends Common {
     public void verify_Number_Field_is_mandatory_AddPassport_popup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrollUp();
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        Element.click(CustomersPage.buttonPassportSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
         if (text.contains("Number is mandatory")) {
             Assert.assertTrue(true);
@@ -1229,41 +1229,41 @@ public class CustomersPageComponenets extends Common {
 
     @Then("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify$")
     public void add_passport_Details_and_Verify(String Number, String CountryOfIssue) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
-        Element.select(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
+        Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
         Element.enterText(CustomersPage.input_Number, "Number", Number);
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        Element.click(CustomersPage.buttonPassportSave, "Save");
         Element.scrolldown();
-        Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+        Element.click(CustomersPage.imgEditPassport, "EditPassport");
         assertEquals(Number, Element.getTextByValue(CustomersPage.input_Number));
         Constants.number = Number;
-        assertEquals(CountryOfIssue, Element.getText(CustomersPage.edit_ddn_CountryOfIssueSelected));
-        Constants.Country = CountryOfIssue;
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        assertEquals(CountryOfIssue, Element.getText(CustomersPage.editDropdownCountryOfIssueSelected));
+        Constants.country = CountryOfIssue;
+        Element.click(CustomersPage.buttonPassportSave, "Save");
     }
 
     @Then("^Add passport Details\"([^\"]*)\",\"([^\"]*)\"$")
     public void add_passport_Details(String Number, String CountryOfIssue) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
         Element.enterText(CustomersPage.input_Number, "Number", Number);
-        Element.selectByValue(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
-        if (Element.IsDisplayed(CustomersPage.edit_Save2)) {
-            Element.javaScriptClick(CustomersPage.edit_Save2, "Save");
+        Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
+            Element.javaScriptClick(CustomersPage.editSave2, "Save");
         }else {
-            Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
+            Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }
         Element.scrolldown();
-        Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+        Element.click(CustomersPage.imgEditPassport, "EditPassport");
         assertEquals(Number, Element.getTextByValue(CustomersPage.input_Number));
         Constants.number = Number;
-        assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.edit_ddn_CountryOfIssueSelected));
-        Constants.Country = CountryOfIssue;
-        if (Element.IsDisplayed(CustomersPage.edit_Save2)) {
-            Element.javaScriptClick(CustomersPage.edit_Save2, "Save");
+        assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.editDropdownCountryOfIssueSelected));
+        Constants.country = CountryOfIssue;
+        if (Element.IsDisplayed(CustomersPage.editSave2)) {
+            Element.javaScriptClick(CustomersPage.editSave2, "Save");
         }else {
-            Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
+            Element.javaScriptClick(CustomersPage.editSave1, "Save");
         }	}
 
     @When("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify for other Customer$")
@@ -1276,25 +1276,25 @@ public class CustomersPageComponenets extends Common {
                             + k + "]"))
                     .getText();
             // System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                                 + k + "]"))
                         .click();
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.link_AddPassport, "AddPassport");
                 Element.enterText(CustomersPage.input_Number, "Number", Number);
-                Element.selectByValue(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
-                Element.click(CustomersPage.btn_PassportSave, "Save");
+                Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
+                Element.click(CustomersPage.buttonPassportSave, "Save");
 
                 Element.scrolldown();
-                Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+                Element.click(CustomersPage.imgEditPassport, "EditPassport");
                 assertEquals(Number, Element.getTextByValue(CustomersPage.input_Number));
-                Constants.Number1 = Number;
-                assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.edit_ddn_CountryOfIssueSelected));
-                Constants.Country1 = CountryOfIssue;
-                Element.click(CustomersPage.btn_PassportSave, "Save");
+                Constants.number1 = Number;
+                assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.editDropdownCountryOfIssueSelected));
+                Constants.country1 = CountryOfIssue;
+                Element.click(CustomersPage.buttonPassportSave, "Save");
 
                 break;
             }
@@ -1305,31 +1305,31 @@ public class CustomersPageComponenets extends Common {
 
     @When("^Add passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify for other Party$")
     public void add_passport_Details_and_Verify_for_other_Party(String Number, String CountryOfIssue) throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_AssociatedParty);
+        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
                     "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                             + k + "]"))
                     .getText();
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                                 + k + "]"))
                         .click();
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.link_AddPassport, "AddPassport");
                 Element.enterText(CustomersPage.input_Number, "Number", Number);
-                Element.selectByValue(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
-                Element.click(CustomersPage.btn_PassportSave, "Save");
+                Element.selectByValue(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
+                Element.click(CustomersPage.buttonPassportSave, "Save");
 
                 Element.scrolldown();
-                Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+                Element.click(CustomersPage.imgEditPassport, "EditPassport");
                 assertEquals(Number, Element.getTextByValue(CustomersPage.input_Number));
-                Constants.Number1 = Number;
-                assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.edit_ddn_CountryOfIssueSelected));
-                Constants.Country1 = CountryOfIssue;
-                Element.click(CustomersPage.btn_PassportSave, "Save");
+                Constants.number1 = Number;
+                assertEquals(CountryOfIssue, Element.getTextByValue(CustomersPage.editDropdownCountryOfIssueSelected));
+                Constants.country1 = CountryOfIssue;
+                Element.click(CustomersPage.buttonPassportSave, "Save");
 
                 break;
             }
@@ -1354,25 +1354,25 @@ public class CustomersPageComponenets extends Common {
     @Then("^Edit Passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify$")
     public void edit_Passport_Details_and_Verify(String Number, String CountryOfIssue) throws Throwable {
         Element.scrolldown();
-        Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+        Element.click(CustomersPage.imgEditPassport, "EditPassport");
         driver.findElement(By.xpath("//input[@name='NUMBERID']")).clear();
-        Element.select(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
+        Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
         Element.enterText(CustomersPage.input_Number, "Number", Number);
-        Element.click(CustomersPage.btn_PassportSave, "Save");
-        Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+        Element.click(CustomersPage.buttonPassportSave, "Save");
+        Element.click(CustomersPage.imgEditPassport, "EditPassport");
         assertEquals(Number, Element.getTextByValue(CustomersPage.input_Number));
-        assertEquals(CountryOfIssue, Element.getText(CustomersPage.edit_ddn_CountryOfIssueSelected));
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        assertEquals(CountryOfIssue, Element.getText(CustomersPage.editDropdownCountryOfIssueSelected));
+        Element.click(CustomersPage.buttonPassportSave, "Save");
     }
 
     @Then("^Edit Passport Details\"([^\"]*)\",\"([^\"]*)\" and Verify error msg$")
     public void edit_Passport_Details_and_Verify_error_msg(String Number, String CountryOfIssue) throws Throwable {
         Element.scrolldown();
-        Element.click(CustomersPage.img_EditPassPort, "EditPassport");
+        Element.click(CustomersPage.imgEditPassport, "EditPassport");
         driver.findElement(By.xpath("//input[@name='NUMBERID']")).clear();
-        Element.select(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
+        Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
         Element.enterText(CustomersPage.input_Number, "Number", Number);
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        Element.click(CustomersPage.buttonPassportSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
         if (text.contains(
                 "Passport Country of Issue/Nationality has been set as 'United Kingdom', the Passport Number should be defined with exactly 9 digits.")) {
@@ -1385,9 +1385,9 @@ public class CustomersPageComponenets extends Common {
     @Then("^Verify mandatory fields in Address popup$")
     public void verify_mandatory_fields_in_Address_popup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
     //	System.out.println(text);
         if(!text.contains("CFG-10021 - Address Line 1 is mandatory."))
@@ -1403,19 +1403,19 @@ public class CustomersPageComponenets extends Common {
         {
             assertTrue(false);
         }
-        Constants.CurrentAddress="";
-        Constants.CurrentAddress1="";
-        Constants.CurrentAddress2="";
+        Constants.currentAddress ="";
+        Constants.currentAddress1 ="";
+        Constants.currentAddress2 ="";
         }
 
 @Then("^Verify AddressLineOne is mandatory$")
 public void verify_AddressLineOne_is_mandatory() throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
-    Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", "AddressLine2");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+    Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
     Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     System.out.println(text);
     if (!text.contains("Address Line 1 is mandatory.")  ) {
@@ -1427,12 +1427,12 @@ public void verify_AddressLineOne_is_mandatory() throws Throwable {
 @Then("^Verify AddressLineTwo is mandatory$")
 public void verify_AddressLineTwo_is_mandatory() throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
-    Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", "AddressLine1");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+    Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
     Element.enterText(CustomersPage.input_Zip, "Zip", "123321");
 
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if (!text.contains("CFG-10021 - Address Line 2 is mandatory.")  ) {
         assertTrue(false);
@@ -1443,11 +1443,11 @@ public void verify_AddressLineTwo_is_mandatory() throws Throwable {
 @Then("^Verify Zip/postal code is mandatory$")
 public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
-    Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", "AddressLine1");
-    Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", "AddressLine2");
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
+    Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "AddressLine1");
+    Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", "AddressLine2");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if ( !text.contains("CFG-10021 - ZIP/Postal Code is mandatory.")  ) {
         assertTrue(false);
@@ -1459,11 +1459,11 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
 
     @Then("^Select \"([^\"]*)\" in CountryOfIssue and Verify Number Field is Nine Digit$")
     public void select_in_CountryOfIssue_and_Verify_Number_Field_is_Nine_Digit(String CountryOfIssue) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddPassport, "AddPassport");
-        Element.select(CustomersPage.dropdown_CountryIssue, "CountryOfIssue", CountryOfIssue);
+        Element.select(CustomersPage.dropdownCountryOfIssue, "CountryOfIssue", CountryOfIssue);
         Element.enterText(CustomersPage.input_Number, "Number", "12345678");
-        Element.click(CustomersPage.btn_PassportSave, "Save");
+        Element.click(CustomersPage.buttonPassportSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
         if (text.contains(
                 "Passport Country of Issue/Nationality has been set as 'United Kingdom', the Passport Number should be defined with exactly 9 digits.")) {
@@ -1478,8 +1478,8 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     @Then("^Verify \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" values present in AddressType$")
     public void verify_and_values_present_in_AddressType(String arg1, String arg2, String arg3, String arg4,
             String arg5, String arg6) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.Btn_AddAddress, "Add Address");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.buttonAddAddress, "Add Address");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='ADDRESS_TYPE_CODE']//option"));
         String values[] = { arg1, arg2, arg3, arg4, arg5, arg6 };
         int count = 0;
@@ -1497,36 +1497,36 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
         } else {
             assertTrue(false);
         }
-         Constants.Type="";
-         Constants.Type1="";
-         Constants.Type2="";
+         Constants.type ="";
+         Constants.type1 ="";
+         Constants.type2 ="";
     }
 
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\"$")
     public void add_address_details_and(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type) throws Throwable {
-        Element.javaScriptClick(CustomersPage.img_AddItem, "Add Item");
-        Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
+        Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
 
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
-        Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", AddressLine1);
-        Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", AddressLine2);
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", AddressLine1);
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLine2);
         Element.enterText(CustomersPage.input_Zip, "Zip", Zip);
-        Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-        Element.click(CustomersPage.edit_Save, "Save");
+        Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+        Element.click(CustomersPage.editSave, "Save");
 
     }
     @Then("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & cancel$")
     public void add_address_details_and_cancel(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.Btn_AddAddress, "Add Address");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.buttonAddAddress, "Add Address");
 
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
-        Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", AddressLine1);
-        Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", AddressLine2);
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", AddressLine1);
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLine2);
         Element.enterText(CustomersPage.input_Zip, "Zip", Zip);
-        Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-        Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
-        assertFalse(Element.IsDisplayed(CustomersPage.edit_Address));
+        Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+        Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
+        assertFalse(Element.IsDisplayed(CustomersPage.editAddress));
 
     }
 
@@ -1536,40 +1536,40 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     public void verify_the_address_detatils_and_AddressType_ddn(String CurrentAddress, String AddressLine1,String AddressLine2,String Zip, String Type)
             throws Throwable {
 
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.edit_Address);
+        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
         String address ="";
         if(list.size()==1) {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-            Constants.AddressLineOne=AddressLine1;
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
+            Constants.addressLineOne =AddressLine1;
         }
         else if(list.size()>1)
         {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-            address =Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
+            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
             if(!address.equals(AddressLine1))
             {
-                Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
                 //Element.javaScriptClickWebElement(list.get(1), "edit");
 
             }
             Constants.AddressLineOne1=AddressLine1;
         }
-        address =Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
+        address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
         assertEquals(AddressLine1, address);
-        assertEquals(CurrentAddress, Element.getText(CustomersPage.edit_CurrentAddressSelected));
-        assertEquals(Type, Element.getText(CustomersPage.edit_typeSelected));
-        String address2  = Element.getTextByValue(CustomersPage.input_AddAddress_line2).trim();
+        assertEquals(CurrentAddress, Element.getText(CustomersPage.editCurrentAddressSelected));
+        assertEquals(Type, Element.getText(CustomersPage.editTypeSelected));
+        String address2  = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
         String postalCode= Element.getTextByValue(CustomersPage.input_Zip).trim();
         assertEquals(AddressLine2, address2);
         assertEquals(Zip, postalCode);
 
-    if (Constants.Type.equals("")) {
-        Constants.Type = Type;
-    } else if (Constants.Type1.equals("")) {
-        Constants.Type1 = Type;
+    if (Constants.type.equals("")) {
+        Constants.type = Type;
+    } else if (Constants.type1.equals("")) {
+        Constants.type1 = Type;
     } else {
-        Constants.Type2 = Type;
+        Constants.type2 = Type;
     }
 
 
@@ -1588,7 +1588,7 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
         assertTrue(count == 6);
         //WebDriverWait wait = new WebDriverWait(driver, 60);
         //wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.edit_Save));
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
     }
 
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Customer$")
@@ -1601,22 +1601,22 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
                             + k + "]"))
                     .getText();
             // System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                                 + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
-                Element.click(CustomersPage.Btn_AddAddress, "Add Address");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
+                Element.click(CustomersPage.buttonAddAddress, "Add Address");
 
-                Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
-                Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", AddressLine1);
-                Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", AddressLine2);
+                Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
+                Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", AddressLine1);
+                Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLine2);
                 Element.enterText(CustomersPage.input_Zip, "Zip", zip);
-                Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-                Element.click(CustomersPage.edit_Save, "Save");
+                Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+                Element.click(CustomersPage.editSave, "Save");
                 // Element.click(CustomersPage.back_Arrow, "BackArrow");
                 // Element.scrolldown();
                 break;
@@ -1629,27 +1629,27 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     @When("^Add address details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Party$")
     public void add_address_details_and_for_other_Party(String CurrentAddress, String AddressLine1,String AddressLine2,String zip, String Type)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_AssociatedParty);
+        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
                     "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                             + k + "]"))
                     .getText();
             // System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 Element.scrolldown();
                 driver.findElement(By.xpath("(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["+ k + "]")).click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
-                Element.click(CustomersPage.Btn_AddAddress, "Add Address");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
+                Element.click(CustomersPage.buttonAddAddress, "Add Address");
 
-                Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
-                Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", AddressLine1);
-                Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", AddressLine2);
+                Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
+                Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", AddressLine1);
+                Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLine2);
                 Element.enterText(CustomersPage.input_Zip, "Zip", zip);
-                Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-                Element.click(CustomersPage.edit_Save, "Save");
+                Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+                Element.click(CustomersPage.editSave, "Save");
                 break;
             }
 
@@ -1661,51 +1661,51 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
     @Then("^Verify the address detatils\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" in Current address ddn$")
     public void verify_the_address_detatils_and_and_in_Current_address_ddn(String CurrentAddress, String AddressLine1,
             String AddressLine2,String zip,String Type, String Yes, String No, String Unknown) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.edit_Address);
+        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
         String address ="";
         if(list.size()==1) {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-            address = Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
-            Constants.AddressLineOne=address;
-            Constants.AddressLineTwo=AddressLine2;
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
+            address = Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
+            Constants.addressLineOne =address;
+            Constants.addressLineTwo =AddressLine2;
             Constants.number =zip;
         }
         else if(list.size()>1)
         {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-            address =Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
+            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
             if(!address.equals(AddressLine1))
             {
-                Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
             //	Element.javaScriptClickWebElement(list.get(1), "edit");
-                address =Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
+                address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
             }
             Constants.AddressLineOne1=address;
 
         }
-        if (Constants.CurrentAddress.equals(""))
+        if (Constants.currentAddress.equals(""))
         {
-            Constants.CurrentAddress = CurrentAddress;
-            System.out.println("CurrentAddress :"+Constants.CurrentAddress);
-        }else if(Constants.CurrentAddress1.equals(""))
+            Constants.currentAddress = CurrentAddress;
+            System.out.println("CurrentAddress :"+Constants.currentAddress);
+        }else if(Constants.currentAddress1.equals(""))
         {
-            Constants.CurrentAddress1 = CurrentAddress;
-            System.out.println("CurrentAddress1 :"+Constants.CurrentAddress1);
+            Constants.currentAddress1 = CurrentAddress;
+            System.out.println("CurrentAddress1 :"+Constants.currentAddress1);
         }
         else
         {
-            Constants.CurrentAddress2 = CurrentAddress;
-            System.out.println("CurrentAddress2 :"+Constants.CurrentAddress2);
+            Constants.currentAddress2 = CurrentAddress;
+            System.out.println("CurrentAddress2 :"+Constants.currentAddress2);
         }
         assertEquals(AddressLine1, address);
-        assertEquals(CurrentAddress, Element.getText(CustomersPage.edit_CurrentAddressSelected));
-        String address2  = Element.getTextByValue(CustomersPage.input_AddAddress_line2).trim();
+        assertEquals(CurrentAddress, Element.getText(CustomersPage.editCurrentAddressSelected));
+        String address2  = Element.getTextByValue(CustomersPage.inputAddressLine2).trim();
         String postalCode= Element.getTextByValue(CustomersPage.input_Zip).trim();
 
         assertEquals(AddressLine2, address2);
         assertEquals(zip, postalCode);
-        assertEquals(Type, Element.getText(CustomersPage.edit_typeSelected));
+        assertEquals(Type, Element.getText(CustomersPage.editTypeSelected));
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='CURRENTADDRESS']//option"));
         String values[] = { Yes, No, Unknown };
         int count = 0;
@@ -1726,18 +1726,18 @@ public void verify_Zip_postal_code_is_mandatory() throws Throwable {
 
         //WebDriverWait wait = new WebDriverWait(driver, 60);
         //wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.edit_Save));
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
 
     }
 
 
 @Then("^In Edit screen Verify mandatory fields$")
 public void in_Edit_screen_Verify_mandatory_fields() throws Throwable {
-    Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-    Element.clearText(CustomersPage.input_AddAddress_line1);
-    Element.clearText(CustomersPage.input_AddAddress_line2);
+    Element.javaScriptClick(CustomersPage.editAddress, "edit");
+    Element.clearText(CustomersPage.inputAddressLine1);
+    Element.clearText(CustomersPage.inputAddressLine2);
     Element.clearText(CustomersPage.input_Zip);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if(!text.contains("Address Line 1 is mandatory."))
     {
@@ -1758,9 +1758,9 @@ public void in_Edit_screen_Verify_mandatory_fields() throws Throwable {
 
 @Then("^In Edit screen Verify AddressLineOne is mandatory$")
 public void in_Edit_screen_Verify_AddressLineOne_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-    Element.clearText(CustomersPage.input_AddAddress_line1);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editAddress, "edit");
+    Element.clearText(CustomersPage.inputAddressLine1);
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if (text.contains("Address Line 1 is mandatory")  ) {
         assertTrue(true);
@@ -1772,9 +1772,9 @@ public void in_Edit_screen_Verify_AddressLineOne_is_mandatory() throws Throwable
 
 @Then("^In Edit screen Verify AddressLineTwo is mandatory$")
 public void in_Edit_screen_Verify_AddressLineTwo_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-    Element.clearText(CustomersPage.input_AddAddress_line2);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editAddress, "edit");
+    Element.clearText(CustomersPage.inputAddressLine2);
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if (text.contains("Address Line 2 is mandatory.") ) {
         assertTrue(true);
@@ -1786,9 +1786,9 @@ public void in_Edit_screen_Verify_AddressLineTwo_is_mandatory() throws Throwable
 
 @Then("^In Edit screen Verify Zip/postal code is mandatory$")
 public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwable {
-    Element.javaScriptClick(CustomersPage.edit_Address, "edit");
+    Element.javaScriptClick(CustomersPage.editAddress, "edit");
     Element.clearText(CustomersPage.input_Zip);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String text = Element.getText(CustomersPage.errorMsg);
     if ( text.contains("ZIP/Postal Code is mandatory.") ) {
         assertTrue(true);
@@ -1817,31 +1817,31 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
 
     @When("^Edit address detaiils\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\"$")
     public void edit_address_detaiils_and(String CAddress, String ALine1,String AddressLineTwo,String Zip, String Type,String AddressLine1) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.edit_Address);
+        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editAddress);
         String address ="";
         if(list.size()==1) {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
 
         }
         else if(list.size()>1)
         {
-            Element.javaScriptClick(CustomersPage.edit_Address, "edit");
-            address =Element.getTextByValue(CustomersPage.input_AddAddress_line1).trim();
+            Element.javaScriptClick(CustomersPage.editAddress, "edit");
+            address =Element.getTextByValue(CustomersPage.inputAddressLine1).trim();
             if(!address.equals(AddressLine1))
             {
-                Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(driver.findElement(By.xpath("(//div[@id='dAddresses']//img)[2]")), "edit");
             }
 
         }
 
-        Element.IsDisplayed(CustomersPage.dropdown_CurrentAddress);
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CAddress);
+        Element.IsDisplayed(CustomersPage.dropdownCurrentAddress);
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CAddress);
         Element.enterText(CustomersPage.edit_line1, "AddressLine1", ALine1);
-        Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", AddressLineTwo);
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", AddressLineTwo);
         Element.enterText(CustomersPage.input_Zip, "Zip", Zip);
         Element.select(CustomersPage.edit_Type, "Type", Type);
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
     }
 
     @When("^link a New Case\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
@@ -1849,9 +1849,9 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
         Element.scrolldown();
         Element.click(CustomersPage.btn_create_New_Case_On_Customer, "Link A Case");
         Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", CASE_DESCRIPTION);
-        Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", TypeSubType);
+        Element.select(CreateCasePage.dropdownTypeSubType, "Select Domain Id", TypeSubType);
         Element.click(CreateCasePage.buttonContinue, "Click Continue");
-        Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
+        Element.select(CreateCasePage.dropdownConsent, "Consent Type", Consent);
 
         Element.click(CreateCasePage.buttonSave, "Click Save");
     }
@@ -1859,8 +1859,8 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
     @Then("^verify \"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" Present in Current Address$")
     public void verify_and_Present_in_Current_Address(String Yes, String No, String Unknown) throws Throwable {
 
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.Btn_AddAddress, "Add Address");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.buttonAddAddress, "Add Address");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='CURRENTADDRESS']//option"));
         String values[] = { Yes, No, Unknown };
         int count = 0;
@@ -1878,15 +1878,15 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
         } else {
             assertTrue(false);
         }
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
     }
 
     @Then("^Verify mandatory field in Email address popup$")
     public void verify_mandatory_field_in_Email_address_popup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddEmail, "Add Email");
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
         if (text.contains("Email Address is mandatory.")) {
             assertTrue(true);
@@ -1899,28 +1899,28 @@ public void in_Edit_screen_Verify_Zip_postal_code_is_mandatory() throws Throwabl
 @When("^Verify EmailAddress CurrentAddress EmailType ValidTo Cancel Save & validfrom fields are present$")
 public void verify_EmailAddress_CurrentAddress_EmailType_ValidTo_Cancel_Save_validfrom_fields_are_present() throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
     Element.click(CustomersPage.link_AddEmail, "Add Email");
-    boolean email = Element.IsDisplayed(CustomersPage.input_Email);
+    boolean email = Element.IsDisplayed(CustomersPage.inputEmail);
     boolean currentAddress = Element.IsDisplayed(CustomersPage.dropdown_CurrentAddressEmail);
     boolean type = Element.IsDisplayed(CustomersPage.dropdown_EmailType);
     boolean from = Element.IsDisplayed(CustomersPage.input_ValidFrom);
     boolean to = Element.IsDisplayed(CustomersPage.input_ValidTo);
-    boolean save = Element.IsDisplayed(CustomersPage.edit_Save);
-    boolean cancel = Element.IsDisplayed(CustomersPage.btn_cancel);
+    boolean save = Element.IsDisplayed(CustomersPage.editSave);
+    boolean cancel = Element.IsDisplayed(CustomersPage.buttonCancel);
     System.out.println(email +" "+ currentAddress +""+ type +""+ from +"" +to +""+ save +""+ cancel );
     assertTrue(email && currentAddress && type && from && to && save && cancel );
-    Element.javaScriptClick(CustomersPage.btn_cancel,"cancel");
+    Element.javaScriptClick(CustomersPage.buttonCancel,"cancel");
 
 }
 
 @Then("^verify err msg for invalid \"([^\"]*)\"$")
 public void verify_err_msg_for_invalid(String email) throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
     Element.click(CustomersPage.link_AddEmail, "Add Email");
-    Element.enterText(CustomersPage.input_Email, "Email", email);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.enterText(CustomersPage.inputEmail, "Email", email);
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
     String error="WRN5605 - Address should contain an '@' sign and a standard email address format.";
     if(!Element.getText(CustomersPage.errorMsg).contains(error))
     {
@@ -1935,60 +1935,60 @@ public void verify_err_msg_for_invalid(String email) throws Throwable {
     @Then("^Verify \"([^\"]*)\" address field is not accepting more than (\\d+) characters$")
     public void verify_address_field_is_not_accepting_more_than_characters(String email, int limit) throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.link_AddEmail, "Add Email");
         if (email.length() == limit) {
             email = email + "m";
-            Element.enterText(CustomersPage.input_Email, "Email", email);
+            Element.enterText(CustomersPage.inputEmail, "Email", email);
         }
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
         Element.scrolldown();
-        Element.click(CustomersPage.edit_Email, "Edit email");
+        Element.click(CustomersPage.editEmail, "Edit email");
         String text = driver.findElement(By.xpath("//input[@name='EMAIL']")).getAttribute("value");
         if (text.length() == limit) {
             assertTrue(true);
         } else {
             assertFalse(false);
         }
-        Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+        Element.javaScriptClick(CustomersPage.editSave, "Save");
 
     }
 
 @When("^Add \"([^\"]*)\" Address$")
 public void add_Address(String email) throws Throwable {
     Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-    Element.click(CustomersPage.img_AddItem, "Add Item");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
     Element.click(CustomersPage.link_AddEmail, "Add Email");
-    Element.enterText(CustomersPage.input_Email, "Email", email);
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.enterText(CustomersPage.inputEmail, "Email", email);
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
 }
 
 
 @Then("^Verify \"([^\"]*)\" is present in Edit Email Address$")
 public void verify_is_present_in_Edit_Email_Address(String arg1) throws Throwable {
     Element.scrolldown();
-    Element.click(CustomersPage.edit_Email, "Edit email");
-    assertEquals(arg1,Element.getTextByValue(CustomersPage.input_Email));
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.click(CustomersPage.editEmail, "Edit email");
+    assertEquals(arg1,Element.getTextByValue(CustomersPage.inputEmail));
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
 }
 
 @Then("^Verify \"([^\"]*)\" is present in Edit NIN$")
 public void verify_is_present_in_Edit_NIN(String arg1) throws Throwable {
     Element.scrolldown();
-    Element.click(CustomersPage.Edit_OtherStd, "Edit OtherStd");
+    Element.click(CustomersPage.editOtherStd, "Edit OtherStd");
     assertEquals(arg1,Element.getTextByValue(CustomersPage.input_InformationValue));
-    Element.javaScriptClick(CustomersPage.edit_Save, "Save");
+    Element.javaScriptClick(CustomersPage.editSave, "Save");
 
 }
 
 @When("^Update invalid \"([^\"]*)\" and verify error msg$")
 public void update_invalid_and_verify_error_msg(String NIN) throws Throwable {
     Element.scrolldown();
-    Element.javaScriptClick(CustomersPage.Edit_OtherStd, "Edit OtherStd");
-    Element.select(CustomersPage.dropdown_InformationType, "InformationType", "National Insurance Number");
+    Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
+    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
     Element.clearText(CustomersPage.input_InformationValue);
     Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
-    Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
     String error = Element.getText(CustomersPage.errorMsg);
     if(!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric."))
     {
@@ -2001,11 +2001,11 @@ public void update_invalid_and_verify_error_msg(String NIN) throws Throwable {
 @When("^Update valid \"([^\"]*)\"$")
 public void update_valid(String NIN) throws Throwable {
     Element.scrolldown();
-    Element.javaScriptClick(CustomersPage.Edit_OtherStd, "Edit OtherStd");
-    Element.select(CustomersPage.dropdown_InformationType, "InformationType", "National Insurance Number");
+    Element.javaScriptClick(CustomersPage.editOtherStd, "Edit OtherStd");
+    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
     Element.clearText(CustomersPage.input_InformationValue);
     Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
-    Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
     Constants.number =NIN;
 }
 
@@ -2016,12 +2016,12 @@ public void update_valid(String NIN) throws Throwable {
     @When("^Edit Email Address\"([^\"]*)\"$")
     public void edit_Email_Address(String email) throws Throwable {
         Element.scrolldown();
-        Element.javaScriptClick(CustomersPage.edit_Email, "Edit email");
-        Element.clearText(CustomersPage.input_Email);
-        Element.IsDisplayed(CustomersPage.input_Email);
-        Element.enterText(CustomersPage.input_Email, "Email", email);
+        Element.javaScriptClick(CustomersPage.editEmail, "Edit email");
+        Element.clearText(CustomersPage.inputEmail);
+        Element.IsDisplayed(CustomersPage.inputEmail);
+        Element.enterText(CustomersPage.inputEmail, "Email", email);
         //Element.IsDisplayed(CustomersPage.edit_Save);
-        Element.click(CustomersPage.edit_Save, "Save");
+        Element.click(CustomersPage.editSave, "Save");
         Constants.email = email;
 
     }
@@ -2034,12 +2034,12 @@ public void update_valid(String NIN) throws Throwable {
         for (int i = 0; i < list.size(); i++) {
             try {
                 driver.findElement(By.xpath("(//img[@class='ab-image popupImg'])[" + n + "]")).click();
-                visibilityOfElement(CustomersPage.edit_Delete);
-                Element.javaScriptClick(CustomersPage.edit_Delete, "Delete");
+                visibilityOfElement(CustomersPage.editDelete);
+                Element.javaScriptClick(CustomersPage.editDelete, "Delete");
 
             } catch (Exception e) {
                 n = n + 1;
-                Element.click(CustomersPage.link_Close, "close");
+                Element.click(CustomersPage.linkClose, "close");
             }
         }
 
@@ -2058,7 +2058,7 @@ public void update_valid(String NIN) throws Throwable {
                             + k + "]"))
                     .getText();
             System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                                 + k + "]"))
@@ -2070,15 +2070,15 @@ public void update_valid(String NIN) throws Throwable {
                 for (int i = 0; i < list.size(); i++) {
                     try {
                         driver.findElement(By.xpath("(//img[@class='ab-image popupImg'])[" + n + "]")).click();
-                        visibilityOfElement(CustomersPage.edit_Delete);
-                        Element.javaScriptClick(CustomersPage.edit_Delete, "Delete");
+                        visibilityOfElement(CustomersPage.editDelete);
+                        Element.javaScriptClick(CustomersPage.editDelete, "Delete");
 
                     } catch (Exception e) {
                         n = n + 1;
-                        Element.click(CustomersPage.link_Close, "close");
+                        Element.click(CustomersPage.linkClose, "close");
                     }
                 }
-                Element.click(CustomersPage.back_Arrow, "backarrow");
+                Element.click(CustomersPage.backArrow, "backarrow");
                 Element.scrolldown();
 
             }
@@ -2118,18 +2118,18 @@ public void update_valid(String NIN) throws Throwable {
                     "(//table[contains(@id,'LBG_EIM_CaseAssociatedCustomers_interactiveListTable')]//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                             + k + "]"))
                     .click();
-            Element.javaScriptClick(CustomersPage.tab_BiographicalSummary, "Bio");
+            Element.javaScriptClick(CustomersPage.tabBiographicalSummary, "Bio");
             Element.scrolldown();
             String gender = driver.findElement(By.xpath("//span[contains(@class,'BioSummary_gender')]//span"))
                     .getText();
 
-            if (text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (text.equalsIgnoreCase(Constants.mainSubject)) {
                 Constants.genderByValue1 = gender.trim();
             } else {
                 Constants.genderByValue2 = gender.trim();
             }
 
-            Element.click(CustomersPage.back_Arrow, "backarrow");
+            Element.click(CustomersPage.backArrow, "backarrow");
 
         }
 
@@ -2139,7 +2139,7 @@ public void update_valid(String NIN) throws Throwable {
     @Then("^Verify mandatory fields in PhoneNumber popup$")
     public void verify_mandatory_fields_in_PhoneNumber_popup() throws Throwable {
         Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Phone");
         // WebDriverWait wait=new WebDriverWait(driver,60);
         // wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.Btn_AddAddress_Save));
@@ -2185,11 +2185,11 @@ public void update_valid(String NIN) throws Throwable {
     @When("^Add PhoneNumber details\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void add_PhoneNumber_details(String Number, String PersonalBusiness, String NumberType)
             throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Number");
         Element.enterText(CustomersPage.input_phonenumber, "Number", Number);
         Element.select(CustomersPage.dropdown_Num_perBus, "Address_line1", PersonalBusiness);
-        Element.select(CustomersPage.dropdown_Edit_NumberType, "NumberType", NumberType);
+        Element.select(CustomersPage.dropdownEditNumberType, "NumberType", NumberType);
         Element.javaScriptClick(CustomersPage.edit_PhoneSave, "Save");
 
     }
@@ -2204,18 +2204,18 @@ public void update_valid(String NIN) throws Throwable {
                     "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                             + k + "]"))
                     .getText();
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                                 + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.Button_addPhoneNumber, "Add Number");
                 Element.enterText(CustomersPage.input_phonenumber, "Number", Number);
                 Element.select(CustomersPage.dropdown_Num_perBus, "Address_line1", PersonalBusiness);
-                Element.select(CustomersPage.dropdown_Edit_NumberType, "NumberType", NumberType);
+                Element.select(CustomersPage.dropdownEditNumberType, "NumberType", NumberType);
                 Element.javaScriptClick(CustomersPage.edit_PhoneSave, "Save");
 
                 break;
@@ -2228,25 +2228,25 @@ public void update_valid(String NIN) throws Throwable {
     @When("^Add PhoneNumber details\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" for other Party$")
     public void add_PhoneNumber_details_and_for_other_Party(String Number, String PersonalBusiness, String NumberType)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_AssociatedParty);
+        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
                     "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                             + k + "]"))
                     .getText();
             // System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                                 + k + "]"))
                         .click();
 
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
-                Element.click(CustomersPage.img_AddItem, "Add Item");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
                 Element.click(CustomersPage.Button_addPhoneNumber, "Add Number");
                 Element.enterText(CustomersPage.input_phonenumber, "Number", Number);
                 Element.select(CustomersPage.dropdown_Num_perBus, "Address_line1", PersonalBusiness);
-                Element.select(CustomersPage.dropdown_Edit_NumberType, "NumberType", NumberType);
+                Element.select(CustomersPage.dropdownEditNumberType, "NumberType", NumberType);
                 Element.javaScriptClick(CustomersPage.edit_PhoneSave, "Save");
 
                 break;
@@ -2259,34 +2259,34 @@ public void update_valid(String NIN) throws Throwable {
     @Then("^Verify the PhoneNumber detatils\"([^\"]*)\",\"([^\"]*)\"and \"([^\"]*)\" & \"([^\"]*)\",\"([^\"]*)\" present in Edit Screen$")
     public void verify_the_PhoneNumber_detatils_and_present_in_Edit_Screen(String Number, String PersonalBusiness,
             String NumberType, String Fixed, String Mobile) throws Throwable {
-        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.Edit_phone);
+        List<WebElement> list = Element.GetListOfAllElements(CustomersPage.editPhone);
         String number ="";
         if(list.size()==1) {
-            Element.javaScriptClick(CustomersPage.Edit_phone, "edit");
+            Element.javaScriptClick(CustomersPage.editPhone, "edit");
             number = Element.getTextByValue(CustomersPage.input_phonenumber).trim();
         }
         else if(list.size()>1)
         {
-            Element.javaScriptClick(CustomersPage.Edit_phone, "edit");
+            Element.javaScriptClick(CustomersPage.editPhone, "edit");
             number =Element.getTextByValue(CustomersPage.input_phonenumber).trim();
             if(!number.equals(Number))
             {
-                Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
                 Element.javaScriptClickWebElement(list.get(1), "edit");
                 number =Element.getTextByValue(CustomersPage.input_phonenumber).trim();
             }
         }
         assertEquals(Number, number);
         assertEquals(PersonalBusiness, Element.getText(CustomersPage.PersonalorBusiness_Selected));
-        assertEquals(NumberType, Element.getText(CustomersPage.Numtype_Selected));
-        if (Constants.Type.equals("")) {
-            Constants.Type = NumberType;
-        } else if (Constants.Type1.equals("")) {
-            Constants.Type1 = NumberType;
+        assertEquals(NumberType, Element.getText(CustomersPage.numberTypeSelected));
+        if (Constants.type.equals("")) {
+            Constants.type = NumberType;
+        } else if (Constants.type1.equals("")) {
+            Constants.type1 = NumberType;
         } else {
-            Constants.Type2 = NumberType;
+            Constants.type2 = NumberType;
         }
-        List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdown_NumberType);
+        List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdownNumberType);
         String values[] = { Fixed, Mobile };
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
@@ -2306,9 +2306,9 @@ public void update_valid(String NIN) throws Throwable {
 
     @Then("^verify \"([^\"]*)\"and\"([^\"]*)\" Present in NumberType$")
     public void verify_mandatory_fields_and_Present_in_numbertype(String Fixed, String Mobile) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
         Element.click(CustomersPage.Button_addPhoneNumber, "Add Phone");
-        List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdown_NumberType);
+        List<WebElement> elements = driver.findElements(AssociatedPartiesPage.dropdownNumberType);
         String values[] = { Fixed, Mobile };
         int count = 0;
         for (int i = 0; i < elements.size(); i++) {
@@ -2328,17 +2328,17 @@ public void update_valid(String NIN) throws Throwable {
         }
 
         Element.javaScriptClick(CustomersPage.edit_PhoneSave, "Save");
-        Constants.Type = "";
-        Constants.Type1 ="";
-        Constants.Type2= "";
+        Constants.type = "";
+        Constants.type1 ="";
+        Constants.type2 = "";
 
     }
 
     @Then("^Verify\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" is present in InformationType$")
     public void verify_and_is_present_in_InformationType(String CarRegistration, String NationalHealthServiceNumber,
             String PassIDNumber) throws Throwable {
-        Element.javaScriptClick(CustomersPage.img_AddItem, "Add Item");
-        Element.javaScriptClick(CustomersPage.link_AddOtherStandard, "OtherStandard");
+        Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.linkAddOtherStandard, "OtherStandard");
         List<WebElement> elements = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
         String values[] = { CarRegistration, NationalHealthServiceNumber, PassIDNumber };
         int count = 0;
@@ -2356,17 +2356,17 @@ public void update_valid(String NIN) throws Throwable {
         } else {
             assertTrue(false);
         }
-        Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
     }
 
     @When("^Add \"([^\"]*)\" and \"([^\"]*)\"$")
     public void add_and(String InformationType, String Value) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-        Element.select(CustomersPage.dropdown_InformationType, "InformationType", InformationType);
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
         Element.enterText(CustomersPage.input_InformationValue, "value", Value);
         Constants.email=Value;
-        Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
 
     }
 
@@ -2387,11 +2387,11 @@ public void verify_is_present_in_NIN_tree_view(String NIN) throws Throwable {
 
 @Then("^Add \"([^\"]*)\" and \"([^\"]*)\" click cancel & verify value is not saved$")
 public void add_and_click_cancel_verify_value_is_not_saved(String InformationType, String Value) throws Throwable {
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdown_InformationType, "InformationType", InformationType);
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+    Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
     Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+    Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
     assertFalse( Element.IsDisplayed(CustomersPage.treeView_OtherStd));
 
 
@@ -2400,11 +2400,11 @@ public void add_and_click_cancel_verify_value_is_not_saved(String InformationTyp
 
     @Then("^Verify NationalInsuranceNumber is mandatory$")
     public void verify_National_Insurance_Number_is_mandatory() throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-        Element.select(CustomersPage.dropdown_InformationType, "InformationType", "National Insurance Number");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
         Element.clearText(CustomersPage.input_InformationValue);
-        Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
         String error = Element.getText(CustomersPage.errorMsg);
         if(!error.contains("CFG-10021 - Information Value is mandatory."))
         {
@@ -2415,11 +2415,11 @@ public void add_and_click_cancel_verify_value_is_not_saved(String InformationTyp
 
 @Then("^Verify error message for invalid\"([^\"]*)\"$")
 public void verify_error_message_for_invalid(String Value) throws Throwable {
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdown_InformationType, "InformationType", "National Insurance Number");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+    Element.select(CustomersPage.dropdownInformationType, "InformationType", "National Insurance Number");
     Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+    Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
     String error = Element.getText(CustomersPage.errorMsg);
     if(!error.contains("WRN5607 - Invalid NI Number provided. A NI Number cannot exceed 9 characters and must be uppercase alphanumeric."))
     {
@@ -2432,11 +2432,11 @@ public void verify_error_message_for_invalid(String Value) throws Throwable {
 
     @Then("^verify error msg for incorrect \"([^\"]*)\" and \"([^\"]*)\"$")
     public void verify_error_msg_for_incorrect_and(String InformationType, String Value) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-        Element.select(CustomersPage.dropdown_InformationType, "InformationType", InformationType);
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+        Element.select(CustomersPage.dropdownInformationType, "InformationType", InformationType);
         Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-        Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
+        Element.javaScriptClick(CustomersPage.buttonOtherStandardSave, "Save");
         String error=Element.getText(CustomersPage.errorMsg);
         if(!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters."))
         {
@@ -2447,29 +2447,29 @@ public void verify_error_message_for_invalid(String Value) throws Throwable {
 
 @Then("^verify max length of Information value field is (\\d+)$")
 public void verify_max_length_of_Information_value_field_is(int limit) throws Throwable {
-    Element.click(CustomersPage.img_AddItem, "Add Item");
-    Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
-    Element.select(CustomersPage.dropdown_InformationType, "InformationType", "Website Address");
+    Element.click(CustomersPage.imgAddItem, "Add Item");
+    Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
+    Element.select(CustomersPage.dropdownInformationType, "InformationType", "Website Address");
     String value ="Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean ma";
     if(value.length()>limit) {
     Element.enterText(CustomersPage.input_InformationValue, "value", value);
-    Element.click(CustomersPage.btn_OtherStandardSave, "Save");
+    Element.click(CustomersPage.buttonOtherStandardSave, "Save");
     }
-    Element.javaScriptClick(CustomersPage.Edit_OtherStd,"OtherStandard");
+    Element.javaScriptClick(CustomersPage.editOtherStd,"OtherStandard");
     String value2 = Element.getTextByValue(CustomersPage.input_InformationValue);
     if(value2.length()!=limit)
     {
         assertTrue(false);
     }
-    Element.javaScriptClick(CustomersPage.edit_Delete, "delete");
+    Element.javaScriptClick(CustomersPage.editDelete, "delete");
 }
 
 @Then("^Edit \"([^\"]*)\" & verify error msg$")
 public void edit_and_verify_error_msg( String Value) throws Throwable {
-    Element.javaScriptClick(CustomersPage.Edit_OtherStd,"OtherStandard");
+    Element.javaScriptClick(CustomersPage.editOtherStd,"OtherStandard");
     Element.clearText(CustomersPage.input_InformationValue);
     Element.enterText(CustomersPage.input_InformationValue, "value", Value);
-    Element.click(CustomersPage.btn_OtherStandardSave, "Save");
+    Element.click(CustomersPage.buttonOtherStandardSave, "Save");
     String error=Element.getText(CustomersPage.errorMsg);
     if(!error.contains("WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters."))
     {
@@ -2484,7 +2484,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     public void verify_is_present_in_IdType_under_OtherIdentification(String arg1, String CustomerType)
             throws Throwable {
         if (CustomerType.equalsIgnoreCase("Personal")) {
-            Element.click(CustomersPage.img_AddItem, "Add Item");
+            Element.click(CustomersPage.imgAddItem, "Add Item");
             Element.click(CustomersPage.link_AddOtherIdentification, "OtherIdentification");
             List<WebElement> elements = driver.findElements(By.xpath("//select[@name='ID_TYPE']//option"));
             int count = 0;
@@ -2501,7 +2501,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
                 assertTrue(false);
             }
 
-            Element.click(CustomersPage.edit_Save, "Save");
+            Element.click(CustomersPage.editSave, "Save");
         }
     }
 
@@ -2509,15 +2509,15 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     public void add_and_in_OtherIdentification(String IdType, String IdNumber, String IdDetail, String CustomerType)
             throws Throwable {
         if (CustomerType.equalsIgnoreCase("Personal")) {
-            Element.click(CustomersPage.img_AddItem, "Add Item");
+            Element.click(CustomersPage.imgAddItem, "Add Item");
             Element.click(CustomersPage.link_AddOtherIdentification, "AddOtherIdentification");
 
             Element.select(CustomersPage.dropdown_IdType, "IdType", IdType);
             Element.enterText(CustomersPage.input_IdNumber, "value", IdNumber);
             Element.enterText(CustomersPage.input_IdDetails, "value", IdDetail);
-            Element.click(CustomersPage.edit_Save, "Save");
-            if (Element.IsDisplayed(AllCasesPage.imgbutton_Go_BackToCase)) {
-                Element.click(AllCasesPage.imgbutton_Go_BackToCase, "Case Img");
+            Element.click(CustomersPage.editSave, "Save");
+            if (Element.IsDisplayed(AllCasesPage.imgButtonGoBackToCase)) {
+                Element.click(AllCasesPage.imgButtonGoBackToCase, "Case Img");
 
             }
 
@@ -2531,14 +2531,14 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["+ k + "]")).getText();
             System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath("(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["+ k + "]")).click();
                 break;
             }}
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
-                Element.click(CustomersPage.img_AddItem, "Add Item");
-                Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
+                Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
                 List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
                 String values[] = { arg1, arg2, arg3 };
                 int count = 0;
@@ -2557,7 +2557,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
                     assertTrue(false);
                 }
 
-                Element.javaScriptClick(CustomersPage.btn_cancel, "cancel");
+                Element.javaScriptClick(CustomersPage.buttonCancel, "cancel");
 
 
 
@@ -2566,14 +2566,14 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     @Then("^Verify\"([^\"]*)\",\"([^\"]*)\" and \"([^\"]*)\" is present in InformationType for other Party$")
     public void verify_and_is_present_in_InformationType_for_other_Party(String arg1, String arg2, String arg3)
             throws Throwable {
-        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_AssociatedParty);
+        List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableAssociatedParty);
         for (int k = 1; k <= elements.size(); k++) {
             String text = driver.findElement(By.xpath(
                     "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                             + k + "]"))
                     .getText();
             // System.out.println(text);
-            if (!text.equalsIgnoreCase(Constants.MainSubject)) {
+            if (!text.equalsIgnoreCase(Constants.mainSubject)) {
                 driver.findElement(By.xpath(
                         "(//table[contains(@id,'LBG_EIM_Case_OtherAssociatedParties_interactiveListTable')]//tbody//tr//td[contains(@class,'ASSOCIATED_PARTY_NAME')]//a)["
                                 + k + "]"))
@@ -2582,8 +2582,8 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
             }}
                 Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
-                Element.click(CustomersPage.img_AddItem, "Add Item");
-                Element.click(CustomersPage.link_AddOtherStandard, "OtherStandard");
+                Element.click(CustomersPage.imgAddItem, "Add Item");
+                Element.click(CustomersPage.linkAddOtherStandard, "OtherStandard");
                 List<WebElement> list = driver.findElements(By.xpath("//select[@name='STYPE']//option"));
                 String values[] = { arg1, arg2, arg3 };
                 int count = 0;
@@ -2602,7 +2602,7 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
                     assertTrue(false);
                 }
 
-                Element.click(CustomersPage.btn_cancel, "Save");
+                Element.click(CustomersPage.buttonCancel, "Save");
 
 
 
@@ -2613,29 +2613,29 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     @Then("^Verify User is unable to enter more than (\\d+) charcters in AddressLine Fields and State Field\"([^\"]*)\",\"([^\"]*)\"$")
     public void verify_User_is_unable_to_enter_more_than_charcters_in_AddressLine_Field(int limit,
             String CurrentAddress, String Type) throws Throwable {
-        Element.javaScriptClick(CustomersPage.img_AddItem, "Add Item");
-        Element.javaScriptClick(CustomersPage.Btn_AddAddress, "Add Address");
+        Element.javaScriptClick(CustomersPage.imgAddItem, "Add Item");
+        Element.javaScriptClick(CustomersPage.buttonAddAddress, "Add Address");
 
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
         String text = "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, tot";
         if (text.length() > limit) {
 
-            Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", text);
-            Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line2", text);
+            Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", text);
+            Element.enterText(CustomersPage.inputAddressLine2, "Address_line2", text);
             Element.enterText(CustomersPage.input_AddAddress_line3, "Address_line3", text);
             Element.enterText(CustomersPage.input_State, "State", text);
         }
         Element.enterText(CustomersPage.input_Zip, "Zip", "123456");
-        Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-        Element.click(CustomersPage.edit_Save, "Save");
-        Element.click(CustomersPage.edit_Address, "edit");
-        String address1 = Element.getTextByValue(CustomersPage.input_AddAddress_line1);
-        String address2 = Element.getTextByValue(CustomersPage.input_AddAddress_line2);
+        Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+        Element.click(CustomersPage.editSave, "Save");
+        Element.click(CustomersPage.editAddress, "edit");
+        String address1 = Element.getTextByValue(CustomersPage.inputAddressLine1);
+        String address2 = Element.getTextByValue(CustomersPage.inputAddressLine2);
         String address3 = Element.getTextByValue(CustomersPage.input_AddAddress_line3);
         String state = Element.getTextByValue(CustomersPage.input_State);
         assertTrue(address1.length() == limit && address2.length() == limit && address3.length() == limit
                 && state.length() == limit);
-        Element.javaScriptClick(CustomersPage.edit_Delete, "Delete");
+        Element.javaScriptClick(CustomersPage.editDelete, "Delete");
 
     }
 
@@ -2643,36 +2643,36 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
     @Then("^Verify User is unable to enter more than (\\d+) charcters in Zip/postal code field\"([^\"]*)\",\"([^\"]*)\"$")
     public void verify_User_is_unable_to_enter_more_than_charcters_in_Zip_postal_code_field(int limit,
             String CurrentAddress, String Type) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.Btn_AddAddress, "Add Address");
-        Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", "Address_line1");
-        Element.enterText(CustomersPage.input_AddAddress_line2, "Address_line1", "Address_line2");
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.buttonAddAddress, "Add Address");
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "Address_line1");
+        Element.enterText(CustomersPage.inputAddressLine2, "Address_line1", "Address_line2");
         Element.enterText(CustomersPage.input_Zip, "Zip", "123456");
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
         String text = "012345678901234567890";
         if (text.length() > limit) {
 
             Element.enterText(CustomersPage.input_Zip, "Zip", text);
         }
-        Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
-        Element.click(CustomersPage.edit_Save, "Save");
-        Element.click(CustomersPage.edit_Address, "edit");
+        Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
+        Element.click(CustomersPage.editSave, "Save");
+        Element.click(CustomersPage.editAddress, "edit");
         String Zip = Element.getTextByValue(CustomersPage.input_Zip);
         assertTrue(Zip.length() == limit);
-        Element.javaScriptClick(CustomersPage.edit_Delete, "Delete");
+        Element.javaScriptClick(CustomersPage.editDelete, "Delete");
 
     }
 
     @Then("^Verify Valid from and To Date Error message\"([^\"]*)\",\"([^\"]*)\"$")
     public void verify_Valid_from_and_To_Date_Error_message(String CurrentAddress, String Type) throws Throwable {
-        Element.click(CustomersPage.img_AddItem, "Add Item");
-        Element.click(CustomersPage.Btn_AddAddress, "Add Address");
-        Element.enterText(CustomersPage.input_AddAddress_line1, "Address_line1", "Address_line1");
-        Element.select(CustomersPage.dropdown_CurrentAddress, "CurrentAddress", CurrentAddress);
-        Element.select(CustomersPage.dropdown_AddAddress_Type, "Type", Type);
+        Element.click(CustomersPage.imgAddItem, "Add Item");
+        Element.click(CustomersPage.buttonAddAddress, "Add Address");
+        Element.enterText(CustomersPage.inputAddressLine1, "Address_line1", "Address_line1");
+        Element.select(CustomersPage.dropdownCurrentAddress, "CurrentAddress", CurrentAddress);
+        Element.select(CustomersPage.dropdownAddAddressType, "Type", Type);
         Element.enterText(CustomersPage.input_From, "FromDate", "05/07/2022");
         Element.enterText(CustomersPage.input_To, "FromDate", "04/07/2022");
-        Element.click(CustomersPage.edit_Save, "Save");
+        Element.click(CustomersPage.editSave, "Save");
         String text = Element.getText(CustomersPage.errorMsg);
         if (text.contains("The from date must be earlier than or equal to the to date.")) {
             assertTrue(true);
@@ -2696,25 +2696,25 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
                     "(//table[@id='LBG_EIM_CaseAssociatedCustomers_interactiveListTable']//tbody//tr//td[contains(@class,'CUSTOMER_NAME')]//a)["
                             + k + "]"))
                     .click();
-            Element.javaScriptClick(CustomersPage.tab_BiographicalSummary, "BiographicalInformation");
-            String text = Element.getText(CustomersPage.label_Nationality);
+            Element.javaScriptClick(CustomersPage.tabBiographicalSummary, "BiographicalInformation");
+            String text = Element.getText(CustomersPage.labelNationality);
 
-            if (subject.equalsIgnoreCase(Constants.MainSubject)) {
-                Constants.Nationality1 = text.trim();
+            if (subject.equalsIgnoreCase(Constants.mainSubject)) {
+                Constants.nationality1 = text.trim();
 
             } else {
-                Constants.Nationality2 = text.trim();
+                Constants.nationality2 = text.trim();
             }
-            Element.click(CustomersPage.back_Arrow, "backarrow");
+            Element.click(CustomersPage.backArrow, "backarrow");
             Element.scrolldown();
 
         }
-        System.out.println(Constants.Nationality1 + "" + Constants.Nationality2);
+        System.out.println(Constants.nationality1 + "" + Constants.nationality2);
     }
 
     @When("^NavigateToAdministrationAndMaintenanceAndLookupList$")
     public void navigatetoadministrationandmaintenanceandlookuplist() throws Throwable {
-        Element.click(HomePage.main_menu_icon, "Menu");
+        Element.click(HomePage.mainMenuIcon, "Menu");
 
         Element.click(By.xpath("//*[@id='home_administration']"), "Admin");
         Element.click(By.xpath("//li[@id='home_administration_menu-item_maintenance_path']"), "Maintance");
@@ -2722,13 +2722,12 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
                 "LookUpList");
     }
 
-    @When("^Verify \"([^\"]*)\" is present$")
-    public void verify_is_present(String arg1) throws Throwable {
+    @When("^Verify \"([^\"]*)\" element is present$")
+    public void verifyDisclosureSummaryIsPresent(String arg1) throws Throwable {
         Element.click(By.xpath("//a[@id='EIM_Lookup_Type_List_sort1']"), "Sort");
         String attribute = driver.findElement(By.xpath("//a[@id='EIM_Lookup_Type_List_sort1']/img"))
                 .getAttribute("alt");
-        System.out.println("attribute" + attribute);
-        if (attribute.equals("Decending")) {
+        if (attribute.equals("Descending")) {
             Element.click(By.xpath("//a[@id='EIM_Lookup_Type_List_sort1']"), "Sort");
         }
         List<WebElement> type = driver.findElements(By.xpath("//td[@class='cell_EIM_Lookup_Type']//a//span"));
@@ -2736,17 +2735,11 @@ public void edit_and_verify_error_msg( String Value) throws Throwable {
             int k = i;
             String expected = "DISCLOSURE_SUMMARY";
             String actual = Element.getText(By.xpath("(//td[@class='cell_EIM_Lookup_Type']//a//span)[" + k + "]"));
-            System.out.println(actual);
-            System.out.println("I value is " + i);
-            System.out.println("K value is " + k);
             if (expected.contains(actual)) {
-                System.out.println("**************************   VERIFIED ***********************");
                 assertEquals(expected, actual);
                 break;
             }
-
         }
-
     }
 
 @Then("^Verify Trade Timestamp,settlement date fields are displayed$")
@@ -3062,24 +3055,24 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
 
     @When("^Search for the assosiated party \"([^\"]*)\",\"([^\"]*)\"$")
     public void Search_for_the_assosiated_party(String Name, String AssociatedPartyType) throws Throwable {
-        Element.click(AssociatedPartiesPage.button_Clear, "Clear");
+        Element.click(AssociatedPartiesPage.buttonClear, "Clear");
         Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
-        visibilityOfElement(AssociatedPartiesPage.plusbutton_SupplementaryAttributes);
-        Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
-        Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type",
+        visibilityOfElement(AssociatedPartiesPage.plusButtonSupplementaryAttributes);
+        Element.click(AssociatedPartiesPage.plusButtonSupplementaryAttributes, "Supplementary Attributes Plus");
+        Element.select(AssociatedPartiesPage.dropdownAssociatedPartyType, "Associated Party Type",
                 AssociatedPartyType);
         Element.click(AssociatedPartiesPage.buttonSearch, "search button");
         WebDriverWait wait = new WebDriverWait(driver,(60));
         wait.until(ExpectedConditions.elementToBeClickable(AssociatedPartiesPage.tableCellName));
 
-        if(Constants.MainSubject.equalsIgnoreCase(""))
+        if(Constants.mainSubject.equalsIgnoreCase(""))
         {
-        Constants.MainSubject = Element.getText(AssociatedPartiesPage.tableCellName);
+        Constants.mainSubject = Element.getText(AssociatedPartiesPage.tableCellName);
         }else
         {
-        Constants.OtherCustomer = Element.getText(AssociatedPartiesPage.tableCellName);
+        Constants.otherCustomer = Element.getText(AssociatedPartiesPage.tableCellName);
         }
-        System.out.println("MainSubject "+Constants.MainSubject);
+        System.out.println("MainSubject "+Constants.mainSubject);
 
     }
     @Then("^Verify whether alert is created for the selected counterparty \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -3536,7 +3529,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     @When("^Search for the case with Case ID$")
     public void Search_case_with_CaseID() {
         Element.waitFor(2000);
-        Element.click(AllCasesPage.Clear_btn, "Clear ");
+        Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
         System.out.println(Constants.getCaseId());
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
@@ -3551,26 +3544,26 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
     @When("^CreatePersonalAssociatedParty \"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\",\"([^\"]*)\"$")
     public void CreatePersonalAssociatedParty(String AssociatedPartyFirstName, String AssociatedPartyLastName,
             String AssociatedPartyCategory, String AssociatedPartyOccupation) {
-            Element.click(AssociatedPartiesPage.imgbutton_CreateAssociatedParty, "Create Associated Party");
-            Element.javaScriptClick(AssociatedPartiesPage.option_PersonalAssociatedParty,
+            Element.click(AssociatedPartiesPage.imgButtonCreateAssociatedParty, "Create Associated Party");
+            Element.javaScriptClick(AssociatedPartiesPage.optionPersonalAssociatedParty,
                     "Create Personal Associated Party");
-            Element.enterText(AssociatedPartiesPage.input_FirstName, "Associated Party FirstName",
+            Element.enterText(AssociatedPartiesPage.inputFirstName, "Associated Party FirstName",
                     AssociatedPartyFirstName);
-            Element.enterText(AssociatedPartiesPage.input_LastName, "Associated Party LastName",
+            Element.enterText(AssociatedPartiesPage.inputLastName, "Associated Party LastName",
                     AssociatedPartyLastName);
-            Element.select(AssociatedPartiesPage.dropdown_category, "Associated Party category",
+            Element.select(AssociatedPartiesPage.dropdownCategory, "Associated Party category",
                     AssociatedPartyCategory);
-            Element.enterText(AssociatedPartiesPage.input_AssociatedPartyOccupation, "Associated Party Occupation",
+            Element.enterText(AssociatedPartiesPage.inputAssociatedPartyOccupation, "Associated Party Occupation",
                     AssociatedPartyOccupation);
             Random random = new Random();
 
             int AssociatedPartyTaxNumber = 100000 + random.nextInt(900000);
 
-            Element.enterText(AssociatedPartiesPage.input_AssociatedParty_TaxNumber, "Associated Party TAX number",
+            Element.enterText(AssociatedPartiesPage.inputAssociatedPartyTaxNumber, "Associated Party TAX number",
                     Integer.toString(AssociatedPartyTaxNumber));
-            Constants.TaxNo = Integer.toString(AssociatedPartyTaxNumber);
+            Constants.taxNo = Integer.toString(AssociatedPartyTaxNumber);
             System.out.println(AssociatedPartyTaxNumber);
-            Element.click(AssociatedPartiesPage.button_Save, "Save button");
+            Element.click(AssociatedPartiesPage.buttonSave, "Save button");
             Element.waitForProcessingPopup();
     }
 
@@ -3589,9 +3582,9 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.click(CustomersPage.OtherAssosiatedParty, "Other Assosiated Party");
         Element.click(CustomersPage.linkAssosiatedParty, "Other Assosiated Party");
         Element.waitFor(2000);
-        Element.click(AllCasesPage.Clear_btn, "Clear ");
+        Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
-        Element.enterText(CustomersPage.searchByTaxNumber, "TaxNumber", Constants.TaxNo);
+        Element.enterText(CustomersPage.searchByTaxNumber, "TaxNumber", Constants.taxNo);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
         Element.click(CustomersPage.linkAP, "Link AP");
@@ -3667,14 +3660,14 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
    @When("^Verify the search results of the case with Case ID, Sub type and Customer name \"([^\\\"]*)\", \"([^\\\"]*)\"$")
    public void Search_case_with_CaseID_SubType_CustomerName(String Type, String CustomerName) {
         Element.waitFor(2000);
-        Element.click(AllCasesPage.Clear_btn, "Clear ");
+        Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
         System.out.println(Constants.getCaseId());
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", Constants.getCaseId());
         if (Element.IsDisplayed(AllCasesPage.expand_Supplementarty_Link)) {
             Element.click(AllCasesPage.expand_Supplementarty_Link, "Link to expand");
         }
-        Element.select(AllCasesPage.dropdown_Type_Sub_Type, "CustomerType", Type);
+        Element.select(AllCasesPage.dropdownTypeSubType, "CustomerType", Type);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
         if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
@@ -3683,11 +3676,11 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         if (!Element.IsDisplayed(AllCasesPage.caseSearchResults)) {
                fail("No results displayed for case search");
         }
-        Element.click(AllCasesPage.Clear_btn, "Clear ");
+        Element.click(AllCasesPage.clearButton, "Clear ");
         if (Element.IsDisplayed(AllCasesPage.expand_LinkedTo_Link)) {
             Element.click(AllCasesPage.expand_LinkedTo_Link, "Link to expand");
         }
-        Element.enterText(AllCasesPage.input_Customer_Name, "Enter customer name", CustomerName);
+        Element.enterText(AllCasesPage.inputCustomerName, "Enter customer name", CustomerName);
         Element.click(AllCasesPage.searchButton, "Search");
         Element.waitFor(2000);
         if (Element.IsDisplayed(CustomersPage.counterPartyErrorText)) {
@@ -3708,8 +3701,8 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.select(CustomersPage.dropdown_CUSTOMER_TYPE, "CustomerType", CustomerType);
         Element.click(CustomersPage.buttonSearch, "Search");
         WebDriverWait wait =new WebDriverWait(driver,(60));
-        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tablecell_CutomerName));
-        Element.IsDisplayed(CustomersPage.tablecell_CutomerName);
+        wait.until(ExpectedConditions.elementToBeClickable(CustomersPage.tableCellCustomerName));
+        Element.IsDisplayed(CustomersPage.tableCellCustomerName);
         Element.click(CustomersPage.buttonClear, "Clear");
         Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
         if (Element.IsDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
@@ -3745,11 +3738,11 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
    
    @When("^Search for the assosiated party with \"([^\"]*)\",\"([^\"]*)\" and risk attributes$")
     public void Search_for_the_assosiated_party_with_risk_attributes(String Name, String AssociatedPartyType) throws Throwable {
-        Element.click(AssociatedPartiesPage.button_Clear, "Clear");
+        Element.click(AssociatedPartiesPage.buttonClear, "Clear");
         Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
-        visibilityOfElement(AssociatedPartiesPage.plusbutton_SupplementaryAttributes);
-        Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
-        Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type",
+        visibilityOfElement(AssociatedPartiesPage.plusButtonSupplementaryAttributes);
+        Element.click(AssociatedPartiesPage.plusButtonSupplementaryAttributes, "Supplementary Attributes Plus");
+        Element.select(AssociatedPartiesPage.dropdownAssociatedPartyType, "Associated Party Type",
                 AssociatedPartyType);
 
         if (Element.IsDisplayed(AllCasesPage.cddKycRiskAttributesExpand)) {
@@ -3779,7 +3772,7 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
             e.printStackTrace();
         }
         Element.waitFor(2000);
-        Element.click(AllCasesPage.Clear_btn, "Clear ");
+        Element.click(AllCasesPage.clearButton, "Clear ");
         Element.waitFor(2000);
         System.out.println(Constants.getCaseId());
         Element.enterText(AllCasesPage.inputCaseId, "Case ID", caseID);
@@ -3852,8 +3845,8 @@ public void fileter_Trade_Settlement_date_from(String from) throws Throwable {
         Element.click(CustomersPage.notesTabSelect, "NotesTabSelect");
         Element.click(CustomersPage.addNewNote, "Add Note");
         long currTime = System.currentTimeMillis();
-        Element.enterText(AllCasesPage.textarea_Comment_Text, "notes", "Test" + " " + currTime);
-        Element.click(AllCasesPage.btn_addNote_Save_button, "Save Button");
+        Element.enterText(AllCasesPage.textAreaCommentText, "notes", "Test" + " " + currTime);
+        Element.click(AllCasesPage.buttonAddNoteSaveButton, "Save Button");
         Element.scrolldown();
         Element.verifyText(CustomersPage.label_first_row_Note, "Verify Added Note", "Test" + " " + currTime);
     }

@@ -229,7 +229,7 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement btn_Link_to_existing_case;
 
 	@FindBy(xpath = "//img[contains(@src,'urrent Case') or contains(@src,'LinkCurrentCases.png')]")
-	public static WebElement imgbutton_Link_to_currentcase;
+	public static WebElement imgButtonLinkToCurrentCase;
 
 	@FindBy(xpath = "//input[contains(@name,'TXN_NUM')]")
 	public static WebElement inputTransactionId;
@@ -301,10 +301,10 @@ public class TransactionsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement CBTransaction_DD;
 
 	@FindBy(xpath = "//*[text()='View: Transactions']")
-	public static WebElement Transaction_DD;
+	public static WebElement transactiondropdown;
 
 	@FindBy(xpath = "//*[text()='View: CB Transactions']")
-	public static WebElement ViewCBTransaction_DD;
+	public static WebElement viewCbTransactionDropdown;
 
 	@FindBy(xpath = "//*[text()='Transactions']")
 	public static WebElement SelectTransaction;

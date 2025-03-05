@@ -517,7 +517,7 @@ public class ReportBuilderPageComponents extends Common {
 		} else {
 			fail("Not Navigated to alert details from dashboard");
 		}
-		Element.click(CustomersPage.back_Arrow, "Back");
+		Element.click(CustomersPage.backArrow, "Back");
 		Element.waitFor(2000);
 		String CustomerIDFMdashboardDynamic = null;
 		int j = 2;
@@ -540,7 +540,7 @@ public class ReportBuilderPageComponents extends Common {
 		} else {
 			fail("Not Navigated to customer details from dashboard");
 		}
-		Element.click(CustomersPage.back_Arrow, "Back");
+		Element.click(CustomersPage.backArrow, "Back");
 	}
 	
 	@When("^Export the FM alert dashboard report$")
@@ -811,11 +811,11 @@ public class ReportBuilderPageComponents extends Common {
 		Element.waitFor(2000);
 		Element.click(ReportBuilderPage.disclosureIDSort, "Descending");
 		Element.waitFor(1000);
-		String disID = ReportBuilderPage.disclosureIDDVReport.replaceAll("X", Constants.DisclosureId);		
+		String disID = ReportBuilderPage.disclosureIDDVReport.replaceAll("X", Constants.disclosureId);
 		JavascriptExecutor je = (JavascriptExecutor) driver;
 		je.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(By.xpath(disID)));
 		String caseStatusUI = driver.findElement(By.xpath(disID)).getText();
-		if (caseStatusUI.equalsIgnoreCase(Constants.DisclosureId)) {
+		if (caseStatusUI.equalsIgnoreCase(Constants.disclosureId)) {
 			System.out.println("Disclosure ID matched in report");
 			Allure.step("Disclosure ID matched in report");
 		} else {

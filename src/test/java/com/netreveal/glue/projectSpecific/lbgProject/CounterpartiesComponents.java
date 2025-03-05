@@ -37,7 +37,7 @@ public class CounterpartiesComponents extends Common {
     @When("^SelectOneCounterPartyFromSearchResult$")
     public void SSelectOneCounterPartyFromSearchResult() {
         if (!Element.IsDisplayed(CustomersPage.table_CounterPartyName)) {
-            Element.click(CustomersPage.back_Arrow, "Go Back");
+            Element.click(CustomersPage.backArrow, "Go Back");
         }
         List<WebElement> counterparty_customerList = Element.GetListOfAllElements(CustomersPage.table_CounterPartyName);
 
@@ -130,8 +130,8 @@ public class CounterpartiesComponents extends Common {
 
     @When("^Assoiated Respondent name has been populated with value$")
     public void assoiated_Respondent_name_has_been_populated_with_value() throws Throwable {
-        if (Element.IsDisplayed(AssociatedPartiesPage.select_Table_counter_1)) {
-            Element.click(AssociatedPartiesPage.select_Table_counter_1, "Associated_PartyName");
+        if (Element.IsDisplayed(AssociatedPartiesPage.selectTableCounter1)) {
+            Element.click(AssociatedPartiesPage.selectTableCounter1, "Associated_PartyName");
 
         }
         try {

@@ -30,20 +30,20 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToGroupWorkAndAllCases$")
 	public void NavigateToGroupWorkAndAllCases() {
-		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.javaScriptClick(HomePage.main_menu_Group_Work, "Group Work");
-		Element.javaScriptClick(HomePage.main_menu_All_Cases, "All Cases");
+		Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
+		Element.javaScriptClick(HomePage.mainMenuAllCases, "All Cases");
 
 	}
 
 	@When("^NavigateToGroupWorkAndHRCMcases$")
 	public void NavigateToGroupWorkAndHRCMcases() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_HRCMcases, "HRCM Cases");
 
 	}
@@ -51,10 +51,10 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts$")
 	public void NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		// Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_Search_All_Alerts, "Search All Alerts");
 	}
@@ -73,33 +73,33 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndAllDisclosures$")
 	public void NavigateToGroupWorkAndAllDisclosures() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuIcon, "Menu");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Disclosures, "All Disclosures");
 	}
 
 	@When("^NavigateToGroupWorkAndAllMinorGroups$")
 	public static void NavigateToGroupWorkAndAllMinorGroups() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.MouseOverForMenu(HomePage.main_menu_Group_Work, "Group Work");
+		Element.MouseOverForMenu(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_MinorGroups, "All Minor Groups");
 	}
 
 	@When("^NavigateToGroupWorkAndDisclosurePendingForApproval$")
 	public void NavigateToGroupWorkAndDisclosurePendingForApproval() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_disclosure_Pending_For_Approval, "Disclosures: Pending Approval");
 	}
 
 	@When("^NavigateToMyWorkAndMyAlertsAndCreateAlert$")
 	public void NavigateToMyWorkAndMyAlertsAndCreateAlert() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 			Element.waitFor(1000);
 			Element.click(HomePage.main_menu_My_Work, "My Work");
 			Element.click(HomePage.mainMenuMyAlerts, "My Alerts");
@@ -108,7 +108,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToMyWorkAndMyDelegatedTaskAndDailyView$")
 	public void NavigateToMyWorkAndMyDelegatedTaskAndDailyView() {
-		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
 		Element.javaScriptClick(HomePage.main_menu_My_Delegated_Task, "My Delegated Tasks");
@@ -117,7 +117,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToMyWorkAndMyAlertsAndMyActiveAlert$")
 	public void NavigateToMyWorkAndMyAlertsAndMyActiveAlert() {
-		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
 		Element.javaScriptClick(HomePage.mainMenuMyAlerts, "My Alerts");
@@ -126,7 +126,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToMyWorkAndMyCasesAndMyActiveCases$")
 	public void NavigateToMyWorkAndMyCasesAndMyActiveCases() {
-		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.javaScriptClick(HomePage.main_menu_My_Work, "My Work");
 		Element.javaScriptClick(HomePage.main_menu_My_Cases, "My Alerts");
@@ -136,7 +136,7 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToMyWorkAndMyCasesAndCreateCase$")
 	public void NavigateToMyWorkAndMyCasesAndCreateCase() {
 		try {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.click(HomePage.main_menu_My_Work, "My Work");
 		Element.click(HomePage.main_menu_My_Cases, "My Cases");
@@ -149,7 +149,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToMyWorkAndMyMinorGroupsAndCreateMinorGroup$")
 	public static void NavigateToMyWorkAndMyMinorGroupsAndCreateMinorGroup() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.MouseOverForMenu(HomePage.main_menu_My_Work, "My Work");
 		Element.MouseOverForMenu(HomePage.main_menu_My_Minor_Groups, "My Minor Groups");
@@ -160,7 +160,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToBackOfficeAndSubjectsAndAssociatedParties$")
 	public void NavigateToBackOfficeAndSubjectsAndAssociatedParties() throws InterruptedException {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(2000);
 		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
 
@@ -171,7 +171,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToBackOfficeAndSubjectsAndCustomers$")
 	public void NavigateToBackOfficeAndSubjectsAndCustomers() throws InterruptedException {
-		Element.click(HomePage.main_menu_icon, "Main Menu");
+		Element.click(HomePage.mainMenuIcon, "Main Menu");
 		Element.waitFor(1000);
 		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
 		Element.click(HomePage.main_menu_Subjects, "My Subjects");
@@ -183,7 +183,7 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToBackOfficeAndAccounts$")
 	public void NavigateToBackOfficeAndAccounts() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
 		Element.click(HomePage.main_menu_Accounts, "Accounts");
@@ -197,7 +197,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToBackOfficeAndTransactions$")
 	public void NavigateToBackOfficeAndTransactions() throws InterruptedException {
-		Element.click(HomePage.main_menu_icon, " Menu");
+		Element.click(HomePage.mainMenuIcon, " Menu");
 		Thread.sleep(1000);
 		Element.click(HomePage.main_menu_Back_Office, " Back_Office");
 		Element.click(HomePage.main_menu_Transactions, "Transactions");
@@ -211,7 +211,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToAdministrationkAndAuthendicationAndCreateUser$")
 	public void NavigateToAdministrationkAndAuthendicationAndCreateUser() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.click(HomePage.main_menu_Administration, "Menu");
 		Element.click(HomePage.main_Menu_Authentication, "Authentication");
 		Element.click(HomePage.main_menu_CreateUser, "CreateUser");
@@ -219,7 +219,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToCommandAndControlAndReportBuilder$")
 	public void NavigateToCommandAndControlAndReportBuilder() {
-		Element.javaScriptClick(HomePage.main_menu_icon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuIcon, "Menu");
 		visibilityOfElement(HomePage.main_menu_CommandAndControl);
 
 		Element.javaScriptClick(HomePage.main_menu_CommandAndControl, "Command And Control");
@@ -229,12 +229,12 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToGroupWorkAndDisclosures_Resend_NCA_File$")
 	public static void NavigateToGroupWorkAndDisclosures_Resend_NCA_File() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		// Element.MouseOverForMenu(HomePage.main_menu_Group_Work, "Group Work");
 		// Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_resend_failed_disclosures, "Resend Failed
 		// Disclosure");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_resend_failed_disclosures, "Resend Failed Disclosure");
 	}
 
@@ -268,10 +268,10 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard$")
 	public void NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_AllAlerts_ConsentAlertDash, "Consent Alert Dashboard");
 
@@ -280,20 +280,20 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndAllAlertsAndFMAlert$")
 	public void navigatetogroupworkandallalertsandfmalert() throws Throwable {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_AllAlerts_FMAlertDashboard, "FM Alert Dashboard");
 
 	}@When("^NavigateToGroupWorkAndAllAlertsAndCBAlert$")
 	public void navigatetogroupworkandallalertsandcbalert() throws Throwable {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_AllAlerts_CBAlertDashboard, "CB Alert Dashboard");
 
@@ -302,10 +302,10 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertByCustomer$")
 	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertByCustomer() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
 		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alert_ByCustomer,
 				"Search Historic Alerts by Customer");
@@ -314,10 +314,10 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate To GroupWork HistoricAlerts SearchHistoricDisclosures$")
 	public void navigate_To_GroupWork_HistoricAlerts_SearchHistoricDisclosures() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
 		Element.click(HomePage.main_menu_HistoricAlerts_SearchHistoricDisclosures, "Search Historic Disclosures");
 
@@ -325,7 +325,7 @@ public class HomePageComponents extends Common {
 
 	@When("^NavigateToBackOfficeAndSubjectsAndCounterParties$")
 	public void NavigateToBackOfficeAndSubjectsAndCounterParties() throws InterruptedException {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(2000);
 		Element.click(HomePage.main_menu_Back_Office, "Back_Office");
 
@@ -337,10 +337,10 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertsbyAccount$")
 	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlertsbyAccount() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
 		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alert_ByAccount,
 				"Search Historic Alerts by Account");
@@ -350,10 +350,10 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlerts$")
 	public void NavigateToGroupWorkAndHistoricAlertsAndSearchHistoricAlerts() {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_Historic_Alerts, "Historic Alerts");
 		Element.click(HomePage.main_menu_Historic_Alerts_Search_Historic_Alerts, "Search Historic Alerts");
 
@@ -361,16 +361,16 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate To GroupWork and NCADisclosureManagement$")
 	public void navigate_To_GroupWork_and_NCADisclosureManagement() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuIcon, "Menu");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.javaScriptClick(HomePage.NCADisclosureManagement, "NCADisclosureMAnagement");
 
 	}
 
 	@Then("^Verify DisclosuresResendNCAFile is not present in GroupWork->Disclosures$")
 	public void verify_DisclosuresResendNCAFile_is_not_present_in_GroupWork_Disclosures() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
-		Element.javaScriptClick(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuIcon, "Menu");
+		Element.javaScriptClick(HomePage.mainMenuGroupWork, "Group Work");
 		List<WebElement> list = driver.findElements(By.xpath("//a[text()='Disclosures: Resend NCA File']"));
 		if (list.size() != 0) {
 			assertTrue(false);
@@ -380,7 +380,7 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate To Administration DisclosureFilingAutoorManual$")
 	public void navigate_To_Administration_DisclosureFilingAutoorManual() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
 		Element.javaScriptClick(HomePage.main_menu_DisclosureFilingAutoOrManual, "DisclosureFilingAutoOrManual");
 
@@ -388,7 +388,7 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate to Administration Syatem SystemParameters$")
 	public void navigate_to_Administration_Syatem_SystemParameters() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
 		Element.javaScriptClick(HomePage.main_menu_System, "System");
 		Element.javaScriptClick(HomePage.main_menu_SystemParameter, "System Parameter");
@@ -397,7 +397,7 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate to Optimization AmlCbOptimization CbSimulation$")
 	public void navigate_to_Optimization_AmlCbOptimization_CbSimulation() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.javaScriptClick(HomePage.main_menu_optimization, "optimization");
 		Element.javaScriptClick(HomePage.main_menu_AmlCbOptimization, "AML CB Optimization");
 		Element.javaScriptClick(HomePage.main_menu_cbSimulation, "CB Simulation");
@@ -407,8 +407,8 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToGroupWorkToTransactionVolumeandValues$")
 	public void navigatetogroupworktotransactionvolumeandvalues() throws Throwable {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuIcon, "Menu");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		if (Constants.currentUserRole.equalsIgnoreCase("Admin")) {
 			assertTrue(Element.IsDisplayed((HomePage.main_menu_Transaction_Volume_And_Values)));
 			Element.click(HomePage.main_menu_Transaction_Volume_And_Values, "TransactionVolumeAndValues");
@@ -419,7 +419,7 @@ public class HomePageComponents extends Common {
 
 	@When("^Navigate To WorkflowConfigurator Workflows$")
 	public void navigatetoworkflowconfiguratorworkflows() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.click(HomePage.main_menu_WorkFlowConfigurator, "WorkflowCongfigurator");
 		Element.click(HomePage.main_menu_WorkFlows, "WorkFlows");
 		Element.IsDisplayed(WorkFlowConfigurator.label_Filter);
@@ -429,7 +429,7 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToAdministationAndQueuingandRoutingAndManageSubscribers$")
 	public void navigatetoadministationandqueingandroutingandmanagesubscribers() throws Throwable {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.click(HomePage.main_menu_Administration, "Admin");
 		Element.click(HomePage.main_menu_Queuing_And_Routing, "Queuing_And_Routing");
 		Element.click(HomePage.main_menu_Manage_Subscribers, "Manage_Subscribers");
@@ -439,7 +439,7 @@ public class HomePageComponents extends Common {
 	@When("^NavigateToAdministationAndQueingAndManageQueues$")
 	public void navigatetoadministationandqueingandmanagequeues() throws Throwable {
 
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
 		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing, "Queuing and Routing");
 		Element.javaScriptClick(HomePage.main_menu_Manage_Queues, "Manage Queues");
@@ -456,10 +456,10 @@ public void getnextalert() throws Throwable {
 	@When("^NavigateToGroupWorkAndAllAlertsAndConsentCasesDashboard$")
 	public void NavigateToGroupWorkAndAllAlertsAndConsentCasesDashboard() {
 	
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
 		// Element.click(HomePage.main_menu_Group_Work, "Group Work");
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_AllAlerts_ConsentCaseDash, "Consent Cases Dashboard");
 	
@@ -467,18 +467,18 @@ public void getnextalert() throws Throwable {
 	
 	@When("^NavigateToGroupWorkAndAllAlertsAndAutoTMAllAlertsDashboard$")
 	public void NavigateToGroupWorkAndAllAlertsAndAutoTMAllAlertsDashboard() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_AutoTMAllAlerts_ConsentCaseDash, "Auto TM alerts Dashboard");	
 	}
 	
 	@When("^NavigateToGroupWorkAndAllAlertsAndManualSARAlertsDashboard$")
 	public void NavigateToGroupWorkAndAllAlertsAndManualSARAlertsDashboard() {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.waitFor(1000);
-		Element.click(HomePage.main_menu_Group_Work, "Group Work");
+		Element.click(HomePage.mainMenuGroupWork, "Group Work");
 		Element.click(HomePage.main_menu_All_Alerts, "All Alerts");
 		Element.click(HomePage.main_menu_GroupWork_ManulaSARAlerts_Dashboard, "Manual SAR Dashboard");	
 	}
@@ -498,7 +498,7 @@ public void getnextalert() throws Throwable {
 	
 	@When("^NavigateToAdministationAndReloadConfiguration$")
 	public void navigatetoadministationandReloadConfiguration() throws Throwable {
-		Element.click(HomePage.main_menu_icon, "Menu");
+		Element.click(HomePage.mainMenuIcon, "Menu");
 		Element.javaScriptClick(HomePage.main_menu_Administration, "Administration");
 		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing, "Queuing and Routing");
 		Element.javaScriptClick(HomePage.main_menu_Queuing_And_Routing_ReloadConfig, "ReloadConfiguration");

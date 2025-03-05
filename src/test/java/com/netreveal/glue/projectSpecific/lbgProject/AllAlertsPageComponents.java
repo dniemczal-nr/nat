@@ -129,7 +129,7 @@ public class AllAlertsPageComponents extends Common {
             Element.waitForProcessingPopup();
             Element.scrolldown();
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -612,7 +612,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         Element.enterText(AllAlertsPage.inputCustomerId, "Customer ID", customerId);
         Element.click(AllAlertsPage.buttonSearch, "Search");
@@ -655,7 +655,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         Element.enterText(AllAlertsPage.inputCustomerName, "Customer ID", customerName);
         Element.click(AllAlertsPage.buttonSearch, "Search");
@@ -670,7 +670,7 @@ public class AllAlertsPageComponents extends Common {
                 Element.click(AllAlertsPage.plusButtonLinkedTo, "Plus button");
             }
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         Element.enterText(AllAlertsPage.inputCustomerName, "Customer ID", customerName);
         Element.enterText(AllAlertsPage.inputCaseName, "Customer ID", customerName);
@@ -773,7 +773,7 @@ public class AllAlertsPageComponents extends Common {
             List<WebElement> Lock = Element.GetListOfAllElements(AllAlertsPage.lockSymbol);
             int locksize = Lock.size();
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         JavascriptExecutor je = (JavascriptExecutor) driver;
         boolean val = false;
@@ -790,8 +790,6 @@ public class AllAlertsPageComponents extends Common {
                 } catch (Exception e) {
                     val = false;
                     e.printStackTrace();
-                }
-                if (val) {
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -859,7 +857,7 @@ public class AllAlertsPageComponents extends Common {
                     "Automation Case Description", "United Kingdom", "AML - Suspicious Activity",
                     "CFG-20009 - Workflow action completed.");
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -988,12 +986,9 @@ public class AllAlertsPageComponents extends Common {
                     } catch (Exception e) {
                         val = false;
                     }
-                    if (val) {
-                        System.out.println("Ispresent");
-                    }
                 } catch (Exception e) {
+                    e.printStackTrace();
                 }
-                System.out.println("Stat:" + status);
                 if ((!status.equals("Consent - Pre Event")) && (!status.equals("Consent")) && (!val)) {
                     Element.javaScriptClickWebElement(checkbox.get(j), "Check box of alert " + Constants.alertId);
                     break;
@@ -1079,11 +1074,9 @@ public class AllAlertsPageComponents extends Common {
                 } catch (Exception e) {
                     val = false;
                 }
-                if (val) {
-                }
             } catch (Exception e) {
+                e.printStackTrace();
             }
-            System.out.println("Stat:" + status);
             if ((!status.equals("Consent - Pre Event")) && (!status.equals("Consent")) && (!val)) {
                 Constants.alertId = alertId.get(j).getText();
                 Element.javaScriptClickWebElement(checkbox.get(j), "Check box of alert " + Constants.alertId);
@@ -1329,7 +1322,7 @@ public class AllAlertsPageComponents extends Common {
                 "Assemble and View Alert Information");
         Element.click(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownCustomers, "Customers");
-        String[] customers = Constants.Customers.split(",");
+        String[] customers = Constants.customers.split(",");
         for (int i = 0; i < customers.length; i++) {
             Element.enterText(AllAlertsPage.inputCustomerIdFilterBox, "Customer ID", customers[i]);
             WebDriverWait wait = new WebDriverWait(driver, (30));
@@ -1769,7 +1762,7 @@ public class AllAlertsPageComponents extends Common {
                 "Assemble and View Alert Information");
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AllAlertsPage.listDropdownOtherAssociatedParties, "Other Associated Parties");
-        String[] parties = Constants.AssociatedPartyName.split(",");
+        String[] parties = Constants.associatedPartyName.split(",");
         for (int i = 0; i < parties.length; i++) {
             Element.enterText(AllAlertsPage.inputAssociatedPartyNameFilterBox, "Associated Party Name", parties[i]);
             while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
@@ -1987,17 +1980,17 @@ public class AllAlertsPageComponents extends Common {
             Element.click(AllAlertsPage.buttonSaveAlertDetails, "Save");
             String editedDuedate = Element.getTextByValue(AllAlertsPage.inputDueDate);
             if (editedDuedate.equals(Get.GetFutureDate())) {
-                Allure.step("Due date updated sucessfully");
+                Allure.step("Due date updated successfully");
             } else {
-                fail("Due date not updated sucessfully");
+                fail("Due date not updated successfully");
             }
         } else {
-            String description = "Testing Alert Discription Edit Functionality";
-            String alertcategory = "Cash";
+            String description = "Testing Alert Description Edit Functionality";
+            String alertCategory = "Cash";
             String SubCategory = "Large cash deposit amount(s)";
             Element.enterText(AllAlertsPage.inputDueDate, "Due Date", date);
             Element.enterText(CreateAlertPage.textAreaAlertDescription, "Alert Description", description);
-            Element.select(CreateAlertPage.dropdownAlertCategory, "Alert Category", alertcategory);
+            Element.select(CreateAlertPage.dropdownAlertCategory, "Alert Category", alertCategory);
             Element.click(AllAlertsPage.buttonSaveAlertDetails, "Save");
             Element.select(CreateAlertPage.dropdownSubCategory, "Sub Category", SubCategory);
             String editedDuedate = Element.getTextByValue(AllAlertsPage.inputDueDate);
@@ -2009,20 +2002,20 @@ public class AllAlertsPageComponents extends Common {
                 fail("Due date not updated successfully");
             }
             if (editedDiscription.equals(description)) {
-                Allure.step("Alert Discription updated successfully");
+                Allure.step("Alert Description updated successfully");
             } else {
-                fail("Alert Discription not updated successfully");
+                fail("Alert Description not updated successfully");
             }
-            if (editedCategory.equals(alertcategory)) {
+            if (editedCategory.equals(alertCategory)) {
                 Allure.step("Alert Category updated successfully");
             } else {
                 fail("Alert Category not updated successfully");
             }
             String editedSubCategory = Element.getSelectedDropdownValue(CreateAlertPage.dropdownSubCategory);
             if (editedSubCategory.equals(SubCategory)) {
-                Allure.step("Alert  Sub Category updated successfully");
+                Allure.step("Alert Sub Category updated successfully");
             } else {
-                fail("Alert  Sub Category not updated successfully");
+                fail("Alert Sub Category not updated successfully");
             }
         }
     }
@@ -2073,7 +2066,7 @@ public class AllAlertsPageComponents extends Common {
             String[] split = alertId.split(",");
             int locksize = Lock.size();
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
         Constants.alertId = "";
         int count = 0;
@@ -2092,9 +2085,8 @@ public class AllAlertsPageComponents extends Common {
                     } catch (Exception e) {
                         val = false;
                     }
-                    if (val) {
-                    }
                 } catch (Exception e) {
+                    e.printStackTrace();
                 }
                 if ((!status.equals("Consent - Pre Event")) && (!status.equals("Consent")) && (!val)) {
                     Element.javaScriptClickWebElement(checkboxList.get(i), "Check Box of " + alertId);
@@ -2406,7 +2398,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownAttachedFiles, "Attached Files");
         Element.click(AllAlertsPage.linkAttachedFiles, "Attached Files");
         AllCasesPageComponents alert = new AllCasesPageComponents();
-        alert.AttachFile("CFG-20009 - Workflow action completed.");
+        alert.attachFile("CFG-20009 - Workflow action completed.");
     }
 
     @When("^Remove attachment from Alert$")
@@ -2415,7 +2407,7 @@ public class AllAlertsPageComponents extends Common {
         Element.click(AllAlertsPage.listDropdownAttachedFiles, "Notes");
         Element.click(AllAlertsPage.linkAttachedFiles, "Attached Files");
         AllCasesPageComponents alert = new AllCasesPageComponents();
-        alert.RemoveAttachment();
+        alert.removeAttachment();
 
     }
 
@@ -2438,7 +2430,7 @@ public class AllAlertsPageComponents extends Common {
     @When("^Add task to Alert$")
     public void addTaskToAlert() throws InterruptedException {
         Element.click(AllAlertsPage.imgButtonTasks, "Tasks");
-        AllCasesPageComponents.AddTask("CFG-20009 - Workflow action completed.");
+        AllCasesPageComponents.addTask("CFG-20009 - Workflow action completed.");
     }
 
     @Then("^Link task to Alert$")
@@ -2450,7 +2442,7 @@ public class AllAlertsPageComponents extends Common {
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
             if (!Element.IsDisplayed(TaskPage.tableCellDescription)) {
                 AllCasesPageComponents alert = new AllCasesPageComponents();
-                description = alert.CreateTask("CFG-20009 - Workflow action completed.");
+                description = alert.createTask("CFG-20009 - Workflow action completed.");
             } else {
                 description = Element.getText(TaskPage.tableCellDescription);
                 Element.click(TaskPage.tableCellDescription, "Task Discription " + description);
@@ -2504,7 +2496,7 @@ public class AllAlertsPageComponents extends Common {
                 || Constants.currentUserRole.equals("FrontLineManagerUK")) {
             if (!Element.IsDisplayed(TaskPage.tableCellDescription)) {
                 AllCasesPageComponents alert = new AllCasesPageComponents();
-                description = alert.CreateTask("CFG-20009 - Workflow action completed.");
+                description = alert.createTask("CFG-20009 - Workflow action completed.");
             } else {
                 description = Element.getText(TaskPage.tableCellDescription);
                 Element.click(TaskPage.tableCellUnlink, "Unink Icon of  " + description);
@@ -2542,9 +2534,9 @@ public class AllAlertsPageComponents extends Common {
         List<WebElement> customerlist = Element.GetListOfAllElements(AllAlertsPage.tableCellCustomerId1);
         for (int i = 0; i < customerlist.size(); i++) {
             if (customerlist.size() == 1) {
-                Constants.Customers = customerlist.get(i).getText();
+                Constants.customers = customerlist.get(i).getText();
             } else {
-                Constants.Customers = customerlist.get(i).getText() + "|";
+                Constants.customers = customerlist.get(i).getText() + "|";
             }
         }
         Allure.step("Customer IDs Captured.");
@@ -2630,6 +2622,7 @@ public class AllAlertsPageComponents extends Common {
                             "Clicking on QA Review to test the QA Review feature");
                     Element.click(AllAlertsPage.buttonSave, "Save Button");
                 } catch (Exception e) {
+                    e.printStackTrace();
                 }
             } else {
                 fail("QA Review button not shown to the user");
@@ -2637,7 +2630,6 @@ public class AllAlertsPageComponents extends Common {
         } else {
             if (!Element.IsDisplayed(AllAlertsPage.buttonQaReview)) {
                 Allure.step("QA Review button not shown to the user " + Constants.currentUserRole);
-            } else {
             }
         }
     }
@@ -2707,18 +2699,18 @@ public class AllAlertsPageComponents extends Common {
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
             AssociatedPartiesComponents a = new AssociatedPartiesComponents();
-            a.CreatePersonalAssociatedParty("Mr", "Yosuva", "", "Arulanthu", "", "Male", "Other", "SW Developer",
+            a.createPersonalAssociatedParty("Mr", "Yosuva", "", "Arulanthu", "", "Male", "Other", "SW Developer",
                     "India", "United Kingdom", "", "07/03/1993");
             if (!associatedPartyFirstName.equals("")) {
-                Constants.AssociatedPartyName = associatedPartyFirstName + " " + associatedPartyLastName;
+                Constants.associatedPartyName = associatedPartyFirstName + " " + associatedPartyLastName;
             }
             Element.enterText(AllAlertsPage.inputAssociatedPartyNameFilterBox, "Associated Party Name",
-                    Constants.AssociatedPartyName);
+                    Constants.associatedPartyName);
             while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
                 Element.waitFor(1000);
             }
             Element.verifyText(AssociatedPartiesPage.tableCellName, "Associated Party Name",
-                    Constants.AssociatedPartyName);
+                    Constants.associatedPartyName);
         } else if (Constants.currentUserRole.equals("Readonly")) {
             if (Element.IsDisplayed(AssociatedPartiesPage.buttonCreateNewAssociatedPartyDisabled)) {
                 Allure.step("Create Associated party button is disabled");
@@ -2986,9 +2978,8 @@ public class AllAlertsPageComponents extends Common {
                 } catch (Exception e) {
                     val = false;
                 }
-                if (val) {
-                }
             } catch (Exception e) {
+                e.printStackTrace();
             }
             if ((!val) && (status.equals("Consent"))) {
                 Constants.alertId = alertId.get(i).getText();
@@ -3037,10 +3028,8 @@ public class AllAlertsPageComponents extends Common {
                 } catch (Exception e) {
                     val = false;
                 }
-                if (val) {
-                    System.out.println("present " + i);
-                }
             } catch (Exception e) {
+                e.printStackTrace();
             }
             if ((status.equals("Consent - Pre Event")) && (!val)) {
                 Constants.alertId = alertId.get(i).getText();
@@ -3077,7 +3066,7 @@ public class AllAlertsPageComponents extends Common {
         try {
             driver.findElement(By.xpath("//img[contains(@alt,'Go back to ')]")).click();
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -3148,7 +3137,7 @@ public class AllAlertsPageComponents extends Common {
             String text = Element.getText(AllAlertsPage.tableCellStatus1);
             assertTrue(text.equals(value));
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -3211,7 +3200,7 @@ public class AllAlertsPageComponents extends Common {
             Element.selectByIndex(AllCasesPage.dropdownCustomerManagementCategory, "category", 1);
             Element.javaScriptClick(NCADisclosureManagementPage.buttonSave, "Save");
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -3259,7 +3248,7 @@ public class AllAlertsPageComponents extends Common {
                 assertTrue(assignedTo.equalsIgnoreCase(assignedTo));
             }
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -3341,7 +3330,7 @@ public class AllAlertsPageComponents extends Common {
             assert expectedValues.equals(actualValues) : "Expected options: " + expectedValues + ", but got: "
                     + actualValues;
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
         }
     }
 
@@ -3416,7 +3405,6 @@ public class AllAlertsPageComponents extends Common {
 
     @When("^Search status in active Alerts \"([^\"]*)\"$")
     public void searchStatusInActiveAlerts(String status) throws Throwable {
-        //TODO rename argument
         Element.enterText(AllAlertsPage.inputAlertStatusDropdown, "status", status);
         Element.clickEnter(AllAlertsPage.buttonDropdownStatus);
     }
@@ -3460,11 +3448,11 @@ public class AllAlertsPageComponents extends Common {
                 driver.findElement(By.xpath("//*[contains(@class,'icon-refresh')]")).click();
                 abcc.click();
             }
-            String checkCP = AllAlertsPage.textCounterParty.getText();
+            String checkCp = AllAlertsPage.textCounterparty.getText();
             if (Element.IsDisplayed(AllAlertsPage.linkUserLocked)) {
                 Element.click(AllAlertsPage.buttonBackLink, "Back");
             } else {
-                if (checkCP.contains("CounterParty")) {
+                if (checkCp.contains("CounterParty")) {
                     CP = true;
                     break;
                 } else {
@@ -3478,15 +3466,15 @@ public class AllAlertsPageComponents extends Common {
     public void verifyWhetherConsentValueIsGettingUpdatedForSmAlerts() {
         Element.click(AllAlertsPage.tabAlertManagement, "AlertManagementTab");
         Element.waitFor(1000);
-        String checkCP = AllAlertsPage.textNilConsent.getText();
-        if (checkCP.isEmpty()) {
+        String checkCp = AllAlertsPage.textNilConsent.getText();
+        if (checkCp.isEmpty()) {
             Allure.step("Consent is nil as expected");
             Element.click(AllAlertsPage.buttonUpdateConsent, "UpdateConsentBTN");
             Element.select(AllAlertsPage.dropdownConsentReason, "Consent", "Consent");
             Element.enterText(AllAlertsPage.textBoxConsentDescription, "ConsentReason", "Test");
             Element.click(AllAlertsPage.buttonSaveConsent, "SaveConsent");
-            String checkCP1 = (AllAlertsPage.textNilConsent).getText();
-            if (checkCP1.isEmpty()) {
+            String checkCp1 = (AllAlertsPage.textNilConsent).getText();
+            if (checkCp1.isEmpty()) {
                 fail("Consent Value not getting updated");
             } else {
                 Allure.step("Consent value is getting updated");
@@ -3494,8 +3482,8 @@ public class AllAlertsPageComponents extends Common {
                 Element.select(AllAlertsPage.dropdownConsentReason, "Not a Consent", "Not a Consent");
                 Element.enterText(AllAlertsPage.textBoxConsentDescription, "ConsentReason", "Test");
                 Element.click(AllAlertsPage.buttonSaveConsent, "SaveConsent");
-                String checkCP2 = AllAlertsPage.textNilConsent.getText();
-                if (checkCP2.isEmpty()) {
+                String checkCp2 = AllAlertsPage.textNilConsent.getText();
+                if (checkCp2.isEmpty()) {
                 } else {
                     fail("Consent Value not getting updated");
                 }
@@ -3506,8 +3494,8 @@ public class AllAlertsPageComponents extends Common {
             Element.select(AllAlertsPage.dropdownConsentReason, "Not a Consent", "Not a Consent");
             Element.enterText(AllAlertsPage.textBoxConsentDescription, "ConsentReason", "Test");
             Element.click(AllAlertsPage.buttonSaveConsent, "SaveConsent");
-            String checkCP1 = AllAlertsPage.textNilConsent.getText();
-            if (checkCP1.isEmpty()) {
+            String checkCp1 = AllAlertsPage.textNilConsent.getText();
+            if (checkCp1.isEmpty()) {
                 Allure.step("Consent value is getting updated");
             } else {
                 fail("Consent Value not getting updated");
@@ -3548,7 +3536,7 @@ public class AllAlertsPageComponents extends Common {
     }
    
     @Then("^Verify Alert status in matching Alerts \"([^\\\"]*)\"$")
-    public void verifyAlertStatus(String status) {
+    public void verifyAlertStatusInMatchingAlerts(String status) {
         String getStatus = Element.getText(AllAlertsPage.getAlertStatus);
         if (getStatus.equalsIgnoreCase(status)) {
             Allure.step("Alert status is displayed as expected");
@@ -3835,7 +3823,7 @@ public class AllAlertsPageComponents extends Common {
     }
 
     @When("^Link counterparty to Alert \"([^\\\"]*)\", \"([^\\\"]*)\"$")
-    public void linkCounterPartyToAlert(String id, String orgUnit) {
+    public void linkCounterpartyToAlert(String id, String orgUnit) {
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AssociatedPartiesPage.tabCounterparty, "Counter Party");
         Element.click(AssociatedPartiesPage.linkCounterparty, "Link Counter Party");
@@ -3858,7 +3846,7 @@ public class AllAlertsPageComponents extends Common {
     }
 
     @When("^Make counterparty a main subject \"([^\\\"]*)\"$")
-    public void makeCounterPartyAMainSubject(String successMessage) {
+    public void makeCounterpartyAMainSubject(String successMessage) {
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjectsDropdown, "Subjects");
         Element.click(AssociatedPartiesPage.tabCounterparty, "Counter Party");
         Element.waitFor(2000);
@@ -4066,13 +4054,10 @@ public class AllAlertsPageComponents extends Common {
         String comment = Element.getText(AllAlertsPage.auditComment);
         if (comment.contains(comment)) {
             Allure.step("Comment matched in audit log details");
-        } else {
         }
         String performedBy = Element.getText(AllAlertsPage.actionPerformedBy).replaceAll("\\s", "").toLowerCase();
         if (performedBy.contains(performedBy.toLowerCase())) {
             Allure.step("User name matched in audit log details");
-        } else {
-            //fail("User name not matched in audit log details");
         }
         String reason = Element.getText(AllAlertsPage.auditReason);
         if (reason.equalsIgnoreCase(reason)) {
@@ -4165,7 +4150,7 @@ public class AllAlertsPageComponents extends Common {
     }
 
     @Then("^Make counterparty as evidence \"([^\\\"]*)\"$")
-    public void makeCounterPartyAsEvidence(String successMessage) throws InterruptedException {
+    public void makeCounterpartyAsEvidence(String successMessage) throws InterruptedException {
         Element.javaScriptClick(AllAlertsPage.imgButtonSubjects, "Subjects");
         Element.click(AssociatedPartiesPage.counterpartyTab, "counterPartyTab");
         Element.click(AllAlertsPage.linkedAsBubble, "LinkedAsBubble");
@@ -4282,7 +4267,6 @@ public class AllAlertsPageComponents extends Common {
             if (splitText.length >= 2) {
                 String finalOutput = splitText[0];
                 Constants.alertId = finalOutput;
-            } else {
             }
         } else {
             fail("AlertId Not extracted");

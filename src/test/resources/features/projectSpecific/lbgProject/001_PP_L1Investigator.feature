@@ -47,9 +47,9 @@ Feature: Validate the navigations of Netreveal application
     Then Search Alert by active status "<CreatedBetween>"
     When Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties    
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to current Alert "<SuccessMessage>"
     And Verify linked associated party from Alert
     Then Logout
 
@@ -225,8 +225,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 017_Investigator L1_ALM Case_Edit Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And UpdateCaseDetails
     Then Logout
 
@@ -250,7 +250,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And RequestCloseCase "<Name>","<Groups>"
+    And Request Close case "<Name>","<Groups>"
     And Logout
 
     Examples: 
@@ -261,9 +261,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 020_Investigator L1_Case_Link Customer to New Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link customer to case "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -274,9 +274,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 021_Investigator L1_Case_Link Account to New Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkAccountsToCase "<AccountNumber>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link accounts to case "<AccountNumber>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -287,9 +287,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 022_Investigator L1_Case_Link Transaction to New Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And LinkTransactionsToCase "<TransactionID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Link transactions to case "<TransactionID>","<SuccessMessage>"
     Then Logout
 
     Examples: 
@@ -300,9 +300,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 023_Investigator L1_Case_Link Employee to New Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Link employee to case "<EmployeeID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -316,12 +316,12 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    Then LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Link associated party to case "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -335,7 +335,7 @@ Feature: Validate the navigations of Netreveal application
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     And LinkCustomersToNewCase "<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Validate customer details in case
     Then Logout
 
     Examples: 
@@ -346,11 +346,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 026_Investigator L1_Case_Link Associated Partie(s) to New Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToNewCase "",""
-    And ValidateAssociatedPartyInCase
-    Then UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to new case "",""
+    And Validate associated party in case
+    Then Unlink associated party from case
     And Logout
 
     Examples: 
@@ -364,7 +364,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
     And Link accounts to new case "<SuccessMessage>"
-    And ValidateAccountDetailsInCase
+    And Validate account details in case
     Then Logout
 
     Examples: 
@@ -375,13 +375,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 028_Investigator L1_Case_Link Customer(s) to Current Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     Then LinkCustomersToCurrentCase "<SuccessMessage>"
-    When ValidateCustomerDetailsInCase
+    When Validate customer details in case
     Then Logout
 
     Examples: 
@@ -392,8 +392,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 029_Investigator L1_Case_Link Account(s) to Current Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToBackOfficeAndAccounts
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
@@ -411,17 +411,17 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToCurrentCase "<SuccessMessage>"
-    And ValidateAssociatedPartyInCase
-    Then UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to current case "<SuccessMessage>"
+    And Validate associated party in case
+    Then Unlink associated party from case
     And Logout
 
     Examples: 
@@ -435,7 +435,7 @@ Feature: Validate the navigations of Netreveal application
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     And LinkCustomersToExistingCase "<SuccessMessage>"
-    And ValidateCustomerDetailsInCase
+    And Validate customer details in case
     Then Logout
 
     Examples: 
@@ -449,7 +449,7 @@ Feature: Validate the navigations of Netreveal application
     And Search Account by Branch Name "<BranchName>"
     And Select three accounts from search result
     And Link accounts to existing case "<SuccessMessage>"
-    And ValidateAccountDetailsInCase
+    And Validate account details in case
     Then Logout
 
     Examples: 
@@ -460,11 +460,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 033_Investigator L1_Case_Link Associated Partie(s) to Existing Case (mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
-    And SelectThreeAssociatedPartyFromSearchResult
-    And LinkAssociatedPartyToExistingCase "<SuccessMessage>"
-    And ValidateAssociatedPartyInCase
-    Then UnLinkAssociatedPartyFromCase
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
+    And Select three associated parties from search result
+    And Link associated party to existing case "<SuccessMessage>"
+    And Validate associated party in case
+    Then Unlink associated party from case
     And Logout
 
     Examples: 
@@ -479,7 +479,7 @@ Feature: Validate the navigations of Netreveal application
     And SelectThreeTransaction
     And LinkTransactionsoNewCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    And VerifyLinkedTransactionFromCase
+    And Verify linked transaction from case
     And Logout
 
     Examples: 
@@ -493,7 +493,7 @@ Feature: Validate the navigations of Netreveal application
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     And LinkTransactionsoExistingCase "<SuccessMessage>"
-    Then VerifyLinkedTransactionFromCase
+    Then Verify linked transaction from case
     And Logout
 
     Examples: 
@@ -509,7 +509,7 @@ Feature: Validate the navigations of Netreveal application
     When SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     And LinkTransactionToCurrentCase "<SuccessMessage>"
-    And VerifyLinkedTransactionFromCase
+    And Verify linked transaction from case
     Then Logout
 
     Examples: 
@@ -520,9 +520,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 037_Investigator L1_Case_Unlink Customer
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkCustomerFromCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink customer from case
     And Logout
 
     Examples: 
@@ -533,9 +533,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 038_Investigator L1_Case_Unlink Account
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkAccountsFromCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink accounts from case
     And Logout
 
     Examples: 
@@ -549,13 +549,13 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
-    And UnLinkEmployeeFromCase    
+    And Link employee to case "<EmployeeID>","<SuccessMessage>"
+    And UnLink employee from case
     And Logout
 
     Examples: 
@@ -567,9 +567,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 040_Investigator L1_Case_Unlink Associated Party
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkAssociatedPartyFromCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink associated party from case
     And Logout
 
     Examples: 
@@ -583,14 +583,14 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    Then UnLinkAssociatedPartyFromCase
-    When LinkAssociatedPartyToCase "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
-    Then ChangeRelationshipTypeOfAssociatedParty
+    Then Unlink associated party from case
+    When Link associated party to case "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Change relationship type of associated party
     And Logout
 
     Examples: 
@@ -603,11 +603,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 042_Investigator L1_Case_Change Relationship Type of linked Customer
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkCustomerFromCase
-    And LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
-    Then ChangeRelationshipTypeOfCustomer
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then Unlink customer from case
+    And Link customer to case "<CustomerID>","<SuccessMessage>"
+    Then Change relationship type of customer
     And Logout
 
     Examples: 
@@ -618,11 +618,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 043_Investigator L1_Case_Change Relationship Type of linked Employee
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    Then UnLinkEmployeeFromCase
-    And LinkEmployeeToCase "<EmployeeID>","<SuccessMessage>"
-    And ChangeRelationshipTypeOfEmployee
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    Then UnLink employee from case
+    And Link employee to case "<EmployeeID>","<SuccessMessage>"
+    And Change relationship type of employee
     And Logout
 
     Examples: 
@@ -636,12 +636,12 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    And AddNoteAndVerify "<AddNoteText>"    
+    And Add note and verify "<AddNoteText>"
     And Logout
 
     Examples: 
@@ -653,12 +653,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 045_Investigator L1_Case_Link to another Case (single action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectOneCase
-    Then LinkSelectedCaseToCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select one case
+    Then Link selected case to current case
     And Logout
 
     Examples: 
@@ -669,12 +669,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 046_Investigator L1_Case_Link to another Case (Mass action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    Then LinkSelectedCaseToCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select three cases
+    Then Link selected case to current case
     And Logout
 
     Examples: 
@@ -685,13 +685,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 047_Investigator L1_Case_Unlink Case from another Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And SelectThreeCase
-    Then LinkSelectedCaseToCurrentCase
-    And UnlinkCaseFromCurrentCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Select three cases
+    Then Link selected case to current case
+    And Unlink case from current case
     And Logout
 
     Examples: 
@@ -718,8 +718,8 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     When VerifyCaseCreation
-    Then LinkCustomerToCase "<CustomerID>","<SuccessMessage>"
-    When CreateDisclosure "<DisclosureSubjectName>"
+    Then Link customer to case "<CustomerID>","<SuccessMessage>"
+    When Create disclosure "<DisclosureSubjectName>"
     Then Logout
 
     Examples: 
@@ -730,13 +730,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 050_Investigator L1_Disclosure_Edit
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And Search case by case ID and verify "<CaseID>"
     And NavigateToContentsDisclosures
-    And ValidateReportingSource "<Bank_Sort_Code>"
-    And ValidateSubjectDetails "<SuccessMessage>"
-    And ValidateSubjectsAddressDetails "<SuccessMessage>"
-    Then ValidateSubjectsOtherInformation "<SuccessMessage>"
-    When ValidateSubjectsReportingDetailsAndReason "<SuccessMessage>"
+    And Validate reporting source "<Bank_Sort_Code>"
+    And Validate subject details "<SuccessMessage>"
+    And Validate subject address details "<SuccessMessage>"
+    Then Validate subject other information "<SuccessMessage>"
+    When Validate subject reporting details and reason "<SuccessMessage>"
     Then Logout
 
     Examples: 
@@ -747,9 +747,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 051_Investigator L1_Disclosure_Send for Approval
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByCaseIDandVerify "<CaseID>"
+    And Search case by case ID and verify "<CaseID>"
     When NavigateToContentsDisclosures
-    Then SendDisclosureForApproval "<SuccessMessage>"
+    Then Send disclosure for approval "<SuccessMessage>"
     Then Logout
 #update caseid disclosure all validate but not approve in progress status
     Examples: 
@@ -936,7 +936,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 068_search_Associated Parties by Associated Party Name
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchByAssociatedPartyNameAndVerify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Search by associated party name and verify "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     Then Logout
 
     Examples: 
@@ -947,7 +947,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 069_search_Associated Parties by Occupation
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByOccupation "<AssociatedPartyOccupation>"
+    And Search associated party by occupation "<AssociatedPartyOccupation>"
     Then Logout
 
     Examples: 
@@ -958,7 +958,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 070_search_Associated Parties by Tax Number
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
+    And Search associated party by tax number "<AssociatedPartyTaxNo>"
     Then Logout
 
     Examples: 
@@ -969,7 +969,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 071_search_Associated Parties by Primary Actvity
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByPrimaryActivity "<AssociatedPartyPrimaryActivity>"
+    And Search associated party by primary activity "<AssociatedPartyPrimaryActivity>"
     Then Logout
 
     Examples: 
@@ -980,7 +980,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 072_search_Associated Parties by Associated Party Type
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByType "<AssociatedPartyFirstName>","<AssociatedPartyType>"
+    And Search associated party by type "<AssociatedPartyFirstName>","<AssociatedPartyType>"
     Then Logout
 
     Examples: 
@@ -991,7 +991,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 073_search_Associated Parties by Source
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyBySource "<AssociatedPartyFirstName>","<AssociatedPartySource>"
+    And Search associated party by source "<AssociatedPartyFirstName>","<AssociatedPartySource>"
     Then Logout
 
     Examples: 
@@ -1013,7 +1013,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 075_search_Associated Parties by PEP
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByPEP "<AssociatedPartyFirstName>","<PEPStatus>"
+    And Search associated party by PEP "<AssociatedPartyFirstName>","<PEPStatus>"
     Then Logout
 
     Examples: 
@@ -1024,7 +1024,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 076_search_Associated Parties by On Other Watch List
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByOnOtherWatchList "<AssociatedPartyFirstName>","<OnOtherWatchlist>"
+    And Search associated party by on other watchlist "<AssociatedPartyFirstName>","<OnOtherWatchlist>"
     Then Logout
 
     Examples: 
@@ -1035,7 +1035,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 077_search_Associated Parties by Sanctioned
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyBySanctioned "<AssociatedPartyFirstName>","<SanctionedStatus>"
+    And Search associated party by sanctioned "<AssociatedPartyFirstName>","<SanctionedStatus>"
     Then Logout
 
     Examples: 
@@ -1046,7 +1046,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 078_search_Associated Parties by Bankrupt
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
-    And SearchAssociatedPartyByBankrupt "<AssociatedPartyFirstName>","<Bankrupt>"
+    And Search associated party by bankrupt "<AssociatedPartyFirstName>","<Bankrupt>"
     Then Logout
 
     Examples: 
@@ -1057,7 +1057,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 079_search_disclosure by case ID
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByCaseID "<CaseID>"
+    And Search disclosure by case ID "<CaseID>"
     Then Logout
 
     Examples: 
@@ -1068,7 +1068,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 080_search_disclosure by case name
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByCaseName "<CaseName>"
+    And Search disclosure by case name "<CaseName>"
     Then Logout
 
     Examples: 
@@ -1079,7 +1079,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 081_search_disclosure by Branch Sort Code
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureBySortCode "<Bank_Sort_Code>"
+    And Search disclosure by sort code "<Bank_Sort_Code>"
     Then Logout
 
     Examples: 
@@ -1092,13 +1092,13 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDateCreatedBetween "<CreatedBetween>"
+    And Search disclosure by date created between "<CreatedBetween>"
     Then Logout
 
     Examples:            
@@ -1111,13 +1111,13 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When ToBeInvestigated
-    And LinkToNewCase"<SuccessMessage>"
+    And Link to new case "<SuccessMessage>"
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And CreatePersonalAssociatedParty "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<AssociatedPartyCategory>","<AssociatedPartyOccupation>"
-    And LinkTheCreatedAssociatedPartyToCase
-    And Create Disclosure
+    And Link created associated party to case
+    And Create disclosure
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDateCreatedBetween "<UpdatedBetween>"
+    And Search disclosure by date created between "<UpdatedBetween>"
     Then Logout
 
     Examples:            
@@ -1129,7 +1129,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 084_search_disclosure by Disclosure ID
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureID "<DisclosureID>"
+    And Search disclosure by disclosure ID "<DisclosureID>"
     Then Logout
 
     Examples: 
@@ -1140,7 +1140,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 085_search_disclosure by SAR Type
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureBySARType "<SARType>"
+    And Search disclosure by SAR type "<SARType>"
     Then Logout
 
     Examples: 
@@ -1151,7 +1151,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 086_search_disclosure by Disclosure Status
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByDisclosureStatus "<DisclosureStatus>","<CreatedBetween>"
+    And Search disclosure by disclosure status "<DisclosureStatus>","<CreatedBetween>"
     Then Logout
 
     Examples: 
@@ -1162,7 +1162,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 087_search_disclosure by Type Sub-type
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByType "<TypeSubType>","<DisclosureStatus>"
+    And Search disclosure by type "<TypeSubType>","<DisclosureStatus>"
     Then Logout
 
     Examples: 
@@ -1173,7 +1173,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 088_search_disclosure by Organization Unit
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByOrgUnit "<ORGANIZATION_UNIT>"
+    And Search disclosure by Org Unit "<ORGANIZATION_UNIT>"
     Then Logout
 
     Examples: 
@@ -1184,7 +1184,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 089_search_disclosure by Subject Name
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureBySubjectName "<DisclosureSubjectName>"
+    And Search disclosure by subject name "<DisclosureSubjectName>"
     Then Logout
 
     Examples: 
@@ -1195,7 +1195,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 090_search_disclosure by Subject ID
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureBySubjectID "<DisclosureSubjectID>"
+    And Search disclosure by subject ID "<DisclosureSubjectID>"
     Then Logout
 
     Examples: 
@@ -1206,7 +1206,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 091_search_disclosure by Account ID
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByAccountID "<DisclosureAccountID>"
+    And Search disclosure by account ID "<DisclosureAccountID>"
     Then Logout
 
     Examples: 
@@ -1217,7 +1217,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 092_search_disclosure by Created By
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByCreatedByL1Uk "<DisclosureCreatedBy>"
+    And Search disclosure by created by L1UK "<DisclosureCreatedBy>"
     Then Logout
 
     Examples: 
@@ -1228,7 +1228,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 093_search_disclosure by Actioned By
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByActionedBy "<DisclosureUpdatedBy>"
+    And Search disclosure by updated by "<DisclosureUpdatedBy>"
     Then Logout
 
     Examples: 
@@ -1239,7 +1239,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 094_search_disclosure by Assigned to
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByAssignedTo "<DisclosureAssignedTo>"
+    And Search disclosure by assigned to "<DisclosureAssignedTo>"
     Then Logout
 
     Examples: 
@@ -1250,7 +1250,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 095_search_disclosure by Consent required
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllDisclosures
-    And SearchDisclosureByConsentRequiredFlag
+    And Search disclosure by consent required flag
     Then Logout
 
   @NGTM-10601 @Regression
@@ -1340,10 +1340,10 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -1373,8 +1373,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 104_Investigator L1_Alert_Link to  Current Case
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
     And Link my Alert to current case
@@ -1523,18 +1523,18 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated  
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""   
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""   
     Then Logout    
 
     Examples: 
@@ -1549,21 +1549,21 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     When Complte the key action To Be investigated   
     And Click key action "Link to Existing Case"    
-    And SeachByCaseIDandVerify ""
-    And OpenExistingCaseToLink
-    And Fill the mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
+    And Search by case ID and verify ""
+    And Open existing case to link
+    And Fill mandatory action comment fields and click on save "Link to Existing Case", "To Be Investigated", ""
     And Validate linked Alerts from case
     And Unlink Alert from current Alert
-    Then Logout    
+    Then Logout
 
     Examples: 
       |Alert_Description | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode |SuccessMessage                         |CaseID  |CASE_NAME            | CASE_DESCRIPTION              | ORGANIZATION_UNIT | TypeSubType      |KeyAction |
@@ -1577,10 +1577,10 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -1602,10 +1602,10 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -1629,10 +1629,10 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -1669,10 +1669,10 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -1734,14 +1734,14 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
     And Verify whether "<KeyAction>" is present
     And Click key action "Move to Pending"
-    When Fill the mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
+    When Fill mandatory action comment fields and click on save "Further Information Required", "Move to Pending", "14 Days"
     Then Verify whether "Pending: Key Actions" is present
     When Click key action "Info Received"
-    And Fill the mandatory action comment fields and click on save "Information Received", "Info Received", ""
+    And Fill mandatory action comment fields and click on save "Information Received", "Info Received", ""
     Then Verify whether "Under Investigation: Key Actions" is present
-    Then AssignCase "<Name>"
+    Then Assign case "<Name>"
     And NavigateToGroupWorkAndAllCases
-    And VerifyAssignCase "<Name>"
+    And Verify assign case "<Name>"
     Then Logout    
 
     Examples: 
@@ -1753,10 +1753,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 125_Investigator_L1_Assign Cases(Mass Action)
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllCases
-    And SeachCaseByAssignedToAndVerify "<AssignedTo>"
-    And FilterCaseByCaseStatus "<CaseStatus>"
-    Then SelectThreeCase
-    And AssignCaseMassAction "<Name>"
+    And Search case by assigned to and verify "<AssignedTo>"
+    And Filter case by case status "<CaseStatus>"
+    Then Select three cases
+    And Assign case mass action "<Name>"
     And Logout
 
     Examples: 
@@ -1768,13 +1768,13 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    Then RequestCloseCase "<Name>","<Groups>"
+    Then Request Close case "<Name>","<Groups>"
     And Logout
     And User logs into Netreveal Application PP L2UKUser
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1786,13 +1786,13 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    Then RequestCloseCase "<Name>","<Groups>"
+    Then Request Close case "<Name>","<Groups>"
     And Logout
     And User logs into Netreveal Application PP SupervisorUKUser
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -1804,13 +1804,13 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<TypeSubType>","<SuccessMessage>"
-    Then RequestCloseCase "<Name>","<Groups>"
+    Then Request Close case "<Name>","<Groups>"
     And Logout
     And User logs into Netreveal Application PP TechOpsManagerUKUser
     And NavigateToGroupWorkAndAllCases
-    And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
-    And OpenCase
-    And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
+    And Search case by status and verify "<CreatedBetween>","<CaseStatus>"
+    And Open case
+    And Close case "<CaseClosing_Reason>","<SuccessMessage>"
     And Logout
 
     Examples: 

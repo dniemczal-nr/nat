@@ -8,7 +8,7 @@ import org.openqa.selenium.support.FindBy;
 public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 
 	@FindBy(xpath = "/html/body/header/nav/div[1]/h1")
-	public static WebElement header_text;
+	public static WebElement headerText;
 
 	@FindBy(className = "pairLeft")
 	public static WebElement one_of_two_step;
@@ -27,7 +27,7 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 	public static WebElement input_case_name2;
 
 	@FindBy(name = "DUE_DATE")
-	public static WebElement input_Due_Date;
+	public static WebElement inputDueDate;
 
 	// text area
 	@FindBy(xpath = "//*[@id='LBG_EIM_CreateCase_1__LBG_EIM_DescriptionCreateCase']")
@@ -41,7 +41,7 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 
 	// dropdown
 	@FindBy(name = "DOMAIN_ID")
-	public static WebElement dropdown_type_subType;
+	public static WebElement dropdownTypeSubType;
 
 	@FindBy(name = "ORGANIZATION_UNIT")
 	public static WebElement dropdown_orgnization_unit;
@@ -78,21 +78,21 @@ public class CreateCasePage extends CommonNetRevealPage<HomePage> {
 	public static WebElement buttonSave;
 
 	@FindBy(xpath = "//span[text()='Update Case Details']")
-	public static WebElement button_Update_Case_Details;
+	public static WebElement buttonUpdateCaseDetails;
 
 	// label
 	@FindBy(className = "success")
 	public static WebElement labelSuccessMessage;
 
 	@FindBy(xpath = "//span[contains(@class,'TypeSubType') and contains(@class,'Right')]")
-	public static WebElement label_type_subType;
+	public static WebElement labelTypeSubType;
 
 	@FindBy(className = "pairLeft")
 	public static WebElement label_WorkFlow_Step_Count;
 
 	// NCA changes
 	@FindBy(xpath = "//select[@name='CONSENT']")
-	public static WebElement ddn_consent;
+	public static WebElement dropdownConsent;
 
 	@FindBy(xpath = "//img[@alt='Create case on selected customer(s)']")
 	public static WebElement img_CreateCaseOnCustomer;

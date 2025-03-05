@@ -12,27 +12,27 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 
 	//text area
 	@FindBy(name = "DESCRIPTION")
-	public static WebElement textarea_Description;
+	public static WebElement textAreaDescription;
 
 	// input
 	@FindBy(xpath = "//input[contains(@id,'DueDate')]")
-	public static WebElement input_Due_Date;
+	public static WebElement inputDueDate;
 
 	@FindBy(xpath = "//input[contains(@id,'dueDate')]")
-	public static WebElement input_TaskFor;
+	public static WebElement inputTaskFor;
 
 	// button
 	@FindBy(xpath = "//span[text()='Save']")
-	public static WebElement button_Save;
+	public static WebElement buttonSave;
 
 	@FindBy(xpath = "//span[text()='Delete']")
-	public static WebElement button_Delete;
+	public static WebElement buttonDelete;
 
 	@FindBy(xpath = "//span[text()='Delegate To']")
-	public static WebElement button_Delegate;
+	public static WebElement buttonDelegate;
 
 	@FindBy(xpath = "//span[contains(@id,'ShowSelectedDay')]")
-	public static WebElement button_Show_Selected_Day;
+	public static WebElement buttonShowSelectedDay;
 
 	// img button
 	@FindBy(xpath = "//img[@alt='Delete']")
@@ -57,7 +57,7 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement tableCellUnlinkDisabled;
 
 	@FindBy(xpath = "//td[contains(@class,'Task_SOURCE')]")
-	public static WebElement table_cell_Source;
+	public static WebElement tableCellSource;
 
 	// checkbox
 	@FindBy(xpath = "//td/input[@type='checkbox']")
@@ -78,14 +78,14 @@ public class TaskPage extends CommonNetRevealPage<HomePage> {
 
 	// dropdown
 	@FindBy(name = "STATUS_ID")
-	public static WebElement dropdown_Status;
+	public static WebElement dropdownStatus;
 
 	@FindBy(name = "REMINDER")
 	public static WebElement dropdown_Reminder;
 
 	// label
 	@FindBy(xpath = "//div[@class='nodata']")
-	public static WebElement label_no_row;
+	public static WebElement labelNoRow;
 
 
 }
