@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_285_WLM_Alert_Workflow_CDD_Rescoring_Changing_Alert_New_To_Referred"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_285_WLM_Alert_Workflow_CDD_Rescoring_Changing_Alert_New_To_Referred

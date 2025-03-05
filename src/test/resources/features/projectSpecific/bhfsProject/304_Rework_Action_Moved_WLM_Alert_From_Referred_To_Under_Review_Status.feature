@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_304_Rework_Action_Moved_WLM_Alert_From_Referred_To_Under_Review_Status"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_304_Rework_Action_Moved_WLM_Alert_From_Referred_To_Under_Review_Status

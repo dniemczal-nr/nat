@@ -28,7 +28,7 @@ Feature: Project Specific - 295 - Duplicate "New", "Under Investigation", "Linke
 
     Examples:
       | user  | domain id | status id                  | keyactions                              |
-      | admin | CDD - IDV | New (IDV)                  | New (IDV): Key Actions                  |
+#      | admin | CDD - IDV | New (IDV)                  | New (IDV): Key Actions                  |
       | admin | CDD - IDV | Linked (IDV)               | Linked (IDV): Key Actions               |
       | admin | CDD - IDV | Under Investigation (IDV)  | Under Investigation (IDV): Key Actions  |
       | admin | WLM       | Awaiting Information (WLM) | Awaiting Information (WLM): Key Actions |

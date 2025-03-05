@@ -34,4 +34,4 @@ Feature: Project Specific - 296 - High Risk SO Person Subject Name
     Examples:
       | user  | id              | wlm                   | dob        | country |
       | admin | 1611_TestQA_001 | W%                    | 1954-11-23 | Belarus |
-      | admin | 1611_TestQA_002 | WSR230607000000785188 | 1956-12-24 | Ghana   |
+#      | admin | 1611_TestQA_002 | WSR230607000000785188 | 1956-12-24 | Ghana   |

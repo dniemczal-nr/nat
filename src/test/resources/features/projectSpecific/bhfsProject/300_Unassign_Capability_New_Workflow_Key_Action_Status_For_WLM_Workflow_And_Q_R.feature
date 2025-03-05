@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_300_Unassign_Capability_New_Workflow_Key_Action_Status_For_WLM_Workflow_And_Q_R"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_300_Unassign_Capability_New_Workflow_Key_Action_Status_For_WLM_Workflow_And_Q_R
