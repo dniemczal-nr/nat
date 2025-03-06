@@ -32,7 +32,7 @@ Feature: Project Specific - 403 - SOF/SOW - Recommend to Fail
     And I make sure that select view is set to "Generic" on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value               |
-      | Created Between/From | 01/01/2020          |
+      | Created Between/From | 02/02/2015          |
       | Active/Inactive      | Active              |
       | Type/Sub-Type        | CDD - SOF/SOW       |
       | Status               | Under Investigation |
