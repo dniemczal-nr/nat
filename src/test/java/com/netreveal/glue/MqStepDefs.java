@@ -24,7 +24,6 @@ public class MqStepDefs {
     private String response;
     private final Waits waits = new Waits();
 
-
     @When("^I prepare a WLM screening message for orgunit \"([^\"]*)\" and save customer id$")
     public void iPrepareAWLMScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
         commonDataHolder.setOrgUnit(orgunit);
