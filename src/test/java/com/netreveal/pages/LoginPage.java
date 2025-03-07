@@ -81,7 +81,7 @@ public class LoginPage extends BasePage<LoginPage> {
     }
 
     private boolean wasLoginSuccessful() {
-        if (!utils.isElementPresent(By.xpath("//div[@role = 'alert']")) && utils.isElementPresent(By.xpath("//img[@title = 'SymphonyAI: NetReveal']"))) {
+        if (!utils.isElementPresent(By.xpath("//div[@role = 'alert']")) && utils.isElementPresent(By.xpath("//img[@title = 'BAE Systems: NetReveal']"))) {
             return true;
         }
         return false;
