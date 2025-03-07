@@ -137,7 +137,10 @@ public class Constants {
     public static final String sQManager = "qManager";
     public static final String sMqUserId = "mqUserId";
     public static final String sMqUserPassword = "mqUserPassword";
+    public static final String sMqServerHost = "mqServerHost";
+    public static final String sWlmImiCibInputQueueName = "wlmImiCibInputQueueName";
     public static final String sAppTestEnvironment = "application.environment";
     public static final String sApplicationHostName = "application.hostname";
     public static final int DEFAULT_WAIT_INTERVAL_IN_SECONDS = 30;
+
 }

@@ -48,26 +48,26 @@ public class WlmBackendSupport {
         } else if (isWithErrors) {
             logger.error("Import resulted in errors, please see the logs.");
             throw new Exception(String.format(
-                    "The list %s has been imported with errors. Exits on import_state <> '-5'\n" +
-                    "Please verify application.log on batch service.\n" +
-                    "The list should have been loaded through [batch]/conf/wlm/listImport subdirectories\n",
+                    "The list %s has been imported with errors. Exits on import_state <> '-5'\n"
+                            + "Please verify application.log on batch service.\n"
+                            + "The list should have been loaded through [batch]/conf/wlm/listImport subdirectories\n",
                     listName));
         } else {
             logger.error(String.format("The list %s has not been imported. Failing the test...", listName));
             throw new Exception(String.format(
-                    "The list %s has not been imported lately. Please check the content of LIST_DEFINITION table\n" +
-                    "Any errors raised should be visible there.\n" +
-                    "Also refer to batch application.log\n" +
-                    "The list should have been loaded through [batch]/conf/wlm/listImport subdirectories\n",
+                    "The list %s has not been imported lately. Please check the content of LIST_DEFINITION table\n"
+                            + "Any errors raised should be visible there.\n"
+                            + "Also refer to batch application.log\n"
+                            + "The list should have been loaded through [batch]/conf/wlm/listImport subdirectories\n",
                     listName));
         }
     }
 
     public int getNumberOfReasonsForDetection(String customer, String reasonGroup) {
         String query = String.format(
-                "select count(1) as reasons from alert_reasons " +
-                "where reason_entity_id = '%s' " +
-                "and UPPER(reason_group) = '%s'", customer, reasonGroup.toUpperCase());
+                "select count(1) as reasons from alert_reasons "
+                        + "where reason_entity_id = '%s' "
+                        + "and UPPER(reason_group) = '%s'", customer, reasonGroup.toUpperCase());
         return Integer.parseInt(DatabaseDataHandler.getInstance().executeSelectStatementAndGetSpecificColumn(query,
                 "reasons"));
     }

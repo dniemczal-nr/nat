@@ -154,7 +154,8 @@ public class DatabaseStepDefs {
     @Then("^The remembered customer is present in Customers table")
     public void theRememberedCustomerIsPresentInCustomersTable() {
         databaseDataHandler = DatabaseDataHandler.getInstance();
-        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", CommonDataHolder.getInstance().getCustomerId());
+        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'",
+                CommonDataHolder.getInstance().getCustomerId());
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
         if (!result.equalsIgnoreCase("1")) {
             throw (new RuntimeException("Customer not in db, or id not unique"));
@@ -224,21 +225,21 @@ public class DatabaseStepDefs {
     @Given("I check the number of delta screening signals from last 12 hours and store it")
     public void iCheckTheNumberOfDeltaScreeningSignalsFromLast12HoursAndStoreIt() {
         String signals = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(
-                "select count(1) as SIGNALS from calendar_signal " +
-                "where signal_group_name = 'WLM Delta' " +
-                "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
+                "select count(1) as SIGNALS from calendar_signal "
+                        + "where signal_group_name = 'WLM Delta' "
+                        + "and update_timestamp > current_timestamp - 0.5", "SIGNALS");
     }
 
-    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" " +
-          "seconds$")
+    @Then("^I wait to have number of deleted delta signals increased by \"([^\"]*)\" than stored for \"([^\"]*)\" "
+            + "seconds$")
     public void iWaitToHaveIncreasedNumberOfDeletedDeltaScreeningSignalsThanStoredForSeconds(String numberOfSignals,
                                                                                              String sSeconds) throws Exception {
         Waits waits = new Waits();
         int seconds = Integer.parseInt(sSeconds);
-        String query = "select count(1) as SIGNALS from calendar_signal " +
-                       "where signal_group_name = 'WLM Delta' " +
-                       "and update_timestamp > current_timestamp - 0.5 " +
-                       "and deleted = 'Y'";
+        String query = "select count(1) as SIGNALS from calendar_signal "
+                + "where signal_group_name = 'WLM Delta' "
+                + "and update_timestamp > current_timestamp - 0.5 "
+                + "and deleted = 'Y'";
         databaseDataHandler = DatabaseDataHandler.getInstance();
         final int previousSignals = CommonDataHolder.getInstance().getNumberOfSignals();
         final int signalsIncrement = Integer.parseInt(numberOfSignals);
@@ -255,8 +256,8 @@ public class DatabaseStepDefs {
             logger.info("The WLM delta signals have been deleted.");
             logger.info("Number of signals: " + signalsIncrement);
         } else {
-            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature as" +
-                        " failed");
+            logger.warn("The WLM delta signals have not been deleted, or something went wrong. Marking the feature"
+                    + " as failed");
             throw new Exception("Number of deleted WLM calendar signals has not increased.");
         }
     }
