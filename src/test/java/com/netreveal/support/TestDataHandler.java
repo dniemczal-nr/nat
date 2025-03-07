@@ -532,12 +532,23 @@ public class TestDataHandler {
         incrementData(Paths.get(filePath));
     }
 
-    public void incrementCustomerIdCddDetectionFile() throws IOException {
-        String filePath = Config.getDetectionTestFilesPath() + File.separator + "CddDetection.csv";
+    public void incrementCustomerIdCddDetectionFile(String inputType) throws IOException {
+        String fileName;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        String filePath = Config.getDetectionTestFilesPath() + File.separator + fileName;
         incrementData(Paths.get(filePath));
     }
 
-    public void incrementCustomerIdInBatchFiles(String directoryName) throws IOException {
+    public void incrementIdsInBatchFiles(String directoryName) throws IOException {
         String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName;
         DirectoryStream<Path> directoryStream = Files.newDirectoryStream(Paths.get(filePath));
         for (Path path : directoryStream) {
@@ -567,12 +578,14 @@ public class TestDataHandler {
                     // Construct the new string
                     String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
 
-                    // Check if the new string exceeds 31 characters
-                    if (newString.length() > 31) {
+                    // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
+                    if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
+                            && newString.contains("TXN"))) {
                         newNumber = 0;
                         newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
-                        logger.info("Due to exceeding of 32 characters for customer id, incremented number has been "
-                                + "reseted to 0. Please clean database");
+                        logger.info("Due to exceeding of 32 characters for customer id or account id or 40 characters "
+                                + "for transaction id, incremented number has been reseted to 0. "
+                                + "Please clean database");
                     }
                     matcher.appendReplacement(updatedLine, newString);
                 }

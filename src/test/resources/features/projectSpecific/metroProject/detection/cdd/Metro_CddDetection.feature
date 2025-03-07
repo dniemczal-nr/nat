@@ -8,9 +8,7 @@ Feature: Test for CDD detection
 
   # TODO:
   # Test data:
-    # 2. Batch: Customer retail - overwriting RT data
   # - Validation of check name text
-  # - Dimension - adding validation of this to risk model method
   # - GenAI -  analyse risk model and configuration
 
   # RT Message
@@ -27,37 +25,46 @@ Feature: Test for CDD detection
       | CddDetection.txt |
 
   @Metro_Detection_CDD_Action
-  @DataLoading_CDD_Detection_Realtime
-  Scenario: Preparing CddDetection.csv file - incrementing customer id
-    When I am changing customer id in cdd detection file for incrementing one in directory
+    @Metro_CDD_Detection_Realtime
+    @DataLoading_CDD_Detection_Realtime
+  Scenario Outline: Preparing CddDetection.csv file - incrementing customer id
+    When I am changing customer id in "<inputType>" cdd detection file for incrementing one
+
+    Examples:
+      | inputType |
+      | realtime  |
+      | batch     |
 
   @Metro_Detection_CDD_Validation_Realtime
+  @Metro_CDD_Detection_Realtime
   Scenario: Check if customer was hitted under correct check and contribution
-    Then I check CDD detection using CddDetection.csv file
+    Then I check CDD detection using "realtime" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Realtime
+  @Metro_CDD_Detection_Realtime
   @RiskModelValidation
   Scenario: Check if Risk was scored properly
-    Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
+    Then I check if risk was scored in accordance with Risk Model for customers from "realtime" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Realtime
+  @Metro_CDD_Detection_Realtime
   @AlertGenerationValidation
   Scenario: Check alert generation
-    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from CddDetection.csv file
+    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "realtime" CddDetection.csv file
 
     # Batch
 
-    @MetroBatchLoading_CDD
+  @MetroBatchLoading_CDD
     @MetroBatchLoading_CDD_Detection
     @DataLoading_CDD_Detection
     @DataLoading_CDD_Detection_Batch
-      @Metro_CDD_Detection_Action_Batch
+    @Metro_CDD_Detection_Action_Batch
   Scenario Outline: Loading data for detection CDD - Batch
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
-    And I am changing customer id in batch files for incrementing one in directory "<directory>"
+    And I am changing ids in batch files for incrementing one in directory "<directory>"
     And I check if there are no undeleted calendar signals to proceed batch processing
     # Test
     And I check & store CURRENTDAY date in NetReveal DB
@@ -79,14 +86,13 @@ Feature: Test for CDD detection
 
   @Metro_Detection_CDD_Validation_Batch
   Scenario: Check if customer was hitted under correct check and contribution
-    Then I check CDD detection using CddDetection.csv file
+    Then I check CDD detection using "batch" CddDetection.csv file
 
   @Metro_Detection_CDD_Validation_Batch
   @RiskModelValidation
   Scenario: Check if Risk was scored properly
-    Then I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file
+    Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
 
-  @Metro_Detection_CDD_Validation_Batch
-  @AlertGenerationValidation
-  Scenario: Check alert generation
-    Then I check if generation of CDD alerts is in accordance with Risk Model for customers from CddDetection.csv file
+    # If risk is changing from High -> Low, alert is still generated, so tests will return false positives.
+  # Right now is pointless to launch validation of alert generation after batch, because risk is changing
+  # in some cases and previously generated alert remains. TODO: think how to handle this.

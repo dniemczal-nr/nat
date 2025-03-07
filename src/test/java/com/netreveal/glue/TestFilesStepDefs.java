@@ -70,9 +70,9 @@ public class TestFilesStepDefs {
         testDataHandler.deleteEnvelopeFlagFileFromLocalBatchDirectory(directoryName);
     }
 
-    @Then("I check CDD detection using CddDetection.csv file")
-    public void iCheckCddDetectionUsingCddDetectionCsvFile() throws IOException {
-        databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile();
+    @Then("I check CDD detection using {string} CddDetection.csv file")
+    public void iCheckCddDetectionUsingCddDetectionCsvFile(String inputType) throws IOException {
+        databaseDataHandler.compareCustomerCddContributionUsingCddDetectionCsvFile(inputType);
     }
 
     @When("I am changing customer id in xml message for incrementing one in file {string}")
@@ -80,15 +80,15 @@ public class TestFilesStepDefs {
         testDataHandler.incrementCustomerIdInMessageFile(fileName);
     }
 
-    @When("I am changing customer id in batch files for incrementing one in directory {string}")
-    public void iAmChangingCustomerIdInBatchFilesForIncrementingOneInDirectory(String directoryName)
+    @When("I am changing ids in batch files for incrementing one in directory {string}")
+    public void iAmChangingIdsInBatchFilesForIncrementingOneInDirectory(String directoryName)
             throws IOException {
-        testDataHandler.incrementCustomerIdInBatchFiles(directoryName);
+        testDataHandler.incrementIdsInBatchFiles(directoryName);
     }
 
-    @When("I am changing customer id in cdd detection file for incrementing one in directory")
-    public void iAmChangingCustomerIdInCddDetectionFileForIncrementingOneInDirectory() throws IOException {
-        testDataHandler.incrementCustomerIdCddDetectionFile();
+    @When("I am changing customer id in {string} cdd detection file for incrementing one")
+    public void iAmChangingCustomerIdInCddDetectionFileForIncrementingOne(String inputType) throws IOException {
+        testDataHandler.incrementCustomerIdCddDetectionFile(inputType);
     }
 
     @When("I change timestamp in CUSTOMER file in {string} local batch directory for endofday plus one")
