@@ -1,7 +1,7 @@
 #clean verify -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.environment=
 #snb_qa1 -Dcucumber.filter.tags=@SNBv8_NetRevealLoginWithSanity
 
-@SNBv8_NetRevealLoginWithSanity
+@VMUv8_NetRevealLoginWithSanity
 
 Feature: NetReveal login permission procedure tests per user
 
@@ -14,72 +14,30 @@ Feature: NetReveal login permission procedure tests per user
     When I am logging out
     Then I assert that I am on the NetReveal LoginPage
 
-    @SNBv8_Sanity
+    @VMUv8_Sanity
     Examples:
       | user  |
       | admin |
 
-    @SNBv8_NetRevealLogin
+    @VMUv8_NetRevealLogin
     Examples:
       | user                      |
-      | amlfincen                 |
-      | amlinvestigator           |
-      | amloptimization           |
-      | amloptimizationanalyst    |
-      | amloptimizationsupervisor |
-      | amlreportadmin            |
-      | amlsainvestigator         |
-      | amlsascenariomanager      |
-      | amlsasupervisor           |
-      | amlscenariomanager        |
-      | amlsupervisor             |
-      | cbinvestigator            |
-      | cbscenariomanager         |
-      | cbsupervisor              |
-      | cdd-wlm                   |
-      | cddadmin                  |
-      | cddinvestigator           |
-      | cddsupervisor             |
-      # Disabled for QA2
-      #| config                    |
-      | ctralertinvestigator      |
-      | ctrauditor                |
-      | ctrefiler                 |
-      | ctrreportadmin            |
-      | ctrscenariomanager        |
-      | ctrsupervisor             |
-      | doepcaseinvestigator      |
-      # Issue with no option for logging out for fincen users. Commented until it's solved - SNBV8-1741
-      #| fincensaradministrator    |
-      #| fincensarapprover         |
-      #| fincensarefiler           |
-      #| fincensarinvestigator     |
-      #| fincensarreviewer         |
-      | frmsupervisor             |
-      | opsinvestigator           |
-      | opssupervisor             |
-      | qareview                  |
-      | samainvestigator          |
-      | samasupervisor            |
-      | sanctinvestigator         |
-      | sanctsupervisor           |
-      | ssuadmin                  |
-      | sanpepinvestigator        |
-      | sanpepseniorinvestigator  |
-      | sanpepsupervisor          |
-      | si                        |
-      | ssuinvestigator           |
-      | recordmanager             |
-      | ssusupervisor             |
+      | test_live_fraudtech       |
+      | test_live_inv             |
+      | test_live_mgr             |
+      | test_live_risksysmgr      |
+      | test_live_snrinv          |
+      | test_live_supr            |
+      | test_lpe_fraudtech        |
+      | test_lpe_inv              |
+      | test_lpe_mgr              |
+      | test_lpe_risksysmgr       |
+      | test_lpe_snrinv           |
+      | test_lpe_supr             |
       | tfinvestigator            |
       | tfseniorinvestigator      |
       | tfsupervisor              |
-      | wfapprover                |
       | wlmadministrator          |
       | wlminvestigator           |
-      | wlmlistadmin              |
-      | wlmqareview               |
-      | wlmreportadmin            |
       | wlmsupervisor             |
-      | wlmtestuser               |
       | wlmvalidation             |
