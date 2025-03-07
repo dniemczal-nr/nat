@@ -13,7 +13,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Lists"
     And I wait here for: "1" seconds
-    And I click link with title: "List Name: EU list"
+    And I click link with title: "List Name: VM Ad Hoc Lists"
     And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_SearchIndexessys_wlm_button_RebuildIndexes2_spanicon"
     And I wait here for: "1" seconds
