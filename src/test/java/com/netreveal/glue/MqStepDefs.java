@@ -24,17 +24,6 @@ public class MqStepDefs {
     private String response;
     private final Waits waits = new Waits();
 
-    @When("I send the prepared WLM Screening message for IMI CIB")
-    public void iSendThePreparedWLMScreeningMessageForIMICIB() {
-        String message = wlmXmlHandler.xmlToString();
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, wlmInputQueueNameIMICib, userId, userPwd);
-        try {
-            mqHandler.send(message);
-        } catch (JMSException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     @Then("^I save the WLM response on queue \"([^\"]*)\" for saved customer$")
     public void iSaveTheWLMResponseForSavedCustomer(String queue) {
 
