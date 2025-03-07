@@ -24,17 +24,6 @@ public class MqStepDefs {
     private String response;
     private final Waits waits = new Waits();
 
-
-    @When("^I prepare a WLM screening message for orgunit \"([^\"]*)\" and save customer id$")
-    public void iPrepareAWLMScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
-        commonDataHolder.setOrgUnit(orgunit);
-        wlmXmlHandler = new WlmXmlHandler();
-        wlmXmlHandler.generateSampleMessage(orgunit);
-        String customerId = wlmXmlHandler.getCustomerId();
-        this.commonDataHolder.setCustomerId(customerId);
-        messageId = wlmXmlHandler.getMessageId();
-    }
-
     @When("I send the prepared WLM Screening message for IMI CIB")
     public void iSendThePreparedWLMScreeningMessageForIMICIB() {
         String message = wlmXmlHandler.xmlToString();

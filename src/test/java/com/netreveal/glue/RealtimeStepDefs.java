@@ -43,7 +43,7 @@ public class RealtimeStepDefs {
     }
 
     @When("^I prepare a WLM screening message for orgunit \"([^\"]*)\" and save customer id$")
-    public void iPrepareAWlmScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
+    public void iPrepareAWLMScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
         commonDataHolder.setOrgUnit(orgunit);
         wlmXmlHandler = new WlmXmlHandler();
         wlmXmlHandler.generateSampleMessage(orgunit);
