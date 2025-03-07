@@ -34,10 +34,11 @@ Feature: NetReveal login permission procedure tests per user
       | test_lpe_risksysmgr       |
       | test_lpe_snrinv           |
       | test_lpe_supr             |
-      | tfinvestigator            |
-      | tfseniorinvestigator      |
-      | tfsupervisor              |
-      | wlmadministrator          |
-      | wlminvestigator           |
-      | wlmsupervisor             |
-      | wlmvalidation             |
+      # The following accounts exists on QA but they are disabled. Will leave them commented.
+      #| tfinvestigator            |
+      #| tfseniorinvestigator      |
+      #| tfsupervisor              |
+      #| wlmadministrator          |
+      #| wlminvestigator           |
+      #| wlmsupervisor             |
+      #| wlmvalidation             |
