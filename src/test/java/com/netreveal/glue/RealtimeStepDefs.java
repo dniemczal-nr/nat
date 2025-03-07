@@ -42,16 +42,6 @@ public class RealtimeStepDefs {
         this.commonDataHolder.setCustomerId(this.customerId);
     }
 
-    @When("^I prepare a WLM screening message for orgunit \"([^\"]*)\" and save customer id$")
-    public void iPrepareAWlmScreeningMessageForOrgunitAndSaveCustomerId(String orgunit) {
-        commonDataHolder.setOrgUnit(orgunit);
-        wlmXmlHandler = new WlmXmlHandler();
-        wlmXmlHandler.generateSampleMessage(orgunit);
-        this.customerId = wlmXmlHandler.getCustomerId();
-        this.commonDataHolder.setCustomerId(this.customerId);
-        messageId = wlmXmlHandler.getMessageId();
-    }
-
     @When("^I adjust Crime and Negative News factors with \"([^\"]*)\" and \"([^\"]*)\"$")
     public void iAdjustCrimeAndNegativeNewsFactorsWithAnd(String crimeFlag, String nnFlag) {
         obXmlHandler.editTag("Crime", crimeFlag);
@@ -66,17 +56,6 @@ public class RealtimeStepDefs {
     @When("^I adjust \"([^\"]*)\" factor with \"([^\"]*)\"$")
     public void iAdjustTagFactorWithValue(String tagName, String value) {
         obXmlHandler.editTag(tagName.trim(), value.trim());
-    }
-
-    @When("I send the prepared WLM Screening message for IMI CIB")
-    public void iSendThePreparedWLMScreeningMessageForIMICIB() {
-        String message = wlmXmlHandler.xmlToString();
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, wlmInputQueueNameIMICib, userId, userPwd);
-        try {
-            mqHandler.send(message);
-        } catch (JMSException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @When("I send the prepared WLM Screening message for HO")
@@ -103,44 +82,6 @@ public class RealtimeStepDefs {
         }
     }
 
-    @Then("^I save the WLM response on queue \"([^\"]*)\" for saved customer$")
-    public void iSaveTheWLMResponseForSavedCustomer(String queue) {
-
-        try {
-            Thread.sleep(2500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-
-        switch (queue) {
-            case "IMI CIB":
-                outputQueue = commonDataHolder.getFirstLevelResponseWlmOutputQueueImiCib();
-                break;
-            case "HO":
-                outputQueue = commonDataHolder.getFirstLevelResponseWlmOutputQueueHo();
-                break;
-            default:
-                throw new RuntimeException("Queue not configured in BEAST");
-        }
-        mqHandler = new MqHandler(hostname, port, channel, queueManager, outputQueue, userId, userPwd);
-
-        try {
-            response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
-        } catch (JMSException e) {
-            throw new RuntimeException(e);
-        }
-
-        for (int i = 2; i > 0 && Objects.equals(response, ""); i--) {
-            System.out.println("Response not fetched, waiting 2.5s to retry. Number of retry: " + i);
-            waits.waitForMilliseconds(2500);
-            try {
-                response = mqHandler.getMsgContaining(mqHandler.getMessages(outputQueue), messageId);
-            } catch (JMSException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
     @Then("I save the latest response for saved customer")
     public void iSaveTheLatestResponseForSavedCustomer() throws JMSException {
         outputQueue = commonDataHolder.getFirstLevelResponseOutputQueueOne();
@@ -158,11 +99,6 @@ public class RealtimeStepDefs {
     @Then("^I assert that the Realtime response contains \"(.*)\"$")
     public void iAssertThatTheResponseContains(String contains) {
         assertThat(response).containsIgnoringCase("<CustomerSourceUniqueId>").containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
-    }
-
-    @Then("^I assert that the WLM response contains \"(.*)\"$")
-    public void iAssertThatTheWLMResponseContains(String contains) {
-        assertThat(response).containsIgnoringCase(contains).doesNotContainIgnoringCase("response timeout");
     }
 
     @Then("^I assert that the Realtime response does not contain \"(.*)\"$")
