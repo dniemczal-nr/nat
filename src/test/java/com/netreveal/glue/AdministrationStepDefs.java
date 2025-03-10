@@ -16,6 +16,7 @@ import com.util.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 
+import java.io.IOException;
 import java.util.*;
 
 import static com.google.common.truth.Truth.*;
@@ -119,6 +120,14 @@ public class AdministrationStepDefs {
     public void iSearchForLockedCustomerIdAndUnlockItIfItIsNeededOnLockManagerPage(String customerId) {
         lockManagerPage = LockManagerPage.initLockManagerPage();
         lockManagerPage.searchForCustomerIdAndDeleteIt(customerId);
+    }
+
+    @When("I search for locked customer from message {string} with incremented number and unlock it if it is needed "
+            + "on Lock Manager Page")
+    public void iSearchForLockedCustomerFromMessageWithIncrementedNumberAndUnlockItIfItIsNeededOnLockManagerPage(
+            String fileName) throws IOException {
+        lockManagerPage = LockManagerPage.initLockManagerPage();
+        lockManagerPage.searchForCustomerIdAndDeleteIt(testDataHandler.getCustomerIdFromMessageData(fileName));
     }
 
     @Then("I assert that group {string} is present in the Groups table on Groups Page")

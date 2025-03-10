@@ -21,11 +21,12 @@ Feature: Regression testing AML
     @MetroAML_Stage1
     @MetroBatchLoading_AML
     @MetroBatchLoading_AML_BaseRegression
-  Scenario Outline: Batch Rescore
+  Scenario Outline: Loading AML test data
     # Prerequirements
     When I rename all files in "<directory>" local batch directory by removing incremented endofday
     And I remove envelope file from "<directory>" local batch directory
     And I remove envelope flag file from "<directory>" local batch directory
+    And I am changing ids in batch files for incrementing one in directory "<directory>"
     And I check if there are no undeleted calendar signals to proceed batch processing
     # Test
     And I check & store CURRENTDAY date in NetReveal DB
@@ -44,8 +45,14 @@ Feature: Regression testing AML
       | directory |
       | MBv9-932  |
 
-    # TO DO:
-    # Checking entries in tables: ACCOUNT_MONITORING_LIST, METRO_HRKeywords
+  # Scenario DS02a
+  @MetroAML_Stage1
+  Scenario: Check ACCOUNT_MONITORING_LIST table and insert row if it's empty
+    When I insert value into ACCOUNT_MONITORING_LIST table if it is empty
+
+  @MetroAML_Stage1
+  Scenario: Check METRO_HRKEYWORDS table and insert rows if it's empty
+    When I insert values into METRO_HRKEYWORDS table if it is empty
 
   @MetroBaseRegression_AML_Action
     @MetroAML_Stage2
@@ -76,7 +83,7 @@ Feature: Regression testing AML
       | 2024-06-30 | AML_Tagging   |
 
   @MetroBaseRegression_AML_Action
-    @MetroAML_Stage3
+    @MetroAML_Stage2
   Scenario Outline: Check if AML configuration is accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -91,11 +98,11 @@ Feature: Regression testing AML
       | admin |
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage4
+  @MetroAML_Stage3
   Scenario: Validation of SMBD run
     Then I assert that smbd run without any errors
 
   @MetroBaseRegression_AML_Validation
-  @MetroAML_Stage4
+  @MetroAML_Stage3
   Scenario: Verify if there is at least one SMBD Detection
     Then I assert that there is at least one SMBD detection

@@ -14,11 +14,9 @@ import com.prowidesoftware.swift.model.mt.mt1xx.MT103;
 import java.io.*;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
+import java.nio.file.*;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -105,7 +103,7 @@ public class TestDataHandler {
         }
     }
 
-    public boolean fileWithNameExistsInDownloadsDirectory(String fileName ) {
+    public boolean fileWithNameExistsInDownloadsDirectory(String fileName) {
         String path = Config.getDownloadDirectory() + File.separator + fileName;
         File file = new File(path);
         return file.exists();
@@ -184,7 +182,7 @@ public class TestDataHandler {
     }
 
     public void changeTimestampInCustomerFile(String directoryName) {
-        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName +  File.separator
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName + File.separator
                 + "CUSTOMERS_.txt";
         try {
             String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
@@ -526,6 +524,90 @@ public class TestDataHandler {
         } catch (IOException e) {
             System.err.println("An error occurred while creating the file.");
             e.printStackTrace();
+        }
+    }
+
+    public void incrementCustomerIdInMessageFile(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementCustomerIdCddDetectionFile(String inputType) throws IOException {
+        String fileName;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        String filePath = Config.getDetectionTestFilesPath() + File.separator + fileName;
+        incrementData(Paths.get(filePath));
+    }
+
+    public void incrementIdsInBatchFiles(String directoryName) throws IOException {
+        String filePath = Config.getBatchTestFilesPath() + File.separator + directoryName;
+        DirectoryStream<Path> directoryStream = Files.newDirectoryStream(Paths.get(filePath));
+        for (Path path : directoryStream) {
+            if (Files.isRegularFile(path)) {
+                incrementData(path);
+            }
+        }
+    }
+
+    public void incrementData(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        List<String> updatedLines = new ArrayList<>();
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+
+        for (String line : lines) {
+            Matcher matcher = pattern.matcher(line);
+            StringBuffer updatedLine = new StringBuffer();
+            while (matcher.find()) {
+                String matchedString = matcher.group(1);
+                Pattern numberPattern = Pattern.compile("-(\\d+)");
+                Matcher numberMatcher = numberPattern.matcher(matchedString);
+                if (numberMatcher.find()) {
+                    // Get the current number and increment it
+                    int number = Integer.parseInt(numberMatcher.group(1));
+                    int newNumber = number + 1;
+
+                    // Construct the new string
+                    String newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+
+                    // Stricts, because maximum customerId and accountId is 32 and transaction is 40 characters
+                    if ((newString.length() > 31 && !(newString.contains("TXN"))) || (newString.length() > 39
+                            && newString.contains("TXN"))) {
+                        newNumber = 0;
+                        newString = matchedString.replaceAll("-(\\d+)", "-" + newNumber);
+                        logger.info("Due to exceeding of 32 characters for customer id or account id or 40 characters "
+                                + "for transaction id, incremented number has been reseted to 0. "
+                                + "Please clean database");
+                    }
+                    matcher.appendReplacement(updatedLine, newString);
+                }
+            }
+            matcher.appendTail(updatedLine);
+            // Add the updated line to the list
+            updatedLines.add(updatedLine.toString());
+        }
+        // Write the updated lines to a new file (or overwrite the existing one)
+        Files.write(path, updatedLines);
+        logger.info("File " + path.getFileName() + " updated successfully.");
+    }
+
+    public String getCustomerIdFromMessageData(String fileName) throws IOException {
+        String filePath = Config.getRealTimeMessagesFolderPath() + File.separator + fileName;
+        String fileContent = new String(Files.readAllBytes(Paths.get(filePath)));
+        Pattern pattern = Pattern.compile("(TA_(.*?)-\\d+)");
+        Matcher matcher = pattern.matcher(fileContent);
+        if (matcher.find()) {
+            return matcher.group(1);
+        } else {
+            return null;
         }
     }
 

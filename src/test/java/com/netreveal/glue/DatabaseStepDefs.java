@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.support.*;
 import com.netreveal.support.helperRecords.Orgunit;
+import com.opencsv.exceptions.CsvValidationException;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
@@ -10,6 +11,7 @@ import io.cucumber.java.en.When;
 
 import java.io.File;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -31,6 +33,17 @@ public class DatabaseStepDefs {
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler.storeExampleWlmAlertsData();
+    }
+
+    @When("I insert value into ACCOUNT_MONITORING_LIST table if it is empty")
+    public void iInsertValueIntoAccountMonitoringListTableIfItIsEmpty() throws SQLException {
+        databaseDataHandler.insertRowIntoAccountMonitoringListIfItIsEmpty();
+    }
+
+    @When("I insert values into METRO_HRKEYWORDS table if it is empty")
+    public void iInsertValuesIntoMetroHrkeywordsTableIfItIsEmpty() throws CsvValidationException, SQLException,
+            IOException {
+        databaseDataHandler.addEntriesToMetroHrKeywordsIfItIsEmpty();
     }
 
     @When("I search in DB and store an AlertCheckEntry Id that meets the following conditions:")
@@ -97,16 +110,17 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
-    @Then("I check if risk was scored in accordance with Risk Model for customers from CddDetection.csv file")
-    public void iCheckIfRiskWasScoredInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile() throws IOException {
-        databaseDataHandler.checkIfRiskModelWasAssignedCorrectly();
+    @Then("I check if risk was scored in accordance with Risk Model for customers from {string} CddDetection.csv file")
+    public void iCheckIfRiskWasScoredInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile(String inputType)
+            throws IOException {
+        databaseDataHandler.checkIfRiskModelWasAssignedCorrectly(inputType);
     }
 
     @Then("I check if generation of CDD alerts is in accordance with Risk Model for customers from "
-            + "CddDetection.csv file")
-    public void iCheckIfGenerationOfCddAlertsIsInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile()
-            throws IOException {
-        databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag();
+            + "{string} CddDetection.csv file")
+    public void iCheckIfGenerationOfCddAlertsIsInAccordanceWithRiskModelForCustomersFromCddDetectionCsvFile(
+            String inputType) throws IOException {
+        databaseDataHandler.checkIfAlertGenerationIsConsistentWithGenerateAlertFlag(inputType);
     }
 
     @Then("I check AML detections amount with file {string}")
@@ -135,9 +149,21 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
     }
 
+    @When("I change ready_to_output flag to W for last smbd run")
+    public void iChangeReadyToOutputFlagToWForLastSmbdRun() {
+        if (databaseDataHandler.getNotSuccessfulSmbdRecords() == 0) {
+            databaseDataHandler.updateReadyToOutputFlagForLastSmbdDetection();
+        }
+    }
+
     @Then("I assert that alert is generated based on file {string}")
     public void iAssertThatAlertIsGeneratedBasedOnFile(String fileName) throws IOException {
         databaseDataHandler.checkNumberOfGeneratedAlertsForSmbd(fileName);
+    }
+
+    @Then("I assert that ready_to_output flag is set to D for all records in last smdb run")
+    public void iAssertThatReadyToOutputFlagIsSetToDForAllRecordsInLastSmbdRun() {
+        assertThat(databaseDataHandler.isReadyToOutputFlagSetToDForAllRecordsInLastSmbdRun()).isTrue();
     }
 
     @Then("I assert that alert is not generated for scenario name {string} with variant {string} and customer")

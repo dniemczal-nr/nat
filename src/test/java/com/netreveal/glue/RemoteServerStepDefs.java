@@ -76,6 +76,8 @@ public class RemoteServerStepDefs {
         String testFileLocalPath = testDataHandler.getBatchTestFile(fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                fileName, 3);
     }
 
     @When("I put flag test file from directory {string} into a waiting folder")
@@ -83,6 +85,9 @@ public class RemoteServerStepDefs {
         String testFileLocalPath = testDataHandler.getBatchFlagTestFile(fileName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionWaitingFolderOnBatchServerPath(),
+                "envelope_" + scenarioDataContainer.getValue("envelopEndofdayPlusOne") + ".zip.flag",
+                3);
     }
 
     @When("I create flag test file in directory {string}")
@@ -102,7 +107,7 @@ public class RemoteServerStepDefs {
     }
 
     @Then("I assert that envelope_.zip.log file is created on waiting folder")
-    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() throws SftpException {
+    public void iAssertThatEnvelopeZipLogFileIsCreatedOnWaitingFolder() {
         assertThat(remoteServerOperations.isEnvelopeZipLogFilePresentOnBatchServer()).isTrue();
     }
 

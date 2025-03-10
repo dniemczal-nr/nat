@@ -31,7 +31,7 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | listItem       | listName             | fields:values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-      | admin | Standard Lists | InternalList         | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,DATE_ADDED:10/10/2000,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+      | admin | Standard Lists | SWIFTInternalList    | ENTITY_NAME:Test Auto,ENTITY_DOBDOE:12/12/1998,ENTITY_PASSPORT_NUMBER:ABC123,LIST_NAME:Test,COMMENT:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
       | admin | Standard Lists | SWIFT Country List   | ENTITY_ID:0001,COUNTRY_NAME:Afghanistan,COUNTRY_ISO_CODE:AF,COUNTRY_CITY_NAMES:Kabul,Remarks:Test                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | admin | Standard Lists | Blocked Payment List | ID:1,DATA_SOURCE_NAME:SourceA,MESSAGE_ID:MSG12345,AMOUNT:1000,CURRENCY:USD,TRAN_REF:TR123456,RELATED_TRAN_REF:RT123456,ORDERING_ACCOUNT:ACC123456789,ORDERING_BIC:BICUS33XXX,ORDERING_CNTRY:US,ORDERING_NAME:John Doe,ORDERING_NA:NA1,BENEFICIARY_ACCOUNT:ACC987654321,BENEFICIARY_BIC:BICGB22XXX,BENEFICIARY_CNTRY:GB,BENEFICIARY_NA:NA1,BENEFICIARY_NAME:Jane Smith,BLOCK_ACTION_COMMENT:Comment 1,TRANSACTION_ID:TX12345,ORDERING_PID:PID123456,ORDERING_NA_L1:Jeremiah Doe 789 Oak Drive Dallas,BENEFICIARY_NA_L1:Jezebel Doe 5 High Street Edinburgh,ORDERING_NA_L2:L2 info,BENEFICIARY_NA_L2:L2 info |
 
@@ -49,7 +49,7 @@ Feature: Regression testing WLM
 
     Examples:
       | user  | listItem       | listName                      |
-      | admin | Standard Lists | InternalList                  |
+      | admin | Standard Lists | SWIFTInternalList             |
       | admin | Standard Lists | SWIFT Country List            |
       | admin | Standard Lists | Blocked Payment List          |
       | admin | Worldcheck     | WORLDCHECK                    |
@@ -75,7 +75,8 @@ Feature: Regression testing WLM
       | ASOP_benacc_remname_59_bic_50_na                          |
       | Delta Subject Name and Country against WC SIE             |
       | Delta Subject Name and Country against WC SOE             |
-      | Delta Subject Name and DOB against InternalList           |
+      #MBV9-396
+      | Delta Subject Name and DOB against SubjectInternalList    |
       | Delta Subject Name and DOBS against WC Appl Sanctions     |
       | Delta Subject Name and DOBS and CTRY against WC Appl SOCA |
       | Delta Subject Name and DOBS and CTRY against WC PEPs      |
@@ -156,11 +157,11 @@ Feature: Regression testing WLM
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                    |
+      | data source | fields:values   |
       # ASOP_remname_benname_50_na_59_na
       #| SWIFT       | 50_na_l1:Jeremiah Doe 789 Oak Drive Dallas,59_na:something,59_na_l1:Jezebel Doe 5 High Street Edinburgh,50_na:test,mti:103 |
       # 50_Il_na
-      | SWIFT       | 50_na:Test Auto                                                                                  |
+      | SWIFT       | 50_na:Test Auto |
       #  51_SWIFT_Country_iso
       | SWIFT       | 51_iso2:AF                                                                                       |
       # ASOP_benname_am_59_na_32_amount
