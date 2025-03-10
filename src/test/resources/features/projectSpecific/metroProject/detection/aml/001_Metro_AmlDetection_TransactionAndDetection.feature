@@ -6,9 +6,6 @@
 
 Feature: Test for AML detection
 
-  # To Do:
-  # -SS001 N3-N8 - write test step to verify detection using OOTB data
-
   @AmlDetectionPrerequirements
   Scenario: Set ready_to_output flag to W for last smbd detection
     When I change ready_to_output flag to W for last smbd run
@@ -20,6 +17,21 @@ Feature: Test for AML detection
       | fileName |
       | positive |
       | negative |
+
+  Scenario Outline: Checking transactions and detections for SS001 negative (OOTB customer)
+    Then I assert that there is proper amount of transactions for SS001 scenario negative for ootb customer "<customerId>"
+    And I assert that there are no detections for SS001 scenario negative for ootb customer "<customerId>"
+
+    Examples:
+      | customerId       |
+      # Commercial Customer with Cheque Debit Count Below Lower Threshold
+      | CUST-UNIQ-000085 |
+      # Personal Customer with Cash Debit Count Below Lower Threshold
+      | CUST-UNIQ-000013 |
+      # Personal Customer with Cash Credit Count Below Lower Threshold
+      | CUST-UNIQ-000010 |
+      # Commercial Customer with Cash Credit Count Below Lower Threshold
+      | CUST-UNIQ-000092 |
 
   Scenario Outline: Checking detections
     Then I check AML detections amount with file "AmlDetection_<fileName>.csv"
@@ -33,7 +45,7 @@ Feature: Test for AML detection
     Then I assert that ready_to_output flag is set to D for all records in last smdb run
 
   Scenario Outline: Checking detections
-      Then I assert that alert is generated based on file "AmlDetection_<fileName>.csv"
+    Then I assert that alert is generated based on file "AmlDetection_<fileName>.csv"
 
     Examples:
       | fileName |

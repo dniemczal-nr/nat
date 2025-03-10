@@ -634,6 +634,21 @@ public class DatabaseDataHandler {
         }
     }
 
+    public boolean hasTransactionForSs001ScenarioProperAmount(String ootbCustomer) {
+        String query = String.format("select count(*) from v_sm_transactions v \n"
+                + "join transaction_type tt on tt.txn_type_code =v.txn_source_type_code\n"
+                + "join customers c on c.customer_id = v.primary_customer_id\n"
+                + "where v.primary_customer_id='%s' \n"
+                + "and tt.instrument in ('CASH') and v.credit_debit_code='Credit'\n"
+                + "and tt.last_updated_timestamp between date('%s') \n"
+                + "and current_date", ootbCustomer, getDateOfLastSmbdRun());
+        netRevealDatabase.loadQueryResultSet(query);
+        int numberOfTransactions = Integer.parseInt(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("count").get(0));
+        int desiredAmount = (ootbCustomer.equals("CUST-UNIQ-000085")) ? 3 : 2;
+        return numberOfTransactions < desiredAmount;
+    }
+
     public void insertRowIntoAccountMonitoringListIfItIsEmpty() throws SQLException {
         String validationQuery = "SELECT COUNT(*) FROM ACCOUNT_MONITORING_LIST WHERE ACCOUNT_ID LIKE '%DS02a%'";
         netRevealDatabase.loadQueryResultSet(validationQuery);
@@ -897,6 +912,19 @@ public class DatabaseDataHandler {
         return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
+    public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
+        String scenarioConcat = "%SS001%";
+        String query = String.format("  SELECT COUNT(*)\n"
+                + "FROM smbd_detection sd\n"
+                + "WHERE VIEW_ID LIKE '%s'\n"
+                + "  AND check_name NOT LIKE '%s'\n"
+                + "AND DETECTION_TIMESTAMP BETWEEN DATE('%s')\n"
+                + "              AND CURRENT_DATE", ootbCustomer, scenarioConcat, getDateOfLastSmbdRun());
+        netRevealDatabase.loadQueryResultSet(query);
+        return Integer.parseInt(netRevealDatabase
+                .getSingleColumnValuesFromResultSet("count").get(0)) == 0;
+    }
+
     public void checkDetectionsAmount(String fileName) throws IOException {
         List<String[]> errorMessages = new ArrayList<>();
         simpleSupport = new SimpleSupport();
@@ -1028,14 +1056,10 @@ public class DatabaseDataHandler {
     public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
         String firstReason = "%" + scenarioName + "%";
         String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s' "
-                + "AND CUSTOMER_SOURCE_REF_ID LIKE '%s'"
-                + "AND WW_CREATION_TIMESTAMP BETWEEN (\n"
-                + "                     SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "                     FROM AMLORCH_JOB_RUN\n"
-                + "                     ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "                     LIMIT 1\n"
-                + "                 ) AND CURRENT_DATE", firstReason, customerSourceRefId);
+        String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
+                + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
+                + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
+                + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
     }

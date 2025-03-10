@@ -128,6 +128,11 @@ public class DatabaseStepDefs {
         databaseDataHandler.checkDetectionsAmount(fileName);
     }
 
+    @Then("I assert that there are no detections for SS001 scenario (negative) for ootb customer {string}")
+    public void iAssertThatThereAreNoDetectionsForSs001ScenarioNegativeForOotbCustomer(String ootbCustomer) {
+        assertThat(databaseDataHandler.checkDetectionsAmountForSs001ScenariosNegative(ootbCustomer)).isTrue();
+    }
+
     @When("I get the Risk Model Currently in Production")
     public void iGetTheRiskModelCurrentlyInProduction() {
         databaseDataHandler.getRiskModelCurrentlyInProduction();
@@ -147,6 +152,12 @@ public class DatabaseStepDefs {
     @Then("I assert that there are at least one transaction in file {string}")
     public void iAssertThatThereAreAtLeastOneTransactionForScenarioNameWithVariant(String fileName) throws IOException {
         databaseDataHandler.checkTransactionsAmountForScenarioNameAndVariant(fileName);
+    }
+
+    @Then("I assert that there is proper amount of transactions for SS001 scenario (negative) for ootb customer {string}")
+    public void iAssertThatThereIsProperAmountOfTransactionsForSs001ScenarioNegativeForOotbCustomer(
+            String ootbCustomer) {
+        assertThat(databaseDataHandler.hasTransactionForSs001ScenarioProperAmount(ootbCustomer)).isTrue();
     }
 
     @When("I change ready_to_output flag to W for last smbd run")
