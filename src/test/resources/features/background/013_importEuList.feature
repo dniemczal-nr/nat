@@ -19,7 +19,7 @@ Feature: Watchlist Manager Standard List Rebuild indexes
     And I wait here for: "1" seconds
     And I click button with label: "Next"
     And I wait here for: "1" seconds
-    And I upload Standard List with name "EU_list_OOTB.txt" and choose load method "Merge" on Lists Page
+    And I upload Standard List with name "VM_Ad_Hoc_List.txt" and choose load method "Merge" on Lists Page
     And I wait here for: "1" seconds
     And I click button with label: "Import"
     And I wait here for: "3" seconds
