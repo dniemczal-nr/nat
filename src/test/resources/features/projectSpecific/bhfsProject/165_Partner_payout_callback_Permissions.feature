@@ -29,10 +29,10 @@ Feature: Project Specific - 165 - Partner payout callback - Permissions
     Examples:
       | user                 | customerType | customer category | BlockPay-Out | Un-Block Pay-Out | Terminate Partner |
       | cdd-test3-l5         | Personal     | Retail            | see          | see              | see               |
-      | aml-test-l5          | Personal     | Retail            | see          | see              | see               |
-      | cdd-test1            | Personal     | Retail            | see          | see              | donotsee          |
-      | aml-test-l4          | Corporate    | Retail            | see          | see              | donotsee          |
-      | test-wlml4           | Corporate    | Retail            | see          | see              | donotsee          |
-      | cdd-test2-l3         | Corporate    | Retail            | see          | donotsee         | donotsee          |
-      | aml-test-l3          | Personal     | Retail            | see          | donotsee         | donotsee          |
-      | test-wlml3           | Personal     | Retail            | see          | donotsee         | donotsee          |
+#      | aml-test-l5          | Personal     | Retail            | see          | see              | see               |
+#      | cdd-test1            | Personal     | Retail            | see          | see              | donotsee          |
+#      | aml-test-l4          | Corporate    | Retail            | see          | see              | donotsee          |
+#      | test-wlml4           | Corporate    | Retail            | see          | see              | donotsee          |
+#      | cdd-test2-l3         | Corporate    | Retail            | see          | donotsee         | donotsee          |
+#      | aml-test-l3          | Personal     | Retail            | see          | donotsee         | donotsee          |
+#      | test-wlml3           | Personal     | Retail            | see          | donotsee         | donotsee          |

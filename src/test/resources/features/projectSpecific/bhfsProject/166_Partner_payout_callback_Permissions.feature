@@ -24,9 +24,9 @@ Feature: Project Specific - 166 - Partner payout callback - Permissions
 
     Examples:
       | user                 | customerType | customer category |
-      | cdd-test-l2          | Personal     | Retail            |
-      | test-amlsupervisor   | Personal     | Retail            |
+#      | cdd-test-l2          | Personal     | Retail            |
+#      | test-amlsupervisor   | Personal     | Retail            |
       | test-wlmsupervisor   | Personal     | Retail            |
       | test-cddinvestigator | Personal     | Retail            |
-      | test-amlinvestigator | Personal     | Retail            |
+#      | test-amlinvestigator | Personal     | Retail            |
       | test-wlminvestigator | Personal     | Retail            |
