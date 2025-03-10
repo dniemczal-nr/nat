@@ -3,7 +3,7 @@
 
 @release_c2.7.0.0
 
-Feature: NetReveal login permission procedure tests per user
+Feature: VMNRUPGRX-4745555 - NetReveal login permission procedure tests per user
 
   Background:
     Given I open NetReveal Environment
