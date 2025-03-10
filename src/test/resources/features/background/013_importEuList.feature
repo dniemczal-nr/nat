@@ -8,12 +8,12 @@ Feature: Watchlist Manager Standard List Rebuild indexes
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
+  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "VM Ad Hoc Lists"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Lists"
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I wait here for: "1" seconds
-    And I click link with title: "List Name: EU list"
+    And I click link with title: "List Name: VM Ad Hoc Lists"
     And I wait here for: "1" seconds
     And I click element by id: "sys_wlm_section_ListData_StdListsys_wlm_button_StdList_Import8_spanicon"
     And I wait here for: "1" seconds
