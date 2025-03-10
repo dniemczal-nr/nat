@@ -186,12 +186,10 @@ public class DatabaseStepDefs {
                 scenarioName, scenarioVariant)).isEqualTo(0);
     }
 
-    @Then("I assert that alert text for scenario name {string} with variant {string} is {string}")
-    public void iAssertThatAlertTextForScenarioNameWithVariantIs(String scenarioName, String scenarioVariant,
-                                                                 String alertText) {
+    @Then("I assert that aml alerts have correct alert text")
+    public void iAssertThatAmlAlertsHaveCorrectAlertText() throws IOException {
         //alert_header table
-        assertThat(databaseDataHandler.getAlertTextForScenarioNameAndVariant(scenarioName, scenarioVariant))
-                .isEqualTo(alertText);
+        databaseDataHandler.compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile();
     }
 
     @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")

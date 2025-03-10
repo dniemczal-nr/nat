@@ -1053,15 +1053,52 @@ public class DatabaseDataHandler {
         }
     }
 
-    public String getAlertTextForScenarioNameAndVariant(String scenarioName, String scenarioVariant) {
-        String firstReason = "%" + scenarioName + "%";
-        String customerSourceRefId =  firstReason + scenarioVariant + "%";
-        String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
-                + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
-                + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
-                + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
-        netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text").get(0);
+    public void compareActualAlertTextWithAlertTextFromAmlDetectionPositiveFile() throws IOException {
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + "AmlDetection_positive.csv");
+
+        for (String[] dataRow : data) {
+            String scenarioName = dataRow[0].replaceAll("\"", "").trim();
+            String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
+            String alertTextExpected = dataRow[2].replaceAll("\"", "").trim();
+            String firstReason = "%" + scenarioName + "%";
+            String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
+                    + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
+                    + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
+                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, "2025-03-04");
+            netRevealDatabase.loadQueryResultSet(query);
+            String alertTextActual;
+            try {
+                alertTextActual  = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text")
+                        .get(0);
+            } catch (IndexOutOfBoundsException e) {
+                alertTextActual = "none";
+            }
+
+            String[] errorMessage = new String[] {
+                    scenarioName,
+                    scenarioVariant,
+                    alertTextActual,
+                    alertTextExpected
+            };
+
+            //Only comparision for exisiting alerts is considered. Alert presence is validated in checking for
+            //validation of alerts method
+            if (!(alertTextExpected.equals(alertTextActual)) && !(alertTextActual.equals("none"))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"scenarioName", "scenarioVariant", "alertTextActual", "alertTextExpected"};
+            simpleSupport = new SimpleSupport();
+            Assert.fail("Alert text is not proper for given scenarios: \n"
+                    + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
+        }
+
+
     }
 
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {

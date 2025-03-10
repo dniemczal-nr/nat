@@ -51,3 +51,7 @@ Feature: Test for AML detection
       | fileName |
       | positive |
       | negative |
+
+    @test2
+    Scenario: Checking if alert were generated with correct texts
+      Then I assert that aml alerts have correct alert text
