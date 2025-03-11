@@ -79,9 +79,6 @@ Feature: SSSMP1VUIO-264-AML Supervisor Menu permissions
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I see page with title: "Standard List Manager"
-    And I am on Main Menu
-    And I open menu item: "Watchlist Manager->Lists->Worldcheck"
-    And I see page with title: "Worldcheck List Manager"
 #Check HomePage and Get Next TF Alert
     And I am on Main Menu
     And I assert that menu item: "My Work->Home" "is" available

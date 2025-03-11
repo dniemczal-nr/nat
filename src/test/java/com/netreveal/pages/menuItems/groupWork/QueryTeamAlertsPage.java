@@ -136,6 +136,11 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//*[@id='SNB_WLM_Query_AlertsSearch__SNB_FOLLOW_UP_FLAG']")
+    private WebElement followUpField;
+
+    @FindBy(xpath = "//*[@id='SNB_WLM_Query_AlertsSearch__SNB_PRIORITY_FLAG']")
+    private WebElement priorityField;
 
     @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
     private WebElement nextResultPage;
@@ -242,6 +247,14 @@ public class QueryTeamAlertsPage extends CommonNetRevealPage<QueryTeamAlertsPage
                     case "Information Requested?":
                         waits.waitForElementVisibility(informationRequestedFlagField);
                         utils.chooseValueFromSelectDropdown(informationRequestedFlagField, value);
+                        break;
+                    case "Follow-up":
+                        waits.waitForElementVisibility(followUpField);
+                        utils.chooseValueFromSelectDropdown(followUpField, value);
+                        break;
+                    case "Priority":
+                        waits.waitForElementVisibility(priorityField);
+                        utils.chooseValueFromSelectDropdown(priorityField, value);
                         break;
                     default:
                         break;
