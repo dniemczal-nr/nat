@@ -1073,7 +1073,7 @@ public class DatabaseDataHandler {
             String alertTextActual;
             try {
                 alertTextActual  = netRevealDatabase.getSingleColumnValuesFromResultSet("alert_text")
-                        .get(0);
+                        .get(0).trim();
             } catch (IndexOutOfBoundsException e) {
                 alertTextActual = "none";
             }
@@ -1097,8 +1097,6 @@ public class DatabaseDataHandler {
             Assert.fail("Alert text is not proper for given scenarios: \n"
                     + simpleSupport.generateReportOfFailures(errorMessages, headerColumns));
         }
-
-
     }
 
     public void getFirstAmlAlertNotVisibleOnUiFromAlertHeaderTable() {

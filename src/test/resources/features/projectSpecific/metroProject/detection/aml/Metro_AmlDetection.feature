@@ -52,6 +52,34 @@ Feature: Test for AML detection
       | positive |
       | negative |
 
-    @test2
-    Scenario: Checking if alert were generated with correct texts
-      Then I assert that aml alerts have correct alert text
+  Scenario: Checking if alert were generated with correct texts
+    Then I assert that aml alerts have correct alert text
+
+  Scenario Outline: Checking alert visibility on the UI mechanism
+    When I am getting first aml alert identifier which is not visible on UI
+    And I update first aml alert identifier to be visible on UI
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search first AML Alert which was previously not on UI on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Reverting alert visibility
+    When I update first aml alert identifier to be invisible on UI
+    And I open NetReveal Environment
+    And I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search first AML Alert which was previously not on UI on All Alerts Page
+    Then I assert that Matching Alerts table is empty on All Alerts Page
+    And I logout
+
+    Examples:
+      | user  |
+      | admin |
