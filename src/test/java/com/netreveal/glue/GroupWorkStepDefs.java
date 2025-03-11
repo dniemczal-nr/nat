@@ -69,9 +69,10 @@ public class GroupWorkStepDefs {
     public void iAmProvidingAndSubmittingASearchCriteriaOnQueryTeam(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         queryTeamAlertsPage = QueryTeamAlertsPage.initQueryTeamAlertsPage();
+        queryTeamAlertsPage.resetResultView();
         queryTeamAlertsPage.fillQueryAlertsFields(list);
         queryTeamAlertsPage.clickSearch();
-        queryTeamAlertsPage.resetResultView();
+
     }
 
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
