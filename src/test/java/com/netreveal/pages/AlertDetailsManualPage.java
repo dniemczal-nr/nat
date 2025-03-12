@@ -264,7 +264,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@class,'previous')]")
     private WebElement previousButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AlertNotification')]/img")
+    @FindBy(xpath = "//span[contains(@id,'SNB_WLM_Query_AlertsSearchResultsSNB_WLM_AlertSearchNotify2_spanicon')]/img")
     private WebElement sendNotificationIcon;
 
     @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
