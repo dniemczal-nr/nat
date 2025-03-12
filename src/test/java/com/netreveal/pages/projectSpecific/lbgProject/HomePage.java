@@ -1,7 +1,6 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
 
 import com.netreveal.pages.CommonNetRevealPage;
-//import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
@@ -9,13 +8,13 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
 
     //button
     @FindBy(xpath = "//*[@id='back']")
-    public static WebElement button_Back;
+    public static WebElement buttonBack;
 
     @FindBy(xpath = "//img[@alt='Refresh']")
     public static WebElement button_Refresh;
 
     @FindBy(xpath = "//span[@class='ab-icon ab-icon-refresh']")
-    public static WebElement button_Refresh1;
+    public static WebElement buttonRefresh1;
 
     @FindBy(xpath = "//span[text()='Get Next Alert']")
     public static WebElement button_Get_Next_Alert;
@@ -52,7 +51,7 @@ public class HomePage extends CommonNetRevealPage<com.netreveal.pages.HomePage> 
         public static WebElement main_menu_My_Work;
 
         @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path']")
-        public static WebElement main_menu_My_Alerts;
+        public static WebElement mainMenuMyAlerts;
 
         @FindBy(xpath = "//*[@id='menu-item_my_work_path_menu-item_my_alerts_path_menu-item_my_activealerts_path']/a")
         public static WebElement main_menu_My_Active_Alerts;

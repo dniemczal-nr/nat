@@ -2,7 +2,6 @@ package com.netreveal.glue.projectSpecific.lbgProject;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import org.codehaus.groovy.ast.stmt.ThrowStatement;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -10,9 +9,6 @@ import org.openqa.selenium.WebElement;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
 //import com.netreveal.pageobjects.HomePage;
 //import com.netreveal.pageobjects.LoginPage;
@@ -26,17 +22,17 @@ import io.cucumber.java.en.When;
 public class Hooks extends Common {
 	@Before
 	public void clear() throws InterruptedException {
-		Constants.case_ID = "";
-		Constants.alert_ID = "";
+		Constants.caseId = "";
+		Constants.alertId = "";
 		Constants.alert_Assigned_To = "";
 		Constants.MinorGroupName = "";
 		Constants.MinorGroupID = "";
-		Constants.NotificationMessage = "";
+		Constants.notificationMessage = "";
 		Constants.TaskDescription = "";
 		Constants.Customers = "";
-		Constants.Accounts = "";
-		Constants.Transactions = "";
-		Constants.CurrentUserRole = "";
+		Constants.accounts = "";
+		Constants.transactions = "";
+		Constants.currentUserRole = "";
 		Constants.CurrentUserName = "";
 		Constants.DisclosureId = "";
 		Constants.logout = "";
@@ -47,10 +43,10 @@ public class Hooks extends Common {
 		Constants.TaxNo = "";
 		Constants.CreatedFrom = "";
 		Constants.CreatedTo = "";
-		Constants.AP_Details = false;
-		Constants.Case_Details = false;
-		Constants.Alert_Details = false;
-		Constants.CreatedDates_Details = false;
+		Constants.apDetails = false;
+		Constants.caseDetails = false;
+		Constants.alertDetails = false;
+		Constants.createdDatesDetails = false;
 		Constants.CounterParties = "";
 
 		Constants.email = "";
@@ -71,7 +67,7 @@ public class Hooks extends Common {
 
 		Constants.MainSubject = "";
 		Constants.OtherCustomer = "";
-		Constants.Number = "";
+		Constants.number = "";
 		Constants.Number1 = "";
 		Constants.RequestDefenceorThresholdVariation = "";
 		Constants.expDate = "";

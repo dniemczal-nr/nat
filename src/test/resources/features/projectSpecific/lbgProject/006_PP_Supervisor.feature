@@ -5,8 +5,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    Then UnLinkCustomerFromAlert "<CustomerID>"
+    Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    Then Unlink customer from Alert "<CustomerID>"
    # Then Logout
 
     Examples: 
@@ -18,7 +18,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    Then Link account to Alert "<AccountNumber>","<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -30,8 +30,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
-    Then UnLinkEmployeeFromAlert "<EmployeeID>"
+    Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
+    Then Unlink employee from Alert "<EmployeeID>"
    # Then Logout
 
     Examples: 
@@ -43,7 +43,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -54,9 +54,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 005_Supervisor_Alert_Link Customer to Current Alert
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -67,13 +67,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 006_Supervisor_Alert_Link Customer(s) to Current Alert (Mass Action)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
     And NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomerByCustomerName "<CUSTOMER_NAME>"
     And SelectThreeCustomerFromSearchResult
     And LinkCustomersToCurrentAlert "<SuccessMessage>"
-    And VerifyLinkedCustomerFromAlert
+    And Verify linked customer from Alert
    # Then Logout
 
     Examples: 
@@ -84,12 +84,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 007_Supervisor_Alert_Link Account(s) to Current Alert
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
     And NavigateToBackOfficeAndAccounts
-    And SearchAccountBySortCode "<Bank_Sort_Code>"
-    And OpenAccount
-    Then LinkAccountsToCurrentAlert
+    And Search Account by Sort Code "<Bank_Sort_Code>"
+    And Open Account
+    Then Link accounts to current alert
    # Then Logout
 
     Examples: 
@@ -100,13 +100,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 008_Supervisor_Alert_Link Associated Partie(s) to Current Alert
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And SelectThreeAssociatedPartyFromSearchResult
     And LinkAssociatedPartyToCurrentAlert "<SuccessMessage>"
-    And VerifyLinkedAssociatedPartyFromAlert
+    And Verify linked associated party from Alert
    # Then Logout
 
     Examples: 
@@ -117,10 +117,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 009_Supervisor_Alert_Unlink Customer
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    Then UnLinkCustomerFromAlert "<CustomerID>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    Then Unlink customer from Alert "<CustomerID>"
    # Then Logout
 
     Examples: 
@@ -131,10 +131,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 010_Supervisor_Alert_Unlink Account
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
-    Then UnLinkAccountFromAlert "<CustomerID>","<AccountNumber>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link account to Alert "<AccountNumber>","<SuccessMessage>"
+    Then Unlink account from Alert "<CustomerID>","<AccountNumber>"
    # Then Logout
 
     Examples: 
@@ -145,10 +145,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 011_Supervisor_Alert_Unlink Employee
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
-    Then UnLinkEmployeeFromAlert "<EmployeeID>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
+    Then Unlink employee from Alert "<EmployeeID>"
    # Then Logout
 
     Examples: 
@@ -159,10 +159,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 012_Supervisor_Alert_Unlink Associated Party
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
-    Then UnLinkAssociatedPartyFromAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    Then Unlink associated party from Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
    # Then Logout
 
     Examples: 
@@ -173,9 +173,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 013_Supervisor_Alert_Add Note
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddNoteToAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add note to Alert
    # Then Logout
 
     Examples: 
@@ -186,9 +186,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 014_Supervisor_Alert_CreateORAdd Associated Party
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
    # Then Logout
 
     Examples: 
@@ -199,12 +199,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 015_Supervisor_Alert_Send Notification
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When SelectThreeAlert "<AlertID>"
-    Then SendNotification "<Name>","<SuccessMessage>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Select three Alerts "<AlertID>"
+    Then Send notification "<Name>","<SuccessMessage>"
     Then Logout
     Given User logs into Netreveal Application PP L1UKUser
-    Then ValidateNotificationSent
+    Then Validate notification sent
    # Then Logout
 
     Examples: 
@@ -216,7 +216,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    Then Link transaction to Alert "<TransactionID>","<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -232,7 +232,7 @@ Feature: Validate the navigations of Netreveal application
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
     And SelectThreeTransaction
     And LinkTransactionToCurrentAlert "<SuccessMessage>"
-    And VerifyLinkedTransactionFromAlert
+    And Verify linked transaction from Alert
    # Then Logout
 
     Examples: 
@@ -244,8 +244,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
-    Then UnLinktransactionFromAlert "<TransactionID>"
+    Then Link transaction to Alert "<TransactionID>","<SuccessMessage>"
+    Then Unlink transaction from Alert "<TransactionID>"
    # Then Logout
 
     Examples: 
@@ -257,8 +257,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
-    Then ChangeRelationshipTypeOfAlertTransaction
+    Then Link transaction to Alert "<TransactionID>","<SuccessMessage>"
+    Then Change relationship type of Alert transaction
    # Then Logout
 
     Examples: 
@@ -269,10 +269,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 020_Supervisor_Alert_Change Relationship Type of Account
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
-    Then ChangeRelationshipTypeOfAlertAccount
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link account to Alert "<AccountNumber>","<SuccessMessage>"
+    Then Change relationship type of Alert account
    # Then Logout
 
     Examples: 
@@ -283,10 +283,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 021_Supervisor_Alert_Make Main Customer
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
-    Then MakeCustomerAsMainCustomer
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link customer to Alert "<CustomerID>","<SuccessMessage>"
+    Then Make customer a main customer
    # Then Logout
 
     Examples: 
@@ -297,10 +297,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 022_Supervisor_Alert_Make Main Employee
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
-    Then MakeEmployeeAsMainCustomer "<SuccessMessage>"
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
+    Then Make employee a main customer "<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -311,9 +311,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 023_Supervisor_Alert_Unlink
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UnlinkAlertFromCase
+    And Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Unlink Alert from case
    # Then Logout
 
     Examples: 
@@ -324,9 +324,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 024_Supervisor_Alert_Add Document
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddAttachmentToAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add attachment to Alert
    # Then Logout
 
     Examples: 
@@ -337,10 +337,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 025_Supervisor_Alert_Remove Document
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    Then SearchAlertByActiveStatus "<CreatedBetween>"
-    When OpenAlert
-    And AddAttachmentToAlert
-    And RemoveAttachmentFromAlert
+    Then Search Alert by active status "<CreatedBetween>"
+    When Open Alert
+    And Add attachment to Alert
+    And Remove attachment from Alert
    # Then Logout
 
     Examples: 
@@ -432,14 +432,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 032_Supervisor_Case_Link Account(s) to New Case (mass action)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    Then LinkAccountsToNewCase "<SuccessMessage>"
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    Then Link accounts to new case "<SuccessMessage>"
     And ValidateAccountDetailsInCase
     # And Logout
 
     Examples: 
-      | UserName     | PassWord  | Branch_Name | SuccessMessage                         |
+      | UserName     | PassWord  | BranchName | SuccessMessage                         |
       | teamleaderuk | Password1 | BRANCH 0012 | CFG-20009 - Workflow action completed. |
 
   @NGTM-10444 @Regression
@@ -466,13 +466,13 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    Then LinkAccountsToCurrentCase
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    Then Link accounts to current case
     # And Logout
 
     Examples: 
-      | UserName     | PassWord  | CreatedBetween | CaseStatus          | Branch_Name |
+      | UserName     | PassWord  | CreatedBetween | CaseStatus          | BranchName |
       | teamleaderuk | Password1 | 01/01/2021     | Under Investigation | BRANCH 0012 |
 
   @NGTM-10486 @Regression
@@ -511,14 +511,14 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 037_Supervisor_Case_Link Account(s) to Existing Case (mass action)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByBranchName "<Branch_Name>"
-    And SelectThreeAccountFromSearchResult
-    Then LinkAccountsToExistingCase "<SuccessMessage>"
+    And Search Account by Branch Name "<BranchName>"
+    And Select three accounts from search result
+    Then Link accounts to existing case "<SuccessMessage>"
     And ValidateAccountDetailsInCase
     # And Logout
 
     Examples: 
-      | UserName     | PassWord  | Branch_Name | SuccessMessage                         |
+      | UserName     | PassWord  | BranchName | SuccessMessage                         |
       | teamleaderuk | Password1 | BRANCH 0012 | CFG-20009 - Workflow action completed. |
 
   @NGTM-10545 @Regression
@@ -838,11 +838,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10074 @Regression
   Scenario Outline: 060_Supervisor_Notification_Create Notification
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     And Logout
     Then User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
     # And Logout
 
     Examples: 
@@ -962,10 +962,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 069_Supervisor_Alert_Link to Existing Case
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertsToExistingCase "<CaseID>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to existing case "<CaseID>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -979,10 +979,10 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -993,8 +993,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 071_Supervisor_Alert_Assign to Me
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Click assign to me and verify "<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -1005,8 +1005,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 072_Supervisor_Alert_Assign
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
     And AssignAlert "<Name>"
    # Then Logout
 
@@ -1067,9 +1067,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 077_Supervisor_AML Alert_Edit Alert
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And EditAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Edit Alert
    # Then Logout
 
     Examples: 
@@ -1080,8 +1080,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 078_Supervisor_AML Alert_Assign to Me
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And ClickAssignToMeAndVerify "<SuccessMessage>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Click assign to me and verify "<SuccessMessage>"
    # Then Logout
 
     Examples: 
@@ -1092,8 +1092,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 079_Supervisor_AML Alert_Assign (Alert Screen)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
     And AssignAlert "<Name>"
    # Then Logout
 
@@ -1105,8 +1105,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 080_Supervisor_AML Alert_Assign (Search Alerts screen)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And SelectThreeAlert "<AlertID>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Select three Alerts "<AlertID>"
     And AssignMyAlerts "<Name>","<AssignedTo>"
     And ValidateAssignedAlerts "<Name>"
    # Then Logout
@@ -1119,8 +1119,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 081_Supervisor_AML Alert_Assign (Alerts list screen)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
-    And SearchMyAlertsByStatus "<AlertStatus>"
-    And SelectOneAlert "<AlertID>"
+    And Search my Alerts by status "<AlertStatus>"
+    And Select one Alert "<AlertID>"
     And AssignMyAlerts "<Name>","<AssignedTo>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
     And ValidateAssignedAlerts "<Name>"
@@ -1134,8 +1134,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 082_Supervisor_AML Alert_Close as non suspicious
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
     And CloseAlertAsNoNSuspicious
    # Then Logout
 
@@ -1147,9 +1147,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 083_Supervisor_AML Alert_Link to New Case
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And LinkAlertToNewCase
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Link Alert to new case
    # Then Logout
 
     Examples: 
@@ -1160,11 +1160,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 084_Supervisor_AML Alert_Link to New Case (mass action)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And SelectThreeAlert "<AlertID>"
-    And LinkAlertToNewCaseMass
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Select three Alerts "<AlertID>"
+    And Link Alert to new case mass
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1175,8 +1175,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 085_Supervisor_AML Alert_Link to Existing Case (My Alerts)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndMyActiveAlert
-    And SearchMyAlertsByStatus "<AlertStatus>"
-    And LinkMyAlertsToExistingCase "<CaseID>"
+    And Search my Alerts by status "<AlertStatus>"
+    And Link my Alert to existing case "<CaseID>"
    # Then Logout
 
     Examples: 
@@ -1187,10 +1187,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 086_Supervisor_AML Alert_Link to Existing Case (Any Alert List)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertsToExistingCase "<CaseID>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to existing case "<CaseID>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1201,11 +1201,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 087_Supervisor_AML Alert_Link to Existing Case (Alert Details)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And LinkAlertToExistingCase "<SuccessMessage>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Link Alert to existing case "<SuccessMessage>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1219,10 +1219,10 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToMyWorkAndMyAlertsAndMyActiveAlert
-    And SearchMyAlertsByStatus "<AlertStatus>"
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search my Alerts by status "<AlertStatus>"
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1236,11 +1236,11 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And LinkAlertToCurrentCase "<SuccessMessage>"
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Link Alert to current case "<SuccessMessage>"
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1255,8 +1255,8 @@ Feature: Validate the navigations of Netreveal application
     And NavigateToBackOfficeAndSubjectsAndCustomers
     And SearchCustomerByCustomerID "<CustomerID>"
     And CreateAlertOnCustomer
-    And MakeCustomerAsMainCustomer
-    And LinkRelatedAlertToCurrentCase
+    And Make customer a main customer
+    And Link related Alert to current case
    # Then Logout
 
     Examples: 
@@ -1270,10 +1270,10 @@ Feature: Validate the navigations of Netreveal application
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And LinkMyAlertToCurrentCase
-    And ValidateLinkedAlertsFromCase
-    And UnlinkAlertFromCurrentAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Link my Alert to current case
+    And Validate linked Alerts from case
+    And Unlink Alert from current Alert
    # Then Logout
 
     Examples: 
@@ -1284,9 +1284,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 092_Supervisor_SM Alert_Unlink
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And UnlinkAlertFromCase
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Unlink Alert from case
    # Then Logout
 
     Examples: 
@@ -1296,11 +1296,11 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10077 @Regression
   Scenario Outline: 093_Create Notifications - Supervisor
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotification "<Name>","<SuccessMessage>"
+    When Click My Notifications
+    And Send notification "<Name>","<SuccessMessage>"
     And Logout
     And User logs into Netreveal Application PP L1UKUser
-    And ValidateNotificationSent
+    And Validate notification sent
    # Then Logout
 
     Examples: 
@@ -1311,12 +1311,12 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 094_AD05_01_Alert Investigation_Triage_TobeInvestigated
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    Then Triage_ToBeInvestigated "<SuccessMessage>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    Then Triage To Be Investigated "<SuccessMessage>"
     # And Logout
 
-    Examples: 
+    Examples:
       | UserName     | PassWord  | CreatedBetween | AlertSource | ActiveInactive | AlertStatus | SuccessMessage                         |
       | teamleaderuk | Password1 | 01/01/2021     |             | Active         | Triage      | CFG-20009 - Workflow action completed. |
 
@@ -1324,13 +1324,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 095_AD05_01_Alert Investigation_Linked_TobeInvestigated
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And UnlinkAlertFromCase
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Unlink Alert from case
     Then VerifyToBeInvestigatedAlertStatus
     # And Logout
 
-    Examples: 
+    Examples:
       | UserName     | PassWord  | CreatedBetween | AlertSource | ActiveInactive | AlertStatus |
       | teamleaderuk | Password1 | 01/01/2021     |             | Active         | Linked      |
 
@@ -1342,7 +1342,7 @@ Feature: Validate the navigations of Netreveal application
     Then VerifyAssignedToForNewAlerts
     # And Logout
 
-    Examples: 
+    Examples:
       | UserName     | PassWord  | Alert_Description        | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau |
       | teamleaderuk | Password1 | Testing Alert Creation 1 | AML - Manual SAR   | United Kingdom |            111111 |     |          |              |             |            |              |          |        |
 
@@ -1354,7 +1354,7 @@ Feature: Validate the navigations of Netreveal application
     Then AssignAlert "<Name>"
     # And Logout
 
-    Examples: 
+    Examples:
       | UserName     | PassWord  | Alert_Description                    | AlertTypeOrSubType | AlertOrgUnit   | ReportingSortCode | E2E | Category | Alert_Reason | Reported_By | Alert_Type | Sub_Category | Due_Date | Bureau | Name           |
       | teamleaderuk | Password1 | Testing Alert Creation  Assign Alert | AML - Manual SAR   | United Kingdom |            111111 |     |          |              |             |            |              |          |        | Team Leader UK |
 
@@ -1362,9 +1362,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 098_AD10_Alert_Eyeballing
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    Then Triage_ToBeInvestigated "<SuccessMessage>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    Then Triage To Be Investigated "<SuccessMessage>"
     And VerifyAssignedToForNewAlerts
     # And Logout
 
@@ -1437,9 +1437,9 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10552 @Regression
   Scenario Outline: 103_Delete Notifications - Supervisor
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotificationTL "<Name>","<SuccessMessage>"
-    And ValidateNotificationSent
+    When Click My Notifications
+    And Send notification TL "<Name>","<SuccessMessage>"
+    And Validate notification sent
     Then DeleteNotification "<SuccessMessage>"
     # And Logout
 
@@ -1450,9 +1450,9 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10644 @Regression
   Scenario Outline: 104_UnDelete Notification - Supervisor
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotificationTL "<Name>","<SuccessMessage>"
-    And ValidateNotificationSent
+    When Click My Notifications
+    And Send notification TL "<Name>","<SuccessMessage>"
+    And Validate notification sent
     And DeleteNotification "<SuccessMessage>"
     Then UnDeleteNotification "<SuccessMessage>"
     # And Logout
@@ -1464,9 +1464,9 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10693 @Regression
   Scenario Outline: 105_Mark as unread - Supervisor
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotificationTL "<Name>","<SuccessMessage>"
-    And ValidateNotificationSent
+    When Click My Notifications
+    And Send notification TL "<Name>","<SuccessMessage>"
+    And Validate notification sent
     And ReadNotification
     Then MarkNotificationAsUnRead
     # And Logout
@@ -1478,9 +1478,9 @@ Feature: Validate the navigations of Netreveal application
   @NGTM-10727 @Regression
   Scenario Outline: 106_Mark as Read - Supervisor
     Given User logs into Netreveal Application"<UserName>"
-    When ClickMyNotifications
-    And SendNotificationTL "<Name>","<SuccessMessage>"
-    And ValidateNotificationSent
+    When Click My Notifications
+    And Send notification TL "<Name>","<SuccessMessage>"
+    And Validate notification sent
     Then ReadNotification
     # And Logout
 
@@ -1505,9 +1505,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 108_Supervisor_Alert_TobeInvestigated
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    Then MoveAlertToToBeInvestigatedState "<SuccessMessage>"
+    And Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    Then Move Alert to To Be Investigated state "<SuccessMessage>"
     # And Logout
 
     Examples: 
@@ -1619,9 +1619,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 117_Supervisor_Alert_Close(Alert QA to Close Non Suspicious)_Negative Script
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    Then CloseAlert
+    And Search Alert by status "<CreatedBetween>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    Then Close Alert
     # And Logout
 
     Examples: 
@@ -1633,7 +1633,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToGroupWorkAndAllCases
     And SeachCaseByStatusAndVerify "<CreatedBetween>","<CaseStatus>"
     And OpenCase
-    And LinkAssociatedPartyToAlertTreeView "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Link associated party to Alert tree view "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     Then ValidateAssociatedPartyInCase
     # And Logout
 
@@ -1688,7 +1688,7 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And OpenAssociatedParty
-    And LinkAssociatedPartyToAlert Other User Summary View
+    And Link associated party to Alert other user summary view
     # And Logout
 
     Examples: 
@@ -1725,9 +1725,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 125_Supervisor_Case_Link Account to a New Case (Single Action)(Account Details page)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToBackOfficeAndAccounts
-    Then SearchAccountByAccountName "<AccountName>"
-    And OpenAccount
-    And LinkAccountsToNewCase To Other Customer Summary Screen
+    Then Search Account by Account Name "<AccountName>"
+    And Open Account
+    And Link accounts to new case to other customer summary screen
     # And Logout
 
     Examples: 
@@ -1739,8 +1739,8 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToBackOfficeAndTransactions
     And SearchTransactionByTransactionDate "<TransactionDate>","<AccountNumber>"
-    And OpenTranscation
-    And LinkTransactionToAlert Other User Summary Screen
+    And Open Transcation
+    And Link transaction to Alert other user summary screen
    # Then Logout
 
     Examples: 
@@ -1753,7 +1753,7 @@ Feature: Validate the navigations of Netreveal application
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And OpenAssociatedParty
-    And LinkAssociatedPartyToAlert Other User Summary View
+    And Link associated party to Alert other user summary view
     # And Logout
 
     Examples: 
@@ -1764,9 +1764,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 128_Supervisor_Link Account(s) to New Alert(Account Details page)
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToBackOfficeAndAccounts
-    Then SearchAccountByAccountName "<AccountName>"
-    And OpenAccount
-    And LinkAccountsToNewAlert To Other Customer Summary Screen
+    Then Search Account by Account Name "<AccountName>"
+    And Open Account
+    And Link accounts to new alert to other customer summary screen
     # And Logout
 
     Examples: 
@@ -1777,9 +1777,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 129_Supervisor_Alert_Link Customer to New Alert  Tree View
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then LinkCustomerToAlertViaTreeView "<CustomerID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Link customer to Alert via tree view "<CustomerID>","<SuccessMessage>"
     # And Logout
 
     Examples: 
@@ -1835,7 +1835,7 @@ Feature: Validate the navigations of Netreveal application
 
     Examples: 
       | UserName     | PassWord  | Channel         | DataSource      | Category | Dimension         | Metric               | Series | GraphType   |
-      | teamleaderuk | Password1 | AML Disclosures | All Disclosures |          | Disclosure Status | Count of Disclosures |        | Chart: Bar  |
+      | teamleaderuk | Password1 | AML Disclosures | All Disclosures |          | Disclosure Status | Count of Disclosures |        | Chart: Barï¿½ |
 
   @LBGAML-23116
   Scenario Outline: Command & Control Reports > Few fields are either truncated or not displayed in full
@@ -1846,4 +1846,4 @@ Feature: Validate the navigations of Netreveal application
 
     Examples: 
       | UserName     | PassWord  | Channel         | DataSource      | Category  | Dimension         | Metric               | Series | GraphType   |
-      | teamleaderuk | Password1 | AML             | Alerts          |AML Alerts | Alert Status      | Count of Alerts      |Sub Type| Chart: Bar  |
+      | teamleaderuk | Password1 | AML             | Alerts          |AML Alerts | Alert Status      | Count of Alerts      |Sub Type| Chart: Barï¿½ |

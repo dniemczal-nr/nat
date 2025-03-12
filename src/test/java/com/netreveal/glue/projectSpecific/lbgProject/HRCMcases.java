@@ -4,8 +4,6 @@ package com.netreveal.glue.projectSpecific.lbgProject;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 //
 //import com.cucumber.listener.Reporter;
@@ -19,12 +17,10 @@ import io.cucumber.java.en.When;
 //import cucumber.api.java.en.When;
 import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 import java.util.List;
 
 import static org.junit.Assert.fail;
@@ -89,7 +85,7 @@ public class HRCMcases extends Common {
 			String[] date = CreatedDates.split("-");*/
 			Element.javaScriptClick(HRCMPage.input_Performed_Between_Today,"Todays's Date");
 			//Element.enterText(HRCMPage.input_Performed_Between_To, "Todays's Date", date[0]);
-			Element.javaScriptClick(AllCasesPage.Serach_btn, "Search");
+			Element.javaScriptClick(AllCasesPage.searchButton, "Search");
 
 			/*List<WebElement> auditResults = driver.findElements(By.xpath("//*[contains(@id, 'listTable')]"));
 			boolean type_found=false;

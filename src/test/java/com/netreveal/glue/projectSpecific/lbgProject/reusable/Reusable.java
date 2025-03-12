@@ -15,18 +15,8 @@ import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-//import com.cucumber.listener.Reporter;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
-import com.netreveal.pages.projectSpecific.lbgProject.*;
-import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 
-//import SeleniumHelper.SeleniumHelper;
-//import SupportLibraries.CRAFT_Report;
-//import SupportLibraries.CRAFT_Report.Status;
-//import commonFunctions.Common;
 
 public class Reusable extends Common{
 	public static void CreateFileIfNotFound()
@@ -55,26 +45,22 @@ public class Reusable extends Common{
 		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
 
 		boolean type_found=false;
-		for(int i=0;i<search_table_rows.size();i++)
-		{
-			String type=search_table_rows.get(i).getText();
+        for (WebElement searchTableRow : search_table_rows) {
+            String type = searchTableRow.getText();
 
 
-				if(type.equals(expectedData))
-				{
-					type_found=true;
-				}
-				else
-				{
-					type_found=false;
-					fail(tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type); //modified by BAE
-					//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
-					break;
-				}
+            if (type.equals(expectedData)) {
+                type_found = true;
+            } else {
+                type_found = false;
+                fail(tablename + " Marked against " + label + ":" + expectedData + " not displayed to the user:Actual:" + type); //modified by BAE
+                //CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " not displayed to the user:Actual:"+type, Status.FAIL);
+                break;
+            }
 
-		}
+        }
 
-		if(type_found==true)
+		if(type_found)
 		{
 			Allure.step(tablename+"Marked against " +label+":"+expectedData+ " successfully displayed to the user"); //modified by BAE
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
@@ -115,27 +101,21 @@ public class Reusable extends Common{
 	public static void VerifySerachResultsInTableIgnoreCase(WebElement table_column,String expectedData,String label,String tablename)
 	{
 		Element.scrolldown();
-		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
+		List<WebElement> search_table_rows = table_column.findElements(By.tagName("tr"));
 		
 		boolean type_found=false;
-		for(int i=0;i<search_table_rows.size();i++)
-		{
-			String type=search_table_rows.get(i).getText();
-			
-				
-				if(type.equalsIgnoreCase(expectedData))
-				{
-					type_found=true;
-				}
-				else
-				{
-					type_found=false;
-					break;
-				}
-			
-		}
+        for (WebElement searchTableRow : search_table_rows) {
+            String type = searchTableRow.getText();
+            if (type.equalsIgnoreCase(expectedData)) {
+                type_found = true;
+            } else {
+                type_found = false;
+                break;
+            }
 
-		if(type_found==true)
+        }
+
+		if(type_found)
 		{
 			Allure.step(tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user"); //modified by BAE
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against " +label+":"+expectedData+ " successfully displayed to the user", Status.PASS);
@@ -150,8 +130,7 @@ public class Reusable extends Common{
 	public static void VerifyDatesInSerachResultsTable(WebElement table_column,String expectedData,String label,String tablename) throws ParseException
 	{
 		SimpleDateFormat format=new SimpleDateFormat("dd/MM/yyyy");
-		String CreatedDates=expectedData;
-		String date[]=CreatedDates.split("-");
+        String[] date = expectedData.split("-");
 		Date from_date=format.parse(date[0]);
 		Date to_date=null;
 		if(date.length==2)
@@ -171,34 +150,30 @@ public class Reusable extends Common{
 		List<WebElement> search_table_rows=table_column.findElements(By.tagName("tr"));
 
 		boolean date_found=false;
-		for(int i=0;i<search_table_rows.size();i++)
-		{
-			String tabledate=search_table_rows.get(i).getText();
-			Date created_date=format.parse(tabledate);
-			System.out.println(created_date);
-			System.out.println(from_date+" "+to_date);
-				
-			if(created_date.compareTo(from_date)>= 0 && created_date.compareTo(to_date)<=0)
-				{
-					date_found=true;
-				}
-				else
-				{
-					date_found=false;
-					break;
-				}
-			
-		}
+        for (WebElement searchTableRow : search_table_rows) {
+            String tabledate = searchTableRow.getText();
+            Date created_date = format.parse(tabledate);
+            System.out.println(created_date);
+            System.out.println(from_date + " " + to_date);
 
-		if(date_found==true)
+            if (created_date.compareTo(from_date) >= 0 && created_date.compareTo(to_date) <= 0) {
+                date_found = true;
+            } else {
+                date_found = false;
+                break;
+            }
+
+        }
+
+		if(date_found)
 		{
-			Allure.step(tablename+" Marked against  Created Between:"+CreatedDates+ " successfully displayed to the user"); //modified by BAE
+			Allure.step(tablename+" Marked against  Created Between:"+ expectedData + " successfully displayed to the user"); //modified by BAE
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked against  Created Between:"+CreatedDates+ " successfully displayed to the user", Status.PASS);
 			//Customers marked against chosen Tax Number successfully displayed to the user
 		}
 		else
 		{
-			fail(tablename+" Marked againstCreated Between:"+CreatedDates+ " not displayed to the user"); //modified by BAE
+			fail(tablename+" Marked againstCreated Between:"+ expectedData + " not displayed to the user"); //modified by BAE
 			//CRAFT_Report.LogInfo("Verify Search Result", tablename+" Marked againstCreated Between:"+CreatedDates+ " not displayed to the user", Status.FAIL);
 		}
 	}

@@ -17,10 +17,8 @@ import org.openqa.selenium.WebElement;
 //import cucumber.api.java.en.Then;
 //import cucumber.api.java.en.When;
 
-import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -32,35 +30,35 @@ public class NotificationComponents {
 	
 	@When("^DeleteNotification \"([^\\\"]*)\"$")
 	public void DeleteNotification(String SuccessMessage){
-        Element.click(NotificationPage.imgbutton_My_Notification, "My Notifications ");
-        Constants.NotificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
-        Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.NotificationMessage);
+        Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
+        Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
+        Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
         Element.click(NotificationPage.button_DeleteCurrent, "Click delete button");
-        Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+        Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
         Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
         //need to verify notification appears in deleted items.
         }
 
 	@When("^PermanetlyDeleteNotification \"([^\\\"]*)\"$")
 	public void PermanetlyDeleteNotification(String SuccessMessage){
-		Element.click(NotificationPage.imgbutton_My_Notification, "My Notifications ");
+		Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
 		Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
-		Constants.NotificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
-		Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.NotificationMessage);
+		Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
+		Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
 		Element.click(NotificationPage.button_DeletePerm, "delete Permentely");
-		Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+		Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
 
 	}
 
 	
 	@When("^UnDeleteNotification \"([^\\\"]*)\"$")
 	public void UnDeleteNotification(String SuccessMessage){
-        Element.click(NotificationPage.imgbutton_My_Notification, "My Notifications ");
+        Element.click(NotificationPage.imgButtonMyNotifications, "My Notifications ");
         Element.click(NotificationPage.button_DeletedItems, "Go to deleted items");
-        Constants.NotificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
-        Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.NotificationMessage);
+        Constants.notificationMessage =Element.getText(NotificationPage.table_cell_NotificationText);
+        Element.click(NotificationPage.table_cell_NotificationText, "Notification " + Constants.notificationMessage);
         Element.click(NotificationPage.button_UnDeleteCurrent, "Undelete Current Notification");
-        Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+        Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
         Element.click(NotificationPage.button_Inbox, "Click on Inbox");
         //need to verify undeleted notification appears in inbox.
  }
@@ -75,7 +73,7 @@ public class NotificationComponents {
 		{
 			String text=notifilation_texts.get(i).getText();
 			
-			if(Constants.NotificationMessage.equals(text))
+			if(Constants.notificationMessage.equals(text))
 			{
 				Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
 				notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);
@@ -107,7 +105,7 @@ public class NotificationComponents {
 		{
 			String text=notifilation_texts.get(i).getText();
 			
-			if(Constants.NotificationMessage.equals(text))
+			if(Constants.notificationMessage.equals(text))
 			{
 				Element.javaScriptClickWebElement(notifilation_texts.get(i), "Notification text:"+text);
 				notifilation_Status=Element.GetListOfAllElements(NotificationPage.table_cell_Status);

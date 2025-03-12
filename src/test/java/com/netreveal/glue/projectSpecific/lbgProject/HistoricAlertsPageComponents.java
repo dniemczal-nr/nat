@@ -22,12 +22,10 @@ import static org.junit.Assert.fail;
 //import cucumber.api.java.en.When;
 
 //import gherkin.lexer.Hi;
-import groovy.util.IFileNameFinder;
 
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -50,7 +48,6 @@ import java.io.IOException;
 import java.text.DateFormat;
 
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -234,16 +231,16 @@ public class HistoricAlertsPageComponents extends Common {
 		WebDriverWait wait = new WebDriverWait(driver, (60));
 		wait.until(
 				ExpectedConditions.visibilityOfAllElementsLocatedBy(HistoricAlertsPage.tablesearchforHA_Cell_AlertID));
-		Constants.alert_ID = Element.getText(HistoricAlertsPage.tablesearchforHA_Cell_AlertID);
+		Constants.alertId = Element.getText(HistoricAlertsPage.tablesearchforHA_Cell_AlertID);
 		Element.scrolldown();
-		Element.click(HistoricAlertsPage.tablesearchforHA_Cell_AlertID, "Alert ID " + Constants.alert_ID);
+		Element.click(HistoricAlertsPage.tablesearchforHA_Cell_AlertID, "Alert ID " + Constants.alertId);
 
 	}
 
 	@Then("^verify link arrow not displayed for alerts$")
 	public void verify_link_arrow_not_displayed_for_alerts() throws InterruptedException {
 
-		boolean w1 = Element.IsDisplayed(AllAlertsPage.btn_Link_To_Current_Case);
+		boolean w1 = Element.IsDisplayed(AllAlertsPage.buttonLinkToCurrentCase);
 		System.out.println(w1);
 		if (w1 == false) {
 			Allure.step("Link arrow not displayed to the user");
@@ -1892,7 +1889,7 @@ public void verifydisclosurecodeandsubmissionandelmerinteridvaluesinhistoricaler
 @Then("^Previous Status \"([^\"]*)\"$")
 public void previous_Status(String PreviousStatus) throws Throwable {
 	String text = Element.getText(AllCasesPage.table_cell_Case_number);
-	  if (!text.equalsIgnoreCase(Constants.case_ID)) {
+	  if (!text.equalsIgnoreCase(Constants.caseId)) {
 		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
 	}
   String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousStatus);
@@ -1902,7 +1899,7 @@ assertEquals(PreviousStatus, previousStatus);
 @Then("^PreviousPrevious Status \"([^\"]*)\"$")
 public void previousprevious_Status(String PreviousStatus) throws Throwable {
 	  String text = Element.getText(AllCasesPage.table_cell_Case_number);
-	  if (!text.equalsIgnoreCase(Constants.case_ID)) {
+	  if (!text.equalsIgnoreCase(Constants.caseId)) {
 		Element.click(AllCasesPage.label_Sort_CaseNumber, "CaseNumberSort");
 	}
   String previousStatus= Element.getText(ReportBuilderPage.table_cell_PreviousPreviousStatus);

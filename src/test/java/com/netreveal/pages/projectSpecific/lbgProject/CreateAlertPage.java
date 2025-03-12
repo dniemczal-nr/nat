@@ -2,7 +2,6 @@ package com.netreveal.pages.projectSpecific.lbgProject;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
-import org.openqa.selenium.By;
 
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
@@ -12,7 +11,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 
 
 		@FindBy(name = "ALERT_TEXT")
-		public static WebElement textarea_Alert_Description;
+		public static WebElement textAreaAlertDescription;
 
 		//input box objects
 		@FindBy(name = "ALERT_SCORE")
@@ -25,7 +24,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement input_Reporting_Sort_Code1;
 
 		@FindBy(name = "LBG_REPORTING_SORT_CODE")
-		public static WebElement input_Reporting_Sort_Code2;
+		public static WebElement inputReportingSortCode2;
 
 		@FindBy(name = "FILE_URL")
 		public static WebElement input_File_URL;
@@ -35,7 +34,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 
 		//Drop Down objects
 		@FindBy(name = "DOMAIN_ID")
-		public static WebElement dropdown_TypeORSubType;
+		public static WebElement dropdownTypeOrSubType;
 
 		@FindBy(name = "ORGUNIT_ID")
 		public static WebElement dropdown_orgnization_unit;
@@ -44,10 +43,10 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement dropdown_group_ID;
 
 		@FindBy(name = "AL_DOM_REP_REASON_CODE_PARENT")
-		public static WebElement dropdown_Alert_category;
+		public static WebElement dropdownAlertCategory;
 
 		@FindBy(name = "AL_DOM_REP_REASON_CODE")
-		public static WebElement dropdown_Sub_Category;
+		public static WebElement dropdownSubCategory;
 
 		@FindBy(name = "REASON_CODE")
 		public static WebElement dropdown_Alert_Reason;
@@ -56,7 +55,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement dropdown_Reporting_Sort_Code_Results;
 
 		@FindBy(name = "ALERT_TYPE")
-		public static WebElement dropdown_Alert_Type;
+		public static WebElement dropdownAlertType;
 
 		@FindBy(xpath = "//select[contains(@id,'CONSENT')]")
 		public static WebElement dropdown_Consent;
@@ -66,10 +65,10 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 
 		//button
 		@FindBy(id = "Continue_spanicon")
-		public static WebElement btn_continue;
+		public static WebElement buttonContinue;
 
 		@FindBy(id = "Save_spanicon")
-		public static WebElement btn_Save;
+		public static WebElement buttonSave;
 
 		@FindBy(xpath = "//div[contains(@id,'ReportingSortCode')]//span")
 		public static WebElement button_Reporting_Sort_Code;
@@ -84,7 +83,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement btn_CreateAlertHomePage;
 
 		@FindBy(xpath = "//a[@title='Create New Alert' and @class='menuClickPoint']")
-		public static WebElement btn_QuickCreateAlertHomePage;
+		public static WebElement buttonQuickCreateAlertHomePage;
 
 		@FindBy(xpath = "//span[contains(@id,'CreateAlert') and text()='AML - Manual SAR']")
 		public static WebElement btn_QuickCreateManualSARAlert;
@@ -97,7 +96,7 @@ public class CreateAlertPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement label_WorkFlow_Step_Count;
 
 		@FindBy(className = "success")
-		public static WebElement label_success;
+		public static WebElement labelSuccess;
 
 		@FindBy(xpath = "/html/body/header/nav/div[1]/h1")
 		public static WebElement label_header;

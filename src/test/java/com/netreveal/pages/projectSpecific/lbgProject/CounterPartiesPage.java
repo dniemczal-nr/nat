@@ -3,14 +3,12 @@ package com.netreveal.pages.projectSpecific.lbgProject;
 //import commonFunctions.Common;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
-import org.openqa.selenium.By;
-import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 public class CounterPartiesPage extends CommonNetRevealPage<HomePage> {
     //SearchPage
         @FindBy(xpath = "//input[contains(@id,'SearchCounterparties')]")
-        public static WebElement input_Counterparty_ID;
+        public static WebElement inputCounterpartyId;
 
         @FindBy(id = "LBG_EIM_SearchCounterparties__EIM_Counterparty_Name_1")
         public static WebElement input_Counterparty_Name;
@@ -43,7 +41,7 @@ public class CounterPartiesPage extends CommonNetRevealPage<HomePage> {
         public static WebElement tab_subject;
 
         @FindBy(xpath = "//a[text()='Alerts']")
-        public static WebElement tab_Alert;
+        public static WebElement tabAlert;
 
         @FindBy(xpath = "//img[@alt='Link Counterparty']")
         public static WebElement img_linkCounterParty;
@@ -67,7 +65,7 @@ public class CounterPartiesPage extends CommonNetRevealPage<HomePage> {
         public static WebElement btn_back;
 
         @FindBy(xpath = "//a[@title='Create an Alert on this counterparty']")
-        public static WebElement btn_CreateAlertOnCounterparty;
+        public static WebElement buttonCreateAlertOnCounterparty;
 
         @FindBy(id = "EIM__CounterpartyDetails_Subjectstab")
         public static WebElement subjectTabCP;

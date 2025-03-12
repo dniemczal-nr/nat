@@ -12,9 +12,6 @@ import com.netreveal.glue.projectSpecific.lbgProject.reusable.Constants;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.Element;
 
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
-
 
 
 public class LoginStepDefs extends Common {
@@ -27,7 +24,8 @@ public class LoginStepDefs extends Common {
 
 	@Given("^User logs into Netreveal Application PP L1UKUser$")
 	public void user_logs_into_Netreveal_Application_PP_L1UKUser() throws Throwable {
-        Constants.CurrentUserRole = "InvestigatorL1UK";
+		String role = "InvestigatorL1UK";
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -51,7 +49,8 @@ public class LoginStepDefs extends Common {
 
 	@Given("^User logs into Netreveal Application PP L2UKUser$")
 	public void user_logs_into_Netreveal_Application_PP_L2UKUser() throws Throwable {
-        Constants.CurrentUserRole = "InvestigatorL2UK";
+		String role = "InvestigatorL2UK";
+		Constants.currentUserRole = role;
 		Constants.CurrentUserName = "L2 Investigator UK";
 		driver = getDriver();
 		url = property.getProperty("URL");
@@ -78,7 +77,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_SupervisorUKUser() throws Throwable {
 
 		String role = "SupervisorUK";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -105,7 +104,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_TechOpsManagerUKUser() throws Throwable {
 
 		String role = "FrontLineManagerUK";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		Constants.CurrentUserName = "Tech Ops UK";
 		driver = getDriver();
 		url = property.getProperty("URL");
@@ -133,7 +132,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_QACheckUKUser() throws Throwable {
 
 		String role = "QualityCheckingUK";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -161,7 +160,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_AdminUserName() throws Throwable {
 
 		String role = "Admin";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -189,7 +188,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_HRCM() throws Throwable {
 
 		String role = "HRCM";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -221,7 +220,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application PP ReadOnlyUKUserName$")
 	public void user_logs_into_Netreveal_Application_PP_ReadOnlyUKUserName() throws Throwable {
 		String role = "ReadOnlyUK";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -249,7 +248,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_TeamMangerUKUserName() throws Throwable {
 
 		String role = "TeamManagerUK";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -277,7 +276,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application PP ReadOnlyAddNoteUserName$")
 	public void user_logs_into_Netreveal_Application_PP_ReadOnlyAddNoteUserName() throws Throwable {
 		String role = "ReadOnlyAddNote";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 
@@ -303,7 +302,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_Consent_L1UKUser() throws Throwable {
 
 		String role = "ConsentL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -332,7 +331,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application PP Consent L2UKUser$")
 	public void user_logs_into_Netreveal_Application_PP_Consent_L2UKUser() throws Throwable {
 		String role = "l2invconsents l2invconsents";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -362,7 +361,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_PP_Consent_TLUKUser() throws Throwable {
 
 		String role = "ConsentTL";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -388,7 +387,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application PP Consent TMUKUser$")
 	public void user_logs_into_Netreveal_Application_PP_Consent_TMUKUser() throws Throwable {
 		String role = "ConsentTM";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -416,7 +415,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_CBL1User() throws Throwable {
 
 		String role = "CBL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -443,7 +442,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application CBL1CNL1User$")
 	public void user_logs_into_Netreveal_Application_CBL1CNL1User() throws Throwable {
 		String role = "CBL1CNL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -470,7 +469,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application CBL1CNL2User$")
 	public void user_logs_into_Netreveal_Application_CBL1CNL2User() throws Throwable {
 		String role = "CBL1CNL2";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -497,7 +496,7 @@ public class LoginStepDefs extends Common {
 	public void user_logs_into_Netreveal_Application_CBL2User() throws Throwable {
 
 		String role = "CBL2";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -524,7 +523,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application CBL2CNL1User$")
 	public void user_logs_into_Netreveal_Application_CBL2CNL1User() throws Throwable {
 		String role = "CBL2CNL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -550,7 +549,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application CBL2CNL2User$")
 	public void user_logs_into_Netreveal_Application_CBL2CNL2User() throws Throwable {
 		String role = "CBL2CNL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -576,7 +575,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application CNL1User$")
 	public void user_logs_into_Netreveal_Application_CNL1User() throws Throwable {
 		String role = "CNL1";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
 		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
@@ -593,7 +592,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application lbgdev User$")
 	public void user_logs_into_Netreveal_Application_lbgdev_User() throws Throwable {
 		String role = "lbgdev";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		Constants.CurrentUserName = "LBG Developer";
 		driver = getDriver();
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -619,7 +618,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application hrcmukhybrid User$")
 	public void user_logs_into_Netreveal_Application_hrcmukhybrid_User() throws Throwable {
 		String role = "";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		driver = getDriver();
 		url = property.getProperty("URL");
 		driver.manage().timeouts().pageLoadTimeout(20, TimeUnit.SECONDS);// Webpage
@@ -643,7 +642,7 @@ public class LoginStepDefs extends Common {
 	@Given("^User logs into Netreveal Application lbgbasichybrid User$")
 	public void user_logs_into_Netreveal_Application_lbgbasichybrid_User() throws Throwable {
 		String role = "lbgbasichybrid";
-		Constants.CurrentUserRole = role;
+		Constants.currentUserRole = role;
 		Constants.CurrentUserName = "LBG Basic Hybrid";
 		driver = getDriver();
 		url = property.getProperty("URL");
@@ -704,39 +703,39 @@ public class LoginStepDefs extends Common {
 
 			switch (UserName) {
 			case "teamleaderuk":
-				Constants.CurrentUserRole = "SupervisorUK";
+				Constants.currentUserRole = "SupervisorUK";
 				Constants.CurrentUserName = "Team Leader UK";
 				break;
 			case "l2investigatoruk":
-				Constants.CurrentUserRole = "InvestigatorL2UK";
+				Constants.currentUserRole = "InvestigatorL2UK";
 				Constants.CurrentUserName = "L2 Investigator UK";
 				break;
 			case "l1investigatoruk":
-				Constants.CurrentUserRole = "InvestigatorL1UK";
+				Constants.currentUserRole = "InvestigatorL1UK";
 				Constants.CurrentUserName = "L1 Investigator UK";
 				break;
 			case "qauk":
-				Constants.CurrentUserRole = "QAUK";
+				Constants.currentUserRole = "QAUK";
 				Constants.CurrentUserName = "QAUK";
 				break;
 			case "l2invconsents":
-				Constants.CurrentUserRole = "l2invconsents";
+				Constants.currentUserRole = "l2invconsents";
 				Constants.CurrentUserName = "l2invconsents l2invconsents";
 				break;
 			case "L2investigatorfmuk":
-				Constants.CurrentUserRole = "L2 FM Investigator";
+				Constants.currentUserRole = "L2 FM Investigator";
 				Constants.CurrentUserName = "L2 FM Investigator";				
 				break;
 			case "Techopsuk":
-				Constants.CurrentUserRole = "Tech Ops UK";
+				Constants.currentUserRole = "Tech Ops UK";
 				Constants.CurrentUserName = "Tech Ops UK";
 				break;
 			case "l2investigatorplusl2cb":
-				Constants.CurrentUserRole = "l2investigatorplusl2cb l2investigatorplusl2cb";
+				Constants.currentUserRole = "l2investigatorplusl2cb l2investigatorplusl2cb";
 				Constants.CurrentUserName = "l2investigatorplusl2cb l2investigatorplusl2cb";
 				break;
 			case "l2investigatoris":
-				Constants.CurrentUserRole = "L2 Investigator IS";
+				Constants.currentUserRole = "L2 Investigator IS";
 				Constants.CurrentUserName = "L2 Investigator IS";		
 			}
 	}

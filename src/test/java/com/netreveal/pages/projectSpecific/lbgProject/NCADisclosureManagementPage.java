@@ -1,8 +1,6 @@
 package com.netreveal.pages.projectSpecific.lbgProject;
-
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.HomePage;
-//import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.WebElement;
 
@@ -113,7 +111,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement input_comment;
 
     @FindBy(xpath = "//textarea[@name='COMMENT']")
-    public static WebElement text_comment;
+    public static WebElement textComment;
 
     @FindBy(xpath = "//button[text()='Done']")
     public static WebElement btn_Done;
@@ -131,7 +129,7 @@ public class NCADisclosureManagementPage extends CommonNetRevealPage<HomePage> {
     public static WebElement btn_Cancel;
 
     @FindBy(xpath = "//span[text()='Save']")
-    public static WebElement btn_Save;
+    public static WebElement buttonSave;
 
     @FindBy(xpath = "//span[text()='Resume NCA Status Request']")
     public static WebElement btn_ResumeNCAStatusRequest;

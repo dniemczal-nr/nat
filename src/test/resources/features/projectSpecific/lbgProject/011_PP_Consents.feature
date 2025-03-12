@@ -5,7 +5,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>" 
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -17,7 +17,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -29,7 +29,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -41,7 +41,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -53,7 +53,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -65,7 +65,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>" 
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -77,7 +77,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"  
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -89,7 +89,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L1UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -101,7 +101,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -113,7 +113,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -125,7 +125,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"    
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -137,7 +137,7 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>","<Consent>"
-    And UpdateConsent "<Reason>"
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -149,37 +149,37 @@ Feature: Validate the navigations of Netreveal application
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     Then CreateAlertAndVerify "<Alert_Description>","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    When ClickKeyAction "<AlertKeyAction>"
-    And SelectGroupAndMatchingUser "<Group>","<MatchingUser>"
+    When Click key action "<AlertKeyAction>"
+    And Select group and matching user "<Group>","<MatchingUser>"
     And Logout
     Given User logs into Netreveal Application"<UserName2>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertIDCaseIDAndAlertType "<AlertTypeOrSubType>"
-    And SearchAlertByAlertID ""
-    And OpenAlert
-    And ClickKeyAction "Close as Non Suspicious"
+    And Search Alert by Alert ID, CaseID and Alert type "<AlertTypeOrSubType>"
+    And Search Alert by Alert ID ""
+    And Open Alert
+    And Click key action "Close as Non Suspicious"
     And Fill the mandatory action comment fields and click on save "Already Investigated", "Close as Non Suspicious", ""
-    And NavigateToAlertDetails
+    And Navigate to Alert details
     And Logout
     Given User logs into Netreveal Application"<UserName3>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertIDCaseIDAndAlertType "<AlertTypeOrSubType>"
-    And SearchAlertByAlertID ""
-    And OpenAlert
-    And ClickKeyAction "QA Review"
+    And Search Alert by Alert ID, CaseID and Alert type "<AlertTypeOrSubType>"
+    And Search Alert by Alert ID ""
+    And Open Alert
+    And Click key action "QA Review"
     And Fill the mandatory action comment fields and click on save "Selected for QA Review", "QA Review", ""
-    And NavigateToAlertDetails
+    And Navigate to Alert details
     Then Verify whether "Alert QA: Key Actions" is present
     And Verify whether "Close" is present
-    When ClickKeyAction "Reopen"
+    When Click key action "Reopen"
     And Fill the mandatory action comment fields and click on save "Additional Information Received", "Reopen", ""
     Then Verify whether "Triage: Key Actions" is present
     And Logout
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""
-    And OpenAlert    
-    And UpdateConsent "<Reason>"
+    And Search Alert by Alert ID ""
+    And Open Alert    
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -190,9 +190,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC30_Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent to Not a Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -203,9 +203,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC31_Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent-Pre Event to Not a Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -216,9 +216,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC32_Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent-Pre Event to Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     Then Logout
 
     Examples: 
@@ -229,11 +229,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC33_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent to Consent-Pre Event when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -244,11 +244,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC34_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent to Not a Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -259,11 +259,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC35-Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent-Pre Event to Not a Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -274,11 +274,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC36_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent-Pre Event to Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -289,11 +289,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC37_Verify Consent User is able to update an Alert of type  AML - Suspicious Activity from Not a Consent to Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -304,11 +304,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC38_Verify Consent User is able to update an Alert of type  AML - Suspicious Activity from Not a Consent to Consent- Pre Event when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -319,11 +319,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC39_Verify Consent User is able to update an Alert of type  AML - Manual SAR from Not a Consent to Consent when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -334,11 +334,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC40_Verify Consent User is able to update an Alert of type  AML - Manual SAR from Not a Consent to Consent-Pre Event when Alert Status=Triage
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -349,11 +349,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC41-Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent to Consent-Pre Event when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -364,11 +364,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC42-Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent to Not a Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -379,11 +379,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC43-Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent-Pre Event to Not a Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -394,11 +394,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC44-Verify Consent User is able to update an Alert of type AML - Suspicious Activity from Consent-Pre Event to Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -409,11 +409,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC45-Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent to Consent-Pre Event when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -424,11 +424,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC46_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent to Not a Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -439,11 +439,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC47_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent-Pre Event to Not a Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -454,11 +454,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC048_Verify Consent User is able to update an Alert of type AML - Manual SAR from Consent-Pre Event to Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -470,11 +470,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC049_Verify Consent User is able to update an Alert of type  AML - Suspicious Activity from Not a Consent to Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -485,11 +485,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC050_Verify Consent User is able to update an Alert of type  AML - Suspicious Activity from Not a Consent to Consent- Pre Event when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -500,11 +500,11 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC051_Verify Consent User is able to update an Alert of type AML - Manual SAR from Not a Consent to Consent when Alert Status=To Be Investigated
     Given User logs into Netreveal Application PP Consent TMUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And UpdateConsent "<Reason>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Update consent "<Reason>"
     And NavigateToGroupWorkAndAllAlertsAndConsentAlertsDashboard
-    And VerifyConsentAlertDashboard
+    And Verify consent Alert dashboard
     Then Logout
 
     Examples: 
@@ -684,9 +684,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC41-TMENDURE-16450-Add note to Non-consent Inactive Alert for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -698,9 +698,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC40-TMENDURE-16450-Add note to Non-consent Inactive Alert for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -712,9 +712,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC39-TMENDURE-16450-Add note to Non-consent Inactive Alert for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -726,9 +726,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC38-TMENDURE-16450-Add note to Non-consent Inactive Alert for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -740,9 +740,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC37-TMENDURE-16450-Add note to Non-consent Inactive Alert for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -754,9 +754,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC36-TMENDURE-16450-Add note to Non-consent Inactive Alert for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -768,9 +768,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC34-TMENDURE-16450-Add note to Non-consent Active Alert for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -782,9 +782,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC33-TMENDURE-16450-Add note to Non-consent Active Alert for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -796,9 +796,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC32-TMENDURE-16450-Add note to Non-consent Active Alert for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -810,9 +810,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC31-TMENDURE-16450-Add note to Non-consent Active Alert for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -824,9 +824,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC30-TMENDURE-16450-Add note to Non-consent Active Alert for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -838,9 +838,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC29-TMENDURE-16450-Add note to Non-consent Active Alert for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1020,9 +1020,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC13-TMENDURE-16450-Add note to Consent Inactive Alert for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1034,9 +1034,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC12-TMENDURE-16450-Add note to Consent Inactive Alert for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1048,9 +1048,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC11-TMENDURE-16450-Add note to Consent Inactive Alert for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1062,9 +1062,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC10-TMENDURE-16450-Add note to Consent Inactive Alert for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1076,9 +1076,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC09-TMENDURE-16450-Add note to Consent Inactive Alert for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1090,9 +1090,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC08-TMENDURE-16450-Add note to Consent Inactive Alert for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1104,9 +1104,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC06-TMENDURE-16450-Add note to Consent Active Alert for QA user
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1118,9 +1118,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC05-TMENDURE-16450-Add note to Consent Active Alert for TechOps user
     Given User logs into Netreveal Application PP TechOpsManagerUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1132,9 +1132,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC04-TMENDURE-16450-Add note to Consent Active Alert for TM user
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1146,9 +1146,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC03-TMENDURE-16450-Add note to Consent Active Alert for TL user
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1160,9 +1160,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC02-TMENDURE-16450-Add note to Consent Active Alert for L2 user
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1174,9 +1174,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC01-TMENDURE-16450-Add note to Consent Active Alert for L1 user
     Given User logs into Netreveal Application PP L1UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1204,9 +1204,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC48-TMENDURE-15118-QA user with Alerts status Linked DAML Reported add note
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1218,9 +1218,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC47-TMENDURE-15118-QA user with Alert status Linked Closed add note
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1232,9 +1232,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC46-TMENDURE-15118-QA user with Alerts status Linked DAML Reported add document
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1246,9 +1246,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC45-TMENDURE-15118-QA user with Alert status Linked Closed add document
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1260,9 +1260,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC44-TMENDURE-15118-QA user with Alerts status active add note
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1274,9 +1274,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC43-TMENDURE-15118-QA user with Alert status active add document
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1347,9 +1347,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC36-TMENDURE-15118-TM user with Alerts status Linked DAML Reported add document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1361,9 +1361,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC35-TMENDURE-15118-TM user with Alert status Linked Closed add document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1375,9 +1375,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC34-TMENDURE-15118-TM user with Alerts status active add note
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1389,9 +1389,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC33-TMENDURE-15118-TM user with Alert status active add document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1447,9 +1447,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC26-TMENDURE-15118-TL user with Alerts status Linked DAML Reported add document
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1461,9 +1461,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC25-TMENDURE-15118-TL user with Alert status Linked Closed add document
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1503,9 +1503,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC22-TMENDURE-15118-Consent Inactive Alert TL UK Add Note
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1517,9 +1517,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC21-TMENDURE-15118-Consent Inactive Alert TL UK Add Document
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1559,9 +1559,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC18-TMENDURE-15118-Consent TL UK Add Note
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1573,9 +1573,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC17-TMENDURE-15118-Consent TL UK Add Document
     Given User logs into Netreveal Application PP Consent TLUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1616,9 +1616,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC10-TMENDURE-15118-L2 user with Alerts status Linked DAML Reported add document
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1630,9 +1630,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC09-TMENDURE-15118-L2 user with Alert status Linked Closed add document
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1672,9 +1672,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC06-TMENDURE-15118-Consent L2 Inactive Alert UK Add Note
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddNoteToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add note to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1686,9 +1686,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC05-TMENDURE-15118-Consent L2 Inactive Alert UK Add Document
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And AddAttachmentToAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Add attachment to Alert
     And VerifyAuditLogHistory1"<Action>"
     Then Logout
 
@@ -1731,9 +1731,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCaseConsent
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1748,9 +1748,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCase
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1765,9 +1765,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCase
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1782,9 +1782,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCaseConsent
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1799,9 +1799,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCase
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1816,9 +1816,9 @@ Feature: Validate the navigations of Netreveal application
     And SearchCaseByTypeOrSubTypeAndStatus "<CreatedBetween>","<TypeSubType>","<CaseStatus>","<Active>"
     And OpenCase
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And LinkAlertToCurrentCase "<SuccessMessage>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Link Alert to current case "<SuccessMessage>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1831,9 +1831,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC68_Add a case of Case Type =AML-Suspicious Activity to an Alert with no Consent through Link to Existing Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And LinkMyAlertsToExistingCaseConsent "<CaseID>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Link my Alerts to existing case consent "<CaseID>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1846,9 +1846,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC67_Add a case of Case Type =AML-Suspicious Activity to an Alert with Consent=Consent -Pre Event through Link to Existing Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkMyAlertsToExistingCaseConsent "<CaseID>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link my Alerts to existing case consent "<CaseID>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1861,9 +1861,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC66_Add a case of Case Type =AML-Suspicious Activity to an Alert with Consent=Consent  through Link to Existing Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And LinkMyAlertsToExistingCaseConsent "<CaseID>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Link my Alerts to existing case consent "<CaseID>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1876,9 +1876,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC65_Add a case of Case Type =AML-Manual SAR to an Alert with no Consent through Link to Existing Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And LinkMyAlertsToExistingCaseConsent "<CaseID>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Link my Alerts to existing case consent "<CaseID>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1891,9 +1891,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC64-Add a case of Case Type =AML-Manual SAR to an Alert with Consent=Consent -Pre Event through Link to Existing Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkMyAlertsToExistingCaseConsent "<CaseID>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link my Alerts to existing case consent "<CaseID>"
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1907,9 +1907,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC61_Create a case of Case Type =AML-Suspicious Activity from an Alert with Consent=Consent -Pre Event through Link to New Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkAlertToNewCase
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link Alert to new case
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1921,9 +1921,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC60_Create a case of Case Type =AML-Suspicious Activity from an Alert with Consent=Consent  through Link to New Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And LinkAlertToNewCase
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Link Alert to new case
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1935,9 +1935,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC59_Create a case of Case Type =AML-Manual SAR from an Alert with no Consent through Link to New Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
-    And LinkAlertToNewCase
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
+    And Link Alert to new case
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1949,9 +1949,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC58_Create a case of Case Type =AML-Manual SAR from an Alert with Consent=Consent -Pre Event through Link to New Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsentPreEvent
-    And LinkAlertToNewCase
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent pre event
+    And Link Alert to new case
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -1963,9 +1963,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TC57_Create a case of Case Type =AML-Manual SAR from an Alert with Consent=Consent  through Link to New Case
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
-    And LinkAlertToNewCase
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And Link Alert to new case
     And SeachCaseByCaseIDandVerifyConsentStatus "<Status>"
     Then Logout
 
@@ -2173,8 +2173,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TMENDURE-15233-TC4- No QA for Linked Closed Alert
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2186,8 +2186,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TMENDURE-15233-TC3-No QA for Linked DAML Reported Alert
     Given User logs into Netreveal Application PP Consent L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsent
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
     And VerifyNoQAinKeyActions
     Then Logout
 
@@ -2199,19 +2199,19 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: TMENDURE-15233-TC2- QA on consent Alert and Reopen it
     Given User logs into Netreveal Application PP L2UKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlertConsents
-    And QAReview
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert consent
+    And QA review
     Then Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
+    And Search Alert by Alert ID "<AlertID>"
     And VerifyNoQAinKeyActions
     Then Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And ReOpenAlert
+    And Search Alert by Alert ID "<AlertID>"
+    And Reopen Alert
     And Logout
 
     Examples: 

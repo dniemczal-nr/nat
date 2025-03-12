@@ -4,9 +4,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 001_Team Manager_Alert_Add Note
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then AddNoteToAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Add note to Alert
     And Logout
 
     Examples: 
@@ -29,9 +29,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 003_Team Manager_Alert_Remove Document
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    Then RemoveAttachmentFromAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    Then Remove attachment from Alert
     And Logout
 
     Examples: 
@@ -55,8 +55,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 005_Team Manager_AML Alert_Assign (Alert Screen)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
     Then AssignAlert "<Name>"
     And Logout
 
@@ -68,8 +68,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 006_Team Manager_AML Alert_Assign (Search Alerts screen)
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And SelectThreeAlert "<AlertID>"
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Select three Alerts "<AlertID>"
     Then AssignMyAlerts "<Name>","<AssignedTo>"
     And ValidateAssignedAlerts "<Name>"
     And Logout
@@ -183,9 +183,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 014_Team Manager_Add Document Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And AddAttachmentToAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Add attachment to Alert
     And Logout
 
     Examples: 
@@ -196,9 +196,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 015_Team Manager_Create (Add) Associated Party Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And AddAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Add associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>"
     And Logout
 
     Examples: 
@@ -209,8 +209,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 016_Team Manager_Send Email (single action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
     And NavigateToAlertContentsEmail
     And Logout
 
@@ -222,8 +222,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 017_Team Manager_Send Email (mass action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And SelectThreeAlert "<AlertID>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Select three Alerts "<AlertID>"
     And SendEmailMassAction
     And Logout
 
@@ -235,7 +235,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 018_Team Manager_Send Notification Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SendNotification "<Name>","<SuccessMessage>"
+    And Send notification "<Name>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -246,9 +246,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 019_Team Manager_Link Customer to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkCustomerToAlert "<CustomerID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link customer to Alert "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -259,9 +259,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 020_Team Manager_Link Customer to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkCustomerToAlertViaTreeView "<CustomerID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link customer to Alert via tree view "<CustomerID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -272,9 +272,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 021_Team Manager_Link Account to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkAccountToAlert "<AccountNumber>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link account to Alert "<AccountNumber>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -285,16 +285,16 @@ Feature: Validate the navigations of Netreveal application
   Scenario: 022_Team Manager_Link Account to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToBackOfficeAndAccounts
-    And LinkAccountsToCurrentAlert Other User
+    And Link accounts to current alert Other User
     And Logout
 
   @NGTM-13914 @Regression
   Scenario Outline: 023_Team Manager_Link Transactions to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkTransactionToAlert "<TransactionID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link transaction to Alert "<TransactionID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -316,9 +316,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 025_Team Manager_Link Employee to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link employee to Alert "<EmployeeID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -329,8 +329,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 026_Team Manager_Link Associated Party to Current Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
     And NavigateToBackOfficeAndSubjectsAndAssociatedParties
     And searchAssociatedPartyByTaxNumber "<AssociatedPartyTaxNo>"
     And SelectThreeAssociatedPartyFromSearchResult
@@ -345,9 +345,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 027_Team Manager_Link Associated Party to New Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByActiveStatus "<CreatedBetween>"
-    And OpenAlert
-    And LinkAssociatedPartyToAlert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
+    And Search Alert by active status "<CreatedBetween>"
+    And Open Alert
+    And Link associated party to Alert "<AssociatedPartyFirstName>","<AssociatedPartyLastName>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -358,9 +358,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 028_Team Manager_Unlink Customer from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And UnLinkCustomerFromAlert "<CustomerID>"
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Unlink customer from Alert "<CustomerID>"
     And Logout
 
     Examples: 
@@ -377,9 +377,9 @@ Feature: Validate the navigations of Netreveal application
     #And Logout
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And UnLinkAccountFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Unlink account from Alert other user
     And Logout
 
     Examples: 
@@ -390,9 +390,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 030_Team Manager_Unlink Transaction from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And UnLinktransactionFromAlert "<TransactionID>"
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Unlink transaction from Alert "<TransactionID>"
     And Logout
 
     Examples: 
@@ -403,9 +403,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 031_Team Manager_Unlink Employee from Alert Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And UnLinkEmployeeFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Unlink employee from Alert other user
     And Logout
 
     Examples: 
@@ -422,9 +422,9 @@ Feature: Validate the navigations of Netreveal application
     #And Logout
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And UnLinkAssociatedPartyFromAlert Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Unlink associated party from Alert other user
     And Logout
 
     Examples: 
@@ -435,9 +435,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 033_Team Manager Change Relationship Type Transaction Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And ChangeRelationshipTypeOfAlertTransaction Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Change relationship type of Alert transaction other user
     And Logout
 
     Examples: 
@@ -448,9 +448,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 034_Team Manager_Change Relationship Type Account Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And ChangeRelationshipTypeOfAlertAccount Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Change relationship type of Alert account other user
     And Logout
 
     Examples: 
@@ -461,9 +461,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 035_Team Manager_Make Main Customer Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And MakeCustomerAsMainCustomer Other User
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Make customer a main customer other user
     And Logout
 
     Examples: 
@@ -552,7 +552,7 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 042_Team Manager_Case_ Negative_Send Notification
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllCases
-    And SendNotification "<Name>","<SuccessMessage>"
+    And Send notification "<Name>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -563,13 +563,13 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 043_Team Manager_Create Case_ Account Details_Cases_Negative
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToBackOfficeAndAccounts
-    And SearchAccountByCustomerID "<CustomerID>"
-    And OpenAccount
-    And CreateCaseAccountDetails Other User
+    And Search Account by Customer ID "<CUSTOMER ID>"
+    And Open Account
+    And Create Case from account details Other User
     And Logout
 
     Examples: 
-      | CustomerID       |
+      | CUSTOMER ID       |
       | CUST-CT-10101001 |
 
   @NGTM-12777 @Regression
@@ -727,9 +727,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 056_Team Manager_Link Employee (Single Action) Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    Then LinkEmployeeToAlert "<EmployeeID>","<SuccessMessage>"
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    Then Link employee to Alert "<EmployeeID>","<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -740,9 +740,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 057_Team Manager_Make Main Employee Negative_Alert Workflow
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertID>"
-    And OpenAlert
-    And MakeEmployeeAsMainCustomer "<SuccessMessage>"
+    And Search Alert by Alert ID "<AlertID>"
+    And Open Alert
+    And Make employee a main customer "<SuccessMessage>"
     And Logout
 
     Examples: 
@@ -809,9 +809,9 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: 062_Team Manager_Closed Non Suspicious_Reopen Alert
     Given User logs into Netreveal Application PP TeamMangerUKUserName
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
-    And OpenAlert
-    And ReOpenAlert
+    And Search Alert by source and status "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","",""
+    And Open Alert
+    And Reopen Alert
     And Logout
 
     Examples: 

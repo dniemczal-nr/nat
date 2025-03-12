@@ -45,7 +45,7 @@ public class AllMinorGroupComponents extends Common{
         {
         Element.click(AllMinorGroupPage.table_column_Name,"Minor Group Name");
         Element.verifyText(AllMinorGroupPage.label_Identifier, "Indentifier", Constants.MinorGroupID);
-        Element.click(HomePage.button_Back, "Back");
+        Element.click(HomePage.buttonBack, "Back");
         }
         else
         {
@@ -77,7 +77,7 @@ public class AllMinorGroupComponents extends Common{
             fail("Minor Group Risk Validated.The Risk values not mataching with the expected value ");
             //CRAFT_Report.LogInfo("Validate Minor Group Risk", "Minor Group Risk Validated.The Risk values not mataching with the expected value "+CRAFT_DB.getData("MinorGroupRisk"), Status.FAIL);
         }
-        Element.click(HomePage.button_Back, "Back");
+        Element.click(HomePage.buttonBack, "Back");
 
         }
     }
@@ -107,7 +107,7 @@ public class AllMinorGroupComponents extends Common{
             fail("Minor Group  description Validated.The Description values not contains with the expected value");
             //CRAFT_Report.LogInfo("Validate Minor Group  Description", "Minor Group  description Validated.The Description values not contains with the expected value "+CRAFT_DB.getData("MinorGroupDescription").replace("%", ""), Status.FAIL);
         }
-        Element.click(HomePage.button_Back, "Back");
+        Element.click(HomePage.buttonBack, "Back");
         }
 
     }
@@ -286,7 +286,7 @@ public class AllMinorGroupComponents extends Common{
                     date_found=false;
                     break;
                 }
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(HomePage.buttonBack, "Back");
 
         }
         if(date_found)
@@ -349,7 +349,7 @@ public class AllMinorGroupComponents extends Common{
 
         Element.click(AllMinorGroupPage.imgbutton_Cases, "Cases");
         UnlinkAllCasesFromMinorGroups();
-        if(Constants.CurrentUserRole.equals("InvestigatorL1UK")||Constants.CurrentUserRole.equals("InvestigatorL2UK")||Constants.CurrentUserRole.equals("SupervisorUK")||Constants.CurrentUserRole.equals("FrontLineManagerrUK"))
+        if(Constants.currentUserRole.equals("InvestigatorL1UK")||Constants.currentUserRole.equals("InvestigatorL2UK")||Constants.currentUserRole.equals("SupervisorUK")||Constants.currentUserRole.equals("FrontLineManagerrUK"))
         {
         if(!Element.IsDisplayed(AllMinorGroupPage.imgbutton_LinkCaseToMinorGroup))
         {
@@ -370,17 +370,16 @@ public class AllMinorGroupComponents extends Common{
         else
         {
         Element.click(AllMinorGroupPage.imgbutton_LinkCaseToMinorGroup, "Link another Case to this Minor Group imgae icon");
-        Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
-        Element.click(AllCasesPage.Serach_btn, "Search");
-        String case_id=Element.getText(AllCasesPage.table_column_Select_Case).split(":")[1];
-        Element.click(AllCasesPage.table_column_Select_Case, "Select Case");
+        Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
+        Element.click(AllCasesPage.searchButton, "Search");
+        String case_id=Element.getText(AllCasesPage.tableColumnSelectCase).split(":")[1];
+        Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
         Element.waitFor(2000);
         List<WebElement> caseid_list=Element.GetListOfAllElements(AllMinorGroupPage.table_column_Case_ID);
         boolean found=false;
         for(int i=0;i<caseid_list.size();i++)
         {
             String caseid=caseid_list.get(i).getText();
-            System.out.println(caseid);
             if(caseid.equals(case_id))
             {
                 Allure.step("Existing Case  \"+caseid +\"successfully linked to existing minor group");

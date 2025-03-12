@@ -9,8 +9,8 @@ Feature: Validate the navigations of Netreveal application
     Then verify FMBookEntity is present
     And verify UpdateFMBookEntity is present
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID "<AlertTypeOrSubType>"
-    And OpenAlert
+    And Search Alert by Alert ID "<AlertTypeOrSubType>"
+    And Open Alert
     Then verify FMBookEntity is present
     And verify UpdateFMBookEntity is present
     And Logout
@@ -61,7 +61,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToCurrentCase"<SuccessMessage>"
     And verify UpdateFMBookEntity is present
-    And UnlinkAlertFromCase
+    And Unlink Alert from case
     And verify UpdateFMBookEntity is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -69,17 +69,17 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToExistingCase"%C%","<AlertTypeOrSubType1>","<SuccessMessage>"
     And verify UpdateFMBookEntity is present
-    And UnlinkAlertFromCase
+    And Unlink Alert from case
     And verify UpdateFMBookEntity is present
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType1>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""
-    And AssignToMe"<SuccessMessage>"
+    And Search Alert by Alert ID ""
+    And Assign to me "<SuccessMessage>"
     And verify UpdateFMBookEntity is present
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Inactive","<status>","<AlertTypeOrSubType1>",""
-    And OpenAlert
+    And Search Alert by source and status "01/01/2023","","Inactive","<status>","<AlertTypeOrSubType1>",""
+    And Open Alert
     And verify UpdateFMBookEntity is present
     And Logout
 
@@ -102,20 +102,20 @@ Feature: Validate the navigations of Netreveal application
     And CloseAlertAsNoNSuspicious
     And Verify"<SuccessMessage>"is displayed
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "08/03/2020-03/05/2023","Active","New"
-    And OpenAlert
+    And Search Alert by status "08/03/2020-03/05/2023","Active","New"
+    And Open Alert
     And CloseAlertAsNoNSuspicious
     And Verify"<SuccessMessage>"is displayed
     And Logout
     Given User logs into Netreveal Application"l2investigatorplusl2cb"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "08/03/2020-03/05/2023","Active","To Be Investigated"
-    And SelectOneAlert ""
-    And LinkAlertToNewCaseMass
+    And Search Alert by status "08/03/2020-03/05/2023","Active","To Be Investigated"
+    And Select one Alert ""
+    And Link Alert to new case mass
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "08/03/2020-03/05/2023","Active","To Be Investigated"
-    And SelectThreeAlert ""
-    And LinkAlertToNewCaseMass
+    And Search Alert by status "08/03/2020-03/05/2023","Active","To Be Investigated"
+    And Select three Alerts ""
+    And Link Alert to new case mass
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType2>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
@@ -125,15 +125,15 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","AML - Manual SAR",""
-    And SelectOneAlert ""
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","AML - Manual SAR",""
+    And Select one Alert ""
+    And Link Alert to current case mass
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","AML - Manual SAR",""
-    And SelectThreeAlert ""
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","AML - Manual SAR",""
+    And Select three Alerts ""
+    And Link Alert to current case mass
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
@@ -142,13 +142,13 @@ Feature: Validate the navigations of Netreveal application
     And LinkToCurrentCase"<SuccessMessage>"
     And Verify"<SuccessMessage>"is displayed
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectOneAlert ""
-    And LinkAlertToExistingCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select one Alert ""
+    And Link Alert to existing case mass
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectThreeAlert ""
-    And LinkAlertToExistingCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select three Alerts ""
+    And Link Alert to existing case mass
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
@@ -167,13 +167,13 @@ Feature: Validate the navigations of Netreveal application
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And CloseAlertAsNoNSuspicious
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","New","<AlertTypeOrSubType>",""
-    And OpenAlert
+    And Search Alert by source and status "01/01/2023","","Active","New","<AlertTypeOrSubType>",""
+    And Open Alert
     And CloseAlertAsNoNSuspicious
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectOneAlert "A202305101941"
-    And LinkAlertToNewCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select one Alert "A202305101941"
+    And Link Alert to new case mass
     And Verify"<Message>"is displayed
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -181,14 +181,14 @@ Feature: Validate the navigations of Netreveal application
     And LinkToNewCase"<SuccessMessage>"
     And Verify"<Message>"is displayed
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And OpenAlert
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Open Alert
     And ToBeInvestigated
     And Verify"<Message>"is displayed
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectThreeAlert "A202305101941,A202305101943,A202305101944"
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select three Alerts "A202305101941,A202305101943,A202305101944"
+    And Link Alert to current case mass
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
@@ -196,13 +196,13 @@ Feature: Validate the navigations of Netreveal application
     And ToBeInvestigated
     And LinkToCurrentCase"<SuccessMessage>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectOneAlert "A202305101941"
-    And LinkAlertToExistingCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select one Alert "A202305101941"
+    And Link Alert to existing case mass
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatus "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
-    And SelectThreeAlert ""
-    And LinkAlertToExistingCaseMass
+    And Search Alert by source and status "01/01/2023","","Active","To Be Investigated","<AlertTypeOrSubType>",""
+    And Select three Alerts ""
+    And Link Alert to existing case mass
     And Verify"<Message>"is displayed
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","111111","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
@@ -234,10 +234,10 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: Markets - Get Next / Queues_6_New Queues / Subscribers / Get Next
     Given User logs into Netreveal Application"TeamLeaderuk"
     When NavigateToAdministationAndQueuingandRoutingAndManageSubscribers
-    And SearchforUsers "<UserName>","<InGroup>" in ManageSubscribers
-    Then verify matchinguser "<UserName>" is displayed
-    And subscribe "<QuezueName>"
-    And unsubscribe "<QueueName>"
+    And Search for users "<UserName>","<InGroup>" in Manage Subscribers
+    Then Verify matching user "<UserName>" is displayed
+    And Subscribe "<QueueName>"
+    And Unsubscribe "<QueueName>"
     And Logout
 
     Examples: 
@@ -332,56 +332,56 @@ Feature: Validate the navigations of Netreveal application
     And Logout
     Given User logs into Netreveal Application PP SupervisorUKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""
-    And OpenAlert
+    And Search Alert by Alert ID ""
+    And Open Alert
     And CloseAlertAsNoNSuspicious
     When Logout
     Given User logs into Netreveal Application PP QACheckUKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID ""
-    And OpenAlert
+    And Search Alert by Alert ID ""
+    And Open Alert
     And verify Case status "Closed Non Suspicious"
-    When QAReview
+    When QA review
     #Then Verify alert status"QA Review"
-    When ReOpenAlert
+    When Reopen Alert
     And Logout
     Given User logs into Netreveal Application PP L2UKUser
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByStatus "","Active","Triage"
-    And OpenAlert
-    Then VerifyKeyAction "Close as Non Suspicious"
-    And VerifyKeyAction "Link to Current Case"
-    And VerifyKeyAction "Link to Existing Case"
-    And VerifyKeyAction "Link to New Case"
-    And VerifyKeyAction "To Be Investigated"
-    And VerifyKeyAction "Update Consent"
-    And VerifyKeyAction "Create Case - Manage Customer"
+    And Search Alert by status "","Active","Triage"
+    And Open Alert
+    Then Verify key action "Close as Non Suspicious"
+    And Verify key action "Link to Current Case"
+    And Verify key action "Link to Existing Case"
+    And Verify key action "Link to New Case"
+    And Verify key action "To Be Investigated"
+    And Verify key action "Update Consent"
+    And Verify key action "Create Case - Manage Customer"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
-    Then VerifyKeyAction "Close as Non Suspicious"
-    And VerifyKeyAction "To Be Investigated"
-    And VerifyKeyAction "Update FM Book Entity"
+    Then Verify key action "Close as Non Suspicious"
+    And Verify key action "To Be Investigated"
+    And Verify key action "Update FM Book Entity"
     And ToBeInvestigated
-    Then VerifyKeyAction "Close as Non Suspicious"
-    And VerifyKeyAction "Link to Current Case"
-    And VerifyKeyAction "Link to Existing Case"
-    And VerifyKeyAction "Link to New Case"
-    And VerifyKeyAction "Update FM Book Entity"
+    Then Verify key action "Close as Non Suspicious"
+    And Verify key action "Link to Current Case"
+    And Verify key action "Link to Existing Case"
+    And Verify key action "Link to New Case"
+    And Verify key action "Update FM Book Entity"
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
-    Then Verify alert status"Linked"
+    Then Verify Alert status "Linked"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And LinkToCurrentCase"<SuccessMessage>"
-    Then Verify alert status"Linked"
+    Then Verify Alert status "Linked"
     When NavigateToMyWorkAndMyAlertsAndCreateAlert
     And CreateAlertAndVerify "Test","<AlertTypeOrSubType>","<AlertOrgUnit>","<ReportingSortCode>","<E2E>","<Category>","<Alert_Reason>","<Reported_By>","<Alert_Type>","<Sub_Category>","<Due_Date>","<Bureau>",""
     And ToBeInvestigated
     And UpdateFMBookEntity
     And LinkToExistingCase"C%","","<SuccessMessage>"
-    Then Verify alert status"Linked"
+    Then Verify Alert status "Linked"
     And Logout
 
     Examples: 
@@ -406,7 +406,7 @@ Feature: Validate the navigations of Netreveal application
     And SelectOneCounterPartyFromSearchResult
     And CreateAlertOnCustomer
     And NavigateToBackOfficeAndAccounts
-    And SearchAccountBySortCode "<ReportingSortCode>"
+    And Search Account by Sort Code "<ReportingSortCode>"
     And SelectOneCustomerFromSearchResult
     And CreateAlertOnCustomer
     And NavigateToBackOfficeAndTransactions
@@ -492,9 +492,9 @@ Feature: Validate the navigations of Netreveal application
     And ToBeInvestigated
     And UpdateFMBookEntity
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID " "
-    And SelectOneAlert ""
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by Alert ID " "
+    And Select one Alert ""
+    And Link Alert to current case mass
     And Verify the Alert Audit Details"Link To Current Case","Change alert status to Linked","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<Description>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
@@ -503,9 +503,9 @@ Feature: Validate the navigations of Netreveal application
     And ToBeInvestigated
     And UpdateFMBookEntity
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeOrSubType "<AlertTypeOrSubType>"
-    And SelectThreeAlert "A%"
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by type or subtype "<AlertTypeOrSubType>"
+    And Select three Alerts "A%"
+    And Link Alert to current case mass
     And VerifyExporttoCSV
     And Logout
 
@@ -523,9 +523,9 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<Description>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByAlertID " "
-    And SelectOneAlert ""
-    And LinkAlertToCurrentCaseMass
+    And Search Alert by Alert ID " "
+    And Select one Alert ""
+    And Link Alert to current case mass
     And Verify the Alert Audit Details"Link To Current Case","Change alert status to Linked","L2 Investigator UK","To Be Investigated","Linked","To Be Investigated"
     And Logout
 
@@ -671,8 +671,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: FM readonly Users able to assign FM ticket to themselves by performing assign to me action
     Given User logs into Netreveal Application"<UserName>"
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","To Be Investigated"
-    And AssignToMe"<message>"
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","To Be Investigated"
+    And Assign to me "<message>"
     #And ClickAssignToMeAndVerify "<message>"
     And Logout
 
@@ -777,8 +777,8 @@ Feature: Validate the navigations of Netreveal application
   Scenario Outline: FM SM Alert Trade Summary is showing previous FM SM Alert Trade Summary details unless refreshed manually
     Given User logs into Netreveal Application PP SupervisorUKUser
     When NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertByTypeSourceAndStatus "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
-    And OpenAlert
+    And Search Alert by type, source and status "<CreatedBetween>","<AlertTypeOrSubType>","<AlertSource>","<ActiveInactive>","<AlertStatus>"
+    And Open Alert
     Then VerifyTradeSummary
     And Logout
 
@@ -795,7 +795,7 @@ Feature: Validate the navigations of Netreveal application
     And Create Disclosure
     And Logout
     #Given User logs into Netreveal Application"AdminUk"
-    #When Add FM Read Only Group GG_NetReveal_UK_FM_Read-Only to l2investigatoruk user
+    #When Add FM Read Only Group GG_NetReveal_UK_FM_Read-Onlyï¿½to l2investigatorukï¿½user
     #And Logout
     Given User logs into Netreveal Application"<Username>"
     When NavigateToGroupWorkAndAllDisclosures
@@ -809,7 +809,7 @@ Feature: Validate the navigations of Netreveal application
     And Logout
 
     #Given User logs into Netreveal Application"AdminUk"
-    #When Remove FM Read Only Group GG_NetReveal_UK_FM_Read-Only from l2investigatoruk user
+    #When Remove FM Read Only Groupï¿½GG_NetReveal_UK_FM_Read-Only fromï¿½l2investigatoruk user
     Examples: 
       | Username         | CASE_NAME | CustomerName | CASE_DESCRIPTION | ORGANIZATION_UNIT | CaseType                | SuccessMessage                         | CustomerType |
       | L2investigatoruk | Test      | Test         | AutomationTest   |                   | AML - Financial Markets | CFG-20009 - Workflow action completed. | Personal     |
@@ -850,20 +850,20 @@ Feature: Validate the navigations of Netreveal application
     When NavigateToMyWorkAndMyCasesAndCreateCase
     And VerifyMandatoryFieldsAndCreateCase "<CASE_NAME>","<CASE_DESCRIPTION>","<ORGANIZATION_UNIT>","<CaseType>","<SuccessMessage>"
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
-    And OpenAlert
+    And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
+    And Open Alert
     And UpdateFMBookEntity
     And LinkToCurrentCase"<SuccessMessage>"
     Then VerifyCaseIDHyperlinkAndLeadsToRespectiveCaseDetailsScreen
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
-    And OpenAlert
+    And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
+    And Open Alert
     And UpdateFMBookEntity
     And LinkToExistingCase"<caseID>","","<SuccessMessage>"
     Then VerifyCaseIDHyperlinkAndLeadsToRespectiveCaseDetailsScreen
     And NavigateToGroupWorkAndAllAlertsAndSearchAllAlerts
-    And SearchAlertBySourceAndStatusAndDescription "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
-    And OpenAlert
+    And Search Alert by source, status and description "<CreatedBetween>","<AlertSource>","<ActiveInactive>","<AlertStatus>","","<CaseType>"
+    And Open Alert
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     Then VerifyCaseIDHyperlinkAndLeadsToRespectiveCaseDetailsScreen
@@ -874,7 +874,7 @@ Feature: Validate the navigations of Netreveal application
       | caseID | CASE_NAME | CASE_DESCRIPTION | CaseType                | AlertSource | ReportingSortCode | CreatedBetween | ActiveInactive | AlertStatus        | SuccessMessage                         |
       | c%     | Test      | Automation Test  | AML - Financial Markets | SM          |            111111 | 01/01/2022     | Active         | To Be Investigated | CFG-20009 - Workflow action completed. |
 
-  #Pre-requisite Add FM Read Only Group GG_NetReveal_UK_FM_Read-Only to l2investigatorplusl2cb user
+  #Pre-requisite Add FM Read Only Group GG_NetReveal_UK_FM_Read-Onlyï¿½to l2investigatorplusl2cb user
   @LBGAML-26632 @TMENDURE-40781 @Sprint-121
   Scenario Outline: FM ready only user able to link FM case to a TM case thru Link another case to this case action
     Given User logs into Netreveal Application CBL2User
@@ -885,7 +885,7 @@ Feature: Validate the navigations of Netreveal application
       | message                                                     | AlertTypeOrSubType      | CaseID | SuccessMessage                         |
       | WRN5801 - You do not have permission to perform this action | AML - Financial Markets | c%     | CFG-20009 - Workflow action completed. |
 
-  #Pre-requisite Add FM Read Only Group GG_NetReveal_UK_FM_Read-Only to teamleaderuk user
+  #Pre-requisite Add FM Read Only Group GG_NetReveal_UK_FM_Read-Onlyï¿½to teamleaderuk user
   @LBGAML-26631 @TMENDURE-40777 @Sprint-121
   Scenario Outline: FM read-only user able to link FM alert to a TM case
     Given User logs into Netreveal Application PP SupervisorUKUser
@@ -910,7 +910,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -961,7 +961,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1011,7 +1011,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1063,7 +1063,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1115,7 +1115,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1166,7 +1166,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1218,7 +1218,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1270,7 +1270,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1321,7 +1321,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1371,7 +1371,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1434,7 +1434,7 @@ Feature: Validate the navigations of Netreveal application
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
     And LinkAssociatedPartyToCase "<CustomerName>","<CustomerType>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And Create Disclosure
     And ValidateReportingSource "<ReportingSortCode>"
     And Validate Subject Details"<CustomerType>","<KnownLEAInterest>","<LEAInterestLocation>"
@@ -1484,7 +1484,7 @@ Feature: Validate the navigations of Netreveal application
     And ToBeInvestigated
     And UpdateFMBookEntity
     And LinkToNewCase"<SuccessMessage>"
-    And UpdateConsent "Consent"
+    And Update consent "Consent"
     And CloseCase "<CaseClosing_Reason>","<SuccessMessage>"
 	And Verify case status "AML Decision Complete - Closed"
 	And CustomerManagementNotReviewed

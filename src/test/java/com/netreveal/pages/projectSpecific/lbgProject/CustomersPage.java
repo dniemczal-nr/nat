@@ -5,7 +5,6 @@ import com.netreveal.pages.HomePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.WebElement;
 
 
 public  class CustomersPage extends CommonNetRevealPage<HomePage> {
@@ -14,7 +13,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	 * Input fields
 	 ************************************************************************/
 	@FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
-	public static WebElement input_Customer_ID;
+	public static WebElement inputCustomerId;
 
 	@FindBy(name = "TAX_NUMBER")
 	public static WebElement input_Tax_Number;
@@ -138,10 +137,10 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement btn_create_New_Case_On_Customer1;
 
 	@FindBy(id = "clear_spanicon")
-	public static WebElement button_Clear;
+	public static WebElement buttonClear;
 
 	@FindBy(xpath = "//*[text()='Search']")
-	public static WebElement button_search;
+	public static WebElement buttonSearch;
 
 	@FindBy(xpath = "//*[@alt='View Full Details']")
 	public static WebElement button_View_Full_Details;
@@ -197,7 +196,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement tablerow_Customer;
 
 	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')]")
-	public static WebElement tablecell_CutomerID;
+	public static WebElement tableCellCustomerId;
 
 	@FindBy(xpath = "//td[contains(@class,'TAX_NUMBER')]")
 	public static WebElement tablecell_TaxNumber;
@@ -284,7 +283,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement btn_OtherStandardSave;
 
 	@FindBy(xpath = "//a[text()='Associated Information']")
-	public static WebElement tab_AssociatedInformation;
+	public static WebElement tabAssociatedInformation;
 
 	@FindBy(xpath = "//a[text()='Biographical Summary']")
 	public static WebElement tab_BiographicalSummary;
@@ -363,7 +362,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement list_CustomersName;
 
 	@FindBy(xpath = "//table[@id='LBG_EIM__SearchCustomer_SearchResult_interactiveListTable']//tbody//tr//td[2]/a")
-	public static WebElement tablecell_select_Customer;
+	public static WebElement tableCellSelectCustomer;
 
 	@FindBy(xpath = "//div[@id='dPassports']//a")
 	public static WebElement treeView_Passport;
@@ -513,7 +512,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	@FindBy(xpath = "//td[contains(@class,'check')]//label")
 	public static WebElement table_column_checkBox; // xpath modified by BAE
 
-	public static By table_column_checkBox1 = By.xpath("//td[contains(@class,'check')]//label");
+	public static By tableColumnCheckbox1 = By.xpath("//td[contains(@class,'check')]//label");
 
 	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
 	public static WebElement tablecell_CutomerName;
@@ -540,7 +539,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement Tab_CBTransaction;
 
 	@FindBy(xpath = "//a[text()='Alerts *']|//a[@id='LBG_AML_CustomerAlerts_Alerts_1tab']")
-	public static WebElement Tab_Alerts;
+	public static WebElement tabAlerts;
 
 	@FindBy(xpath = "//a[text()='Cases *']")
 	public static WebElement Tab_Cases;
@@ -555,7 +554,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement Button_MainActionButton;
 
 	@FindBy(xpath = "//a[@title='Create an Alert on this customer']")
-	public static WebElement btn_CreateAlertOnCustomer;
+	public static WebElement buttonCreateAlertOnCustomer;
 
 	// Trade List view
 
@@ -765,7 +764,7 @@ public  class CustomersPage extends CommonNetRevealPage<HomePage> {
 		public static WebElement createAlertOnCustomer;
 
 		@FindBy(xpath = "//a[text()='Alerts']")
-		public static WebElement alertTabCP;
+		public static WebElement alertTabCp;
 
 		@FindBy(xpath = "//img[@alt='Create an Alert on this counterparty']")
 		public static WebElement createAlertOnCP;

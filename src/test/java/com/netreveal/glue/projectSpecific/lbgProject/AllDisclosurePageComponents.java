@@ -10,28 +10,21 @@ import static org.junit.Assert.fail;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import java.io.BufferedReader;
+
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -41,7 +34,6 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Select;
@@ -56,7 +48,7 @@ public class AllDisclosurePageComponents extends Common {
     public void SearchDisclosureByCaseName(String CaseName) {
         Element.click(AllDisclosuresPage.button_clear, "Clear");
         Element.enterText(AllDisclosuresPage.input_Case_Name, "Case Name", CaseName);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Case_Name, CaseName, "Case Name",
                 "Disclosure");
     }
@@ -65,7 +57,7 @@ public class AllDisclosurePageComponents extends Common {
     public void SearchDisclosureByCaseID(String CaseID) {
         Element.click(AllDisclosuresPage.button_clear, "Clear");
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", CaseID);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
 //		Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Case_ID, CaseID, "Case ID", "Disclosure");
     }
 
@@ -77,7 +69,7 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Element.enterText(AllDisclosuresPage.input_Disclosure_ID, "Disclosure ID", DisclosureID);
         }
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
 //		Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Disclosure_ID, DisclosureID,
 //				"Disclosure ID", "Disclosure");
     }
@@ -94,7 +86,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "C%"); // added by BAE
         Element.select(AllDisclosuresPage.dropdown_Disclosure_Status, "Disclosure Status", DisclosureStatus);
         Element.enterText(AllDisclosuresPage.input_Created_Date_From, "Created Between From Date", CreatedBetween);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         Element.scrolldown();
         // Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Disclosure_Status,
@@ -112,10 +104,10 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_Name, "Case Name", "% %");
         Element.enterText(AllDisclosuresPage.input_Created_By, "Created By", DisclosureCreatedBy);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Created_By, DisclosureCreatedBy,
                 "Created By", "Disclosure");
-        Element.click(HomePage.button_Back, "Back"); // added by BAE
+        Element.click(HomePage.buttonBack, "Back"); // added by BAE
     }
 
     @When("^SearchDisclosureByCreatedByL1Uk \"([^\\\"]*)\"$")
@@ -126,10 +118,10 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case id", "%C%"); // modified by BAE
         Element.enterText(AllDisclosuresPage.input_Created_By, "Created By", DisclosureCreatedBy);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Created_By, DisclosureCreatedBy,
                 "Created By", "Disclosure"); // modified by BAE
-        Element.click(HomePage.button_Back, "Back"); // added by BAE
+        Element.click(HomePage.buttonBack, "Back"); // added by BAE
     }
 
     @When("^SearchDisclosureByActionedBy \"([^\\\"]*)\"$")
@@ -140,10 +132,10 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.input_Actioned_By, "Actioned By", DisclosureUpdatedBy);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Last_Updated_By, DisclosureUpdatedBy,
                 "Actioned By", "Disclosure");
-        Element.click(HomePage.button_Back, "Back"); // added by BAE
+        Element.click(HomePage.buttonBack, "Back"); // added by BAE
     }
 
     @When("^SearchDisclosureByAssignedTo \"([^\\\"]*)\"$")
@@ -154,10 +146,10 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.input_Assigned_To, "Assigned To", DisclosureAssignedTo);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Assigned_To, DisclosureAssignedTo,
                 "Assigned To", "Disclosure");
-        Element.click(HomePage.button_Back, "Back"); // added by BAE
+        Element.click(HomePage.buttonBack, "Back"); // added by BAE
     }
 
     @When("^SearchDisclosureBySARType \"([^\\\"]*)\"$")
@@ -168,11 +160,11 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%C%"); // modified by BAE
         Element.select(AllDisclosuresPage.dropdown_SAR_Type, " SAR Type:", SARType);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_SAR_Type, "NCA", " SAR Type:",
                 "Disclosure");
-        Element.click(HomePage.button_Back, "Back"); // added by BAE
+        Element.click(HomePage.buttonBack, "Back"); // added by BAE
     }
 
     @Then("^SearchDisclosureByOrgUnit \"([^\\\"]*)\"$")
@@ -183,7 +175,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%c%"); // modified by BAE
         Element.select(AllDisclosuresPage.dropdown_Org_Unit, " Org Unit", ORGANIZATION_UNIT);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitForProcessingPopup();
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Case_ID);
         boolean type_found = false;
@@ -199,7 +191,7 @@ public class AllDisclosurePageComponents extends Common {
                 type_found = false;
                 break;
             }
-            Element.click(HomePage.button_Back, "Back");
+            Element.click(HomePage.buttonBack, "Back");
             Element.waitForProcessingPopup();
             break;
         }
@@ -228,9 +220,9 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_Type_Sub_Type, " Type/SubType", TypeSubType);
         Element.select(AllDisclosuresPage.dropdown_Disclosure_Status, "Disclosure Status", DisclosureStatus);
 
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         WebDriverWait wait = new WebDriverWait(driver, (30));
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
 
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Case_ID);
         boolean type_found = false;
@@ -246,8 +238,8 @@ public class AllDisclosurePageComponents extends Common {
                 type_found = false;
                 break;
             }
-            Element.click(HomePage.button_Back, "Back");
-            wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+            Element.click(HomePage.buttonBack, "Back");
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
             break;
         }
         if (type_found == true) {
@@ -273,7 +265,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.input_Subject_Name, " Subject Name", DisclosureSubjectName);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Reusable.VerifySerachResultsInTable(AllDisclosuresPage.table_column_Subject_Name, DisclosureSubjectName,
                 "Subject Name", "Disclosure");
 
@@ -287,7 +279,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_Name, "Case Name", "% %");
         Element.enterText(AllDisclosuresPage.input_Subject_ID, " Subject ID", DisclosureSubjectID);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Action);
@@ -317,7 +309,7 @@ public class AllDisclosurePageComponents extends Common {
                     type_found = false;
                 }
 
-                Element.click(HomePage.button_Back, "Back");
+                Element.click(HomePage.buttonBack, "Back");
             }
             Element.waitFor(1000);
         }
@@ -344,7 +336,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case Name", "%C%");
         Element.select(AllDisclosuresPage.dropdown_ConsentRequired, "Consent Required", "Yes");
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         // Element.scrolldown();
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Action);
         boolean type_found = true;
@@ -365,8 +357,8 @@ public class AllDisclosurePageComponents extends Common {
                 } else {
                     type_found = false;
                 }
-                Element.click(HomePage.button_Back, "Back");
-                Element.click(HomePage.button_Back, "Back");
+                Element.click(HomePage.buttonBack, "Back");
+                Element.click(HomePage.buttonBack, "Back");
             }
         }
         if (type_found) {
@@ -390,7 +382,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", "%C%");
         Element.enterText(AllDisclosuresPage.input_account_Id, " Subject ID", DisclosureAccountID);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.waitFor(500);
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Action);
         boolean type_found = true;
@@ -423,7 +415,7 @@ public class AllDisclosurePageComponents extends Common {
                 } else {
                     type_found = false;
                 }
-                Element.click(HomePage.button_Back, "Back");
+                Element.click(HomePage.buttonBack, "Back");
             }
         }
         if (type_found == true) {
@@ -451,7 +443,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Bank_Sort_Code, " Sort Code", Bank_Sort_Code);
         Element.waitFor(2000);
         driver.findElement(AllDisclosuresPage.input_Bank_Sort_Code).sendKeys(Keys.ENTER);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
         Element.scrolldown();
         List<WebElement> search_table_rows = driver.findElements(AllDisclosuresPage.table_column_Case_ID);
         List<WebElement> search_table_rows1 = driver.findElements(AllDisclosuresPage.table_column_Action);
@@ -486,8 +478,8 @@ public class AllDisclosurePageComponents extends Common {
                 } else {
                     type_found = false;
                 }
-                Element.click(HomePage.button_Back, "Back");
-                Element.click(HomePage.button_Back, "Back"); // uncommented by BAE
+                Element.click(HomePage.buttonBack, "Back");
+                Element.click(HomePage.buttonBack, "Back"); // uncommented by BAE
             }
         }
         if (type_found == true) {
@@ -506,7 +498,7 @@ public class AllDisclosurePageComponents extends Common {
 
     @When("^SearchDisclosureByDateCreatedBetween \"([^\\\"]*)\"$")
     public void SearchDisclosureByDateCreatedBetween(String CreatedBetween) throws ParseException {
-        Element.click(AllAlertsPage.btn_Clear, "Clear");
+        Element.click(AllAlertsPage.buttonClear, "Clear");
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         String CreatedDates = CreatedBetween;
         String date[] = CreatedDates.split("-");
@@ -521,16 +513,16 @@ public class AllDisclosurePageComponents extends Common {
             Element.click(HRCMPage.input_Performed_Between_Today, "TodayDate");
         }
 //		Element.enterText(AllDisclosuresPage.input_Created_Date_To, "Created Between To Date", format.format(to_date));
-        Element.click(AllAlertsPage.btn_Search, "Search");
+        Element.click(AllAlertsPage.buttonSearch, "Search");
         WebDriverWait wait = new WebDriverWait(driver, (30));
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
         Reusable.VerifyDatesInSerachResultsTable(AllDisclosuresPage.table_column_Date_Created, CreatedBetween,
                 "Created Between", "Disclosure ");
     }
 
     @When("^SearchDisclosureByDateUpdatedBetween \"([^\\\"]*)\"$")
     public void SearchDisclosureByDateUpdatedBetween(String UpdatedBetween) throws ParseException {
-        Element.click(AllAlertsPage.btn_Clear, "Clear");
+        Element.click(AllAlertsPage.buttonClear, "Clear");
         SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
         String CreatedDates = UpdatedBetween;
         String date[] = CreatedDates.split("-");
@@ -539,9 +531,9 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Updated_Date_From, "Updated Between From Date",
                 format.format(from_date));
         Element.enterText(AllDisclosuresPage.input_Updated_Date_To, "Updated Between To Date", format.format(to_date));
-        Element.click(AllAlertsPage.btn_Search, "Search");
+        Element.click(AllAlertsPage.buttonSearch, "Search");
         WebDriverWait wait = new WebDriverWait(driver, (30));
-        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popup_processing));
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(AllAlertsPage.popupProcessing));
 
         Reusable.VerifyDatesInSerachResultsTable(AllDisclosuresPage.table_column_Date_Updated, UpdatedBetween,
                 "Updated Between", "Disclosure ");
@@ -796,8 +788,8 @@ public class AllDisclosurePageComponents extends Common {
 
     @Then("^SendDisclosureForApproval \"([^\\\"]*)\"$")
     public void SendDisclosureForApproval(String SuccessMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL2UK") || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
+        if (Constants.currentUserRole.equals("InvestigatorL2UK") || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             if (!Element.IsDisplayed(AllDisclosuresPage.button_Disabled_Send_For_Aprroval)) {
                 // fail("Send for approval is not enabled for this user");
                 Allure.step("Send for approval is disabled for this user");
@@ -1094,10 +1086,10 @@ public class AllDisclosurePageComponents extends Common {
     @SuppressWarnings("deprecation")
     @Then("^Search Disclousures\"([^\"]*)\",\"([^\"]*)\" and verify Disclosure status$")
     public void search_Disclousures_and_verify_Disclosure_status(String CaseId, String Status) throws Throwable {
-        Element.click(CustomersPage.button_Clear, "Clear");
-        Element.enterText(AllCasesPage.input_Case_ID, "CaseId", CaseId);
+        Element.click(CustomersPage.buttonClear, "Clear");
+        Element.enterText(AllCasesPage.inputCaseId, "CaseId", CaseId);
         Element.select(AllDisclosuresPage.dropdown_Status, "status", Status);
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonSearch, "Search");
         Element.scrolldown();
         Element.scrolldown();
         Element.IsDisplayed(AllDisclosuresPage.table_column_Disclosure_Status);
@@ -1431,7 +1423,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllDisclosuresPage.link_MainSubject_Address, "MainSubject_Address");
         assertEquals(Constants.AddressLineOne, Element.getTextByValue(AllDisclosuresPage.input_AddressLine1));
         assertEquals(Constants.AddressLineTwo, Element.getTextByValue(AllDisclosuresPage.input_AddressLine2));
-        assertEquals(Constants.Number, Element.getTextByValue(AllDisclosuresPage.input_Zip));
+        assertEquals(Constants.number, Element.getTextByValue(AllDisclosuresPage.input_Zip));
 
         Element.clearText(AllDisclosuresPage.input_AddressLine1);
         Element.clearText(AllDisclosuresPage.input_AddressLine2);
@@ -1439,7 +1431,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.selectByValue(AllDisclosuresPage.dropdown_Country, "country", "");
 
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (!error.contains("Address Line 1 is mandatory.")) {
             assertTrue(false);
         }
@@ -1462,7 +1454,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_AddressLine2, "AddressLine2", AddressLine2);
         Constants.AddressLineOne = AddressLine1;
         Constants.AddressLineTwo = AddressLine2;
-        Constants.Number = Zip;
+        Constants.number = Zip;
         Element.enterText(AllDisclosuresPage.input_Zip, "Zip", Zip);
         Element.selectByIndex(AllDisclosuresPage.dropdown_Country, "dropdown_Country", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
@@ -1476,15 +1468,15 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
 
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
 
@@ -1508,7 +1500,7 @@ public class AllDisclosurePageComponents extends Common {
 
             }
 
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
             if (Element.IsDisplayed(CustomersPage.edit_Address)) {
                 if (customer.equalsIgnoreCase(Constants.MainSubject)) {
@@ -1557,15 +1549,15 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
 
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
 
@@ -1582,7 +1574,7 @@ public class AllDisclosurePageComponents extends Common {
 
         }
 
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.IsDisplayed(CustomersPage.edit_Address);
 
         Element.javaScriptClick(CustomersPage.edit_Address, "edit Address");
@@ -1594,9 +1586,9 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(CustomersPage.input_AddAddress_line2, "AddAddress_line2", AddAddress_line2);
         Constants.AddressLineTwo = AddAddress_line2;
 
-        assertNotSame(Constants.Number, Element.getTextByValue(CustomersPage.input_Zip));
+        assertNotSame(Constants.number, Element.getTextByValue(CustomersPage.input_Zip));
         Element.enterText(CustomersPage.input_Zip, "input_Zip", input_Zip);
-        Constants.Number = input_Zip;
+        Constants.number = input_Zip;
 
         Element.javaScriptClick(CustomersPage.edit_Save, "Save");
         Element.click(CustomersPage.back_Arrow, "BackArrow");
@@ -1610,15 +1602,15 @@ public class AllDisclosurePageComponents extends Common {
             String Party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
 
@@ -1642,7 +1634,7 @@ public class AllDisclosurePageComponents extends Common {
 
             }
 
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
             if (Element.IsDisplayed(CustomersPage.edit_Address)) {
                 if (customer.equalsIgnoreCase(Constants.MainSubject)) {
@@ -1721,7 +1713,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllDisclosuresPage.link_MainSubject_Address, "MainSubject_Address");
         assertNotSame(Constants.AddressLineOne, Element.getTextByValue(AllDisclosuresPage.input_AddressLine1));
         assertNotSame(Constants.AddressLineTwo, Element.getTextByValue(AllDisclosuresPage.input_AddressLine2));
-        assertNotSame(Constants.Number, Element.getTextByValue(AllDisclosuresPage.input_Zip));
+        assertNotSame(Constants.number, Element.getTextByValue(AllDisclosuresPage.input_Zip));
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
 
     }
@@ -1959,11 +1951,11 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_NIN_is_auto_populated_in_other_information(String inputValue) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.link_Main_subject_Other_Info, "NIN Validation");
         String DisclosureNIN = Element.getTextByValue(AllDisclosuresPage.input_InformationValue);
-        assertEquals(Constants.Number, DisclosureNIN);
+        assertEquals(Constants.number, DisclosureNIN);
         Element.clearText(AllDisclosuresPage.input_InformationValue);
         Element.enterText(AllDisclosuresPage.input_InformationValue, "NIN", inputValue);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-        Constants.Number = inputValue;
+        Constants.number = inputValue;
     }
 
     @Then("^Verify err msg for invalid \"([^\"]*)\" in disclosure$")
@@ -2010,12 +2002,12 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_updated_Email_in_disclosure_is_not_reflected_in_Customer_Associated_Information_Record(
             String email) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
 
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.tablecell_CutomerName, "Customer");
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
         Element.IsDisplayed(CustomersPage.edit_Email);
@@ -2039,7 +2031,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_updated_Email_in_disclosure_is_not_reflected_in_Party_Associated_Information_Record(String email)
             throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+        WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
         WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -2049,8 +2041,8 @@ public class AllDisclosurePageComponents extends Common {
         // Element.MouseOver(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject");
         // Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject");
         Element.scrolldown();
-        Element.javaScriptClick(AssociatedPartiesPage.table_cell_Name, "AssociatedParty");
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.javaScriptClick(AssociatedPartiesPage.tableCellName, "AssociatedParty");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
         Element.IsDisplayed(CustomersPage.edit_Email);
@@ -2139,7 +2131,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.clearText(AllDisclosuresPage.input_InformationValue);
         Element.enterText(AllDisclosuresPage.input_InformationValue, "value", Value);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (!error.contains(
                 "WRN5604 - Information Value must not contain strings 'http(s)://', 'ftp(s)://' or 'file://'. Information Value must not exceed 100 characters.")) {
             assertTrue(false);
@@ -2154,7 +2146,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_InformationValue, "value", value);
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
         }
-        String errorLabel = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String errorLabel = Element.getText(AllDisclosuresPage.labelErrorMsg);
         String error = "WRNDISC013 - Maximum length of Information Value field for this Information Type is 100 characters";
         if (!errorLabel.contains(error)) {
             assertTrue(false);
@@ -2269,8 +2261,8 @@ public class AllDisclosurePageComponents extends Common {
     @Then("^verify updated gender in disclosure is not reflected in Summary$")
     public void verify_updated_gender_in_disclosure_is_not_reflected_in_Customer_Summary_update() throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
 
         Element.scrolldown();
         int count = 1;
@@ -2395,7 +2387,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_the_error_msg_on_Mass_Validate_Subject() throws Throwable {
         Element.click(AllDisclosuresPage.button_Massvalidate_Subject, "Mass Validate Subject");
 
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (error.contains("WARN-00006 - At least one mandatory field is missing for other info node.")) {
             assertTrue(true);
         } else {
@@ -2441,7 +2433,7 @@ public class AllDisclosurePageComponents extends Common {
         if (customer.equalsIgnoreCase("Main")) {
 
             assertEquals(Constants.Country, actual);
-            assertEquals(Constants.Number, actual1);
+            assertEquals(Constants.number, actual1);
 
         } else {
             assertEquals(Constants.Country1, actual);
@@ -2502,7 +2494,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.scrolldown();
         if (Customer.equalsIgnoreCase("Main")) {
             Element.javaScriptClick(AllDisclosuresPage.link_Passport, "Passport");
-            Constants.Number = Number;
+            Constants.number = Number;
             Constants.Country = CountryOfIssue;
         } else {
             Element.javaScriptClick(AllDisclosuresPage.link_Passport, "Passport");
@@ -2522,15 +2514,15 @@ public class AllDisclosurePageComponents extends Common {
             String CountryOfIssue, String Party) throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
 
@@ -2554,13 +2546,13 @@ public class AllDisclosurePageComponents extends Common {
 
             }
 
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
             if (customer.equalsIgnoreCase(Constants.MainSubject)) {
 
                 Element.click(CustomersPage.img_EditPassPort, "EditPassport");
-                assertNotSame(Constants.Number, Element.getTextByValue(CustomersPage.input_Number));
-                Constants.Number = Number;
+                assertNotSame(Constants.number, Element.getTextByValue(CustomersPage.input_Number));
+                Constants.number = Number;
                 assertNotSame(Constants.Country, Element.getTextByValue(CustomersPage.edit_ddn_CountryOfIssueSelected));
                 Constants.Country = CountryOfIssue;
                 Element.enterText(CustomersPage.input_Number, "Number", Number);
@@ -2589,17 +2581,17 @@ public class AllDisclosurePageComponents extends Common {
     @Then("^Verify updated CountryOfIssue in disclosure is not reflected in customer Screen$")
     public void verify_updated_CountryOfIssue_in_disclosure_is_not_reflected_in_customer_Screen() throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         driver.findElement(By.xpath("//td[contains(@class,'CUSTOMER_NAME')]//a")).click();
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
 
         Element.click(CustomersPage.img_OtherIdentification, "OtherIdentification");
         String number = driver.findElement(By.xpath(
                 "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[2]//td//span[@class='ab-value ab-read-only ab-text-field']"))
                 .getText().trim();
-        assertNotSame(Constants.Number, number);
+        assertNotSame(Constants.number, number);
         String country = driver.findElement(By.xpath(
                 "//div[@id='EIM_ViewAssociatedInformationOtherIdent']//table//tr[4]//td//span[@class='pairRight fieldspan_EIM_OtherIdentIssuingCountryRO ']"))
                 .getText();
@@ -2622,7 +2614,7 @@ public class AllDisclosurePageComponents extends Common {
         actual = Element.getTextByValue(AllDisclosuresPage.ddn_CountryOfIssueSelected);
         actual1 = Element.getTextByValue(AllDisclosuresPage.input_InformationValue);
         assertNotSame(Constants.Country, actual);
-        assertNotSame(Constants.Number, actual1);
+        assertNotSame(Constants.number, actual1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
 
         Element.scrolldown();
@@ -2639,7 +2631,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_updated_gender_in_disclosure_is_not_reflected_in_AssociatedParty_Summary(String gender)
             throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+        WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
         WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -2653,7 +2645,7 @@ public class AllDisclosurePageComponents extends Common {
                     .findElement(By.xpath("(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[" + count + "]"));
             String customer = element.getText();
             Element.javaScriptClickWebElement(element, "Customer");
-            Element.javaScriptClick(AssociatedPartiesPage.tabs_AssociatedParty, "AssociatedTab");
+            Element.javaScriptClick(AssociatedPartiesPage.tabAssociatedParty, "AssociatedTab");
             if (customer.equalsIgnoreCase(Constants.MainSubject)) {
                 if (!Element.getText(AssociatedPartiesPage.genderValue).equalsIgnoreCase(Constants.genderByValue1)) {
                     assertTrue(true);
@@ -2784,15 +2776,15 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
 
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
 
@@ -2815,7 +2807,7 @@ public class AllDisclosurePageComponents extends Common {
                 Element.javaScriptClickWebElement(element, "Customer");
 
             }
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.scrolldown();
 
@@ -2857,15 +2849,15 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
 
         if (!Party.equals("Customer")) {
-            WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+            WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
             WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
             String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
             ((JavascriptExecutor) driver).executeScript(mouseOverScript, we1);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we1);
         } else {
-            visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-            Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+            visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+            Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         }
         Element.scrolldown();
         if (Party.equals("Customer")) {
@@ -2880,17 +2872,17 @@ public class AllDisclosurePageComponents extends Common {
             Element.javaScriptClickWebElement(element, "Customer");
 
         }
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.scrolldown();
         Element.scrolldown();
 
         if (Element.IsDisplayed(CustomersPage.Edit_OtherStd)) {
             Element.javaScriptClick(CustomersPage.Edit_OtherStd, "Edit OtherStd");
-            assertNotSame(Constants.Number, Element.getText(CustomersPage.input_InformationValue));
+            assertNotSame(Constants.number, Element.getText(CustomersPage.input_InformationValue));
             Element.clearText(CustomersPage.input_InformationValue);
             Element.enterText(CustomersPage.input_InformationValue, "NIN", NIN);
             Element.javaScriptClick(CustomersPage.btn_OtherStandardSave, "Save");
-            Constants.Number = NIN;
+            Constants.number = NIN;
 
         } else {
             assertTrue(false);
@@ -2928,7 +2920,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_updated_NIN_in_Customer_Summary_is_not_reflected_in_Disclosure() throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.link_Main_subject_Other_Info, "NIN Validation");
         String DisclosureNIN = Element.getTextByValue(AllDisclosuresPage.input_InformationValue);
-        assertNotSame(Constants.Number, DisclosureNIN);
+        assertNotSame(Constants.number, DisclosureNIN);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
 
     }
@@ -3438,7 +3430,7 @@ public class AllDisclosurePageComponents extends Common {
 
         Element.click(AllDisclosuresPage.Button_SaveAddCriminalTerroristProperty, "validate");
 
-        String Error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(Error);
         assertTrue(Error.contains(
                 "WRNDISC027 - Error, changes not saved. At least 1 option must be selected for the Prohibited Acts field"));
@@ -3537,9 +3529,9 @@ public class AllDisclosurePageComponents extends Common {
     @Then("^verify the Case Audit Log details\"([^\"]*)\"$")
     public void verify_details_are_present(String role) throws Throwable {
         Element.javaScriptClick(AllDisclosuresPage.table_column_Case_ID, "id");
-        Element.click(AllCasesPage.Tab_Audit, "Audit");
+        Element.click(AllCasesPage.tabAudit, "Audit");
         Element.select(CaseDeatilsPage.dropdown_Action, "Action", "Submit Disclosure");
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
         Date date = new Date();
@@ -3577,8 +3569,8 @@ public class AllDisclosurePageComponents extends Common {
         if (Element.IsDisplayed(AllDisclosuresPage.table_column_Case_ID)) {
             Element.click(AllDisclosuresPage.table_column_Case_ID, "id");
         }
-        Element.click(AllCasesPage.Tab_Audit, "Audit");
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllCasesPage.tabAudit, "Audit");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
         Date date = new Date();
@@ -3594,7 +3586,7 @@ public class AllDisclosurePageComponents extends Common {
         String DisclosureDate = Element.getText(AllDisclosuresPage.table_cell_Date);
         assertTrue(DisclosureDate.contains(formatter.format(date)));
         if (Action.equalsIgnoreCase(Element.getText(AllDisclosuresPage.table_cell_Action))
-                || Element.getText(AllDisclosuresPage.table_cell_Action).equalsIgnoreCase(Constants.AlertAction)) {
+                || Element.getText(AllDisclosuresPage.table_cell_Action).equalsIgnoreCase(Constants.alertAction)) {
             Allure.step("Case Audit correct action is displayed");
         } else {
             fail("Case Audit correct action is not displayed");
@@ -3619,14 +3611,14 @@ public class AllDisclosurePageComponents extends Common {
             Element.javaScriptClick(CustomersPage.Tab_Entities, "Entities");
             if (Element.IsDisplayed(CustomersPage.Tab_Current_Alerts)) {
                 Element.javaScriptClick(CustomersPage.Tab_Current_Alerts, "Current_Alerts");
-                Element.javaScriptClick(AllAlertsPage.table_cell_Alert_ID, "Alert_ID");
+                Element.javaScriptClick(AllAlertsPage.tableCellAlertId, "Alert_ID");
             }
-        Element.click(AllCasesPage.Tab_Audit, "Audit");
+        Element.click(AllCasesPage.tabAudit, "Audit");
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
         Date date = new Date();
         System.out.println(formatter.format(date));
-        Element.enterText(AllAlertsPage.input_Last_Updated_Between_To, "date", formatter.format(date));
-        Element.javaScriptClick(AllDisclosuresPage.button_Search, "search");
+        Element.enterText(AllAlertsPage.inputLastUpdatedBetweenTo, "date", formatter.format(date));
+        Element.javaScriptClick(AllDisclosuresPage.buttonSearch, "search");
         String text1 = Element.getText(AllDisclosuresPage.table_cell_Action);
         String text3 = Element.getText(AllDisclosuresPage.table_cell_Comment);
         String text4 = Element.getText(AllDisclosuresPage.table_cell_PerformedBy);
@@ -3639,7 +3631,7 @@ public class AllDisclosurePageComponents extends Common {
 //			assertTrue(DisclosureDate.contains(formatter.format(date)));
         // Alert Action
         if (arg1.equalsIgnoreCase(Element.getText(AllDisclosuresPage.table_cell_Action))
-                || Element.getText(AllDisclosuresPage.table_cell_Action).equalsIgnoreCase(Constants.AlertAction)) {
+                || Element.getText(AllDisclosuresPage.table_cell_Action).equalsIgnoreCase(Constants.alertAction)) {
             Allure.step("Alert Audit correct action is displayed");
         } else {
             fail("Alert Audit correct action is not displayed");
@@ -3673,7 +3665,7 @@ public class AllDisclosurePageComponents extends Common {
 
         Element.enterText(AllDisclosuresPage.input_PerformedBetweenTo, "To", formatter.format(date));
         Element.submit(AllDisclosuresPage.input_PerformedBetweenTo);
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
         // System.out.println(formatter.format(date));
 
@@ -3696,7 +3688,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Disclosure_ID, "id", Constants.DisclosureId);
         // Element.enterText(AllDisclosuresPage.input_Disclosure_ID, "id","3271");
 
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
 
     }
@@ -3734,7 +3726,7 @@ public class AllDisclosurePageComponents extends Common {
     @Then("^verify updated values in disclosure is not reflected in Customer Summary$")
     public void verify_updated_values_in_disclosure_is_not_reflected_in_Customer_Summary() throws Throwable {
 
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.scrolldown();
         Element.javaScriptClick(By.xpath("//a[text()='" + Constants.MainSubject + "']"), "customer");
         Element.click(CustomersPage.Subject, "subject");
@@ -3753,7 +3745,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_updated_values_in_disclosure_is_not_reflected_in_Associatedparty_Summary(
             String AssociatedPartyName1, String AssociatedPartyName2) throws Throwable {
 
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.scrolldown();
         System.out.println(Constants.MainSubject);
         Element.javaScriptClick(By.xpath("//a[text()='" + Constants.MainSubject + "']"), "linkassociated1");
@@ -3786,7 +3778,7 @@ public class AllDisclosurePageComponents extends Common {
     @Then("^verify updated values in disclosure is not reflected in CounterParties Summary$")
     public void verify_updated_values_in_disclosure_is_not_reflected_in_CounterParties_Summary() throws Throwable {
 
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
         Element.scrolldown();
         if (!Element.IsDisplayed(By.xpath("//*[text()='" + Constants.MainSubject + "']"))) {
             Element.click(CaseDeatilsPage.Tab_AssociatecParties, "Tab_AssociatecParties");
@@ -3919,7 +3911,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_RelatedReportId1, "RelatedReport", num);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "ValidateAndSave");
 
-        String text1 = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String text1 = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(text1.contains(ErrorMessage));
 
     }
@@ -3946,7 +3938,7 @@ public class AllDisclosurePageComponents extends Common {
         }
 
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "ValidateAndSave");
-        String text1 = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String text1 = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(text1.contains(SuccessMessage));
 
     }
@@ -4059,7 +4051,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.select(AllDisclosuresPage.dropdown_PEPType, "PEPType", ddn);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "validate");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(error);
         if (arg1.equalsIgnoreCase("Yes")) {
             assertTrue(error.contains(
@@ -4097,7 +4089,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.IsDisplayed(AllDisclosuresPage.dropdown_PEPType);
         Element.select(AllDisclosuresPage.dropdown_PEPType, "PEPType", ddn);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "validate");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains(successmessage));
 
     }
@@ -4263,8 +4255,8 @@ public class AllDisclosurePageComponents extends Common {
 
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
 
-        visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
 
         Element.scrolldown();
         String text = "";
@@ -4299,7 +4291,7 @@ public class AllDisclosurePageComponents extends Common {
 
     @Then("^Verify mandatory fields in DrivingLicense popup$")
     public void verify_mandatory_fields_in_DrivingLicense_popup() throws Throwable {
-        Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+        Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
         Element.click(CustomersPage.img_AddItem, "Add Item");
         Element.click(CustomersPage.Button_addDrivingLicence, "Add DrivingLicence");
         // WebDriverWait wait=new WebDriverWait(driver,60);
@@ -4328,8 +4320,8 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Constants.Type1 = CountryOfIssue;
         }
-        if (Constants.Number.equals("")) {
-            Constants.Number = Number;
+        if (Constants.number.equals("")) {
+            Constants.number = Number;
 
         } else {
             Constants.Number1 = Number;
@@ -4347,9 +4339,9 @@ public class AllDisclosurePageComponents extends Common {
         Element.click(CustomersPage.Edit_DrivingLicence, "edit");
         String num = Element.getTextByValue(CustomersPage.input_DLnumber);
         if (Customer.equals("Main")) {
-            assertEquals(Constants.Number, num);
+            assertEquals(Constants.number, num);
             assertEquals(Constants.Type, Element.getTextByValue(CustomersPage.dropdown_CountryofIssue));
-            Constants.Number = Number;
+            Constants.number = Number;
             Constants.Type = CountryOfIssue;
 
         } else {
@@ -4384,11 +4376,11 @@ public class AllDisclosurePageComponents extends Common {
     @When("^verify DrivingLicense updated value reflected in disclosure for \"([^\"]*)\"$")
     public void verify_DrivingLicense_updated_value_reflected_in_disclosure(String Customer) throws Throwable {
         String number1 = Element.getTextByValue(AllDisclosuresPage.input_Information_Value);
-        System.out.println(number1 + "number test" + Constants.Number);
+        System.out.println(number1 + "number test" + Constants.number);
         String country = Element.getTextByValue(CustomersPage.edit_ddn_CountryOfIssueSelected);
         System.out.println(country + "country test" + Constants.Type);
         if (Customer.equalsIgnoreCase("Main")) {
-            assertEquals(Constants.Number, number1);
+            assertEquals(Constants.number, number1);
             assertEquals(Constants.Type, country);
         } else {
             assertEquals(Constants.Number1, number1);
@@ -4469,7 +4461,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Information_Value, "information", Number2);
         Element.selectByValue(CustomersPage.dropdown_CountryofIssue, "country", arg2);
         if (Customer.equalsIgnoreCase("Main")) {
-            Constants.Number = Number2;
+            Constants.number = Number2;
             Constants.Type = arg2;
 
         } else {
@@ -4489,28 +4481,28 @@ public class AllDisclosurePageComponents extends Common {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
         for (int i = 1; i <= 2; i++) {
             if (i == 1) {
-                Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "sub");
+                Element.click(AllCasesPage.imgButtonSubjectsDropdown, "sub");
                 Element.click(AllCasesPage.link_AssociatedParties, "associate");
                 Element.click(By.xpath("//a[text()='Other Associated Parties']"), "asso");
                 Element.click(By.xpath("(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]"), "asso1");
             } else if (i == 2) {
-                visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-                Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+                visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+                Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
                 Element.click(By.xpath("//a[text()='Customers']"), "cust");
                 Element.javaScriptClick(By.xpath("(//td[contains(@class,'CUSTOMER_NAME')]//a)[1]"), "cust");
 
             }
             System.out.println("i value is " + i);
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
 
             driver.findElement(By.xpath("//div[@id='dDriving Licenses']//img")).click();
-            assertNotSame(Constants.Number, Element.getText(CustomersPage.input_DLnumber));
+            assertNotSame(Constants.number, Element.getText(CustomersPage.input_DLnumber));
             assertNotSame(Constants.Type, Element.getSelectedDropdownValue(CustomersPage.dropdown_CountryofIssue));
             Element.javaScriptClick(CustomersPage.edit_Save, "Save");
 
             Element.click(CustomersPage.Edit_DrivingLicence, "DL");
             Element.enterText(CustomersPage.input_DLnumber, "num", "11111111111");
-            Constants.Number = "11111111111";
+            Constants.number = "11111111111";
             Element.select(CustomersPage.dropdown_CountryofIssue, "country", "Algeria");
             Constants.Type = "Algeria";
             Element.javaScriptClick(CustomersPage.edit_Save, "Save");
@@ -4534,18 +4526,18 @@ public class AllDisclosurePageComponents extends Common {
 
         driver.findElement(By.xpath("(//div[contains(@id,'Other Information')]//a)[2]")).click();
         actual = driver.findElement(AllDisclosuresPage.input_Information_Value).getText();
-        assertNotSame(Constants.Number, actual);
+        assertNotSame(Constants.number, actual);
         String country = Element.getSelectedDropdownValue(CustomersPage.edit_ddn_CountryOfIssueSelected);
         assertNotSame(Constants.Type, country);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
 
         Constants.Type = "";
-        Constants.Number = "";
+        Constants.number = "";
     }
 
     @When("^verify \"([^\"]*)\" is present$")
     public void verify_is_present(String messsage) throws Throwable {
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("Error Message is =" + error);
             assertTrue(error.contains(messsage)||
                     error.contains("WRN5600 - FM Book Entity value to be updated to perform the action requested"));
@@ -4642,7 +4634,7 @@ public class AllDisclosurePageComponents extends Common {
             throws Throwable {
         Element.click(AllDisclosuresPage.Button_AddCriminalTerroristProperty, "AddCriminalTerroristProperty");
         Element.click(AllDisclosuresPage.button_Save, "Save");
-        String ErrorMsg = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String ErrorMsg = Element.getText(AllDisclosuresPage.labelErrorMsg);
         String actualerror = "There were validation errors, see below";
         if (ErrorMsg.contains(actualerror)) {
             assertTrue(true);
@@ -4680,7 +4672,7 @@ public class AllDisclosurePageComponents extends Common {
 
         Element.enterText(AllDisclosuresPage.Input_PropertyValue, "PropertyValue", "Test");
         Element.click(AllDisclosuresPage.button_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("Error 2 " + error);
         if (error.contains("CFG-10059 - There were validation errors, see below")) {
             Element.click(AllDisclosuresPage.Button_AddCriminalTerroristProperty, "AddCriminalTerroristProperty");
@@ -4717,7 +4709,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.Input_LocationDescription, "LocationDescription", "Test");
         Element.enterText(AllDisclosuresPage.Input_PropertyValue, "PropertyValue", "1");
         Element.click(AllDisclosuresPage.button_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10059 - There were validation errors, see below."));
     }
 
@@ -4772,9 +4764,9 @@ public class AllDisclosurePageComponents extends Common {
 //		Element.enterText(AllDisclosuresPage.input_Add_AddressLine3, "PropertyDes", "Test");
 //		Element.enterText(AllDisclosuresPage.input_Add_City, "PropertyDes", "Test");
         Element.click(AllDisclosuresPage.button_Save, "Save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(error);
-        Element.verifyTextContains(AllDisclosuresPage.Label_errorMsg, "error", "");
+        Element.verifyTextContains(AllDisclosuresPage.labelErrorMsg, "error", "");
         Element.scrolldown();
         Element.click(AllDisclosuresPage.Button_AddCriminalTerroristProperty, "AddCriminalTerroristProperty");
 
@@ -4848,9 +4840,9 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Add_AddressLine3, "PropertyDes", "Test");
         Element.enterText(AllDisclosuresPage.input_Add_City, "PropertyDes", "Test");
         Element.click(AllDisclosuresPage.button_Save, "Save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("all mandat" + error);
-        Element.verifyTextContains(AllDisclosuresPage.Label_errorMsg, "error", "");
+        Element.verifyTextContains(AllDisclosuresPage.labelErrorMsg, "error", "");
         Element.scrolldown();
         Element.click(AllDisclosuresPage.Link_Edit_Terrorist, "Edit_Terrorist");
         Element.click(AllDisclosuresPage.Button_Edit_Delete, "Delete");
@@ -4877,7 +4869,7 @@ public class AllDisclosurePageComponents extends Common {
         Constants.Country = arg3;
 
         Element.enterText(AllDisclosuresPage.input_Add_Zip, "PropertyDes", arg4);
-        Constants.Number = arg4;
+        Constants.number = arg4;
 
         Element.enterText(AllDisclosuresPage.input_Add_AddressLine3, "PropertyDes", arg1);
         Element.enterText(AllDisclosuresPage.input_Add_City, "PropertyDes", arg2);
@@ -4896,7 +4888,7 @@ public class AllDisclosurePageComponents extends Common {
         assertEquals(addressLine1, Constants.CurrentAddress1);
         assertEquals(addressLine2, Constants.CurrentAddress2);
         assertEquals(Country, Constants.Country);
-        assertEquals(Number, Constants.Number);
+        assertEquals(Number, Constants.number);
         Element.click(AllDisclosuresPage.Button_Close, "Close");
     }
 
@@ -4924,7 +4916,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.scrolldown();
             Element.click(AllDisclosuresPage.Link_Edit_Terrorist, "EditTerroriiest");
             Element.click(AllDisclosuresPage.Button_Edit_Delete, "delete");
-            String Successmsg = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String Successmsg = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertTrue(Successmsg.contains("CFG-20009 - Workflow action completed."));
 
         }
@@ -4964,7 +4956,7 @@ public class AllDisclosurePageComponents extends Common {
 //		Element.enterText(AllDisclosuresPage.input_Add_AddressLine3, "PropertyDes", arg1);
         Element.enterText(AllDisclosuresPage.input_Add_City, "PropertyDes", arg2);
         Element.click(AllDisclosuresPage.button_Save, "Save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("21st error" + error);
         assertTrue(error.contains("WRNDISC032 - There were validation errors, see below."));
     }
@@ -4980,7 +4972,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.Dropdown_LocationType, "PropertyCurrency", "Account");
 
         Element.click(AllDisclosuresPage.button_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(error);
         assertTrue(error.contains(
                 "If Location Type is selected as Account, at least one of Financial Institution Name, Account Name, Account Number, Sort Code, Account Number, IBAN, BIC, Other Account Reference, Customer Reference Number or Crypto Asset Location must be provided."));
@@ -5140,7 +5132,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_Add_IBAN, "IBAN", "111111");
             Element.click(AllDisclosuresPage.button_Save, "save");
 
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "The IBAN must be made up of; 2 letters (A-Z), 2 numbers (0-9) then between 11-30 additional letters and numbers; For example: GB12BG23F3200FG3234")) {
                 Element.scrolldown();
@@ -5158,7 +5150,7 @@ public class AllDisclosurePageComponents extends Common {
 
         if (arg1.equalsIgnoreCase("AccountNumber")) {
             Element.enterText(AllDisclosuresPage.input_Add_ACCOUNT_NUMBER, "ACNum", "Test");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("WRNDISC024 - The Account Number must be exactly 8 digits long")) {
                 assertTrue(true);
                 Element.scrolldown();
@@ -5184,7 +5176,7 @@ public class AllDisclosurePageComponents extends Common {
             }
         } else if (arg1.equalsIgnoreCase("Sortcode")) {
             Element.enterText(AllDisclosuresPage.input_Add_SORT_CODE, "ACNum", "Test");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("The Sort Code must be exactly 6 digits long")) {
                 Element.scrolldown();
                 Element.click(AllDisclosuresPage.Button_AddCriminalTerroristProperty, "Add");
@@ -5211,7 +5203,7 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_non_mandatoryfield_and_maximum_characters(String arg1, int arg2, int arg3) throws Throwable {
 
         Element.enterText(AllDisclosuresPage.input_Add_BIC, "ACNum", "Test");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (error.contains("The BIC must be made up of numbers and letters between 8 and 11 letters and numbers")) {
             Element.scrolldown();
             Element.click(AllDisclosuresPage.Button_AddCriminalTerroristProperty, "Add");
@@ -5433,7 +5425,7 @@ public class AllDisclosurePageComponents extends Common {
         }
         Element.clearText(AllDisclosuresPage.Input_LocationDescription);
         Element.click(AllDisclosuresPage.button_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(error);
         if (error.contains("WRNDISC030 - Location Description is mandatory")) {
             Element.scrolldown();
@@ -5485,7 +5477,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.Input_LocationDescription, "Des", "Test");
         Element.click(AllDisclosuresPage.button_Save, "save");
 
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("21st error" + error);
         assertTrue(error.contains("WRNDISC032 - There were validation errors, see below."));
     }
@@ -5500,7 +5492,7 @@ public class AllDisclosurePageComponents extends Common {
         assertEquals(addressLine1, Constants.CurrentAddress1);
         assertEquals(addressLine2, Constants.CurrentAddress2);
         assertEquals(Country, Constants.Country);
-        assertEquals(Number, Constants.Number);
+        assertEquals(Number, Constants.number);
     }
 
     @When("^Add TaxDetails$")
@@ -5541,7 +5533,7 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
         }
-        String Error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println(Error);
         if (Error.contains("CFG-10021 - Information Value* is mandatory.")
                 || Error.contains("CFG-10021 - Information Value is mandatory.")) {
@@ -5676,7 +5668,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.clearText(CustomersPage.input_InformationValue);
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Save");
 
-            String Error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String Error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             System.out.println(Error);
             assertTrue(Error.contains("CFG-10021 - Information Value is mandatory."));
         }
@@ -5686,8 +5678,8 @@ public class AllDisclosurePageComponents extends Common {
     public void verify_Updated_TaxDetails_in_disclosure_is_not_reflected_in_Customer_Screen(String arg1)
             throws Throwable {
         Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        visibilityOfElement(AllCasesPage.imgbutton_Subjects_Dropdown);
-        Element.javaScriptClick(AllCasesPage.imgbutton_Subjects_Dropdown, "Subjects");
+        visibilityOfElement(AllCasesPage.imgButtonSubjectsDropdown);
+        Element.javaScriptClick(AllCasesPage.imgButtonSubjectsDropdown, "Subjects");
 
         Element.scrolldown();
         for (int i = 0; i <= 1; i++) {
@@ -5699,7 +5691,7 @@ public class AllDisclosurePageComponents extends Common {
 
                 Element.javaScriptClick(CustomersPage.tablecell_CutomerName, "Customer");
             }
-            Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+            Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
             Element.scrolldown();
             Element.scrolldown();
             Element.IsDisplayed(CustomersPage.Edit_OtherStd);
@@ -5760,7 +5752,7 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
         }
-        String Success = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Success = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(Success.contains("CFG-20009 - Workflow action completed."));
         Constants.Type = arg2;
         Constants.genderByValue1 = arg3;
@@ -5808,11 +5800,11 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Original Amount is mandatory."));
         Element.enterText(AllDisclosuresPage.input_Original_Amount, "Date", arg3);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String success = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String success = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(success.contains("CFG-20009 - Workflow action completed."));
     }
 
@@ -5830,7 +5822,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Origination Currency is mandatory."));
         Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Origination_Currency", "Leone");
     }
@@ -5850,7 +5842,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Transaction Date/Time is mandatory."));
         Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Origination_Currency", "Leone");
 
@@ -5886,7 +5878,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
 
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertEquals(error, success);
 
         }
@@ -5924,7 +5916,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.selectByIndex(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", 0);
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Debit/Credit is mandatory."));
         Element.selectByIndex(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", 2);
     }
@@ -5960,7 +5952,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 0);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Other Party Subject is mandatory."));
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
 
@@ -6319,7 +6311,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (error.contains("CFG-10021 - Transaction Type is mandatory.")) {
             assertTrue(true);
             Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Origination_Currency", "Travel Chque");
@@ -6354,7 +6346,7 @@ public class AllDisclosurePageComponents extends Common {
                 Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
                 Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
                 Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-                String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+                String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
                 if (error.contains("WRNDISC038 - The Payment Card Number must between 13 and 19 numbers (0-9)")) {
                     assertTrue(true);
                 } else {
@@ -6385,12 +6377,12 @@ public class AllDisclosurePageComponents extends Common {
                 Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
                 if (i == 0 || i == 1 || i == 2) {
 
-                    String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+                    String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
                     String Errormsg = ("WRNDISC037 - The ISIN must be made up of: 2 letters (A-Z), 9 characters (A-Z0-9) and 1 number (0-9) with max length 12");
                     assertTrue(error.contains(Errormsg));
                 } else if (i == 3) {
 
-                    String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+                    String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
                     assertTrue(error.contains("CFG-20009 - Workflow action completed."));
                 }
 
@@ -6436,7 +6428,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
             Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertEquals(error, success);
         }
     }
@@ -6482,7 +6474,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.selectByIndex(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", 0);
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Debit/Credit is mandatory."));
         Element.selectByIndex(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", 2);
     }
@@ -6529,7 +6521,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 0);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Other Party Subject is mandatory."));
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
     }
@@ -6743,7 +6735,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Transaction Date/Time is mandatory."));
         Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Origination_Currency", "Leone");
     }
@@ -6776,7 +6768,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.dropdown_CREDIT_DEBIT_CODE, "CREDIT_DEBIT", "Debit");
         Element.selectByIndex(AllDisclosuresPage.Dropdown_OtherPartySubject, "Origination_Currency", 1);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         assertTrue(error.contains("CFG-10021 - Origination Currency is mandatory."));
         Element.select(AllDisclosuresPage.dropdown_Origination_Currency, "Origination_Currency", "Leone");
     }
@@ -6885,7 +6877,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_BuildngSocietyRollNum, "BuildingSocietyNum", "12345678");
             Element.enterText(AllDisclosuresPage.input_AccountNumber, "9Numbers", "123456789");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertTrue(error.contains("The Account Number must be exactly 8 digits long"));
             Element.click(AllDisclosuresPage.Edit_Step3C_MainPartyManualAccounts, "Edit");
             Element.selectByIndex(AllDisclosuresPage.Dropdown_Type, "Type", 3);
@@ -6899,7 +6891,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName, "8Numbers", "1234567");
             Element.enterText(AllDisclosuresPage.input_BuildngSocietyRollNum, "8Numbers", "12345678");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertTrue(error.contains("The Sort Code must be exactly 6 digits long"));
             Element.click(AllDisclosuresPage.Edit_Step3C_MainPartyManualAccounts, "Edit");
             Element.selectByIndex(AllDisclosuresPage.Dropdown_Type, "Type", 3);
@@ -6920,7 +6912,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_AccountName, "8Numbers", "1234567");
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName, "8Numbers", "1234567");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertTrue(error.contains(
                     "The IBAN must be made up of; 2 letters (A-Z), 2 numbers (0-9) then between 11-30 additional letters and numbers; For example: GB12BG23F3200FG3234"));
             Element.click(AllDisclosuresPage.Edit_Step3C_MainPartyManualAccounts, "Edit");
@@ -6934,7 +6926,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName, "FIName", "12345678");
             Element.enterText(AllDisclosuresPage.input_BIC1, "BIC", "1234567");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             assertTrue(error.contains(
                     "The BIC must be made up of numbers and letters between 8 and 11 letters and numbers; For example: GB123456"));
             Element.click(AllDisclosuresPage.Edit_Step3C_MainPartyManualAccounts, "Edit");
@@ -7315,7 +7307,7 @@ public class AllDisclosurePageComponents extends Common {
             // TODO: handle exception
         }
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String Error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (Error.contains(ErrorMsg)) {
             assertTrue(true);
         } else {
@@ -7881,7 +7873,7 @@ public class AllDisclosurePageComponents extends Common {
 
         }
         Element.clearText(AllDisclosuresPage.input_Created_Date_From);
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
     }
 
@@ -7916,7 +7908,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_AccountBalance, "AcBal", "0.01");
         Element.clearText(AllDisclosuresPage.input_BalanceDateTime);
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (error.contains(
                 "WRNDISC044 - If Account Balance is provided, then Balance Date Time and Account Currency must also be provided")) {
             assertTrue(true);
@@ -7937,7 +7929,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_BalanceDateTime, "Date", "26/09/2023");
         Element.select(AllDisclosuresPage.Dropdown_AccountCurrency, "AcCurrency", "Gold");
         Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (error.contains("WRNDISC042 - Provided date can not be future dated")) {
             assertTrue(true);
             Element.enterText(AllDisclosuresPage.input_AccountBalance, "AcBal", "1");
@@ -7964,7 +7956,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_BalanceDateTime, "open", "26/09/2022");
 
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "WRNDISC044 - If Account Balance is provided, then Balance Date Time and Account Currency must also be provided")) {
                 assertTrue(true);
@@ -7982,7 +7974,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.select(AllDisclosuresPage.Dropdown_AccountCurrency, "AcCurrency", "Gold");
             Element.enterText(AllDisclosuresPage.input_OpenedOn, "OpenedOn", "26/09/2023");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("WRNDISC042 - Provided date can not be future dated")) {
                 assertTrue(true);
                 Element.enterText(AllDisclosuresPage.input_OpenedOn, "OpenedOn", "26/09/2022");
@@ -7998,7 +7990,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.select(AllDisclosuresPage.Dropdown_AccountCurrency, "AcCurrency", "Gold");
             Element.enterText(AllDisclosuresPage.input_ClosedOn, "ClosedOn", "26/09/2023");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("WRNDISC042 - Provided date can not be future dated")) {
                 assertTrue(true);
                 Element.enterText(AllDisclosuresPage.input_ClosedOn, "ClosedOn", "26/09/2022");
@@ -8173,7 +8165,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.Input_LocationDescription, "LocationDescription", "Test");
 
         Element.click(AllDisclosuresPage.button_Save, "save");
-        String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
         System.out.println("Test :" + error);
         if (error.contains("Workflow action completed.")) {
             assertTrue(true);
@@ -8234,7 +8226,7 @@ public class AllDisclosurePageComponents extends Common {
 
             }
             Element.click(AllDisclosuresPage.button_Save, "Save");
-            Element.verifyTextContains(AllDisclosuresPage.Label_errorMsg, "error",
+            Element.verifyTextContains(AllDisclosuresPage.labelErrorMsg, "error",
                     "WRNDISC021 - Address Line 1, Address Line 2, Country and ZIP/Postal Code are mandatory");
 
         }
@@ -8429,7 +8421,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.click(HRCMPage.button_Audit, "Audit");
         Element.click(HRCMPage.input_Performed_Between_To, "Date");
         Element.click(HRCMPage.input_Performed_Between_Today, "TodayDate");
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         List<WebElement> audit = driver.findElements(By.xpath("//td[@class='cell_DISC_AuditLog_CommentText']//span"));
         boolean match = false;
         for (int i = 0; i < audit.size(); i++) {
@@ -8549,7 +8541,7 @@ public class AllDisclosurePageComponents extends Common {
 
             }
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("CFG-20009 - Workflow action completed.")) {
                 assertTrue(true);
             } else {
@@ -8572,7 +8564,7 @@ public class AllDisclosurePageComponents extends Common {
                 Element.enterText(AllDisclosuresPage.input_DebitTurnover, "DebitTurnover", arg2);
             }
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("CFG-20009 - Workflow action completed.")) {
                 assertTrue(true);
             } else {
@@ -8663,7 +8655,7 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
         }
-        String Success = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Success = Element.getText(AllDisclosuresPage.labelErrorMsg);
         if (Success.contains(
                 "WRNDISC036 - Error. Changes not saved, Information type is selected as Official ID Card. Nationality cannot be left null.")) {
             assertTrue(true);
@@ -8686,7 +8678,7 @@ public class AllDisclosurePageComponents extends Common {
         } else {
             Element.javaScriptClick(CustomersPage.edit_Save1, "Save");
         }
-        String Success = Element.getText(AllDisclosuresPage.Label_errorMsg);
+        String Success = Element.getText(AllDisclosuresPage.labelErrorMsg);
 
         if (Success.contains(
                 "WRNDISC035 - Error. Changes not saved, Information type is selected as Official ID Card. Information Value must not exceed 50 characters.")) {
@@ -8808,7 +8800,7 @@ public class AllDisclosurePageComponents extends Common {
 
             Element.selectByIndex(CustomersPage.dropdown_Nationality, "Nationality", 0);
             Element.javaScriptClick(AllDisclosuresPage.btn_Validate_And_Save, "Save");
-            String Success = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String Success = Element.getText(AllDisclosuresPage.labelErrorMsg);
 
             if (Success.contains("Nationality is mandatory")) {
                 assertTrue(true);
@@ -9002,7 +8994,7 @@ public class AllDisclosurePageComponents extends Common {
         }
 
         Element.clearText(AllDisclosuresPage.input_Created_Date_From);
-        Element.click(AllDisclosuresPage.button_Search, "search");
+        Element.click(AllDisclosuresPage.buttonSearch, "search");
         Element.scrolldown();
     }
 
@@ -9052,7 +9044,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.selectByIndex(AllDisclosuresPage.Dropdown_Type_MP, "Type", 4);
             Element.enterText(AllDisclosuresPage.input_AccountNumber_MP, "9Numbers", "123456789");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("The Account Number must be exactly 8 digits long")) {
                 assertTrue(true);
 //				Element.click(AllDisclosuresPage.Link_Edit_MainPartyManualTransaction, "Edit");
@@ -9079,7 +9071,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_MP, "8Numbers", "1234567");
             Element.enterText(AllDisclosuresPage.input_BuildngSocietyRollNum_MP, "8Numbers", "12345678");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("The Sort Code must be exactly 6 digits long")) {
                 assertTrue(true);
 //				Element.click(AllDisclosuresPage.Link_Edit_MainPartyManualTransaction, "Edit");
@@ -9123,7 +9115,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_AccountName_MP, "8Numbers", "1234567");
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_MP, "8Numbers", "1234567");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "The IBAN must be made up of; 2 letters (A-Z), 2 numbers (0-9) then between 11-30 additional letters and numbers; For example: GB12BG23F3200FG3234")) {
                 assertTrue(true);
@@ -9152,7 +9144,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_MP, "FIName", "1234567");
 
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "The BIC must be made up of numbers and letters between 8 and 11 letters and numbers; For example: GB123456")) {
                 assertTrue(true);
@@ -9254,7 +9246,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_SortCode_OP, "9Numbers", "123456");
 
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("The Account Number must be exactly 8 digits long")) {
                 assertTrue(true);
             } else {
@@ -9279,7 +9271,7 @@ public class AllDisclosurePageComponents extends Common {
             Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_OP, "9Numbers", "123456789");
 
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains("The Sort Code must be exactly 6 digits long")) {
                 assertTrue(true);
             } else {
@@ -9323,7 +9315,7 @@ public class AllDisclosurePageComponents extends Common {
 //		Element.enterText(AllDisclosuresPage.input_AccountName_OP, "9Numbers", "12345678");
 //		Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_OP, "9Numbers", "123456789");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "The IBAN must be made up of; 2 letters (A-Z), 2 numbers (0-9) then between 11-30 additional letters and numbers; For example: GB12BG23F3200FG3234")) {
                 assertTrue(true);
@@ -9349,7 +9341,7 @@ public class AllDisclosurePageComponents extends Common {
 //		Element.enterText(AllDisclosuresPage.input_AccountName_OP, "9Numbers", "12345678");
 //		Element.enterText(AllDisclosuresPage.input_FinancialInstituationName_OP, "9Numbers", "123456789");
             Element.click(AllDisclosuresPage.btn_Validate_And_Save, "Validate and Save");
-            String error = Element.getText(AllDisclosuresPage.Label_errorMsg);
+            String error = Element.getText(AllDisclosuresPage.labelErrorMsg);
             if (error.contains(
                     "The BIC must be made up of numbers and letters between 8 and 11 letters and numbers; For example: GB123456")) {
                 assertTrue(true);
@@ -9528,7 +9520,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.select(AllDisclosuresPage.otherPartySub, "OtherPartySub", "Unknown/Not relevant to the Suspicion");
         Element.click(AllDisclosuresPage.btn_Validate_And_Save1, "ValidateAndSave");
         Element.waitFor(1000);
-        Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+        Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
     }
 
     @When("^Delete Disclosure \"([^\\\"]*)\"$")
@@ -9536,7 +9528,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.click(AllDisclosuresPage.delDisclosureBTN, "Delete Disclosure");
         Element.click(AllDisclosuresPage.confirmDelete, "Conform Disclosure");
         Element.waitFor(1000);
-        Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+        Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
     }
 
     @Then("^SearchDisclosureByDisclosureStatusSARTypeCaseID \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -9548,7 +9540,7 @@ public class AllDisclosurePageComponents extends Common {
         Element.enterText(AllDisclosuresPage.input_Case_ID, "Case ID", CaseID);
         Element.select(AllDisclosuresPage.dropdown_SAR_Type, " SARType", SARType);
         Element.select(AllDisclosuresPage.dropdown_Disclosure_Status, "Disclosure Status", DisclosureStatus);
-        Element.click(AllDisclosuresPage.button_Search, "Search");
+        Element.click(AllDisclosuresPage.buttonSearch, "Search");
     }
 
     @When("^Click on View hyperlink in search results$")

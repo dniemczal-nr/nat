@@ -23,7 +23,6 @@ import org.openqa.selenium.WebElement;
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 //import SeleniumHelper.SeleniumHelper;
@@ -34,7 +33,7 @@ public class MinorGroupComponents extends Common{
 	public static  String CreateMinorGroupAndVerify(String SuccessMessage) throws InterruptedException
 	{
 		String groupname="";
-		if(Constants.CurrentUserRole.equals("InvestigatorL2UK")||Constants.CurrentUserRole.equals("SupervisorUK")||Constants.CurrentUserRole.equals("FrontLineManagerrUK"))
+		if(Constants.currentUserRole.equals("InvestigatorL2UK")||Constants.currentUserRole.equals("SupervisorUK")||Constants.currentUserRole.equals("FrontLineManagerrUK"))
 		{
 			if(Element.IsDisplayed(MinorGroupPage.button_Save_Disabled))
 			{
@@ -53,7 +52,7 @@ public class MinorGroupComponents extends Common{
 		 groupname="Minor Group "+System.currentTimeMillis();
 		Element.enterText(MinorGroupPage.input_Name, "Minor Group Name", groupname);
 		Element.click(MinorGroupPage.button_Save, "Save");
-		Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+		Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
 		
 		}
 		return groupname;

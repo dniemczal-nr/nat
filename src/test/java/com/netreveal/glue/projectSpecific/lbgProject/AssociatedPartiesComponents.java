@@ -4,11 +4,8 @@ import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.fail;
 
 import java.io.File; //added by BAE
-import java.io.FileInputStream; //added by BAE
 import java.io.IOException; //added by BAE
-import java.io.InputStream; //added by BAE
 import java.text.ParseException; //added by BAE
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -22,14 +19,10 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions; //added by BAE
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import junit.framework.Assert;
-import com.fasterxml.jackson.core.type.TypeReference; //added by BAE
-import com.fasterxml.jackson.databind.DeserializationFeature; //added By BAE
 import com.fasterxml.jackson.databind.ObjectMapper; //added By BAE
 import com.netreveal.glue.projectSpecific.lbgProject.commonFunctions.Common;
 import com.netreveal.pages.projectSpecific.lbgProject.*;
 import com.netreveal.glue.projectSpecific.lbgProject.reusable.*;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -41,7 +34,7 @@ public class AssociatedPartiesComponents extends Common {
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_CoreAttributes)) {
             Element.click(AssociatedPartiesPage.plusbutton_CoreAttributes, "CoreAttributes plus");
         }
-        Element.IsPresent(AssociatedPartiesPage.input_Associated_PartyName, "Associated_PartyName field");
+        Element.IsPresent(AssociatedPartiesPage.inputAssociatedPartyName, "Associated_PartyName field");
         Element.IsPresent(AssociatedPartiesPage.input_Tax_Number, "Tax_Number field");
         Element.IsPresent(AssociatedPartiesPage.input_Occupation, "Occupation field");
         Element.IsPresent(AssociatedPartiesPage.input_Primary_Activity, "Primary_Activity field");
@@ -80,7 +73,7 @@ public class AssociatedPartiesComponents extends Common {
     @Then("^VerifyClearAndSearchButton$")
     public void VerifyClearAndSearchButton() throws InterruptedException {
         if (Element.IsDisplayed(AssociatedPartiesPage.button_Clear)
-                && Element.IsDisplayed(AssociatedPartiesPage.button_Search)) {
+                && Element.IsDisplayed(AssociatedPartiesPage.buttonSearch)) {
 
             Allure.step("Clear and Search buttons are shown to the user");
             // CRAFT_Report.LogInfo("Verify that Clear and Search buttons are shown","Clear
@@ -200,10 +193,10 @@ public class AssociatedPartiesComponents extends Common {
             throws Throwable {
         System.out.println(Constants.TaxNo);
         Element.click(By.id("LBG_EIM_SearchAssociatedPartiestab"), "Search for Associated Parties");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 Constants.AssociatedPartyName);
         Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", Constants.TaxNo);
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         List<WebElement> tablerow = driver.findElements(AssociatedPartiesPage.tablerow_AssociatedParties);
         System.out.println(tablerow.size());
         Element.verifyText(AssociatedPartiesPage.table_Cell_TaxNumber, "Tax Number", Constants.TaxNo);
@@ -411,7 +404,7 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(By.id("LBG_EIM_SearchAssociatedPartiestab"), "Search for Associated Parties");
 
         Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", Constants.TaxNo);
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         List<WebElement> tablerow = driver.findElements(AssociatedPartiesPage.tablerow_AssociatedParties);
         System.out.println(tablerow.size());
         Element.verifyText(AssociatedPartiesPage.table_Cell_TaxNumber, "Tax Number", Constants.TaxNo);
@@ -468,8 +461,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.enterText(AssociatedPartiesPage.input_Occupation, "Associated Party Occupation",
                 AssociatedPartyOccupation);
         Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type", "Personal");
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        String associated_Party_Name = Element.getText(AssociatedPartiesPage.table_cell_Name);
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        String associated_Party_Name = Element.getText(AssociatedPartiesPage.tableCellName);
         String[] name = associated_Party_Name.split(" ");
         String expected_last_name = name[1];
         Element.click(AssociatedPartiesPage.button_Copy, "Copy button");
@@ -526,8 +519,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.enterText(AssociatedPartiesPage.input_Primary_Activity, "Associated Party Primary Activity",
                 AssociatedPartyPrimaryActivity);
         Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type", "Corporate");
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        String expected_name = Element.getText(AssociatedPartiesPage.table_cell_Name);
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        String expected_name = Element.getText(AssociatedPartiesPage.tableCellName);
 
         Element.click(AssociatedPartiesPage.button_Copy, "Copy button");
         Element.IsPresent(AssociatedPartiesPage.label_Corporate_Associated_Party_popup,
@@ -567,9 +560,9 @@ public class AssociatedPartiesComponents extends Common {
             // CRAFT_Report.LogInfo("verify new associated party creation","The New
             // Associated Party not created ", Status.FAIL);
         }
-        driver.findElement(AssociatedPartiesPage.input_Associated_PartyName).sendKeys(AssociatedPartyCompanyName);
-        driver.findElement(AssociatedPartiesPage.button_Search).click();
-        driver.findElement(AssociatedPartiesPage.table_cell_Name).click();
+        driver.findElement(AssociatedPartiesPage.inputAssociatedPartyName).sendKeys(AssociatedPartyCompanyName);
+        driver.findElement(AssociatedPartiesPage.buttonSearch).click();
+        driver.findElement(AssociatedPartiesPage.tableCellName).click();
         driver.findElement(AssociatedPartiesPage.button_Delete).click();
 
     }
@@ -579,7 +572,7 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchByAssociatedPartyNameAndVerify(String AssociatedPartyFirstName, String AssociatedPartyLastName)
             throws InterruptedException, IOException, ParseException, Throwable {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Constants.AP_Details = true;
+        Constants.apDetails = true;
         JsonHandling.readJSON();
         String associatedPartyName=null;
         if(AssociatedPartyFirstName.equals("")) {
@@ -589,13 +582,13 @@ public class AssociatedPartiesComponents extends Common {
          associatedPartyName = AssociatedPartyFirstName + " "
                 + AssociatedPartyLastName;
         }
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 associatedPartyName);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_cell_Name, associatedPartyName,
+        Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.tableCellName, associatedPartyName,
                 "Associated Party Name", "Associated Party");
     }
 
@@ -604,8 +597,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
         Element.enterText(AssociatedPartiesPage.input_Occupation, "Associated Party Occupation",
                 AssociatedPartyOccupation);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_cell_occupation, AssociatedPartyOccupation,
@@ -618,8 +611,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
         Element.enterText(AssociatedPartiesPage.input_Primary_Activity, "Associated Party Primary Activity",
                 AssociatedPartyPrimaryActivity);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTableIgnoreCase(AssociatedPartiesPage.table_cell_PrimaryActivity,
@@ -630,15 +623,15 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyByType(String AssociatedPartyFirstName, String AssociatedPartyType)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
         }
         Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type",
                 AssociatedPartyType);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_cell_AssociatedPartyType, AssociatedPartyType,
@@ -649,14 +642,14 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyBySource(String AssociatedPartyFirstName, String AssociatedPartySource)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
         }
         Element.enterText(AssociatedPartiesPage.input_Source, "Associated Party's Source", AssociatedPartySource);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_cell_Source, AssociatedPartySource,
@@ -667,15 +660,15 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyByCategory(String AssociatedPartyFirstName, String AssociatedPartyCategory)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_SupplementaryAttributes)) {
             Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
         }
         Element.select(AssociatedPartiesPage.dropdown_search_category, "Associated Party Category",
                 AssociatedPartyCategory);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_cell_Category, AssociatedPartyCategory,
@@ -686,7 +679,7 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyByBankrupt(String AssociatedPartyFirstName, String Bankrupt)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1)) {
             Element.click(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1, "plusbutton CDDKYCRiskAttributes");
@@ -694,8 +687,8 @@ public class AssociatedPartiesComponents extends Common {
         // Element.select(AssociatedPartiesPage.dropdown_Bankrupt, "Bankrupt",
         // Bankrupt); //commented by BAE
         Element.select(AssociatedPartiesPage.input_Bankrupt, "Bankrupt", Bankrupt); // added by BAE
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         if (!Element.IsDisplayed(AssociatedPartiesPage.table_cell_Bankrupt)) {
@@ -712,7 +705,7 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyBySanctioned(String AssociatedPartyFirstName, String SanctionedStatus)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1)) {
             Element.click(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1, "plusbutton CDDKYCRiskAttributes");
@@ -720,8 +713,8 @@ public class AssociatedPartiesComponents extends Common {
         // Element.select(AssociatedPartiesPage.dropdown_Sanctioned, "SanctionedStatus",
         // SanctionedStatus); //commented by BAE
         Element.select(AssociatedPartiesPage.input_Sanctioned, "SanctionedStatus", SanctionedStatus); // added by BAE
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         if (!Element.IsDisplayed(AssociatedPartiesPage.table_cell_Sanctioned)) {
@@ -738,7 +731,7 @@ public class AssociatedPartiesComponents extends Common {
     public void SearchAssociatedPartyByOnOtherWatchList(String AssociatedPartyFirstName, String OnOtherWatchlist)
             throws InterruptedException {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1)) {
             Element.click(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1, "plusbutton CDDKYCRiskAttributes");
@@ -748,8 +741,8 @@ public class AssociatedPartiesComponents extends Common {
         Element.select(AssociatedPartiesPage.input_On_Other_Watch_List, "On Other Watch list", OnOtherWatchlist); // added
                                                                                                                     // by
                                                                                                                     // BAE
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         if (!Element.IsDisplayed(AssociatedPartiesPage.table_cell_On_Other_Watchlist)) {
@@ -772,13 +765,13 @@ public class AssociatedPartiesComponents extends Common {
         if (Element.IsDisplayed(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1)) {
             Element.click(AssociatedPartiesPage.plusbutton_CDDKYCRiskAttributes1, "plusbutton CDDKYCRiskAttributes");
         }
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 AssociatedPartyFirstName);
         // Element.select(AssociatedPartiesPage.dropdown_PEP, "PEP", PEPStatus);
         // //commented by BAE
         Element.select(AssociatedPartiesPage.input_PEP, "PEP", PEPStatus); // added by BAE
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         if (!Element.IsDisplayed(AssociatedPartiesPage.table_cell_PEP)) {
@@ -800,13 +793,13 @@ public class AssociatedPartiesComponents extends Common {
             Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", AssociatedPartyTaxNo);
             Constants.TaxNo = AssociatedPartyTaxNo;
         } else {
-            Constants.AP_Details = true;
+            Constants.apDetails = true;
             JsonHandling.readJSON();
             Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", Constants.getTaxNo());
             Constants.TaxNo = Constants.getTaxNo();
         }
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         if(!AssociatedPartyTaxNo.contains("%")) {
@@ -823,17 +816,17 @@ public class AssociatedPartiesComponents extends Common {
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", we);
-        Element.enterText(CreateCasePage.text_area_case_description1, "Enter Case Description", "Automation Case");
+        Element.enterText(CreateCasePage.textAreaCaseDescription1, "Enter Case Description", "Automation Case");
         Element.select(CreateCasePage.dropdown_type_subType, "Select Domain Id", CaseType);
-        Element.click(CreateCasePage.button_Continue, "Click Continue");
+        Element.click(CreateCasePage.buttonContinue, "Click Continue");
         Element.select(CreateCasePage.ddn_consent, "Consent Type", Consent);
 
-        Element.click(CreateCasePage.button_Save, "Click Save");
+        Element.click(CreateCasePage.buttonSave, "Click Save");
         Element.click(AllCasesPage.table_colum_Case_ID, "CaseDetails");
         String header_text = Element.getText(CreateCasePage.header_text);
         String[] s2 = header_text.split(":");
-        Constants.case_ID = s2[2].replace(" ", "");
-        System.out.println(Constants.case_ID);
+        Constants.caseId = s2[2].replace(" ", "");
+        System.out.println(Constants.caseId);
 
 
     }
@@ -841,7 +834,7 @@ public class AssociatedPartiesComponents extends Common {
     @When("^SelectThreeAssociatedPartyFromSearchResult$")
     public void SelectThreeAssociatedPartyFromSearchResult() {
         List<WebElement> party_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
-        List<WebElement> party_name_ist = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+        List<WebElement> party_name_ist = Element.GetListOfAllElements(AssociatedPartiesPage.tableCellName);
         Constants.AssociatedPartyName = "";
         for (int i = 0; i < 3; i++) {
             String selected_party_name = party_name_ist.get(i).getText();
@@ -854,7 +847,7 @@ public class AssociatedPartiesComponents extends Common {
     @When("^SelectCheckBoxAssociatedPartyFromSearchResult$")
     public void SelectCheckBoxAssociatedPartyFromSearchResult() {
         List<WebElement> party_checkbox_list = Element.GetListOfAllElements(CustomersPage.table_column_checkBox);
-        List<WebElement> party_name_ist = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+        List<WebElement> party_name_ist = Element.GetListOfAllElements(AssociatedPartiesPage.tableCellName);
         Constants.AssociatedPartyName = "";
         for (int i = 0; i < 1; i++) {
             String selected_party_name = party_name_ist.get(i).getText();
@@ -868,19 +861,19 @@ public class AssociatedPartiesComponents extends Common {
     public void LinkAssociatedPartyToCurrentCase(String SuccessMessage) {
         Element.click(AssociatedPartiesPage.imgbutton_link_to_current_case,
                 "Link selected Associated Parties to the Current Case");
-        Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
     }
 
     @When("^LinkAssociatedPartyToCurrentAlert \"([^\\\"]*)\"$")
     public void LinkAssociatedPartyToCurrentAlert(String SuccessMessage) throws InterruptedException {
-        if (Constants.CurrentUserRole.equals("InvestigatorL1UK") || Constants.CurrentUserRole.equals("InvestigatorL2UK")
-                || Constants.CurrentUserRole.equals("SupervisorUK")
-                || Constants.CurrentUserRole.equals("FrontLineManagerUK") || Constants.CurrentUserRole.equals("")) {
+        if (Constants.currentUserRole.equals("InvestigatorL1UK") || Constants.currentUserRole.equals("InvestigatorL2UK")
+                || Constants.currentUserRole.equals("SupervisorUK")
+                || Constants.currentUserRole.equals("FrontLineManagerUK") || Constants.currentUserRole.equals("")) {
             Element.click(AssociatedPartiesPage.tabs_Subject,"Subject");
-            Element.click(AssociatedPartiesPage.tabs_AssociatedParty,"AssociatedParty");
+            Element.click(AssociatedPartiesPage.tabAssociatedParty,"AssociatedParty");
             Element.click(AssociatedPartiesPage.imgbutton_link_to_current_Alert,
                     "Link selected Associated Parties to the Current Alert");
-            Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+            Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
         } else {
             if (!Element.IsDisplayed(AssociatedPartiesPage.imgbutton_link_to_current_Alert)) {
                 Allure.step("Current Alert icon is not shown");
@@ -917,13 +910,13 @@ public class AssociatedPartiesComponents extends Common {
         {
             Element.click(AssociatedPartiesPage.imgbutton_link_to_existing_case,
                     "Link Associated Parties to an existing case");
-            Element.enterText(AllCasesPage.input_Case_ID, "Case ID", "%C%");
-            Element.click(AllCasesPage.Serach_btn, "Search");
+            Element.enterText(AllCasesPage.inputCaseId, "Case ID", "%C%");
+            Element.click(AllCasesPage.searchButton, "Search");
             Element.waitFor(2000);
 
             List<WebElement> case_ID = Element.GetListOfAllElements(AllCasesPage.table_colum_Case_ID);
 
-            Constants.case_ID = Element.getText(AllCasesPage.table_colum_Case_ID);
+            Constants.caseId = Element.getText(AllCasesPage.table_colum_Case_ID);
 
             boolean val = false;
             WebElement newEle;
@@ -952,16 +945,16 @@ public class AssociatedPartiesComponents extends Common {
                 }
 
                 if (!val) {
-                    Constants.case_ID = case_ID.get(i).getText();
+                    Constants.caseId = case_ID.get(i).getText();
 //				Element.click((By.xpath("//*[@role='row'][" +(i+1)+" ]//a")), "Case ID " + Constants.case_ID);
                     Element.javaScriptClick((By.xpath("//*[@role='row'][" + (i + 1) + " ]//a")),
-                            "Case ID " + Constants.case_ID);
-                    System.out.println("Case ID is: " + Constants.case_ID);
+                            "Case ID " + Constants.caseId);
+                    System.out.println("Case ID is: " + Constants.caseId);
                     break;
                 }
             }
 //		Element.click(AllCasesPage.table_column_Select_Case, "Select Case");
-            Element.verifyText(AllAlertsPage.label_Success_Message, " Workflow Action", SuccessMessage);
+            Element.verifyText(AllAlertsPage.labelSuccessMessage, " Workflow Action", SuccessMessage);
         }
     }
 
@@ -989,7 +982,7 @@ public class AssociatedPartiesComponents extends Common {
             // CRAFT_Report.LogInfo("verify new case creation","The New case not created ",
             // Status.FAIL);
         }
-        Element.click(HomePage.button_Back, "Back");
+        Element.click(HomePage.buttonBack, "Back");
         Element.scrolldown();
     }
 
@@ -997,9 +990,9 @@ public class AssociatedPartiesComponents extends Common {
     public void LinkPartyToExistingCase(String SuccessMessage) {
         Element.click(AssociatedPartiesPage.checkbox_Associated_Parties, "Associated Party check box");
         Element.click(AssociatedPartiesPage.imgbutton_link_to_existing_case, "Link to existing case");
-        Element.enterText(AllCasesPage.input_Case_ID, "Case ID", case_ID);
-        Element.click(AllCasesPage.Serach_btn, "Search");
-        Element.click(AllCasesPage.table_column_Select_Case, "Select Case");
+        Element.enterText(AllCasesPage.inputCaseId, "Case ID", case_ID);
+        Element.click(AllCasesPage.searchButton, "Search");
+        Element.click(AllCasesPage.tableColumnSelectCase, "Select Case");
         String header_text = Element.getText(HomePage.header_text);
         String actual_sucess_message = Element.getText(AssociatedPartiesPage.label_Sucess_Message).trim();
         String[] s1 = header_text.split(":");
@@ -1014,7 +1007,7 @@ public class AssociatedPartiesComponents extends Common {
             // CRAFT_Report.LogInfo("verify associated party linked to existing case","The
             // associated party not linked to existing case ID:"+case_ID, Status.FAIL);
         }
-        Element.click(HomePage.button_Back, "Back");
+        Element.click(HomePage.buttonBack, "Back");
         Element.scrolldown();
     }
 
@@ -1049,20 +1042,20 @@ public class AssociatedPartiesComponents extends Common {
     @When("^linkAssociatedViaSubjects \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
     public void linkAssociatedViaSubjects(String AssociatedPartyFirstName, String AssociatedPartyLastName,
             String SuccessMessage) throws InterruptedException {
-        Element.click(AllCasesPage.imgbutton_Subjects_Dropdown, "Subject Tab");
+        Element.click(AllCasesPage.imgButtonSubjectsDropdown, "Subject Tab");
         Element.click(AllCasesPage.listdropdown_AssociatedParties, "Associated parties");
         Element.click(CustomersPage.imgbutton_LinkAssocParty_Arrow, "Link Associated Party");
         String associatedParty_name = AssociatedPartyFirstName + " " + AssociatedPartyLastName;
         Constants.AssociatedPartyName = associatedParty_name;
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                 associatedParty_name);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
-        Element.click(AssociatedPartiesPage.table_cell_Name, "Associated_PartyName");
-        Element.verifyText(AllCasesPage.label_Success_Message, "Success Message", SuccessMessage);
+        Element.click(AssociatedPartiesPage.tableCellName, "Associated_PartyName");
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Success Message", SuccessMessage);
 
     }
 
@@ -1084,8 +1077,8 @@ public class AssociatedPartiesComponents extends Common {
 
     @When("^OpenAssociatedParty$")
     public static void OpenAssociatedParty() {
-        String AssocName = Element.getText(AssociatedPartiesPage.table_cell_Name);
-        Element.click(AssociatedPartiesPage.table_cell_Name, "Associated Party Name " + AssocName);
+        String AssocName = Element.getText(AssociatedPartiesPage.tableCellName);
+        Element.click(AssociatedPartiesPage.tableCellName, "Associated Party Name " + AssocName);
         Constants.AssociatedPartyName = AssocName;
         System.out.print(Constants.AssociatedPartyName);
     }
@@ -1095,41 +1088,41 @@ public class AssociatedPartiesComponents extends Common {
     @When("^SearchAssociatedParty \"([^\"]*)\",\"([^\"]*)\"$")
     public void searchassociatedparty(String Name, String AssociatedPartyType) throws Throwable {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Name", Name);
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
         visibilityOfElement(AssociatedPartiesPage.plusbutton_SupplementaryAttributes);
         Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
         Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type",
                 AssociatedPartyType);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
         WebDriverWait wait = new WebDriverWait(driver,(60));
-        wait.until(ExpectedConditions.elementToBeClickable(AssociatedPartiesPage.table_cell_Name));
+        wait.until(ExpectedConditions.elementToBeClickable(AssociatedPartiesPage.tableCellName));
         if(Constants.MainSubject.equalsIgnoreCase(""))
         {
-        Constants.MainSubject = Element.getText(AssociatedPartiesPage.table_cell_Name);
+        Constants.MainSubject = Element.getText(AssociatedPartiesPage.tableCellName);
         }else
         {
-        Constants.OtherCustomer = Element.getText(AssociatedPartiesPage.table_cell_Name);
+        Constants.OtherCustomer = Element.getText(AssociatedPartiesPage.tableCellName);
         }
         System.out.println("MainSubject "+Constants.MainSubject);
 
-        Element.javaScriptClick(AssociatedPartiesPage.table_cell_Name, "AssociatedParty");
+        Element.javaScriptClick(AssociatedPartiesPage.tableCellName, "AssociatedParty");
 
     }
     @When("^Link (\\d+) Associated parties Current Case\"([^\"]*)\",\"([^\"]*)\"$")
     public void link_Associated_parties_Current_Case(int limit, String Name, String AssociatedPartyType) throws Throwable {
         Element.click(AssociatedPartiesPage.button_Clear, "Clear");
-        Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Name", Name);
+        Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Name", Name);
         visibilityOfElement(AssociatedPartiesPage.plusbutton_SupplementaryAttributes);
         Element.click(AssociatedPartiesPage.plusbutton_SupplementaryAttributes, "Supplementary Attributes Plus");
         Element.select(AssociatedPartiesPage.dropdown_Associated_Party_Type, "Associated Party Type",
                 AssociatedPartyType);
-        Element.click(AssociatedPartiesPage.button_Search, "search button");
+        Element.click(AssociatedPartiesPage.buttonSearch, "search button");
         Element.scrolldown();
         WebDriverWait wait = new WebDriverWait(driver,(60));
         int next=limit/20;
         limit=limit%20;
         for(int i=0;i<next;i++) {
-        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AssociatedPartiesPage.table_cell_Name));
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(AssociatedPartiesPage.tableCellName));
         Element.javaScriptClick(CustomersPage.checkbox_CustomerAll, "CustomerList");
         Element.scrolldown();
         Element.javaScriptClick(CustomersPage.btn_NextPage, "NextPage");
@@ -1170,7 +1163,7 @@ public class AssociatedPartiesComponents extends Common {
                                 + k + "]"))
                         .click();
 
-                Element.click(CustomersPage.tab_AssociatedInformation, "AssociatedInformation");
+                Element.click(CustomersPage.tabAssociatedInformation, "AssociatedInformation");
                 List<WebElement> list = driver.findElements(By.xpath("//img[@class='ab-image popupImg']"));
                 int n = 1;
                 for (int i = 0; i < list.size(); i++) {
@@ -1197,13 +1190,13 @@ public class AssociatedPartiesComponents extends Common {
     @When("^Get the GenderValue for AssociatedParties$")
     public void get_the_GenderValue_for_AssociatedParties() throws Throwable {
 
-        List<WebElement> Elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+        List<WebElement> Elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableCellName);
         for (int i = 1; i <= Elements.size(); i++) {
             Element.scrolldown();
             String text = driver.findElement(By.xpath("(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[" + i + "]"))
                     .getText();
             driver.findElement(By.xpath("(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[" + i + "]")).click();
-            Element.javaScriptClick(AssociatedPartiesPage.tabs_AssociatedParty, "AssociatedTab");
+            Element.javaScriptClick(AssociatedPartiesPage.tabAssociatedParty, "AssociatedTab");
 
             if (text.equalsIgnoreCase(Constants.MainSubject)) {
                 Constants.genderByValue1 = Element.getText(AssociatedPartiesPage.genderValue).trim();
@@ -1220,13 +1213,13 @@ public class AssociatedPartiesComponents extends Common {
     public void select_AssociatedPartyName_on_associatedpartyInformation() throws Throwable {
 
         Element.javaScriptClick(By.xpath("//a[@id='LBG_EIM_AssocInfo_TreeViewtab']"), "AssociatedTab");
-        Element.javaScriptClick(AssociatedPartiesPage.table_cell_Name, "linkassociated1");//updated on 7/7/2022
+        Element.javaScriptClick(AssociatedPartiesPage.tableCellName, "linkassociated1");//updated on 7/7/2022
 
     }
 
 @When("^Make a note of the \"([^\"]*)\" value for Parties$")
 public void make_a_note_of_the_value_for_Parties(String arg1) throws Throwable {
-     List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.table_cell_Name);
+     List<WebElement> elements = Element.GetListOfAllElements(AssociatedPartiesPage.tableCellName);
         for(int k=1;k<=elements.size();k++)
         {
         String subject = driver.findElement(By.xpath("(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[" + k + "]"))
@@ -1253,7 +1246,7 @@ public void make_a_note_of_the_value_for_Parties(String arg1) throws Throwable {
 @Then("^Verify updated ddn in disclosure is not reflected in customer screen\"([^\"]*)\",\"([^\"]*)\"$")
 public void verify_updated_ddn_in_disclosure_is_not_reflected_in_customer_screen(String arg1, String arg2) throws Throwable {
     Element.javaScriptClick(AllCasesPage.imgbutton_Go_BackToCase, "Case");
-        WebElement we = driver.findElement(AllCasesPage.imgbutton_Subjects_Dropdown);
+        WebElement we = driver.findElement(AllCasesPage.imgButtonSubjectsDropdown);
         WebElement we1 = driver.findElement(AllCasesPage.link_AssociatedParties);
         String mouseOverScript = "if(document.createEvent){var evObj = document.createEvent('MouseEvents');evObj.initEvent('mouseover',true, false); arguments[0].dispatchEvent(evObj);} else if(document.createEventObject) { arguments[0].fireEvent('onmouseover');}";
         ((JavascriptExecutor) driver).executeScript(mouseOverScript, we);
@@ -1335,8 +1328,8 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
         } else {
             Element.enterText(AssociatedPartiesPage.input_Tax_Number, "Tax Number", Constants.TaxNo);
         }
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
-        while (Element.IsDisplayed(AllAlertsPage.popup_processing)) {
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
+        while (Element.IsDisplayed(AllAlertsPage.popupProcessing)) {
             Element.waitFor(1000);
         }
         Reusable.VerifySerachResultsInTable(AssociatedPartiesPage.table_Cell_TaxNumber, Constants.TaxNo, "Tax Number",
@@ -1361,15 +1354,15 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
         Element.javaScriptClick(CustomersPage.subjectTab, "subjectTab");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(AssociatedPartiesPage.linkCustomer, "linkAnotheCustomer");
-        Element.click(CustomersPage.button_Clear, "Clear");
-        Element.enterText(CustomersPage.input_Customer_ID, "Customer Id", CustomerID);
+        Element.click(CustomersPage.buttonClear, "Clear");
+        Element.enterText(CustomersPage.inputCustomerId, "Customer Id", CustomerID);
         Element.select(CustomersPage.selectCategory, "Customer Category", CustomerCategory);
-        Element.click(CustomersPage.button_search, "Search");
+        Element.click(CustomersPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
         Element.click(CustomersPage.selectCutomer, "select Cutomer");
         Element.waitFor(2000);
-        Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
     }
 
     @Then("^LinkAssociatedPartyToAnotherAssociatedParty \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -1377,23 +1370,23 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
             String AssociatedPartyLastName, String SuccessMessage)
             throws InterruptedException, IOException, ParseException, Throwable {
         Element.javaScriptClick(CustomersPage.subjectTab, "Subjects");
-        Element.click(AssociatedPartiesPage.tabs_AssociatedParty, "Associated Parties");
-        Element.javaScriptClick(AllAlertsPage.imgbutton_Link_AssociatedParty_To_Alert, "Link Associated Party");
+        Element.click(AssociatedPartiesPage.tabAssociatedParty, "Associated Parties");
+        Element.javaScriptClick(AllAlertsPage.imgButtonLinkAssociatedPartyToAlert, "Link Associated Party");
         if (!AssociatedPartyFirstName.equals("") || !AssociatedPartyLastName.equals("")) {
             String associatedPartyName = AssociatedPartyFirstName + " " + AssociatedPartyLastName;
             Element.enterText(AssociatedPartiesPage.enterAPName, "Associated Party Name", associatedPartyName);
         } else {
             String associatedPartyName = Constants.getAssociatedPartyFirstName() + " "
                     + Constants.getAssociatedPartyLastName();
-            Element.enterText(AssociatedPartiesPage.input_Associated_PartyName, "Associated Party Name",
+            Element.enterText(AssociatedPartiesPage.inputAssociatedPartyName, "Associated Party Name",
                     associatedPartyName);
         }
-        Element.click(AssociatedPartiesPage.button_Search, "Search");
+        Element.click(AssociatedPartiesPage.buttonSearch, "Search");
         Element.waitFor(2000);
         Element.scrolldown();
         Element.waitFor(2000);
         Element.click(AssociatedPartiesPage.selectAssoNameFromTable, "Associated Party Name");
-        Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", SuccessMessage);
+        Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Suucess Message", SuccessMessage);
     }
 
     @When("^UpdateAndVerifyCDDKYCriskFactor \"([^\\\"]*)\"$")
@@ -1415,7 +1408,7 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
         Element.click(AssociatedPartiesPage.saveWatchListBTN, "saveWatchListBTN");
         Element.select(AssociatedPartiesPage.bankrupt, "bankrupt Flag", "No");
         Element.click(AssociatedPartiesPage.saveKYCCDDButton, "Save KYCCDDButon");
-        Element.verifyTextContains(AllCasesPage.label_Success_Message, "Suucess Message", SuccessMessage);
+        Element.verifyTextContains(AllCasesPage.labelSuccessMessage, "Suucess Message", SuccessMessage);
     }
 
     @Then("^CreateNewAlertFromAP \"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\",\"([^\\\"]*)\"$")
@@ -1503,7 +1496,7 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
 
     @Then("^Verify RelatedAs dropdown values$")
     public void VerifyRelatedAsDropdownValues() {
-        Element.javaScriptClick(AllAlertsPage.imgButtno_Subjects, "Subjects");
+        Element.javaScriptClick(AllAlertsPage.imgButtonSubjects, "Subjects");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(CustomersPage.relatedAsBubble, "CusAsBubble");
         Element.waitFor(2000);
@@ -1525,7 +1518,7 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
 
     @Then("^Verify Relationship type dropdown values$")
     public void VerifyRedlationshipTypeDropdownAP() {
-        Element.javaScriptClick(AllAlertsPage.imgButtno_Subjects, "Subjects");
+        Element.javaScriptClick(AllAlertsPage.imgButtonSubjects, "Subjects");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(CustomersPage.relatedAsBubble, "CusAsBubble");
         Element.waitFor(2000);
@@ -1545,7 +1538,7 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
 
     @Then("^Verify Relationship status dropdown values$")
     public void VerifyRelationshipDropdownValues() {
-        Element.javaScriptClick(AllAlertsPage.imgButtno_Subjects, "Subjects");
+        Element.javaScriptClick(AllAlertsPage.imgButtonSubjects, "Subjects");
         Element.click(CustomersPage.customerTab, "customerTab");
         Element.click(CustomersPage.relatedAsBubble, "CusAsBubble");
         Element.waitFor(2000);
@@ -1569,7 +1562,7 @@ public void verify_screen_is_fit_to_full_size() throws Throwable {
         Element.waitFor(2000);
         Element.select(AssociatedPartiesPage.relationshipTypeDropDown, "Status Type", "Current");
         Element.click(AssociatedPartiesPage.saverelatedAsDtls,"Save");
-        Element.verifyText(AllCasesPage.label_Success_Message, "Work Flow Action Completed Text", SuccessMessage);
+        Element.verifyText(AllCasesPage.labelSuccessMessage, "Work Flow Action Completed Text", SuccessMessage);
 
     }
 

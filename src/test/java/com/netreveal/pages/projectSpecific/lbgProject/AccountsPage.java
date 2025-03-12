@@ -11,42 +11,42 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
 
 	// Inputs
 	@FindBy(name = "ACCOUNT_SOURCE_REF_ID")
-	public static WebElement input_Account_Number;
+	public static WebElement inputAccountNumber;
 
 	@FindBy(name = "ACCOUNT_NAME")
-	public static WebElement input_Account_Name;
+	public static WebElement inputAccountName;
 
 	@FindBy(name = "CUSTOMER_NAME")
-	public static WebElement input_Customer_Name;
+	public static WebElement inputCustomerName;
 
 	@FindBy(name = "CUSTOMER_SOURCE_REF_ID")
-	public static WebElement input_Customer_Id;
+	public static WebElement inputCustomerId;
 
 	@FindBy(name = "BRANCH_NAME")
-	public static WebElement input_Branch_Name;
+	public static WebElement inputBranchName;
 
 	@FindBy(name = "SORT_CODE")
-	public static WebElement input_Sort_Code;
+	public static WebElement inputSortCode;
 
 	@FindBy(name = "RELATIONSHIP_MANAGER")
 	public static WebElement input_Relationship_Manager;
 
 	// Buttons
 	@FindBy(xpath = "//a[span='Clear']")
-	public static WebElement button_Clear;
+	public static WebElement buttonClear;
 
 	@FindBy(xpath = "//a[span='Search']")
-	public static WebElement button_Search;
+	public static WebElement buttonSearch;
 
 	@FindBy(name = "RELATIONSHIP_MANAGER")
-	public static WebElement input_Relationship_Manger;
+	public static WebElement inputRelationshipManager;
 
 	@FindBy(xpath = "//div[@id='topButtons-EIM_EntityDetails_Toolbar']//div[contains(@class,'group-right')]//span[contains(@class,'iconbutton iconbuttonTopLevel')]")
-	public static WebElement mousehoverLinkingSingleCaseorAlert;
+	public static WebElement mouseoverLinkingSingleCaseOrAlert;
 
 	// Disabled Links
 	@FindBy(xpath = "//*[@title='Link entity to new case']")
-	public static WebElement Disable_LinkToNewCase;
+	public static WebElement disableLinkToNewCase;
 
 	@FindBy(xpath = "//*[@title='Link entity to current case']")
 	public static WebElement Disable_LinkToCurrentCase;
@@ -55,98 +55,98 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
 	public static WebElement Disable_LinkToExistingCase;
 
 	@FindBy(xpath = "//*[@title='Link entity to new alert']")
-	public static WebElement Disable_LinkToNewAlert;
+	public static WebElement disableLinkToNewAlert;
 
 	@FindBy(xpath = "//*[@title='Link entity to current alert']")
-	public static WebElement Disable_LinkToCurrentAlert;
+	public static WebElement disableLinkToCurrentAlert;
 
 	// Image Buttons
 	@FindBy(xpath = "//span/img[contains(@alt,'Link selected account(s) to')]")
-	public static WebElement imgbuttoon_LinkSelectedAccountsToCurrentCase;
+	public static WebElement imgButtonLinkSelectedAccountsToCurrentCase;
 
 	@FindBy(xpath = "//*[@id=\"LBG_EIM_SearchAccountResultsEIM_AlertEntitiesAccounts_LinkToExistingCase_13_spanicon\"]/img")
 	public static WebElement imgbuttoon_LinkSelectedAccountsToCurrentCase1;
 
 	@FindBy(xpath = "//span/img[@alt='Link selected account(s) to the current alert']")
-	public static WebElement imgbuttoon_LinkSelectedAccountsToCurrentAlert;
+	public static WebElement imgButtonLinkSelectedAccountsToCurrentAlert;
 
 	@FindBy(xpath = "//img[@alt='View Full Details']")
-	public static WebElement imgbutton_ViewFullDetails;
+	public static WebElement imgButtonViewFullDetails;
 
 	@FindBy(xpath = "//*[@id='LBG_EIM_SearchAccountResultsEIM_AlertEntities_CreateCaseLinkAccounts1_spanicon']/img")
-	public static WebElement imgbutton_Create_Case_FOr_Selected_Accounts;
+	public static WebElement imgButtonCreateCaseForSelectedAccounts;
 
 	@FindBy(xpath = "//a[@class='menuClickPoint']/img[@alt='Create new alert on selected account(s)']|//a[@title='Create an Alert on this Account']")
-	public static WebElement imgbutton_Create_Alert_FOr_Selected_Accounts;
+	public static WebElement imgButtonCreateAlertForSelectedAccounts;
 
 	@FindBy(xpath = "//span/img[@alt='Link selected account(s) to an existing case']")
-	public static WebElement imgbuttoon_LinkSelectedAccountsToExistingCase;
+	public static WebElement imgButtonLinkSelectedAccountsToExistingCase;
 
 	// Options
 	@FindBy(xpath = "//*[@id='LBG_EIM_SearchAccountResultsAML_SA_AlertEntities_CreateCaseLinkAccountsOneClickEIM_AlertEntities_CreateCaseLinkAccounts20_spanicon']")
-	public static WebElement option_Create_Case_AML_Suspicious_Accounts;
+	public static WebElement optionCreateCaseAmlSuspiciousAccounts;
 
 	@FindBy(xpath = "//a[span='AML - Manual SAR' and contains(@id,'CreateAlertLinkAcc')]")
-	public static WebElement option_Create_Alert_AML_MAnual_SAR;
+	public static WebElement optionCreateAlertAmlManualSAR;
 
 	// Plus Buttons
 	@FindBy(xpath = "//a[contains(@id,'SearchAccountAttributesPartition')]")
-	public static WebElement plusbutton_OtherAccountAttributes;
+	public static WebElement plusButtonOtherAccountAttributes;
 
 	// Labels
 	@FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'SortCode')]")
-	public static WebElement label_SortCode;
+	public static WebElement labelSortCode;
 
 	@FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'OrgUnit')]")
-	public static WebElement label_Org_Unit;
+	public static WebElement labelOrgUnit;
 
 	@FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'OpenFor')]")
-	public static WebElement label_Open_For;
+	public static WebElement labelOpenFor;
 
 	// Links
 	@FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'BranchName')]/a/b")
-	public static WebElement link_BranchName;
+	public static WebElement linkBranchName;
 
 	@FindBy(xpath = "//span[contains(@class,'Right') and contains(@class,'RelationshipManager')]/a/b")
-	public static WebElement link_Relationship_Manager;
+	public static WebElement linkRelationshipManager;
 
 	// Dropdowns
 	@FindBy(name = "ACCOUNT_TYPE_CODE")
-	public static WebElement dropdown_Account_Type;
+	public static WebElement dropdownAccountType;
 
 	@FindBy(name = "ORGUNIT_ID")
-	public static WebElement dropdown_Organization_Unit;
+	public static WebElement dropdownOrganizationUnit;
 
 	@FindBy(name = "OPEN_FOR_RANGE")
-	public static WebElement dropdown_Open_For;
+	public static WebElement dropdownOpenFor;
 
 	// Table Cells
 	@FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a")
-	public static WebElement table_cell_AccountID1;
+	public static WebElement tableCellAccountId1;
 
-	public static By table_cell_AccountID=By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
+	public static By tableCellAccountId =By.xpath("//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a");
 
 	@FindBy(xpath = "//td[contains(@class,'ACCOUNT_TYPE')]")
-	public static WebElement table_cell_AccountType;
+	public static WebElement tableCellAccountType;
 
 	@FindBy(xpath = "//td[contains(@class,'ACCOUNT_NAME')]")
-	public static WebElement table_cell_AccountName;
+	public static WebElement tableCellAccountName;
 
 	@FindBy(xpath = "//td[contains(@class,'CUSTOMER_NAME')]/a")
 	public static WebElement table_cell_CustomerName;
 
 	@FindBy(xpath = "//td[contains(@class,'DORMANT_STATUS_FLAG')]")
-	public static WebElement table_cell_Dormant_Account;
+	public static WebElement tableCellDormantAccount;
 
 	// Checkboxes
 	@FindBy(xpath = "//input[contains(@id,'DORMANT_STATUS_FLAG') and @type='checkbox']")
-	public static WebElement checkbox_Dormant_Flag;
+	public static WebElement checkboxDormantFlag;
 
 	@FindBy(xpath = "//span/img[@alt='Create new case on Account']")
-	public static WebElement account_details_Create_Case;
+	public static WebElement accountDetailsCreateCase;
 
 	@FindBy(xpath = "//span/img[@alt='Create an Alert on this Account']")
-	public static WebElement account_details_Create_Alert;
+	public static WebElement accountDetailsCreateAlert;
 
 	@FindBy(xpath = "//*[@id='LBG_AML_SubjectAccountCasesEIM_SubjectAccountCasesCreateCaseAndLink_12_dd_icon']")
 	public static WebElement account_details_Create_Case_dropdown;
@@ -156,11 +156,11 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
 
 	// Dropdowns Link to Current Case
 	@FindBy(id = "EIM_EntityDetails_ToolbarEIM_Toolbar_LinkEntityToCurrentCase_1LBG_EIM_Toolbar_MainActionButton20")
-	public static WebElement dropdown_LinkAccToCurrentCase;
+	public static WebElement dropdownLinkAccToCurrentCase;
 
 	// Image Buttons Link to Case
 	@FindBy(xpath = "//img[@alt='MainActionButton']")
-	public static WebElement imgbutton_Link_To_Case;
+	public static WebElement imgButtonLinkToCase;
 
 	// Alert Description
 	@FindBy(xpath = "//th[contains(@class,'DESCRIPTION')]")
@@ -168,7 +168,7 @@ public class AccountsPage extends CommonNetRevealPage<HomePage> {
 
 	// Select Account Checkbox
 	@FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
-	public static WebElement selectAccountcheckbox;
+	public static WebElement selectAccountCheckbox;
 
 	// Create Alert/Case on Selected Account
 	@FindBy(xpath = "//img[@alt='Create new alert on selected account(s)']")
