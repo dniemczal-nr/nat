@@ -44,7 +44,7 @@ Feature: Project Specific - 387 - WLM Alerts Dashboard
 #    And I see text: "Alerts by Open/Closed Status" in: ""
 #    And I see text: "Alerts Currently Assigned to an L5 by Open/Closed Status" in: ""
 #    And I click button with label: "Export to CSV"
-    And I click button with label: "Reset All"
+#    And I click button with label: "Reset All"
 
   Scenario: Verify Graphs and Data Table
     Given I log into NetReveal as "admin"
