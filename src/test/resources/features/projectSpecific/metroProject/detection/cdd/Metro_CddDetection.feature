@@ -8,7 +8,6 @@ Feature: Test for CDD detection
 
   # TODO:
   # Test data:
-  # - Validation of check name text
   # - GenAI -  analyse risk model and configuration
 
   # RT Message
@@ -36,9 +35,14 @@ Feature: Test for CDD detection
       | batch     |
 
   @Metro_Detection_CDD_Validation_Realtime
-  @Metro_CDD_Detection_Realtime
-  Scenario: Check if customer was hitted under correct check and contribution
-    Then I check CDD detection using "realtime" CddDetection.csv file
+    @Metro_CDD_Detection_Realtime
+  Scenario Outline: Check if customer was hitted under correct check and contribution
+    Then I check contribution for given check using "<inputType>" CddDetection.csv file
+    And I check text for given check using "<inputType>" CddDetection.csv file
+
+    Examples:
+      | inputType |
+      | realtime  |
 
   @Metro_Detection_CDD_Validation_Realtime
   @Metro_CDD_Detection_Realtime
@@ -85,13 +89,21 @@ Feature: Test for CDD detection
       | detection/cdd |
 
   @Metro_Detection_CDD_Validation_Batch
-  Scenario: Check if customer was hitted under correct check and contribution
-    Then I check CDD detection using "batch" CddDetection.csv file
+  Scenario Outline: Check customer check
+    Then I check contribution for given check using "<inputType>" CddDetection.csv file
+    And I check text for given check using "<inputType>" CddDetection.csv file
+
+    Examples:
+      | inputType |
+      | batch     |
 
   @Metro_Detection_CDD_Validation_Batch
   @RiskModelValidation
   Scenario: Check if Risk was scored properly
     Then I check if risk was scored in accordance with Risk Model for customers from "batch" CddDetection.csv file
+  
+  Scenario: Check if alerts where generated
+   Then I check if generation of CDD alerts is in accordance with Risk Model for customers from "{string}" CddDetection.csv file
 
     # If risk is changing from High -> Low, alert is still generated, so tests will return false positives.
   # Right now is pointless to launch validation of alert generation after batch, because risk is changing

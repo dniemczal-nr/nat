@@ -843,6 +843,69 @@ public class DatabaseDataHandler {
         }
     }
 
+    public String getTextForDesiredCddCheckNameForCustomer(String customerId, String checkName) {
+        String query = String.format("SELECT INFO FROM CDD_CUSTOMER_SCORE_CONTRIB WHERE SCORE_ID = "
+                        + "(SELECT ID FROM CDD_CUSTOMER_SCORE WHERE CUSTOMER_ID = '%s') AND CHECK_NAME = '%s'",
+                customerId, checkName);
+        netRevealDatabase.loadQueryResultSet(query);
+        try {
+            return netRevealDatabase.getSingleColumnValuesFromResultSet("info").get(0);
+        } catch (IndexOutOfBoundsException e) {
+            return "No customer in db";
+        }
+    }
+
+    public void compareCustomerCddCheckTextUsingCddDetectionCsvFile(String inputType) throws IOException {
+        String fileName;
+        switch (inputType.toLowerCase()) {
+            case "batch":
+                fileName = "CddDetection_batch.csv";
+                break;
+            case "realtime":
+                fileName = "CddDetection_realtime.csv";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid input type. Please use 'batch' or 'realtime'");
+        }
+        List<String[]> errorMessages = new ArrayList<>();
+        simpleSupport = new SimpleSupport();
+        List<String[]> data = simpleSupport.readCsv(Config.getDetectionTestFilesPath()
+                + File.separator + fileName);
+
+        for (String[] dataRow : data) {
+            String customerId = dataRow[0];
+            String checkName = dataRow[1];
+            String checkTextExpected = dataRow[3].trim();
+            String checkTextActual = getTextForDesiredCddCheckNameForCustomer(customerId, checkName).trim();
+            // Compare the actual result from the database with the expected contribution from CSV
+            String reason = null;
+            if (checkTextExpected.equals(checkTextActual)) {
+                Log.info("Match for customerId: " + customerId + ", checkName: " + checkName);
+            } else if (checkTextActual.equals("No customer in db")) {
+                reason = "No customer in db or this check is not provided for given customer type";
+            } else {
+                reason = "There is a mismatch between check texts";
+            }
+            String[] errorMessage = new String[]{
+                    customerId,
+                    checkName,
+                    checkTextExpected,
+                    checkTextActual,
+                    reason
+            };
+            if (!(checkTextExpected.equals(checkTextActual))) {
+                errorMessages.add(errorMessage);
+            }
+        }
+
+        if (!errorMessages.isEmpty()) {
+            String[] headerColumns = {"customerId", "checkName", "checkTextExpected", "checkTextActual",
+                    "Reason"};
+            String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
+            Assert.fail("There were mismatches found: \n" + report);
+        }
+    }
+
     public void compareCustomerCddContributionUsingCddDetectionCsvFile(String inputType) throws IOException {
         String fileName;
         switch (inputType.toLowerCase()) {
@@ -892,24 +955,6 @@ public class DatabaseDataHandler {
             String report = simpleSupport.generateReportOfFailures(errorMessages, headerColumns);
             Assert.fail("There were mismatches found: \n" + report);
         }
-    }
-
-    public int getDetectionsAmountForScenarioNameAndVariantForOnlyLastSmbdRun(
-            String scenarioName, String scenarioVariant) {
-        String checkNameCond = "%" + scenarioName + "%";
-        String viewIdCond = checkNameCond + scenarioVariant + "%";
-        String query = String.format("  SELECT COUNT(*)\n"
-                + "FROM smbd_detection sd\n"
-                + "WHERE VIEW_ID LIKE '%s'\n"
-                + "  AND check_name LIKE '%s'\n"
-                + "  AND DETECTION_TIMESTAMP BETWEEN (\n"
-                + "      SELECT DATE(LAST_UPDATED_TIMESTAMP - INTERVAL '1 day')\n"
-                + "      FROM AMLORCH_JOB_RUN\n"
-                + "      ORDER BY LAST_UPDATED_TIMESTAMP DESC\n"
-                + "      LIMIT 1\n"
-                + "  ) AND CURRENT_DATE", viewIdCond, checkNameCond);
-        netRevealDatabase.loadQueryResultSet(query);
-        return Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count").get(0));
     }
 
     public boolean checkDetectionsAmountForSs001ScenariosNegative(String ootbCustomer) {
@@ -1009,12 +1054,13 @@ public class DatabaseDataHandler {
             String scenarioVariant = dataRow[1].replaceAll("\"", "").trim();
             String firstReason = "%" + scenarioName + "%";
             String customerSourceRefId =  firstReason + scenarioVariant + "%";
+            String alertIdentifier = "A%"
 
             //Standard situation: Alert is generated for the desired scenario
             String query = String.format("SELECT COUNT(*) FROM ALERT_HEADER WHERE CUSTOMER_SOURCE_REF_ID LIKE '%s'"
                     + "AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s') AND CURRENT_DATE\n"
-                    + "                AND SOURCE_SYSTEM = 'SM'",
-                    customerSourceRefId, getDateOfLastSmbdRun());
+                    + "                AND SOURCE_SYSTEM = 'SM' AND ALERT_IDENTIFIER LIKE '%s'",
+                    customerSourceRefId, getDateOfLastSmbdRun(), alertIdentifier);
             netRevealDatabase.loadQueryResultSet(query);
             int numOfAlerts = Integer.parseInt(netRevealDatabase.getSingleColumnValuesFromResultSet("count")
                     .get(0));
@@ -1068,7 +1114,7 @@ public class DatabaseDataHandler {
             String query = String.format("SELECT DISTINCT ALERT_TEXT FROM ALERT_HEADER WHERE FIRST_REASON LIKE '%s'\n"
                     + "                AND CUSTOMER_SOURCE_REF_ID LIKE '%s'\n"
                     + "                AND WW_CREATION_TIMESTAMP BETWEEN DATE('%s')\n"
-                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, "2025-03-04");
+                    + "                AND CURRENT_DATE", firstReason, customerSourceRefId, getDateOfLastSmbdRun());
             netRevealDatabase.loadQueryResultSet(query);
             String alertTextActual;
             try {
